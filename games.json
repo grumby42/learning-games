@@ -1,0 +1,36 @@
+{
+ "groups": [
+  {"name": "Cyber and critical systems", "games": [
+   {"file": "first-foothold.html", "name": "First Foothold", "about": "Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted."},
+   {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
+   {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},
+   {"url": "https://grumby42.github.io/uptime/", "name": "Uptime", "about": "A security-analyst RPG in several editions. It has its own repo, so this link needs a connection."}]},
+  {"name": "Markets and strategy", "games": [
+   {"file": "bullwhip.html", "name": "Bullwhip", "about": "Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage."},
+   {"file": "casebook.html", "name": "Casebook", "about": "Real business decisions, with only what the people in the room knew."},
+   {"file": "creative-destruction.html", "name": "Creative Destruction", "about": "Price wars, launches, disruption and the marketplace nobody wants to join first."},
+   {"file": "loadfactor.html", "name": "Load Factor", "about": "Fares, overbooking and routes for a product that spoils when the door closes."},
+   {"file": "clipmind.html", "name": "ClipMind", "about": "One long game about a machine that makes paperclips and doesn't stop."},
+   {"file": "square-law.html", "name": "Square Law", "about": "Build, scout and fight in a strategy game against hidden opponents."}]},
+  {"name": "Emergencies and command", "games": [
+   {"file": "command.html", "name": "Command", "about": "Plan, give clear intent, and build an organization while the emergency grows."},
+   {"file": "reset.html", "name": "Reset", "about": "The first seconds after a shock, and how to get your judgment back."}]},
+  {"name": "Air, sea and underground", "games": [
+   {"file": "ballast.html", "name": "Ballast", "about": "Sixteen real balloon journeys, flown again from the records."},
+   {"file": "envelope.html", "name": "Envelope", "about": "Fly a hot-air balloon by burning early and picking the right wind."},
+   {"file": "wayfinder.html", "name": "Wayfinder", "about": "Cross oceans by the pole star, a star compass and the longitude problem."},
+   {"file": "datum.html", "name": "Datum", "about": "Search for something lost, and learn from the places it wasn't."},
+   {"file": "underground.html", "name": "Underground", "about": "A cave diver's gas and a mine's ore: how much to spend and how much to keep."}]},
+  {"name": "Living systems", "games": [
+   {"file": "red-queen.html", "name": "Red Queen", "about": "Breeding, superbugs, conservation and behavior, where human choices meet evolution."},
+   {"file": "keystone.html", "name": "Keystone", "about": "Fisheries, kelp, invasions and food webs."},
+   {"file": "regrowth.html", "name": "Regrowth", "about": "Restore a scattered landscape on a budget, with the people who live there."},
+   {"file": "kindling.html", "name": "Kindling", "about": "Growth, brittleness and release in forests, farms and fisheries."}]},
+  {"name": "History, time and chance", "games": [
+   {"file": "cauldron.html", "name": "Cauldron", "about": "Design fair tests for a court full of potions."},
+   {"file": "dynasty.html", "name": "Dynasty", "about": "Why ruling houses rise and fall, by two rival theories."},
+   {"file": "horizon.html", "name": "Horizon", "about": "Build a pyramid: bottlenecks, floods and estates."},
+   {"file": "timeline.html", "name": "Timeline", "about": "Compounding and chaos, with a time machine."},
+   {"file": "rosette.html", "name": "Rosette", "about": "Ancient dice and race games as a lesson in odds."}]}
+ ]
+}

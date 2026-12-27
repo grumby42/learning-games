@@ -1,31 +1,36 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T17:23:43Z
+Generated (UTC): 2026-12-27T17:26:49Z
 
-Each game is one HTML file. Download it and open it in a browser; it needs no network, and it saves progress in that browser.
+Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
-| Game | File | Build | Missions |
-|---|---|---|---|
-| Bullwhip | [bullwhip.html](bullwhip.html) | ARCD-20261227-1652Z | The beer chain; The shortage |
-| Casebook | [casebook.html](casebook.html) | ARCD-20261026-1901Z | 8 real business decisions |
-| Cauldron | [cauldron.html](cauldron.html) | ARCD-20261027-1729Z | The trial; The winner's curse; Stopping early |
-| ClipMind | [clipmind.html](clipmind.html) | CLIP-20261027-0624Z | One long game |
-| Command | [command.html](command.html) | ARCD-20261023-0324Z | Time to plan; Radios down; First on scene; It keeps growing |
-| Creative Destruction | [creative-destruction.html](creative-destruction.html) | ARCD-20261227-1701Z | The learning curve; The launch; The disruptor; The tipping point |
-| Datum | [datum.html](datum.html) | ARCD-20261023-1747Z | The wreck; The quiet boat; Is anything out there? |
-| Dynasty | [dynasty.html](dynasty.html) | ARCD-20261025-1555Z | The secular cycle; Four generations; The long line |
-| Envelope | [envelope.html](envelope.html) | ARCD-20261023-1732Z | Level off; Steer by layers; The box; Morning call |
-| Horizon | [horizon.html](horizon.html) | ARCD-20261027-1729Z | The bottleneck; The flood; The estates |
-| Interlock | [interlock.html](interlock.html) | ARCD-20261022-1146Z | Ladder logic; Zones and conduits; The replay; The intermodal hub |
-| Keystone | [keystone.html](keystone.html) | ARCD-20261023-0952Z | The fishery; The kelp coast; The invasion; Food web puzzle |
-| Kindling | [kindling.html](kindling.html) | ARCD-20261027-1729Z | Fire season; The one potato; The cod banks |
-| Load Factor | [loadfactor.html](loadfactor.html) | ARCD-20261023-1819Z | Fare buckets; Overbooking; The network |
-| Lure | [lure.html](lure.html) | ARCD-20261023-0340Z | Monday inbox; Pocket; The help desk; Wire Friday; The locked room |
-| Red Queen | [red-queen.html](red-queen.html) | ARCD-20261022-1017Z | The breeder; Superbug; The last thirty; Hawks and doves |
-| Regrowth | [regrowth.html](regrowth.html) | ARCD-20261027-1729Z | The patchwork; The island; The living stumps |
-| Reset | [reset.html](reset.html) | ARCD-20261027-0641Z | Dead air; The horn; The needle drops; Wires! |
-| Rosette | [rosette.html](rosette.html) | ARCD-20261026-1709Z | The four dice; The Royal Game of Ur; Oware |
-| Square Law | [square-law.html](square-law.html) | ARCD-20261022-1645Z | One strategy game, three hidden opponents |
-| Timeline | [timeline.html](timeline.html) | ARCD-20261027-1729Z | The long bequest; The butterfly; The wait calculation |
-| Underground | [underground.html](underground.html) | ARCD-20261023-1808Z | Thirds; Cutoff; Grade control |
-| Wayfinder | [wayfinder.html](wayfinder.html) | ARCD-20261027-0711Z | The pole star; The star compass; Longitude |
+To add a game, put its file here, add it to `games.json`, and run `python3 build_index.py`.
+
+| Game | About | Build |
+|---|---|---|
+| [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1708Z |
+| [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
+| [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
+| [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
+| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage. | ARCD-20261227-1652Z |
+| [Casebook](casebook.html) | Real business decisions, with only what the people in the room knew. | ARCD-20261026-1901Z |
+| [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1701Z |
+| [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261023-1819Z |
+| [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
+| [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261022-1645Z |
+| [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261023-0324Z |
+| [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back. | ARCD-20261027-0641Z |
+| [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
+| [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261023-1732Z |
+| [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261027-0711Z |
+| [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261023-1747Z |
+| [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261023-1808Z |
+| [Red Queen](red-queen.html) | Breeding, superbugs, conservation and behavior, where human choices meet evolution. | ARCD-20261022-1017Z |
+| [Keystone](keystone.html) | Fisheries, kelp, invasions and food webs. | ARCD-20261023-0952Z |
+| [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261027-1729Z |
+| [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261027-1729Z |
+| [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261027-1729Z |
+| [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261025-1555Z |
+| [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261027-1729Z |
+| [Timeline](timeline.html) | Compounding and chaos, with a time machine. | ARCD-20261027-1729Z |
+| [Rosette](rosette.html) | Ancient dice and race games as a lesson in odds. | ARCD-20261026-1709Z |
