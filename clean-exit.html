@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Clean Exit</title>
+<!-- BUILD: ARCD-20261227-1731Z | SHIPPED: 2026-12-27T17:31:31Z -->
+<meta name="build-id" content="ARCD-20261227-1731Z">
+<meta name="shipped-utc" content="2026-12-27T17:31:31Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#6a3fa0;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#b99be8;--acc-ink:#1a0f2b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#b99be8;--acc-ink:#1a0f2b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.fork{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:54px;margin-top:8px;padding:12px 14px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:10px;background:var(--chip);color:var(--ink);font-size:15px;text-align:left;cursor:pointer}
+.fork:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.fork small{flex:none;color:var(--ink2);font-size:13px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Clean Exit</h1><div class="meta" id="hdr">incident maze</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Find your way out of a breach</h2>
+    <p class="sub" style="margin:0">Three mazes where every fork is a response decision. Some corridors circle back, depending on who the attacker is and what you've missed. The way out is a network that's clean, closed and restored. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why a maze</h2>
+    <p>Response plans are often drawn as a straight line: find it, contain it, clean it, restore. Real incidents double back. A clean-up turns up a second foothold, a restored server calls home, and the team is searching again. In this maze the corridors are response decisions, and whether one loops depends on what is true that you can't see.</p>
+    <p class="sub">The network, the attackers and all the numbers are invented. The order of work follows the guidance below.</p>
+  </div>
+  <div class="card">
+    <h2>What the guidance says</h2>
+    <details open><summary>Isolate, but don't announce it</summary>
+      <p>The US cyber agency CISA tells ransomware victims to isolate affected systems immediately, and to do it in a coordinated way using phone calls or other channels the attacker can't read, so the attacker doesn't learn they've been noticed. That tension, fast but quiet, is the first junction in every level.</p></details>
+    <details><summary>Don't switch it off if you can disconnect it</summary>
+      <p>CISA treats powering down as the option for when you can't disconnect a device, because it destroys evidence held in memory. It also advises taking system images and memory captures from a sample of affected machines.</p></details>
+    <details><summary>Look for how they stay, not only how they came</summary>
+      <p>The same checklist asks for a search for persistence: rogue accounts, backdoors, planted tools, and everyday admin tools used against you. NIST's 2025 guidance says eradication may need to remove both the persistence mechanisms and the original entry points.</p></details>
+    <details><summary>Passwords after clean-up</summary>
+      <p>CISA places password resets after the environment has been cleaned and rebuilt. In the game, resetting them while a foothold remains hands over the new ones.</p></details>
+    <details><summary>Check the backup before you trust it</summary>
+      <p>NIST recommends checking backups for signs of compromise and corruption before restoring from them, and checking the restored systems again before they go back into use.</p></details>
+    <details><summary>Who decides it's over</summary>
+      <p>Both say an incident ends when agreed criteria are met, not when things look normal. Then comes the after-action report.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>CISA, <i>I've Been Hit By Ransomware!</i> Response checklist, cisa.gov/stopransomware.</li>
+      <li>NIST SP 800-61 Revision 3 (April 2025) <i>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</i>.</li>
+    </ul>
+    <p class="sub">This is a teaching game, not a response plan. In a real incident, follow your organization's plan and get qualified help.</p>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching model, simplified on purpose; every number is invented. You start from 1,000 points and lose 4 an hour, plus damage for each hour the attacker stays connected (7 an hour for the extortion crew, 3 for the spy, 4 for the insider), 180 if files are encrypted, 250 each time you're sent back to the alarm, 200 for leaving without restoring, 200 for running out of time, and 350 or more if something is still open at the end. A hunt finds each hidden foothold 60% of the time, 80% with evidence copied, 45% if the evidence was wiped. Tracing works 65%, 90% or 35% of the time. A guess at the way in is right 30% of the time. Backups are tampered with in 35% of cases, 60% for the spy. Declaring it over with something left behind sends you back 80% of the time, three times at most; watching first catches it 85% of the time. The expert is a fixed rule for each kind of attacker, using only what you can see; on level 3 it goes by the most common sign. If the expert does badly on a seed, scores are measured against a minimum of 350 points.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the maze (one engine, three levels) =====================
+// Zones: 0 alarm, 1 search, 2 clean-up, 3 restore, 4 exit door, 5 out. Every corridor costs hours and changes what's true.
+const CE = { limit: 90, hour: 4, back: 250, open: 350, half: 200, rate: [7, 3, 4], loops: 3 };   // actors: 0 extortion crew, 1 patient spy, 2 insider
+const HOLDK = ["a hidden remote-control tool", "a rogue admin account", "a scheduled task that calls home", "a second backdoor on a server", "a stolen access key", "a changed firewall rule"];
+const ceLeft = g => g.holds.filter(h => !h.gone).length;
+function ceNew(seed, lvl) {
+  const r = rng(seed * 23 + lvl * 101 + 3), act = lvl < 2 ? lvl : Math.floor(r() * 3);
+  const n = act === 0 ? 1 + Math.floor(r() * 2) : act === 1 ? 2 + Math.floor(r() * 2) : 1 + Math.floor(r() * 2);
+  const kinds = [0, 1, 2, 3, 4, 5]; for (let i = 5; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  const g = { seed, lvl, r, act, kinds, holds: [], z: 0, hr: 0, t: 0, dmg: 0, loops: 0, evid: 0, tip: 0, shut: 0, entry: 0, fixed: 0, patched: "", keys: 0, bad: r() < [0.35, 0.6, 0.35][act], fuse: act === 0 ? 7 + Math.floor(r() * 12) : 999, locked: 0, restored: 0, signs: [0, 0, 0], path: [], hist: [], over: false, out: null };
+  for (let i = 0; i < n; i++) g.holds.push({ k: kinds[i], found: i === 0, gone: false });
+  g.offer = ceOffer(g); return g;
+}
+const COR = {
+  unplug: { n: "Pull the plug on this machine", h: 1, to: 1 }, quiet: { n: "Look wider first, by phone, without tipping them off", h: 4, to: 1 }, wipe: { n: "Wipe the machine and get back to work", h: 3, to: 3 },
+  trace: { n: "Follow the trail to how they got in", h: 5, to: 1 }, hunt: { n: "Hunt for other footholds", h: 5, to: 1 }, image: { n: "Copy memory and disks as evidence", h: 2, to: 1 }, shut: { n: "Cut the attacker off everywhere at once", h: 3, to: 2 },
+  purge: { n: "Remove every foothold you've found", h: 4, to: 2 }, patch: { n: "Close the way in", h: 4, to: 2 }, keys: { n: "Reset every password and key", h: 3, to: 2 }, look: { n: "Turn back and search again", h: 1, to: 1 }, start: { n: "Move on to restoring", h: 1, to: 3 },
+  safe: { n: "Check the backups for tampering, then restore", h: 8, to: 4 }, fast: { n: "Restore last night's backup now", h: 4, to: 4 }, skip: { n: "Reopen without restoring", h: 1, to: 4 }, clean: { n: "Turn back to clean-up", h: 1, to: 2 },
+  watch: { n: "Watch closely for a day's shift, then decide", h: 6, to: 5 }, done: { n: "Declare it over", h: 0, to: 5 }
+};
+function ceOffer(g) {   // which corridors this junction has. The last one offered always leads on; some side corridors open and close.
+  const two = a => { while (a.length > 2) a.splice(Math.floor(g.r() * a.length), 1); return a; };
+  if (g.z === 0) return ["unplug", "quiet", "wipe"];
+  if (g.z === 1) return two(["trace", "hunt", "image"].filter(k => !(k === "trace" && g.entry) && !(k === "image" && g.evid))).concat("shut");
+  if (g.z === 2) return two(["purge", "patch", "keys"].filter(k => k === "purge" ? g.holds.some(h => h.found && !h.gone) : k === "patch" ? !g.patched || (g.patched === "guess" && g.entry) : !g.keys)).concat("look", "start");
+  if (g.z === 3) return ["safe", "fast", "skip", "clean"];
+  return ["watch", "done", "clean"];
+}
+function ceStep(g, k) {
+  if (!g.offer.includes(k)) return; const c = COR[k], r = g.r, say = [], from = g.z, n0 = g.dmg; let to = c.to;
+  const sign = () => { const s = r() < 0.7 ? g.act : (g.act + 1 + Math.floor(r() * 2)) % 3; if (g.lvl === 2) { g.signs[s]++; say.push(["The way they work looks like a crew after money.", "The way they work looks patient and careful, like a spy.", "The access looks like someone who already works here."][s]); } };
+  const spread = why => { const u = g.kinds.find(x => !g.holds.some(h => h.k === x)); if (u != null) { g.holds.push({ k: u, found: false, gone: false, late: 1 }); if (why) say.push(why); } };
+  const find = p => { const f = g.holds.filter(h => !h.found && !h.gone && r() < p); f.forEach(h => h.found = true); return f; };
+  // the clock runs for the attacker too, until they're cut off
+  g.hr += c.h; if (!g.shut) { g.dmg += CE.rate[g.act] * c.h * (ceLeft(g) ? 1 : 0); if (!g.locked && g.hr >= g.fuse && ceLeft(g)) { g.locked = 1; g.dmg += 180; say.push("<b>Files across the network have just been encrypted.</b> You took too long to cut them off."); } }
+  if (k === "unplug") { g.tip = 1; say.push("The machine is off. Whoever was using it knows."); if (g.act === 1) spread(); if (g.act === 0) g.fuse += 4; }
+  if (k === "quiet") { const f = find(0.55); say.push(f.length ? `You found ${f.map(h => HOLDK[h.k]).join(" and ")}.` : "Nothing new turned up yet."); sign(); }
+  if (k === "wipe") { g.holds[0].gone = true; g.evid = -1; g.tip = 1; say.push("The machine is clean, and so is every trace of what happened on it."); }
+  if (k === "image") { g.evid = 1; say.push("You have copies to search properly. Hunting and tracing will go better."); sign(); }
+  if (k === "hunt") { const f = find(g.evid > 0 ? 0.8 : g.evid < 0 ? 0.45 : 0.6); say.push(f.length ? `You found ${f.map(h => HOLDK[h.k]).join(" and ")}.` : "The hunt came back empty. That's a clue, not proof."); sign(); }
+  if (k === "trace") { if (r() < (g.evid > 0 ? 0.9 : g.evid < 0 ? 0.35 : 0.65)) { g.entry = 1; say.push(g.act === 2 ? "You found the way in: an employee account with far more access than the job needs." : "You found the way in."); } else say.push("The trail went cold this time."); sign(); }
+  if (k === "shut") { g.shut = 1; const u = g.holds.filter(h => !h.found && !h.gone).length; say.push("Known connections are cut."); if (g.act === 1 && u && !g.tip) { g.tip = 1; spread(); } }
+  if (k === "purge") { const f = g.holds.filter(h => h.found && !h.gone); f.forEach(h => h.gone = true); say.push(`Removed: ${f.map(h => HOLDK[h.k]).join(", ")}.`); }
+  if (k === "patch") { const lucky = r() < 0.3; g.fixed = g.entry || g.fixed || lucky ? 1 : 0; g.patched = g.entry ? "known" : "guess"; say.push(g.entry ? "The way in is closed." : "You closed what seemed likeliest. You don't know if that was it."); }
+  if (k === "keys") { g.keys = 1; if (ceLeft(g)) { g.keys = 2; } say.push("Every password and key is new."); }
+  if (k === "safe") { g.restored = 1; if (g.bad) { g.hr += 4; say.push("The recent backups had been tampered with. You went back to an older clean set, which took longer."); } else say.push("The backups were clean and everything is restored."); }
+  if (k === "fast") { g.restored = 1; say.push("Everything is back up."); if (g.bad) spread(); }
+  if (k === "skip") say.push("You're open, with whatever is missing still missing.");
+  const residual = () => ceLeft(g) > 0 || !g.fixed || g.keys !== 1;
+  if (k === "watch") { if (residual() && r() < 0.85) { const h = g.holds.find(x => !x.gone); if (h) { h.found = true; to = 2; say.push(`The watch paid off: ${HOLDK[h.k]} just woke up. Back to clean-up.`); } else if (!g.fixed) { g.entry = 1; to = 2; say.push("Someone tried the original way in again, and it opened. Now you know where it is."); } else { g.keys = 0; to = 2; say.push("An old stolen password still works. It was reset while the attacker was still inside."); } } else say.push("A quiet watch."); }
+  if (k === "done" || (k === "watch" && to === 5)) {
+    if (residual() && k === "done" && r() < 0.8 && g.loops < CE.loops) { g.loops++; g.dmg += CE.back; to = 0; g.shut = 0; g.restored = 0; g.fuse = g.act === 0 && !g.locked ? g.hr + 8 : g.fuse; const h = g.holds.find(x => !x.gone); if (h) h.found = true; else { spread(); g.holds[g.holds.length - 1].found = true; } say.push("<b>Two weeks later the alarm goes off again.</b> Something was left behind, and you're back where you started."); }
+    else { g.over = true; g.out = residual() ? "open" : g.restored ? "clean" : "half"; }
+  }
+  g.z = to; g.t++; g.path.push({ k, from, to, offer: g.offer.slice(), hr: g.hr });
+  g.hist.push({ t: g.t, k, say: say.join(" "), dmg: g.dmg - n0, hr: g.hr, left: ceLeft(g) });
+  if (!g.over && g.hr >= CE.limit) { g.over = true; g.out = "time"; }
+  g.offer = g.over ? [] : ceOffer(g);
+}
+function cePoints(g) { let p = 1000 - g.dmg - CE.hour * g.hr; if (!g.restored) p -= CE.half; if (g.out === "open") p -= CE.open + 60 * ceLeft(g); if (g.out === "time") p -= 200; return Math.round(Math.max(0, p)); }
+// The expert plays from what the player can see: found footholds, the signs, and what's been done.
+const CE_X = [{ first: "unplug", hunts: 1, trace: 0, image: 0 }, { first: "quiet", hunts: 2, trace: 1, image: 1 }, { first: "quiet", hunts: 0, trace: 0, image: 0 }];
+function ceRule(g, P) {
+  const o = g.offer, has = k => o.includes(k), since = g.path.map(p => p.from === 4 && p.to === 0).lastIndexOf(true) + 1, seg = g.path.slice(since), did = k => seg.filter(p => p.k === k).length;
+  if (g.z === 0) return g.path.length ? "quiet" : P.first;
+  if (g.z === 1) { if (P.image && !g.evid && has("image")) return "image"; if (did("hunt") < P.hunts && has("hunt")) return "hunt"; if (P.trace && !g.entry && has("trace")) return "trace"; if (did("hunt") < P.hunts || (P.trace && !g.entry)) { if (has("image") && P.image) return "image"; if (has("hunt") && !P.fast) return "hunt"; } return "shut"; }
+  if (g.z === 2) { if (has("purge")) return "purge"; if (g.holds.some(h => h.found && !h.gone)) return "look"; if (has("patch") && g.entry) return "patch"; if (has("patch")) return did("look") ? "patch" : "look"; if (has("keys")) return "keys"; return "start"; }
+  if (g.z === 3) return P.back || "safe";
+  return P.end || "watch";
+}
+const ceWho = g => g.lvl < 2 ? g.lvl : g.signs.indexOf(Math.max(...g.signs));
+const ceBots = { expert: g => ceRule(g, g.lvl < 2 || !g.path.length ? CE_X[g.lvl] : CE_X[ceWho(g)]), naive: g => ({ 0: "wipe", 1: "shut", 2: g.offer.includes("purge") ? "purge" : "start", 3: "fast", 4: "done" })[g.z] };
+const LV = i => ({ make: s => ceNew(s, i), step: ceStep, points: cePoints, bots: ceBots, floor: 350 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { l0: LV(0), l1: LV(1), l2: LV(2) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1731Z", STAMP = "2026-12-27T17:31:31Z", KEY = "cleanexit.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const RULES = "At each junction, pick a corridor. Every one costs hours, and until the attacker is cut off, every hour does damage. Some corridors circle back, and some only seem to lead out: if anything is left behind when you leave, you may find yourself at the alarm again. You're out when the environment is clean and restored. Miss it by 90 hours and the case is taken from you. ";
+const M = {
+  l0: { icon: "🚨", name: "Level 1: The loud one", tag: "An extortion crew is already inside. The clock is short.", unit: "junction", brief: RULES + "This attacker is a crew after money. If they aren't cut off in time, they will encrypt everything. You don't know when." },
+  l1: { icon: "🌫️", name: "Level 2: The quiet one", tag: "A patient spy who digs in deeper when startled.", unit: "junction", brief: RULES + "This attacker is a patient spy with several ways to return. Startle them before you've found them all and they will plant another." },
+  l2: { icon: "❔", name: "Level 3: No name on the door", tag: "You don't know who it is. Read the signs, then choose.", unit: "junction", brief: RULES + "It could be an extortion crew, a patient spy, or someone who works here. Searching turns up signs, and about three in ten are misleading." }
+};
+const ZN = ["Alarm", "Search", "Clean-up", "Restore", "Exit door", "Out"], ZT = ["An alarm has gone off on one machine. Someone is using it who shouldn't be.", "You're searching the network. What you find here decides what you can clean.", "You're clearing them out. The corridors here only work on what you've found.", "Time to rebuild. Your backups are only as good as the day they were made.", "Everything looks normal. Is it?"];
+const ORDER = ["l0", "l1", "l2"];
+let sel = null;
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "incident maze"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + ((G ? G.t : 0) + 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+const WHY = {
+  unplug: "This attacker is on a short clock, so slowing them matters more than hiding from them.", quiet: "They don't know you've seen them, and that's worth keeping while you look.", image: "Copies make every later hunt and trace more likely to work.", hunt: "What you don't find now, you'll meet again after you've restored.", trace: "If you don't know how they got in, you can't close it.",
+  shut: "You know enough, and every hour they stay connected does damage.", purge: "Clear what you've found before anything else, or new passwords can be stolen too.", patch: "An open way in makes the rest of the clean-up temporary.", keys: "Reset these after the footholds are gone, so the new ones aren't captured.", look: "Something you need isn't reachable from here.", start: "There's nothing left here that you know how to clean.", safe: "A tampered backup brings the attacker back with your data.", watch: "Whatever you missed tends to show itself if you give it a few hours."
+};
+const seenZ = g => g.holds.filter(h => h.found);
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = ceBots.expert(g); return `The expert would take <b>${COR[a].n.toLowerCase()}</b>. ${WHY[a] || ""}`; }]));
+const nudge = g => { const has = k => g.offer.includes(k), f = seenZ(g).filter(h => !h.gone).length, last = g.path[g.path.length - 1];
+  if (g.z === 4 && (!g.patched || !g.keys || f)) return `Before you leave: ${[f ? "you know of a foothold that's still there" : "", !g.patched ? "nobody has closed the way in" : "", !g.keys ? "stolen passwords still work" : ""].filter(Boolean).join(", and ")}.`;
+  if (g.z === 3) return "How sure are you that the backups were made before the attacker arrived?";
+  if (g.z === 2 && has("keys") && f) return "If you reset passwords while a foothold is still there, the attacker can collect the new ones.";
+  if (g.z === 1 && !g.shut && g.hr >= 12 && g.lvl === 0) return `It's been ${g.hr} hours and they're still connected.`;
+  if (g.z === 1 && g.lvl === 1 && !g.path.some(p => p.k === "hunt")) return "You haven't hunted for other footholds yet. This one won't have left just one.";
+  return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudge]));
+function ceMap(g) {   // the trail so far: columns are zones, each row is one step, dashed stubs are corridors not taken
+  const W = 340, x = z => 28 + z * 57, H = 34, n = g.path.length, y = i => 34 + i * H;
+  let s = `<svg viewBox="0 0 ${W} ${y(n) + 22}" role="img" aria-label="Your path through the maze, ${n} steps">` + ZN.map((t, z) => `<text x="${x(z)}" y="12" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${t}</text><line x1="${x(z)}" x2="${x(z)}" y1="20" y2="${y(n) + 14}" stroke="var(--grid)" stroke-width="12" stroke-linecap="round"/>`).join("");
+  g.path.forEach((p, i) => { p.offer.forEach(k => { if (k !== p.k) { const t = COR[k].to, dx = t === p.from ? 9 : (x(t) - x(p.from)) * 0.3; s += `<line x1="${x(p.from)}" y1="${y(i)}" x2="${x(p.from) + dx}" y2="${y(i) + (t === p.from ? 13 : H * 0.3)}" stroke="var(--mute)" stroke-dasharray="3 3"/>`; } }); });
+  g.path.forEach((p, i) => { const bad = p.to < p.from; s += `<line x1="${x(p.from)}" y1="${y(i)}" x2="${x(p.to)}" y2="${y(i + 1)}" stroke="var(${bad ? "--s2" : "--acc"})" stroke-width="3" stroke-linecap="round"/>`; });
+  s += g.path.map((p, i) => `<circle cx="${x(p.from)}" cy="${y(i)}" r="5" fill="var(--card)" stroke="var(--ink2)" stroke-width="2"/>`).join("");
+  const z = n ? g.path[n - 1].to : 0; return `<div style="max-width:460px;margin:0 auto">${s}<circle cx="${x(z)}" cy="${y(n)}" r="8" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/></svg></div><p class="sub">Dashed stubs are corridors you didn't take. Orange means you were sent back or turned back.</p>`;
+}
+const playCe = () => {
+  const g = G, l = g.hist[g.hist.length - 1], F = seenZ(g), won = F.filter(h => h.gone).length;
+  $("pPace").innerHTML = pace(g.hr, CE.limit, `Hour ${g.hr} of ${CE.limit}`, g.shut ? "attacker cut off" : "attacker still connected");
+  $("pState").innerHTML = (l ? note(`${l.say || "You walk on."}`, l.dmg >= 180 ? "bad" : "") : "") + `<h2>${ZN[g.z]}</h2><p style="margin:0 0 10px;font-size:14px">${ZT[g.z]}</p>` +
+    tiles([["Footholds found", F.length], ["Of those, removed", won], ["Way in", g.patched === "known" ? "closed" : g.entry ? "found" : g.patched ? "guessed" : "unknown"], ["Passwords and keys", g.keys ? "reset" : "not reset"]]) +
+    (g.lvl === 2 ? `<p class="sub">Signs so far: extortion crew ${g.signs[0]}, patient spy ${g.signs[1]}, someone inside ${g.signs[2]}.</p>` : "") + (F.length ? `<p class="sub">Found: ${F.map(h => (h.gone ? "<s>" : "") + HOLDK[h.k] + (h.gone ? "</s>" : "")).join(", ")}.</p>` : "");
+  $("pCtl").innerHTML = `<span class="lbl" style="font-weight:600;font-size:14px">Which way?</span>` + g.offer.map(k => `<button type="button" class="fork" data-cor="${k}"><span>${COR[k].n}</span><small>${COR[k].h ? COR[k].h + " h" : "now"}</small></button>`).join("");
+  document.querySelectorAll("[data-cor]").forEach(b => b.onclick = () => act(b.dataset.cor));
+  $("pBrief").classList.toggle("hide", g.t > 0);   $("pGo").classList.add("hide"); $("pNote").innerHTML = ""; $("pChartH").textContent = "Your path"; $("pChart").innerHTML = ceMap(g);
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playCe]));
+
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { l0: "quickest way out", l1: "quickest way out", l2: "quickest way out" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugeCe = g => { const F = g.holds, cut = g.path.find(p => p.k === "shut"), left = ceLeft(g); return [
+  { name: "Left behind at the end", v: left + (g.fixed ? 0 : 1) + (g.keys === 1 ? 0 : 1), good: 0, ok: 1, hi: false, show: [left ? left + (left === 1 ? " foothold" : " footholds") : "", g.fixed ? "" : "the way in", g.keys === 1 ? "" : "working stolen passwords"].filter(Boolean).join(", ") || "nothing", dir: "Ideally nothing.", why: "Anything left is a way back in." },
+  { name: "Times sent back to the alarm", v: g.loops, good: 0, ok: 1, hi: false, show: g.loops, dir: "Ideally 0.", why: `Each one costs ${CE.back} points and starts the search again.` },
+  { name: "Attacker cut off", v: cut ? cut.hr : 99, good: g.act === 0 ? 8 : 24, ok: g.act === 0 ? 14 : 36, hi: false, show: cut ? "hour " + cut.hr : "never", dir: `Ideally by hour ${g.act === 0 ? 8 : 24} for this attacker.`, why: g.act === 0 ? "An extortion crew is racing you." : g.act === 1 ? "A spy does slow damage, so there's time to find everything first." : "An insider's access does steady damage." },
+  { name: "Total time", v: g.hr, good: 60, ok: 75, hi: false, show: g.hr + " hours", dir: "Ideally under 60.", why: "Each hour costs 4 points, before any damage." }]; };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeCe]));
+const OUTT = { clean: "You're out, and it's clean.", half: "You're out and it's clean, but the data was never restored.", open: "You walked out, but not everything came with you. An audit later finds what was left.", time: "You ran out of time, and an outside firm took over." };
+const revealCe = g => { $("dRevealH").textContent = "The whole maze"; $("dReveal").innerHTML = `<p style="margin-top:0"><b>${OUTT[g.out]}</b> The attacker was ${["an extortion crew", "a patient spy", "someone who works here"][g.act]}. The recent backups ${g.bad ? "had been tampered with" : "were clean"}.</p>
+  <table><tr><th>Foothold</th><th>What happened</th></tr>${g.holds.map(h => `<tr><td>${HOLDK[h.k].replace(/^an? /, "").replace(/^./, c => c.toUpperCase())}${h.late ? " (planted later)" : ""}</td><td>${h.gone ? '<span class="ok">removed</span>' : h.found ? '<span class="no">found, not removed</span>' : '<span class="no">never found</span>'}</td></tr>`).join("")}</table>${ceMap(g)}<details><summary>Step by step</summary>${g.hist.map(h => `<p style="font-size:13px;margin:6px 0"><span class="mute">Hour ${h.hr}.</span> <b>${COR[h.k].n}.</b> ${h.say}</p>`).join("")}</details>`; };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealCe]));
+const lessonCe = g => `<p>${["Against a crew after money, time is the main cost. The expert cuts them off early, accepts that some things will be missed, and relies on careful clean-up, checked backups and a watch at the door to catch the rest.", "Against a patient intruder, the main cost is acting too soon. The expert keeps quiet, copies the evidence, hunts more than once and traces the way in before cutting anything, because one missed foothold undoes the rest.", "An insider already has a key. There may be no clever break-in to find, so the work is finding which access was used and taking it away."][g.act]}${g.lvl === 2 ? " On this level you had to work out which of those you were in, from signs that were sometimes wrong." : ""}</p>
+  <p><b>Carry this out:</b> the shortest corridor is often a loop. Before anyone calls an incident over, ask four questions: do we know how they got in, is that closed, were passwords changed after the last foothold was removed, and who checked the backups?</p>`;
+const LESSON = Object.fromEntries(ORDER.map(k => [k, lessonCe]));
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
