@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Load Factor</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261227-2330Z | SHIPPED: 2026-12-27T23:30:12Z -->
+<meta name="build-id" content="ARCD-20261227-2330Z">
+<meta name="shipped-utc" content="2026-12-27T23:30:12Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -125,6 +125,9 @@ canvas.map{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.mini{display:block;font-size:11px;opacity:.8}.flt{border-top:1px solid var(--line);padding:10px 0}.learnl{padding-left:20px;margin:6px 0;font-size:14px}.learnl li{margin:5px 0}
+.cap{display:flex;gap:4px;align-items:flex-end;min-height:92px}.cap div{flex:1;display:flex;flex-direction:column;align-items:center;font-size:12px}.cap i{display:block;width:100%;border-radius:4px 4px 0 0;background:color-mix(in srgb,var(--s1) 55%,var(--card))}.cap i.low{background:var(--okc)}.cap i.now{background:var(--acc)}.cap span{font-size:10px;color:var(--ink2);white-space:nowrap}
+.chip:disabled{opacity:.4;cursor:default}
 </style>
 </head>
 <body>
@@ -174,11 +177,23 @@ canvas.map{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1
     <details open><summary>Hub and spoke</summary><p>With 6 cities there are 15 possible routes. A plane flying straight from A to B only carries A–B passengers. A plane into a hub carries passengers bound for every other city that connects there, so it fills up on routes that could never support a nonstop. After deregulation, US carriers built hubs for exactly this reason. Connections cost something too: fewer people choose a one-stop trip, and they pay less for it.</p></details>
     <details><summary>Point to point</summary><p>Southwest Airlines grew by flying point to point between busy pairs, avoiding the cost and fragility of hub banks. Both work; which one wins depends on how demand is spread. In the network mission, the expert builds the network that earns the most, and often parks a plane rather than fly a route that loses money.</p></details>
   </div>
+  <div class="card"><h2>When the schedule breaks</h2>
+    <details open><summary>Why one storm spreads</summary><p>A plane flies many legs a day, and so does its crew. If the morning flight doesn't go, the plane isn't there for the noon flight, and the crew isn't there for the evening one. Airlines call the big days "irregular operations". Controllers usually repair the plan in order: aircraft first, then crews, then passengers. Researchers point out that solving them one at a time gives plans that work but are far from the best.</p></details>
+    <details><summary>The moves they have</summary><p>Delay a flight, cancel it, swap planes or crews, call in a reserve, or fly a crew somewhere as passengers, which is called deadheading. The spare crew button in the storm day is a deadhead.</p></details>
+    <details><summary>Crews run out of day</summary><p>In the US, the longest a two-pilot airline crew may be on duty depends on when they start and how many flights they have: 9 hours for a start just after midnight, up to 14 for one or two flights starting between 7 am and noon, and less as the flights add up. Waiting for a storm to pass uses up those hours as surely as flying does.</p></details>
+    <details><summary>JetBlue, February 2007</summary><p>An ice storm at New York's JFK was expected to turn to rain. JetBlue kept loading planes and sending them out to wait. Only 17 of its 156 departures that day left, and some people sat for up to six hours before getting back to a gate. Planes and crews ended up in the wrong places, and cancellations went on until February 20. More than 130,000 customers were affected. Afterwards it built a database to track where its crews were.</p></details>
+    <details><summary>Southwest, December 2022</summary><p>During a winter storm, changes came faster than Southwest's crew schedulers could enter them. Its chief operating officer told the Senate that without current schedules, the software couldn't reassign crews. The pilots' union president said schedulers fell back on pencil and paper. On December 26 the airline cancelled about two thirds of its flights for the next three days, on purpose, to get crews and planes back into position. It flew a full schedule on December 30. In all, 16,900 flights were cancelled and more than two million people were stranded. The government set a $140 million penalty in 2023, and waived the last $11 million of it in December 2025.</p></details>
+  </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Talluri, K. &amp; van Ryzin, G. <i>The Theory and Practice of Revenue Management</i> (2004).</li>
     <li>Littlewood, K. "<a href="https://link.springer.com/content/pdf/10.1057%2Fpalgrave.rpm.5170134.pdf" target="_blank" rel="noopener">Forecasting and control of passenger bookings</a>" (1972; reprinted 2005, <i>Journal of Revenue and Pricing Management</i>).</li>
     <li>Smith, B., Leimkuhler, J. &amp; Darrow, R. "<a href="https://pubsonline.informs.org/doi/fpi/10.1287/inte.22.1.8" target="_blank" rel="noopener">Yield Management at American Airlines</a>." <i>Interfaces</i> (1992).</li>
     <li>US DOT, <a href="https://www.transportation.gov/individuals/aviation-consumer-protection/bumping-oversales" target="_blank" rel="noopener">"Bumping &amp; Oversales" consumer guide</a>; <a href="https://www.ecfr.gov/current/title-14/chapter-II/subchapter-A/part-250" target="_blank" rel="noopener">14 CFR Part 250</a>.</li>
+    <li>"<a href="https://arxiv.org/html/2510.26831v1" target="_blank" rel="noopener">Disruption Management in Airline Operations</a>" (arXiv, 2025).</li>
+    <li>FAA limits on duty time: <a href="https://www.law.cornell.edu/cfr/text/14/appendix-Table_B_to_part_117" target="_blank" rel="noopener">14 CFR Part 117, Table B</a>.</li>
+    <li>Harvard Business School Working Knowledge, <a href="https://www.library.hbs.edu/working-knowledge/jetblues-valentines-day-crisis" target="_blank" rel="noopener">JetBlue's Valentine's Day Crisis</a>.</li>
+    <li>US Senate Commerce Committee (February 9, 2023), testimony of <a href="https://www.commerce.senate.gov/services/files/AA8C8107-7E17-43BB-80EA-42D8AA9C4E60" target="_blank" rel="noopener">Andrew Watterson</a>, Southwest Airlines, and <a href="https://www.commerce.senate.gov/services/files/B8D729EC-5F96-4E8D-A902-F43DA29F2E08" target="_blank" rel="noopener">Casey Murray</a>, Southwest Airlines Pilots Association.</li>
+    <li>US DOT, <a href="https://www.transportation.gov/briefing-room/dot-penalizes-southwest-airlines-140-million-2022-holiday-meltdown" target="_blank" rel="noopener">DOT penalizes Southwest Airlines $140 million</a>; CBS News, <a href="https://www.cbsnews.com/amp/news/southwest-airlines-2022-winter-storm-cancellations-fine-waved" target="_blank" rel="noopener">part of the fine waived</a>.</li>
   </ul></div>
 </section>
 
@@ -189,7 +204,7 @@ canvas.map{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. Fare buckets: 120 seats; fares $99, $189 and $429; each class's demand is normal around its forecast; cheaper classes book first; booking limits come from your protection levels; scored on average revenue over 400 simulated days (the same days for you and the expert). Overbooking: 150 seats; every ticket you authorise sells; each passenger shows independently at the route's rate, which itself varies a little day to day; three quarters of bumps are volunteers paid $450; involuntary bumps cost the DOT maximum (400% of the fare, capped at $2,150) plus $900 of goodwill and rebooking; scored on profit added over never overbooking, averaged over 600 days. Network: 6 cities; daily demand between each pair grows with both populations and shrinks with distance; up to 7 aircraft, each flying one route with 300 seats each way a day; a route costs $9,000 a day plus $22 per km; passengers without a nonstop can connect where both legs are flown, but only 65% of them will, at 90% of the fare; locals get seats first, then the most valuable connections. Scored on daily profit.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. Fare buckets: 120 seats; fares $99, $189 and $429; each class's demand is normal around its forecast; cheaper classes book first; booking limits come from your protection levels; scored on average revenue over 400 simulated days (the same days for you and the expert). Overbooking: 150 seats; every ticket you authorise sells; each passenger shows independently at the route's rate, which itself varies a little day to day; three quarters of bumps are volunteers paid $450; involuntary bumps cost the DOT maximum (400% of the fare, capped at $2,150) plus $900 of goodwill and rebooking; scored on profit added over never overbooking, averaged over 600 days. Network: 6 cities; daily demand between each pair grows with both populations and shrinks with distance; up to 7 aircraft, each flying one route with 300 seats each way a day; a route costs $9,000 a day plus $22 per km; passengers without a nonstop can connect where both legs are flown, but only 65% of them will, at 90% of the fare; locals get seats first, then the most valuable connections. Scored on daily profit. Storm day: an invented airline of six planes and 54 flights; ten turns of two hours, and every flight fits in one turn; the hub handles eight flights a turn on a clear day and between none and three for most of the storm; early crews may work 10 hours and later crews 12, round numbers inside the real US limits; the trouble points are invented and only add up waiting, nights away and planes out of place; the game picks which crew takes a flight. The expert tries its choices against the same forecast you see, playing the rest of the day out with a simple rule, so it isn't perfect. The score falls as your trouble grows compared with its trouble.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -320,11 +335,103 @@ function nwStep(g, routes) { g.chosen = [...new Set(routes)].slice(0, NW.planes)
 function nwPoints(g) { return Math.max(1, Math.round(nwEval(g, g.chosen).profit / 100 + 300)); }
 function runNW(seed, bot) { const g = nwNew(seed); nwStep(g, bot === "expert" ? nwExpert(g) : nwNaive(g)); return g; }
 
+// ---------- Mission 4: the storm day ----------
+// Ten waves, two hours apart, from 6 am. Every flight goes to or from the hub and lands before the next wave.
+// Planes and crews are where they last landed. A storm cuts how many flights the hub can handle.
+const SD = { T: 10, last: 8, hub: 2, seats: 150, norm: 8, wait: 1, waitEarly: 0.5, night: 9, nightEarly: 5, plane: 420, op: 6 };
+const SPK = [0, 1, 3, 4, 5];
+function sdNew(seed) {
+  const r = rng(seed * 59 + 23), shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const F = [], pull = SPK.map(() => 0.75 + 0.5 * r()), px = (c, w) => Math.round(clamp((70 + 38 * pull[SPK.indexOf(c)] + (w <= 1 || (w >= 5 && w <= 7) ? 14 : 0) + 34 * (r() - 0.5)), 45, 148));
+  let at = shuf(SPK).slice(0, 3); const start = at.slice();
+  let prev = at.slice();
+  for (let w = 0; w <= SD.last; w++) {   // three flights come in from where the planes are, three go out
+    for (const c of prev) F.push({ w, a: c, b: SD.hub, n: px(c, w) });
+    const rest = shuf(SPK.filter(c => !prev.includes(c))), out = rest.concat(shuf(prev)).slice(0, 3);
+    for (const c of out) F.push({ w, a: SD.hub, b: c, n: px(c, w) }); prev = out;
+  }
+  F.forEach((f, i) => { f.id = i; f.st = 0; f.held = 0; });   // st: 0 waiting, 1 flown, 2 cancelled
+  const s = 2 + Math.floor(r() * 3), len = 3 + Math.floor(r() * 2), cap = Array(SD.T).fill(SD.norm);
+  for (let i = 0; i < len; i++) cap[s + i] = i === 0 ? 3 : i === len - 1 ? 2 + Math.floor(r() * 2) : Math.floor(r() * 3); if (s + len < SD.T) cap[s + len] = 5;
+  // forecasts: exact for now, close for the next wave, looser beyond
+  const fc = []; for (let t = 0; t < SD.T; t++) { const e = t < s ? Math.round((r() - 0.5) * Math.min(3, 1 + 0.5 * (s - t))) : 0, e2 = t < s + len ? Math.round((r() - 0.5) * 2.4) : 0; fc.push(cap.map((c, w) => { if (w <= t) return c; if (w === t + 1) return clamp(c + (c < SD.norm ? Math.round((r() - 0.5) * 2) : 0), 0, SD.norm); const S = s + (s > t + 1 ? e : 0), L = Math.max(2, len + e2); return w < S ? SD.norm : w < S + L ? 2 : w === S + L ? 5 : SD.norm; })); }
+  const crews = []; for (let i = 0; i < 4; i++) crews.push({ c: SD.hub, s: 0, e: 5 }); start.forEach(c => crews.push({ c, s: 0, e: 5 })); for (let i = 0; i < 7; i++) crews.push({ c: SD.hub, s: 4, e: 10 });
+  const planes = Array(6).fill(0); planes[SD.hub] = 3; start.forEach(c => planes[c]++);
+  const need = Array(6).fill(0); need[SD.hub] = 3; prev.forEach(c => need[c]++);
+  const fix = { t: 1 + Math.floor(r() * 6), done: false, back: null };
+  return { seed, t: 0, F, cap, fc, crews, planes, need, storm: { s, len }, fix, pool: {}, cost: 0, parts: { wait: 0, night: 0, morn: 0, op: 0 }, hist: [], over: false, log: [] };
+}
+const sdClone = g => ({ ...g, F: g.F.map(f => ({ ...f })), crews: g.crews.map(c => ({ ...c })), planes: g.planes.slice(), pool: Object.fromEntries(Object.entries(g.pool).map(([k, v]) => [k, v.map(x => ({ ...x }))])), parts: { ...g.parts }, hist: [], log: [], fix: { ...g.fix }, sim: true });
+const legal = (c, t) => t >= c.s && t < c.e;   // early starts get a shorter day
+const rk = f => f.a + ">" + f.b;
+const poolN = (g, f) => (g.pool[rk(f)] || []).reduce((a, x) => a + x.n, 0);
+const sdPay = (g, k, x) => { g.cost += x; g.parts[k] += x; };
+function sdCancel(g, f) { if (f.st) return; f.st = 2; const early = f.w - g.t >= 2; f.early = early; f.cxAt = g.t; (g.pool[rk(f)] = g.pool[rk(f)] || []).push({ n: f.n, early }); }
+function pickCrew(g, city, out) { let b = -1; g.crews.forEach((c, i) => { if (c.c !== city || !legal(c, g.t)) return; const left = c.e - g.t; if (b < 0) { b = i; return; } const lb = g.crews[b].e - g.t; if (out ? left > lb : left < lb) b = i; }); return b; }
+// action: {go: flight ids to fly now, dh: ids (among go) that also carry a spare crew, cx: ids to cancel}
+function sdStep(g, a, caps) {
+  const t = g.t, cap = (caps || g.cap)[t], stuck = g.sim ? 0 : g.planes.reduce((s, n, c) => s + (n && !g.crews.some(k => k.c === c && legal(k, t)) ? n : 0), 0); let used = 0, flown = 0, moved = 0; const pl = g.planes.slice(), arr = [];
+  for (const id of a.cx || []) if (g.F[id]) sdCancel(g, g.F[id]);
+  for (const id of a.go || []) {
+    const f = g.F[id]; if (!f || f.st || f.w > t || used >= cap || pl[f.a] < 1) continue; const ci = pickCrew(g, f.a, f.a === SD.hub); if (ci < 0) continue;
+    pl[f.a]--; g.planes[f.a]--; used++; flown++; const cr = g.crews[ci]; cr.c = -1; arr.push([f.b, cr]); f.st = 1; f.at = t;
+    if ((a.dh || []).includes(id)) { const d = pickCrew(g, f.a, true); if (d >= 0) { const x = g.crews[d]; x.c = -1; arr.push([f.b, x, true]); f.dh = true; } }
+    let room = SD.seats - f.n; const P = g.pool[rk(f)]; if (P) while (room > 0 && P.length) { const k = Math.min(room, P[0].n); P[0].n -= k; room -= k; moved += k; if (!P[0].n) P.shift(); }
+    sdPay(g, "op", SD.op);
+  }
+  for (const [c, cr, dead] of arr) { cr.c = c; if (!dead) g.planes[c]++; }
+  if (g.fix.back === t) { g.planes[SD.hub]++; g.fix.back = null; }
+  if (!g.sim && !g.fix.done && t >= g.fix.t && g.planes[SD.hub] > 0) { g.fix.done = true; g.planes[SD.hub]--; g.fix.back = t + 2; g.fix.at = t + 1; }
+  let w = 0; for (const f of g.F) if (!f.st && f.w <= t) { f.held++; w += f.n * SD.wait * (1 + 0.25 * Math.min(4, f.held - 1)); } for (const k in g.pool) for (const x of g.pool[k]) w += x.n * (x.early ? SD.waitEarly : SD.wait);
+  sdPay(g, "wait", w); if (!g.sim) g.hist.push({ t, cap, flown, stuck, cx: (a.cx || []).length, wait: Math.round(w), waiting: g.F.filter(f => !f.st && f.w <= t).reduce((s, f) => s + f.n, 0) + Object.values(g.pool).flat().reduce((s, x) => s + x.n, 0), moved });
+  g.t++; if (g.t >= SD.T) sdEnd(g);
+  return g;
+}
+function sdEnd(g) {
+  g.over = true; for (const f of g.F) if (!f.st) { f.st = 3; (g.pool[rk(f)] = g.pool[rk(f)] || []).push({ n: f.n, early: false }); }
+  let n = 0, left = 0; for (const k in g.pool) for (const x of g.pool[k]) { n += x.n * (x.early ? SD.nightEarly : SD.night); left += x.n; } sdPay(g, "night", n); g.stranded = left;
+  if (g.fix.back != null) { g.planes[SD.hub]++; g.fix.back = null; }
+  g.missP = g.need.reduce((s, x, c) => s + Math.max(0, x - g.planes[c]), 0);
+  sdPay(g, "morn", g.missP * SD.plane);
+}
+// a quick rule for playing out the rest of the day, used inside the expert's look-ahead
+function sdRule(g, caps, o) {
+  const t = g.t, cap = caps[t], P = g.F.filter(f => !f.st && f.w <= t), left = SD.T - t, pl = g.planes, end = t >= SD.T - 3;
+  const val = f => { let v = f.n * (1 + 0.3 * f.held) + Math.min(SD.seats - f.n, poolN(g, f)); const nb = pl[f.b], na = pl[f.a]; if (f.a !== SD.hub) v += 40 * (na - 1); else v += nb === 0 ? 30 : -40 * nb; if (end) v += (g.need[f.b] > nb ? 200 : 0) - (g.need[f.a] >= na ? 200 : 0); const cr = g.crews.filter(c => c.c === f.a && c.e - 1 === t).length; if (f.a !== SD.hub && cr) v += 60; return v; };
+  const go = [], cnt = pl.slice(), cr = pl.map((_, c) => g.crews.filter(k => k.c === c && legal(k, t)).length); for (const f of P.slice().sort((x, y) => val(y) - val(x))) if (go.length < cap && cnt[f.a] > 0 && cr[f.a] > 0) { cnt[f.a]--; cr[f.a]--; go.push(f.id); }
+  const dh = []; for (const id of go) { const f = g.F[id]; if (f.a === SD.hub && cr[SD.hub] > 0 && pl[f.b] > 0 && !g.crews.some(k => k.c === f.b && legal(k, t + 1))) { dh.push(id); cr[SD.hub]--; } }
+  const cx = P.filter(f => !go.includes(f.id) && f.held >= o.hold).map(f => f.id);
+  return { go, dh, cx };
+}
+function sdRoll(g, caps, first, o) { const s = sdClone(g); s.cap = caps; sdStep(s, first, caps); while (!s.over) sdStep(s, sdRule(s, caps, o), caps); return s.cost; }
+const SD_O = [{ hold: 1 }, { hold: 2 }, { hold: 0 }];
+function sdExpert(g) {   // tries every sensible set of flights for this wave, plays the rest of the day out on the forecast, then looks for cancellations that help
+  const caps = g.fc[g.t], t = g.t, P = g.F.filter(f => !f.st && f.w <= t), cap = caps[t], best = { v: 1e9 };
+  const tryA = (a, os) => { for (const o of os || SD_O) { const v = sdRoll(g, caps, a, o); if (v < best.v - 1e-6) { best.v = v; best.a = a; best.o = o; } } };
+  for (const o of SD_O) { const a = sdRule(g, caps, o); tryA(a); tryA({ ...a, cx: [] }); }
+  const fits = L => { const c = g.planes.slice(), k = c.map((_, x) => g.crews.filter(q => q.c === x && legal(q, t)).length); for (const f of L) { if (--c[f.a] < 0 || --k[f.a] < 0) return false; } return true; };
+  const dhOf = go => { const used = go.filter(i => g.F[i].a === SD.hub).length; let sp = g.crews.filter(k => k.c === SD.hub && legal(k, t)).length - used; return go.filter(i => { const f = g.F[i]; if (f.a !== SD.hub || sp <= 0 || !g.planes[f.b] || g.crews.some(k => k.c === f.b && legal(k, t + 1))) return false; sp--; return true; }); };
+  // local search over which flights go
+  let go = best.a.go.slice(), better = true, n = 0; while (better && n++ < 6) { better = false; const v0 = best.v, base = best.a;
+    const cand = []; for (const f of P) if (!base.go.includes(f.id)) { cand.push(base.go.concat(f.id)); for (const x of base.go) cand.push(base.go.filter(y => y !== x).concat(f.id)); } for (const x of base.go) cand.push(base.go.filter(y => y !== x));
+    for (const L of cand) if (L.length <= cap && fits(L.map(i => g.F[i]))) tryA({ go: L, dh: dhOf(L), cx: base.cx.filter(i => !L.includes(i)) }, [best.o]); better = best.v < v0 - 1e-6; }
+  // cancellations now, singly and in out-and-back pairs, up to four waves ahead
+  better = true; n = 0; while (better && n++ < 8) { better = false; const base = best.a, v0 = best.v, L = g.F.filter(f => !f.st && f.w <= t + 4 && !base.go.includes(f.id) && !base.cx.includes(f.id)), C = L.map(f => [f.id]);
+    for (const f of L) if (f.a === SD.hub) { const b = L.find(x => x.a === f.b && x.w > f.w - 1 && x.w <= f.w + 2); if (b) C.push([f.id, b.id]); }
+    for (const c of C) tryA({ ...base, cx: base.cx.concat(c) }, [best.o]); for (const x of base.cx) tryA({ ...base, cx: base.cx.filter(y => y !== x) }, [best.o]); better = best.v < v0 - 1e-6; }
+  return best.a;
+}
+// the naive controller never cancels: whatever has waited longest goes first
+const sdNaive = g => { const c = g.planes.slice(), k = c.map((_, x) => g.crews.filter(q => q.c === x && legal(q, g.t)).length), go = []; for (const f of g.F.filter(f => !f.st && f.w <= g.t)) if (go.length < g.cap[g.t] && c[f.a] > 0 && k[f.a] > 0) { c[f.a]--; k[f.a]--; go.push(f.id); } return { go, dh: [], cx: [] }; };
+const sdRuns = {};
+function runSD(seed, bot) { const key = seed + bot; if (sdRuns[key]) return sdRuns[key]; const g = sdNew(seed); while (!g.over) sdStep(g, (bot === "expert" ? sdExpert : sdNaive)(g)); return sdRuns[key] = g; }
+const sdScore = (g, x) => Math.round(1000 * Math.exp(-1.1 * (g.cost / x.cost - 1)));   // half as much trouble again as the expert scores about 575
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "loadfactor.v1";
+const BUILD = "ARCD-20261227-2330Z", STAMP = "2026-12-27T23:30:12Z", KEY = "loadfactor.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -359,9 +466,10 @@ const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Questions at the clas
 const MIS = {
   fb: { icon: "🎟️", name: "Fare buckets", tag: "Six flights. How many seats do you hold back for late, high fares?" },
   ob: { icon: "🧳", name: "Overbooking", tag: "Some won't show. How many tickets do you sell?" },
-  nw: { icon: "🗺️", name: "The network", tag: "Seven planes, six cities, fifteen possible routes." }
+  nw: { icon: "🗺️", name: "The network", tag: "Seven planes, six cities, fifteen possible routes." },
+  sd: { icon: "🌩️", name: "The storm day", tag: "You can't fly everything. Decide what goes, what waits, and who hears about it early." }
 };
-const ORDER = ["fb", "ob", "nw"];
+const ORDER = ["fb", "ob", "nw", "sd"];
 
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
@@ -370,7 +478,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "nw" ? "network plan" : "flight " + Math.min(6, G.t + 1) + " of 6"} · ${ADV[c.adv][0].toLowerCase()}` : "seats · fares · networks"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "nw" ? "network plan" : c.m === "sd" ? wvT(Math.min(SD.T - 1, G.t)) : "flight " + Math.min(6, G.t + 1) + " of 6"} · ${ADV[c.adv][0].toLowerCase()}` : "seats · fares · networks"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -388,16 +496,17 @@ let G = null, SEL = null;
 function build(c) {
   if (c.m === "fb") { const g = fbNew(c.seed); for (const a of c.actions) fbStep(g, a); return g; }
   if (c.m === "ob") { const g = obNew(c.seed); for (const a of c.actions) obStep(g, a); return g; }
+  if (c.m === "sd") { const g = sdNew(c.seed); for (const a of c.actions) sdStep(g, a); return g; }
   const g = nwNew(c.seed); for (const a of c.actions) nwStep(g, a); return g;
 }
 function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; SEL = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ fb: playFB, ob: playOB, nw: playNW })[store.cur.m]();
+  ({ fb: playFB, ob: playOB, nw: playNW, sd: playSD })[store.cur.m]();
   hdr();
 }
-function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "fb") fbStep(G, a); else if (m === "ob") obStep(G, a); else nwStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "fb") fbStep(G, a); else if (m === "ob") obStep(G, a); else if (m === "sd") sdStep(G, a); else nwStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
 function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
 function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
@@ -465,11 +574,62 @@ function playNW() {
       ${tiles([["Routes flown", `${SEL.length} of ${NW.planes}`], ["Daily profit", usd(E.profit)], ["Load factor", pct(E.loadFactor)], ["Passengers connecting", Math.round(conn * 2) + "/day"]])}
       <div class="routes">${g.pairs.map((p, k) => `<button type="button" class="route${store.cur.adv === "coach" && ex.includes(k) ? " coach" : ""}" data-k="${k}" aria-pressed="${SEL.includes(k)}"><b>${CITY[p.i]}–${CITY[p.j]}</b>${p.dem} pax · ${p.km} km · $${p.fare}</button>`).join("")}</div>
       <div style="height:10px"></div><button class="big" id="go" ${SEL.length ? "" : "disabled"}>Publish the schedule</button>
-      ${advHTML(`The outlined routes are the expert's network, earning ${usd(nwEval(g, ex).profit)} a day with ${ex.length} aircraft. It built it one route at a time, adding whatever raised profit most, then tried swapping each route for every other until nothing improved.`, nudge)}</div>${quitHTML()}`;
+      ${advHTML(`The outlined routes are the expert's network, earning ${usd(nwEval(g, ex).profit)} a day with ${ex.length} aircraft. It compared every possible network of up to seven routes and kept the one that earned the most.`, nudge)}</div>${quitHTML()}`;
   drawNet($("mp"), g, SEL);
   document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k, i = SEL.indexOf(k); if (i >= 0) SEL.splice(i, 1); else if (SEL.length < NW.planes) SEL.push(k); playNW(); });
   $("go").onclick = () => { const a = SEL.slice(); SEL = null; act(a); };
   wireQuit();
+}
+
+// ===== The storm day =====
+const wvT = w => { const h = (6 + 2 * w) % 24; return (h % 12 || 12) + (h < 12 ? " am" : " pm"); };
+const legN = f => `${CITY[f.a]} to ${CITY[f.b]}`;
+const sdFeas = (g, S) => { const c = g.planes.slice(), k = c.map((_, x) => g.crews.filter(q => q.c === x && legal(q, g.t)).length); let n = 0; for (const id in S.st) if (S.st[id] === "go") { const f = g.F[id]; c[f.a]--; k[f.a]--; n++; if (S.dh.includes(+id)) k[f.a]--; } return { c, k, n }; };
+function sdAct(S) { return { go: Object.keys(S.st).filter(i => S.st[i] === "go").map(Number), dh: S.dh.filter(i => S.st[i] === "go"), cx: Object.keys(S.st).filter(i => S.st[i] === "cx").map(Number).concat(S.fx) }; }
+function sdSet(g, a) { const S = { t: g.t, seed: g.seed, st: {}, dh: a.dh.slice(), fx: [], open: SEL && SEL.open }; for (const f of g.F) if (!f.st && f.w <= g.t) S.st[f.id] = a.go.includes(f.id) ? "go" : a.cx.includes(f.id) ? "cx" : "hold"; S.fx = a.cx.filter(i => g.F[i].w > g.t); return S; }
+function playSD() {
+  const g = G, t = g.t, cap = g.cap[t], fc = g.fc[t], l = g.hist[g.hist.length - 1]; if (!SEL || SEL.t !== t || SEL.seed !== g.seed || !SEL.st) SEL = sdSet(g, sdNaive(g));
+  const S = SEL, now = g.F.filter(f => !f.st && f.w <= t), Z = sdFeas(g, S), ex = store.cur.adv === "coach" ? sdExpert(g) : null, names = L => L.map(i => legN(g.F[i])).join("; ");
+  const bad = fc.findIndex((c, w) => w >= t && c < 5), news = [];
+  if (t === 0) news.push("The schedule is full: six planes, six flights every two hours, and nothing to spare.");
+  if (bad > t) news.push(`Forecasters expect the storm to reach ${CITY[SD.hub]} around ${wvT(bad)}.`); else if (cap < 5) news.push(`The storm is over ${CITY[SD.hub]}. It can handle ${cap} ${cap === 1 ? "flight" : "flights"} now.`); else if (t > g.storm.s && cap < SD.norm) news.push("The storm is clearing.");
+  if (g.fix.at === t) news.push(`One plane at ${CITY[SD.hub]} needs a mechanic. It'll be back at ${wvT(g.fix.back + 1)}.`);
+  const board = CITY.map((c, i) => { const cr = g.crews.filter(k => k.c === i && legal(k, t)); return `<tr><td>${c}${i === SD.hub ? " (hub)" : ""}</td><td>${g.planes[i] || "–"}</td><td>${cr.length ? (cr.every(k => k.e === cr[0].e) || cr.length < 3 ? `${cr.length} <span class="sub">(${[...new Set(cr.map(k => (k.e - t) * 2 + "h"))].join(", ")})</span>` : cr.length + ` <span class="sub">(${[...new Set(cr.map(k => (k.e - t) * 2 + "h"))].join(", ")})</span>`) : g.planes[i] ? '<span class="no">none</span>' : "–"}</td><td>${g.need[i] || "–"}</td></tr>`; }).join("");
+  const row = f => { const st = S.st[f.id], can = st === "go" || (Z.n < cap && Z.c[f.a] > 0 && Z.k[f.a] > 0), why = !cap ? "the storm has closed the hub" : Z.n >= cap ? "the hub is full" : Z.c[f.a] <= 0 ? `no plane free in ${CITY[f.a]}` : Z.k[f.a] <= 0 ? `no legal crew free in ${CITY[f.a]}` : "", re = poolN(g, f), spare = f.a === SD.hub && st === "go";
+    return `<div class="flt"><div><b>${legN(f)}</b> <span class="sub">${f.n} people${re ? `, ${Math.min(re, SD.seats - f.n)} rebooked` : ""}${f.held ? `, ${f.held * 2} hours late` : ""}${!can && why ? `. Can't fly: ${why}` : ""}</span></div><div class="chips" style="margin-top:6px">${[["go", "Fly"], ["hold", "Hold"], ["cx", "Cancel"]].map(([k, n]) => `<button type="button" class="chip" data-f="${f.id}" data-s="${k}" aria-pressed="${st === k}" ${k === "go" && !can ? "disabled" : ""}>${n}</button>`).join("")}${spare ? `<button type="button" class="chip" data-dh="${f.id}" aria-pressed="${S.dh.includes(f.id)}" ${S.dh.includes(f.id) || Z.k[f.a] > 0 ? "" : "disabled"}>+ spare crew</button>` : ""}</div></div>`; };
+  const later = []; for (let w = t + 1; w <= SD.last; w++) { const L = g.F.filter(f => !f.st && f.w === w); if (L.length) later.push(`<div class="ctl"><span class="lbl">${wvT(w)} <span class="sub">${L.length} flights${w - t >= 2 ? "" : ", too soon to count as early notice"}. The hub may handle ${fc[w]}.</span></span><div class="chips" style="margin-top:6px">${L.map(f => `<button type="button" class="chip" data-x="${f.id}" aria-pressed="${S.fx.includes(f.id)}">${f.a === SD.hub ? "to " + CITY[f.b] : "from " + CITY[f.a]}<span class="mini">${f.n} people${S.fx.includes(f.id) ? " · cancel" : ""}</span></button>`).join("")}</div></div>`); }
+  $("playBody").innerHTML = `<div class="card"><span class="act">Operations control</span><h2>${wvT(t)}</h2>${pace(t, SD.T, `Turn ${t + 1} of ${SD.T}`, `trouble so far ${Math.round(g.cost).toLocaleString()}`)}
+      ${t === 0 ? `<p>You run the control room for a six-plane airline. Every flight goes to or from ${CITY[SD.hub]} and lands before the next turn, two hours later. A storm is coming, and you can't fly everything.</p><ul class="learnl"><li>A flight needs a <b>plane</b> and a <b>crew</b> in the right city. Crews may only work so many hours, and the clock runs even while they wait.</li><li>Trouble adds up: 1 for each person kept waiting two hours, rising with each delay; ${SD.night} for each one stuck overnight, or ${SD.nightEarly} if they were told four hours ahead; ${SD.plane} for each plane in the wrong city tonight.</li><li>People on cancelled flights move to later flights with empty seats.</li></ul>` : ""}
+      ${news.map(x => note(x, "warn")).join("")}${l ? note(`Last turn ${l.flown} of a possible ${l.cap} flew. ${l.waiting.toLocaleString()} people are waiting.`) : ""}</div>
+    <div class="card"><h2>What ${CITY[SD.hub]} can handle</h2><div class="cap" role="img" aria-label="Forecast flights the hub can handle each turn: ${fc.slice(t).map((c, i) => wvT(t + i) + " " + c).join(", ")}">${fc.map((c, w) => w < t ? "" : `<div><i class="${w === t ? "now" : c < 5 ? "low" : ""}" style="height:${6 + c * 7}px"></i><b>${c}</b><span>${wvT(w).replace(" ", "")}</span></div>`).join("")}</div><p class="sub" style="margin-bottom:0">Flights in or out per turn. Now is certain. Later turns are a forecast that sharpens as you go. The schedule has six a turn.</p></div>
+    <div class="card"><h2>Who is where</h2><table><tr><th>City</th><th>Planes</th><th>Crews (time left)</th><th>Planes needed tonight</th></tr>${board}</table></div>
+    <div class="card"><h2>Flights for ${wvT(t)}</h2><p class="sub" style="margin-top:0" aria-live="polite">Flying <b>${Z.n}</b>. The hub can handle <b>${cap}</b>.</p>${now.length ? now.map(row).join("") : '<p class="sub">Nothing is waiting to leave.</p>'}</div>
+    ${later.length ? `<div class="card"><details id="sdL" ${S.open || t === 0 ? "open" : ""}><summary>Cancel later flights now${S.fx.length ? ` (${S.fx.length} chosen)` : ""}</summary><p class="sub">Tap a flight to cancel it. Told four hours ahead, people can stay home or make other plans.</p>${later.join("")}</details></div>` : ""}
+    <div class="card"><button class="big" id="go">Run ${wvT(t)}</button>${advHTML(ex ? `The expert would fly <b>${ex.go.length ? names(ex.go) : "nothing"}</b>${ex.dh.length ? `, with a spare crew on ${names(ex.dh)}` : ""}${ex.cx.length ? `, and cancel <b>${names(ex.cx)}</b> now` : ", and cancel nothing"}. It plays the rest of the day out on the forecast for each choice and keeps the one that leaves the least trouble.<div style="margin-top:8px"><button class="ghost" id="sdUse">Set it up that way</button></div>` : null, sdNudge(g, S))}</div>${quitHTML()}`;
+  const again = () => { const y = window.scrollY; playSD(); window.scrollTo(0, y); }, all = (q, f) => document.querySelectorAll(q).forEach(b => b.onclick = () => { f(b); again(); });
+  all("[data-f]", b => { S.st[b.dataset.f] = b.dataset.s; if (b.dataset.s !== "go") S.dh = S.dh.filter(i => i !== +b.dataset.f); }); all("[data-dh]", b => { const i = +b.dataset.dh; S.dh = S.dh.includes(i) ? S.dh.filter(x => x !== i) : S.dh.concat(i); }); all("[data-x]", b => { const i = +b.dataset.x; S.open = true; S.fx = S.fx.includes(i) ? S.fx.filter(x => x !== i) : S.fx.concat(i); });
+  if ($("sdL")) $("sdL").addEventListener("toggle", () => { S.open = $("sdL").open; }); if ($("sdUse")) $("sdUse").onclick = () => { SEL = sdSet(g, ex); again(); };
+  $("go").onclick = () => { const a = sdAct(S); SEL = { open: S.open }; act(a); }; wireQuit();
+}
+function sdNudge(g, S) {
+  const t = g.t, fc = g.fc[t], cxd = g.F.some(f => f.st === 2) || S.fx.length; let over = 0; for (let w = t + 1; w < Math.min(SD.T, t + 5); w++) over += Math.max(0, g.F.filter(f => !f.st && f.w === w && !S.fx.includes(f.id)).length - fc[w]);
+  const c = g.planes.findIndex((n, i) => n && !g.crews.some(k => k.c === i && legal(k, t))); if (c >= 0) return c === SD.hub ? "There's a plane at the hub with nobody left who can legally fly it." : `The plane in ${CITY[c]} has nobody who can legally fly it. A flight from ${CITY[SD.hub]} can carry a spare crew.`;
+  if (over >= 4 && !cxd) return `Over the next few turns there are about ${over} more flights than the hub can handle. They won't all go. Who should hear that now, and who in four hours?`;
+  const D = CITY.map((_, i) => i === SD.hub ? 0 : S.fx.reduce((s, id) => s + (g.F[id].a === i ? 1 : g.F[id].b === i ? -1 : 0), 0)), k = D.findIndex(x => x <= -2 || x >= 2); if (k >= 0) return D[k] > 0 ? `You're cancelling more flights out of ${CITY[k]} than in. Planes will pile up there.` : `You're cancelling more flights into ${CITY[k]} than out. There may be no plane there to fly the rest.`;
+  if (t >= 6) { const m = g.need.findIndex((n, i) => i !== SD.hub && n > g.planes[i]); if (m >= 0) return `Tomorrow's first flight from ${CITY[m]} needs a plane there tonight.`; }
+  return null;
+}
+function debSD(g) {
+  const X = runSD(g.seed, "expert"), can = g.F.filter(f => f.st >= 2), early = can.filter(f => f.early).length, stuck = sum(g.hist.map(h => h.stuck)), xs = sum(X.hist.map(h => h.stuck));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Trouble by the end of the day", v: g.cost / X.cost, good: 1.12, ok: 1.5, hi: false, show: `${Math.round(g.cost).toLocaleString()} (expert ${Math.round(X.cost).toLocaleString()})`, dir: "Lower is better.", why: `Yours: ${Math.round(g.parts.wait).toLocaleString()} from waiting, ${Math.round(g.parts.night).toLocaleString()} from nights away, ${g.parts.morn.toLocaleString()} from planes out of place.` },
+    { name: "Unflown flights cancelled with four hours' notice", v: can.length ? early / can.length : null, good: 0.75, ok: 0.45, hi: true, show: can.length ? `${early} of ${can.length} (expert ${X.F.filter(f => f.early).length} of ${X.F.filter(f => f.st >= 2).length})` : "none cancelled", dir: "Most of them.", why: "The storm decides how many won't fly. You decide when people find out." },
+    { name: "People stuck overnight", v: g.stranded, good: Math.max(250, X.stranded * 1.15), ok: Math.max(500, X.stranded * 1.6), hi: false, show: `${g.stranded.toLocaleString()} (expert ${X.stranded.toLocaleString()})`, dir: "Low.", why: "Including those told in time to change their plans." },
+    { name: "Turns a plane sat with no legal crew", v: stuck, good: 1, ok: 3, hi: false, show: `${stuck} (expert ${xs})`, dir: "Low.", why: "A plane without a crew is as grounded as one in the storm." },
+    { name: "Planes in the wrong city tonight", v: g.missP, good: 0, ok: 1, hi: false, show: g.missP, dir: "Ideally none.", why: "Each one is a cancelled first flight tomorrow, before anyone has had coffee." }]);
+  $("dRevealH").textContent = "Turn by turn";
+  $("dReveal").innerHTML = `<table><tr><th>Time</th><th>Hub could handle</th><th>You flew</th><th>Expert flew</th><th>Waiting: you</th><th>Expert</th></tr>${g.hist.map((h, i) => `<tr><td style="white-space:nowrap">${wvT(h.t)}</td><td>${h.cap}</td><td>${h.flown}</td><td>${X.hist[i].flown}</td><td>${h.waiting.toLocaleString()}</td><td>${X.hist[i].waiting.toLocaleString()}</td></tr>`).join("")}</table><p class="sub">The storm hit at ${wvT(g.storm.s)} and lasted ${g.storm.len * 2} hours. The expert saw the same forecast you did.</p>`;
+  $("dLesson").innerHTML = `<p>The storm took away more flights than the day had slack to win back, so some were never going to fly. The expert accepts that while the sky is still clear. It cancels early, often an outbound flight and its return together, so the plane and crew are still where the next flight needs them. Then it spends the few slots it has on the flights that carry the most people or put a plane back where it belongs.</p><p>Flying whatever has waited longest feels fair. It keeps everybody waiting for a schedule that no longer exists, and the crews run out of hours while they wait.</p><p><b>Carry this out:</b> when a plan has more in it than the day can hold, decide what won't happen now, tell the people affected, and protect whatever tomorrow depends on.</p>`;
 }
 
 // ===== finish & debrief =====
@@ -478,6 +638,7 @@ function finish() {
   let you, ex, nv;
   if (c.m === "fb") { you = fbPoints(g); ex = fbPoints(runFB(c.seed, "expert")); nv = fbPoints(runFB(c.seed, "naive")); }
   else if (c.m === "ob") { you = obPoints(g); ex = obPoints(runOB(c.seed, "expert")); nv = obPoints(runOB(c.seed, "naive")); }
+  else if (c.m === "sd") { const X = runSD(c.seed, "expert"); you = sdScore(g, X); ex = 1000; nv = sdScore(runSD(c.seed, "naive"), X); }
   else { you = nwPoints(g); ex = nwPoints(runNW(c.seed, "expert")); nv = nwPoints(runNW(c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -487,7 +648,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; SEL = null; save(); go("debrief");
 }
-const NAIVE = { fb: "first come, first served", ob: "never overbook", nw: "fly the busiest pairs" };
+const NAIVE = { fb: "first come, first served", ob: "never overbook", nw: "fly the busiest pairs", sd: "never cancel" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -499,8 +660,8 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
-    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Scored on expected value, not luck.</p>`;
-  ({ fb: debFB, ob: debOB, nw: debNW })[L.m](g);
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} ${L.m === "sd" ? "The expert had the same storm and the same forecast." : "Scored on expected value, not luck."}</p>`;
+  ({ fb: debFB, ob: debOB, nw: debNW, sd: debSD })[L.m](g);
 }
 function debFB(g) {
   const h = g.hist, empty = mean(h.map(x => x.empty)), spill = mean(h.map(x => x.spillY)), gap = mean(h.map(x => Math.abs(x.pY - x.expert[0])));
