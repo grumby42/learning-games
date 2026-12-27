@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>First Foothold</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2219Z | SHIPPED: 2026-12-27T22:19:34Z -->
+<meta name="build-id" content="ARCD-20261227-2219Z">
+<meta name="shipped-utc" content="2026-12-27T22:19:34Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -125,6 +125,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .mid td{vertical-align:middle}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.sqT{width:100%;font-size:14px}.sqT td,.sqT th{text-align:left;vertical-align:top}.sqC{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px}.sqC p{margin:2px 0 8px}.sqC .chip,.sqR .chip{min-height:44px}.sqC .chip:disabled{opacity:.45}.sqR{display:flex;gap:8px;align-items:stretch;margin-top:6px}.sqP{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;color:var(--ink);font:inherit}.sqP:disabled{opacity:.5}.sqR.on .sqP{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.sqR .chip{flex:none}
 </style>
 </head>
 <body>
@@ -134,7 +135,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <!-- ============ MISSIONS ============ -->
 <section data-tab="home">
   <div class="card">
-    <h2>Two missions about working out who did it</h2>
+    <h2>Three missions about working out who did it</h2>
     <p class="sub" style="margin:0">Question rival teams and eliminate until one answer is left, then try attribution when the clues themselves may be lies. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
@@ -211,6 +212,15 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>The points here use a rule related to the one meteorologist Glenn Brier proposed in 1950 for scoring forecasts. Its useful property is that your best strategy is to state your honest confidence. Rounding 70% up to 95% loses points over time, and so does hiding behind 50%.</p></details>
   </div>
   <div class="card">
+    <h2>Mission 3: The same hands</h2>
+    <details open><summary>The Pyramid of Pain</summary>
+      <p>In 2013 David Bianco drew a pyramid of the things defenders learn about an attacker, ordered by how much it hurts the attacker to lose them. File fingerprints are at the bottom and are trivial to change. Addresses are easy. Tools are a challenge. At the top is behavior, how they go about it, and that's tough to change (<a href="https://gblogs.cisco.com/ca/2020/08/26/the-canadian-bacon-cisco-security-and-the-pyramid-of-pain/">Cisco's summary</a>).</p>
+      <p>The three fixes in this mission sit at different heights on it.</p></details>
+    <details><summary>Notes that help, and notes that mislead</summary>
+      <p>Your notes are a head start. They tell you where to look first, and in this mission they cut the hours you need. They can also make you see your usual crew everywhere. The second mission shows one way that goes wrong. Here it's simpler: about one break-in in six is by somebody else, and old habits tell you nothing about them.</p>
+      <p class="sub">That share is invented, and so are the crews' habits.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>MITRE ATT&amp;CK, Initial Access (tactic TA0001), attack.mitre.org. ATT&amp;CK is a trademark of The MITRE Corporation, which has no part in this game.</li>
@@ -238,7 +248,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Joint investigation: 20 possibilities, 17 of them dealt evenly to four teams, 16 turns at most. Other teams are busy half the time, keep accurate notes of what they are shown and who passed, and don't work out what a team must hold from other people's questions. Solving it earns 1,000 less 45 a turn after the first; if you don't, you get up to 300 for how far your evidence had narrowed things; a wrong report earns 0. The expert sees only what you see: it samples about 100 ways the evidence could be spread and asks what is expected to narrow the answer most. It wins roughly six cases in seven. False flag: past shares are drawn per case; planting happens 35% of the time and frames a random other crew; every rate is shown on screen. Points for naming a crew at confidence p are 100 × (1 − (1 − p)²) if right and −100 × p² if wrong, less one per hour. The expert uses exact probabilities and looks three checks ahead. If the expert does badly on a seed, scores are measured against a fixed minimum (500 points in the first mission, 300 in the second), so a lucky result isn't inflated.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Joint investigation: 20 possibilities, 17 of them dealt evenly to four teams, 16 turns at most. Other teams are busy half the time, keep accurate notes of what they are shown and who passed, and don't work out what a team must hold from other people's questions. Solving it earns 1,000 less 45 a turn after the first; if you don't, you get up to 300 for how far your evidence had narrowed things; a wrong report earns 0. The expert sees only what you see: it samples about 100 ways the evidence could be spread and asks what is expected to narrow the answer most. It wins roughly six cases in seven. False flag: past shares are drawn per case; planting happens 35% of the time and frames a random other crew; every rate is shown on screen. Points for naming a crew at confidence p are 100 × (1 − (1 − p)²) if right and −100 × p² if wrong, less one per hour. The expert uses exact probabilities and looks three checks ahead. If the expert does badly on a seed, scores are measured against a fixed minimum (500 points in the first mission, 300 in the second), so a lucky result isn't inflated. The same hands: the crew has a favorite way in (chosen 48% of the time) and a favorite first system (44%), with the rest trailing off, shuffled for every seed. A shut way in or a recognized address costs them five hours. Each blocked address has a 40% chance of still being in use next time. After the first break-in, each one has a 16% chance of being somebody else. The expert keeps the same notes you do, looks three checks ahead, and never sees the real habits. This mission also has a minimum of 300 points. In my trials, spending only on lasting fixes beat spending mostly on addresses, though I chose the costs that make that so.</p>
   </div>
 </section>
 
@@ -398,17 +408,46 @@ const FL_BOTS = {
   naive: g => { const k = g.C[g.i]; if (k.seen.length < 3) return [0, k.seen.length]; const n = Array(5).fill(0); k.seen.forEach(j => n[k.say[j]]++); return [1, n.indexOf(Math.max(...n)), 95]; }
 };
 
+// ===================== 3. the same hands (sh) =====================
+// Five break-ins, probably by one crew. What you learn about their habits is the only thing that carries over.
+const SQ = { cases: 5, hours: 12, part: 40, hour: 14, wrong: 45, pay: 3, cap: 7, way: [0.85, 0.08], sys: [0.88, 0.07], pW: [0.48, 0.2, 0.12, 0.09, 0.07, 0.04], pS: [0.44, 0.2, 0.12, 0.08, 0.06, 0.04, 0.03, 0.03], other: 0.16, match: [0.72, 0.06], addr: 0.4, slow: 5, cost: { addr: 1, watch: 3, shut: 2 }, a: 0.45 };
+const sqDraw = (p, u) => { const z = p.reduce((a, b) => a + b, 0); u *= z; for (let i = 0; i < p.length; i++) { if (u < p[i]) return i; u -= p[i]; } let i = p.length - 1; while (!p[i]) i--; return i; };
+function sqNew(seed) { const r = rng(seed * 67 + 11), W = shuffle(SQ.pW.slice(), r), S = shuffle(SQ.pS.slice(), r); const g = { seed, crew: Math.floor(r() * 6), W, S, U: Array.from({ length: SQ.cases }, () => Array.from({ length: 24 }, () => r())), i: 0, t: 0, phase: "case", pay: 0, shut: [], watch: [], addr: false, hist: [], pts: 0, over: false }; sqOpen(g); return g; }
+function sqOpen(g) { const u = g.U[g.i], other = g.i > 0 && u[0] < SQ.other, w0 = sqDraw(other ? Array(6).fill(1) : g.W, u[1]), blocked = g.shut.includes(w0), w = blocked ? sqDraw((other ? Array(6).fill(1) : g.W).map((x, j) => g.shut.includes(j) ? 0 : x), u[2]) : w0, s = sqDraw(other ? Array(8).fill(1) : g.S, u[3]), slow = !other && g.addr && u[4] < SQ.addr, alarm = g.watch.includes(s);
+  g.C = { w, s, other, blocked, slow, alarm, match: g.i ? u[5] < (other ? SQ.match[1] : SQ.match[0]) : null, h: SQ.hours + (blocked ? SQ.slow : 0) + (slow ? SQ.slow : 0), hw: {}, hs: {}, n: 0 }; g.addr = false; g.phase = "case"; }
+// what the evidence says. Habits come from past cases that turned out to be the same crew.
+function sqPost(g) { const C = g.C, past = g.hist.filter(h => !h.other), base = g.i && past.length ? (C.match == null ? 1 : C.match ? 1 - SQ.other : (1 - SQ.other)) : 1; let same = 1; if (g.i) { const a = (1 - SQ.other) * (C.match ? SQ.match[0] : 1 - SQ.match[0]), b = SQ.other * (C.match ? SQ.match[1] : 1 - SQ.match[1]); same = a / (a + b); } if (C.blocked || C.slow) same = C.slow ? 1 : same;
+  const mk = (n, key, hits, rate, none) => { const c = Array(n).fill(SQ.a); past.forEach(h => c[h[key]]++); let z = c.reduce((a, b) => a + b, 0), P = c.map(x => same * x / z + (1 - same) / n); P = P.map((x, i) => none.includes(i) ? 0 : x); for (const j in hits) P = P.map((x, i) => x * (hits[j] ? (i === +j ? rate[0] : rate[1]) : (i === +j ? 1 - rate[0] : 1 - rate[1]))); z = P.reduce((a, b) => a + b, 0); return P.map(x => x / z); };
+  const W = mk(6, "w", C.hw, SQ.way, g.shut), S = C.alarm ? Array(8).fill(0).map((_, i) => i === C.s ? 1 : 0) : mk(8, "s", C.hs, SQ.sys, g.watch); return { W, S, same }; }
+const sqVal = (P, h) => { const a = Math.max(...P.W), b = Math.max(...P.S); return SQ.part * (a + b) - SQ.wrong * (2 - a - b) + SQ.hour * h * a * b; };
+function sqStep(g, a) { if (g.over) return; const C = g.C;
+  if (g.phase === "case") { const [k, x] = a; if ((k === "w" || k === "s") && Number.isInteger(x) && C.h > 0) { const o = k === "w" ? C.hw : C.hs, n = k === "w" ? 6 : 8, rt = k === "w" ? SQ.way : SQ.sys; if (x < 0 || x >= n || x in o || k === "s" && C.alarm) return; o[x] = g.U[g.i][(k === "w" ? 6 : 12) + x] < ((k === "w" ? C.w : C.s) === x ? rt[0] : rt[1]); C.h--; C.n++; return; }
+    if (k === "file") { const [, w, s] = a; if (!(w >= 0 && w < 6 && s >= 0 && s < 8)) return; const okW = w === C.w, okS = s === C.s, got = (okW ? SQ.part : -SQ.wrong) + (okS ? SQ.part : -SQ.wrong) + (okW && okS ? SQ.hour * C.h : 0), P = sqPost(g); g.hist.push({ w: C.w, s: C.s, gw: w, gs: s, okW, okS, got, h: C.h, n: C.n, other: C.other, blocked: C.blocked, slow: C.slow, alarm: C.alarm, match: C.match, same: P.same, buy: null }); g.pts += got; g.t++; if (g.i === SQ.cases - 1) { g.over = true; return; } g.pay = Math.min(SQ.cap, g.pay + SQ.pay); g.phase = "after"; } return; }
+  const [k, x] = a; if (k === "addr" && !g.addr && g.pay >= 1) { g.addr = true; g.pay -= 1; sqLog(g, a); } if (k === "watch" && x >= 0 && x < 8 && !g.watch.includes(x) && g.pay >= SQ.cost.watch) { g.watch.push(x); g.pay -= SQ.cost.watch; sqLog(g, a); } if (k === "shut" && x >= 0 && x < 6 && !g.shut.includes(x) && g.shut.length < 4 && g.pay >= SQ.cost.shut) { g.shut.push(x); g.pay -= SQ.cost.shut; sqLog(g, a); } if (k === "next") { g.i++; sqOpen(g); } }
+const sqLog = (g, a) => { const h = g.hist[g.hist.length - 1]; (h.buy = h.buy || []).push(a.slice()); };
+const sqPoints = g => Math.max(0, Math.round(g.pts));
+const SQX = { lead: 0.15, shutAt: 0.2 };
+function sqExpert(g, X) { X = X || SQX; const C = g.C, P = sqPost(g), top = a => a.indexOf(Math.max(...a));
+  if (g.phase === "after") { const past = g.hist.filter(h => !h.other), cs = Array(8).fill(SQ.a), cw = Array(6).fill(SQ.a); past.forEach(h => { cs[h.s]++; cw[h.w]++; }); const s = top(cs.map((x, i) => g.watch.includes(i) ? 0 : x)), w = top(cw.map((x, i) => g.shut.includes(i) ? 0 : x)), zs = cs.reduce((a, b) => a + b, 0), zw = cw.reduce((a, b) => a + b, 0), left = SQ.cases - 1 - g.i; const ws = g.pay >= SQ.cost.watch && cs[s] / zs > X.lead, sh = g.pay >= SQ.cost.shut && cw[w] / zw > X.shutAt; if (X.first && sh) return ["shut", w]; if (ws) return ["watch", s]; if (sh) return ["shut", w]; if (g.pay >= 1 && !g.addr && (X.addr || left === 1 || g.pay >= 3)) return ["addr"]; if (left === 1 && g.pay >= SQ.cost.watch) return ["watch", s]; if (left === 1 && g.pay >= SQ.cost.shut) return ["shut", w]; return ["next"]; }
+  const file = ["file", top(P.W), top(P.S)], now = sqVal(P, C.h); if (C.h <= 0) return file;
+  // look two checks ahead, trying only the likeliest few places
+  const upd = (D, j, hit, rt) => { const q = D.map((x, i) => x * (hit ? (i === j ? rt[0] : rt[1]) : (i === j ? 1 - rt[0] : 1 - rt[1]))), z = q.reduce((a, b) => a + b, 0); return [q.map(x => x / z), z]; };
+  const val = (W, S, h, d, uw, us) => { let b = sqVal({ W, S }, h), act = null; if (!d || h <= 0) return [b, act]; for (const [k, D, rt, used] of [["w", W, SQ.way, uw], ["s", S, SQ.sys, us]]) { if (Math.max(...D) > 0.985) continue; const c = D.map((x, i) => [x, i]).filter(x => !used.includes(x[1])).sort((x, y) => y[0] - x[0]).slice(0, d === X.d || d === 3 ? 3 : 2); for (const [, j] of c) { let v = 0; for (const hit of [true, false]) { const [q, z] = upd(D, j, hit, rt); v += z * (k === "w" ? val(q, S, h - 1, d - 1, uw.concat(j), us) : val(W, q, h - 1, d - 1, uw, us.concat(j)))[0]; } if (v > b + 1e-9) { b = v; act = [k, j]; } } } return [b, act]; };
+  const r = val(P.W, P.S, C.h, 3, Object.keys(C.hw).map(Number), C.alarm ? [0, 1, 2, 3, 4, 5, 6, 7] : Object.keys(C.hs).map(Number)); return r[1] || file; }
+function sqNaive(g) { const C = g.C; if (g.phase === "after") return !g.addr && g.pay >= 1 ? ["addr"] : ["next"]; const wy = [0, 1, 2, 3, 4, 5].find(j => C.hw[j]), sy = C.alarm ? C.s : [0, 1, 2, 3, 4, 5, 6, 7].find(j => C.hs[j]); if (C.h > 0) { if (wy == null) { const j = [0, 1, 2, 3, 4, 5].find(j => !(j in C.hw) && !g.shut.includes(j)); if (j != null) return ["w", j]; } if (sy == null) { const j = [0, 1, 2, 3, 4, 5, 6, 7].find(j => !(j in C.hs)); if (j != null) return ["s", j]; } } return ["file", wy == null ? 0 : wy, sy == null ? 0 : sy]; }
+
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 const MKT = {
   jt: { make: jtNew, step: jtStep, points: jtPoints, bots: JT_BOTS, floor: 500 },
-  fl: { make: flNew, step: flStep, points: flPoints, bots: FL_BOTS, floor: 300 }
+  fl: { make: flNew, step: flStep, points: flPoints, bots: FL_BOTS, floor: 300 },
+  sh: { make: sqNew, step: sqStep, points: sqPoints, bots: { expert: g => sqExpert(g), naive: sqNaive }, floor: 300 }
 };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "foothold.v1";
+const BUILD = "ARCD-20261227-2219Z", STAMP = "2026-12-27T22:19:34Z", KEY = "foothold.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -449,9 +488,11 @@ const M = {
   jt: { icon: "🔎", name: "The joint investigation", tag: "Trace a breach before the other teams do.", unit: "turn",
     brief: "Someone broke into a container port. The answer has three parts: which crew did it, how they got in, and which system they took first. Four teams each hold evidence that rules out some of the possibilities. On your turn, move at most one link across the network and ask about one crew, one way in, and the system you're at. The teams answer in order, and the first one that can rule out any of the three shows you one, privately. Everyone hears who passed and who answered. File the report when you're sure: a wrong one ends your case, and so does another team filing first." },
   fl: { icon: "🎭", name: "The false flag", tag: "Name the attacker when the clues may be planted.", unit: "case",
-    brief: "Eight break-ins, five possible crews, and no way to be certain. Quick checks cost 1 hour each, but an attacker can fake them, and one who does fakes all three to frame the same crew. That happens in about a third of cases. Deep checks cost 6 hours and can't be faked, though they're still wrong 30% of the time. Name a crew and say how sure you are. Being sure and right pays most; being sure and wrong costs most." }
+    brief: "Eight break-ins, five possible crews, and no way to be certain. Quick checks cost 1 hour each, but an attacker can fake them, and one who does fakes all three to frame the same crew. That happens in about a third of cases. Deep checks cost 6 hours and can't be faked, though they're still wrong 30% of the time. Name a crew and say how sure you are. Being sure and right pays most; being sure and wrong costs most." },
+  sh: { icon: "👣", name: "The same hands", tag: "Five break-ins. Probably the same people every time.", unit: "case",
+    brief: "Somebody keeps breaking into the port. Each time, you have about twelve hours to work out how they got in and which system they took first. Every look costs an hour, and looks can be wrong. You find out the truth afterward, and you keep your notes. Between break-ins you have a few days to fix things: shut a way in, watch a system, or block the addresses they used. Crews have habits. They also get new tools, and now and then it's somebody else." }
 };
-const ORDER = ["jt", "fl"];
+const ORDER = ["jt", "fl", "sh"];
 let sel = null;
 const jtFacts = g => jtKnow(g, 0, false).K;
 const nm = c => `<b>${CARD[c]}</b>`;
@@ -589,6 +630,31 @@ const PLAY = {
     chart($("pChart"), g.hist.length ? [{ name: "Points", vals: g.hist.map(x => Math.round(s += x.got)), color: "var(--s1)" }] : [], { xlabel: "case" });
   }
 };
+// ===== the same hands: words and screens =====
+const sqN = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`, sysL = i => SYS[i].toLowerCase(), wayL = i => WAY[i] === "Infected USB drive" ? "infected USB drive" : WAY[i].toLowerCase(), sqAnd = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const sqGot = x => `${x >= 0 ? "+" : "−"}${Math.abs(Math.round(x))}`;
+const sqPlay = () => { const g = G, C = g.C, key = g.i + g.phase; if (!sel || sel.key !== key) sel = { key, w: -1, s: C.alarm ? C.s : -1 }; $("pBrief").classList.toggle("hide", g.i > 0 || C.n > 0 || g.phase === "after"); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.i, SQ.cases, `Break-in ${g.i + 1} of ${SQ.cases}`, `${fmt(g.pts)} points`);
+  const past = g.phase === "after" ? g.hist : g.hist, seen = (k, i) => past.filter(h => h[k] === i && !h.other).length, H = past.length ? `<table class="sqT"><tr><th>Break-in</th><th>How they got in</th><th>What they took first</th></tr>${past.map((h, i) => `<tr><td>${i + 1}</td><td>${WAY[h.w]}</td><td>${SYS[h.s]}${h.other ? '<br><span class="no">somebody else</span>' : ""}</td></tr>`).join("")}</table>` : "";
+  const books = () => { const L = []; if (g.shut.length) L.push(`<b>Shut for good:</b> ${sqAnd(g.shut.map(wayL))}.`); if (g.watch.length) L.push(`<b>Watched:</b> ${sqAnd(g.watch.map(sysL))}.`); return L.length ? `<p class="sub">${L.join(" ")}</p>` : ""; };
+  if (g.phase === "after") { const h = g.hist[g.hist.length - 1], left = SQ.cases - 1 - g.i;
+    $("pState").innerHTML = note(`<b>${h.okW && h.okS ? "You had both parts right." : h.okW || h.okS ? "You had half of it." : "You had neither."}</b> They came in by ${wayL(h.w)} and took the ${sysL(h.s)} first. ${sqGot(h.got)} points.${h.other ? ` <b>And it wasn't them.</b> The full report says this was a different crew, so it tells you nothing about the usual one.` : ""}`, h.okW && h.okS ? "" : "warn") + `<h2>What they've done so far</h2>${H}${books()}`;
+    const ch = (k, x, t, off) => `<button type="button" class="chip" data-buy="${k}" data-x="${x}" ${off ? "disabled" : ""}>${t}</button>`;
+    $("pCtl").innerHTML = `<h2>Before they come back</h2><p class="sub" style="margin-top:0">You have <b>${sqN(g.pay, "day")}</b> of work to spend. Unused days carry over, up to ${SQ.cap}. ${left === 1 ? "There's one more break-in to come." : `There are ${left} more to come.`}</p>
+      <div class="sqC"><b>Shut a way in · 2 days</b><p class="sub">Nobody can use it again. If it's what they wanted, they lose five hours finding another.</p><div class="chips">${WAY.map((n, i) => g.shut.includes(i) ? "" : ch("shut", i, n + (seen("w", i) ? ` · used ${seen("w", i)}` : ""), g.pay < 2 || g.shut.length > 3)).join("")}</div></div>
+      <div class="sqC"><b>Watch a system · 3 days</b><p class="sub">If they go there, you know at once. It stays watched.</p><div class="chips">${SYS.map((n, i) => g.watch.includes(i) ? "" : ch("watch", i, n + (seen("s", i) ? ` · taken ${seen("s", i)}` : ""), g.pay < 3)).join("")}</div></div>
+      <div class="sqC"><b>Block their addresses · 1 day</b><p class="sub">Only helps next time, and only if they haven't changed them. If it works, they lose five hours.</p><div class="chips">${g.addr ? '<span class="ok">Done</span>' : ch("addr", 0, "Block them", g.pay < 1)}</div></div>`;
+    document.querySelectorAll("[data-buy]").forEach(b => b.onclick = () => { const y = window.scrollY, k = b.dataset.buy; act(k === "addr" ? ["addr"] : [k, +b.dataset.x]); window.scrollTo(0, y); }); $("pGo").disabled = false; $("pGo").textContent = "Wait for the next one"; $("pGo").onclick = () => { act(["next"]); window.scrollTo(0, 0); }; }
+  else { const clue = C.match == null ? "" : C.match ? `The files left behind <b>match</b> the crew you've been following. Another crew rarely has the same ones.` : `The files left behind <b>don't match</b> anything from before. They may have new tools, or this may be somebody else.`;
+    $("pState").innerHTML = `<h2 style="margin-bottom:4px">${g.i ? "Somebody's in again" : "Somebody's in"}</h2><p style="margin-top:0">You have <b>${sqN(C.h, "hour")}</b> before they finish. Each look takes one.</p>${clue ? `<p>${clue}</p>` : ""}${C.blocked ? note("<b>The way in they wanted was shut.</b> They had to find another, and it cost them five hours.") : ""}${C.slow ? note("<b>They came from an address you'd blocked.</b> So it's them, and they lost five hours moving.") : ""}${C.alarm ? note(`<b>Your watch went off at the ${sysL(C.s)}.</b> That's one question answered.`) : ""}${H ? `<details ${g.i < 3 ? "open" : ""}><summary>What they did before</summary>${H}</details>` : ""}${books()}`;
+    const row = (k, i, n, hits, off) => `<div class="sqR ${sel[k] === i ? "on" : ""}"><button type="button" class="sqP" data-k="${k}" data-i="${i}" aria-pressed="${sel[k] === i}" ${off ? "disabled" : ""}><b>${n}</b><span class="sub">${off ? (k === "w" ? "shut" : "watched, and quiet") : i in hits ? hits[i] ? '<span class="ok">Signs of them</span>' : "Nothing there" : seen(k, i) ? `used ${sqN(seen(k, i), "time")} before` : ""}</span></button>${off || i in hits || k === "s" && C.alarm ? "" : `<button type="button" class="chip" data-look="${k}" data-i="${i}" ${C.h ? "" : "disabled"}>Look · 1h</button>`}</div>`;
+    $("pCtl").innerHTML = `<h2>How did they get in?</h2><p class="sub" style="margin-top:0">A look finds real signs 85% of the time, and false ones 8% of the time.</p>${WAY.map((n, i) => row("w", i, n, C.hw, g.shut.includes(i))).join("")}<h2 style="margin-top:18px">What did they take first?</h2><p class="sub" style="margin-top:0">${C.alarm ? "Your watch already told you." : "A look here is right a little more often: 88%, with 7% false signs."}</p>${SYS.map((n, i) => row("s", i, n, C.hs, C.alarm ? i !== C.s : g.watch.includes(i))).join("")}<p class="sub" id="sqE" style="margin:12px 0 0"></p>`;
+    const re = f => { const y = window.scrollY; f(); sqPlay(); window.scrollTo(0, y); }; document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => re(() => { sel[b.dataset.k] = +b.dataset.i; })); document.querySelectorAll("[data-look]").forEach(b => b.onclick = () => { const y = window.scrollY, kp = { ...sel }; act([b.dataset.look, +b.dataset.i]); sel = kp; sqPlay(); window.scrollTo(0, y); });
+    const ok = sel.w >= 0 && sel.s >= 0; $("sqE").innerHTML = ok ? `Both right: <b class="ok">+${2 * SQ.part + SQ.hour * C.h}</b>. Each part you get right is worth ${SQ.part}, each wrong part costs ${SQ.wrong}, and every hour left adds ${SQ.hour} if you have both.` : "Tap a name in each list to choose it."; $("pGo").disabled = !ok; $("pGo").textContent = ok ? `${WAY[sel.w]}, then the ${sysL(sel.s)}` : "Choose one of each"; $("pGo").onclick = () => { act(["file", sel.w, sel.s]); window.scrollTo(0, 0); }; }
+  $("pChartH").textContent = "Points for each break-in"; chart($("pChart"), g.hist.length ? [{ name: "Points", vals: g.hist.map(h => Math.round(h.got)), color: "var(--s1)" }] : [], { xlabel: "break-in" }); };
+PLAY.sh = sqPlay;
+COACH.sh = g => { const a = sqExpert(g), P = sqPost(g), C = g.C; if (g.phase === "after") return a[0] === "shut" ? `The expert would <b>shut ${wayL(a[1])}</b>. ${g.hist.some(h => h.w === a[1] && !h.other) ? "They've used it, and a crew keeps its habits longer than its addresses." : "Fewer ways in means fewer to check."}` : a[0] === "watch" ? `The expert would <b>watch the ${sysL(a[1])}</b>. ${g.hist.some(h => h.s === a[1] && !h.other) ? "They've gone for it before." : "It's a guess, but it lasts."}` : a[0] === "addr" ? "The expert would <b>block their addresses</b>. It rarely helps for long, but it's cheap." : "The expert would <b>wait for the next one</b>, and keep any days that are left."; const same = g.i ? ` The chance that it's the usual crew: ${pct(P.same)}.` : ""; return a[0] === "file" ? `The expert would name <b>${wayL(a[1])}</b> and the <b>${sysL(a[2])}</b> now, at ${pct(P.W[a[1]])} and ${pct(P.S[a[2]])}. Another look would cost more than it's likely to add.${same}` : `The expert would look at <b>${a[0] === "w" ? wayL(a[1]) : "the " + sysL(a[1])}</b> next, at ${pct((a[0] === "w" ? P.W : P.S)[a[1]])} before looking.${same}`; };
+NUDGE.sh = g => { const C = g.C, past = g.hist.filter(h => !h.other), cnt = k => { const c = {}; past.forEach(h => c[h[k]] = (c[h[k]] || 0) + 1); return Object.entries(c).sort((a, b) => b[1] - a[1])[0]; }; if (g.phase === "after") { const l = g.hist[g.hist.length - 1]; if (l.other) return "This one was somebody else. Don't let it change your picture of the usual crew."; const w = cnt("w"); if (w && w[1] > 1 && !g.shut.includes(+w[0]) && g.pay >= 2) return `They've used ${wayL(+w[0])} ${w[1]} times. What happens to them if it's gone?`; if (g.addr && g.pay >= 2) return "Addresses take them minutes to change. Which of their habits would take them months?"; return null; }
+  const hw = Object.values(C.hw).filter(Boolean).length, hs = Object.values(C.hs).filter(Boolean).length; if (hw > 1 || hs > 1) return "Two places show signs, and only one is real. What have they done before?"; if (g.i && C.match === false && !C.n) return "New files. Would you bet on the old habits, or look a little wider first?"; if (hw === 1 && (hs === 1 || C.alarm) && C.h > 0) return `You have signs of both. Each hour you wait costs ${SQ.hour} points.`; if (g.i > 1 && C.n > 3 && C.match) { const s = cnt("s"); if (s && s[1] > 1 && !(s[0] in C.hs) && !C.alarm && !g.watch.includes(+s[0])) return `You haven't looked at the ${sysL(+s[0])} yet, and they've been there ${s[1]} times.`; } return null; };
 // The notebook fills in what you've been shown or told. Pencil marks are the player's own and are never checked.
 function jtBook(g, K) {
   const P = store.cur.marks = store.cur.marks || {}, cell = (c, p) => { const b = 1 << p; if (K[c] === b) return `<td><span class="ok" title="yes">●</span></td>`; if (!(K[c] & b)) return `<td class="mute">×</td>`; const m = P[c + "." + p] || 0; return `<td><button type="button" class="pen" data-pen="${c}.${p}" aria-label="${CARD[c]}, ${p === 4 ? "answer" : TEAM[p]}: ${["blank", "maybe", "yes", "no"][m]}">${["", "?", "✓", "✗"][m]}</button></td>`; };
@@ -609,14 +675,14 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { jt: "asks at random", fl: "trusts quick checks" };
+const NAIVE = { jt: "asks at random", fl: "trusts quick checks", sh: "starts from the top" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
-  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
   const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
   $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
     <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
@@ -657,6 +723,15 @@ const LESSON = {
   fl: g => `<p>Three clues that agree feel like three times the proof. They're only that if they're independent. Here one attacker could arrange all three quick clues, so together they were worth much less than they looked, and a deep check that disagreed deserved more weight.</p>
     <p><b>Carry this out:</b> before counting clues, ask who could have produced each one, and whether the same hand could have produced them all. Then say how sure you are as a number. If you say 90%, you should be wrong about one time in ten.</p>`
 };
+
+GAUGES.sh = g => { const H = g.hist, b = H.filter(h => h.okW && h.okS), A = H.flatMap(h => h.buy || []), last = A.filter(a => a[0] !== "addr").length, e = mean(H.slice(0, 2).map(h => h.got)), l = mean(H.slice(-2).map(h => h.got)), hw = H.slice(1).filter(h => !h.other), fav = hw.filter((h, i) => g.hist.slice(0, H.indexOf(h)).some(x => !x.other && x.s === h.s)).length; return [
+  { name: "Both parts right", v: b.length, good: 4, ok: 3, hi: true, show: `${b.length} of ${H.length}`, dir: "Ideally four or more.", why: "Half an answer gets half the machines cleaned." },
+  { name: "Hours left when you had both", v: b.length ? mean(b.map(h => h.h)) : null, good: 8, ok: 5, hi: true, show: b.length ? mean(b.map(h => h.h)).toFixed(1) : "never had both", dir: "Ideally eight or more.", why: "Knowing where to look first is what your notes are for." },
+  { name: "Last two break-ins against the first two", v: l - e, good: 40, ok: -20, hi: true, show: sqGot(l - e) + " points each", dir: "Ideally 40 better or more.", why: "This is the learning. It should get easier each time they come back." },
+  { name: "Fixes that last", v: last, good: 4, ok: 2, hi: true, show: `${last}`, dir: "Ideally four or more ways shut or systems watched.", why: "A blocked address is gone by next time. A shut door stays shut." }]; };
+REVEAL.sh = g => { $("dRevealH").textContent = "Their real habits"; const b = runBot("sh", g.seed, "expert"), bar = (n, p, k) => `<tr><td>${n}</td><td>${pct(p)}</td><td>${k || "·"}</td></tr>`, cnt = (k, i) => g.hist.filter(h => !h.other && h[k] === i).length, ord = P => P.map((p, i) => [p, i]).sort((x, y) => y[0] - x[0]).slice(0, 4), z = g.S.reduce((a, c) => a + c, 0);
+  $("dReveal").innerHTML = `<p style="margin-top:0">This was ${nm(g.crew)}. These are the things they'd choose, given a free hand, beside what you saw them do.</p><table><tr><th>Way in</th><th>How often</th><th>You saw it</th></tr>${ord(g.W).map(([p, i]) => bar(WAY[i], p, cnt("w", i))).join("")}</table><table style="margin-top:12px"><tr><th>First system</th><th>How often</th><th>You saw it</th></tr>${ord(g.S).map(([p, i]) => bar(SYS[i], p / z, cnt("s", i))).join("")}</table><p class="sub">Five break-ins is very few. What you see most often may not be their real favorite.${g.hist.some(h => h.other) ? ` Break-in ${sqAnd(g.hist.map((h, i) => h.other ? i + 1 : 0).filter(Boolean).map(String))} was a different crew.` : ""}</p><h2 style="margin-top:14px">Points for each break-in</h2><div id="sqX" class="chart"></div>`; chart($("sqX"), [{ name: "You", vals: g.hist.map(h => Math.round(h.got)), color: "var(--s1)" }, { name: "Expert", vals: b.hist.map(h => Math.round(h.got)), color: "var(--good)", dash: true }], { xlabel: "break-in", h: 180 }); };
+LESSON.sh = g => `<p>Most of what you find after a break-in is stale by the next one. Addresses and files are quick to change. How they like to get in, and what they go for first, are habits, and habits are slow. That's why the lasting fixes here cost more and pay for longer.</p><p>${g.hist.some(h => h.other) ? "One of these wasn't your usual crew. A good set of notes makes you faster, and it also makes you sure of things you haven't checked." : "Every one of these was the same crew. It didn't have to be, and good notes can make you too sure."}</p><p><b>Carry this out:</b> after your next incident, write down one thing the attacker would find hard to change. Then spend your first day on that one, before the list of addresses.</p>`;
 
 function chart(el, series, o) {
   o = o || {};
