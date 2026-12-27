@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>The Long Weekend</title>
+<!-- BUILD: ARCD-20261227-2021Z | SHIPPED: 2026-12-27T20:21:04Z -->
+<meta name="build-id" content="ARCD-20261227-2021Z">
+<meta name="shipped-utc" content="2026-12-27T20:21:04Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#8a3b2e;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#ffb09f;--acc-ink:#33100a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#ffb09f;--acc-ink:#33100a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.swV{display:block;width:100%;border-radius:10px;margin-bottom:10px}.swB{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.swL{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--ink2)}.swL b{color:var(--ink)}.swT{height:7px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:3px}.swT i{display:block;height:100%}.swG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swP{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:52px;margin:0}.swP+.swP{margin-top:8px}.swG .swP{margin:0}.swP[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.swG .swP:last-child:nth-child(odd){grid-column:1/-1}.swP:disabled,.swQ:disabled{opacity:.5}.swQ{display:block;width:100%;text-align:left;margin-top:8px;min-height:48px}.swQ.on{border-left:3px solid var(--acc);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 12px}.swQ.on p{margin:4px 0 0;font-size:14px}.chip,button.ghost{min-height:44px}.lwM{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.lwS{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;display:flex;flex-direction:column}.lwS span{font-size:12px;color:var(--ink2)}.lwS.up{border-left:4px solid var(--good)}.lwS.dn{border-left:4px solid var(--bad);background:var(--chip)}.lwS i{position:absolute;left:0;bottom:0;height:3px;background:var(--good)}.lwK{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.lwK div{display:flex;flex-direction:column}.lwH{display:flex;flex-wrap:wrap;gap:4px}.lwR{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.lwR>div:first-child{display:flex;flex-direction:column}.lwR .stepper{flex:none;display:flex;align-items:center;gap:4px}.lwR .stepper button{min-width:44px;min-height:44px}.lwR output{min-width:26px;text-align:center;font-weight:700;font-size:18px}.lwT{font-weight:650;margin:14px 0 6px}.lwI{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}.lwI.on{border-color:var(--acc)}.lwI p{margin:0 0 8px;font-size:15px}.lwO{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.lwO .chip{padding:4px 6px}#pCtl h2{margin-top:20px}#pCtl h2:first-child{margin-top:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>The Long Weekend</h1><div class="meta" id="hdr">command</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>You have the room</h2>
+    <p class="sub" style="margin:0">Decide who works, who sleeps, what comes back first, and what the next shift needs to know. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+<div class="card">
+    <h2>Why "The Long Weekend"</h2>
+    <p>An attack like this can land when the building is half empty, and it will outlast any one person's shift. This game is about running the room: what to find out, what to shut, who to send home, and what the next person has to know.</p>
+    <p class="sub">Tarn Valley Hospitals, its people, the attackers and every number in the model are invented. The history, rules and research below are real.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>What to do first</summary>
+      <p>The US government's checklist starts with working out which systems are affected and isolating them, at network level if several are hit. It says to use phone calls and other separate channels, so the attackers don't learn you've noticed. Powering machines off is a last resort, because it can destroy evidence held in memory. Passwords are reset and systems reconnected once the environment has been cleaned (<a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware">CISA</a>).</p></details>
+    <details><summary>Copies can carry the problem</summary>
+      <p>US guidance on incident response says to check backups and other restoration assets for signs of compromise or corruption before using them. It also suggests naming a lead for each incident (<a href="https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r3.pdf">NIST SP 800-61r3, 2025</a>). In the game, knowing the date they got in tells you which copies are safe.</p></details>
+    <details><summary>A whole country's hospitals</summary>
+      <p>On 14 May 2021 ransomware shut down the IT of Ireland's public health service. Antivirus had flagged a known attack tool on six servers a week earlier, and nobody acted on it properly (<a href="https://www.hhs.gov/sites/default/files/lessons-learned-hse-attack.pdf">US health department summary</a>). Staff went back to mobile phones, fax and face-to-face meetings. The attackers later released the key, and recovery still took more than four months (<a href="https://www.scworld.com/analysis/ransomware/ransomware-post-mortem-ireland-hse-cyberattack-recovery-dogged-by-missteps">SC Media</a>).</p></details>
+    <details><summary>Saying it out loud</summary>
+      <p>In March 2019 an attack hit the aluminum maker Norsk Hydro, with 35,000 employees in 40 countries. It decided not to pay, held daily press conferences and webcasts with questions from the audience, and ran plants with pen, paper and returning retirees while it restored from backups. The cost still approached $71 million (<a href="https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/">Microsoft feature</a>, written by a company that helped with the recovery).</p></details>
+    <details><summary>Handovers that lose less</summary>
+      <p>Nine hospitals taught staff a structured way to hand over patients and studied 10,740 admissions. Medical errors fell by 23% and preventable harm by 30%, and the spoken handovers took no longer (<a href="https://pubmed.ncbi.nlm.nih.gov/25372088/">Starmer and colleagues, 2014</a>). That study was about patients, not cyber incidents. The game borrows the idea.</p></details>
+    <details><summary>The people in the room</summary>
+      <p>In a study of 35 incident responders, 19 were burned out. Workload, little control and too little recognition were linked to it (<a href="https://www.microsoft.com/en-us/research/?p=1029741">Microsoft Research</a>). In a 2026 survey, 29% of organizations whose data was encrypted reported staff absence from stress or mental health problems afterwards (<a href="https://itbranschen.com/wp-content/uploads/2026/07/sophos-state-ransomware-report-2026.pdf">Sophos, 2026</a>).</p></details>
+    <details><summary>Paying</summary>
+      <p>One firm that handles these cases says 23% of the victims it supported paid in the first quarter of 2026, down from 77% in 2019. It warns that promises to delete stolen data can't be verified, and that a second demand can come months later (<a href="https://www.veeam.com/analyst-reports/coveware-report-q1-2026_wp.pdf">Coveware, 2026</a>). The Sophos survey, which asks a different group, found 48% of those whose data was encrypted had paid. Two honest sources can differ that much because they count different people.</p></details>
+    <details><summary>The 72-hour clock</summary>
+      <p>European data protection law asks for notice of a personal data breach within 72 hours of becoming aware of it, where feasible, unless it's unlikely to put people at risk. It allows the details to follow in phases (<a href="https://gdpr-info.eu/art-33/">GDPR, Article 33</a>). A US rule for critical infrastructure, with 72 hours for incidents and 24 for ransom payments, was still not final in mid-November 2026 (<a href="https://ransomwarereadinessassessment.com/reporting/circia-ransomware-reporting-status/">status page</a>). Real deadlines depend on where you are and what you do, so ask a lawyer and not a game.</p></details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">A teaching model, simplified on purpose. Your people have slightly different skill, and work more slowly as they tire. After about four shifts without rest they start to make mistakes, and after six they may be signed off sick. The intruders' hold on the network is one number. Shutting them out can only lower it as far as your understanding allows. While it's high, each working system may be locked again. Rebuilding is about half as fast until sign-in is back. Trust fades every shift, and faster when care is poor. If the board loses faith completely, it stops you cutting the whole network. The sizes, chances and point values are all invented, and paying costs 150 points because a choice needed a price, not because that is what a ransom is worth. The expert reads the state of the network exactly where you see a few words for it, and it knows which loose ends are serious. It keeps the best of 24 styles on each seed.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the long weekend: the incident room =====================
+// You run the room, not the keyboards. People, the network, what comes back first, who hears from you, and what goes in the handover.
+const SY = ["sign", "rec", "lab", "pharm", "phone", "scan", "thea", "pay"], CARE = { sign: 2, rec: 14, lab: 12, pharm: 10, phone: 8, scan: 8, thea: 6, pay: 0 }, SIZE = { sign: 7, rec: 14, lab: 9, pharm: 7, phone: 5, scan: 10, thea: 6, pay: 5 };
+const LW = { c0: { shifts: 9, hit: 4, bad: .25, F: .75, K: .12, theft: 0 }, c1: { shifts: 12, hit: 5, bad: .55, F: .9, K: .04, theft: 1 } };
+const NETS = ["up", "part", "all"], NETC = { up: 1, part: .82, all: .5 }, NETS_ = { up: 1, part: .38, all: .04 }, TONES = ["plain", "sure", "little"], AUD = ["staff", "public", "board"];
+const HEADS = 10, TIME = 4, REPORT = 9;   // attention per shift; the first report is due by the end of the ninth eight-hour shift, 72 hours in
+// loose ends: [id, shifts until it bites, what it costs if it's lost, what it touches]
+const LOOSE = [["drip", 2, 16, "care"], ["blood", 1, 15, "care"], ["door", 3, 14, "foot"], ["admin", 2, 16, "foot"], ["allergy", 1, 14, "care"], ["tape", 3, 13, "copy"], ["vendor", 2, 11, "foot"], ["oxygen", 3, 14, "care"], ["night", 1, 8, "staff"], ["family", 2, 8, "public"], ["paper", 2, 7, "care"], ["ambul", 1, 11, "care"], ["fridge", 2, 11, "care"], ["twin", 1, 11, "care"], ["radio", 2, 7, "care"], ["key", 1, 13, "copy"], ["usb", 2, 12, "foot"], ["camera", 3, 11, "foot"], ["reporter", 2, 7, "public"], ["dial", 2, 14, "care"], ["chemo", 3, 15, "care"], ["intern", 1, 9, "foot"],
+  ["laptop", 2, 3, "board"], ["logo", 1, 2, "public"], ["parking", 2, 2, "staff"], ["quote", 1, 1, "public"], ["badge", 3, 1, "staff"], ["slides", 1, 3, "board"], ["coffee", 2, 2, "staff"], ["photo", 1, 1, "public"], ["caller", 2, 1, "public"]];
+
+function lwNew(seed, m) {
+  const S = LW[m], r = rng(seed * 59 + (m === "c1" ? 811 : 17)), g = { m, S, seed, r, t: 0, n: S.shifts, F: S.F, K: S.K, sys: {}, ppl: [], trust: { staff: 62, public: 58, board: 60 }, net: "up", items: [], nid: 1, help: null, spk: false, paid: null, key: false, rep: null, boast: 0, told: 0, pts: 0, hist: [], log: [], ev: [], over: false, lost: [], kept: 0, gone: 0, down2: 0, bad: 0, care: 0, tele: [] };
+  for (let i = 0; i < HEADS; i++) g.ppl.push({ id: i, tired: i < 6 ? 1 : 0, s: .8 + .4 * r(), ext: false });
+  const o = SY.slice(1).map(k => [r(), k]).sort((a, b) => a[0] - b[0]).map(x => x[1]), h = ["sign"].concat(o.slice(0, S.hit - 1)); if (!h.includes("rec") && !h.includes("lab")) h[1] = r() < .5 ? "rec" : "lab";
+  SY.forEach(k => g.sys[k] = { up: !h.includes(k), left: SIZE[k], bad: r() < S.bad, back: false, fuse: 0 });
+  const D = LOOSE.map(x => [r(), x[0]]).sort((a, b) => a[0] - b[0]).map(x => x[1]); g.deck = D; lwDeal(g); return g;
+}
+const LO = id => LOOSE.find(x => x[0] === id);
+function lwDeal(g) { const left = g.n - g.t, n = Math.min(3 + (g.r() < .35 ? 1 : 0), g.deck.length); for (let i = 0; i < n; i++) { if (!g.deck.length) break; const id = g.deck.shift(), L = LO(id); if (L[1] > left) { continue; } g.items.push({ id, k: g.nid++, due: g.t + L[1], born: g.t }); } if (!g.deck.length) g.deck = LOOSE.map(x => [g.r(), x[0]]).sort((a, b) => a[0] - b[0]).map(x => x[1]).filter(id => !g.items.some(y => y.id === id)); }
+const eff = (g, p) => clamp(1.05 - .12 * Math.max(0, p.tired - 1), .4, 1) * p.s * (.85 + .25 * g.trust.staff / 100);
+const lwHere = g => g.ppl.length, lwDown = g => SY.filter(k => !g.sys[k].up);
+const canHelp = g => g.help == null, repDue = g => g.rep == null && g.t < REPORT, demandOn = g => g.t >= 2 && g.paid == null;
+// what your own five hours are spent on. Anything that doesn't fit is refused.
+function lwCost(g, a) { return (a.talk || []).length + (a.rep ? 1 : 0) + (a.help ? 1 : 0) + (a.spk ? 2 : 0) + g.items.reduce((t, x) => t + [0, 1, 2][a.it && a.it[x.k] || 0], 0); }
+const lwTime = a => TIME + (a.log ? 2 : 0);
+function lwOk(g, a) { if (!a || typeof a !== "object") return false; const q = ["c", "i", "r", "w"].map(k => a[k]); if (q.some(x => !Number.isInteger(x) || x < 0)) return false; if (q.reduce((x, y) => x + y, 0) + (a.log ? 1 : 0) > lwHere(g)) return false; if (!NETS.includes(a.net) || !TONES.includes(a.tone)) return false; if (a.r > 0 && lwDown(g).length && !lwDown(g).includes(a.sys)) return false; if ((a.talk || []).some((x, i, A) => !AUD.includes(x) || A.indexOf(x) !== i)) return false; if (a.spk && g.spk || a.help && !canHelp(g) || a.rep && g.rep != null || a.pay && !demandOn(g)) return false; return lwCost(g, a) <= lwTime(a); }
+function lwStep(g, act) {
+  if (g.over || act[0] !== "shift" || !lwOk(g, act[1])) return; const a = act[1], r = g.r, ev = [], S = g.S, forced = g.trust.board < 25 && a.net === "all";
+  g.net = forced ? "part" : a.net; if (forced) ev.push(["board"]);
+  // people: the freshest go on, the most tired rest
+  const P = g.ppl.slice().sort((x, y) => x.tired - y.tired || x.id - y.id), on = P.slice(0, a.c + a.i + a.r + a.w + (a.log ? 1 : 0)), jobs = []; ["c", "i", "r", "w"].forEach(k => { for (let i = 0; i < a[k]; i++) jobs.push(k); }); const W = { c: 0, i: 0, r: 0, w: 0 };
+  // spread tired people evenly: deal the jobs out round the list
+  jobs.map((k, i) => [i * 7 % Math.max(1, jobs.length) + i / 1000, k]).sort((x, y) => x[0] - y[0]).forEach(([, k], i) => W[k] += eff(g, on[i]));
+  let slip = 0; on.forEach(p => { if (p.tired >= 4 && r() < .11) slip++; }); if (slip) { g.F = Math.min(1, g.F + .07 * slip); W.r *= Math.max(.5, 1 - .15 * slip); ev.push(["slip", slip]); }
+  on.forEach(p => p.tired += 1); P.slice(on.length).forEach(p => p.tired = Math.max(0, p.tired - 1.6)); const out = g.ppl.filter(p => p.tired >= 6 && r() < .3); if (out.length) { g.ppl = g.ppl.filter(p => !out.includes(p)); g.gone += out.length; g.trust.staff = clamp(g.trust.staff - 8 * out.length, 0, 100); ev.push(["gone", out.length]); }
+  if (g.help != null && g.t + 1 === g.help) { for (let i = 0; i < 4; i++) g.ppl.push({ id: 20 + i, tired: 0, s: 1.15, ext: true }); ev.push(["arrive"]); }
+  if (a.help) { g.help = g.t + 2; ev.push(["called"]); }
+  // finding out, and pushing them out. You can only shut the doors you know about.
+  const k0 = g.K; g.K = clamp(g.K + .085 * W.i * (1 - g.K) + .004, 0, 1); if (k0 < .7 && g.K >= .7) ev.push(["date"]); if (S.theft && k0 < .45 && g.K >= .45) ev.push(["took"]);
+  const floor = .6 * (1 - g.K); if (W.c > 0) g.F = Math.max(Math.min(g.F, floor), g.F - .085 * W.c); else g.F = Math.min(1, g.F + .05); if (g.net === "all") g.F = Math.max(.05, g.F - .04);
+  // what falls over this shift
+  const fell = []; SY.forEach(k => { const s = g.sys[k]; if (!s.up) return; if (s.fuse && --s.fuse === 0) { s.up = false; s.left = SIZE[k] * .8; s.back = false; s.bad = false; fell.push(k); g.F = Math.min(1, g.F + .3); ev.push(["poison", k]); return; } if (r() < .4 * g.F * NETS_[g.net] * (s.back ? .7 : 1)) { s.up = false; s.left = SIZE[k] * (s.back ? .7 : 1); s.back = false; fell.push(k); ev.push(["fell", k]); } });
+  g.down2 += fell.length;
+  // bringing things back
+  let w = W.r * (g.net === "all" ? .88 : 1), tgt = a.sys, guard = 0; const back = [];
+  while (w > .01 && guard++ < 9) { const D = lwDown(g).filter(k => !fell.includes(k)); if (!D.length) break; if (!D.includes(tgt)) tgt = D.slice().sort((x, y) => CARE[y] / g.sys[y].left - CARE[x] / g.sys[x].left)[0]; const s = g.sys[tgt], f = (tgt !== "sign" && !g.sys.sign.up ? .5 : 1) * (a.chk && g.K < .7 ? .72 : 1) * (g.key ? 1.45 : 1), d = Math.min(s.left, w * f); s.left -= d; w -= d / f; if (a.chk || g.K >= .7) s.seen = true; if (s.left <= .01) { s.up = true; s.left = 0; s.back = true; if (s.bad && !s.seen) { s.fuse = 2; g.bad++; } s.seen = false; back.push(tgt); ev.push(["back", tgt]); } else break; }
+  // care: what's running, and what the wards can do by hand
+  const run = SY.reduce((t, k) => t + (g.sys[k].up ? CARE[k] * NETC[g.net] : 0), 0), hand = (60 - run) * .55 * (1 - Math.exp(-.33 * W.w)), care = run + hand; g.care += care; g.pts += care;
+  // who has heard from you
+  const talk = (a.talk || []).slice(); if (a.spk) { g.spk = true; ev.push(["spk"]); } const T = g.trust, say = (k, m) => T[k] = clamp(T[k] + m * (a.tone === "plain" ? 9 + 9 * g.K : a.tone === "sure" ? 17 : 5), 0, 100);
+  talk.forEach(k => say(k, 1)); if (g.spk && !talk.includes("public")) say("public", .8); if (a.tone === "plain" && (talk.includes("public") || g.spk)) g.told++;
+  if (g.boast > 0 && (fell.length || care < 27)) { AUD.forEach(k => T[k] = clamp(T[k] - 20, 0, 100)); g.boast = 0; ev.push(["boast"]); } else if (g.boast > 0) g.boast--; if (a.tone === "sure" && (talk.length || g.spk)) g.boast = 3;
+  const hurt = 1 - care / 60; T.staff = clamp(T.staff - 7 - 8 * hurt - (on.length / Math.max(1, g.ppl.length) > .85 ? 4 : 0), 0, 100); T.public = clamp(T.public - 6 - 10 * hurt, 0, 100); T.board = clamp(T.board - 6 - 6 * hurt - (g.sys.pay.up ? 0 : 2) - (g.net === "all" ? 3 : 0), 0, 100);
+  if (a.rep) { g.rep = g.t; ev.push(["rep"]); } if (g.t === REPORT - 1 && g.rep == null && g.n >= REPORT) { g.pts -= 70; g.rep = -1; ev.push(["late"]); }
+  // the demand
+  if (g.paid && g.paid.at === g.t) { g.key = g.paid.ok; ev.push([g.key ? "key" : "nokey"]); } if (a.pay) { g.pts -= 150; g.paid = { at: g.t + 1, ok: r() < .75, quiet: r() < .6 }; ev.push(["paid"]); }
+  if (S.theft && g.t === 7) { if (g.paid && g.paid.quiet) ev.push(["quiet"]); else { const soft = g.told >= 3; T.public = clamp(T.public - (soft ? 9 : 32), 0, 100); T.staff = clamp(T.staff - (soft ? 4 : 14), 0, 100); g.pts -= soft ? 10 : 45; ev.push(["leak", soft]); } }
+  // loose ends: settled, carried, or lost
+  const keep = []; g.items.forEach(x => { const v = a.it && a.it[x.k] || 0, L = LO(x.id); if (v === 2) { g.kept++; ev.push(["settled", x.id]); return; } if (v === 0) { if (L[2] <= 5) { g.pts -= L[2]; return; } g.lost.push({ id: x.id, t: g.t, due: x.due }); return; } if (x.due <= g.t + 1) { g.kept++; ev.push(["caught", x.id]); return; } keep.push(x); }); g.items = keep;
+  g.lost.forEach(x => { if (x.hit != null || x.due > g.t + 1) return; x.hit = g.t; const L = LO(x.id); g.pts -= .7 * L[2]; if (L[3] === "foot") g.F = Math.min(1, g.F + .16); if (L[3] === "staff" || L[3] === "public") T[L[3]] = clamp(T[L[3]] - 10, 0, 100); if (L[3] === "copy") { const k = lwDown(g).sort((p, q) => CARE[q] - CARE[p])[0]; if (k) { g.sys[k].bad = true; g.sys[k].left = Math.min(SIZE[k], g.sys[k].left + 4); } } ev.push(["bite", x.id]); });
+  g.hist.push({ care, F: g.F, K: g.K, up: SY.filter(k => g.sys[k].up).length, on: on.length, rest: P.length - on.length, net: g.net, trust: { ...T }, time: lwCost(g, { ...a, it: {} }), fell: fell.length, tone: a.tone }); g.ev = ev; g.log.push({ t: g.t, ev }); g.t++;
+  if (g.t >= g.n) { g.over = true; const e = { evict: Math.round(110 * clamp((.5 - g.F) / .4, 0, 1)), trust: Math.round((T.staff + T.public + T.board) * .6), rep: g.rep != null && g.rep >= 0 ? 0 : 0, back: SY.reduce((t, k) => t + (g.sys[k].up && !g.sys[k].fuse ? 12 : 0), 0), gone: -15 * g.gone, help: g.help != null ? -30 : 0 }; g.fin = e; g.pts = Math.max(0, Math.round(g.pts + e.evict + e.trust + e.back + e.gone + e.help)); return; }
+  lwDeal(g);
+}
+// ===================== the expert and the beginner =====================
+const LWS = []; for (const rest of [.3, .38]) for (const net of ["part", "all"]) for (const ward of [1, 2, 3]) for (const chk of [0, 1]) LWS.push({ rest, net, ward, chk });
+const lwPlay = S => g => {
+  const N = lwHere(g), left = g.n - g.t, tired = g.ppl.filter(p => p.tired >= 2.4).length, a = { c: 0, i: 0, r: 0, w: 0, log: 1, net: "part", sys: "", chk: S.chk, tone: "plain", talk: [], it: {} };
+  let on = N - Math.max(left === 1 ? 0 : tired, left < 3 ? 0 : Math.round(N * S.rest)); on = Math.max(0, Math.min(N, Math.max(3, on)) - 1); if (!N) a.log = 0; const D = lwDown(g);
+  const want = { i: g.K < .45 ? 3 : g.K < .7 ? 2.4 : g.K < .85 && g.F > .15 ? 1 : 0, c: g.F > .6 * (1 - g.K) + .03 ? (g.K > .3 || g.t === 0 ? 2.4 : 1) : g.F > .12 ? .7 : 0, w: D.length ? S.ward : 0, r: D.length ? (g.F < .35 ? 5 : 2.5) : 0 }; if (left <= 2) { want.i = 0; want.w += 1; }
+  const T = Object.values(want).reduce((x, y) => x + y, 0) || 1, ks = Object.keys(want); let used = 0; ks.forEach(k => { a[k] = Math.floor(on * want[k] / T); used += a[k]; }); ks.sort((x, y) => (on * want[y] / T - a[y]) - (on * want[x] / T - a[x])); for (let i = 0; used < on && D.length; i++) { a[ks[i % 4]]++; used++; }
+  a.net = g.F > .45 && g.trust.board > 32 ? S.net : g.F > .16 ? "part" : "up";
+  if (D.length) a.sys = D.includes("sign") ? "sign" : D.slice().sort((x, y) => CARE[y] / g.sys[y].left - CARE[x] / g.sys[x].left || SIZE[x] - SIZE[y])[0];
+  let c = lwTime(a); const pay = (n, f) => { if (c >= n) { c -= n; f(); } }; if (g.rep == null && g.n >= REPORT && g.t >= Math.min(6, REPORT - 3)) pay(1, () => a.rep = 1); if (g.help == null && left > 4) pay(1, () => a.help = 1);
+  const it = g.items.slice().sort((x, y) => LO(y.id)[2] - LO(x.id)[2]); it.forEach(x => { const L = LO(x.id), n = x.due - g.t; if (L[2] < 6) return; if (n >= 2) pay(2, () => a.it[x.k] = 2); if (!a.it[x.k]) pay(1, () => a.it[x.k] = 1); });
+  if (!g.spk && left > 4) pay(2, () => a.spk = 1); if (g.rep == null && g.n >= REPORT) pay(1, () => a.rep = 1); AUD.slice().sort((x, y) => g.trust[x] - g.trust[y]).forEach(k => { if (k === "public" && (g.spk || a.spk) || g.trust[k] > 90) return; pay(1, () => a.talk.push(k)); }); return ["shift", a]; };
+// the beginner: everyone on repairs, nobody sleeps, no questions asked, and cheerful statements
+function lwNaive(g) { const D = lwDown(g), N = g.ppl.filter(p => p.tired < 4).length; return ["shift", { c: 0, i: 0, r: D.length ? N : 0, w: D.length ? 0 : N, log: 0, net: "up", sys: D.includes("rec") ? "rec" : D[0] || "", chk: 0, tone: "sure", talk: ["board", "public"], it: {}, ...(g.t === 8 && g.rep == null ? { rep: 1 } : {}) }]; }
+function lwRun(seed, m, f) { const g = lwNew(seed, m); let n = 0; while (!g.over && n++ < 60) { const t = g.t; lwStep(g, f(g)); if (g.t === t) throw new Error("stuck " + m + seed + " " + JSON.stringify(f(g))); } return g; }
+const LWB = {};
+function lwBest(seed, m) { const k = m + seed; if (LWB[k]) return LWB[k]; let b = null; LWS.forEach((S, i) => { const g = lwRun(seed, m, lwPlay(S)); if (!b || g.pts > b.pts) b = { i, pts: g.pts, hist: g.hist }; }); return LWB[k] = b; }
+const lwExpert = g => lwPlay(LWS[lwBest(g.seed, g.m).i])(g);
+const lwMk = m => ({ make: s => lwNew(s, m), step: lwStep, points: g => g.pts, bots: { expert: g => lwExpert(g), naive: lwNaive }, floor: 400 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: lwMk("c0"), c1: lwMk("c1") };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-2021Z", STAMP = "2026-12-27T20:21:04Z", KEY = "longweekend.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  c0: { icon: "🏥", name: "Friday night", tag: "Nine shifts. Three hospitals, and half the screens are locked.", unit: "shift", brief: "It's ten o'clock on a Friday night at Tarn Valley Hospitals. Sign-in is locked across three sites, along with several other systems, and there's a ransom note on every printer. You're running the incident room. You don't fix anything yourself. Every eight hours you decide who works on what, what stays connected, what comes back first, who hears from you, and what goes into the handover. The room has nine shifts, which is three days." },
+  c1: { icon: "📁", name: "They have the files", tag: "Twelve shifts. They were inside for weeks, and they took something.", unit: "shift", brief: "This crew didn't rush. They were inside Tarn Valley's network for weeks before they locked it, so some of the copies you'd restore from may already have them in it. The note says they hold patient files and will publish them in a few days. You have twelve shifts, which is four days, and nobody yet knows what was taken." } };
+const ORDER = ["c0", "c1"];
+let sel = null;
+const SN = { sign: ["Sign-in", "Everything else rebuilds at half speed without it."], rec: ["Patient records", "Who everyone is, and what they're being treated for."], lab: ["Laboratory", "Blood results, on time and against the right name."], pharm: ["Pharmacy", "Doses, stock and warnings."], phone: ["Phones and email", "Today it's runners and personal mobiles."], scan: ["Imaging", "Scans can be taken, but not sent anywhere."], thea: ["Theatres", "The operating list."], pay: ["Payroll", "No effect on care. The board asks about it hourly."] };
+const LT = {
+  drip: ["Ward 6 copied every pump setting onto paper. The paper has to be checked against the pumps by tomorrow.", "Nobody checked the pump settings on ward 6. One was copied wrong, and it ran wrong for hours."],
+  blood: ["Two patients with the same surname both need blood. One has a red sticker on her notes, and the next shift has to know why.", "Nobody explained the red sticker. The wrong unit reached the bedside before a nurse stopped it."],
+  door: ["The old remote-access box in the basement was switched off by hand. Building services will switch it back on when they see it.", "Building services found a box switched off, and helpfully switched it back on. So did someone else."],
+  admin: ["The team found an administrator account nobody recognizes. They're watching it instead of closing it, and only they know the name.", "The people watching the strange account went home. The account didn't."],
+  allergy: ["The children's ward allergy list is on one whiteboard. The cleaners start before dawn.", "The whiteboard was cleaned overnight. The ward spent the morning phoning parents about allergies."],
+  tape: ["A courier is bringing the offsite tapes. If the seal is broken, someone has to turn them away.", "The tapes were signed for with a broken seal. Now nobody can say whether that copy is any good."],
+  vendor: ["The lift company has its own login to your network. It's been told to stop using it, by voicemail.", "The lift company never heard the voicemail. Its login was used again, though not by the lift company."],
+  oxygen: ["The oxygen tank sends its level by email, and email isn't trusted. Someone has to walk out and read the gauge.", "Nobody read the oxygen gauge. The refill was called with two hours to spare."],
+  night: ["The night pharmacist has been on since yesterday morning and won't say so.", "The night pharmacist finally fell asleep standing up. Everyone saw it."],
+  family: ["A family was promised a call about a canceled operation. Their number is on a sticky note.", "The family never got the call. They've told the local paper instead."],
+  paper: ["The paper request forms run out tomorrow. The printer that makes them is on the locked network.", "The forms ran out. For half a shift, requests were written on paper towels."],
+  ambul: ["Ambulances are going to Harrow Bridge instead of here, but only until the end of the next shift. Someone has to renew it.", "Nobody renewed the ambulance arrangement. Eleven arrived in an hour."],
+  fridge: ["The vaccine fridge alarm rings a phone that's switched off.", "The vaccine fridge warmed up in silence. The whole stock went in the bin."],
+  twin: ["Beds 12 and 21 were swapped at supper. The whiteboard is right and the chart is wrong.", "Bed 12 was given bed 21's breakfast, and nearly bed 21's insulin."],
+  radio: ["Every walkie-talkie in theatres was charged at the same time, so they'll all go flat together.", "All the radios died in the same ten minutes, in the middle of an operation."],
+  key: ["The password to rebuild sign-in is in one engineer's head, and she's about to go off shift.", "The engineer was asleep with her phone off. The rebuild waited until she woke up."],
+  usb: ["Someone kind is carrying results between wards on a memory stick. It's been in clean machines and dirty ones.", "The memory stick made four more trips. It wasn't only carrying results."],
+  camera: ["The car park cameras are still on the old network, and they're talking to something outside.", "The cameras kept talking. They'd been the quiet way in all along."],
+  reporter: ["A reporter has a nurse's name and is ringing her at home.", "The nurse answered the phone, tired, and said what she thought."],
+  dial: ["Dialysis runs early the day after tomorrow from a handwritten list. Four people on it haven't been told the new time.", "Four people came for dialysis at the old time and were sent home. Two came back by ambulance."],
+  chemo: ["Next week's chemotherapy doses were worked out by hand, once. The rule is twice.", "The second check never happened. The clinic had to stop and start again with patients in the chairs."],
+  intern: ["A volunteer has been told he can plug his laptop back in. Nobody asked which network.", "The volunteer plugged it into the clean network."],
+  laptop: ["A director wants a clean laptop. This is his fourth call.", "The director is still cross about the laptop."],
+  logo: ["URGENT: the crisis web page is the wrong shade of blue.", "The page is still the wrong blue."],
+  parking: ["Someone parked in the surgeons' spaces, and there's a petition.", "The parking petition reached nine signatures."],
+  quote: ["FINAL NOTICE: a security company's 40-page offer expires tonight.", "The offer expired. A new one came an hour later."],
+  badge: ["The room can't agree on a code name for this incident.", "It still has no code name."],
+  slides: ["The board secretary needs tomorrow's slides in the new template, immediately.", "The slides went up in the old template."],
+  coffee: ["The coffee machine on level 2 wants a network password. That's three separate complaints now.", "Level 2 is drinking tea."],
+  photo: ["A magazine would like a photograph of the room, for atmosphere.", "The magazine used a picture of a keyboard."],
+  caller: ["A caller knows who did it. It's his brother-in-law. It's always his brother-in-law.", "It wasn't his brother-in-law."] };
+const ROOM = { cont: ["Edda Rask", "shutting them out"], find: ["Joss Whitlock", "finding out"], build: ["Ravi Tembo", "bringing it back"], ward: ["Nan Dacey", "the wards"], law: ["Ottilie Brandt", "legal"], press: ["Kit Sorrel", "press office"], boss: ["Lorna Vane", "chief executive"] };
+const JOBL = { c: ["Shut them out", "Closing accounts, doors and machines. Only works on the ways in you've found."], i: ["Find out what happened", "How they got in, when, and what they touched."], r: ["Bring systems back", "Wipe, rebuild, restore."], w: ["Help the wards by hand", "Runners, whiteboards and paper."] };
+const NETL = { up: ["Leave it connected", "Working systems work fully. So do the intruders."], part: ["Cut off the affected parts", "Slows the spread a lot. Care drops by about a fifth."], all: ["Cut everything", "Stops nearly all of it. Working systems run at half use."] };
+const TONEL = { plain: ["Say what you know and what you don't", "Lands better the more you've found out."], sure: ["Say it's under control", "The biggest lift today. It costs you if things get worse in the next three shifts."], little: ["Say very little", "Safe, and it hardly helps."] };
+const AUDL = { staff: "Staff", public: "Patients and public", board: "The board" };
+const DAYS = ["Friday", "Saturday", "Sunday", "Monday", "Tuesday", "Wednesday"], when = t => { const h = 22 + 8 * t, d = Math.floor(h / 24), x = h % 24; return `${DAYS[d]}, ${x === 22 ? "10 pm" : x === 6 ? "6 am" : "2 pm"}`; }, part = t => ["night", "morning", "afternoon"][t % 3];
+const fw = g => g.K < .25 ? "Can't tell yet" : g.F > .6 ? "Still moving" : g.F > .35 ? "Still inside" : g.F > .16 ? "Mostly shut out" : "Out, we think", kw = k => k < .2 ? "Very little" : k < .45 ? "Some of it" : k < .7 ? "Most of it" : "Nearly all";
+const crew = g => { const a = g.ppl.map(p => p.tired); return [a.filter(x => x < 2).length, a.filter(x => x >= 2 && x < 4).length, a.filter(x => x >= 4).length]; };
+// three people want something from you, and they don't want the same thing
+function voices(g) { const D = lwDown(g), T = g.trust, v = [], q = (k, w, ...t) => v.push([w, k, t[(g.seed + g.t) % t.length]]), c = crew(g);
+  q("cont", g.F > .5 ? 9 : g.F > .25 ? 5 : 1, ...(g.K < .3 ? ["I can close doors all night. I just don't know which one they're using.", "I'm shutting down whatever looks odd. Give Joss some people, so I know what odd looks like."] : g.F > .35 ? ["We know how they're getting around now. Give me people and I'll finish it.", "They're still in here. Anything we bring back, they'll knock over again."] : ["It's quiet. Good quiet, I think.", "Last sweep came back clean. I'd do one more."]));
+  q("find", g.K < .7 ? 8 : 2, ...(g.K < .3 ? ["If we wipe those machines now, we wipe the evidence with them. I need a few hours.", "I've got half a story. They didn't get in tonight, I'm fairly sure of that."] : g.K < .7 ? ["I'm close to a date. Once I have it, we'll know which copies are older than they are.", "There's a login from three weeks ago that makes no sense. I'm following it."] : ["I have the date they got in. Use the copies from before it, and you're safe.", "I could write the whole thing up tonight. Somebody should."]));
+  q("build", D.length ? 7 : 1, ...(D.includes("sign") ? ["Sign-in first. I know the wards want records. Without sign-in, I'm carrying everything by hand.", "Nothing goes quickly until people can log in again."] : g.F > .4 ? ["I can have something up by the end of the shift. I can't promise it stays up.", "I'm ready to restore. Edda says I'm building on sand."] : D.length ? ["Clear run now. Tell me what's next and leave me to it.", "Give me the people and I'll give you a system a shift."] : ["Everything's up. I'm going to go round and touch them all."]));
+  q("ward", D.some(k => CARE[k] >= 10) ? 8 : 3, ...(D.includes("lab") ? ["I've got porters running blood results up six floors. Send me anyone with legs.", "The lab's phoning results through, and we're writing them on our hands."] : D.includes("pharm") ? ["Every dose is being checked by two people with a book. It works, but it's slow.", "Pharmacy's down to paper. We're coping. Don't ask us to cope all week."] : D.includes("rec") ? ["No records means I'm asking frightened people what they're allergic to.", "We're treating people we can't look up. I need that back."] : ["We're managing. People are being very kind to each other.", "It's calmer down here. Someone brought cake."]));
+  if (g.rep == null && g.n >= REPORT) q("law", 4 + g.t, "The regulator's clock runs out 72 hours in. The first report can be short. It can't be late.", "Send them what we have. The rules let us add the rest later."); else if (demandOn(g)) q("law", 5, "If you're thinking of paying, talk to me and the police first. It may not even be legal, depending on who they are.", "Paying buys a key, maybe. It doesn't buy a clean network.");
+  q("press", T.public < 45 ? 8 : 4, ...(T.public < 45 ? ["Three stations are outside, and they're interviewing each other. Give me something true to say.", "People are filling the silence themselves. It's not going well for us."] : ["I'd rather say 'we don't know yet' today than take something back tomorrow.", "The phones are steady. Whatever you said, it held."]));
+  q("boss", T.board < 45 ? 9 : 3, ...(T.board < 30 ? ["The board wants the network back on tonight. I can't hold them off for much longer.", "They're asking me whether you're the right person. I said yes. Help me."] : T.board < 45 ? ["I've had the chair on the phone twice. A few words from you would go a long way.", "The board keeps asking when. I keep saying soon."] : ["The board's behind you for now.", "Take the time you need. I'll deal with the chair."]));
+  if (c[2] > 2) v.push([12, "ward", "I've just walked through your room. Half of them can't see straight. Send them home."]); return v.sort((a, b) => b[0] - a[0]).slice(0, 3); }
+const EVT = e => { const [k, v] = e, n = v && SN[v] ? SN[v][0] : ""; return { board: ["The board overruled you and put part of the network back on.", 1], slip: [`Tired people made ${v > 1 ? v + " mistakes" : "a mistake"}. One of them opened a door Edda had shut.`, 1], gone: [`${v > 1 ? v + " people have" : "One person has"} been signed off sick. They won't be back this week.`, 1], arrive: ["The outside responders are here: four people, rested, who've done this before.", 0], called: ["You called the outside responders. They'll be here in two shifts.", 0], date: ["<b>Joss has the date they got in.</b> From here on, you know which copies are safe.", 0], took: ["Joss can show what they copied: patient letters, going back six years.", 1], poison: [`<b>${n} went down again.</b> The copy you restored already had them in it.`, 1], fell: [`<b>${n} is locked.</b> They got to it.`, 1], back: [`<b>${n} is back.</b>`, 0], spk: ["Kit Sorrel now speaks to the public for you every shift.", 0], boast: ["You'd said it was under control. Everyone remembers.", 1], rep: ["The first report has gone to the regulator.", 0], late: ["<b>The 72 hours ran out with no report.</b>", 1], key: ["Their key works, slowly. Restoring goes faster now.", 0], nokey: ["The key they sent doesn't work. They've stopped answering.", 1], paid: ["You paid. The key should come within a shift, if it comes.", 1], quiet: ["The day they'd named passes, and nothing's been published. You'll never know whether that will last.", 0], leak: [v ? "<b>They published the files.</b> You'd told people it might happen, and most of them take it calmly." : "<b>They published the files.</b> People learned it from the news, and not from you.", 1], settled: null, caught: null, bite: [LT[v] && LT[v][1], 1] }[k]; };
+const seg = (k, v, on, t, s, off) => `<button type="button" class="ghost swP" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${off ? "disabled" : ""}><b>${t}</b>${s ? `<span class="sub">${s}</span>` : ""}</button>`;
+const lwBars = g => `<div class="swB">${[["Staff", "staff"], ["Public", "public"], ["Board", "board"]].map(([n, k]) => { const v = g.trust[k]; return `<div><div class="swL"><span>${n}</span><b>${v > 65 ? "With you" : v > 40 ? "Uneasy" : v > 22 ? "Losing faith" : "Lost"}</b></div><div class="swT"><i style="width:${v.toFixed(0)}%;background:${v > 65 ? "var(--good)" : v > 40 ? "var(--okc)" : "var(--bad)"}"></i></div></div>`; }).join("")}</div>`;
+const sysMap = g => `<div class="lwM">${SY.map(k => { const s = g.sys[k], f = 1 - s.left / SIZE[k]; return `<div class="lwS ${s.up ? "up" : "dn"}"><b>${SN[k][0]}</b><span>${s.up ? (g.net === "all" ? "Working, cut off" : "Working") : f > .02 ? `Locked, ${pct(f)} rebuilt` : "Locked"}</span>${s.up ? "" : `<i style="width:${pct(clamp(f, 0, 1))}"></i>`}</div>`; }).join("")}</div>`;
+const heads = g => `<div class="lwH" role="img" aria-label="${crew(g)[0]} fresh, ${crew(g)[1]} tired, ${crew(g)[2]} exhausted">${g.ppl.slice().sort((a, b) => a.tired - b.tired).map(p => `<svg viewBox="0 0 16 20" width="18" height="22"><circle cx="8" cy="5.5" r="4" fill="${p.tired < 2 ? "var(--good)" : p.tired < 4 ? "var(--okc)" : "var(--bad)"}"/><path d="M1 19c0-5 3-8 7-8s7 3 7 8z" fill="${p.tired < 2 ? "var(--good)" : p.tired < 4 ? "var(--okc)" : "var(--bad)"}"${p.ext ? ' stroke="var(--ink)" stroke-width="1.4"' : ""}/></svg>`).join("")}</div>`;
+const fresh = g => { const L = sel && sel.a, D = lwDown(g), a = { c: 0, i: 0, r: 0, w: 0, log: 0, net: g.t ? g.net : "", sys: "", chk: L ? L.chk : 0, tone: L ? L.tone : "", talk: [], it: {} }; if (g.t && g.last_a) ["c", "i", "r", "w", "log", "chk", "tone"].forEach(k => a[k] = g.last_a[k]); if (g.last_a && !g.last_a.talk.length && !g.spk) a.tone = ""; if (g.last_a && D.includes(g.last_a.sys)) a.sys = g.last_a.sys; let n = lwHere(g); a.log = a.log && n ? 1 : 0; n -= a.log; ["c", "i", "r", "w"].forEach(k => { a[k] = Math.min(a[k], n); n -= a[k]; }); return a; };
+const playLw = () => { const g = G; if (!sel || sel.key !== g.m + g.seed + ":" + g.t) { const A = store.cur && store.cur.actions, l = A && A.length ? A[A.length - 1][1] : null; g.last_a = l; sel = { key: g.m + g.seed + ":" + g.t, a: fresh(g) }; }
+  const a = sel.a, N = lwHere(g), D = lwDown(g), used = a.c + a.i + a.r + a.w + a.log, free = N - used, T = lwTime(a), C = lwCost(g, a), c = crew(g), left = T - C;
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, g.n, `Shift ${Math.min(g.t + 1, g.n)} of ${g.n}`, `${Math.max(0, Math.round(g.pts))} points`); $("pGo").classList.remove("hide");
+  const E = g.ev.map(EVT).filter(Boolean), ok = g.ev.filter(e => e[0] === "caught" || e[0] === "settled").length, H = g.hist[g.hist.length - 1];
+  $("pState").innerHTML = `<h2 style="margin-top:0">${when(g.t)}</h2>${g.t ? `<p>${H.care > 45 ? "The wards had a nearly normal shift." : H.care > 32 ? "The wards got through it, more slowly than they'd like." : H.care > 20 ? "It was a hard shift on the wards." : "The wards are barely holding on."} ${ok ? `${ok} loose end${ok > 1 ? "s were" : " was"} dealt with because somebody knew about ${ok > 1 ? "them" : "it"}.` : ""}</p>${E.length ? note(E.sort((x, y) => y[1] - x[1]).map(e => `<p style="margin:4px 0">${e[0]}</p>`).join(""), E.some(e => e[1]) ? "warn" : "") : ""}` : `<p>${g.m === "c1" ? "The note is oddly polite. It knows the name of your finance director." : "The night porter was the first to notice. Then the phones went."} ${D.length} of your eight systems are locked.</p>`}
+    ${g.t === 2 && g.paid == null ? note(`<b>The demand has a number now.</b> They want payment for the key${g.S.theft ? ", and for keeping quiet about the files" : ""}. You'll find that choice at the bottom of the page. You can leave it there.`, "warn") : ""}${sysMap(g)}${lwBars(g)}
+    <div class="lwK"><div><span class="sub">What you've worked out</span><b>${kw(g.K)}</b></div><div><span class="sub">The intruders</span><b>${fw(g)}</b></div></div>
+    ${voices(g).map(([, k, t]) => `<div class="swQ on"><b>${ROOM[k][0]}</b> <span class="sub">${ROOM[k][1]}</span><p>"${t}"</p></div>`).join("")}`;
+  const st = (k, t, s) => `<div class="lwR"><div><b>${t}</b><span class="sub">${s}</span></div><div class="stepper"><button type="button" data-p="${k}" data-d="-1" aria-label="${t}: one fewer" ${a[k] ? "" : "disabled"}>−</button><output>${a[k]}</output><button type="button" data-p="${k}" data-d="1" aria-label="${t}: one more" ${free > 0 ? "" : "disabled"}>+</button></div></div>`;
+  $("pCtl").innerHTML = `<h2>1. Who works on what</h2>${heads(g)}<p class="sub" style="margin-top:4px">${N} people: ${c[0]} fresh, ${c[1]} tired, ${c[2]} exhausted. The freshest go on first. <b>${free} will rest this shift.</b></p>${["c", "i", "r", "w"].map(k => st(k, ...JOBL[k])).join("")}
+    <h2>2. The network</h2>${NETS.map(k => seg("net", k, a.net === k, ...NETL[k])).join("")}
+    ${D.length ? `<h2>3. What comes back first</h2><div class="swG">${D.map(k => seg("sys", k, a.sys === k, SN[k][0], SN[k][1])).join("")}</div>${g.K < .7 ? `<div style="height:8px"></div>${seg("chk", 1, !!a.chk, a.chk ? "✓ Check each copy before using it" : "Check each copy before using it", "Restoring takes about 40% longer. An unchecked copy may bring them back in.")}` : '<p class="sub">You know the date they got in, so every copy you use now is a safe one.</p>'}` : '<h2>3. What comes back first</h2><p class="sub">Everything is running. Nothing to bring back this shift.</p>'}
+    <h2>4. Your own time</h2><p class="sub" style="margin-top:0">You have <b>${T}</b> hours this shift for talking and for the handover. <b>${left} left.</b></p>
+    ${seg("log", 1, !!a.log, a.log ? "✓ One person keeps the log" : "Put one person on the log", "Takes them off other work, and gives you 2 more hours.", !a.log && !free)}
+    <p class="lwT">Who hears from you, 1 hour each</p><div class="chips">${AUD.map(k => { const on = a.talk.includes(k); return `<button type="button" class="chip" data-t="${k}" aria-pressed="${on}" ${!on && left < 1 || g.spk && k === "public" && !on ? "disabled" : ""}>${AUDL[k]}${g.spk && k === "public" ? " (Kit has this)" : ""}</button>`; }).join("")}</div>
+    ${a.talk.length || g.spk || a.spk ? `<p class="lwT">What you tell them</p>${TONES.map(k => seg("tone", k, a.tone === k, ...TONEL[k])).join("")}` : ""}
+    ${g.rep == null && g.n >= REPORT || g.help == null || !g.spk ? `<p class="lwT">Once only</p>${g.rep == null && g.n >= REPORT ? seg("rep", 1, !!a.rep, (a.rep ? "✓ " : "") + "Send the regulator a first report", `1 hour. ${REPORT - g.t > 1 ? `Due within ${REPORT - g.t} shifts.` : "Due this shift."} It can say what you don't know yet.`, !a.rep && left < 1) : ""}${g.help == null ? seg("help", 1, !!a.help, (a.help ? "✓ " : "") + "Call in outside responders", "1 hour, and 30 points of cost. Four rested people, two shifts from now.", !a.help && left < 1) : ""}${g.spk ? "" : seg("spk", 1, !!a.spk, (a.spk ? "✓ " : "") + "Brief a spokesperson", "2 hours now. After that, Kit talks to the public every shift.", !a.spk && left < 2)}` : ""}
+    <h2>5. The handover</h2><p class="sub" style="margin-top:0">You go home when this shift ends, and someone else sits down in your chair. They'll know only what you pass on. Passing on takes 1 hour each, every shift, until it's due. Settling it yourself takes 2, once.</p>
+    ${g.items.length ? g.items.map(x => { const v = a.it[x.k] || 0, d = x.due - g.t; return `<div class="lwI${v ? " on" : ""}"><p>${LT[x.id][0]} <span class="sub">${d <= 1 ? "Matters next shift." : `Matters in ${d} shifts.`}</span></p><div class="lwO" role="group">${[["0", "Leave it out"], ["1", "Pass it on"], ["2", "Settle it"]].map(([n, t]) => `<button type="button" class="chip" data-i="${x.k}" data-n="${n}" aria-pressed="${v === +n}" ${+n - v > left ? "disabled" : ""}>${t}</button>`).join("")}</div></div>`; }).join("") : '<p class="sub">Nothing loose this shift.</p>'}
+    ${demandOn(g) ? `<details${a.pay ? " open" : ""}><summary>The ransom</summary><p class="sub">Paying costs 150 points. Three times in four, the key works and restoring speeds up. It doesn't put anyone out of your network${g.S.theft ? ", and a promise not to publish is only a promise" : ""}.</p>${seg("pay", 1, !!a.pay, a.pay ? "✓ Pay them this shift" : "Pay them this shift", "")}</details>` : ""}
+    <div class="note" aria-live="polite">${a.net === "" ? "Choose what happens to the network." : a.r > 0 && D.length && !a.sys ? "Choose what comes back first." : (a.talk.length || g.spk || a.spk) && !a.tone ? "Choose what you'll tell people." : `${used} working, ${free} resting. ${left ? `You have ${left} hour${left > 1 ? "s" : ""} unspent.` : "Your time is fully spent."}`}</div>`;
+  const again = f => { const y = window.scrollY; f(); playLw(); renderAdvice(); window.scrollTo(0, y); }, fix = () => { while (lwCost(g, a) > lwTime(a)) { const k = Object.keys(a.it).filter(k => a.it[k]).pop(); if (k) a.it[k]--; else if (a.talk.length) a.talk.pop(); else if (a.spk) a.spk = 0; else if (a.help) a.help = 0; else break; } };
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => again(() => { a[b.dataset.p] += +b.dataset.d; })); document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => again(() => { const k = b.dataset.t; a.talk = a.talk.includes(k) ? a.talk.filter(x => x !== k) : a.talk.concat(k); })); document.querySelectorAll("[data-i]").forEach(b => b.onclick = () => again(() => { a.it[b.dataset.i] = +b.dataset.n; }));
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => again(() => { const k = b.dataset.k; if (["log", "chk", "rep", "help", "spk", "pay"].includes(k)) { a[k] = a[k] ? 0 : 1; if (k === "spk" && a.spk) a.talk = a.talk.filter(x => x !== "public"); fix(); } else a[k] = b.dataset.v; }));
+  $("pGo").textContent = g.t === g.n - 1 ? "Finish the last shift" : "Hand over"; const sp = a.talk.length || g.spk || a.spk; $("pGo").disabled = !a.net || (a.r > 0 && D.length && !a.sys) || (sp && !a.tone); $("pGo").onclick = () => { const z = { ...a, tone: a.tone || "little", sys: D.includes(a.sys) ? a.sys : "" }; ["rep", "help", "spk", "pay"].forEach(k => { if (!z[k]) delete z[k]; }); z.it = {}; g.items.forEach(x => { if (a.it[x.k]) z.it[x.k] = a.it[x.k]; }); act(["shift", z]); };
+  $("pChartH").textContent = "Care getting through, shift by shift"; chart($("pChart"), [{ name: "Care", vals: g.hist.map(h => Math.round(h.care / .6)), color: "var(--s1)" }], { h: 150, xlabel: "shift", unit: "%", label: "Share of normal care delivered each shift" }); };
+const renderAdvice = () => { const e = $("pAdv"); if (!e || !store.cur || !G || G.over) return; const v = store.cur.adv; const h = v === "coach" ? COACH.c0(G) : v === "nudge" ? NUDGE.c0(G) : null; e.innerHTML = h ? note(`<b class="tag">${v === "coach" ? "Coach" : "Nudge"}</b>${h}`, "adv") : ""; };
+const PLAY = { c0: playLw, c1: playLw };
+const COACH = { c0: g => { const a = lwExpert(g)[1], N = lwHere(g), on = a.c + a.i + a.r + a.w + a.log, it = g.items.filter(x => a.it[x.k]), L = k => it.filter(x => a.it[x.k] === k).map(x => `"${LT[x.id][0].split(/[.,]/)[0]}"`); const ex = [a.rep && "send the first report", a.help && "call the outside responders", a.spk && "brief a spokesperson"].filter(Boolean);
+  return `<p style="margin:4px 0">The expert would put <b>${a.c}</b> on shutting them out, <b>${a.i}</b> on finding out, <b>${a.r}</b> on bringing systems back, <b>${a.w}</b> with the wards${a.log ? " and <b>1</b> on the log" : ""}. <b>${N - on}</b> rest. ${g.K < .45 ? "Finding out comes early, because it's what makes shutting them out work." : g.F > .35 ? "You know enough now to push them out, so do that before restoring much." : "They're nearly out, so the weight moves to restoring."}</p><p style="margin:4px 0">Network: <b>${NETL[a.net][0].toLowerCase()}</b>.${a.sys ? ` First back: <b>${SN[a.sys][0].toLowerCase()}</b>.` : ""}${g.K < .7 && a.sys ? ` ${a.chk ? "Check the copies." : "Don't stop to check the copies."}` : ""}</p><p style="margin:4px 0">Time: ${[a.talk.length ? `speak plainly to <b>${a.talk.map(k => AUDL[k].toLowerCase()).join(" and ")}</b>` : "", ...ex].filter(Boolean).join(", ") || "all of it on the handover"}. ${L(2).length ? `Settle ${L(2).join(", ")}. ` : ""}${L(1).length ? `Pass on ${L(1).join(", ")}. ` : ""}${g.items.length > it.length ? "Leave the rest out." : ""}</p>`; } };
+const NUDGE = { c0: g => { const c = crew(g), a = sel && sel.a, D = lwDown(g); if (a && a.pay) return "The key doesn't remove the people who sent it. You'd still have to shut them out and rebuild."; if (c[2] >= 2) return "Several people are exhausted. They'll make mistakes, and some won't come back. Let more of them rest."; if (g.rep == null && REPORT - g.t <= 2 && g.n >= REPORT) return "The first report is nearly due. It's allowed to be incomplete."; if (g.K < .25 && g.t >= 1 && a && !a.i) return "Nobody's finding out how they got in. Until someone does, shutting them out only half works."; if (g.F > .5 && g.t && a && a.r > a.c + a.i && a.r > 3) return "Most of your people are rebuilding while the intruders are still inside. What comes back may go down again."; if (D.includes("sign") && a && a.sys && a.sys !== "sign") return "Without sign-in, everything else takes about twice as long to bring back."; if (g.t && g.lost.some(x => x.hit === g.t - 1)) return "Something bit you that an earlier shift knew about. Read the loose ends for what they'd do to a person, not for how loud they are."; if (Math.min(...AUD.map(k => g.trust[k])) < 30) return `${AUDL[AUD.slice().sort((x, y) => g.trust[x] - g.trust[y])[0]]}: they haven't heard enough from you, and they're filling in the gaps.`; if (a && a.tone === "sure" && g.F > .4) return "They're still inside. If something else falls, people will remember you said it was under control."; return g.t === 0 ? "You can't do everything tonight. Leave some people asleep, because you'll need them in the morning." : null; } };
+NUDGE.c1 = NUDGE.c0; COACH.c1 = COACH.c0;
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "command"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + ((G ? G.t : 0) + 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (!(store.cur.m === "fl" && a[0] === 0)) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "everyone on repairs", c1: "everyone on repairs" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const lwG = g => { const S = g.lost.length, n = S + g.kept, rst = mean(g.hist.map(h => h.rest / Math.max(1, h.rest + h.on))), back = g.down2, T = mean(AUD.map(k => g.trust[k])), k = g.hist.findIndex(h => h.K >= .45); return [
+  { name: "Care that got through", v: g.care / (60 * g.n), good: .6, ok: .42, hi: true, show: pct(g.care / (60 * g.n)), dir: "Ideally 60% or more of normal.", why: "This is what all of it was for." },
+  { name: "Serious loose ends lost at handover", v: S, good: 1, ok: 4, hi: false, show: `${S} of ${n}`, dir: "Ideally one or none.", why: "Each one was known to somebody who'd gone home." },
+  { name: "Systems lost after you took charge", v: back, good: 1, ok: 3, hi: false, show: back, dir: "Ideally one or none.", why: "They fall when the network stays open, or when a copy brings the intruders back." },
+  { name: "How soon you understood it", v: k < 0 ? 99 : k + 1, good: 3, ok: 5, hi: false, show: k < 0 ? "never" : `shift ${k + 1}`, dir: "Ideally by the third shift.", why: "Shutting them out, choosing copies and speaking plainly all depend on it." },
+  { name: "People resting each shift", v: rst, good: .25, ok: .15, hi: true, show: pct(rst), dir: "Ideally a quarter or more.", why: "Tired people reopen doors, and then they fall ill." },
+  { name: "Trust at the end", v: T, good: 60, ok: 40, hi: true, show: Math.round(T) + " of 100", dir: "Ideally 60 or more.", why: "Silence costs nearly as much as bad news." }]; };
+const GAUGES = { c0: lwG, c1: lwG };
+const lwRv = g => { $("dRevealH").textContent = "What the handover dropped"; const b = lwBest(g.seed, g.m); $("dReveal").innerHTML = `${g.lost.length ? `<ul style="padding-left:18px">${g.lost.map(x => `<li style="margin-bottom:8px"><b>${when(x.t)}.</b> ${LT[x.id][0]}<br><span class="sub">${x.hit != null ? LT[x.id][1] : "It hadn't come back yet when your time in the room ended."}</span></li>`).join("")}</ul>` : "<p>Nothing serious was lost. Every shift knew what the last one knew.</p>"}<h2 style="margin-top:14px">Care getting through</h2><div id="lwC"></div><h2 style="margin-top:14px">Where the points came from</h2><table>${[["Care, all shifts", Math.round(g.care)], ["Intruders shut out", g.fin.evict], ["Trust at the end", g.fin.trust], ["Systems running at the end", g.fin.back], ["Outside help", g.fin.help], ["People signed off sick", g.fin.gone], ["Loose ends, deadlines and ransom", Math.min(0, g.pts - Math.round(g.care) - g.fin.evict - g.fin.trust - g.fin.back - g.fin.help - g.fin.gone)]].map(([n, v]) => `<tr><td style="text-align:left">${n}</td><td>${v < 0 ? "−" : ""}${Math.abs(v)}</td></tr>`).join("")}</table>`; chart($("lwC"), [{ name: "You", vals: g.hist.map(h => Math.round(h.care / .6)), color: "var(--s1)" }, { name: "Expert", vals: b.hist.map(h => Math.round(h.care / .6)), color: "var(--good)", dash: true }], { h: 170, xlabel: "shift", unit: "%" }); };
+const REVEAL = { c0: lwRv, c1: lwRv };
+const lwLs = g => `<p>${g.lost.length > 3 ? `<b>${g.lost.length} serious things were known in the room and then lost.</b> Nobody hid them. The person who knew went home. ` : ""}${g.down2 > 3 ? "You kept losing systems you'd already had. That usually means repairs ran ahead of finding out. " : ""}The pull in a room like this is to put everyone on repairs, because repairs are what people can see. But finding out how they got in is what tells you which doors to shut, which copies to trust, and what you can honestly say.</p>${g.S.theft ? `<p>${g.paid ? "Paying didn't settle the question of the files. Nobody can show you that a copy was deleted." : "The files were already gone before you sat down. What you could still change was whether people heard it from you first."}</p>` : ""}<p>The loudest loose ends were mostly about blue paint and laptops. The serious ones were quiet, and described something small.</p><p><b>Carry this out:</b> before you hand anything over, ask what would hurt someone if you were the only person who knew it. Write that down first. Then send some people home before they need it, not after.</p>`;
+const LESSON = { c0: lwLs, c1: lwLs };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
