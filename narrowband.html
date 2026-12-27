@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Narrowband</title>
+<!-- BUILD: ARCD-20261227-1851Z | SHIPPED: 2026-12-27T18:51:24Z -->
+<meta name="build-id" content="ARCD-20261227-1851Z">
+<meta name="shipped-utc" content="2026-12-27T18:51:24Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#6a3d9a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#cdb4ff;--acc-ink:#240a45;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#cdb4ff;--acc-ink:#240a45;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.chip svg{color:inherit!important}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Narrowband</h1><div class="meta" id="hdr">first contact</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Something is out there. Or is it?</h2>
+    <p class="sub" style="margin:0">Sort real signals from false alarms, turn a string of pulses into a picture, then learn to count in someone else's numbers. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Narrowband"</h2>
+    <p>Nature is noisy across wide stretches of the radio dial. A tone squeezed into one thin channel almost always comes from a transmitter. The hard question is whose.</p>
+    <p class="sub">The signals, worlds, digits and odds in this game are invented. The history below is real.</p>
+  </div>
+  <div class="card">
+    <h2>False alarms that taught us something</h2>
+    <details open><summary>The signal from the nearest star</summary>
+      <p>On 29 April 2019 the Parkes telescope in Australia, pointed at Proxima Centauri, recorded a narrow, drifting tone near 982 MHz. It had much of what a search for other civilizations looks for. The team worked through it step by step and concluded that it was our own electronics: several local signals mixing together (<a href="https://arxiv.org/abs/2111.06350">Sheikh and colleagues, 2021</a>).</p></details>
+    <details><summary>The microwave oven</summary>
+      <p>The same telescope had been picking up odd, millisecond-long bursts that looked a lot like signals from deep space. In 2015 the cause was found. Someone was opening a microwave oven door before it had finished, while the telescope happened to be at the right angle (<a href="https://arxiv.org/abs/1504.02165v1">Petroff and colleagues, 2015</a>).</p></details>
+    <details><summary>Little green men</summary>
+      <p>In 1967 Jocelyn Bell noticed sharp radio pulses arriving every 1.3 seconds. She and Antony Hewish jokingly labeled the source LGM-1, for "little green men". Then she found a second one in a different part of the sky, and two separate civilizations calling at once seemed very unlikely. They were pulsars, a new kind of star (<a href="https://www.aps.org/publications/apsnews/200602/history.cfm">American Physical Society</a>).</p></details>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Rare things and good tests</summary>
+      <p>Suppose 1 signal in 100 is real, and a test is right 95% of the time. Out of 100 signals it will probably flag the real one, and about 5 others too. So a flagged signal is still more likely to be false. Several different checks together can fix that, as long as they don't all get fooled by the same thing.</p></details>
+    <details><summary>Why prime numbers make good frames</summary>
+      <p>On 16 November 1974 the Arecibo telescope sent 1,679 pulses toward the star cluster M13. That number is 23 times 73, and both are prime, so there are only two ways to lay the pulses out in a full rectangle. One of them is a picture, with a human figure and our solar system in it (<a href="https://www.scientificamerican.com/article/the-arecibo-message-earths-first-interstellar-transmission-turns-50/">Scientific American</a>). Every string in the second mission works the same way.</p></details>
+    <details><summary>Even experts can't always read it</summary>
+      <p>Frank Drake, the main author of that message, had tried a 551-pulse version out on colleagues in 1961. According to the same article, only one person decoded it.</p></details>
+    <details><summary>Counting in other bases</summary>
+      <p>We count in tens, so 23 means two tens and three. With only four digits, 23 would mean two fours and three, which is eleven. Numbers are a natural place to start with a stranger, because sums are true everywhere, whatever the symbols look like.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Sheikh, S. et al. (2021) Analysis of the Breakthrough Listen signal of interest blc1. <i>Nature Astronomy</i> 5.</li>
+      <li>Freudenthal, H. <i>Lincos: Design of a Language for Cosmic Intercourse</i> (1960).</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Is anyone there: each run has one to three real signals, at least three satellites and at least two natural sources, and the odds for each check are invented round figures. Real checks aren't independent the way these are, and real searches see far fewer promising signals than this. Find the picture: every pulse has a fixed chance of being flipped on each listen, separately. Each right answer is worth 30, all three add 10, and each extra listen costs 3. The width is always one of two prime factors. Learn to count: numbers read left to right, biggest place first, with no leading zeros. Each round gives up to 50 for the share of signs you get right and another 50 for getting them all, less 6 for each extra statement. The equals sign, the reading order and the number of digits are given to you, which a real stranger wouldn't do. The expert plays several versions of the same sound method, from hasty to careful, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 90 points in the first mission and 150 in the others.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== 1. is anyone there? =====================
+// Twelve signals and a limited number of telescope hours. Each check says yes or no, with odds that depend on what the signal really is.
+const SF = { n: 12, hours: 44, prior: { L: 0.4, S: 0.25, N: 0.18, R: 0.17 } }, SK = ["L", "S", "N", "R"];
+const TST = [
+  { k: "width", h: 1, p: { L: 0.7, S: 0.9, N: 0.02, R: 0.98 } }, { k: "drift", h: 1, p: { L: 0.05, S: 0.65, N: 0.6, R: 0.97 } }, { k: "away", h: 2, p: { L: 0.05, S: 0.3, N: 0.98, R: 0.98 } },
+  { k: "back", h: 2, p: { L: 0.12, S: 0.06, N: 0.92, R: 0.85 } }, { k: "other", h: 4, p: { L: 0.01, S: 0.04, N: 0.97, R: 0.97 } }];
+// points for each call: 0 interference, 1 natural, 2 announce it
+const CALLV = [{ L: 8, S: 8, N: -8, R: -30 }, { L: -10, S: -10, N: 15, R: -25 }, { L: -60, S: -60, N: -60, R: 60 }];
+function sfPost(res) { const w = SK.map(k => TST.reduce((p, T, i) => res[i] == null ? p : p * (res[i] ? T.p[k] : 1 - T.p[k]), SF.prior[k])), z = w.reduce((a, b) => a + b, 0); return Object.fromEntries(SK.map((k, i) => [k, w[i] / z])); }
+const callEV = P => CALLV.map(v => SK.reduce((s, k) => s + P[k] * v[k], 0));
+function sfNew(seed) {
+  const r = rng(seed * 71 + 19), C = [];
+  const nr = 1 + Math.floor(r() * 3), deck = [..."R".repeat(nr), ..."SSS", ..."NN"]; while (deck.length < SF.n) deck.push(r() < 0.15 ? "N" : "L"); for (let i = SF.n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]]; }
+  for (const kind of deck) { C.push({ kind, out: TST.map(T => r() < T.p[kind]), res: TST.map(() => null), mhz: 1100 + Math.round(r() * 5000) / 10, call: null, pts: 0 }); }
+  return { kind: "sf", seed, t: 0, i: 0, C, left: SF.hours, pts: 0, hist: [], over: false, out: null };
+}
+// action: ["t", check] or ["c", call]
+function sfStep(g, a) {
+  if (g.over) return; const c = g.C[g.i];
+  if (a[0] === "t") { const T = TST[a[1]]; if (!T || c.res[a[1]] != null || T.h > g.left) return; c.res[a[1]] = c.out[a[1]]; g.left -= T.h; g.t++; return; }
+  const v = CALLV[a[1]]; if (!v) return; c.call = a[1]; c.pts = v[c.kind]; c.P = sfPost(c.res); g.pts += c.pts; g.hist.push(c); g.i++; g.t++; if (g.i >= SF.n) { g.over = true; g.out = "done"; }
+}
+// the best plan for one signal when an hour is worth `lam` points: works backwards through every set of answers
+const sfMemo = {};
+function sfPlan(res, lam) { const M = sfMemo[lam] = sfMemo[lam] || new Map(), k = res.map(x => x == null ? "-" : +x).join(""); if (M.has(k)) return M.get(k);
+  const P = sfPost(res), ev = callEV(P); let best = { v: Math.max(...ev), a: ["c", ev.indexOf(Math.max(...ev))] };
+  TST.forEach((T, i) => { if (res[i] != null) return; const py = SK.reduce((s, q) => s + P[q] * T.p[q], 0), y = res.slice(), n = res.slice(); y[i] = true; n[i] = false; const v = -lam * T.h + py * sfPlan(y, lam).v + (1 - py) * sfPlan(n, lam).v; if (v > best.v + 1e-9) best = { v, a: ["t", i] }; }); M.set(k, best); return best; }
+const LAMS = [0.5, 1.5, 3, 4.5, 6, 8];
+const sfPlay = lam => g => { const a = sfPlan(g.C[g.i].res, lam).a; if (a[0] === "t" && TST[a[1]].h > g.left) { const ev = callEV(sfPost(g.C[g.i].res)); return ["c", ev.indexOf(Math.max(...ev))]; } return a; };
+const sfNaive = g => { const c = g.C[g.i]; return c.res[0] == null && g.left ? ["t", 0] : c.res[1] == null && g.left ? ["t", 1] : ["c", c.res[0] && c.res[1] ? 2 : c.res[0] ? 0 : 1]; };   // a clean, drifting tone looks alien enough
+
+// ===================== 2. find the picture =====================
+// A string of pulses that only makes sense at the right width. Each extra listen costs points and averages the noise away.
+const PF = [{ W: 19, H: 11, s: 3, p: 0.18 }, { W: 23, H: 13, s: 4, p: 0.24 }, { W: 31, H: 13, s: 6, p: 0.28 }, { W: 43, H: 17, s: 9, p: 0.32 }], PFC = 3, PFM = 20;
+const pfDots = L => Math.floor((L.W - 2) / 2);
+function pfDraw(L, F) { const b = Array(L.W * L.H).fill(0), on = (x, y) => { b[y * L.W + x] = 1; }, base = L.H - 4;
+  for (let i = 0; i < F.dots; i++) on(1 + 2 * i, 1);
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 5; x++) if (!((x === 0 || x === 4) && (y === 0 || y === 4))) on(1 + x, base - 4 + y);
+  F.h.forEach((h, i) => { for (let y = 0; y < h; y++) for (let x = 0; x < 3; x++) on(7 + 4 * i + x, base - y); }); for (let x = 0; x < 3; x++) on(7 + 4 * F.home + x, L.H - 2); return b; }
+function pfNew(seed) { const g = { kind: "pf", seed, r: rng(seed * 53 + 23), t: 0, k: 0, pts: 0, hist: [], over: false, out: null }; pfDeal(g); return g; }
+function pfDeal(g) { const L = PF[g.k], r = g.r, h = Array(L.s).fill(0), n = 2 + Math.floor(r() * (L.s - 1)); const idx = h.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  idx.slice(0, n).forEach(i => h[i] = 2 + Math.floor(r() * 4)); const F = { h, n, home: idx[Math.floor(r() * n)], dots: 2 + Math.floor(r() * (pfDots(L) - 1)) }; F.mark = h.slice(0, F.home + 1).filter(x => x).length; g.L = L; g.F = F; g.bits = pfDraw(L, F); g.cnt = g.bits.map(() => 0); g.m = 0; pfHear(g); }
+function pfHear(g) { g.bits.forEach((b, i) => { if (g.r() < g.L.p ? !b : b) g.cnt[i]++; }); g.m++; }
+// action: ["l"] listen again, or ["a", worlds, which is marked, dots]
+function pfStep(g, a) {
+  if (g.over) return; if (a[0] === "l") { if (g.m < PFM) { pfHear(g); g.t++; } return; }
+  const F = g.F, ok = [a[1] === F.n, a[2] === F.mark, a[3] === F.dots], raw = ok.filter(x => x).length * 30 + (ok.every(x => x) ? 10 : 0), pts = Math.max(0, raw - PFC * (g.m - 1)); g.pts += pts; g.hist.push({ k: g.k + 1, L: g.L, F, bits: g.bits, cnt: g.cnt, m: g.m, a: a.slice(1), ok, pts }); g.t++; g.k++; if (g.k >= PF.length) { g.over = true; g.out = "done"; } else pfDeal(g);
+}
+// reads the averaged picture by asking which drawing best explains every pixel
+function pfRead(g) { const L = g.L, lr = Math.log((1 - L.p) / L.p), s = (x, y) => (2 * g.cnt[y * L.W + x] - g.m) * lr, base = L.H - 4, soft = v => { const m = Math.max(...v), e = v.map(x => Math.exp(x - m)), z = e.reduce((a, b) => a + b, 0); return e.map(x => x / z); };
+  const row = y => i => { let t = 0; for (let x = 0; x < 3; x++) t += s(7 + 4 * i + x, y); return t; }, H = [];
+  for (let i = 0; i < L.s; i++) { const v = [0], add = []; let t = 0; for (let h = 1; h <= 5; h++) { t += row(base - h + 1)(i); add[h] = t; } for (let h = 2; h <= 5; h++) v.push(add[h] + Math.log(0.4)); H.push(1 - soft(v)[0]); }
+  const mk = soft(H.map((q, i) => row(L.H - 2)(i) + Math.log(q + 1e-9))), D = [0, 0]; let t = 0; for (let d = 1; d <= pfDots(L); d++) { t += s(1 + 2 * (d - 1), 1); if (d > 1) D[d] = t; } const dv = soft(D.slice(2)), di = dv.indexOf(Math.max(...dv)), hi = mk.indexOf(Math.max(...mk));
+  const is = H.map((q, i) => i === hi ? 1 : q), pn = is.reduce((a, q) => a * Math.max(q, 1 - q), 1), pm = mk[hi] * is.slice(0, hi + 1).reduce((a, q) => a * Math.max(q, 1 - q), 1), n = Math.max(2, is.filter(q => q > 0.5).length);
+  return { a: ["a", n, is.slice(0, hi + 1).filter(q => q > 0.5).length, di + 2], loss: 30 * (3 - pn - pm - dv[di]) + 10 * (1 - pn * pm * dv[di]) }; }
+const pfPlay = th => g => { const R = pfRead(g); return R.loss > th && g.m < PFM ? ["l"] : R.a; };
+
+// ===================== 3. learn to count =====================
+// Sums written in unknown digits and an unknown base. Each extra statement costs points.
+const NL = [{ B: 3, ops: 1, top: 8 }, { B: 4, ops: 2, top: 13 }, { B: 6, ops: 2, top: 30 }], NLC = 6, NLM = 12, NL0 = 1;
+const perms = n => { const out = [], go = (a, r) => { if (!r.length) out.push(a); else r.forEach((x, i) => go([...a, x], r.filter((_, j) => j !== i))); }; go([], Array.from({ length: n }, (_, i) => i)); return out; };
+const NLP = Object.fromEntries(NL.map(L => [L.B, perms(L.B)])), inBase = (n, B) => { const d = []; do { d.unshift(n % B); n = Math.floor(n / B); } while (n); return d; };
+// a statement holds glyph numbers: a, op, b, c. dig[glyph] is a digit, op[sign] is 0 plus or 1 times
+const val = (gs, dig, B) => gs.reduce((v, x) => v * B + dig[x], 0);
+const holds = (s, dig, flip, B) => { const a = val(s.a, dig, B), b = val(s.b, dig, B); return ((s.op ^ flip) ? a * b : a + b) === val(s.c, dig, B) && [s.a, s.b, s.c].every(x => x.length < 2 || dig[x[0]] !== 0); };
+const nlFit = (S, L) => { const out = []; for (const d of NLP[L.B]) for (let f = 0; f < L.ops; f++) if (S.every(s => holds(s, d, f, L.B))) out.push({ d, f }); return out; };
+function nlNew(seed) { const g = { kind: "nl", seed, r: rng(seed * 37 + 31), t: 0, k: 0, pts: 0, hist: [], over: false, out: null }; nlDeal(g); return g; }
+function nlDeal(g) { const L = NL[g.k], r = g.r; g.L = L; for (let tries = 0; ; tries++) {
+  const dig = NLP[L.B][Math.floor(r() * NLP[L.B].length)], flip = L.ops > 1 && r() < 0.5 ? 1 : 0, sh = n => inBase(n, L.B).map(d => dig.indexOf(d)), S = [], seen = new Set();
+  while (S.length < NLM) { const x = L.ops > 1 && r() < 0.45 ? 1 : 0, a = Math.floor(r() * (x ? L.B + 3 : L.top)) + (x ? 2 : 0), b = Math.floor(r() * (x ? L.B + 1 : L.top)) + (x ? 2 : 1), key = [a, x, b].join(); if (seen.has(key)) { if (r() < 0.02) break; continue; } seen.add(key); S.push({ a: sh(a), b: sh(b), c: sh(x ? a * b : a + b), op: x ^ flip }); }
+  if (S.length === NLM && new Set(S.flatMap(s => [...s.a, ...s.b, ...s.c])).size === L.B && nlFit(S.slice(0, NLM - 2), L).length === 1 && nlFit(S.slice(0, NL0), L).length > 1) { g.dig = dig; g.flip = flip; g.S = S; g.m = NL0; g.look = [0, 1, 2, 3, 4, 5, 6, 7].map(x => [r(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]); return; } } }
+// action: ["l"] ask for another statement, or ["a", [digit for each glyph], flip]
+function nlStep(g, a) {
+  if (g.over) return; if (a[0] === "l") { if (g.m < NLM) { g.m++; g.t++; } return; }
+  const L = g.L, okd = g.dig.map((d, i) => a[1][i] === d), n = L.B + (L.ops > 1 ? 1 : 0), good = okd.filter(x => x).length + (L.ops > 1 && a[2] === g.flip ? 1 : 0), raw = 50 * good / n + (good === n ? 50 : 0), pts = Math.max(0, Math.round(raw - NLC * (g.m - NL0))); g.pts += pts;
+  g.hist.push({ k: g.k + 1, L, S: g.S, m: g.m, dig: g.dig, flip: g.flip, look: g.look, a: a.slice(1), good, n, pts, fits: nlFit(g.S.slice(0, g.m), L).length }); g.t++; g.k++; if (g.k >= NL.length) { g.over = true; g.out = "done"; } else nlDeal(g);
+}
+function nlRead(g) { const L = g.L, F = nlFit(g.S.slice(0, g.m), L), n = L.B + (L.ops > 1 ? 1 : 0), cd = Array.from({ length: L.B }, () => Array(L.B).fill(0)), cf = [0, 0]; F.forEach(q => { q.d.forEach((d, i) => cd[i][d]++); cf[q.f]++; }); let best = F[0], bs = -1; for (const q of F) { const s = q.d.reduce((t, d, i) => t + cd[i][d], 0) + (L.ops > 1 ? cf[q.f] : 0); if (s > bs) { bs = s; best = q; } } return { a: ["a", best.d.slice(), best.f], loss: 50 * (1 - bs / F.length / n) + 50 * (1 - 1 / F.length), n: F.length }; }
+const nlPlay = th => g => { const R = nlRead(g); return R.loss > th && g.m < NLM ? ["l"] : R.a; };
+
+// The expert plays several sound styles, from hasty to careful, and keeps whichever did best on this seed.
+const NBK = {
+  c0: { make: sfNew, step: sfStep, styles: LAMS.map(sfPlay), naive: sfNaive, floor: 90 },
+  c1: { make: pfNew, step: pfStep, styles: [2, 4, 7, 12, 20].map(pfPlay), naive: g => pfRead(g).a, floor: 150 },
+  c2: { make: nlNew, step: nlStep, styles: [2, 6, 10, 16, 25].map(nlPlay), naive: g => { const q = nlFit(g.S.slice(0, g.m), g.L)[0]; return ["a", q.d.slice(), q.f]; }, floor: 150 } };
+const nbBest = {};
+function nbStyle(m, seed) { const K = NBK[m], key = m + ":" + seed; if (nbBest[key] == null) { let b = 0, bv = -1e9; K.styles.forEach((f, i) => { const g = K.make(seed); while (!g.over) K.step(g, f(g)); if (g.pts > bv) { bv = g.pts; b = i; } }); nbBest[key] = b; } return K.styles[nbBest[key]]; }
+const NBM = k => ({ make: NBK[k].make, step: NBK[k].step, points: g => g.pts, bots: { expert: g => nbStyle(k, g.seed)(g), naive: NBK[k].naive }, floor: NBK[k].floor });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: NBM("c0"), c1: NBM("c1"), c2: NBM("c2") };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1851Z", STAMP = "2026-12-27T18:51:24Z", KEY = "narrowband.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  c0: { icon: "📡", name: "Is anyone there?", tag: "Twelve strange signals. Most of them are us.", unit: "step", brief: "Twelve signals have come through the filter. Most are our own radio noise, some are satellites, a few are natural objects, and one to three are really from someone else. You have 44 hours of telescope time to share between checks. No single check is proof. Call each signal interference, natural, or the real thing. Announcing a false alarm costs as much as a true find earns." },
+  c1: { icon: "🖼️", name: "Find the picture", tag: "A string of pulses that hides a drawing.", unit: "step", brief: "Someone is sending the same string of pulses over and over. Laid out in rows of the right width, it becomes a picture: their star, their worlds, and a mark under their home. Static flips some of the pulses. Every extra listen costs 3 points and averages out more of the static. Find the width, read the picture, and answer three questions." },
+  c2: { icon: "🔢", name: "Learn to count", tag: "Sums in digits nobody has seen before.", unit: "step", brief: "Now they're sending arithmetic. Every statement is true, but the digits are theirs, and they may not count in tens. Work out what each digit means. Every extra statement costs 6 points, and getting all of it right is worth half of each round." }
+};
+const ORDER = ["c0", "c1", "c2"];
+let sel = null;
+const TT_ = { width: ["Is the tone narrow?", "Nature smears radio across many channels. Transmitters don't."], drift: ["Does its pitch slide as the Earth turns?", "A tone from the sky should. One from the building next door usually doesn't."], away: ["Does it vanish when we point away?", "If it's still there, it's leaking in from nearby."], back: ["Is it there again tomorrow, in the same place?", "Satellites move on. Stars don't."], other: ["Can a second observatory see it?", "Slow to arrange, and hard to fool."] };
+const YN = { width: ["Narrow", "Broad"], drift: ["It slides", "It stays put"], away: ["Vanishes", "Still there"], back: ["Back again", "Gone"], other: ["They see it", "They don't"] };
+const CALLN = ["Interference", "Natural", "Announce it"], KN = { L: "our own radio noise", S: "a satellite", N: "a natural object", R: "the real thing" };
+// a waterfall picture: frequency across, time down. It only shows what the checks have told you.
+function fall(c) { const n = c.res[0], d = c.res[1], r = rng(Math.round(c.mhz * 10)), W = 340, H = 96; let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Signal display: ${n == null ? "tone not measured yet" : n ? "a narrow line" : "a broad smear"}${d == null ? "" : d ? ", sliding" : ", steady"}" style="display:block;width:100%;max-width:460px;border-radius:8px;background:var(--chip);margin:8px 0">`;
+  for (let i = 0; i < 260; i++) s += `<rect x="${(r() * W).toFixed(0)}" y="${Math.floor(r() * 24) * 4}" width="4" height="3" fill="var(--ink2)" opacity="${(0.08 + r() * 0.22).toFixed(2)}"/>`;
+  for (let i = 0; i < 24; i++) { const x = 150 + (d ? i * 2.4 : 0), w = n === false ? 90 : n ? 4 : 22; s += `<rect x="${(x - w / 2).toFixed(1)}" y="${i * 4}" width="${w}" height="3" fill="var(--acc)" opacity="${n === false ? (0.2 + r() * 0.3).toFixed(2) : n ? 0.95 : (0.35 + r() * 0.2).toFixed(2)}"/>`; } return s + "</svg>"; }
+const sfTell = c => `You called ${c.mhz.toFixed(1)} MHz ${["interference", "natural", "the real thing"][c.call]}. It was <b>${KN[c.kind]}</b>. ${c.pts >= 0 ? "+" : "−"}${Math.abs(c.pts)} points.`;
+const playSf = () => { const g = G, c = g.C[g.i], h = g.hist[g.hist.length - 1], fresh = c.res.every(x => x == null);
+  $("pBrief").classList.toggle("hide", g.i > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.i, SF.n, `Signal ${g.i + 1} of ${SF.n}`, `${g.left} hours left · ${g.pts} points`);
+  $("pState").innerHTML = (fresh && h ? note(sfTell(h), h.pts >= 0 ? "" : "warn") : "") + `<h2 style="margin-top:0">Signal at ${c.mhz.toFixed(1)} MHz</h2>${fall(c)}` + TST.map((T, i) => `<button type="button" class="ghost nbT" data-t="${i}" ${c.res[i] != null || T.h > g.left ? "disabled" : ""}><span><b>${TT_[T.k][0]}</b><br><span class="sub">${TT_[T.k][1]}</span></span><span class="nbR">${c.res[i] == null ? `${T.h} h` : `<b class="${c.res[i] ? "ok" : "no"}">${YN[T.k][c.res[i] ? 0 : 1]}</b>`}</span></button>`).join("");
+  $("pCtl").innerHTML = `<b>What is it?</b><div class="chips" style="margin-top:8px">${CALLN.map((n, i) => `<button type="button" class="chip" data-c="${i}">${n}</button>`).join("")}</div><details style="margin-top:12px"><summary>How often each answer is yes</summary><table><tr><th style="text-align:left">Check</th><th>Noise</th><th>Satellite</th><th>Natural</th><th>Real</th></tr>${TST.map(T => `<tr><td style="text-align:left">${YN[T.k][0]}</td>${SK.map(k => `<td>${pct(T.p[k])}</td>`).join("")}</tr>`).join("")}<tr><td style="text-align:left">How common</td>${SK.map(k => `<td>${pct(SF.prior[k])}</td>`).join("")}</tr></table><p class="sub">Right calls earn 8 for interference, 15 for natural and 60 for the real thing. A false announcement costs 60. Missing a real one costs 25 to 30.</p></details>`;
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => act(["t", +b.dataset.t])); document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => act(["c", +b.dataset.c])); $("pGo").classList.add("hide");
+  $("pChartH").textContent = "Calls so far"; $("pChart").innerHTML = g.hist.length ? sfTable(g) : '<p class="sub">Each signal you call is listed here.</p>'; };
+const sfTable = g => `<table><tr><th style="text-align:left">Signal</th><th>You said</th><th>It was</th><th>Points</th></tr>${g.hist.map(c => `<tr><td style="text-align:left">${c.mhz.toFixed(1)}</td><td>${CALLN[c.call].replace("Announce it", "Real")}</td><td>${{ L: "noise", S: "satellite", N: "natural", R: "real" }[c.kind]}</td><td>${c.pts}</td></tr>`).join("")}</table>`;
+// draws pulses in rows of width w; darker means heard more often
+function pfPaint(cv, v, w, mx) { const rows = Math.ceil(v.length / w), box = Math.min(cv.parentElement.clientWidth || 340, 460), z = Math.min(box / w, 380 / rows), d = window.devicePixelRatio || 1; cv.width = Math.round(w * z * d); cv.height = Math.round(rows * z * d); cv.style.width = w * z + "px"; cv.style.height = rows * z + "px"; const x = cv.getContext("2d"); x.fillStyle = getComputedStyle(document.body).getPropertyValue("--ink") || "#000";
+  v.forEach((c, i) => { x.globalAlpha = 0.04 + 0.96 * c / mx; const a = Math.round(i % w * z * d), b = Math.round(Math.floor(i / w) * z * d); x.fillRect(a, b, Math.max(1, Math.round((i % w + 1) * z * d) - a - (z * d > 5 ? 1 : 0)), Math.max(1, Math.round((Math.floor(i / w) + 1) * z * d) - b - (z * d > 5 ? 1 : 0))); }); }
+const PFQ = ["worlds", "marked world", "dots"], pfTell = h => `Round ${h.k}: ${h.ok.every(x => x) ? "all three right" : `${h.ok.filter(x => x).length} of 3 right`}. There were ${h.F.n} worlds, number ${h.F.mark} was marked, and the top row had ${h.F.dots} dots. +${h.pts} points.`;
+const playPf = () => { const g = G, L = g.L, h = g.hist[g.hist.length - 1]; if (!sel || sel.key !== g.k) sel = { key: g.k, w: 10, a: [2, 1, 2] };
+  $("pBrief").classList.toggle("hide", g.k > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.k, PF.length, `Round ${g.k + 1} of ${PF.length}`, `heard ${g.m} time${g.m === 1 ? "" : "s"} · ${g.pts} points`);
+  $("pState").innerHTML = (g.m === 1 && h ? note(pfTell(h), h.ok.every(x => x) ? "" : "warn") : "") + `<p style="margin-top:0">The string is <b>${g.bits.length} pulses</b> long. ${g.k ? "" : "At the right width it fills a perfect rectangle, with nothing left over. "}About ${pct(L.p)} of the pulses are flipped each time.</p>` + stepper("nw", "Row width", sel.w, 60, "", null, 5) + `<p class="sub" id="nwT" aria-live="polite"></p><div style="display:flex;justify-content:center;min-height:120px"><canvas id="nbC" role="img" aria-label="The pulses in rows"></canvas></div><button type="button" class="ghost" id="nbL" style="width:100%;margin-top:12px" ${g.m >= PFM ? "disabled" : ""}>Listen again (costs 3 points)</button>`;
+  $("pCtl").innerHTML = `<p class="sub" style="margin-top:0">The big disc on the left is their star. Worlds are the blocks beside it, up to ${L.s}, and there may be gaps.</p>` + stepper("a0", "How many worlds?", sel.a[0], L.s, "", null, 2) + stepper("a1", "Which world is marked underneath, counting out from the star?", sel.a[1], L.s, "Count worlds, not gaps.", null, 1) + stepper("a2", "How many dots in the top row?", sel.a[2], pfDots(L), "", null, 2); wire();
+  const draw = () => { sel.w = Math.max(5, num("nw")); const rest = g.bits.length % sel.w; $("nwT").textContent = rest ? `${Math.floor(g.bits.length / sel.w)} full rows, with ${rest} left over.` : `Exactly ${g.bits.length / sel.w} rows.`; pfPaint($("nbC"), g.cnt, sel.w, g.m); }; $("nw").addEventListener("input", draw); draw();
+  [0, 1, 2].forEach(i => $("a" + i).addEventListener("input", () => { sel.a[i] = num("a" + i); })); $("nbL").onclick = () => act(["l"]); $("pGo").classList.remove("hide"); $("pGo").disabled = false; $("pGo").textContent = "Send these answers"; $("pGo").onclick = () => act(["a", num("a0"), num("a1"), num("a2")]);
+  $("pChartH").textContent = "Rounds so far"; $("pChart").innerHTML = g.hist.length ? g.hist.map(h => `<p style="font-size:14px;margin:6px 0">${pfTell(h)}</p>`).join("") : '<p class="sub">Each finished round is listed here.</p>'; };
+// eight invented digits and two joining signs, drawn on a 24 by 24 grid
+const GLY = ["M12 3V21M12 12H20", "M4 6H20L12 20Z", "M5 20V10A7 7 0 0 1 19 10V20", "M5 5L19 19M5 19H12", "M12 4A8 8 0 1 0 20 12M12 12H12.1", "M4 8H20M4 16H12M12 8V16", "M6 4V20H18M18 4V12", "M4 18L9 6L14 18L20 6"], SGN = ["M7 12A5 5 0 0 1 17 12", "M7 8L12 16L17 8"];
+const gl = (i, z) => `<svg viewBox="0 0 24 24" width="${z || 24}" height="${z || 24}" aria-hidden="true" style="vertical-align:middle"><path d="${GLY[i]}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`, sg = (i, z) => `<svg viewBox="0 0 24 24" width="${z || 24}" height="${z || 24}" aria-hidden="true" style="vertical-align:middle;color:var(--acc)"><circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="${SGN[i]}" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const OPN = ["plus", "times"], OPS = ["+", "×"];
+function nlLine(s, look, d, f, B) { const numr = a => a.map(x => gl(look[x])).join(""), tr = a => a.every(x => d[x] != null) ? val(a, d, B) : a.map(x => d[x] == null ? "?" : d[x]).join(""), all = [...s.a, ...s.b, ...s.c].every(x => d[x] != null) && f != null, ok = all && holds(s, d, f, B); return `<div class="nbS"><div>${numr(s.a)} ${sg(s.op)} ${numr(s.b)} <b style="font-size:18px">=</b> ${numr(s.c)}</div><div class="sub">${tr(s.a)} ${f == null ? "?" : OPS[s.op ^ f]} ${tr(s.b)} = ${tr(s.c)}${all ? ok ? ' <b class="ok">✓ true</b>' : ' <b class="no">✗ not true</b>' : ""}</div></div>`; }
+const nlTell = h => `Round ${h.k}: ${h.good === h.n ? "every sign right" : `${h.good} of ${h.n} signs right`}, with ${h.m} statement${h.m === 1 ? "" : "s"}. +${h.pts} points.`;
+const playNl = () => { const g = G, L = g.L, h = g.hist[g.hist.length - 1]; if (!sel || sel.key !== g.k) sel = { key: g.k, d: Array(L.B).fill(null), f: L.ops > 1 ? null : 0, pick: 0 }; const full = sel.d.every(x => x != null) && sel.f != null, S = g.S.slice(0, g.m), bad = full && S.some(s => !holds(s, sel.d, sel.f, L.B));
+  $("pBrief").classList.toggle("hide", g.k > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.k, NL.length, `Round ${g.k + 1} of ${NL.length}`, `${g.pts} points`);
+  $("pState").innerHTML = (g.m === NL0 && h ? note(nlTell(h), h.good === h.n ? "" : "warn") : "") + `<p style="margin-top:0">They use <b>${L.B} digits</b>, 0 to ${L.B - 1}. So a two-digit number is worth ${L.B} times its first digit, plus its second. ${L.ops > 1 ? "One circled sign means plus and the other means times." : `The circled sign means plus.`}</p>` + S.map(s => nlLine(s, g.look, sel.d, sel.f, L.B)).join("") + `<button type="button" class="ghost" id="nbL" style="width:100%;margin-top:12px" ${g.m >= NLM ? "disabled" : ""}>Ask for another statement (costs 6 points)</button>`;
+  $("pCtl").innerHTML = `<b>What does each digit mean?</b><p class="sub" style="margin:4px 0 8px">Tap one of theirs, then one of ours.</p><div class="chips" role="group" aria-label="Their digits">${sel.d.map((v, i) => `<button type="button" class="chip nbG" data-g="${i}" aria-pressed="${sel.pick === i}" aria-label="Their digit ${i + 1}, ${v == null ? "not set" : "means " + v}">${gl(g.look[i], 28)}<span>${v == null ? "?" : v}</span></button>`).join("")}</div><div class="chips" role="group" aria-label="Our digits" style="margin-top:10px">${sel.d.map((_, v) => `<button type="button" class="chip nbD" data-v="${v}" aria-pressed="${sel.d[sel.pick] === v}">${v}</button>`).join("")}</div>` + (L.ops > 1 ? `<p style="margin:14px 0 6px"><b>And the circled signs?</b></p><div class="chips">${[0, 1].map(f => `<button type="button" class="chip" data-f="${f}" aria-pressed="${sel.f === f}">${sg(0)} ${OPN[f]}, ${sg(1)} ${OPN[1 - f]}</button>`).join("")}</div>` : "") + `<p class="sub" aria-live="polite" style="margin-bottom:0">${!full ? "Set every sign to answer." : bad ? "At least one statement isn't true with these meanings." : "Every statement is true with these meanings. Could other meanings fit too?"}</p>`;
+  document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { sel.pick = +b.dataset.g; playNl(); }); document.querySelectorAll(".nbD").forEach(b => b.onclick = () => { const v = +b.dataset.v, o = sel.d.indexOf(v); if (o === sel.pick) sel.d[o] = null; else { if (o >= 0) sel.d[o] = null; sel.d[sel.pick] = v; const n = sel.d.indexOf(null); if (n >= 0) sel.pick = n; } playNl(); }); document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { sel.f = +b.dataset.f; playNl(); });
+  $("nbL").onclick = () => act(["l"]); $("pGo").classList.remove("hide"); $("pGo").disabled = !full; $("pGo").textContent = "Send this answer"; $("pGo").onclick = () => act(["a", sel.d.slice(), sel.f]);
+  $("pChartH").textContent = "Rounds so far"; $("pChart").innerHTML = g.hist.length ? g.hist.map(h => `<p style="font-size:14px;margin:6px 0">${nlTell(h)}</p>`).join("") : '<p class="sub">Each finished round is listed here.</p>'; };
+const PLAY = { c0: playSf, c1: playPf, c2: playNl };
+const exA = g => NBM(store.cur.m).bots.expert(g);
+const COACH = {
+  c0: g => { const a = exA(g), P = sfPost(g.C[g.i].res), top = SK.slice().sort((x, y) => P[y] - P[x])[0]; return `${a[0] === "t" ? `The expert would check next: <b>${TT_[TST[a[1]].k][0].replace("?", "").toLowerCase()}</b>.` : `The expert would call it: <b>${CALLN[a[1]].toLowerCase()}</b>.`} On the answers so far there's a ${pct(P.R)} chance it's real${top === "R" ? "" : `, and it's most likely ${KN[top]}`}.`; },
+  c1: g => { const a = exA(g); return `The right width divides the length exactly, and here it's <b>${g.L.W}</b>. ${a[0] === "l" ? "The expert would <b>listen again</b>: the picture is still too uncertain." : `The expert would stop here and answer <b>${a[1]}</b> worlds, number <b>${a[2]}</b> marked, <b>${a[3]}</b> dots.`}`; },
+  c2: g => { const a = exA(g), n = nlFit(g.S.slice(0, g.m), g.L).length; return `${n === 1 ? "Only one set of meanings fits every statement." : `${n} different sets of meanings still fit.`} The expert would ${a[0] === "l" ? "<b>ask for another statement</b>" : `<b>answer</b>: ${a[1].map((d, i) => `${gl(g.look[i], 20)} is ${d}`).join(", ")}${g.L.ops > 1 ? `, ${sg(0, 20)} is ${OPN[a[2]]}` : ""}`}.`; } };
+const NUDGE = {
+  c0: g => { const c = g.C[g.i], n = c.res.filter(x => x != null).length; if (c.res[0] && c.res[1] && c.res[2] == null && c.res[3] == null && c.res[4] == null) return "A narrow tone that slides looks exciting, but satellites do that too. What would tell them apart?"; if (g.left < 6 && g.i < SF.n - 3) return "You're nearly out of hours, with several signals to go. One cheap check each will do more than a full workup on one."; if (n && sfPost(c.res).L > 0.93) return "This one looks settled. Save the hours for the next."; return null; },
+  c1: g => { const N = g.bits.length; if (N % (sel ? sel.w : 10)) return `Which numbers divide ${N} exactly? Only those widths can fill a rectangle.`; if (g.m < 3 && g.k > 1) return "With this much static, single dots are hard to trust. The blocks are easier to read than the dots."; return null; },
+  c2: g => { if (g.k === 0 && g.m === 1) return "Look for a digit that changes nothing when it's added."; if (g.L.ops > 1 && g.m <= 2) return "Times usually makes bigger numbers than plus. Which circled sign has the longer answers?"; const n = nlFit(g.S.slice(0, g.m), g.L).length; return n > 4 ? "Several different sets of meanings still fit everything you've heard." : null; } };
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "first contact"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, 99) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "a" || a[0] === "c") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "trust two checks", c1: "one listen, then guess", c2: "first thing that fits" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const GAUGES = {
+  c0: g => { const fa = g.hist.filter(c => c.call === 2 && c.kind !== "R").length, R = g.hist.filter(c => c.kind === "R"), hit = R.filter(c => c.call === 2).length, right = g.hist.filter(c => c.pts > 0).length; return [
+    { name: "Real signals found", v: hit / R.length, good: 1, ok: 0.5, hi: true, show: `${hit} of ${R.length}`, dir: "Ideally all of them.", why: "They're why the telescope is there." },
+    { name: "False alarms announced", v: fa, good: 0, ok: 1, hi: false, show: fa, dir: "Ideally none.", why: "Each one makes the next announcement harder to believe." },
+    { name: "Right calls", v: right, good: 11, ok: 9, hi: true, show: `${right} of ${SF.n}`, dir: "Ideally 11 or more.", why: "Clearing away noise is most of the job." },
+    { name: "Hours left unused", v: g.left, good: 6, ok: 14, hi: false, show: g.left, dir: "Ideally 6 or fewer.", why: "Unused hours are checks you could have made." }]; },
+  c1: g => { const m = g.hist.map(h => h.m), ok = g.hist.flatMap(h => h.ok).filter(x => x).length, r = g.hist.filter(h => h.ok.every(x => x)).length; return [
+    { name: "Questions right", v: ok, good: 11, ok: 8, hi: true, show: `${ok} of 12`, dir: "Ideally 11 or 12.", why: "Each is worth 30 points." },
+    { name: "Pictures read perfectly", v: r, good: 3, ok: 2, hi: true, show: `${r} of 4`, dir: "Ideally 3 or 4.", why: "A perfect read adds 10." },
+    { name: "Listens spent", v: m.reduce((a, b) => a + b, 0), good: 30, ok: 42, hi: false, show: m.join(", "), dir: "Ideally 30 or fewer in all.", why: "Noisier rounds deserve more of them." }]; },
+  c2: g => { const p = g.hist.filter(h => h.good === h.n).length, ex = g.hist.reduce((a, h) => a + h.m - NL0, 0), gs = g.hist.filter(h => h.fits > 1).length; return [
+    { name: "Rounds fully decoded", v: p, good: 3, ok: 2, hi: true, show: `${p} of 3`, dir: "Ideally all 3.", why: "Half of each round's points need every sign right." },
+    { name: "Extra statements", v: ex, good: 6, ok: 10, hi: false, show: ex, dir: "Ideally 6 or fewer.", why: "Each costs 6 points." },
+    { name: "Answers sent while others still fit", v: gs, good: 0, ok: 1, hi: false, show: gs, dir: "Ideally none.", why: "If two readings fit, you're guessing, even if you don't feel like you are." }]; } };
+const REVEAL = {
+  c0: g => { $("dRevealH").textContent = "What they really were"; $("dReveal").innerHTML = sfTable(g) + g.hist.filter(c => c.pts < 0).map(c => `<p class="sub">${c.mhz.toFixed(1)} MHz: on the answers you had, there was a ${pct(c.P.R)} chance it was real and a ${pct(c.P[c.kind])} chance it was ${KN[c.kind]}.</p>`).join(""); },
+  c1: g => { $("dRevealH").textContent = "The pictures without static"; $("dReveal").innerHTML = g.hist.map((h, i) => `<p style="font-size:14px;margin:14px 0 6px"><b>${pfTell(h)}</b> Rows of ${h.L.W}.</p><div><canvas id="rv${i}" role="img" aria-label="Clean picture for round ${h.k}"></canvas></div>`).join(""); g.hist.forEach((h, i) => pfPaint($("rv" + i), h.bits, h.L.W, 1)); },
+  c2: g => { $("dRevealH").textContent = "Their digits"; $("dReveal").innerHTML = g.hist.map(h => `<p style="font-size:14px;margin:14px 0 6px"><b>${nlTell(h)}</b>${h.fits > 1 ? ` When you answered, ${h.fits} sets of meanings still fit.` : ""}</p><p>${h.dig.map((d, i) => `<span style="white-space:nowrap;margin-right:14px">${gl(h.look[i])} = ${d}${h.a[0][i] === d ? "" : ` <span class="no">(you said ${h.a[0][i]})</span>`}</span>`).join("")}${h.L.ops > 1 ? `<span style="white-space:nowrap">${sg(0)} = ${OPN[h.flip]}</span>` : ""}</p>${h.S.slice(0, h.m).map(s => nlLine(s, h.look, h.dig, h.flip, h.L.B)).join("")}`).join(""); } };
+const LESSON = {
+  c0: g => `<p>A narrow, drifting tone feels like the answer, and that's the trap. When real signals are rare, a check that's usually right still flags mostly false ones. The expert starts with cheap checks, drops anything that fails, and saves the slow, hard-to-fool ones for what's left.</p><p><b>Carry this out:</b> it's the same with security alerts. Before you believe one, ask how common the real thing is, and which single check would be hardest to fool.</p>`,
+  c1: g => `<p>The pulses never changed. Only the width did, and at the right one the noise turned into a picture. Listening again helps too, but each repeat adds less than the last: to halve the leftover static you need about four times as many listens.</p><p><b>Carry this out:</b> when data looks like garbage, try arranging it differently before you collect more. And decide how sure you need to be before you start, so you know when to stop.</p>`,
+  c2: g => `<p>Finding an answer that fits is easy. The skill is knowing whether it's the <i>only</i> one that fits. The expert keeps asking until every other reading has been ruled out, then stops at once.</p><p><b>Carry this out:</b> when your explanation fits all the facts, try to build a second one that fits them too. If you can, look for the one fact that would separate them.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
