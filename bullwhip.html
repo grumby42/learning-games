@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title>Bullwhip</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<!-- BUILD: ARCD-20261227-2225Z | SHIPPED: 2026-12-27T22:25:43Z -->
 <!-- Original game and text. Mechanics modeled on the Beer Distribution Game (MIT System Dynamics Group, 1960s) as studied by J. Sterman (1989). -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<meta name="build-id" content="ARCD-20261227-2225Z">
+<meta name="shipped-utc" content="2026-12-27T22:25:43Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -103,6 +103,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .gauge .gb{flex:1;min-width:0}
 .badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
 /* tap */.chip,button.ghost{min-height:44px}
+#pnGame .chip,#pnSetup .chip{min-height:44px;text-align:left}#pnGame .chip:disabled{opacity:.45}
 </style>
 </head>
 <body>
@@ -168,6 +169,64 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <div class="card"><h2>Your history</h2><div class="chart" id="shMine"></div></div>
     <button class="ghost" id="shQuit" style="width:100%">Abandon this game</button>
     <div class="card hide" id="shQ" style="margin-top:12px"><p style="margin-top:0">Abandon? It won't be logged.</p><div class="row"><button class="ghost" id="shQY">Abandon</button><button class="ghost" id="shQN">Keep playing</button></div></div>
+  </div>
+
+  <div id="pnSetup" class="hide">
+    <div class="card">
+      <h2>Your shop, their factory, and what you tell each other</h2>
+      <p class="sub" style="margin:0">You sell lanterns, about 20 a week, and one maker supplies them all. You earn $10 on each one. A customer who leaves with nothing costs you $5 in goodwill, stock costs 80 cents a week, and rent is $125 a week. You know when your sales are coming. The maker knows what's in the warehouse and when their line will be down. Every six weeks you decide what to tell them and what to ask for. Some makers keep a secret. Some don't. You aren't told which kind this one is.</p>
+    </div>
+    <div class="card">
+      <h2>Advisor</h2>
+      <div class="chips" id="pnAdv"></div><p class="sub" id="pnAdvD"></p>
+      <h3>Seed</h3>
+      <p class="sub" style="margin-top:0">Same seed, same maker, same customers. Now playing seed <b id="pnSeedV"></b>.</p>
+      <div class="chips" id="pnSeed"></div>
+    </div>
+    <button class="big" id="pnStart">Meet the maker</button>
+    <p class="sub" style="text-align:center" id="pnPb"></p>
+  </div>
+  <div id="pnGame" class="hide">
+    <div class="card">
+      <h2 id="pnWk"></h2>
+      <div id="pnPace"></div>
+      <div id="pnAfter"></div>
+      <div id="pnNews"></div>
+      <p class="sub" id="pnSoon"></p>
+      <div class="grid" style="margin-top:8px" id="pnTiles">
+        <div class="tile"><div class="k">Arrived this week</div><div class="v" id="pnArr"></div></div>
+        <div class="tile"><div class="k">Customers wanted</div><div class="v" id="pnWant"></div></div>
+        <div class="tile"><div class="k">Left on your shelf</div><div class="v" id="pnInv"></div></div>
+        <div class="tile" id="pnLostT"><div class="k">Turned away</div><div class="v" id="pnLost"></div></div>
+        <div class="tile"><div class="k">On the road, here next week</div><div class="v" id="pnRoad"></div></div>
+        <div class="tile"><div class="k">Profit so far</div><div class="v" id="pnProfit"></div></div>
+      </div>
+    </div>
+    <div class="card hide" id="pnTermsC">
+      <div id="pnLast"></div>
+      <h3>What will you tell them for the next six weeks?</h3>
+      <div class="chips" id="pnTell"></div><p class="sub" id="pnTellD"></p>
+      <h3>What will you ask for?</h3>
+      <div class="chips" id="pnAsk"></div><p class="sub" id="pnAskD"></p>
+      <div id="pnTNote"></div>
+      <button class="big" id="pnSend">Send the terms</button>
+    </div>
+    <div class="card hide" id="pnOrderC">
+      <h2>Order from the maker</h2>
+      <p class="sub" style="margin-top:0">Arrives in two weeks. They ship what they have.</p>
+      <div class="stepper">
+        <button id="pnMinus" aria-label="Order one less">−</button>
+        <input id="pnIn" type="number" inputmode="numeric" min="0" max="999" value="20" aria-label="Lanterns to order">
+        <button id="pnPlus" aria-label="Order one more">+</button>
+      </div>
+      <div class="chips" id="pnQuick"></div>
+      <div style="height:10px"></div>
+      <div id="pnNote"></div>
+      <button class="big" id="pnPlace">Send order</button>
+    </div>
+    <div class="card"><h2>Your history</h2><div class="chart" id="pnMine"></div></div>
+    <button class="ghost" id="pnQuit" style="width:100%">Abandon this game</button>
+    <div class="card hide" id="pnQ" style="margin-top:12px"><p style="margin-top:0">Abandon? It won't be logged.</p><div class="row"><button class="ghost" id="pnQY">Abandon</button><button class="ghost" id="pnQN">Keep playing</button></div></div>
   </div>
 
   <div id="setup">
@@ -254,6 +313,15 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <div class="card"><h2>Your shop</h2><div class="chart" id="shC2"></div></div>
     <div class="card"><h2>Same shortage, different rules</h2><div id="shRR"></div></div>
     <div class="card"><h2>Try next</h2><div id="shRN"></div><div style="height:8px"></div><button class="big" id="shAgain">Set up another run</button></div>
+  </div>
+  <div id="pnRes" class="hide">
+    <div class="card"><h2 id="pnRT"></h2><div id="pnRS"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="pnRG"></div></div>
+    <div class="card"><h2>Who you were dealing with</h2><div id="pnRW"></div></div>
+    <div class="card"><h2>What they really had</h2><div class="chart" id="pnC1"></div><p class="sub" id="pnC1T"></p></div>
+    <div class="card"><h2>Your shop</h2><div class="chart" id="pnC2"></div></div>
+    <div class="card"><h2>Same maker, different terms</h2><div id="pnRR"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="pnRL"></div><button class="big" id="pnAgain">Set up another run</button></div>
   </div>
   <div id="resEmpty" class="card"><h2>No finished game yet</h2><p class="sub">Play a game to the end and the debrief appears here, with the whole chain revealed.</p></div>
   <div id="resBody" class="hide">
@@ -363,6 +431,17 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   </div>
 
   <div class="card">
+    <h2>The partner: sharing your numbers</h2>
+    <details open><summary>Why sharing helps</summary>
+      <p>A supplier who sees real sales doesn't have to guess from orders, so there's less whip to pass along. Stanford's Hau Lee and Seungjin Whang described Wal-Mart sending weekly sales figures to Procter &amp; Gamble, which managed the stock of its own products there (<a href="https://www.gsb.stanford.edu/insights/sharing-information-boost-bottom-line">Stanford, 1999</a>).</p></details>
+    <details><summary>Why companies hold back</summary>
+      <p>The same article lists the reasons. Cost figures can be used to push your prices down. Forecasts can give away a promotion. A supplier may also serve your competitors, so confidentiality matters. And the systems cost money to build.</p></details>
+    <details><summary>Testing for a leak</summary>
+      <p>The false sale date is an old idea: give one party a detail nobody else has, and see where it turns up. Security teams do the same with decoy files and accounts. It shows you a leak, and it uses up some goodwill if the other side was honest.</p>
+      <p class="sub">One match proves little. In this game your rival has a sale about one week in ten for no reason at all.</p></details>
+  </div>
+
+  <div class="card">
     <h2>Where it shows up in the real world</h2>
     <ul>
       <li><b>Diapers.</b> Babies use diapers at a steady rate, yet Procter &amp; Gamble saw big swings in distributor orders for Pampers. It's the textbook case in Lee's paper.</li>
@@ -423,6 +502,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Model details</h2>
     <p class="sub" style="margin-top:0">Starting state: every company holds 12 cases, owes nothing, and has 4 cases moving in every slot of its pipeline. Order delay 2 weeks, shipping delay 2 weeks, factory brewing 3 weeks (all 1/1/2 with shorter lead times). Costs $0.50 per case held and $1.00 per case owed, per week. Computer players use Sterman's anchoring-and-adjustment rule: order = forecast + α × (target − stock − β × supply line). Typical: α 0.36, β 0.28, close to average fitted values from studies. Disciplined: α 0.40, β 1. Forecasts are exponentially smoothed (weight 0.36).</p>
+    <p class="sub"><b>The partner</b> is my own model. Customers want about 20 a week, with one lasting jump of 5 to 8 up and another down, in either order. A sale multiplies that by 2.6, a rival's sale on the same week cancels it, and a rival's sale on its own takes 30%. The maker's output takes two weeks to plan, tops out at 45 a week, and falls to 6 while the line is down, which happens three times for three weeks. Half of all makers are leaky, a quarter open and a quarter guarded. A leaky maker passes on each sale date with a 90% chance. All those numbers are invented. The expert sees only what you see and updates its guess about the maker from their answers, their claims and your rival's timing. Over 400 trial seeds, adjusting each round earned more on average than any single set of terms I tried. The score compares your profit with the expert's, counted as at least $500.</p>
   </div>
 </section>
 
@@ -662,9 +742,103 @@ const shKey = o => o.rule + "|" + o.cxl;
 const shExpert = o => shBot(o, SH_EXPERT[shKey(o)]);
 const shScore = (g, ex) => Math.max(0, Math.round(1000 * g.shops[0].profit / Math.max(300, ex.shops[0].profit)));
 /*SHORT-ENGINE-END*/
+/*PARTNER-ENGINE-START*/
+// The partner: you know your customers, they know their stock. How much do you tell each other?
+const PN = { terms: 6, len: 6, weeks: 36, base: 20, up: 2.6, upMatched: 1, rival: 0.7, chance: 0.1, leak: 0.9, cap: 45, down: 6, margin: 10, hold: 0.8, lost: 5, rent: 125, off: 0.2, inv0: 28, x0: 26 };
+const PN_TELL = ["Nothing", "Your sales", "Sales and sale dates", "Sales, and one false sale date"];
+const PN_ASK = ["Nothing", "Their stock and output", "20 cents off every item"];
+const PN_KIND = { open: "Open", guarded: "Guarded", leaky: "Leaky" };
+function pnWorld(seed) {
+  const r = rng(Math.imul((seed >>> 0) + 7, 2654435761) >>> 0); for (let i = 0; i < 8; i++) r();
+  const W = PN.weeks + 8, w = { kind: ["open", "guarded", "leaky", "open", "guarded", "leaky", "leaky", "leaky"][Math.floor(r() * 8)], d: [], promo: [], down: [], own: [], leak: [], say: [], miss: [], fake: [] };
+  let b = PN.base; const s1 = 7 + Math.floor(r() * 8), s2 = 20 + Math.floor(r() * 9), j1 = (r() < 0.5 ? -1 : 1) * (5 + Math.floor(r() * 4)), j2 = -Math.sign(j1) * (5 + Math.floor(r() * 4));
+  for (let i = 0; i <= W; i++) { if (i === s1) b += j1; if (i === s2) b += j2; w.d.push(b - 3 + Math.floor(r() * 7)); w.own.push(r() < PN.chance); w.leak.push(r() < PN.leak); w.miss.push(Math.floor(r() * 7) - 3); w.promo.push(false); w.down.push(false); }
+  for (let t = 0; t < 8; t++) { const a = 1 + t * PN.len + (t ? 0 : 3), k = a + Math.floor(r() * (t ? PN.len : 3)); if (k <= W) w.promo[k] = true; w.say.push(r());
+    const free = []; for (let i = t * PN.len + 2; i <= (t + 1) * PN.len; i++) if (i !== k) free.push(i); w.fake.push(free[Math.floor(r() * free.length)]); }
+  for (const s of [7 + Math.floor(r() * 5), 17 + Math.floor(r() * 5), 27 + Math.floor(r() * 5)]) for (let i = 0; i < 3; i++) w.down[s + i] = true;
+  return w;
+}
+function pnNew(o) {
+  const g = { opt: o, w: pnWorld(o.seed), week: 1, term: 0, phase: "terms", over: false, tell: 0, ask: 0, yes: null, trust: 0, inv: PN.inv0, pipe: [PN.base, PN.base], x: PN.x0, line: [PN.base, PN.base], fo: PN.base, fs: PN.base, profit: 0, hist: [], deals: [] };
+  g.trust = g.w.kind === "guarded" ? 0 : 1; pnDay(g); return g;
+}
+const pnTermOf = w => Math.floor((w - 1) / PN.len);
+const pnSale = (g, w) => !!g.w.promo[w];
+function pnDay(g) {                                  // a week opens: deliveries, customers, and the rival
+  const w = g.week, arr = g.pipe.shift(), told = g.deals[pnTermOf(w)], sale = pnSale(g, w);
+  g.inv += arr; g.x += Math.min(g.line.shift(), g.w.down[w] ? PN.down : PN.cap);
+  g.cur = { w, arr, sale, start: g.inv };
+  if (g.phase === "order") pnSell(g);
+}
+function pnSell(g) {
+  const w = g.week, c = g.cur, fake = g.tell === 3 && g.w.fake[g.term] === w;
+  c.leaked = g.w.kind === "leaky" && (g.tell === 2 && c.sale || fake) && g.w.leak[w]; c.rival = c.leaked || g.w.own[w]; c.fake = fake;
+  c.want = Math.round(g.w.d[w] * (c.sale ? (c.rival ? PN.upMatched : PN.up) : c.rival ? PN.rival : 1));
+  c.sold = Math.min(g.inv, c.want); g.inv -= c.sold; c.lost = c.want - c.sold;
+  c.cash = c.sold * PN.margin - c.lost * PN.lost - g.inv * PN.hold - PN.rent; g.profit += c.cash;
+  const plain = c.want / (c.sale ? (c.rival ? PN.upMatched : PN.up) : c.rival ? PN.rival : 1); g.fs += 0.35 * (plain - g.fs);
+  c.nums = g.yes && g.ask === 1 ? pnNums(g) : null;
+}
+function pnNums(g) {                                 // what they tell you: true to within three, or a rosy story
+  const w = g.week, rosy = g.w.kind === "leaky", x = Math.max(0, g.x + g.w.miss[w] + (rosy ? 14 + (w % 3) * 3 : 0));
+  return { x, down: rosy ? [] : [1, 2, 3, 4].filter(i => g.w.down[w + i]).map(i => w + i), now: rosy ? false : !!g.w.down[w] };
+}
+function pnAgree(g, tell, ask) {
+  const k = g.w.kind, t = g.trust, luck = g.w.say[g.term]; if (!ask) return null; if (!tell) return false;
+  if (ask === 1) return k === "leaky" ? true : k === "open" ? t >= 1 && luck > 0.2 : t >= 2 || luck > 0.85;
+  return tell === 2 && (k === "leaky" ? true : k === "open" ? t >= 2 : t >= 3);
+}
+function pnTerms(g, tell, ask) {
+  g.tell = tell; g.ask = ask; g.yes = pnAgree(g, tell, ask); g.phase = "order"; g.deals.push({ tell, ask, yes: g.yes, trust: g.trust, at: g.profit }); pnSell(g);
+}
+function pnOrder(g, q) {
+  const w = g.week, c = g.cur, ship = Math.min(g.x, q); g.x -= ship; g.pipe.push(ship); if (g.yes && g.ask === 2) { g.profit += ship * PN.off; c.cash += ship * PN.off; }
+  g.fo += 0.15 * (q - g.fo);
+  // The partner builds for the next three weeks of your orders, from whatever you've told them.
+  let need = g.tell ? 3 * g.fs + 12 : 3 * g.fo - 6;
+  if (g.tell >= 2) for (let i = 3; i <= 5; i++) if ((g.tell === 2 && pnSale(g, w + i)) || (g.tell === 3 && g.w.fake[pnTermOf(w + i)] === w + i && pnTermOf(w + i) === g.term)) need += g.fs * (PN.up - 1);
+  g.line.push(Math.max(0, Math.min(PN.cap, Math.round(need - g.x - sum(g.line)))));
+  g.hist.push(Object.assign({}, c, { q, ship, inv: g.inv, tell: g.tell, profit: g.profit, x: g.x }));
+  if (w % PN.len === 0) { const d = g.deals[g.term]; d.end = g.profit; g.trust = Math.max(0, Math.min(3, g.trust + (g.tell === 3 ? -2 : g.tell ? 1 : -1))); g.term++; g.phase = "terms"; }
+  if (w >= PN.weeks) { g.over = true; g.phase = "end"; return; }
+  g.week++; pnDay(g);
+}
+function pnStep(g, a) { if (g.over) return false; if (Array.isArray(a)) { if (g.phase !== "terms") return false; const t = +a[0], k = +a[1]; if (!(t >= 0 && t <= 3 && k >= 0 && k <= 2) || t % 1 || k % 1) return false; pnTerms(g, t, k); return true; } if (g.phase !== "order") return false; const q = Math.round(+a); if (!(q >= 0 && q <= 999)) return false; pnOrder(g, q); return true; }
+function pnReplay(o, acts) { const g = pnNew(o); for (const a of acts) pnStep(g, a); return g; }
+
+// The expert reads only what you can see: answers, claims against deliveries, and when the rival had a sale.
+function pnBelief(g) {
+  const p = { open: 0.25, guarded: 0.25, leaky: 0.5 }, mul = (a, b, c) => { p.open *= a; p.guarded *= b; p.leaky *= c; const z = p.open + p.guarded + p.leaky; p.open /= z; p.guarded /= z; p.leaky /= z; };
+  let to = 1, tg = 0;
+  g.deals.forEach(d => { const y = d.yes, P = v => y ? Math.max(v, 0.001) : Math.max(1 - v, 0.001);
+    if (d.ask === 1 && d.tell) mul(P(to >= 1 ? 0.8 : 0), P(tg >= 2 ? 1 : 0.15), P(1)); if (d.ask === 2 && d.tell === 2) mul(P(to >= 2 ? 1 : 0), P(tg >= 3 ? 1 : 0), P(1));
+    const m = d.tell === 3 ? -2 : d.tell ? 1 : -1; to = Math.max(0, Math.min(3, to + m)); tg = Math.max(0, Math.min(3, tg + m)); });
+  g.hist.concat(g.phase === "order" ? [g.cur] : []).forEach(h => { const tell = h.tell == null ? g.tell : h.tell;
+    if (tell === 2 && h.sale || h.fake) { const l = PN.leak + (1 - PN.leak) * PN.chance; h.rival ? mul(PN.chance, PN.chance, l) : mul(1 - PN.chance, 1 - PN.chance, 1 - l); }
+    if (h.nums && h.ship != null && h.ship < h.q) h.nums.x - h.ship > 4 ? mul(0.002, 0.002, 1) : mul(1, 1, 0.02); });
+  return p;
+}
+const PN_X = { plans: 0.4, test: 0.8, first: 0, safe: 13, early: 0.35, earlyTold: 0, down: 0.5, disc: 3 };
+function pnTarget(g, x) {
+  const w = g.week, p = pnBelief(g), told = g.tell === 2, up = i => pnSale(g, i) ? (told && pnTermOf(i) === g.term ? 1 + (PN.up - 1) * (1 - p.leaky * PN.leak) + (PN.upMatched - 1) * p.leaky * PN.leak * 0.9 : PN.up * 0.92) : 0.98;
+  let t = g.fs * (up(w + 1) + up(w + 2)) + x.safe; if (pnSale(g, w + 3)) t += g.fs * (told ? x.earlyTold : x.early) * (up(w + 3) - 0); if (pnSale(g, w + 4) && !told) t += g.fs * x.early * 0.5;
+  if (g.cur.nums) t += g.fs * x.down * (1 - p.leaky) * Math.min(2, g.cur.nums.down.length); return t;
+}
+function pnExpert(g, x) {
+  x = x || PN_X;
+  if (g.phase === "terms") { const p = pnBelief(g), last = g.term === PN.terms - 1; if (x.fix) return x.fix;
+    const tell = x.first && !g.term ? x.first : p.leaky < x.plans ? 2 : p.leaky < x.test && g.term < 4 ? 3 : 1; return [tell, tell === 2 && g.term >= x.disc ? 2 : 1]; }
+  return Math.max(0, Math.round(pnTarget(g, x) - g.inv - sum(g.pipe)));
+}
+function pnNaive(g) { return g.phase === "terms" ? [0, 0] : Math.max(0, Math.round(g.cur.want * 1 + (12 - g.inv) * 0.6)); }
+function pnBot(o, f) { const g = pnNew(o); let n = 0; while (!g.over && n++ < 90) pnStep(g, f(g)); return g; }
+const pnBest = o => pnBot(o, g => pnExpert(g));
+const pnScore = (g, ex) => Math.max(0, Math.round(1000 * g.profit / Math.max(500, ex.profit)));
+/*PARTNER-ENGINE-END*/
 
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z";
+
+const BUILD = "ARCD-20261227-2225Z", STAMP = "2026-12-27T22:25:43Z";
 const KEY = "bullwhip.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -738,6 +912,7 @@ function showSetup() { $("setup").classList.remove("hide"); $("game").classList.
 
 // ---------- game ----------
 function hdr() {
+  if (PG) { $("hdr").innerHTML = "The partner · week " + PG.week + "<br>round " + (PG.term + 1) + " of 6"; return; }
   if (SG) { $("hdr").innerHTML = "The shortage · week " + SG.week + "<br>" + esc(SH_RULE[SG.opt.rule].toLowerCase()) + ", " + esc(SH_CXL[SG.opt.cxl].toLowerCase()); return; }
   if (!G) { $("hdr").textContent = "supply chain game"; return; }
   $("hdr").innerHTML = esc(ROLES[G.opt.role]) + " · week " + G.week + "<br>" + esc(SCEN[G.opt.scen].short) + (G.opt.vis === "share" ? " · shared data" : "") + (G.opt.fast ? " · fast" : "") + (G.opt.team === "disciplined" ? " · disciplined team" : "");
@@ -879,6 +1054,8 @@ function drawMine() {
 
 // ---------- results ----------
 function renderResults() {
+  const pn = store.lastKind === "partner" && store.partner && store.partner.lastGame; $("pnRes").classList.toggle("hide", !pn);
+  if (pn) { ["shRes", "resEmpty", "resBody"].forEach(i => $(i).classList.add("hide")); pnResults(pn); return; }
   const sh = store.lastKind === "short" && store.short && store.short.lastGame;
   $("shRes").classList.toggle("hide", !sh);
   if (sh) { $("resEmpty").classList.add("hide"); $("resBody").classList.add("hide"); shResults(sh); return; }
@@ -978,10 +1155,11 @@ $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {
 let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
   if (G && !$("game").classList.contains("hide")) drawMine();
   if (SG) shDraw();
+  if (PG) pnDraw();
   if (!document.querySelector('section[data-tab="results"]').classList.contains("hide")) renderResults(); }, 200); });
 
 // ---------- the shortage ----------
-const MODES = { beer: ["The beer chain", "Run one link of a four-company chain. A small change in demand turns into a whip."], short: ["The shortage", "Compete with four other shops for scarce stock. When supply is shared by order size, everyone exaggerates."] };
+const MODES = { beer: ["The beer chain", "Run one link of a four-company chain. A small change in demand turns into a whip."], short: ["The shortage", "Compete with four other shops for scarce stock. When supply is shared by order size, everyone exaggerates."], partner: ["The partner", "Decide each round how much to tell your one supplier, and what to ask for. Some keep a secret. Some don't."] };
 const SH_RULE_D = { orders: "Each shop gets a share in proportion to its unshipped orders. Ask for more, get more.", sales: "Each shop's share is set by what it sold before the shortage. A bigger order doesn't get a bigger share." };
 const SH_CXL_D = { firm: "Once ordered, it's yours. Everything unshipped is delivered eventually, wanted or not.", free: "Any shop can cancel unshipped orders at no cost, at any time." };
 const SH_ADV_D = { off: "No hints.", nudge: "Speaks up when phantom orders are piling up, or when you're falling behind by asking for too little.", coach: "Shows what the expert would order and why. Scored on a separate \"assisted\" board." };
@@ -990,14 +1168,15 @@ function shStore() { if (!store.short) store.short = { rule: "orders", cxl: "fir
 const shPbKey = o => shKey(o) + "|" + o.seed + (o.adv === "coach" ? "|coach" : "");
 let shCancel = false;
 function shShow() { // which panel is visible on the Play tab
-  const mode = store.mode || "beer", busy = !!G || !!SG;
+  const mode = store.mode || "beer", busy = !!G || !!SG || !!PG;
   $("modeCard").classList.toggle("hide", busy);
   $("modeChips").replaceChildren(...Object.keys(MODES).map(k => chip(MODES[k][0], mode === k, () => { store.mode = k; save(); shShow(); })));
   $("modeDesc").textContent = MODES[mode][1];
   if (!G) $("setup").classList.toggle("hide", busy || mode !== "beer");
   $("shSetup").classList.toggle("hide", busy || mode !== "short");
   $("shGame").classList.toggle("hide", !SG);
-  if (SG) shRender(); else if (mode === "short") shRenderSetup();
+  $("pnSetup").classList.toggle("hide", busy || mode !== "partner"); $("pnGame").classList.toggle("hide", !PG);
+  if (PG) pnRender(); else if (SG) shRender(); else if (mode === "short") shRenderSetup(); else if (mode === "partner") pnRenderSetup();
 }
 function shOpts() { const s = shStore(); return { rule: s.rule, cxl: s.cxl, seed: s.seed, adv: store.setup.adv || "nudge" }; }
 function shRenderSetup() {
@@ -1098,11 +1277,116 @@ function shResults(lg) {
 }
 $("shAgain").onclick = () => go("play");
 
+// ---------- the partner ----------
+const PN_TD = ["They guess from your orders. They'll build lean, and they'll notice you've gone quiet.", "They see what customers really buy, so they keep more on hand for you. Nothing here helps a rival.", "They can build ahead for your sales. If somebody passes the dates on, your rival can spoil them.", "Your sales are real and you hold your sale dates back. One date is made up. If your rival has a sale that week, you've learned something. An honest maker won't like finding out."];
+const PN_AD = ["No favors asked.", "What's in their warehouse, and any weeks their line will be down. They might refuse. They might also make it up.", "A little off everything they ship you. They'd want your sale dates for it."];
+const PN_KD = { open: "Open. They tell the truth, usually say yes, and keep what you tell them to themselves.", guarded: "Guarded. They keep your secrets and tell the truth, but they rarely open their books until you've shared for two rounds.", leaky: "Leaky. They agree to everything, overstate their stock, leave out the weeks their line is down, and about nine times in ten your sale dates reach your rival." };
+let PG = null, pnT = 1, pnA = 1;
+function pnStore() { if (!store.partner) store.partner = { seed: daySeed(), game: null, acts: [], pb: {} }; return store.partner; }
+const pnKey = o => "partner|" + o.seed + (o.adv === "coach" ? "|coach" : "");
+const pnAdv = (tag, t) => `<div class="note adv"><b class="tag">${tag}</b>${t}</div>`;
+function pnRenderSetup() {
+  const s = pnStore(), adv = store.setup.adv || "nudge", D = { off: "No hints.", nudge: "Speaks up when a sale is coming and you're thin, or when something they said doesn't add up.", coach: "Shows what the expert would tell, ask and order, and why. Scored on a separate \"assisted\" board." };
+  $("pnAdv").replaceChildren(...Object.entries({ off: "Off", nudge: "Nudge", coach: "Coach" }).map(([k, n]) => chip(n, adv === k, () => { store.setup.adv = k; store.setup.coach = k === "coach"; save(); pnRenderSetup(); }))); $("pnAdvD").textContent = D[adv];
+  $("pnSeedV").textContent = s.seed;
+  $("pnSeed").replaceChildren(chip("Today's seed", s.seed === daySeed(), () => { s.seed = daySeed(); save(); pnRenderSetup(); }), chip("New random seed", false, () => { s.seed = 1 + Math.floor(Math.random() * 999999); save(); pnRenderSetup(); }));
+  const pb = s.pb[pnKey({ seed: s.seed, adv })]; $("pnPb").textContent = pb == null ? "No score yet with this seed." : "Your best here: " + grade(pb) + " " + pb + ".";
+}
+$("pnStart").onclick = () => { const s = pnStore(); s.game = { seed: s.seed, adv: store.setup.adv || "nudge" }; s.acts = []; PG = pnNew(s.game); pnT = pnA = 1; $("pnAfter").innerHTML = ""; save(); shShow(); hdr(); window.scrollTo(0, 0); };
+$("pnQuit").onclick = () => $("pnQ").classList.remove("hide");
+$("pnQN").onclick = () => $("pnQ").classList.add("hide");
+$("pnQY").onclick = () => { $("pnQ").classList.add("hide"); const s = pnStore(); s.game = null; s.acts = []; PG = null; save(); showSetup(); };
+function pnDo(a) { const s = pnStore(); if (!pnStep(PG, a)) return false; s.acts.push(a); if (PG.over) { pnFinish(); return true; } save(); shShow(); hdr(); return true; }
+function pnSoon(g) { const o = []; for (let i = 0; i <= 5; i++) if (pnSale(g, g.week + i) && g.week + i <= PN.weeks) o.push(i); return o; }
+const pnWhen = i => i === 0 ? "this week" : i === 1 ? "next week" : "in " + i + " weeks";
+function pnClaims(g) { return g.hist.filter(h => h.nums && h.ship < h.q && h.nums.x - h.ship > 4); }
+function pnRender() {
+  const g = PG, terms = g.phase === "terms", c = g.cur, last = g.hist[g.hist.length - 1], soon = pnSoon(g);
+  $("pnWk").textContent = terms ? "Round " + (g.term + 1) + " of 6: agree the terms" : "Week " + g.week;
+  $("pnPace").innerHTML = pace(g.week - 1, PN.weeks, "Week " + g.week + " of " + PN.weeks, "round " + (g.term + 1) + " of 6");
+  $("pnTermsC").classList.toggle("hide", !terms); $("pnOrderC").classList.toggle("hide", terms); $("pnTiles").classList.toggle("hide", terms);
+  $("pnSoon").innerHTML = `<b>Your sales:</b> ${soon.length ? soon.map(i => `week ${g.week + i} (${pnWhen(i)})`).join(", ") : "none in the next five weeks"}. A sale brings in about ${PN.up} times the usual customers.`;
+  let news = "";
+  if (!terms) {
+    if (c.rival) news += `<div class="note"><b>Your rival had a sale this week.</b> ${c.sale ? "It landed on top of yours, and your extra customers went there." : c.fake ? "You had no sale. This was the week you made up." : "Some of your customers went there."}</div>`;
+    else if (c.sale) news += `<div class="note"><b>Your sale is on this week.</b></div>`;
+    else if (c.fake) news += `<div class="note">This was the week you made up. Your rival did nothing unusual.</div>`;
+    if (c.nums) news += `<div class="note"><b>The maker says:</b> ${c.nums.x} in the warehouse${c.nums.now ? ", and the line is down this week" : ""}. ${c.nums.down.length ? "Line down in week" + (c.nums.down.length > 1 ? "s " : " ") + c.nums.down.join(", ") + "." : "No line trouble expected in the next four weeks."}</div>`;
+    $("pnArr").textContent = c.arr; $("pnWant").textContent = c.want; $("pnInv").textContent = g.inv; $("pnRoad").textContent = sum(g.pipe); $("pnLost").textContent = c.lost; $("pnLostT").classList.toggle("bad", c.lost > 0); $("pnProfit").textContent = shMoney(g.profit);
+    const u = Math.round(g.fs); $("pnIn").value = last && last.w === g.week - 1 ? last.q : u;
+    $("pnQuick").replaceChildren(...[["0", 0], ["A usual week (" + u + ")", u], ["Double (" + 2 * u + ")", 2 * u], ["A sale week (" + Math.round(u * PN.up) + ")", Math.round(u * PN.up)]].map(([n, v]) => chip(n, false, () => $("pnIn").value = v)));
+  } else pnRenderTerms();
+  $("pnNews").innerHTML = news; $("pnNote").innerHTML = terms ? "" : pnAdvice(); pnDraw();
+}
+function pnRenderTerms() {
+  const g = PG, d = g.deals[g.deals.length - 1];
+  if (d) { const hs = g.hist.slice(-PN.len), q = sum(hs.map(h => h.q)), sh = sum(hs.map(h => h.ship)), hit = hs.filter(h => h.rival && (h.sale || h.fake)).length, cl = hs.filter(h => h.nums && h.ship < h.q && h.nums.x - h.ship > 4).length;
+    $("pnLast").innerHTML = `<h3 style="margin-top:0">Last round</h3><table><tr><td>You told them</td><td>${PN_TELL[d.tell]}</td></tr><tr><td>You asked for</td><td>${PN_ASK[d.ask]}${d.ask ? d.yes ? " (they agreed)" : " (they said no)" : ""}</td></tr><tr><td>They shipped</td><td>${sh} of ${q} ordered</td></tr><tr><td>Customers served</td><td>${Math.round(100 * sum(hs.map(h => h.sold)) / sum(hs.map(h => h.want)))}%</td></tr><tr><td>Profit</td><td>${shMoney(d.end - d.at)}</td></tr></table>${hit ? `<div class="note" style="margin-top:8px">Your rival had a sale on ${hit} of your sale dates.</div>` : ""}${cl ? `<div class="note" style="margin-top:8px">In ${cl} week${cl > 1 ? "s" : ""} they shipped you less than they'd just said they had.</div>` : ""}`; } else $("pnLast").innerHTML = `<p class="sub" style="margin-top:0">You've never worked with this maker. You sell their lanterns, about ${PN.base} a week.</p>`;
+  if (pnA === 2 && pnT !== 2 || pnA && !pnT) pnA = pnT ? 1 : 0;
+  $("pnTell").replaceChildren(...PN_TELL.map((n, i) => chip(n, pnT === i, () => { pnT = i; pnRenderTerms(); }))); $("pnTellD").textContent = PN_TD[pnT];
+  $("pnAsk").replaceChildren(...PN_ASK.map((n, i) => { const b = chip(n, pnA === i, () => { pnA = i; pnRenderTerms(); }); b.disabled = i === 2 && pnT !== 2 || i > 0 && !pnT; return b; })); $("pnAskD").textContent = pnT ? PN_AD[pnA] : "You can't ask for much if you tell them nothing.";
+  let out = ""; const adv = g.opt.adv;
+  if (adv === "coach") { const [t, a] = pnExpert(g), p = pnBelief(g), pc = v => Math.round(v * 100) + "%";
+    out += pnAdv("Coach", `The expert would tell them <b>${PN_TELL[t].toLowerCase()}</b> and ask for <b>${PN_ASK[a].toLowerCase()}</b>. On what's been seen so far, it puts the chance that they leak at ${pc(p.leaky)}. ${t === 2 ? "That's low enough for the sale dates to be worth sharing." : t === 3 ? "That's too high to risk real dates, and a made-up one costs little to try." : "That's too high to risk real dates, and it already knows enough."}`); }
+  if (adv !== "off" && g.hist.length) { const cl = pnClaims(g).length, hit = g.hist.filter(h => h.rival && (h.fake || h.sale && h.tell === 2)).length;
+    if (hit > 1) out += pnAdv("Advisor", `Your rival has turned up on ${hit} dates you gave this maker. Once can be chance: they hold a sale about one week in ten anyway.`); else if (cl > 1) out += pnAdv("Advisor", `${cl} times they've shipped less than they'd just claimed to have. Honest counts here are only ever off by three.`); else if (g.deals.length >= 2 && !hit && !cl && g.deals.every(x => x.tell !== 2)) out += pnAdv("Advisor", "Nothing they've done looks wrong so far. A maker who knows your sale dates can build ahead for them."); }
+  $("pnTNote").innerHTML = out;
+}
+function pnAdvice() {
+  const g = PG, adv = g.opt.adv, soon = pnSoon(g); let out = ""; if (adv === "off") return out;
+  if (adv === "coach") { const q = pnExpert(g), s = [1, 2].some(i => pnSale(g, g.week + i)); out += pnAdv("Coach", `The expert would order <b>${q}</b>. An order placed now arrives in two weeks, so it counts the ${g.inv} on the shelf and the ${sum(g.pipe)} on the road, then covers the next two weeks${s ? ", sale included" : ""}, plus a small cushion.`); }
+  const have = g.inv + sum(g.pipe), last = g.hist[g.hist.length - 1];
+  if (soon.includes(2) && have < g.fs * 2.6) out += pnAdv("Advisor", `Your sale is in two weeks, and this is the last order that arrives in time. You have ${have} on the shelf and on the road.`);
+  else if (g.cur.nums && g.cur.nums.down.includes(g.week + 1)) out += pnAdv("Advisor", "They say their line goes down next week. What's in the warehouse now is most of what you'll get for a while.");
+  else if (last && last.nums && last.ship < last.q && last.nums.x - last.ship > 4) out += pnAdv("Advisor", `Last week they said they had ${last.nums.x} and shipped ${last.ship} of the ${last.q} you asked for.`);
+  else if (have > g.fs * 5 && !soon.some(i => i > 0)) out += pnAdv("Advisor", `You have about ${Math.round(have / g.fs)} weeks of stock and no sale in sight. Each lantern costs 80 cents a week to keep.`);
+  return out;
+}
+$("pnSend").onclick = () => { $("pnAfter").innerHTML = ""; const a = pnA; if (pnDo([pnT, a])) { $("pnAfter").innerHTML = a ? `<div class="note">You asked for ${PN_ASK[a].toLowerCase()}. ${PG.yes ? "They agreed." : "They said no this time."}</div>` : ""; window.scrollTo(0, 0); } };
+$("pnMinus").onclick = () => $("pnIn").value = Math.max(0, (+$("pnIn").value || 0) - 1);
+$("pnPlus").onclick = () => $("pnIn").value = Math.min(999, (+$("pnIn").value || 0) + 1);
+$("pnIn").addEventListener("keydown", e => { if (e.key === "Enter") $("pnPlace").click(); });
+$("pnPlace").onclick = () => {
+  let q = Math.round(+$("pnIn").value); if (!Number.isFinite(q) || q < 0) q = 0; if (q > 999) q = 999; const g = PG;
+  if (!pnDo(q) || g.over) return; const h = g.hist[g.hist.length - 1];
+  $("pnAfter").innerHTML = `<div class="note">Week ${h.w}: you ordered <b>${h.q}</b> and they shipped <b>${h.ship}</b>, arriving in week ${h.w + 2}.${h.ship < h.q ? " The rest is dropped, so ask again if you still need it." : ""}</div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+function pnDraw() { const h = PG.hist; if (!h.length) { $("pnMine").innerHTML = '<p class="sub">Your customers, shelf and deliveries will chart here.</p>'; return; } pnLines($("pnMine"), h); }
+function pnLines(el, h) { lineChart(el, [{ name: "Customers wanted", vals: h.map(r => r.want), color: "var(--mute)", dash: true }, { name: "Left on the shelf", vals: h.map(r => r.inv), color: "var(--s1)" }, { name: "Shipped to you", vals: h.map(r => r.ship), color: "var(--s2)" }], { h: 190, label: "Your shop week by week" }); }
+function pnFinish() {
+  const s = pnStore(), o = PG.opt, sc = pnScore(PG, pnBest(o)), key = pnKey(o), prev = s.pb[key]; if (prev == null || sc > prev) s.pb[key] = sc;
+  s.lastGame = { opts: o, acts: s.acts.slice(), prev: prev == null ? null : prev }; s.game = null; s.acts = []; store.lastKind = "partner"; PG = null; $("pnAfter").innerHTML = ""; save(); showSetup(); go("results");
+}
+function pnResults(lg) {
+  const o = lg.opts, g = pnReplay(o, lg.acts), ex = pnBest(o), nv = pnBot(o, pnNaive), sc = pnScore(g, ex), ns = pnScore(nv, ex), top = Math.max(1100, sc, ns), pos = v => (Math.max(0, Math.min(1, v / top)) * 100).toFixed(1) + "%", K = g.w.kind;
+  const served = x => sum(x.hist.map(h => h.sold)) / sum(x.hist.map(h => h.want)), hits = g.hist.filter(h => h.leaked && h.sale).length, late = g.deals.slice(2), fit = late.filter(d => K === "leaky" ? d.tell !== 2 : d.tell === 2).length, sv = served(g), se = served(ex), hold = sum(g.hist.map(h => h.inv)) / PN.weeks, he = sum(ex.hist.map(h => h.inv)) / PN.weeks;
+  $("pnRT").textContent = "Debrief: The partner" + (o.adv === "coach" ? " (coached)" : "");
+  $("pnRS").innerHTML = `<div class="score"><div class="gr">${grade(sc)}</div><div><div class="big">${sc}</div><div class="sub">score · 1000 = an expert in your shop, same seed</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with the expert"><div class="ln"></div><div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)}">expert 1000</div><div class="pt" style="left:${pos(sc)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(sc)};top:30px;color:var(--ink);font-weight:650">you ${sc}</div></div>
+    <p class="sub" style="margin-top:34px">${lg.prev == null ? "First score with this seed." : sc > lg.prev ? `<b>New best</b> (was ${lg.prev}).` : `Best here: ${lg.prev}.`} Telling them nothing and reordering whatever just sold scores ${ns} here. Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  const GA = [
+    { n: "Customers served", st: band(sv, se - 0.02, se - 0.08, true), show: Math.round(sv * 100) + "%", why: `Ideally high. The expert served ${Math.round(se * 100)}% on this seed.` },
+    { n: "Rounds you told them the right amount", st: band(fit, 3, 2, true), show: `${fit} of the last 4`, why: K === "leaky" ? "Ideally three or more. This maker leaked, so the real sale dates were worth keeping back." : "Ideally three or more. This maker kept your secrets, so the sale dates were worth sharing. The first two rounds don't count, because you couldn't know yet." },
+    { n: "Sales spoiled by a leak", st: band(hits, 1, 2, false), show: String(hits), why: "Ideally one or none. One is the price of finding out." },
+    { n: "Lanterns on the shelf, average week", st: band(hold, Math.max(10, he * 1.3), Math.max(16, he * 2), false), show: hold.toFixed(0), why: `Ideally close to the expert's ${he.toFixed(0)}. Lots of stock hides a bad partner, at 80 cents a week each.` }];
+  $("pnRG").innerHTML = GA.map(x => `<div class="gauge"><div class="st ${x.st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[x.st]}</div><div class="gb"><div><b>${x.n}</b>: ${x.show}</div><div class="sub">${x.why}</div></div></div>`).join("");
+  $("pnRW").innerHTML = `<p style="margin-top:0">This maker was <b>${PN_KIND[K].toLowerCase()}</b>. ${PN_KD[K].replace(/^\w+\. /, "")}</p><table><tr><th>Round</th><th>You told, and asked for</th><th>Profit</th></tr>${g.deals.map((d, i) => `<tr><td>${i + 1}</td><td style="text-align:left">${PN_TELL[d.tell]}<br><span class="mute">${PN_ASK[d.ask]}${d.ask ? d.yes ? ": yes" : ": no" : " asked"}</span></td><td>${shMoney(d.end - d.at)}</td></tr>`).join("")}</table>`;
+  lineChart($("pnC1"), [{ name: "Really in their warehouse", vals: g.hist.map(h => h.x + h.ship), color: "var(--s1)" }, { name: "You ordered", vals: g.hist.map(h => h.q), color: "var(--s2)" }], { label: "The maker's stock against your orders" });
+  const cl = pnClaims(g).length; $("pnC1T").textContent = `Where your order is above their stock, you came up short.${cl ? ` They shipped you less than they'd claimed to have ${cl} time${cl > 1 ? "s" : ""}.` : ""} Their line was down in weeks ${[...Array(PN.weeks + 1).keys()].filter(i => g.w.down[i]).join(", ")}.`;
+  pnLines($("pnC2"), g.hist);
+  const F = [["Tells nothing", [0, 0]], ["Shares sales, asks for stock", [1, 1]], ["Shares sale dates too", [2, 1]], ["Sale dates, takes the discount", [2, 2]]].map(([n, f]) => [n, pnBot(o, z => pnExpert(z, Object.assign({}, PN_X, { fix: f }))).profit]);
+  $("pnRR").innerHTML = `<p class="sub" style="margin-top:0">The same customers and the same maker, with the expert doing the ordering every time. Only the terms differ.</p><table><tr><th>Terms, all six rounds</th><th>Profit</th></tr>${F.concat([["Expert, adjusting each round", ex.profit]]).map(([n, p]) => `<tr><td>${n}</td><td>${shMoney(p)}</td></tr>`).join("")}<tr style="font-weight:650"><td>You</td><td>${shMoney(g.profit)}</td></tr></table>`;
+  $("pnRL").innerHTML = `<p style="margin-top:0">Sharing isn't good or bad by itself. The sales figures are safe with anyone. The sale dates help most with a maker who keeps quiet, and cost most with one who doesn't.</p><p><b>Carry this out:</b> before you share something with a partner, ask what they could do with it, what you get back, and how you'd know if it leaked. Then start with the piece that would hurt least.</p>`;
+}
+$("pnAgain").onclick = () => go("play");
+
 // ---------- boot ----------
 load(); applyTheme();
 $("bId").textContent = BUILD; $("bStamp").textContent = STAMP; $("badge").textContent = BUILD + " · " + STAMP;
 $("bSave").textContent = (() => { try { localStorage.setItem("bw.t", "1"); localStorage.removeItem("bw.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
 if (store.game) { G = replay(store.game, store.orders); if (G.over) { store.game = null; save(); G = null; showSetup(); } else showGame(); }
+else if (store.partner && store.partner.game) { PG = pnReplay(store.partner.game, store.partner.acts); store.mode = "partner"; if (PG.over) { store.partner.game = null; PG = null; } showSetup(); }
 else if (store.short && store.short.game) { SG = shReplay(store.short.game, store.short.orders); store.mode = "short"; showSetup(); }
 else showSetup();
 </script>

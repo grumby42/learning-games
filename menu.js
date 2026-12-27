@@ -8,10 +8,14 @@ function look(g) {
   const s = read(g.key), out = { g, played: !!s && (!!s.cur || !!s.pb && Object.keys(s.pb).length > 0), cur: !!s && !!s.cur, m: {} };
   if (g.file === "clipmind.html") { out.played = out.cur = !!s; return out; }
   if (!s) return out;
-  if (g.file === "bullwhip.html" && s.short) { out.played = out.played || Object.keys(s.short.pb || {}).length > 0; out.cur = out.cur || !!s.short.game; }
+  if (g.file === "bullwhip.html") for (const x of [s.short, s.partner]) if (x) { out.played = out.played || Object.keys(x.pb || {}).length > 0; out.cur = out.cur || !!x.game; }
   if (g.file === "bullwhip.html" && s.game) out.played = out.cur = true;
   const put = (id, v, co) => { if (v == null) return; const o = out.m[id]; if (!o || (o.co && !co) || (o.co === co && v > o.v)) out.m[id] = { v, co }; };
-  const all = Object.assign({}, s.pb, g.file === "bullwhip.html" && s.short ? s.short.pb : {});
+  if (g.file === "bullwhip.html") { // three modes, each with its own score list, keyed by setup
+    for (const [id, pb] of [["beer", s.pb], ["short", s.short && s.short.pb], ["partner", s.partner && s.partner.pb]]) for (const k in pb || {}) put(id, val(pb[k]), /[+|]coach/.test(k));
+    return out;
+  }
+  const all = s.pb || {};
   for (const k in all) { const co = /[+|]coach/.test(k); if (g.missions["*"]) put("*", val(all[k]), co); else { const id = k.replace("+coach", ""); if (g.missions[id]) put(id, val(all[k]), co); } }
   return out;
 }
