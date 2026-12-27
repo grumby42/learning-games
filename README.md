@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T18:16:19Z
+Generated (UTC): 2026-12-27T18:21:29Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -14,6 +14,7 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 | [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. | ARCD-20261227-1807Z |
 | [Paid Passage](paid-passage.html) | Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. | ARCD-20261227-1811Z |
 | [Last Good Copy](last-good-copy.html) | Race three updates to release. Rivals can send you back, but only as far as your last good copy. | ARCD-20261227-1816Z |
+| [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. | ARCD-20261227-1821Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |

@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Years on Call</title>
+<!-- BUILD: ARCD-20261227-1821Z | SHIPPED: 2026-12-27T18:21:29Z -->
+<meta name="build-id" content="ARCD-20261227-1821Z">
+<meta name="shipped-utc" content="2026-12-27T18:21:29Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#2f6b3a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#8fd49b;--acc-ink:#08210e;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#8fd49b;--acc-ink:#08210e;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.yO{display:block;width:100%;text-align:left;margin-top:6px}.yO b,.yO .sub{display:block}.yO[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}.yT{display:grid;grid-template-columns:1fr 44px 26px 44px;gap:6px;align-items:center;margin-top:8px}.yT .sub{display:block;font-size:12.5px}.yT>b{text-align:center;font-size:18px}.yT button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer}.yT button:disabled{opacity:.4}.yB>div{display:grid;grid-template-columns:72px 1fr 72px;gap:8px;align-items:center;font-size:13.5px;margin-top:5px}.yB i{display:block;height:10px;border-radius:5px;background:var(--grid);overflow:hidden}.yB i b{display:block;height:100%}.yB em{font-style:normal;color:var(--good);font-weight:650}.yB em.dn{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Years on Call</h1><div class="meta" id="hdr">life path</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Spend a working life well</h2>
+    <p class="sub" style="margin:0">Split your time between work, learning, people and health, three years at a go, and see where it leads. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Years on Call"</h2>
+    <p>Work in security has a way of always needing you right now. This game stretches the view to a whole working life, where the things that never seem urgent turn out to matter most.</p>
+    <p class="sub">Board games about a life's path go back a long way in the US. Milton Bradley made one in 1860. This path, its forks, its numbers and its words are new, and none of the people or companies are real. It's a game about trade-offs, not advice about your life.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>What keeps paying</summary>
+      <p>Time spent on something that lasts is worth more the earlier you spend it. In the model, learning early raises your pay and standing in every chapter that follows. The same hours at 60 have little time left to pay back.</p></details>
+    <details><summary>People and health</summary>
+      <p>Researchers at Harvard began following 268 students in 1938, and later added 456 residents of Boston's inner city, along with wives and children. Robert Waldinger, who directs the study, summed up one finding: "The people who were the most satisfied in their relationships at age 50 were the healthiest at age 80." The study shows a link. It can't prove that one causes the other, and its first members were all men.</p></details>
+    <details><summary>A cushion</summary>
+      <p>In a 2025 US survey by the Federal Reserve, 63% of adults said they'd cover a surprise $400 bill with cash or its equivalent. In the game, savings are what turn a layoff from a crisis into a pause.</p></details>
+    <details><summary>The real job market</summary>
+      <p>The US Bureau of Labor Statistics put the median pay of information security analysts at $129,180 in May 2025. The lowest-paid tenth earned under $75,090 and the highest-paid tenth over $199,850. It projects 21% more of these jobs from 2025 to 2035. Pay in this game is invented, and only roughly in that range.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Harvard Gazette (April 2017) Good genes are nice, but joy is better.</li>
+      <li>Federal Reserve (May 2026) <i>Economic Well-Being of U.S. Households in 2025</i>.</li>
+      <li>US Bureau of Labor Statistics, <i>Occupational Outlook Handbook</i>: Information Security Analysts.</li>
+      <li>Smithsonian, National Museum of American History: The Checkered Game of Life.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. All the numbers inside the game are invented. A chapter's score is 30% what you had to live on, 28% people, 20% health and 22% standing, each out of 100, and only what's above 32 counts toward your total. The score for life after work swaps living money for savings. Skill, standing, people and health all fade a little every chapter, health fades faster with age, and more time on the same thing helps less as the score rises. Savings grow 9% a chapter, and debt grows 20%. Tax is a flat 28%. More than seven blocks of work and learning together builds strain, and above 5 strain can burn you out. Real lives have limits this model leaves out, like caring duties, illness, discrimination and plain bad luck. The expert lives the whole life in six styles and keeps the one that scored best on that seed, so it has some hindsight that you don't. If the expert does badly on a seed, scores are measured against a minimum of 200 points.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== a working life =====================
+// Each chapter is three years. You split ten blocks of time between work, learning, people and health, choose how much to save, and take one fork.
+const YC = { blocks: 10, yrs: 3, grow: 1.09, late: 5, base: 32 };
+const YL = [
+  { age: 22, n: 15, s: { skill: 12, stand: 8, people: 45, health: 80, money: 5 }, risk: 1, minW: 3 },
+  { age: 40, n: 9, s: { skill: 10, stand: 12, people: 50, health: 62, money: -30 }, risk: 1, minW: 4 },
+  { age: 34, n: 11, s: { skill: 55, stand: 45, people: 32, health: 55, money: 40 }, risk: 1.7, minW: 5 }];
+const cl = (x, a = 0, b = 100) => Math.max(a, Math.min(b, x));
+// each fork: text and options {t: label, e: effects, r: [chance, effects if it happens, what happens]}, with an optional condition
+const FORK = [
+  { id: "help", max: 34, q: "You're offered two first steps into security: the overnight help desk, or a junior spot at a small consultancy.", o: [{ t: "Overnight help desk", e: { skill: 6, stand: 2, health: -4 } }, { t: "Small consultancy", e: { skill: 3, stand: 5, money: 5 } }] },
+  { id: "cert", q: "A respected certificate costs money and a lot of evenings.", o: [{ t: "Study for it", e: { skill: 8, stand: 3, money: -5, people: -4 } }, { t: "Learn on the job instead", e: { skill: 2, people: 2 } }] },
+  { id: "talk", q: "A conference asks you to speak about something you got wrong.", o: [{ t: "Tell the story", e: { stand: 7, skill: 1 }, r: [0.2, { stand: -6 }, "It landed badly at work."] }, { t: "Decline", e: { health: 1 } }] },
+  { id: "move", q: "A better job is a flight away from everyone you know.", o: [{ t: "Take it", e: { pay: 0.14, stand: 5, people: -14 } }, { t: "Stay near your people", e: { people: 6 } }] },
+  { id: "vuln", q: "You find a serious hole in a product your company sells. Your manager would rather it stayed quiet.", o: [{ t: "Push until it's fixed and disclosed", e: { stand: 8, health: -3 }, r: [0.3, { pay: -0.08, stand: -2 }, "You were passed over for a raise."] }, { t: "Write it down and move on", e: { stand: -2 }, r: [0.35, { stand: -14 }, "It was exploited, and your note was found."] }] },
+  { id: "start", q: "Two old colleagues are starting a company and want you.", o: [{ t: "Join them", e: { skill: 8, health: -6, people: -4, money: -10 }, r: [0.25, { money: 160, stand: 8 }, "It sold. Your share was real money."] }, { t: "Put in a little money instead", e: { money: -8 }, r: [0.25, { money: 45 }, "It sold, and your stake paid off."] }, { t: "Wish them luck", e: { stand: 1 } }] },
+  { id: "mentor", minA: 28, q: "Three beginners ask you to mentor them.", o: [{ t: "Meet them every month", e: { people: 7, stand: 5, health: -2 } }, { t: "Send them a reading list", e: { stand: 1 } }] },
+  { id: "manage", minA: 28, q: "You can lead the team or stay hands-on.", o: [{ t: "Lead the team", e: { pay: 0.1, stand: 6, skill: -4, health: -4 } }, { t: "Stay hands-on", e: { skill: 6, stand: 1 } }] },
+  { id: "parent", minA: 30, q: "Someone in your family needs regular help.", o: [{ t: "Cut your hours and be there", e: { people: 14, pay: -0.08, stand: -2 } }, { t: "Pay for good care", e: { money: -30, people: 3 } }, { t: "Leave it to others", e: { people: -12 } }] },
+  { id: "sabb", minA: 34, q: "You've earned a three-month break, if you ask for it.", o: [{ t: "Take all of it", e: { health: 10, people: 7, strain: -6, stand: -2 } }, { t: "Take the cash", e: { money: 14 } }] },
+  { id: "breach", minA: 26, q: "A breach starts on the first night of your holiday.", o: [{ t: "Fly back and run the response", e: { stand: 10, skill: 5, people: -8, health: -6, strain: 4 } }, { t: "Hand over to the deputy you trained", e: { people: 4, stand: 2 }, r: [0.25, { stand: -8 }, "The response stumbled and you were blamed."] }] },
+  { id: "house", max: 55, q: "You could buy a bigger home with a long commute, or stay in a small one nearby.", o: [{ t: "Bigger and further away", e: { money: 12, health: -6, people: -6 } }, { t: "Small and nearby", e: { people: 5, health: 3, money: -4 } }] },
+  { id: "teach", minA: 40, q: "The local college needs someone to teach its evening security class.", o: [{ t: "Teach it", e: { people: 6, stand: 5, skill: 2, health: -2 } }, { t: "Keep your evenings", e: { health: 4, people: 2 } }] },
+  { id: "tech", minA: 30, q: "A new technology makes half of what you know out of date.", o: [{ t: "Go back to being a beginner", e: { skill: 12, stand: -4, health: -2 } }, { t: "Lean on what still works", e: { stand: 2 }, r: [0.5, { skill: -14 }, "The market moved on faster than you'd hoped."] }] },
+  { id: "friend", q: "An old friend asks you to join a weekly game night. It's always at a bad time.", o: [{ t: "Go anyway, every week", e: { people: 9, stand: -1 } }, { t: "Go when you can", e: { people: 2 } }] },
+  { id: "check", minA: 36, q: "A routine check-up finds something small.", o: [{ t: "Change your habits now", e: { health: 10, stand: -1 } }, { t: "Deal with it later", e: {}, r: [0.4, { health: -18, money: -15 }, "It didn't stay small."] }] },
+  { id: "board", minA: 45, q: "A hospital charity asks you to be its unpaid security advisor.", o: [{ t: "Say yes", e: { stand: 7, people: 5, health: -1 } }, { t: "Offer a paid contract", e: { money: 15 } }, { t: "Say no", e: { health: 2 } }] },
+  { id: "hot", minA: 38, q: "You're offered the top security job at a company that was breached last year.", o: [{ t: "Take the hot seat", e: { pay: 0.22, stand: 8, strain: 4, health: -5 }, r: [0.3, { stand: -14, pay: -0.15 }, "There was another breach, and you were the one who left."] }, { t: "Stay where you are", e: { people: 3 } }] }];
+const KEYS = ["skill", "stand", "people", "health"];
+function ycNew(seed, lvl) { const L = YL[lvl], g = { seed, lvl, r: rng(seed * 71 + lvl * 149 + 41), t: 0, rounds: L.n, age: L.age, ...L.s, pay: 1, strain: 0, used: [], hist: [], log: [], pts: 0, over: false, out: null, f: null }; ycFork(g); return g; }
+function ycFork(g) { let L = FORK.filter(f => !g.used.includes(f.id) && (!f.minA || g.age >= f.minA) && (!f.max || g.age <= f.max)); if (!L.length) { g.used = []; return ycFork(g); } const f = L[Math.floor(g.r() * L.length)]; g.f = FORK.indexOf(f); g.used.push(f.id); }
+const ycPay = (g, w) => (24 + 1.6 * g.skill + 0.5 * g.stand) * g.pay * (0.4 + 0.13 * w);   // thousands of dollars a year
+const spendJoy = x => 100 * (1 - Math.exp(-x / 55)), moneyJoy = x => 100 * (1 - Math.exp(-Math.max(0, x) / 700));
+const joyOf = (sp, s) => 0.3 * sp + 0.28 * s.people + 0.2 * s.health + 0.22 * s.stand;
+function give(s, e) { for (const k of KEYS) if (e[k]) s[k] = cl(s[k] + e[k]); if (e.money) s.money += e.money; if (e.pay) s.pay += e.pay; if (e.strain) s.strain = Math.max(0, s.strain + e.strain); }
+// what a chapter does before luck: used by the game, the forecast on screen and the expert alike
+function ycPlan(g, a) {
+  const [, w, l, p, h, sv] = a, s = { skill: g.skill, stand: g.stand, people: g.people, health: g.health, money: g.money, pay: g.pay, strain: g.strain }, gross = ycPay(g, w), net = gross * 0.72, saved = net * sv / 100;
+  s.skill = cl(s.skill + (5.5 * l + 0.8 * w) * (1 - s.skill / 125) - 4); s.stand = cl(s.stand + 2.4 * w * (0.08 + s.skill / 85) * (1 - s.stand / 135) + 0.6 * p - 4);
+  s.people = cl(s.people + 6 * p * (1 - s.people / 118) - 5.5 - Math.max(0, w - 6) * 1.5); s.health = cl(s.health + 6 * h * (1 - s.health / 122) - 3 - 0.11 * (g.age - 22) - Math.max(0, w - 5) * 1.6);
+  s.strain = Math.max(0, s.strain + (w + l - 7) * 1.6 - h * 0.5); s.money = s.money * (s.money > 0 ? YC.grow : 1.2) + saved * YC.yrs; return { s, gross, net, spend: net - saved };
+}
+const layoff = g => cl(0.16 - g.stand * 0.0013, 0.03, 0.2) * YL[g.lvl].risk, ill = s => cl(0.34 - s.health * 0.0038, 0.02, 0.4) * YL[0].risk, burn = s => cl((s.strain - 5) * 0.09, 0, 0.9);
+// actions: ["y", work, learning, people, health, percent saved, option]
+function ycStep(g, a) {
+  if (g.over) return; const L = YL[g.lvl], T = a.slice(1, 5); if (T.some(x => x < 0 || !Number.isInteger(x)) || T.reduce((x, y) => x + y, 0) !== YC.blocks || a[1] < L.minW || ![0, 10, 20, 30].includes(a[5])) return; const F = FORK[g.f], op = F.o[a[6]]; if (!op) return;
+  const P = ycPlan(g, a), s = P.s, ev = []; let spend = P.spend; give(s, op.e); if (op.r && g.r() < op.r[0]) { give(s, op.r[1]); ev.push({ x: op.r[2], e: op.r[1], good: (op.r[1].money || 0) > 0 }); }
+  const lo = g.r() < layoff(g), il = g.r() < ill(s), bu = g.r() < burn(s);
+  if (lo) { const c = P.net * 0.8; ev.push({ x: s.money >= c ? "You were laid off. Your savings carried you until the next job." : "You were laid off without enough saved, and took the first job going.", e: { money: -c, ...(s.money >= c ? {} : { pay: -0.08, health: -6 }) } }); }
+  if (il) ev.push({ x: s.people > 50 ? "You were ill for months. People turned up for you." : "You were ill for months, mostly on your own.", e: { health: s.people > 50 ? -9 : -16, money: -12 } });
+  if (bu) ev.push({ x: "You burned out and had to stop for a while.", e: { health: -14, stand: -6, money: -P.net * 0.5, strain: -30 } });
+  ev.slice(ev.length - (lo + il + bu)).forEach(e => give(s, e.e));
+  if (s.money < 0) spend *= 0.88;   // paying off debt comes out of daily life
+  const joy = joyOf(spendJoy(spend), s); g.pts += joy - YC.base; g.log.push({ t: g.t + 1, age: g.age, f: g.f, a, ev, joy, w: a[1] });
+  Object.assign(g, s); g.t++; g.age += YC.yrs; g.hist.push({ age: g.age, skill: s.skill, stand: s.stand, people: s.people, health: s.health, money: s.money, joy });
+  if (g.t >= g.rounds) { g.over = true; g.out = "done"; g.end = joyOf(moneyJoy(g.money), g); g.pts += YC.late * (g.end - YC.base); } else ycFork(g);
+}
+const ycPoints = g => Math.max(0, Math.round(g.pts));
+const SPLITS = []; for (let w = 3; w <= 8; w++) for (let l = 0; l <= 5; l++) for (let p = 0; p <= 5; p++) { const h = 10 - w - l - p; if (h >= 0 && h <= 5) SPLITS.push([w, l, p, h]); }
+function ycPick(g, o) {   // score each plan by the chapter it gives plus what its results are worth over the years left
+  const left = g.rounds - g.t - 1, y = left + YC.late, W = { skill: o.sk * left * 0.06, stand: o.st * y * 0.09, people: o.pe * y * 0.17, health: o.he * y * 0.12, money: o.mo * (0.07 + 0.012 * left) }, F = FORK[g.f];
+  const val = (s, spend) => joyOf(spendJoy(spend), s) + W.skill * s.skill + W.stand * s.stand + W.people * Math.min(s.people, 95) + W.health * s.health + (left ? W.money * Math.min(s.money, 900) : YC.late * 0.3 * moneyJoy(s.money)) + left * 40 * (s.pay - 1) - o.sf * (burn(s) * 45 + ill(s) * 25 + layoff(s.stand != null ? { stand: s.stand, lvl: g.lvl } : g) * (s.money < 60 ? 25 : 6));
+  let best = null, bv = -1e9;
+  const op = F.o.map((q, i) => { const base = ycPlan(g, ["y", 5, 2, 2, 1, 10, i]), s = { ...base.s }; give(s, q.e); let v = val(s, base.spend); if (q.r) { const z = { ...s }; give(z, q.r[1]); v = (1 - q.r[0]) * v + q.r[0] * val(z, base.spend); } return [v, i]; }).sort((a, b) => b[0] - a[0])[0][1];
+  if (o.plan) return ["y", ...o.plan[Math.min(3, Math.floor(4 * g.t / g.rounds))], op];
+  for (const T of SPLITS) if (T[0] >= YL[g.lvl].minW) for (const sv of [0, 10, 20, 30]) { const a = ["y", ...T, sv, op], P = ycPlan(g, a); give(P.s, F.o[op].e); const v = val(P.s, P.spend); if (v > bv) { bv = v; best = a; } } return best;
+}
+// The expert lives the whole life in six styles and keeps the one that scores best on this seed. Four follow a plan by quarter of a career, found by search; two decide chapter by chapter.
+const YB = { sk: 2.2, st: 1.3, pe: 1, he: 1.3, mo: 1.4, sf: 1.5 }, YA = { sk: 1, st: 1, pe: 1.3, he: 1.2, mo: 0.8, sf: 1 };
+const PLANS = [
+  [[[3, 4, 3, 0, 30], [5, 1, 3, 1, 30], [4, 0, 2, 4, 20], [3, 0, 3, 4, 0]], [[3, 4, 2, 1, 20], [5, 2, 2, 1, 30], [4, 1, 2, 3, 20], [4, 0, 3, 3, 10]]],
+  [[[4, 4, 2, 0, 30], [5, 0, 2, 3, 30], [4, 0, 3, 3, 30], [4, 0, 3, 3, 30]], [[4, 4, 1, 1, 10], [4, 2, 2, 2, 30], [4, 0, 3, 3, 30], [4, 0, 3, 3, 20]]],
+  [[[5, 0, 5, 0, 30], [5, 0, 2, 3, 30], [5, 0, 3, 2, 20], [5, 0, 1, 4, 0]], [[5, 1, 3, 1, 20], [5, 1, 2, 2, 30], [5, 0, 3, 2, 20], [5, 0, 2, 3, 10]]]];
+const styOf = lvl => PLANS[lvl].flatMap(plan => [{ ...YB, plan }, { ...YA, plan }]).concat([YB, { ...YA, sf: 2, he: 1.5 }]);
+let ycMemo = {};
+function ycStyle(seed, lvl) { const m = seed + "/" + lvl; if (ycMemo[m]) return ycMemo[m]; let best = null, bp = -1; for (const o of styOf(lvl)) { const g = ycNew(seed, lvl); while (!g.over) ycStep(g, ycPick(g, o)); if (ycPoints(g) > bp) { bp = ycPoints(g); best = o; } } return ycMemo[m] = best; }
+// The naive player puts work first, gives everything else what's left, and always takes the first option.
+const ycBots = { expert: g => ycPick(g, ycStyle(g.seed, g.lvl)), naive: g => ["y", 7, 1, 1, 1, 10, 0] };
+const YM = i => ({ make: s => ycNew(s, i), step: ycStep, points: ycPoints, bots: ycBots, floor: 200 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { y0: YM(0), y1: YM(1), y2: YM(2) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1821Z", STAMP = "2026-12-27T18:21:29Z", KEY = "yearsoncall.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const TN = ["Work", "Learning", "People", "Health"], TH = ["Earns money, and standing once you have skill.", "Builds skill. What you know also goes out of date.", "Family, friends and colleagues.", "Sleep, exercise, check-ups. It matters more as you age."], KN = { skill: "Skill", stand: "Standing", people: "People", health: "Health", money: "Savings", pay: "Pay", strain: "Strain" }, KC = { skill: "var(--s1)", stand: "var(--s4)", people: "var(--s2)", health: "var(--s3)" };
+const kd = x => (x < 0 ? "−$" : "$") + Math.abs(Math.round(x)).toLocaleString("en-US") + "k", sg = x => (x < 0 ? "−" : "+") + Math.abs(Math.round(x));
+const eff = e => Object.keys(e).map(k => k === "money" ? `savings ${e[k] < 0 ? "−" : "+"}$${Math.abs(Math.round(e[k]))}k` : k === "pay" ? `pay ${sg(e[k] * 100)}%` : `${KN[k].toLowerCase()} ${sg(e[k])}`).join(", ") || "no change";
+const YRULE = "Each chapter is three years. Split ten blocks of time between work, learning, people and health, choose how much to save, and pick one side of a fork. Every chapter scores how good those years were: what you could spend, your people, your health and your standing. The last score, for life after work, counts five times. ";
+const M = {
+  y0: { icon: "🎒", name: "First job to last", tag: "Age 22 to 67, starting at the bottom.", unit: "chapter", brief: YRULE + "You start with little skill, little money and good health." },
+  y1: { icon: "🔁", name: "Starting over at 40", tag: "A new career, a debt, and less time.", unit: "chapter", brief: YRULE + "You're 40, new to security, and $30k in debt. Debt grows 20% a chapter." },
+  y2: { icon: "📟", name: "Always on call", tag: "A senior job that takes whatever you give it.", unit: "chapter", brief: YRULE + "You're 34 and good at a demanding job. It takes at least five blocks, layoffs are more likely, and your people and health have already paid for it." }
+};
+const ORDER = ["y0", "y1", "y2"];
+let sel = null;
+const ySel = g => { const l = g.log[g.log.length - 1], m = YL[g.lvl].minW; if (!sel || sel.t !== g.t) sel = { t: g.t, a: l ? l.a.slice(1, 5) : m === 5 ? [5, 1, 2, 2] : [m + 1, 2, 2, 8 - m - 1 - 0].map((x, i) => i === 3 ? 10 - (m + 1) - 4 : x), sv: l ? l.a[5] : 10, o: null }; return sel; };
+function yPath(g) {   // a winding road, one stop per chapter, colored by how good the years were
+  const n = g.rounds, per = 5, H = Math.ceil(n / per) * 62 + 6, P = i => { const r = Math.floor(i / per), c = i % per; return [(r % 2 ? per - 1 - c : c) * 66 + 38, r * 62 + 26]; };
+  let d = ""; for (let i = 0; i < n; i++) { const [x, y] = P(i); if (!i) d = `M${x} ${y}`; else if (i % per === 0) { const [a, b] = P(i - 1), s = a > 160 ? 30 : -30; d += `C${a + s} ${b} ${x + s} ${y} ${x} ${y}`; } else d += `L${x} ${y}`; }
+  return `<svg viewBox="0 0 340 ${H}" role="img" aria-label="Your path so far: ${g.log.map(l => `age ${l.age}, ${Math.round(l.joy)}`).join("; ") || "not started"}" style="display:block;width:100%;max-width:460px;margin:0 auto"><path d="${d}" fill="none" stroke="var(--grid)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>` + Array.from({ length: n }, (_, i) => { const [x, y] = P(i), l = g.log[i], now = i === g.t && !g.over; return `<circle cx="${x}" cy="${y}" r="${now ? 17 : 15}" fill="${l ? (l.joy >= 65 ? "var(--good)" : l.joy >= 45 ? "var(--s4)" : "var(--bad)") : "var(--card)"}" stroke="${now ? "var(--ink)" : "var(--line)"}" stroke-width="${now ? 3 : 1.5}"/><text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="${l ? "#fff" : "var(--ink2)"}" ${l ? 'stroke="#14110f" stroke-width="2.5" paint-order="stroke"' : ""}>${l ? Math.round(l.joy) : now ? "?" : ""}</text><text x="${x}" y="${y + 31}" text-anchor="middle" font-size="11" fill="var(--ink2)">${YL[g.lvl].age + i * YC.yrs}</text>`; }).join("") + "</svg>";
+}
+const yBars = (g, s) => `<div class="yB">${KEYS.map(k => { const v = Math.round(g[k]), d = s ? Math.round(s[k]) - v : 0; return `<div><span>${KN[k]}</span><i role="img" aria-label="${KN[k]} ${v} of 100"><b style="width:${v}%;background:${KC[k]}"></b></i><span>${v}${s ? ` <em class="${d < 0 ? "dn" : ""}">${d ? sg(d) : "±0"}</em>` : ""}</span></div>`; }).join("")}</div>`;
+const yNews = l => `<b>Age ${l.age} to ${l.age + YC.yrs}: ${Math.round(l.joy)} out of 100.</b> You chose “${FORK[l.f].o[l.a[6]].t}”.${l.ev.map(e => `<br>${e.x} <span class="sub">(${eff(e.e)})</span>`).join("")}`;
+const yWhy = (g, a) => { const q = g.t / g.rounds, L = g.log[g.log.length - 1]; return a[2] >= 3 ? "Skill bought early pays you for every year that's left." : a[4] >= 3 && q > 0.4 ? "Health falls faster with age, and the last score leans on it." : a[3] >= 3 ? "People drift away when you stop turning up, and they count in every chapter." : "Balance matters more than any one thing here."; };
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = ycBots.expert(g); return `The expert would spend <b>${a[1]} on work, ${a[2]} on learning, ${a[3]} on people and ${a[4]} on health</b>, save <b>${a[5]}%</b>, and choose <b>${FORK[g.f].o[a[6]].t}</b>. ${yWhy(g, a)}`; }]));
+const nudgeY = g => { if (g.strain > 4) return `Your strain is ${Math.round(g.strain)}. Above 5, burning out becomes possible.`; if (g.people < 35) return "Your people score is low. It takes several chapters to rebuild."; if (g.health < 40) return "Your health is low, and that makes a serious illness more likely."; if (g.money < 0) return "You're in debt, and it grows 20% a chapter."; if (g.money < 40) return "One layoff would use up your savings."; return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeY]));
+const playYc = () => {
+  const g = G, s = ySel(g), L = YL[g.lvl], F = FORK[g.f], used = s.a.reduce((x, y) => x + y, 0), left = YC.blocks - used, l = g.log[g.log.length - 1], act7 = ["y", ...s.a, s.sv, s.o || 0], P = ycPlan(g, act7);
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.t, g.rounds, `Age ${g.age}, chapter ${g.t + 1} of ${g.rounds}`, `${kd(g.money)} saved`);
+  $("pState").innerHTML = (l ? note(yNews(l), l.joy < 45 ? "warn" : "") : "") + yPath(g);
+  $("pCtl").innerHTML = `<h3 style="margin:0 0 6px">${F.q}</h3>${F.o.map((o, i) => `<button type="button" class="ghost yO" data-o="${i}" aria-pressed="${s.o === i}"><b>${o.t}</b><span class="sub">${eff(o.e)}${o.r ? `. ${pct(o.r[0])} chance: ${eff(o.r[1])}` : ""}</span></button>`).join("")}
+    <h3 style="margin:16px 0 2px">Your time <span class="sub" aria-live="polite">${left ? (left > 0 ? `${left} ${left === 1 ? "block" : "blocks"} left to place` : "") : "all ten blocks placed"}</span></h3>${TN.map((n, i) => `<div class="yT"><div><b>${n}</b><span class="sub">${TH[i]}</span></div><button type="button" data-t="${i}" data-d="-1" aria-label="less ${n}" ${s.a[i] <= (i ? 0 : L.minW) ? "disabled" : ""}>−</button><b aria-label="${s.a[i]} blocks">${s.a[i]}</b><button type="button" data-t="${i}" data-d="1" aria-label="more ${n}" ${left <= 0 ? "disabled" : ""}>+</button></div>`).join("")}
+    <div style="height:10px"></div>${choice("ysv", "Save this much of your pay", [0, 10, 20, 30].map(x => [x, x + "%"]), s.sv)}
+    <p class="sub" style="margin:10px 0 6px">Before the fork and any luck, this chapter pays ${kd(P.gross)} a year and leaves ${kd(P.spend)} a year to live on after tax and saving.</p>${yBars(g, P.s)}
+    <p class="sub" style="margin:8px 0 0">Chance of a layoff ${pct(layoff(g))}, of a serious illness ${pct(ill(P.s))}, of burning out ${pct(burn(P.s))}.</p>`;
+  wire(); $("ysv").addEventListener("input", () => { s.sv = +$("ysv").value; playYc(); });
+  document.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { s.a[+b.dataset.t] += +b.dataset.d; const q = `[data-t="${b.dataset.t}"][data-d="${b.dataset.d}"]`; playYc(); const e = document.querySelector(q); if (e && !e.disabled) e.focus({ preventScroll: true }); });
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { s.o = +b.dataset.o; playYc(); });
+  $("pGo").disabled = left !== 0 || s.o == null; $("pGo").textContent = left > 0 ? `Place ${left} more ${left === 1 ? "block" : "blocks"}` : s.o == null ? "Choose a side of the fork" : "Live the next three years"; $("pGo").onclick = () => act(["y", ...s.a, s.sv, s.o]);
+  $("pChartH").textContent = "Your life so far"; chart($("pChart"), g.hist.length > 1 ? KEYS.map(k => ({ name: KN[k], vals: g.hist.map(h => h[k]), color: KC[k] })) : [], { xlabel: "chapter" });
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playYc]));
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "life path"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, G.rounds) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0]) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { y0: "all work", y1: "all work", y2: "all work" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugeY = g => { const H = g.hist, lo = Math.min(...H.map(h => h.people)), early = mean(g.log.slice(0, Math.ceil(g.rounds / 3)).map(l => l.a[2])), late = mean(g.log.slice(Math.ceil(g.rounds / 2)).map(l => l.a[4])), G0 = g.lvl === 2; return [
+  { name: "Average chapter", v: mean(H.map(h => h.joy)), good: 65, ok: 52, hi: true, show: Math.round(mean(H.map(h => h.joy))) + " of 100", dir: "Ideally 65 or more.", why: "Most of a life is the middle of it, not the end." },
+  { name: "Life after work", v: g.end, good: 80, ok: 60, hi: true, show: Math.round(g.end) + " of 100", dir: "Ideally 80 or more.", why: "Savings, people, health and standing at 67, counted five times." },
+  { name: "Lowest your people score fell", v: lo, good: G0 ? 35 : 50, ok: G0 ? 25 : 35, hi: true, show: Math.round(lo), dir: `Ideally no lower than ${G0 ? 35 : 50}.`, why: "It's much easier to keep people than to win them back." }].concat(G0 ? [] : [{ name: "Learning in the first third", v: early, good: 3, ok: 1.5, hi: true, show: early.toFixed(1) + " blocks", dir: "Ideally 3 or more.", why: "Skill has the most years to pay you back when you're new." }]).concat([{ name: "Health time in the second half", v: late, good: 2.5, ok: 1.5, hi: true, show: late.toFixed(1) + " blocks", dir: "Ideally 2.5 or more.", why: "Holding on to health takes more time each decade." }]); };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeY]));
+const revealY = g => { const S = g.log.slice().sort((a, b) => b.joy - a.joy), b = S[0], w = S[S.length - 1]; $("dRevealH").textContent = "The life you lived"; $("dReveal").innerHTML = `${yPath(g)}<p>You stopped work at ${g.age} with ${kd(g.money)} saved. Your best years were ${b.age} to ${b.age + 3}, and your hardest were ${w.age} to ${w.age + 3}.</p>${yBars(g)}<div id="dYc" class="chart"></div><details><summary>Every fork you took</summary><ul>${g.log.map(l => `<li>Age ${l.age}: ${FORK[l.f].o[l.a[6]].t}.${l.ev.map(e => " " + e.x).join("")}</li>`).join("")}</ul></details>`; chart($("dYc"), KEYS.map(k => ({ name: KN[k], vals: g.hist.map(h => h[k]), color: KC[k] })), { xlabel: "chapter" }); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealY]));
+const LESSON = { y0: g => `<p>All work looks sensible one chapter at a time. Over fifteen of them it leaves you with a strong career, few people and poor health. The expert learns hard in the first few chapters, when skill has decades to pay back, never lets people slide for long, and moves time from learning to health as the years go by.</p><p><b>Carry this out:</b> ask of each block of time, "How many years will this keep paying me?" Learning pays longest early on. People pay all the way through.</p>`,
+  y1: g => `<p>With nine chapters instead of fifteen, the first ones matter even more. The expert goes back to being a beginner, puts four blocks into learning straight away, and saves hard to clear the debt before it grows. After that it stops studying so much and lets the skill earn.</p><p><b>Carry this out:</b> starting late doesn't change what works. It shortens the time you have to put it off.</p>`,
+  y2: g => `<p>You already had the career. What you were short of was people and health, and the job would happily have taken those too. The expert gives it the minimum, and accepts a slightly smaller career for a much better life.</p><p><b>Carry this out:</b> when you're already good at something, more of it adds less each time. Look at whatever you're lowest on instead.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
