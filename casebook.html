@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Casebook</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2232Z | SHIPPED: 2026-12-27T22:32:52Z -->
+<meta name="build-id" content="ARCD-20261227-2232Z">
+<meta name="shipped-utc" content="2026-12-27T22:32:52Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -156,7 +156,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="home">
   <div class="card">
     <h2>Real decisions. No hindsight allowed.</h2>
-    <p class="sub" style="margin:0">Two shelves of real cases: famous business decisions, and security breaches. Each run draws six from one shelf. For each, you know only what the people in the room knew. Choose, say how sure you are, then see what actually happened. Your score is for the quality of the decision given what was knowable, not for whether it happened to work out: a good call can fail, and a bad one can get lucky. Along the way you build a profile of your own decision habits.</p>
+    <p class="sub" style="margin:0">Three shelves of real cases: famous business decisions, security breaches, and close calls where lives were at stake. Each run draws six from one shelf. For each, you know only what the people in the room knew. Choose, say how sure you are, then see what actually happened. Your score is for the quality of the decision given what was knowable, not for whether it happened to work out: a good call can fail, and a bad one can get lucky. Along the way you build a profile of your own decision habits.</p>
   </div>
   <div class="card" id="mList"></div>
   <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
@@ -183,7 +183,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="learn" class="hide learn">
   <div class="card"><h2>Judging a decision</h2>
     <details open><summary>Decisions are not outcomes</summary><p>A decision is a bet made with the information available. Judging it by how it turned out, which the poker player and author Annie Duke calls "resulting", rewards luck and punishes good bets that lost. Business history is full of resulting. The winners' choices get called genius, and the losers' choices get called folly, even when the losers' choices were reasonable at the time.</p></details>
-    <details><summary>The model behind each case</summary><p>Every case has a few scenarios for how the world might go, each with a probability, and a value for each option in each scenario. An option's worth is its probability-weighted average, with outcomes that would destroy the company counted double. A company that dies doesn't get to play the next round. The probabilities are the game's estimates of what a well-informed insider could have believed then, not what happened.</p></details>
+    <details><summary>The model behind each case</summary><p>Every case has a few scenarios for how the world might go, each with a probability, and a value for each option in each scenario. An option's worth is its probability-weighted average, with outcomes that would destroy the company, or that can't be undone, counted double. A company that dies doesn't get to play the next round. The probabilities are the game's estimates of what a well-informed insider could have believed then, not what happened.</p></details>
     <details><summary>Calibration</summary><p>Before each reveal you say how sure you are that your choice was the best one. Good decision-makers know how much they know: when they say 90%, they're right about nine times in ten. Your calibration is scored with the Brier score, the squared gap between your confidence and whether you were right.</p></details>
   </div>
   <div class="card"><h2>Sources</h2><div id="srcList" class="sub"></div></div>
@@ -191,6 +191,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <li>Duke, A. <i>Thinking in Bets</i> (2018).</li>
     <li>CISA, <i>#StopRansomware Guide</i>, free from the US Cybersecurity and Infrastructure Security Agency.</li>
     <li>Grove, A. <i>Only the Paranoid Survive</i> (1996).</li>
+    <li>Neustadt, R. and Fineberg, H. <i>The Swine Flu Affair</i> (1978), on how two decisions became one.</li>
     <li>Rosenzweig, P. <i>The Halo Effect</i> (2007), on how outcomes colour our view of the decisions behind them.</li>
   </ul></div>
 </section>
@@ -202,7 +203,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each run draws six cases from the shelf you pick, eight on each, in an order set by the seed. Choices earn up to 900 points: each case scores the share of the gap between its worst and best option (by expected value) that your option covers. Calibration earns up to 100: 100 × (1 − 4 × your average Brier score), where "right" means you picked the best option by the model. The expert picks the best option every time at 90% confidence. The naive benchmark always protects this year's numbers, or in the breach room, makes the problem go away for now. The breach room's scenario odds and values are this game's estimates too, and they don't capture every cost: ransoms, for example, also fund later attacks. It's for practice, not legal advice. Profile axes average the tags on the options you chose; they describe tendencies and aren't scored.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each run draws six cases from the shelf you pick, eight on each, in an order set by the seed. Choices earn up to 900 points: each case scores the share of the gap between its worst and best option (by expected value) that your option covers. Calibration earns up to 100: 100 × (1 − 4 × your average Brier score), where "right" means you picked the best option by the model. The expert picks the best option every time at 90% confidence. The naive benchmark always protects this year's numbers, makes the problem go away for now in the breach room, and takes the obvious way out in the close calls. The breach room's scenario odds and values are this game's estimates too, and they don't capture every cost: ransoms, for example, also fund later attacks. It's for practice, not legal advice. In the close calls, values stand for harm and good done to everyone affected, so putting numbers on them is cruder still. Those cases are simplified, and several are still argued over by experts. Profile axes average the tags on the options you chose; they describe tendencies and aren't scored.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -494,8 +495,148 @@ const BREACHES = [
   src: [["Cloudflare's own account", "https://blog.cloudflare.com/thanksgiving-2023-security-incident"]] }
 ];
 CASES.push(...BREACHES);
+
+// The third shelf: near misses and good calls. Values stand for harm and good done, not money.
+const NEAR = [
+{ id: "citicorp", year: "July 1978", co: "Citicorp Center, New York", title: "The tower on stilts",
+  role: "You're William LeMessurier, the structural engineer.",
+  brief: ["Your 59-story tower stands on columns in the middle of each side, not at the corners. A student's question sent you back to your own numbers. Then you learned the steel braces were bolted together, not welded as you'd drawn them. With wind hitting the corners, you now think there are too few bolts.", "You work out that a storm strong enough to break the weakest joint comes to New York about once in 16 years, if the power fails and the tower's stabilizer stops. Hurricane season is starting. Nobody else has put this together."],
+  data: [["Height", "about 914 ft"], ["Bad storm", "1 in 16 a year"], ["Who knows", "only you"], ["Your firm", "could be ruined"]],
+  q: "What do you do?",
+  options: [
+    { short: "Get it checked again first", text: "Order a fresh six-month wind study, and tell nobody until it's in.", tags: { horizon: 0, risk: 0.5, who: -0.5, commit: -1 } },
+    { short: "Tell the owner and the city, but calm the public", text: "Fix it at night, plan an evacuation with officials, and tell the press there's no danger.", tags: { horizon: 0.5, risk: 0, who: 0, commit: 1 } },
+    { short: "Tell everyone, including the neighbors", text: "Start the same repairs, and say plainly what's wrong and what happens if a storm comes.", tags: { horizon: 1, risk: -0.5, who: 1, commit: 1 } },
+    { short: "Say nothing", text: "The building meets the code as you read it. The odds in any one year are on your side.", naive: true, tags: { horizon: -1, risk: 1, who: -1, commit: -1 } }],
+  scen: [{ name: "Weak, and a big storm comes first", p: 0.06 }, { name: "Weak, but no storm this season", p: 0.6 }, { name: "Stronger than you fear", p: 0.34 }],
+  pay: [[-100, -45, 0], [-95, -28, -24], [-35, -20, -25], [-100, -60, 5]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 1,
+  reveal: ["LeMessurier told the owner, his insurers and city officials within days. Welders worked at night covering more than 200 joints with steel plates, and an evacuation plan was drawn up with the Red Cross. Hurricane Ella headed for the city on 1 September with the work unfinished, then turned out to sea.", "The public was told there was no danger. A newspaper strike helped keep it quiet, and the full story only came out in 1995. Years later, wind engineers at the US standards institute, NIST, looked at it again with data from a similar building. They concluded that the repairs would have been unnecessary, though the original test data is still confidential."],
+  verdict: "The right instinct, with one real flaw. He acted on the best numbers he had, against his own interest. If NIST is right the danger was never there, and speaking up was still correct on what he knew. Telling the neighbors there was no danger is harder to defend, because they were the ones under it.",
+  src: [["Morgenstern, The New Yorker (1995)", "https://people.duke.edu/~hpgavin/cee421/citicorp1.htm"], ["NIST", "https://www.nist.gov/blogs/taking-measure/blown-away-revisiting-famous-engineering-case"]] },
+
+{ id: "petrov", year: "26 September 1983", co: "Soviet early warning", title: "Five missiles",
+  role: "You're Lieutenant Colonel Stanislav Petrov, on duty in a bunker near Moscow.",
+  brief: ["Just after midnight the satellite system reports a missile launched from the United States. Then four more. Three weeks ago Soviet jets shot down a Korean airliner, and relations are about as bad as they get.", "Your job is to pass warnings up the chain. But you'd expect a real first strike to be hundreds of missiles, not five. The system is new and has had problems. Ground radar can't see over the horizon yet, so nothing can confirm it for several minutes."],
+  data: [["Missiles shown", "5"], ["You'd expect", "hundreds"], ["The system", "new, doubted"], ["Radar", "nothing yet"]],
+  q: "What do you report?",
+  options: [
+    { short: "An attack", text: "The system says launch. Follow the procedure and let your superiors decide.", naive: true, tags: { horizon: -1, risk: 0.5, who: -1, commit: 1 } },
+    { short: "A false alarm", text: "Report that the system has malfunctioned, and give your reasons.", tags: { horizon: 1, risk: 0, who: 1, commit: 0.5 } },
+    { short: "Nothing, for now", text: "Stay silent until radar shows something either way.", tags: { horizon: 0, risk: 0.5, who: 0, commit: -1 } },
+    { short: "An unclear signal", text: "Pass it up as a possible attack and say you can't tell.", tags: { horizon: 0, risk: 0, who: 0, commit: -0.5 } }],
+  scen: [{ name: "The system is wrong", p: 0.85 }, { name: "The launch is real", p: 0.15 }],
+  pay: [[-90, -40], [0, -80], [-8, -95], [-30, -60]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["Petrov judged it a malfunction, and nothing arrived. The cause turned out to be sunlight reflecting off high clouds at a rare angle to the satellites.", "He was praised, then reprimanded for not filling in the logbook. The story stayed secret until after the Soviet Union fell. Accounts differ on exactly what he told his superiors, and nobody can say whether a report of an attack would have led to a launch."],
+  verdict: "A good decision. He asked whether the alarm fitted how the world works, and it didn't. He could have been wrong, and he knew it. But a false “attack” was the one mistake that might never be put right.",
+  src: [["NPR", "https://www.npr.org/sections/thetwo-way/2017/09/18/551792129/stanislav-p"], ["Wikipedia", "https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident"]] },
+
+{ id: "kelsey", year: "Winter 1960–61", co: "US Food and Drug Administration", title: "The easy one",
+  role: "You're Dr. Frances Kelsey, new at the FDA.",
+  brief: ["This is only your second application. The drug is a sedative, already sold in more than 40 countries, and its American maker is impatient. If you don't act within 60 days, it goes on sale by itself.", "The safety reports read more like testimonials than studies. Then in December a British medical journal prints letters about painful nerve damage in people who took it for a long time. The company never mentioned that to you."],
+  data: [["Countries selling it", "over 40"], ["Your deadline", "60 days"], ["The evidence", "testimonials"], ["New worry", "nerve damage"]],
+  q: "What do you do with the application?",
+  options: [
+    { short: "Approve it with a warning", text: "Let it on sale with a label about nerve damage from long use.", tags: { horizon: 0, risk: 0.5, who: 0, commit: 0 } },
+    { short: "Reject it for good", text: "Tell the company this drug has no future in the United States.", tags: { horizon: 0.5, risk: -1, who: 0.5, commit: 1 } },
+    { short: "Approve it", text: "Millions already take it, and the company says it's safer than the alternatives.", naive: true, tags: { horizon: -1, risk: 1, who: -1, commit: 0.5 } },
+    { short: "Send it back and ask for proof", text: "Call it incomplete, ask for real data, and do that as many times as it takes.", tags: { horizon: 1, risk: -0.5, who: 1, commit: -0.5 } }],
+  scen: [{ name: "It's as safe as they say", p: 0.45 }, { name: "Nerve damage is the main harm", p: 0.4 }, { name: "There's something worse", p: 0.15 }],
+  pay: [[10, 0, -95], [-20, 5, 85], [15, -35, -100], [-5, 10, 90]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 3, happened: 2,
+  reveal: ["She kept sending it back. The drug was thalidomide, which turned out to cause severe birth defects. About 10,000 babies were affected worldwide, and the company withdrew its application in April 1962.", "The United States wasn't untouched. The maker had already handed out samples through more than 1,200 doctors, and 17 cases were reported there. That year Congress required companies to show that a drug works, not just that it's safe, and to get patients' consent in trials."],
+  verdict: "A good decision, and the reason matters. She didn't know about birth defects. She knew that the evidence was thin and that the company had kept something back. Asking for proof costs a little when the drug is fine, and saves a great deal when it isn't.",
+  src: [["Smithsonian Magazine", "https://www.smithsonianmag.com/science-nature/woman-who-stood-between-america-and-epidemic-birth-defects-180963165/"]] },
+
+{ id: "apollo", year: "20 July 1969", co: "Mission Control, Houston", title: "Program alarm",
+  role: "You're Steve Bales, the guidance officer for Apollo 11.",
+  brief: ["Armstrong and Aldrin are on their way down to the Moon when the computer flashes 1202. The crew wants to know what it means, and they need an answer in seconds.", "Fifteen days ago a practice run threw a similar code. You called an abort, and you were told afterward that it was the wrong call. So your team went through every alarm and wrote down what each one means. Jack Garman has that list. It says 1202 is the computer running out of room and restarting itself. The guidance numbers still look right."],
+  data: [["Time to decide", "seconds"], ["The alarm", "computer overloaded"], ["Guidance", "still looks right"], ["Your list", "15 days old"]],
+  q: "What do you tell the flight director?",
+  options: [
+    { short: "Go, as long as guidance holds", text: "Continue the landing, keep watching the numbers, and stop if they drift.", tags: { horizon: 0.5, risk: 0.5, who: 0, commit: 0 } },
+    { short: "Go, whatever the computer says", text: "You're nearly there. Tell the crew to ignore alarms from now on.", tags: { horizon: -1, risk: 1, who: -1, commit: 1 } },
+    { short: "Have the crew reset it by hand", text: "Shut the program down and start it again on the way to the surface.", tags: { horizon: 0, risk: 0, who: 0, commit: -0.5 } },
+    { short: "Abort", text: "Unknown trouble in the computer that's flying the ship. Bring them home and try again another day.", naive: true, tags: { horizon: 0, risk: -1, who: 0.5, commit: -1 } }],
+  scen: [{ name: "It's dropping spare work and flying fine", p: 0.85 }, { name: "The computer is really failing", p: 0.15 }],
+  pay: [[90, -30], [90, -100], [-20, -60], [-50, -20]], unit: "Values: harm and good done, to the crew and the mission, in illustrative units.",
+  actual: 0, happened: 0,
+  reveal: ["Bales and Garman called it “go”. More 1202 alarms followed, and a few 1201s, and each time the answer was the same. The Eagle landed.", "One of the software's authors later put the overload down to radar switches set in a way that kept feeding the computer extra jobs. It had been built to drop the less important work, restart fast and keep flying, and that restart had been tested heavily."],
+  verdict: "A good decision, made two weeks early. The call took seconds because the thinking was already done. Without that failed practice run, aborting might have been the sensible answer. An abort had dangers of its own, so “stop” wasn't automatically the safe choice.",
+  src: [["Smithsonian Air & Space", "https://www.smithsonianmag.com/air-space-magazine/troubleshooting-101-1201-actually-and-1202-too-111339271/"], ["Monash University", "https://lens.monash.edu/2019/07/17/1375837/koos-control-the-man-who-made-the-apollo-11-moon-landing-possible"], ["Apollo Lunar Surface Journal", "https://nasa.gov/wp-content/uploads/static/history/alsj/a11/a11.1201-pa.html"]] },
+
+{ id: "davis", year: "November 2001", co: "Nuclear Regulatory Commission", title: "Six more weeks",
+  role: "You help run the US nuclear regulator.",
+  brief: ["Cracks have been found around the nozzles on top of some reactors. You asked the plants most at risk to inspect by 31 December. Davis-Besse in Ohio is one of two that won't. Looking means shutting down, and the owner wants to wait for its next refueling.", "Your staff has drafted an order to close it. They checked the plant against five safety principles in September, and it met one. The owner offers a deal: run a little cooler, assign someone to the emergency cooling, and stop by 16 February."],
+  data: [["Your deadline", "31 December"], ["Their offer", "16 February"], ["Principles met", "1 of 5"], ["Only sure check", "shut down and look"]],
+  q: "What's your decision?",
+  options: [
+    { short: "Close it by 31 December", text: "Issue the order. If the plant can't show it's safe, it stops.", tags: { horizon: 1, risk: -1, who: 1, commit: 1 } },
+    { short: "Take the February deal", text: "It's about seven more weeks, with extra precautions, and nobody has to go to court.", naive: true, tags: { horizon: -0.5, risk: 0.5, who: -0.5, commit: -0.5 } },
+    { short: "Ask for more paperwork first", text: "Hold the order while the owner sends old inspection records and you study them.", tags: { horizon: 0, risk: 0, who: 0, commit: -1 } },
+    { short: "Let it run to its planned refueling", text: "Your own estimate says an accident is very unlikely.", tags: { horizon: -1, risk: 1, who: -1, commit: 0 } }],
+  scen: [{ name: "Small cracks or none", p: 0.75 }, { name: "Serious damage that holds till February", p: 0.2 }, { name: "Serious damage that gives way", p: 0.05 }],
+  pay: [[-15, 50, 60], [-5, -40, -100], [-10, 10, -30], [0, -80, -100]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 1, happened: 1,
+  reveal: ["The regulator took the deal, and nothing happened in those weeks. In March 2002 workers found that leaking boric acid had eaten a hole right through the thick steel of the reactor's lid. All that was left holding the pressure there was a stainless steel lining about three-eighths of an inch thick, and it had started to bulge and crack.", "A later estimate by the regulator gave the lid another 2 to 13 months. The plant stayed shut for two years, at a cost of about $640 million. The agency's own inspector general said worry about the owner's costs had driven the decision, which the agency disputed. Congress's auditors found too few records to say whether it had been reasonable."],
+  verdict: "A poor decision with a lucky outcome, on this game's numbers. The deal split the difference between two dates, but the risk didn't depend on what was fair to both sides. When someone can't show you it's safe, and the way to find out is to look, the delay is the gamble.",
+  src: [["Government Accountability Office (2004)", "https://www.gao.gov/assets/a242287.html"], ["NRC overview", "https://www.nrc.gov/facilities-safety/operating-reactors/reactor-safety-information-topics/davis-besse-reactor-vessel-head-degradation/overview-of-reactor-vessel-head-degradation"]] },
+
+{ id: "qf32", year: "4 November 2010", co: "Qantas Flight 32", title: "Eighty alerts",
+  role: "You're the captain of an Airbus A380 out of Singapore.",
+  brief: ["Minutes after takeoff an engine blew apart and sent pieces through the left wing. There are 469 people on board. The screens are listing one failure after another, more than 80 in all, across fuel, hydraulics, brakes and flight controls.", "The plane is flying, and it answers the controls. Fuel is streaming from the wing. You're about 50 tonnes too heavy for a normal landing and can't dump fuel. The airport is close."],
+  data: [["On board", "469"], ["Alerts", "over 80"], ["Overweight by", "about 50 tonnes"], ["Flying", "yes, for now"]],
+  q: "What's your plan?",
+  options: [
+    { short: "Stay up until you're at normal weight", text: "Circle for as long as it takes to burn the extra fuel.", tags: { horizon: 0.5, risk: 0, who: 0, commit: -1 } },
+    { short: "Land right now", text: "Turn straight back and get everyone on the ground before anything else fails.", naive: true, tags: { horizon: -1, risk: 0.5, who: 0.5, commit: 1 } },
+    { short: "Hold nearby and work through it", text: "Stay in reach of the runway, find out what still works, and calculate the landing before you try it.", tags: { horizon: 0.5, risk: 0, who: 1, commit: 0 } },
+    { short: "Test the controls, then land", text: "Skip most of the checklists, take ten minutes to feel how it handles, and go in.", tags: { horizon: 0, risk: 0, who: 0.5, commit: 0.5 } }],
+  scen: [{ name: "Badly hurt, but it keeps flying", p: 0.8 }, { name: "It gets worse within the hour", p: 0.2 }],
+  pay: [[-10, -100], [-60, 20], [70, -70], [20, 0]], unit: "Values: harm and good done, to everyone on board, in illustrative units.",
+  actual: 2, happened: 0,
+  reveal: ["The crew held near Singapore and spent about 50 minutes on the first assessment alone. Their landing program said they'd stop with about 100 meters of runway to spare, and they did stop, with four burst tires, brakes at 900°C and fuel pouring out beside them.", "One engine wouldn't shut down. The captain kept everyone on board while firefighters covered the fuel with foam, because outside was more dangerous than inside. Then they walked off down one set of stairs. Nobody on board was hurt. The cause was an oil pipe made too thin on one side."],
+  verdict: "A good decision with a good outcome. The urge to land at once is strong, and with a fire they couldn't control it would have been right. Here the plane was flying, so time was the thing they had most of. They used it to learn what the landing would need.",
+  src: [["Flight Safety Foundation", "https://flightsafety.org/asw-article/a-black-swan-event/"], ["Australian Transport Safety Bureau", "https://www.atsb.gov.au/node/5214"], ["Wikipedia", "https://en.wikipedia.org/wiki/Qantas_Flight_32"]] },
+
+{ id: "onagawa", year: "Around 1970", co: "Tohoku Electric Power, Japan", title: "How high is high enough?",
+  role: "You're planning a nuclear plant on Japan's northeast coast, at Onagawa.",
+  brief: ["Your first survey of old records says to expect a tsunami of around 3 meters here. Building low is cheaper, and pumping sea water uphill for cooling costs money for as long as the plant runs.", "Your outside experts say to build the ground up, and that about 15 meters would be enough. One of them, Yanosuke Hirai, is remembered for refusing to settle for less. He pointed to giant waves in the old histories of this coast. To most people it looks like a lot of money for something nobody alive has seen."],
+  data: [["Survey says", "about 3 m"], ["Experts say", "about 15 m"], ["Plant life", "decades"], ["Extra cost", "certain"]],
+  q: "Where do you put it?",
+  options: [
+    { short: "Low, with a sea wall later", text: "Build near the water and add a wall if new research calls for one.", tags: { horizon: 0, risk: 0.5, who: 0, commit: -1 } },
+    { short: "At 6 meters", text: "Twice the expected wave is a fair margin.", tags: { horizon: 0, risk: 0, who: 0, commit: 0 } },
+    { short: "At nearly 15 meters", text: "Pay the extra for as long as it runs, to be above a wave you may never see.", tags: { horizon: 1, risk: -1, who: 1, commit: 1 } },
+    { short: "Just above the expected wave", text: "Follow the survey. It's the best data there is.", naive: true, tags: { horizon: -1, risk: 1, who: -1, commit: 0 } }],
+  scen: [{ name: "No big wave while it runs", p: 0.8 }, { name: "A wave of 7 to 10 meters", p: 0.12 }, { name: "A wave of 13 meters", p: 0.08 }],
+  pay: [[0, 10, -100], [4, -100, -100], [-12, 40, 90], [10, -100, -100]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 2, happened: 2,
+  reveal: ["The company set the site at 14.8 meters. On 11 March 2011 one of the strongest earthquakes ever recorded struck off that coast. The ground at Onagawa sank by about a meter, and the sea rose to about 13 meters.", "The main site stayed above it, by less than a meter once the sinking is counted. The channel that brings in sea water had also been shaped to keep enough for 40 minutes of cooling when the sea drew back."],
+  verdict: "A good decision that took about 40 years to look like one. In most futures the extra height is wasted money, and it still would have been the right call. Three meters was the best guess. The question was what happens if the best guess is wrong.",
+  src: [["World Conference on Earthquake Engineering (2012)", "https://www.iitk.ac.in/nicee/wcee/article/WCEE2012_4545.pdf"], ["Wikipedia on Hirai", "https://en.wikipedia.org/wiki/Yanosuke_Hirai"]] },
+
+{ id: "swine", year: "March 1976", co: "The White House and the CDC", title: "A shot for everyone",
+  role: "You're advising President Ford.",
+  brief: ["A new flu has turned up among recruits at Fort Dix in New Jersey. Tests suggest it spread to more than 200 of them. It resembles the strain blamed for 1918, and people under 50 have no protection. But no cases have turned up outside the base.", "In private, the experts put the chance of a pandemic somewhere between 2 and 20 percent. Vaccine makers need an answer in about two weeks, while they can still get enough eggs. The plan on your desk covers making the vaccine and giving it, in one decision."],
+  data: [["Infected at the base", "over 200"], ["Found elsewhere", "none"], ["Pandemic odds", "2 to 20%"], ["Eggs", "two weeks"]],
+  q: "What do you recommend?",
+  options: [
+    { short: "Vaccinate everyone", text: "Make enough for the whole country and give it as soon as it's ready.", naive: true, tags: { horizon: 0, risk: 0, who: 0.5, commit: 1 } },
+    { short: "Make it now, decide on the shots later", text: "Order the vaccine and store it. Start only if the virus shows up again.", tags: { horizon: 0.5, risk: 0, who: 0.5, commit: -1 } },
+    { short: "Only the people most at risk", text: "Offer it to older people and those already ill, like an ordinary flu season.", tags: { horizon: 0, risk: 0, who: 0, commit: 0 } },
+    { short: "Do nothing special", text: "One outbreak on one base isn't a pandemic.", tags: { horizon: -1, risk: 1, who: -0.5, commit: -0.5 } }],
+  scen: [{ name: "It becomes a pandemic", p: 0.1 }, { name: "It fades away", p: 0.9 }],
+  pay: [[90, -25], [55, -8], [20, -15], [-100, 0]], unit: "Values: harm and good done, to everyone affected, in illustrative units.",
+  actual: 0, happened: 1,
+  reveal: ["Ford announced shots for every American on 24 March. More than 40 million people got one that fall. The pandemic never came. In December the program was stopped, after signs that a rare paralyzing illness, Guillain-Barré syndrome, was turning up more often in people who'd had the shot.", "The CDC's director lost his job. A review by Richard Neustadt and Harvey Fineberg found that one expert had asked at what point they'd switch to stockpiling, and that nobody ever answered him."],
+  verdict: "An understandable decision that tied two choices together. Making the vaccine couldn't wait. Giving it could. Nobody had said in advance what would make them stop, so when no second outbreak came, the plan simply kept going.",
+  src: [["Neustadt and Fineberg's review", "https://biotech.law.lsu.edu/cphl/history/books/sw/swineflu_all.pdf"], ["Sencer and Millar, CDC (2006)", "https://wwwnc.cdc.gov/eid/article/12/1/pdfs/05-1007.pdf"]] }
+];
+CASES.push(...NEAR);
 // which cases each shelf draws from: [first, how many]
-const SHELF = { cb: [0, 8], cy: [8, 8] };
+const SHELF = { cb: [0, 8], cy: [8, 8], nm: [16, 8] };
 
 // =====================================================================
 // CASEBOOK — real business decisions, judged on what was knowable at the time.
@@ -532,7 +673,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "casebook.v1";
+const BUILD = "ARCD-20261227-2232Z", STAMP = "2026-12-27T22:32:52Z", KEY = "casebook.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -565,9 +706,10 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 const ADV = { off: ["Off", "No hints. The analyst's model stays closed unless you open it."], nudge: ["Nudge", "Opens the analyst's model for you and flags short-termism and ruin risk."], coach: ["Coach", "Shows each option's expected value and the expert's pick. Saved as an assisted run."] };
 const MIS = {
   cb: { icon: "📒", name: "The casebook", tag: "Six real decisions from business history. Judge them as they stood." },
-  cy: { icon: "🔐", name: "The breach room", tag: "Six real security incidents. Decide before you know how they end." }
+  cy: { icon: "🔐", name: "The breach room", tag: "Six real security incidents. Decide before you know how they end." },
+  nm: { icon: "🧭", name: "Close calls", tag: "Six near misses and good calls, from a missile alarm to a sea wall. Some nearly went very wrong." }
 };
-const ORDER = ["cb", "cy"];
+const ORDER = ["cb", "cy", "nm"];
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -608,7 +750,7 @@ let REV = false, PICK = null, CONF = 70, PEEK = false;
 const fmtV = v => (v > 0 ? "+" : "") + v;
 function modelHTML(c, showEV) { const ev = cbEV(c);
   return `<div style="overflow-x:auto;max-width:100%"><table style="min-width:${120 + 90 * c.scen.length}px"><tr><th>Option</th>${c.scen.map(s => `<th>${esc(s.name)}<br><span class="sub">${pct(s.p)}</span></th>`).join("")}${showEV ? "<th>Expected</th>" : ""}</tr>${c.options.map((o, i) => `<tr><td>${esc(o.short)}</td>${c.pay[i].map(v => `<td>${fmtV(v)}${v <= -100 ? " ☠" : ""}</td>`).join("")}${showEV ? `<td><b>${ev[i].toFixed(0)}</b></td>` : ""}</tr>`).join("")}</table></div>
-    <p class="sub">${esc(c.unit)} ☠ marks outcomes that would threaten the company's survival; they count double.</p>`; }
+    <p class="sub">${esc(c.unit)} ☠ marks outcomes that ${NEAR.includes(c) ? "can't be undone" : "would threaten the company's survival"}; they count double.</p>`; }
 function playCB() {
   const g = G;
   if (REV && g.rec.length) return playReveal();
@@ -627,7 +769,7 @@ function playCB() {
   wire();
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => { PICK = +b.dataset.i; document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); $("go").disabled = false; upd(); });
   if ($("peek")) $("peek").onclick = () => { PEEK = true; playCB(); };
-  const upd = () => { CONF = +$("conf").value; let n = ""; if (adv() === "nudge" && PICK != null) { const o = c.options[PICK]; if (c.pay[PICK].some(v => v <= -100)) n = "One scenario for this option threatens the company itself. Is the upside worth that?"; else if (o.naive) n = G.m === "cy" ? "This choice makes the problem go away for now. Check what it does in the scenario that worries you." : "This choice protects this year's numbers. Check what it does in the scenarios that worry you."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  const upd = () => { CONF = +$("conf").value; let n = ""; if (adv() === "nudge" && PICK != null) { const o = c.options[PICK]; if (c.pay[PICK].some(v => v <= -100)) n = G.m === "nm" ? "In one scenario this ends in something that can't be undone. Is the upside worth that?" : "One scenario for this option threatens the company itself. Is the upside worth that?"; else if (o.naive) n = G.m === "nm" ? "This is the obvious choice in the room. Check what it does if your first reading is wrong." : G.m === "cy" ? "This choice makes the problem go away for now. Check what it does in the scenario that worries you." : "This choice protects this year's numbers. Check what it does in the scenarios that worry you."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
   $("conf").addEventListener("input", upd); upd();
   $("go").onclick = () => { if (PICK == null) return; const a = { i: PICK, conf: CONF, peek: showModel }; PICK = null; PEEK = false; act(a); window.scrollTo({ top: 0, behavior: "smooth" }); };
   wireQuit();
@@ -658,7 +800,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { cb: "protect this year's numbers", cy: "make it go away" };
+const NAIVE = { cb: "protect this year's numbers", cy: "make it go away", nm: "take the obvious way out" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -680,9 +822,9 @@ function debCB(g) {
     { name: "Best calls", v: nb, good: CB.per - 1, ok: CB.per - 3, hi: true, show: `${nb} of ${CB.per}`, dir: "Most.", why: "Cases where you picked the highest expected value." },
     { name: "Calibration (Brier)", v: cal, good: 0.12, ok: 0.22, hi: false, show: cal.toFixed(2), dir: "Lower is better.", why: `You were ${pct(avgConf)} sure on average and right ${pct(hit)} of the time.` }]);
   $("dRevealH").textContent = "Your decision profile";
-  $("dReveal").innerHTML = CB_AXES.map(([k, name, lo, hi]) => P[k] == null ? "" : `<div class="axis"><b>${esc(name)}</b><div class="tr"><b style="left:${((P[k] + 1) / 2 * 100).toFixed(0)}%"></b></div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`).join("") + `<p class="sub">Tendencies, not grades. Good decisions can sit anywhere on these lines; what matters is whether the lean fits the case.</p>
+  $("dReveal").innerHTML = CB_AXES.map(([k, name, lo, hi]) => k === "who" && g.m === "nm" ? [k, name, "your organization", "the people at risk"] : k === "horizon" && g.m === "nm" ? [k, name, "right now", "the long run"] : [k, name, lo, hi]).map(([k, name, lo, hi]) => P[k] == null ? "" : `<div class="axis"><b>${esc(name)}</b><div class="tr"><b style="left:${((P[k] + 1) / 2 * 100).toFixed(0)}%"></b></div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`).join("") + `<p class="sub">Tendencies, not grades. Good decisions can sit anywhere on these lines; what matters is whether the lean fits the case.</p>
     <div style="overflow-x:auto;max-width:100%"><table style="min-width:520px"><tr><th>Case</th><th>You</th><th>Expert</th><th>History</th><th>Kept</th></tr>${g.rec.map(r => { const c = CASES[r.c]; return `<tr><td>${esc(c.year)} ${esc(c.co)}</td><td>${esc(c.options[r.i].short)}</td><td>${esc(c.options[r.bi].short)}</td><td>${esc(c.options[c.actual].short)}</td><td>${pct(r.kept)}</td></tr>`; }).join("")}</table></div>`;
-  $("dLesson").innerHTML = (g.m === "cy" ? `<p>These cases share a pattern. The tempting choice makes the problem go away today: close the ticket, pay for silence, trust the clean scan. The better one usually costs something now in every scenario, and stays affordable when things turn out badly. Two questions sort most of them. Can you check it? A key can be tested, but a promise can't. And who else gets hurt if you're wrong?</p><p><b>Carry this out:</b> agree on the hard calls before the bad night: who can shut things down, whether you'd ever pay, who gets told and how fast, and when the backups were last tested. Every company here that came out well was leaning on something it had built earlier.</p>` : `<p>History remembers outcomes, and outcomes flatter or punish decisions unfairly. Some celebrated calls were bold bets that happened to land; some notorious mistakes were sensible at the time. The skill these cases train is separating the two: what was known, what could happen, what each choice risked, and whether any of it could sink the company.</p><p><b>Carry this out:</b> when you review a decision, at work or anywhere, write down what you knew, the scenarios you saw, and how sure you were, before you learn the outcome. Then you can learn from the decision, not just the result.</p>`);
+  $("dLesson").innerHTML = (g.m === "nm" ? `<p>You rarely hear about a disaster that didn't happen, so good calls like these are easy to miss. The same goes for bad calls that got lucky. Three habits come up again and again here. Ask whether the alarm fits how the world works. Do the thinking before the bad day. And separate the choice you must make now from the one that can wait.</p><p>Caution isn't always the safe side. Aborting, landing at once and vaccinating everyone all felt careful.</p><p><b>Carry this out:</b> next time something nearly goes wrong and doesn't, treat it as if it had. Ask what stopped it, and whether that was a plan or luck.</p>` : g.m === "cy" ? `<p>These cases share a pattern. The tempting choice makes the problem go away today: close the ticket, pay for silence, trust the clean scan. The better one usually costs something now in every scenario, and stays affordable when things turn out badly. Two questions sort most of them. Can you check it? A key can be tested, but a promise can't. And who else gets hurt if you're wrong?</p><p><b>Carry this out:</b> agree on the hard calls before the bad night: who can shut things down, whether you'd ever pay, who gets told and how fast, and when the backups were last tested. Every company here that came out well was leaning on something it had built earlier.</p>` : `<p>History remembers outcomes, and outcomes flatter or punish decisions unfairly. Some celebrated calls were bold bets that happened to land; some notorious mistakes were sensible at the time. The skill these cases train is separating the two: what was known, what could happen, what each choice risked, and whether any of it could sink the company.</p><p><b>Carry this out:</b> when you review a decision, at work or anywhere, write down what you knew, the scenarios you saw, and how sure you were, before you learn the outcome. Then you can learn from the decision, not just the result.</p>`);
 }
 $("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");

@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T22:26:54Z
+Generated (UTC): 2026-12-27T22:33:02Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -27,7 +27,7 @@ To add a game, put its file here, add it to `games.json` with its missions and s
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261227-1957Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
 | [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage, then decide how much to tell a partner who may not keep it quiet. | ARCD-20261227-2225Z |
-| [Casebook](casebook.html) | Real business decisions and security breaches, with only what the people in the room knew. | ARCD-20261227-1957Z |
+| [Casebook](casebook.html) | Real business decisions, security breaches and close calls, with only what the people in the room knew. | ARCD-20261227-2232Z |
 | [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1957Z |
 | [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261227-1957Z |
 | [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
