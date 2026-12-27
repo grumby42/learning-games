@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T19:35:19Z
+Generated (UTC): 2026-12-27T19:47:38Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -19,6 +19,7 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 | [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. | ARCD-20261227-1830Z |
 | [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers. | ARCD-20261227-1851Z |
 | [Far Water](far-water.html) | Explore unknown routes, turn for home in time, and stake your money without going broke. | ARCD-20261227-1935Z |
+| [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |

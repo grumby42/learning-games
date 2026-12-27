@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>The Slow Country</title>
+<!-- BUILD: ARCD-20261227-1947Z | SHIPPED: 2026-12-27T19:47:30Z -->
+<meta name="build-id" content="ARCD-20261227-1947Z">
+<meta name="shipped-utc" content="2026-12-27T19:47:30Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#2f6b3a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#9ad27f;--acc-ink:#10240c;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#9ad27f;--acc-ink:#10240c;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.scene{display:block;width:100%;height:auto;border-radius:10px;margin:0 0 10px}.mapS{background:var(--chip)}.nightS{max-width:420px;margin:0 auto 10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px}figure{margin:0;min-width:0}figure .scene{margin:0 0 4px}figcaption{font-size:12px;color:var(--ink2)}.pair{margin-bottom:10px}
+.plc{font-size:19px!important;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tagS{font-size:12px;font-weight:650;color:#fff;border-radius:999px;padding:3px 10px;text-shadow:0 0 3px rgba(0,0,0,.6)}
+.actB{display:flex;width:100%;justify-content:space-between;align-items:center;gap:12px;text-align:left;margin-top:8px;min-height:52px}.actB:disabled{opacity:.5;cursor:default}.aL{min-width:0}.aR{white-space:nowrap;color:var(--ink2);font-size:13px}
+.stars{display:grid;grid-template-columns:1fr 1fr;gap:8px}.stars .actB{margin:0;align-items:flex-start;padding:8px 10px}.stars .aR{display:none}button.ghost{min-height:44px}
+.restR{margin-top:10px;padding-bottom:0}.chip{min-height:44px}#seed{min-width:0;height:48px;font-size:18px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}.news{border-left:3px solid var(--acc)}.note.grew{border-color:var(--good)}.lg{font-size:14px;margin:0 0 12px}.score .gr{flex:none}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>The Slow Country</h1><div class="meta" id="hdr"></div></header>
+<main>
+<section data-tab="walk">
+  <div id="wNone">
+    <div class="card"><h2>A sleeping country, a pack of seeds and no hurry</h2>
+      <p style="margin-top:0">Walk between nine places by road or by the stars. Give each one what it needs, then leave. It keeps growing while you're away, and part of the pleasure is coming back to see.</p>
+      <p class="sub">Nothing here can kill you and you can't lose. Chapter one covers two years, usually 90 to 110 choices. It saves after each one, so play it in sittings. After that you can keep walking for as long as you like.</p></div>
+    <div class="card"><h2>Advisor</h2><div id="advPick"></div></div>
+    <div class="card"><h2>Which country?</h2><p class="sub" style="margin-top:0">The same number always gives the same country.</p><div class="row"><input id="seed" type="number" inputmode="numeric" min="1" aria-label="Seed"><button type="button" class="ghost" id="rnd">Surprise me</button></div><div style="height:10px"></div><button type="button" class="big" id="begin">Set out</button></div>
+  </div>
+  <div id="wBody" class="hide">
+    <div id="wNews"></div>
+    <div class="card"><div id="wScene"></div><div id="wTip"></div></div>
+    <div class="card" id="wAct"></div>
+    <div class="card" id="wMap"></div>
+    <div class="card"><p style="margin:0" id="wPack"></p><div id="wPace"></div></div>
+    <div class="card"><h2>Advisor</h2><div id="advPlay"></div></div>
+  </div>
+</section>
+<section data-tab="journal" class="hide">
+  <div class="card" id="jNone"><h2>Nothing written yet</h2><p class="sub">Set out from the Walk tab and your journal starts here.</p></div>
+  <div id="jBody" class="hide"><div class="card hide" id="jRev"></div><div class="card" id="jPl"></div><div class="card" id="jKin"></div><div class="card" id="jLog"></div></div>
+</section>
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>What's real and what isn't</h2><p>The country, its creatures, its creeper and its stars are invented. The way land recovers and the way the stars guide you are taken from real life, with the speed turned up: a year here does about what ten do in ours.</p></div>
+  <div class="card"><h2>Mending land</h2>
+    <details open><summary>Sometimes the best help is a wall</summary><p>In a study of tropical forests, letting woods come back by themselves did better than planting them: 34 to 56% higher for the variety of life and 19 to 56% higher for the forest's structure (<a href="https://ueaeprints.uea.ac.uk/id/eprint/65667/">Crouzeilles and others, 2017</a>). That needs old woods nearby to supply seed, and whatever is stopping the young trees has to go. That's the Stubble. Scientists still argue about how far the finding holds, because places left alone are often the ones most likely to recover.</p></details>
+    <details><summary>Shelter first, trees second</summary><p>In southern Spain, researchers planted seedlings under shrubs and in the open. Shrubs helped survival in 75% of cases and more than doubled it overall. Drought killed nearly all the rest (<a href="https://ecologia.ugr.es/sites/dpto/ecologia/public/inline-images/Applying-plant-facilitation.pdf">Gómez-Aparicio and others, 2004</a>). That's why saplings on Barefoot Down want grass around them.</p></details>
+    <details><summary>Wet fens come back different</summary><p>A comparison of 320 rewetted fens in Europe with 243 near-natural ones found that rewetting brought back tall wetland plants, but not the old fen as it was, even after about 30 years (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8492760/">Kreyling and others, 2021</a>). Sallow Fen recovers more completely than most real ones do.</p></details>
+    <details><summary>Sticks that turn into trees</summary><p>Willow cuttings root if you take them while the plant is dormant, from leaf fall until the buds open. In one plant center's trials, cuttings taken after the leaves were out took only 40 to 50% of the time (<a href="https://www.nrcs.usda.gov/plantmaterials/idpmctn8442.pdf">USDA plant materials guide</a>).</p></details>
+    <details><summary>How much seed can you take?</summary><p>Collectors for the US Seeds of Success program may take no more than 20% of the ripe seed from a wild population on any one day (<a href="https://www.blm.gov/sites/default/files/docs/2025-08/Quickguide_to_the_SOS_Protocol_August2025.pdf">BLM guide</a>). In the game, a healthy place can spare some once every 20 days.</p></details></div>
+  <div class="card"><h2>Walking by the stars</h2>
+    <details open><summary>A compass made of stars</summary><p>Seen from one place, a star always rises at the same point on the horizon and sets at the matching point on the other side. Polynesian navigators learn those points and steer by them. Hawaiian navigators today use a star compass with 32 houses around the horizon (<a href="https://archive.hokulea.com/navigate/stars.html">Polynesian Voyaging Society</a>). A star is only useful while it's low, so they use a run of them through the night. The game gives you one a night.</p></details>
+    <details><summary>The Lamp and how far north you are</summary><p>The height of the pole star is about equal to your latitude, so it tells you how far north you've come (<a href="https://archive.hokulea.com/navigate/latitude.html">finding latitude</a>). Nothing in the sky tells you east from west that simply, which is why your guess slips in that direction. The Slow Country is on a very small world: each day's walk north lifts the Lamp by one degree. On Earth, a degree is about 111 km.</p></details>
+    <details><summary>Which stars, and when</summary><p>Stars rise about four minutes earlier each night, so every season has its own. Watch the list change through the year. Long winter nights show more of them.</p></details></div>
+</section>
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2><p style="margin-top:0">This is a first piece: one region and one chapter. Later chapters can add more country beyond the Sleepers.</p><table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table><p class="sub">Works offline. Progress saves in this browser. Clearing site data or using a private window erases it.</p>
+    <div class="row"><button type="button" class="ghost" id="themeBtn"></button><button type="button" class="ghost" id="wipeB">Erase all saved data</button></div><div class="card hide" id="wipeC" style="margin:10px 0 0"><p style="margin-top:0">Erase your walk, scores and history?</p><div class="row"><button type="button" class="ghost" id="wipeY">Erase</button><button type="button" class="ghost" id="wipeN">Cancel</button></div></div></div>
+  <div class="card hide" id="newBox"><h2>Start again</h2><button type="button" class="ghost" id="newB" style="width:100%">Begin a new walk</button><div class="card hide" id="newC" style="margin:10px 0 0"><p style="margin-top:0">Leave this country for a new one? This walk can't be picked up again.</p><div class="row"><button type="button" class="ghost" id="newY">Begin a new walk</button><button type="button" class="ghost" id="newN">Stay</button></div></div></div>
+  <div class="card"><h2>Finished chapters</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Every place has water, soil, low plants, woody plants and creeper, each from 0 to 100%. They change every day by season, rain and soil, whether you're there or not. All growth rates, survival chances and wildlife thresholds are made up to feel right at this speed, not measured. Seedjays bring trees and lampwings speed up growth within about three and a half days of where they live. The land's number adds up how far each of seven places has come, with 100 for each and 50 for each kind of wildlife beyond the first two, so the most it can reach is 900. The expert knows only what a walker could know, tries four sound plans for the seed and keeps the best, so you can beat it. Bearings use the real formula for rising and setting stars. The map is treated as flat, and each night's walk wanders a little at random.</p></div>
+</section>
+<div class="badge" id="badge"></div>
+</main>
+<nav><button data-go="walk">Walk</button><button data-go="journal">Journal</button><button data-go="learn">Learn</button><button data-go="about">About</button></nav>
+
+<script>
+"use strict";
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 8; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+
+// ===================== the slow country: the land =====================
+// Distances are in days of walking. North is up. One year is 80 days, and growth is quick: a year here does about what ten do in ours.
+const SEASON = 20, YEAR = 80, CHAPTER = 160, PACK = 8, SIGHT = 0.5, LAT0 = 45;
+const SN = ["Spring", "Summer", "Autumn", "Winter"], GROW = [1.3, 1, 0.5, 0.04];
+const PL = [
+  { k: "home", x: 0, y: 0 }, { k: "elders", x: -2, y: 1.2 }, { k: "fen", x: 1.8, y: 1.5 }, { k: "stubble", x: -2.7, y: -0.9 }, { k: "down", x: 2.2, y: -2 },
+  { k: "river", x: 0.4, y: 3.5 }, { k: "tangle", x: -4.4, y: 2.9 }, { k: "strand", x: 5, y: 0.3 }, { k: "ring", x: -1.6, y: 5.9 }];
+const IX = {}; PL.forEach((p, i) => IX[p.k] = i);
+// what each place starts with: water, soil, low plants, woody plants, creeper; and what it looks like when it's well
+const START = { home: [.6, .7, .5, .3, 0], elders: [.6, .9, .6, .85, 0], fen: [.25, .7, .22, .1, 0], stubble: [.55, .5, .4, .03, 0], down: [.4, .1, .06, 0, 0], river: [.5, .5, .25, .04, 0], tangle: [.55, .6, .12, .08, .8], strand: [.4, .05, .06, 0, 0], ring: [.5, .5, .1, .1, 0] };
+const WELL = { home: { g: .5, t: .3 }, elders: { g: .4, t: .8 }, fen: { w: .8, g: .7 }, stubble: { g: .35, t: .5 }, down: { s: .45, g: .5, t: .3 }, river: { w: .7, g: .4, t: .5 }, tangle: { g: .75 }, strand: { s: .25, g: .65 }, ring: { g: .6, t: .5 } };
+const KIN = [
+  { k: "moth", need: p => p.g >= .55 && p.v < .25 && p.k !== "home" }, { k: "jay", need: p => p.t >= .45 }, { k: "reed", need: p => p.w >= .7 && p.g >= .45 && (p.k === "fen" || p.k === "river") },
+  { k: "mud", need: p => p.k === "river" && p.t >= .3 }, { k: "burrow", need: p => p.g >= .45 && (p.k === "down" || p.k === "strand") },
+  { k: "tall", need: (p, g) => p.k !== "home" && health(p) >= .7 && g.P.filter(q => q !== p && q.k !== "home" && health(q) >= .7 && dist(p, q) <= 3.7).length >= 2 }];
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), has = (g, k) => g.P.some(p => p.kin[k]), kinds = g => KIN.filter(K => has(g, K.k)).length;
+function health(p) { const W = WELL[p.k], q = Object.keys(W).map(k => Math.min(1, p[k] / W[k])); return clamp(mean(q) * (1 - p.v), 0, 1); }
+const season = d => Math.floor(d / SEASON) % 4, dayIn = d => d % SEASON, dormant = d => season(d) === 3 || (season(d) === 0 && dayIn(d) < 8) || (season(d) === 2 && dayIn(d) >= 14);
+
+// ===================== the sky =====================
+// Star names are invented. Where they rise and set follows the real rule for a watcher at that latitude: cos(bearing) = sin(declination) / cos(latitude).
+const STAR = [["Old Heron", 41, 3], ["The Kettle", 33, 14.5], ["The Weaver", 24, 21], ["Two Sisters", 14, 8], ["The Gate", 2, 17.5], ["Ember", -8, 0.5], ["The Ploughman", -18, 11], ["Drowned Bell", -28, 19.5], ["The Low Fox", -36, 5.5], ["Cold Anchor", -42, 13]];
+const RAD = Math.PI / 180, wrap = (x, n) => ((x + n / 2) % n + n) % n - n / 2;
+// everything on the horizon tonight that can be walked toward
+function sky(day, lat) {
+  const L = lat * RAD, mid = 12 + 24 * (day % YEAR) / YEAR, half = 5 - 0.9 * Math.sin(2 * Math.PI * (day - 0) / YEAR), out = [{ id: "L+", n: "The Lamp", w: "straight at it", az: 0 }];
+  STAR.forEach(([n, d, ra], i) => { const c = Math.sin(d * RAD) / Math.cos(L); if (Math.abs(c) > 1) return; const az = Math.acos(c) / RAD, H = Math.acos(-Math.tan(L) * Math.tan(d * RAD)) / RAD / 15; if (Math.abs(wrap(ra - H - mid, 24)) < half) out.push({ id: i + "r", n, w: "rising", az }); if (Math.abs(wrap(ra + H - mid, 24)) < half) out.push({ id: i + "s", n, w: "setting", az: 360 - az }); });
+  out.push({ id: "L-", n: "The Lamp", w: "at your back", az: 180 }); return out.sort((a, b) => a.az - b.az);
+}
+const bearing = (dx, dy) => (Math.atan2(dx, dy) / RAD + 360) % 360, C16 = ["north", "north-north-east", "north-east", "east-north-east", "east", "east-south-east", "south-east", "south-south-east", "south", "south-south-west", "south-west", "west-south-west", "west", "west-north-west", "north-west", "north-north-west"], word = b => C16[Math.round(b / 22.5) % 16];
+
+// ===================== the walk =====================
+function make(seed) {
+  const r = rng(seed * 97 + 13), J = () => (r() - .5) * .7;
+  const P = PL.map((q, i) => { const S = START[q.k], j = () => i > 1 ? .85 + .3 * r() : 1; return { k: q.k, i, x: q.x + (i ? J() : 0), y: q.y + (i ? J() : 0), w: S[0], s: S[1] * j(), g: S[2] * j(), t: S[3] * j(), v: S[4] * (i === IX.tangle ? .9 + .2 * r() : 1), b: q.k === "tangle" ? 1 : 0, kin: {}, come: {}, seen: null, took: -99, fixed: false }; });
+  P[1].kin.jay = 1; P[1].kin.moth = 1;
+  const g = { seed, r, day: 0, at: 0, P, road: ["0-1", "0-2"], pack: { seed: 2, sap: 2, stake: 0 }, shed: { seed: 6, sap: 4 }, trek: null, log: [], wake: null, rain: 1, wind: null, treks: 0, extra: 0, lossy: 0, planted: 0, done: null, y1: null, hist: [], t: 0, just: null };
+  say(g, "start"); weather(g); look(g, P[0]); return g;
+}
+const say = (g, k, x) => g.log.push(Object.assign({ d: g.day, k }, x || {}));
+function weather(g) { const a = g.r(); g.rain = a < .3 ? .7 : a > .7 ? 1.25 : 1; g.wind = { az: Math.floor(g.r() * 8) * 45, v: .15 + .2 * g.r() }; say(g, "season", { s: season(g.day), y: Math.floor(g.day / YEAR) + 1, rain: g.rain }); }
+const snap = p => ({ w: p.w, s: p.s, g: p.g, t: p.t, v: p.v, h: health(p), kin: Object.keys(p.kin) });
+function look(g, p) { const was = p.seen; p.seen = Object.assign(snap(p), { d: g.day }); return was; }
+const points = g => Math.round(g.P.reduce((t, p) => t + (p.i > 1 ? 100 * (health(p) - health0(p.k)) / (1 - health0(p.k)) : p.i === 1 ? 100 * Math.min(0, health(p) - .97) : 0), 0) + 50 * Math.max(0, kinds(g) - 2));
+const H0 = {}; function health0(k) { if (H0[k] == null) { const S = START[k]; H0[k] = health({ k, w: S[0], s: S[1], g: S[2], t: S[3], v: S[4] }); } return H0[k]; }
+
+function dawn(g) {   // one day passes everywhere, whether or not you're there to see it
+  const s = season(g.day), f = GROW[s] * (s === 1 ? .55 + .45 * g.rain : 1);
+  for (const p of g.P) {
+    if (p.k === "ring" && !p.seen) continue;   // the ring waits until someone comes
+    const near = k => g.P.some(q => q.kin[k] && dist(p, q) <= 3.4), soil = .25 + .75 * p.s, moth = near("moth") ? 1.25 : 1;
+    if (p.k === "fen") p.w += ((p.fixed ? .9 : .25) - p.w) * .05;
+    if (p.k === "river") p.w += ((p.kin.mud ? .9 : .5) - p.w) * .04;
+    const wet = p.k === "fen" ? .1 + .9 * clamp((p.w - .3) / .5, 0, 1) : p.k === "river" ? .6 + .5 * p.w : 1, hold = p.k === "strand" && !p.fixed ? .15 : 1, K = 1 - .4 * p.t - p.v;
+    p.g += .036 * f * moth * soil * wet * hold * p.g * (K - p.g) + .0004 * f * hold * (p.v < .3 ? 1 : 0);
+    if (p.k !== "strand" && p.k !== "fen") { const eaten = p.k === "stubble" && !p.fixed; p.t += .034 * f * soil * (p.k === "river" ? 1.3 : 1) * p.t * (.95 - p.t) * (1 - p.v) + (near("jay") && p.k !== "tangle" && p.k !== "home" && p.g > .25 && p.v < .3 ? (p.k === "stubble" ? .0022 : .0008) * f * soil : 0) - (eaten ? .06 * p.t : 0); }
+    p.s += .005 * f * (p.g + p.t + (p.kin.burrow ? .5 : 0)) * (1 - p.s) - (p.g + p.t < .15 ? .0015 : 0);
+    if (p.k === "tangle") { p.v += .055 * f * p.v * (1 - p.v) * (1 - .75 * p.g) + .0035 * f * p.b * (1 - p.v) * (1 - .8 * p.g); if (s === 1 && dayIn(g.day) >= 12 && p.v > .1) p.b = Math.min(1, p.b + .12 * p.v); else p.b *= .985; }
+    if (p.k === "ring") { p.g += .02 * f * (1 - p.g); p.t += .015 * f * (1 - p.t); }
+    for (const q of ["w", "s", "g", "t", "v"]) p[q] = clamp(p[q], 0, 1);
+    for (const N of KIN) { const ok = N.need(p, g); if (p.kin[N.k]) { p.come[N.k] = ok ? 0 : (p.come[N.k] || 0) + 1; if (p.come[N.k] > 25) { delete p.kin[N.k]; p.come[N.k] = 0; } } else if (ok) { p.come[N.k] = (p.come[N.k] || 0) + (near(N.k) ? .16 : .1) * (.6 + .8 * g.r()); if (p.come[N.k] >= 1) { const first = !has(g, N.k); p.kin[N.k] = 1; p.come[N.k] = 0; if (first) say(g, "kin", { n: N.k, p: p.i }); } } }
+  }
+  if (g.day % 3 === 0) g.shed.seed = Math.min(8, g.shed.seed + 1); if (g.day % 5 === 0) g.shed.sap = Math.min(6, g.shed.sap + 1);
+  g.day++; g.hist.push(points(g));
+  if (g.wake == null && kinds(g) >= 4) { g.wake = g.day; g.P[IX.ring].kin = {}; say(g, "wake"); }
+  if (g.day % SEASON === 0) weather(g);
+  if (g.day === YEAR) { g.y1 = points(g); say(g, "year", { n: g.y1 }); }
+  if (g.day === CHAPTER) { g.done = { pts: Math.round((points(g) + mean(g.hist)) / 2), land: points(g), path: Math.round(mean(g.hist)), H: g.P.map(health), kin: kinds(g), wake: g.wake, extra: g.extra, treks: g.treks, lossy: g.lossy, planted: g.planted, roads: g.road.length }; say(g, "end", { n: g.done.pts }); }
+}
+const pass = (g, n) => { for (let i = 0; i < n; i++) dawn(g); };
+const legDays = (a, b) => Math.max(1, Math.round(dist(a, b)));
+// the quickest way over ground you've already marked
+function route(g, a, b) { const D = g.P.map(() => 1e9), F = []; D[a] = 0; const S = new Set(); while (true) { let u = -1; D.forEach((d, i) => { if (!S.has(i) && d < 1e9 && (u < 0 || d < D[u])) u = i; }); if (u < 0) break; S.add(u); g.road.forEach(e => { const [p, q] = e.split("-").map(Number), v = p === u ? q : q === u ? p : -1; if (v >= 0 && D[u] + legDays(g.P[u], g.P[v]) < D[v]) { D[v] = D[u] + legDays(g.P[u], g.P[v]); F[v] = u; } }); } if (D[b] >= 1e9) return null; const way = [b]; while (way[0] !== a) way.unshift(F[way[0]]); return { days: D[b], way }; }
+const open = (g, i) => i !== IX.ring || g.wake != null, left = g => PACK - g.pack.seed - g.pack.sap - g.pack.stake;
+
+// what a bundle does when it goes in the ground, given the place, the season and what's already growing
+function takes(g, p, what) {
+  const s = season(g.day), dry = s === 1 ? .55 * g.rain : 1;
+  if (what === "stake") return dormant(g.day) ? .9 : .4 * (s === 1 ? .6 : 1);
+  if (what === "seed") return (p.k === "strand" && !p.fixed ? .12 : p.k === "down" && p.s < .25 ? .3 : p.k === "fen" && p.w < .6 ? .3 : .85) * (s === 3 ? .5 : s === 1 ? .7 * dry + .15 : 1) * (1 - p.v);
+  return (p.k === "stubble" && !p.fixed ? .1 : p.g + p.t >= .3 ? .85 : .25) * (p.k === "down" && p.s < .25 ? .6 : 1) * dry * (1 - .8 * p.v);
+}
+const DO = {
+  load: { at: p => p.k === "home", days: 0, can: () => true },
+  block: { at: p => p.k === "fen" && !p.fixed, days: 3, can: () => true, run: (g, p) => { p.fixed = true; } },
+  fence: { at: p => (p.k === "stubble" || p.k === "strand") && !p.fixed, days: 2, can: () => true, run: (g, p) => { p.fixed = true; } },
+  clear: { at: p => p.v > .05, days: 2, can: () => true, run: (g, p) => { p.v *= .22; } },
+  brush: { at: p => p.k === "down" && p.s < .5, days: 2, can: () => true, run: (g, p) => { p.s = Math.min(1, p.s + .13); } },
+  seed: { at: p => p.i > 1 && p.k !== "ring", days: 1, can: g => g.pack.seed > 0, run: (g, p) => plant(g, p, "seed", "g", .075) },
+  sap: { at: p => ["stubble", "down", "river"].includes(p.k), days: 1, can: g => g.pack.sap > 0, run: (g, p) => plant(g, p, "sap", "t", .05) },
+  stake: { at: p => p.k === "river", days: 1, can: g => g.pack.stake > 0, run: (g, p) => plant(g, p, "stake", "t", .075) },
+  cut: { at: p => p.k === "fen", days: 1, can: g => left(g) > 0, run: g => { g.pack.stake += Math.min(4, left(g)); } },
+  gather: { at: p => p.i !== 0 && p.k !== "ring" && health(p) >= .6 && p.k !== "strand", days: 1, can: g => left(g) > 0, run: (g, p) => { const n = Math.min(4, left(g)), again = g.day - p.took < SEASON; const a = p.k === "elders" ? Math.floor(n / 2) : 0; g.pack.sap += a; g.pack.seed += n - a; if (again) { p.g *= .85; p.t *= .93; g.lossy++; } p.took = g.day; return { again }; } } };
+function plant(g, p, what, q, amt) { const n = Math.min(2, g.pack[what]), r = takes(g, p, what); g.pack[what] -= n; p[q] = Math.min(1, p[q] + n * amt * r); g.planted += n; if (r < .45) g.lossy += n; return { n, r }; }
+const opts = g => g.trek ? [] : Object.keys(DO).filter(k => DO[k].at(g.P[g.at]));
+function arrive(g, i) { g.at = i; const p = g.P[i], first = !p.seen, was = look(g, p); g.just = { k: "arrive", first, was, now: p.seen }; if (first && i > 1) say(g, "first", { p: i }); if (first && i === IX.ring) say(g, "ring"); }
+function segd(px, py, ax, ay, bx, by) { const dx = bx - ax, dy = by - ay, u = clamp(((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy || 1), 0, 1); return Math.hypot(px - ax - u * dx, py - ay - u * dy); }
+// actions: ["go",i] marked road | ["set",i] set out by the stars | ["st",id] walk toward a star | ["find"] stop and look about | ["back"] | ["do",k] | ["load",seed,sap] | ["wait",n]
+function step(g, a) {
+  g.just = null; const T = g.trek, p = g.P[g.at];
+  if (T) {
+    const to = g.P[T.to];
+    if (a[0] === "back") { const n = Math.max(1, Math.round(Math.hypot(T.x - g.P[T.from].x, T.y - g.P[T.from].y))); g.trek = null; pass(g, n); g.extra += n + T.n; arrive(g, T.from); g.t++; return; }
+    if (a[0] === "find") { pass(g, 1); T.n++; g.extra++; T.ex = T.x; T.ey = T.y; if (dist(T, to) <= 1.3) return land(g); g.just = { k: "find" }; g.t++; return; }
+    if (a[0] !== "st") return; const o = sky(g.day, LAT0 + T.ey).find(q => q.id === a[1]); if (!o) return;
+    const W = g.wind, wx = Math.sin(W.az * RAD) * W.v, wy = Math.cos(W.az * RAD) * W.v, sx = Math.sin(o.az * RAD), sy = Math.cos(o.az * RAD), x0 = T.x, y0 = T.y; T.x += sx + wx + .16 * gauss(g.r); T.y += sy + wy + .16 * gauss(g.r); T.ex += sx + wx; T.ey = T.y + .04 * gauss(g.r); T.n++; T.path.push([T.ex, T.ey]);
+    pass(g, 1); if (segd(to.x, to.y, x0, y0, T.x, T.y) <= SIGHT) return land(g); g.just = { k: "night", s: o }; g.t++; return;
+  }
+  if (a[0] === "go") { const R = a[1] !== g.at && route(g, g.at, a[1]); if (!R) return; pass(g, R.days); arrive(g, a[1]); g.t++; return; }
+  if (a[0] === "set") { const i = a[1]; if (i === g.at || !g.P[i] || !open(g, i) || route(g, g.at, i)?.way.length === 2) return; g.trek = { to: i, from: g.at, x: p.x, y: p.y, ex: p.x, ey: p.y, n: 0, path: [[p.x, p.y]] }; g.t++; return; }
+  if (a[0] === "wait") { const n = clamp(Math.floor(+a[1] || 1), 1, 20), was = snap(p); pass(g, n); look(g, p); g.just = { k: "wait", n, was, now: p.seen }; g.t++; return; }
+  if (a[0] === "load") { if (g.at) return; const S = g.shed.seed + g.pack.seed, V = g.shed.sap + g.pack.sap, s = clamp(Math.floor(+a[1] || 0), 0, S), v = clamp(Math.floor(+a[2] || 0), 0, V); if (s + v + g.pack.stake > PACK) return; g.pack.seed = s; g.pack.sap = v; g.shed.seed = Math.min(8, S - s); g.shed.sap = Math.min(6, V - v); g.just = { k: "load" }; g.t++; return; }
+  if (a[0] === "do") { const D = DO[a[1]]; if (!D || !D.run || !D.at(p) || !D.can(g, p)) return; const was = snap(p), res = D.run(g, p); look(g, p); const at = p.seen; pass(g, D.days); look(g, p); g.just = { k: "did", a: a[1], res, was, now: at }; g.t++; }
+}
+function land(g) { const T = g.trek, ideal = legDays(g.P[T.from], g.P[T.to]); g.extra += Math.max(0, T.n - ideal); g.treks++; g.trek = null; const e = [T.from, T.to].sort((a, b) => a - b).join("-"); if (!g.road.includes(e)) g.road.push(e); arrive(g, T.to); g.just.n = T.n; g.t++; }
+
+// ===================== the expert and the beginner =====================
+const wantAz = (g, wind) => { const T = g.trek, to = g.P[T.to], W = g.wind; let dx = to.x - T.ex, dy = to.y - T.ey; if (wind) { const n = Math.max(1, Math.hypot(dx, dy)); dx -= n * W.v * Math.sin(W.az * RAD); dy -= n * W.v * Math.cos(W.az * RAD); } return bearing(dx, dy); };
+function steer(g, wind) { const T = g.trek, to = g.P[T.to], W = wind ? g.wind : { az: 0, v: 0 }, d = Math.hypot(to.x - T.ex, to.y - T.ey); if (d < .45 && T.n) return ["find"]; let b = null, bv = 1e9; for (const o of sky(g.day, LAT0 + T.ey)) { const nx = T.ex + Math.sin(o.az * RAD) + W.v * Math.sin(W.az * RAD), ny = T.ey + Math.cos(o.az * RAD) + W.v * Math.cos(W.az * RAD), pass_ = segd(to.x, to.y, T.ex, T.ey, nx, ny), v = pass_ < .3 ? pass_ - 5 : Math.hypot(to.x - nx, to.y - ny); if (v < bv) { bv = v; b = o; } } return ["st", b.id]; }
+// jobs worth doing at a place right now, best first: [action, worth, goods needed]
+function jobs(g, p, d) {
+  const s = season(d), J = []; const add = (a, v, need) => J.push({ a, v, need, p: p.i });
+  if (p.k === "fen") { if (!p.fixed) add("block", 60); else if (p.w > .6 && p.g < .4 && s !== 3) add("seed", 16, "seed"); }
+  if (p.k === "stubble") { if (!p.fixed) add("fence", 55); else if (p.t < .3) add("sap", 20 * takes({ ...g, day: d }, p, "sap"), "sap"); }
+  if (p.k === "strand") { if (!p.fixed) add("fence", 45); else if (p.g < .4) add("seed", 24 * takes({ ...g, day: d }, p, "seed"), "seed"); }
+  if (p.k === "down") { if (p.s < .3) add("brush", 34); else if (p.g < .4) add("seed", 24 * takes({ ...g, day: d }, p, "seed"), "seed"); else if (p.t < .25) add("sap", 24 * takes({ ...g, day: d }, p, "sap"), "sap"); }
+  if (p.k === "river") { if (p.t < .32 && dormant(d)) add("stake", 34, "stake"); else if (p.t < .32 && p.g > .3) add("sap", 18 * takes({ ...g, day: d }, p, "sap"), "sap"); if (p.g < .35) add("seed", 10, "seed"); }
+  if (p.k === "tangle") { if (p.v > .15) add("clear", 60 * Math.min(1, p.v * 2)); else if (p.g < .55 && s !== 3) add("seed", 24 * takes({ ...g, day: d }, p, "seed"), "seed"); }
+  return J.sort((a, b) => b.v - a.v);
+}
+// what you can fairly believe about a place: today's truth if you're standing in it, otherwise what you last saw, or the stories if you've never been
+function reckon(g, p) { if (p.i === g.at) return p; const q = p.seen, S = START[p.k], e = q ? { ...p, w: q.w, s: q.s, g: q.g, t: q.t, v: q.v } : { ...p, w: S[0], s: S[1], g: S[2], t: S[3], v: S[4] }; if (q && p.k === "tangle" && g.day - q.d > 25 && q.v > .03) e.v = Math.max(e.v, .2); if (q && p.k === "fen" && p.fixed && g.day - q.d > 15) e.w = .8; return e; }
+function plan(g, S) {   // look over the whole country, on what was last seen, and pick the best next thing for the days it takes
+  const w = p => S.w[p.k] || 1, est = p => reckon(g, p), here = g.P[g.at]; let best = null, end = CHAPTER - (g.day % CHAPTER);
+  const consider = (a, v) => { if (v > 0 && (!best || v > best.v)) best = { a, v }; };
+  for (const p of g.P) { if (p.i < 2) continue; if (p.i === IX.ring) { if (g.wake != null && !p.seen) { const R = route(g, g.at, p.i), n = R ? R.days : dist(here, p) + .7; consider(R ? ["go", p.i] : ["set", p.i], 12 / n); } continue; }
+    const R = p.i === g.at ? { days: 0 } : route(g, g.at, p.i), direct = dist(here, p) + .8, n = R && R.days <= direct + 1.2 ? R.days : direct, J = jobs(g, est(p), g.day + Math.round(n)); if (!J.length) continue; const j = J.find(q => !q.need || g.pack[q.need] > 0); if (!j) continue;
+    let tot = 0, days = 0, k = { ...g.pack }; for (const q of J) { const D = DO[q.a].days; let c = q.need ? Math.ceil(Math.min(k[q.need], 6) / 2) : q.a === "brush" ? Math.max(1, Math.ceil((.3 - est(p).s) / .13)) : 1; if (q.need && !k[q.need]) continue; tot += q.v * c * (c > 2 ? .85 : 1); days += D * c; if (q.need) k[q.need] = 0; } if (n + days > end) continue;
+    consider(p.i === g.at ? ["do", j.a] : n === (R && R.days) ? ["go", p.i] : ["set", p.i], w(p) * tot / (n * S.far + days)); }
+  // fetching goods is worth what they'd do later
+  const need = { seed: 0, sap: 0, stake: 0 }; g.P.forEach(p => { if (p.i > 1 && p.i !== IX.ring) jobs(g, est(p), g.day + 4).forEach(j => { if (j.need) need[j.need] += w(p) * j.v; }); });
+  if (g.at === 0) { const s = need.seed, v = need.sap, room = PACK - g.pack.stake, S0 = g.shed.seed + g.pack.seed, V0 = g.shed.sap + g.pack.sap; let sv = v > s ? Math.min(V0, Math.ceil(room * .6)) : Math.min(V0, v > 0 ? Math.floor(room * .4) : 0), ss = Math.min(S0, room - sv); sv = Math.min(V0, room - ss); if (ss + sv > g.pack.seed + g.pack.sap + 1 || (ss + sv === room && Math.abs(ss - g.pack.seed) > 2)) return ["load", ss, sv]; }
+  else { const R = route(g, g.at, 0), sup = Math.min(left(g), g.shed.seed + g.shed.sap); if (R && sup >= 4 && need.seed + need.sap > 0) consider(["go", 0], Math.min(40, need.seed + need.sap) * S.shop * sup / 8 / (R.days + 3)); }
+  if (left(g) >= 2) { const f = g.P[IX.fen], R = g.at === f.i ? { days: 0 } : route(g, g.at, f.i); if (R && dormant(g.day + R.days + 3) && need.stake + (jobs(g, est(g.P[IX.river]), g.day + R.days + 3).some(j => j.a === "stake") ? 40 : 0) > 0 && g.pack.stake < 4 && est(g.P[IX.river]).t < .32) consider(R.days ? ["go", f.i] : ["do", "cut"], 45 / (R.days + 4)); }
+  if (g.at === 1 && left(g) >= 3 && g.day - here.took >= SEASON && need.seed + need.sap > 0) consider(["do", "gather"], 9);
+  return best ? best.a : ["wait", Math.max(1, Math.min(4, end))];
+}
+const ST = [];
+for (const far of [1, 1.4]) for (const shop of [1, 2]) for (const w of [{}, { fen: 2, stubble: 1.5 }]) ST.push({ far, shop, w });
+const play = S => g => g.trek ? steer(g, true) : plan(g, S);
+// the beginner: plants whatever's to hand wherever they are, whatever the season, then walks on to the next place by whichever star looks about right
+function naive(g) { if (g.trek) return g.trek.n > 9 ? ["back"] : steer(g, false); const p = g.P[g.at]; if (g.at === 0 && left(g) >= 3 && g.shed.sap + g.shed.seed >= 3) { const v = Math.min(g.shed.sap + g.pack.sap, 4), s = Math.min(g.shed.seed + g.pack.seed, PACK - v - g.pack.stake); return ["load", s, v]; } for (const k of ["sap", "seed"]) if (DO[k].at(p) && g.pack[k] > 0) return ["do", k]; if (g.pack.seed + g.pack.sap < 2 && g.at) { return route(g, g.at, 0) ? ["go", 0] : ["set", 0]; } const i = 2 + (g.t * 5 + g.at) % 6; if (i === g.at) return ["wait", 2]; return route(g, g.at, i) ? ["go", i] : ["set", i]; }
+function run(seed, f) { const g = make(seed); let n = 0; while (!g.done && n++ < 900) step(g, f(g)); return g; }
+const BEST = {};
+function best(seed) { if (BEST[seed]) return BEST[seed]; let b = null; ST.forEach((S, i) => { const g = run(seed, play(S)); if (g.done && (!b || g.done.pts > b.pts)) b = { i, pts: g.done.pts, hist: g.hist, done: g.done }; }); return BEST[seed] = b; }
+const expert = g => play(ST[best(g.seed).i])(g);
+
+/*ENGINE-END*/
+const BUILD = "ARCD-20261227-1947Z", STAMP = "2026-12-27T19:47:30Z", KEY = "slowcountry.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%", s_ = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, pb: {}, runs: [], theme: "auto" }, G = null, msg = "";
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function band(v, good, ok, hi) { if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const grade = s => s >= 1000 ? "S" : s >= 850 ? "A" : s >= 700 ? "B" : s >= 500 ? "C" : s >= 300 ? "D" : "F";
+
+// ===== words =====
+const NAME = { home: "Lowlight", elders: "The Nine Elders", fen: "Sallow Fen", stubble: "The Stubble", down: "Barefoot Down", river: "Quickwater", tangle: "The Tangle", strand: "Lantern Strand", ring: "The Sleepers" };
+const SHORT = { elders: "Nine Elders", stubble: "Stubble", tangle: "Tangle", strand: "Strand", ring: "Sleepers", down: "Down", fen: "Fen" };
+const FIRST = {
+  elders: "Nine old trees stand in a circle, and a whole wood has grown up around them. This is what the country used to be like. Seedjays quarrel in the tops. Everything you'll need started here.",
+  fen: "Someone cut a straight ditch through this fen long ago, and it has been bleeding water ever since. The peat is dry enough to crunch. A few sallow bushes hang on along the ditch.",
+  stubble: "Old fields, last cut before anyone alive was born. There are tiny trees in the grass, hundreds of them, and every one has been bitten off at the ankle. Hill goats watch you from the wall.",
+  down: "The hill has worn through to its bones. Rain has taken the soil, and what's left is stone, dust and wind. Nothing you plant here today would thank you for it.",
+  river: "The river runs fast and brown between raw banks. With no roots to hold them, the edges slump in a little more each time it rains.",
+  tangle: "Glass-green creeper covers everything. It's pretty until you notice there's nothing underneath it. When the wind moves it, it chimes. In late summer it will drop seed by the thousand.",
+  strand: "Sand, and more sand, walking inland a grain at a time. Old lantern posts lean out of it. A few blades of grass are trying to hold the whole beach still.",
+  ring: "Seven tall stones stand in frozen grass. You expected them to be cold. They're warm. As you step between them the frost lets go of the ground, all at once, with a sound like a breath."
+};
+const LOOKS = {   // from worst to best
+  home: ["The nursery beds are quiet.", "The nursery beds are quiet.", "Old Tarrow's beds are full of seedlings in neat, crooked rows.", "The beds are full, and the kettle's on.", "The beds are full, and the kettle's on."],
+  elders: ["The wood has thinned. You've been taking too much.", "There are gaps in the wood that weren't there before.", "The wood is a little tired.", "The wood stands tall and full of noise.", "The wood stands deep and green, as it always has."],
+  fen: ["Dry peat, a straight ditch and a few bushes.", "The ground gives a little underfoot now. Water is sitting in the hollows.", "Dark pools have joined up, and reeds are pushing through them.", "Reeds stand waist high. You have to pick your way across.", "The fen is whole. The reeds close over your head, and the water holds the sky."],
+  stubble: ["Bitten grass, bitten saplings.", "The grass has thickened. A few young trees have got above your knee.", "Young trees are up to your shoulder, in no kind of order.", "You can't see across it any more. It's becoming a wood.", "A young wood, and nobody planted most of it."],
+  down: ["Bare stone and dust.", "Brushwood is holding little pockets of soil, and green shows in them.", "Grass has knitted over the stones.", "There's grass to your ankles, and small trees standing in its shelter.", "A green hill with trees on its shoulders. You'd never know."],
+  river: ["Raw banks and brown water.", "A few willows have taken along the edge.", "Willows line the near bank, and the water has begun to clear.", "The river has slowed and spread. There are pools now, and shade.", "Willows meet over clear, slow water. The banks haven't moved in months."],
+  tangle: ["Creeper over everything, chiming.", "There are holes in the creeper, and bare earth in the holes.", "Meadow and creeper are fighting for the ground.", "A meadow, with a few glassy threads still in it.", "Open meadow in every direction, and no chiming at all."],
+  strand: ["Loose sand on the move.", "Sand has banked up behind the brushwood, and it's staying put.", "Grass is spreading along the new dunes, joining up below ground.", "The dunes are green on top and firm underfoot.", "Long green dunes stand between the sea and the land. The lantern posts are upright again. You're not sure who did that."],
+  ring: ["Seven warm stones in wet grass.", "Flowers have come up in the shape of footsteps.", "The meadow around the stones is waist deep.", "Young trees are growing between the stones, one to each gap.", "The ring is a garden. Sit with your back to a stone and you can almost follow what it's saying."]
+};
+const KN = { moth: ["Lampwings", "Soft gold moths that carry pollen. Plants grow faster wherever they fly."], jay: ["Seedjays", "They bury more seeds than they ever find again. Trees come up where they've been."], reed: ["Reedcallers", "Tall grey birds with a call like a door opening. They only stay where the water does."], mud: ["Mudwrights", "Round, busy animals that dam streams with willow. The river rises behind them."], burrow: ["Burrowkin", "They dig all night and turn over the soil. The hill is better for it."], tall: ["The Tall Ones", "Huge, slow, mossy grazers. They need three healthy places within a few days' walk of each other."] };
+const KSCENE = { moth: "At dusk the first lampwings come drifting in at PLACE. By dark there are hundreds, each one lit like a window.", jay: "Seedjays have settled at PLACE.", reed: "You hear it before you see it: a creak like a great door. Reedcallers have come back to PLACE.", mud: "Something has cut down a willow at PLACE and dragged it into the water. The mudwrights have moved in, and they have plans.", burrow: "Fresh earth at PLACE, and a hundred small doors in the ground. The burrowkin are home.", tall: "They came in the night to PLACE. In the morning the Tall Ones are standing in the mist with moss on their backs, as if they'd never left." };
+const SEAS = [["Spring. Everything that's alive is in a hurry. Sallow cuttings will still take for the first week.", "Summer. Long days, short nights and fewer stars. The creeper sets its seed in the second half.", "Autumn. The light goes gold. A good time to sow: cool ground, soft rain.", "Winter. Nothing grows, and that's when willow stakes are best cut and set. The nights are long and thick with stars."],
+  ["Spring again. Tarrow says the frogs are louder than last year. It's not a complaint.", "Summer again. You catch yourself knowing what the clouds mean.", "Autumn again. A child from over the hill came to ask Tarrow what you're doing. \"Remembering,\" Tarrow said.", "Winter again. There's smoke from a second chimney at Lowlight. Someone has come to stay."],
+  ["Another spring.", "Another summer.", "Another autumn.", "Another winter."]];
+const RAIN = r => r < .9 ? "It's going to be a dry one, and dry summers are hard on anything newly planted." : r > 1.1 ? "The rain is generous this season." : "The weather looks ordinary, which is all anyone can ask.";
+const STAGE = h => h < .22 ? 0 : h < .45 ? 1 : h < .68 ? 2 : h < .9 ? 3 : 4, SW = ["Bare", "Stirring", "Mending", "Thriving", "Whole"], SC = ["#8a7f72", "#a88f4a", "#7f9c48", "#3f9160", "#1f7f78"];
+const here = () => G.P[G.at], nm = p => NAME[p.k], low = p => nm(p).replace(/^The /, "the "), when = d => `day ${dayIn(d) + 1} of ${SN[season(d)].toLowerCase()}, year ${Math.floor(d / YEAR) + 1}`;
+function logTell(e) { const P = e.p != null ? low(G.P[e.p]) : "";
+  if (e.k === "start") return "The country has been asleep for a hundred years. Nobody agrees why. At Lowlight, old Tarrow has kept one nursery bed alive, and this morning hands you the pack. \"I've got the seedlings and you've got the legs,\" Tarrow says. \"Go and see what still wants to grow. Don't rush. It'll carry on without you.\"";
+  if (e.k === "season") return SEAS[Math.min(2, e.y - 1)][e.s] + " " + RAIN(e.rain);
+  if (e.k === "first") return FIRST[G.P[e.p].k];
+  if (e.k === "kin") return KSCENE[e.n].replace("PLACE", P) + ` <b>${KN[e.n][0]}.</b> ${KN[e.n][1]}`;
+  if (e.k === "wake") return "Far to the north, a light has come on. It's low and steady, and it isn't a star. Tarrow looks at it for a long time. \"The Sleepers,\" Tarrow says. \"Seven stones. They've noticed you. I'd go, if I were you.\" <b>A new place is on your map.</b>";
+  if (e.k === "ring") return "You sit with the Sleepers until dark. They were tenders once, like you, and when the country failed they lay down in it to keep the last of it warm. Now there's enough life out there to take over the job. From here you can see another country beyond this one, dark from end to end. <b>That road opens in a later chapter.</b>";
+  if (e.k === "year") return `One year done. The land stands at <b>${e.n}</b> out of a possible 900. Things you started months ago are only now getting going.`;
+  if (e.k === "end") return "Two years. Tarrow walks out with you to the first cairn, further than Tarrow has walked in a long time, and looks. Neither of you says anything. <b>The first chapter is finished, and your review is in the Journal.</b> The country carries on, and so can you.";
+  return ""; }
+function changes(was, now, days, p) {   // what's different since last time, biggest first
+  const L = [], d = q => now[q] - was[q]; const add = (x, t) => L.push([Math.abs(x), t]);
+  if (d("w") > .08) add(d("w"), "The water has risen."); if (d("w") < -.08) add(d("w"), "It's drier.");
+  if (d("g") > .04) add(d("g"), d("g") > .25 ? (p.k === "fen" ? "Reeds have filled in everywhere." : "Low growth has spread right across it.") : d("g") > .1 ? "The low growth is clearly thicker." : "The low growth is a little thicker."); if (d("g") < -.04) add(d("g"), "The low growth has thinned.");
+  if (d("t") > .03) add(d("t") * 1.2, d("t") > .25 ? "Trees you remember at your knee are over your head." : d("t") > .1 ? "The young trees have shot up." : "There are a few more small trees."); if (d("t") < -.02) add(d("t"), "There are fewer trees than before.");
+  if (d("v") > .04) add(d("v") * 1.5, "The creeper is coming back."); if (d("v") < -.04) add(d("v"), "There's less creeper."); if (d("s") > .06) add(d("s") * .7, "The soil is darker and deeper.");
+  now.kin.filter(k => !was.kin.includes(k)).forEach(k => add(1, `${KN[k][0]} have moved in.`)); was.kin.filter(k => !now.kin.includes(k)).forEach(k => add(1, `${KN[k][0]} have left.`));
+  return L.sort((a, b) => b[0] - a[0]).slice(0, 4).map(x => x[1]).join(" ") || (days > 9 ? "Not much has changed that you can see." : ""); }
+
+// ===== pictures: the same plants stand in the same spots every time, so you can watch them grow =====
+const mix = (a, b, t) => "#" + [1, 3, 5].map(i => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
+function scene(p, q, day, label) {
+  const r = rng(p.i * 31 + 5), s = season(day), W = 360, H = 170, f = n => n.toFixed(1), leaf = [["#7fae4e", "#5c9440", "#c08a35", "#7d7a66"][s], ["#5f9a4a", "#437f3c", "#a86a2c", "#5f5f52"][s]];
+  const skyC = [["#cfe3e6", "#f3e9d2"], ["#a9d3e6", "#e9f1dc"], ["#e6cfb0", "#f4e3c4"], ["#c3ccd8", "#e8e8ea"]][s], base = p.k === "strand" ? "#d9c08c" : p.k === "down" ? "#a99c8a" : p.k === "fen" ? "#7a644a" : "#a08a62", ground = mix(base, s === 3 ? "#a7ab90" : s === 2 ? "#a99a4e" : "#86a552", clamp(q.g * 1.15, 0, 1));
+  let o = `<svg viewBox="0 0 ${W} ${H}" class="scene" role="img" aria-label="${esc(label)}"><rect width="${W}" height="${H}" fill="${skyC[1]}"/><rect width="${W}" height="52" fill="${skyC[0]}"/><circle cx="${60 + s * 70}" cy="${s === 3 ? 38 : 26}" r="11" fill="#fff6d8"/>`;
+  const hill = (y, a, c) => { let d = `M0 ${H}V${y}`; for (let x = 0; x <= W; x += 45) d += `Q${x + 22} ${f(y - a * r())} ${x + 45} ${f(y - a * .3 * r())}`; return `<path d="${d}V${H}Z" fill="${c}"/>`; };
+  o += hill(72, 30, mix(ground, skyC[1], .62)) + hill(p.k === "down" ? 82 : 92, p.k === "down" ? 34 : 14, mix(ground, skyC[1], .3)) + `<path d="M0 ${H}V104Q90 96 180 103T360 100V${H}Z" fill="${ground}"/>`;
+  if (p.k === "strand") o += `<path d="M0 98H150Q120 108 0 112Z" fill="#5b93a8"/>`;
+  if (p.k === "river") { const w = 9 + 26 * clamp(q.w - .4, 0, 1); o += `<path d="M250 100Q190 118 200 134T120 ${H}H${f(120 + w * 3.4)}Q${f(210 + w * 2)} 146 ${f(205 + w)} 128T${f(252 + w * .5)} 100Z" fill="${mix("#8d7a58", "#4f8fa3", clamp(q.w * 1.3 - .3, 0, 1))}"/>`; }
+  if (p.k === "fen") { if (!q.fx) o += `<path d="M196 101L206 101L236 ${H}H206Z" fill="#3d3a33"/>`; const n = Math.round(clamp((q.w - .3) / .55, 0, 1) * 9); for (let i = 0; i < 9; i++) { const x = r() * W, y = 112 + r() * 48, w = 22 + r() * 34; if (i < n) o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="${f(w * .16)}" fill="#54899a"/>`; } }
+  if (p.k === "home") o += `<path d="M232 104V76L262 58L292 76V104Z" fill="#b9a488"/><path d="M226 79L262 54L298 79L293 82L262 61L231 82Z" fill="#7a4f38"/><rect x="255" y="86" width="13" height="18" fill="#5d4030"/><rect x="238" y="82" width="10" height="9" fill="#ffd97a"/><path d="M281 64V50H288V69Z" fill="#7a4f38"/>`;
+  if (p.k === "ring") for (let i = 0; i < 7; i++) { const a = i / 7 * 6.28 + .4, x = 180 + 96 * Math.cos(a), y = 122 + 20 * Math.sin(a), h = 30 + 9 * ((i * 3) % 4); o += `<path d="M${f(x - 7)} ${f(y)}L${f(x - 5)} ${f(y - h)}L${f(x + 4)} ${f(y - h - 4)}L${f(x + 8)} ${f(y)}Z" fill="#7c7f86"/><circle cx="${f(x)}" cy="${f(y - h * .55)}" r="2" fill="#ffe39a"/>`; }
+  const items = [], nT = 26, nG = 84, nV = 30, big = p.k === "elders";
+  for (let i = 0; i < nT; i++) { const x = 8 + r() * 344, y = 108 + r() * 52, k = r(), show = i / nT < Math.min(1, q.t * 1.15), h = (10 + 46 * Math.sqrt(q.t) * (.55 + .6 * k)) * (big ? 1.15 : 1) * (.65 + (y - 100) / 120); if (show && !(p.k === "home" && x > 215 && x < 305)) items.push([y, s === 3 ? `<path d="M${f(x)} ${f(y)}V${f(y - h)}M${f(x)} ${f(y - h * .45)}L${f(x - h * .2)} ${f(y - h * .8)}M${f(x)} ${f(y - h * .55)}L${f(x + h * .22)} ${f(y - h * .9)}" stroke="#5a4a3c" stroke-width="${f(1 + h * .035)}" fill="none"/>` : `<path d="M${f(x)} ${f(y)}V${f(y - h * .5)}" stroke="#5a4636" stroke-width="${f(1 + h * .05)}"/><ellipse cx="${f(x)}" cy="${f(y - h * .66)}" rx="${f(h * (p.k === "river" ? .3 : .25))}" ry="${f(h * .38)}" fill="${leaf[k > .5 ? 0 : 1]}"/>`]); }
+  for (let i = 0; i < nG; i++) { const x = r() * W, y = 106 + r() * 62, k = r(), h = (3 + 11 * q.g * (.6 + .7 * k)) * (p.k === "fen" ? 1.9 : 1); if (i / nG < q.g * 1.1) items.push([y, `<path d="M${f(x - 2)} ${f(y)}L${f(x - 3)} ${f(y - h * .8)}M${f(x)} ${f(y)}V${f(y - h)}M${f(x + 2)} ${f(y)}L${f(x + 4)} ${f(y - h * .75)}" stroke="${mix(leaf[1], ground, k * .35)}" stroke-width="1.3"/>` + (s < 2 && k > .8 && q.g > .4 && p.k !== "fen" ? `<circle cx="${f(x)}" cy="${f(y - h)}" r="1.8" fill="${["#f2c14e", "#e88aa6", "#fff"][i % 3]}"/>` : "")]); }
+  for (let i = 0; i < nV; i++) { const x = r() * W, y = 108 + r() * 58, w = 14 + r() * 18; if (i / nV < q.v) items.push([y + 2, `<path d="M${f(x - w)} ${f(y)}q${f(w * .5)} -${f(w * .9)} ${f(w)} -2t${f(w)} 1M${f(x - w * .6)} ${f(y - 3)}q${f(w * .6)} -${f(w * 1.1)} ${f(w * 1.3)} 0" stroke="#3fb7a0" stroke-width="2.6" fill="none" opacity=".85"/>`]); }
+  if (q.fx && (p.k === "stubble" || p.k === "strand")) for (let x = 14; x < W; x += 26) items.push([p.k === "strand" ? 126 : 118, `<path d="M${x} ${p.k === "strand" ? 126 : 118}v-13M${x} ${p.k === "strand" ? 117 : 109}h26" stroke="#6b5137" stroke-width="2"/>`]);
+  o += items.sort((a, b) => a[0] - b[0]).map(x => x[1]).join("");
+  const K = new Set(q.kin || []); if (K.has("moth")) for (let i = 0; i < 9; i++) o += `<circle cx="${f(20 + r() * 320)}" cy="${f(70 + r() * 60)}" r="2.1" fill="#ffd35c"/>`; else for (let i = 0; i < 18; i++) r();
+  if (K.has("jay")) o += [[90, 34], [108, 42], [122, 31]].map(([x, y]) => `<path d="M${x - 6} ${y - 3}q3 -1 6 3q3 -4 6 -3" stroke="#37506b" stroke-width="1.8" fill="none"/>`).join("");
+  if (K.has("reed")) o += [[70, 142], [92, 150]].map(([x, y]) => `<path d="M${x} ${y}v-12M${x + 3} ${y}v-12" stroke="#4d4d4d" stroke-width="1.2"/><ellipse cx="${x + 2}" cy="${y - 16}" rx="8" ry="4.5" fill="#8d98a3"/><path d="M${x + 8} ${y - 18}q5 -8 3 -14l7 2" stroke="#8d98a3" stroke-width="2.4" fill="none"/>`).join("");
+  if (K.has("mud")) o += `<path d="M168 138q24 -10 58 -2" stroke="#5f4630" stroke-width="7" stroke-linecap="round" fill="none"/><ellipse cx="176" cy="130" rx="8" ry="5" fill="#6d4a30"/><circle cx="184" cy="127" r="3.4" fill="#6d4a30"/>`;
+  if (K.has("burrow")) o += [[250, 150], [282, 143], [306, 154]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#4b3a29"/><ellipse cx="${x + 9}" cy="${y - 2}" rx="4.5" ry="3.4" fill="#a98560"/>`).join("");
+  if (K.has("tall")) o += [[226, 112, 1], [262, 108, .8]].map(([x, y, k]) => `<g transform="translate(${x} ${y}) scale(${k})"><path d="M-14 0V-20M-6 0V-20M8 0V-20M15 0V-20" stroke="#4e4a40" stroke-width="3.4"/><ellipse cy="-26" rx="21" ry="12" fill="#5f6b4a"/><path d="M16 -30L26 -44" stroke="#5f6b4a" stroke-width="7" stroke-linecap="round"/><ellipse cx="29" cy="-46" rx="7" ry="4.5" fill="#5f6b4a"/></g>`).join("");
+  return o + "</svg>"; }
+const pic = p => Object.assign(snap(p), { fx: p.fixed });
+
+// ===== map and sky =====
+const MX = x => 26 + (x + 5.1) * 28.5, MY = y => 14 + (6.4 - y) * 27;
+function map(T) { const g = G; let o = `<svg viewBox="0 0 352 280" class="scene mapS" role="img" aria-label="Map of the country">`; for (let i = 0; i < 70; i++) { const a = Math.sin(i * 12.9898) * 43758.5453, b = Math.sin(i * 78.233) * 12543.123; o += `<circle cx="${((a - Math.floor(a)) * 352).toFixed(0)}" cy="${((b - Math.floor(b)) * 262).toFixed(0)}" r="1" fill="var(--ink2)" opacity=".22"/>`; }
+  g.road.forEach(e => { const [a, b] = e.split("-").map(i => g.P[i]); o += `<path d="M${MX(a.x)} ${MY(a.y)}L${MX(b.x)} ${MY(b.y)}" stroke="var(--ink2)" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`; });
+  if (T) { const W = g.P[T.to]; o += `<path d="M${T.path.map(([x, y]) => `${MX(x).toFixed(1)} ${MY(y).toFixed(1)}`).join("L")}" fill="none" stroke="var(--acc)" stroke-width="2.5"/><path d="M${MX(T.ex)} ${MY(T.ey)}L${MX(W.x)} ${MY(W.y)}" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="3 4"/>`; }
+  g.P.forEach(p => { if (!open(g, p.i)) return; const x = MX(p.x), y = MY(p.y), k = p.seen ? STAGE(p.seen.h) : -1; o += `<circle cx="${x}" cy="${y}" r="${p.i === g.at && !T ? 9 : 7}" fill="${k < 0 ? "var(--card)" : SC[k]}" stroke="${p.i === g.at && !T ? "var(--acc)" : "var(--ink2)"}" stroke-width="${p.i === g.at && !T ? 3 : 1.4}"/><text x="${clamp(x, 34, 318)}" y="${y + 20}" text-anchor="middle" font-size="11.5" fill="var(--ink)">${SHORT[p.k] || NAME[p.k]}</text>`; });
+  if (T) o += `<circle cx="${MX(T.ex)}" cy="${MY(T.ey)}" r="${(5 + T.n * 1.6).toFixed(1)}" fill="var(--acc)" opacity=".25"/><circle cx="${MX(T.ex)}" cy="${MY(T.ey)}" r="4" fill="var(--acc)"/>`;
+  return o + "</svg>"; }
+function compass(S, want, W) { const P = (az, r) => [170 + r * Math.sin(az * RAD), 150 - r * Math.cos(az * RAD)].map(v => v.toFixed(1)); let o = `<svg viewBox="0 0 340 300" class="scene nightS" role="img" aria-label="Tonight's stars around the horizon. Your destination lies ${word(want)}."><rect width="340" height="300" fill="#101a2e"/>`; for (let i = 0; i < 60; i++) { const a = Math.sin(i * 3.7) * 9999, b = Math.sin(i * 9.1) * 7777; o += `<circle cx="${((a - Math.floor(a)) * 340).toFixed(0)}" cy="${((b - Math.floor(b)) * 300).toFixed(0)}" r=".9" fill="#fff" opacity=".35"/>`; }
+  o += `<circle cx="170" cy="150" r="104" fill="none" stroke="#54678c" stroke-width="1.5"/>`; [["N", 0], ["E", 90], ["S", 180], ["W", 270]].forEach(([n, a]) => { const [x, y] = P(a, 82); o += `<text x="${x}" y="${+y + 5}" text-anchor="middle" font-size="14" fill="#9db0d6">${n}</text>`; });
+  const [tx, ty] = P(want, 100), [bx, by] = P(want - 6, 58), [cx, cy] = P(want + 6, 58); o += `<path d="M170 150L${tx} ${ty}" stroke="#ffb35c" stroke-width="2" stroke-dasharray="5 4"/><path d="M${tx} ${ty}L${P(want - 5, 88)}L${P(want + 5, 88)}Z" fill="#ffb35c"/>`; const [wx, wy] = P(W.az, 18 + W.v * 90); o += `<path d="M170 150L${wx} ${wy}" stroke="#7fd0c4" stroke-width="4" stroke-linecap="round"/><circle cx="170" cy="150" r="4" fill="#fff"/>`;
+  S.forEach((s, i) => { const [x, y] = P(s.az, 104), [lx, ly] = P(s.az, 126); o += `<g data-a='["st","${s.id}"]' style="cursor:pointer"><circle cx="${(+x + +lx) / 2}" cy="${(+y + +ly) / 2}" r="21" fill="transparent"/><circle cx="${x}" cy="${y}" r="5.5" fill="#fff3c9"/><text x="${lx}" y="${+ly + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">${i + 1}</text></g>`; }); return o + "</svg>"; }
+
+// ===== doing things =====
+const doing = (g, p) => ({
+  block: ["Block the ditch", "Hold the water back with peat and boards. The fen can do the rest slowly."],
+  fence: p.k === "strand" ? ["Set brushwood fences", "Lines of brush slow the wind so the sand drops and stays. Grass can't root until it does."] : ["Mend the walls against goats", "The little trees keep getting eaten. Stop that and see what happens."],
+  clear: ["Pull the creeper", "Clears about three quarters of what's there. Some always comes back from buried seed."],
+  brush: ["Lay cut brush on the slope", "Catches soil and shades the ground. You'll need to do it more than once."],
+  seed: ["Sow meadow seed", `Uses up to 2 bundles. You have ${g.pack.seed}.`], sap: ["Plant saplings", `Uses up to 2 bundles. You have ${g.pack.sap}.`], stake: ["Drive in willow stakes", `Uses up to 2 bundles. You have ${g.pack.stake}.`],
+  cut: ["Cut willow stakes", `Fills up to 4 spaces in your pack. ${dormant(g.day) ? "The sallows are bare, so cuttings will root well." : "The sallows are in leaf, so most cuttings will fail."}`],
+  gather: ["Gather seed", `Up to 4 bundles. ${g.day - p.took < SEASON ? "You've already gathered here in the last 20 days. Taking more will hurt it." : "A place this healthy can spare it once every 20 days."}`] });
+const TOOK = r => r >= .75 ? "Nearly all of it should take." : r >= .5 ? "A good part of it should take." : r >= .3 ? "It's a poor bet here, today. Perhaps a third will live." : "Almost none of it will live.";
+function didTell(j) { const R = j.res || {}, p = here(); return { block: "Three days of cold, wet work. By the end, water is standing behind your dam, looking for somewhere to go.", fence: p.k === "strand" ? "The fences look like nothing much. Already there's a little drift of sand behind each one." : "The last gap is closed. The goats look at you with real disappointment.", clear: "You pull creeper until your hands are green, and stack it to dry. It chimes a little as it dies. There's earth under it.", brush: "You lay the brush across the slope and weigh it down with stones. Dust is already settling into it.", seed: `You sow ${s_(R.n, "bundle")}. ${TOOK(R.r)}`, sap: `You plant ${s_(R.n, "bundle")} of saplings. ${TOOK(R.r)}`, stake: `You drive in ${s_(R.n, "bundle")} of stakes. They look like dead sticks. ${TOOK(R.r)}`, cut: "You cut a bundle of straight young sallow, and the bushes won't miss it.", gather: R.again ? "You take what's left. The place looks thinner for it." : "You take a little from each plant and leave most of it for the birds." }[j.a]; }
+const WHY = { "do.block": "Rewetting comes before everything else in the fen, and the water then works while you're away.", "do.fence": "Take away what's stopping the place first. After that it can heal without you.", "do.clear": "Creeper that sets seed in late summer will be back for years, so it has to be knocked down before then and checked again.", "do.brush": "Soil first. Nothing planted on bare rock lives.", "do.seed": "Cover holds the soil and shades out trouble, and it gives young trees shelter.", "do.sap": "There's enough shelter for young trees now.", "do.stake": "Willow roots from bare sticks, but only while it's dormant.", "do.cut": "The sallows are dormant, so this is the season for stakes.", "do.gather": "The Elders can spare seed once a season.", go: "", set: "", load: "Carry what the next places need.", wait: "Nothing needs you right now. Letting time pass is a real choice here.", back: "", find: "You should be close enough to see it from a rise.", st: "" };
+function coach() { const g = G, a = expert(g), k = a[0]; if (k === "st") { const s = sky(g.day, LAT0 + g.trek.ey).find(o => o.id === a[1]); return `The expert would walk toward <b>${s.n}</b>, ${s.w}. It's the best fit after allowing for the wind.`; } const p = g.P[a[1]], w = { do: () => doing(g, here())[a[1]][0].toLowerCase(), go: () => `take the road to ${low(p)}`, set: () => `set out by the stars for ${low(p)}`, load: () => `fill the pack with ${a[1]} seed and ${a[2]} saplings`, wait: () => `rest for ${s_(a[1], "day")}`, find: () => "stop and look about", back: () => "turn back" }[k](); return `The expert would <b>${w}</b>. ${WHY[k + "." + a[1]] || WHY[k] || (p ? (p.i === 0 ? "There's more to carry, and places that need it." : !p.seen ? "It hasn't been seen yet, and early help has the longest time to grow." : "On what was last seen there, that's where a few days do the most good.") : "")}`; }
+function nudge() { const g = G, T = g.trek, s = season(g.day); if (T) { if (T.n > 6) return "You've been out a while. Stopping to look about costs a day but tells you where you really are."; if (T.n === 0 && !g.treks) return "The orange line is where you want to go. The green one is the way the wind will push you, so lean a little against it."; return null; } const p = here();
+  if (p.k === "tangle" && p.v > .1 && s === 1 && dayIn(g.day) >= 6 && dayIn(g.day) < 16) return "The creeper is about to set seed. Anything you pull now saves a lot of pulling later."; if (p.k === "stubble" && !p.fixed) return "Look at the bitten saplings. This place may not need planting at all."; if (p.k === "down" && p.s < .28 && g.pack.seed + g.pack.sap) return "The ground here can't hold a seedling yet."; if (p.k === "strand" && !p.fixed) return "Whatever you sow will blow away with the sand."; if (p.k === "fen" && !p.fixed) return "Everything here has the same problem, and it's that ditch.";
+  if (p.k === "fen" && p.fixed && dormant(g.day) && g.pack.stake < 2 && g.P[IX.river].t < .3 && left(g) > 1) return "The sallows are dormant. Stakes cut now would root along Quickwater."; if (g.at === 0 && !g.trek && left(g) >= 4 && g.shed.seed + g.shed.sap >= 4) return "Your pack has room, and the shed has plenty."; if (g.P.slice(2).every(q => q.i === IX.ring || q.seen && q.seen.h > .7)) return "Everywhere is on its way. This is a good time to rest, or to go and look."; return null; }
+
+function act(a) { if (!G || !store.cur) return; const wasDone = !!G.done, t = G.t; step(G, a); if (G.t === t) return; store.cur.actions.push(a); if (store.cur.adv === "coach") store.cur.coached = true; if (G.done && !wasDone) finish(); save(); if (G.done && !wasDone) go("journal"); else { renderWalk(); window.scrollTo({ top: 0 }); } }
+function build(c) { const g = make(c.seed); let L = g.log.length; for (const a of c.actions) { L = g.log.length; step(g, a); } g.fresh = L; return g; }
+let logAt = 0;
+function start(seed) { store.seed = seed; store.cur = { seed, adv: store.advisor, coached: store.advisor === "coach", actions: [] }; G = make(seed); logAt = 0; save(); go("walk"); }
+function finish() { const c = store.cur, x = Math.max(400, best(c.seed).pts), sc = Math.max(0, Math.round(1000 * G.done.pts / x)), n = Math.max(0, Math.round(1000 * run(c.seed, naive).done.pts / x)), k = c.seed + (c.coached ? "+coach" : ""); c.score = sc; c.naiveS = n; const b = store.pb[k]; c.pbOld = b == null ? null : b; if (b == null || sc > b) store.pb[k] = sc; store.runs.unshift({ d: new Date().toISOString().slice(0, 10), seed: c.seed, sc, co: !!c.coached }); store.runs = store.runs.slice(0, 30); }
+
+let page = null;
+function renderWalk() { const g = G; $("wNone").classList.toggle("hide", !!g); $("wBody").classList.toggle("hide", !g); hdr(); if (!g) { $("seed").value = store.seed; advBtns("advPick", store.advisor); return; }
+  const fresh = g.log.slice(logAt), p = here(), T = g.trek, j = g.just || {}; const news = fresh.filter(e => !(e.k === "first" || e.k === "ring" && 0)); let h = "";
+  if (T) { const S = sky(g.day, LAT0 + T.ey), to = g.P[T.to], want = bearing(to.x - T.ex, to.y - T.ey), d = Math.hypot(to.x - T.ex, to.y - T.ey), dl = T.ey;
+    h = `<h2>Walking to ${low(to)}, night ${T.n + 1}</h2>${compass(S, want, g.wind)}<p aria-live="polite">${j.k === "find" ? `You climbed a rise and found your bearings. You're not there yet, but now you know exactly where you are. ` : j.k === "night" ? `You kept ${j.s.n} ${j.s.w === "at your back" ? "at your back" : "ahead of you"} until morning. ` : "No path from here. You wait for dark, and the stars come down to the horizon. "}You think ${NAME[to.k]} is about <b>${d < .5 ? "half a day" : d.toFixed(1) + " days"}</b> away, to the <b>${word(want)}</b> (${Math.round(want)}°).</p><p class="sub">The Lamp stands ${(LAT0 + T.ey).toFixed(1)}° up, so you're ${Math.abs(dl) < .15 ? "level with home" : `${Math.abs(dl).toFixed(1)} days ${dl > 0 ? "north" : "south"} of home`}. East and west you have to guess. The wind will push you <b>${word(g.wind.az)}</b> by about ${g.wind.v.toFixed(2)} of a day each night.</p>`;
+    $("wScene").innerHTML = h; $("wAct").innerHTML = `<h2>Which star will you walk toward?</h2>` + `<p class="sub" style="margin-top:0">One night's walk. You can also tap a star in the picture.</p><div class="stars">` + S.map((s, i) => btn(`["st","${s.id}"]`, `${i + 1}. ${s.n}`, `${s.w}<br>${word(s.az)}, ${Math.round(s.az)}°`, "")).join("") + `</div><div style="height:10px"></div>` + btn('["find"]', "Stop and look about", "Finds the place if it's near. If not, you'll learn exactly where you are.", "1 day") + btn('["back"]', `Turn back to ${low(g.P[T.from])}`, "You can always find your way back.", s_(Math.max(1, Math.round(Math.hypot(T.x - g.P[T.from].x, T.y - g.P[T.from].y))), "day"));
+    $("wMap").innerHTML = `<h2>Where you think you are</h2>${map(T)}`; }
+  else { const st = STAGE(health(p)), was = j.was, days = was && j.k === "arrive" ? g.day - was.d : j.k === "wait" ? j.n : 0, now = pic(p);
+    if (j.k === "arrive" && was && days >= 6) { const w = { ...was, fx: p.fixed && p.k !== "fen" ? was.fx : was.fx }; h += `<div class="pair"><figure>${scene(p, w, was.d, "As you left it")}<figcaption>As you left it</figcaption></figure><figure>${scene(p, now, g.day, "Now")}<figcaption>Now, ${s_(days, "day")} later</figcaption></figure></div>`; } else h += scene(p, now, g.day, `${nm(p)}: ${LOOKS[p.k][st]}`);
+    h += `<h2 class="plc">${nm(p)} <span class="tagS" style="background:${SC[st]}">${g.at ? SW[st] : "Home"}</span></h2>`; if (j.k === "arrive" && j.first && FIRST[p.k]) h += `<p>${FIRST[p.k]}</p>`; else h += `<p>${LOOKS[p.k][st]}</p>`;
+    if (j.k === "arrive" && j.n) h += `<p>You came in off the open country after ${s_(j.n, "night")}, and left small cairns behind you. <b>From now on there's a road.</b></p>`;
+    if (was && days) { const c = changes(was, now, days, p); if (c) h += note(`<b>${j.k === "wait" ? `${s_(days, "day")} went by.` : `${s_(days, "day")} since you were here.`}</b> ${c}`, "grew"); }
+    if (j.k === "did") h += note(didTell(j)); if (j.k === "load") h += note("Packed.");
+    const K = Object.keys(p.kin); if (K.length) h += `<p class="sub">Living here: ${K.map(k => KN[k][0].toLowerCase()).join(", ").replace("the tall ones", "the Tall Ones")}.</p>`;
+    $("wScene").innerHTML = h;
+    const D = doing(g, p); let a = opts(g).filter(k => k !== "load").map(k => btn(`["do","${k}"]`, D[k][0], D[k][1], s_(DO[k].days, "day"), !DO[k].can(g, p))).join("");
+    if (g.at === 0) { const S = g.shed.seed + g.pack.seed, V = g.shed.sap + g.pack.sap, dr = page && page.d === g.t ? page : { d: g.t, s: g.pack.seed, v: g.pack.sap }; page = dr; a = `<p class="sub" style="margin-top:0">Tarrow's shed has ${s_(S, "bundle")} of seed and ${V} of saplings, counting what's in your pack. More are ready every few days.</p>${stepper("lS", "Meadow seed", dr.s, Math.min(PACK, S))}${stepper("lV", "Saplings", dr.v, Math.min(PACK, V))}<p class="sub" id="lT" aria-live="polite"></p><button type="button" class="ghost" id="lGo" style="width:100%">Pack these</button>` + a; }
+    a += `<div class="ctl restR"><span class="lbl">Rest and watch</span><div class="chips">${[1, 3, 7, 14].map(n => `<button type="button" class="chip" data-a='["wait",${n}]'>${s_(n, "day")}</button>`).join("")}</div></div>`; $("wAct").innerHTML = `<h2>What will you do here?</h2>${a}`; if (g.at === 0) wirePack();
+    const list = g.P.filter(q => q.i !== g.at && open(g, q.i)).map(q => { const R = route(g, g.at, q.i), dd = dist(p, q), dir = word(bearing(q.x - p.x, q.y - p.y)), info = !q.i ? `Home, last seen ${s_(g.day - q.seen.d, "day")} ago` : q.seen ? `${SW[STAGE(q.seen.h)]} when you left, ${s_(g.day - q.seen.d, "day")} ago` : "Never visited"; return { n: R ? R.days : dd + .7, h: (R ? btn(`["go",${q.i}]`, NAME[q.k], `${info}. By road${R.way.length > 2 ? ` through ${R.way.slice(1, -1).map(i => low(G.P[i])).join(", ").replace(/, ([^,]*)$/, " and $1")}` : ""}.`, s_(R.days, "day")) : "") + (!R || (R.way.length > 2 && R.days > dd + 2) ? btn(`["set",${q.i}]`, NAME[q.k] + (R ? ", straight there" : ""), `${R ? "" : info + ". "}No road yet: ${dir} by the stars.`, `about ${s_(Math.max(1, Math.round(dd)), "night")}`) : "") }; }).sort((x, y) => x.n - y.n);
+    $("wMap").innerHTML = `<h2>Where next?</h2>${map()}<div class="legend">${SW.map((w, i) => `<span><i style="background:${SC[i]};height:10px;width:10px;border-radius:50%"></i>${w}</span>`).join("")}</div>${list.map(x => x.h).join("")}`; }
+  $("wNews").innerHTML = news.map(e => `<div class="card news"><p class="sub" style="margin:0 0 4px">${when(e.d)[0].toUpperCase() + when(e.d).slice(1)}</p><p style="margin:0">${logTell(e)}</p></div>`).join(""); logAt = g.log.length;
+  const c = store.cur, tip = c.adv === "coach" ? coach() : c.adv === "nudge" ? nudge() : null; $("wTip").innerHTML = tip ? note(`<b class="tag">${c.adv === "coach" ? "Coach" : "Nudge"}</b>${tip}`, "adv") : "";
+  $("wPack").innerHTML = `Pack: <b>${g.pack.seed}</b> seed, <b>${g.pack.sap}</b> saplings, <b>${g.pack.stake}</b> stakes. Room for ${left(g)} more.`; const D = g.day < CHAPTER; $("wPace").innerHTML = D ? pace(g.day, CHAPTER, `Chapter one: day ${g.day + 1} of ${CHAPTER}`, nextUp(g)) : `<p class="sub" style="margin:6px 0 0">Chapter one is finished. You're walking for the pleasure of it now.</p>`; advBtns("advPlay", c.adv);
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => act(JSON.parse(b.dataset.a))); }
+const nextUp = g => { const n = kinds(g); return g.wake == null ? `${n} of 4 kinds of wildlife until something stirs` : !g.P[IX.ring].seen ? "A light in the north is waiting" : `Next season in ${s_(SEASON - dayIn(g.day), "day")}`; };
+const btn = (a, t, sub, cost, off) => `<button type="button" class="ghost actB" data-a='${a}' ${off ? "disabled" : ""}><span class="aL"><b>${t}</b><br><span class="sub">${sub}</span></span><span class="aR">${cost}</span></button>`;
+function pace(done, total, l, r) { return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(100 * done / total)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(100 * done / total).toFixed(1)}%"></i></div><div class="lbl"><span>${l}</span><span style="text-align:right">${r}</span></div></div>`; }
+function stepper(id, label, v, max) { return `<div class="ctl"><label for="${id}">${label}</label><div class="stepper"><button type="button" data-dec="${id}" aria-label="Less ${label.toLowerCase()}">−</button><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" value="${v}"><button type="button" data-inc="${id}" aria-label="More ${label.toLowerCase()}">+</button></div></div>`; }
+const num = id => { const e = $(id), v = Math.floor(+e.value); return Number.isFinite(v) ? clamp(v, 0, +e.max) : 0; };
+function wirePack() { const up = () => { page.s = num("lS"); page.v = num("lV"); const n = page.s + page.v + G.pack.stake, over = n > PACK, same = page.s === G.pack.seed && page.v === G.pack.sap; $("lGo").disabled = over || same; $("lT").innerHTML = over ? `<span class="no">That's ${n} bundles. The pack holds ${PACK}.</span>` : `${n} of ${PACK} spaces used${G.pack.stake ? `, ${G.pack.stake} by stakes` : ""}. Packing takes no time.`; };
+  [["data-dec", -1], ["data-inc", 1]].forEach(([k, d]) => document.querySelectorAll(`[${k}]`).forEach(b => b.onclick = () => { const e = $(b.getAttribute(k)); e.value = clamp((+e.value || 0) + d, 0, +e.max); up(); })); ["lS", "lV"].forEach(i => $(i).addEventListener("input", up)); $("lGo").onclick = () => act(["load", page.s, page.v]); up(); }
+
+// ===== journal and review =====
+function chart(el, a, b) { const n = Math.max(a.length, b.length), W = 340, H = 150, X = i => 34 + i / Math.max(1, n - 1) * (W - 44), Y = v => 128 - clamp(v, 0, 1000) / 1000 * 112, L = v => v.map((q, i) => `${X(i).toFixed(1)} ${Y(q).toFixed(1)}`).join("L"); el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" style="width:100%;display:block" role="img" aria-label="How alive the land was, day by day">${[0, 500, 1000].map(v => `<path d="M34 ${Y(v)}H${W - 10}" stroke="var(--grid)"/><text x="29" y="${Y(v) + 4}" text-anchor="end" font-size="10.5" fill="var(--ink2)">${v}</text>`).join("")}${b.length ? `<path d="M${L(b)}" fill="none" stroke="var(--good)" stroke-width="2" stroke-dasharray="5 4"/>` : ""}<path d="M${L(a)}" fill="none" stroke="var(--s1)" stroke-width="2.4"/><text x="34" y="146" font-size="10.5" fill="var(--ink2)">Day 1</text><text x="${W - 10}" y="146" text-anchor="end" font-size="10.5" fill="var(--ink2)">Day ${n}</text></svg><div class="legend"><span><i style="background:var(--s1)"></i>You</span>${b.length ? '<span><i style="background:var(--good)"></i>Expert</span>' : ""}</div>`; }
+function gauges(d) { const w = d.planted ? d.lossy / d.planted : 0; return [
+  ["Land at the end of year one", G.y1, 400, 250, true, G.y1, "Ideally 400 or more.", "What you start early has the longest time to grow without you."],
+  ["Bundles wasted or over-picked", w, .1, .3, false, d.planted ? pct(w) : "nothing planted", "Ideally 10% or less.", "Most planting fails because of when and where, not how much."],
+  ["Extra days finding your way", d.extra, 10, 22, false, d.extra, "Ideally 10 or fewer.", "Lean against the wind, and stop to look about when you're close."],
+  ["Kinds of wildlife", d.kin, 6, 4, true, `${d.kin} of 6`, "Ideally all six.", "They come by themselves once a place is ready, and then they do part of the work."]]; }
+function renderJournal() { const g = G, has_ = !!g; $("jNone").classList.toggle("hide", has_); $("jBody").classList.toggle("hide", !has_); if (!has_) return; const d = g.done, c = store.cur; $("jRev").classList.toggle("hide", !d);
+  if (d) { const sc = c.score, hi = Math.max(1200, sc), X = v => (100 * v / hi).toFixed(1); $("jRev").innerHTML = `<h2>Chapter one: two years in the Slow Country</h2><div class="score"><div class="gr">${grade(sc)}</div><div><div class="big">${sc}</div><div class="sub">${c.pbOld == null ? "Your first score on this seed" : sc > c.pbOld ? `Your best on this seed. It was ${c.pbOld}` : `Your best on this seed is ${c.pbOld}`}${c.coached ? ", with the coach" : ""}</div></div></div><div class="bench"><div class="ln"></div><div class="pt" style="left:${X(c.naiveS)}%;background:var(--mute)"></div><div class="lb" style="left:${X(c.naiveS)}%">plants blindly ${c.naiveS}</div><div class="pt" style="left:${X(1000)}%;background:var(--good)"></div><div class="lb" style="left:${X(1000)}%">expert</div><div class="pt" style="left:${X(sc)}%;background:var(--s1)"></div><div class="lb" style="left:clamp(14px,${X(sc)}%,calc(100% - 14px));top:22px">you</div></div><p class="sub">Your score is half how alive the land is at the end and half how alive it was on average along the way, compared with an expert on the same seed.</p>
+<h2>Gauges</h2>${gauges(d).map(([n, v, a, b, hi, show, dir, why]) => { const k = band(v, a, b, hi); return `<div class="gauge"><div class="st ${k}">${{ good: "Good", ok: "OK", poor: "Low" }[k] === "Low" && !hi ? "High" : { good: "Good", ok: "OK", poor: "Low" }[k]}</div><div class="gb"><b>${n}</b>: <span class="gv">${show}</span><div class="sub">${dir} ${why}</div></div></div>`; }).join("")}<h2 style="margin-top:14px">How alive the land was</h2><div id="jCh"></div><h2 style="margin-top:14px">What to carry out of here</h2>${lesson(g, d)}<div style="height:10px"></div><button type="button" class="big" id="jKeep">Keep walking</button><p class="sub">The country carries on for as long as you like. Nothing after this changes your score.</p>`; chart($("jCh"), g.hist.slice(0, CHAPTER), best(c.seed).hist.slice(0, CHAPTER)); $("jKeep").onclick = () => go("walk"); }
+  $("jKin").innerHTML = `<h2>Wildlife</h2>` + KIN.map(K => { const w = g.P.filter(p => p.seen && p.seen.kin.includes(K.k)), know = g.log.some(e => e.k === "kin" && e.n === K.k) || K.k === "jay" || K.k === "moth"; return `<div class="gauge"><div class="st ${w.length ? "good" : "na"}">${w.length ? "Here" : know ? "About" : "?"}</div><div class="gb"><b>${know ? KN[K.k][0] : "Not seen yet"}</b><div class="sub">${know ? KN[K.k][1] + (w.length ? ` Seen at ${w.map(low).join(", ")}.` : "") : HINT[K.k]}</div></div></div>`; }).join("");
+  $("jPl").innerHTML = `<h2>Places</h2><p class="sub" style="margin-top:0">As you last saw them.</p><div class="pgrid">${g.P.filter(p => p.seen).map(p => `<figure>${scene(p, { ...p.seen, fx: p.fixed }, p.seen.d, nm(p))}<figcaption><b>${nm(p)}</b><br>${p.i ? SW[STAGE(p.seen.h)] : "Home"}, ${s_(g.day - p.seen.d, "day")} ago</figcaption></figure>`).join("")}</div>`;
+  $("jLog").innerHTML = `<h2>The story so far</h2>` + g.log.slice().reverse().map(e => `<p class="lg"><span class="sub">${when(e.d)[0].toUpperCase() + when(e.d).slice(1)}</span><br>${logTell(e)}</p>`).join(""); }
+const HINT = { reed: "Something that used to live where the water stands deep.", mud: "Something that needs a river with plenty of willow.", burrow: "Something small that wants a grassy hill or a firm dune.", tall: "Something that needs more than one healthy place, close together." };
+function lesson(g, d) { const st = g.P[IX.stubble], L = []; if (d.H[IX.stubble] > .7) L.push("At the Stubble you mended a wall and let the wood plant itself."); if (!st.fixed) L.push("The Stubble was full of small trees being eaten. It needed a wall more than it needed planting."); if (d.H[IX.tangle] < .5) L.push("The Tangle rewards coming back. One clearing before the creeper seeds, then another, and grass to close the gaps."); if (g.P[IX.river].kin.mud) L.push("At Quickwater you planted willows, and the mudwrights did the rest of the engineering."); if (!g.P[IX.fen].fixed) L.push("Sallow Fen stayed dry because the ditch stayed open. No amount of planting fixes that."); return `<p>${L.slice(0, 3).join(" ")}</p><p>Ask what's holding a place back, and take that away first. Do it in the right season. Then trust it to grow while you're somewhere else, and come back to check.</p>`; }
+
+// ===== page =====
+const ADV = { off: ["Off", "Just you and the country."], nudge: ["Nudge", "Speaks up when a place is telling you something you might have missed."], coach: ["Coach", "Shows what an expert would do next, and why. Coached scores are kept separate."] };
+function advBtns(id, v) { $(id).innerHTML = `<div class="chips" role="group" aria-label="Advisor">${Object.keys(ADV).map(k => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${k === v}">${ADV[k][0]}</button>`).join("")}</div><p class="sub" style="margin:6px 0 0">${ADV[v][1]}</p>`; $(id).querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; if (id === "advPlay" && store.cur) { store.cur.adv = b.dataset.adv; if (b.dataset.adv === "coach" && !G.done) store.cur.coached = true; } save(); const y = window.scrollY; logAt = G ? Math.min(logAt, G.log.length) : 0; if (id === "advPlay") { const n = $("wNews").innerHTML; renderWalk(); $("wNews").innerHTML = n; } else advBtns(id, b.dataset.adv); window.scrollTo(0, y); }); }
+function hdr() { $("hdr").innerHTML = G ? `${SN[season(G.day)]}, day ${dayIn(G.day) + 1}<br>year ${Math.floor(G.day / YEAR) + 1}` : "a calm open world"; }
+let tab = "walk", newsKeep = "";
+function go(t) { if (tab === "walk" && t !== "walk") newsKeep = $("wNews").innerHTML; const from = tab; tab = t; document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("hide", x.dataset.tab !== t)); document.querySelectorAll("nav [data-go]").forEach(b => b.setAttribute("aria-current", b.dataset.go === t)); hdr(); if (t === "walk") { const f = G && logAt >= G.log.length; renderWalk(); if (f && from !== "walk") $("wNews").innerHTML = newsKeep; } if (t === "journal") { renderJournal(); if (G) logAt = G.log.length; } if (t === "about") renderAbout(); window.scrollTo({ top: 0 }); }
+function renderAbout() { $("hist").innerHTML = store.runs.length ? `<table><tr><th>Date</th><th>Seed</th><th>Score</th><th></th></tr>${store.runs.map(r => `<tr><td>${esc(r.d)}</td><td>${esc(r.seed)}</td><td>${r.sc} (${grade(r.sc)})</td><td>${r.co ? "coached" : ""}</td></tr>`).join("")}</table>` : '<p class="sub">Finished chapters are listed here.</p>'; $("newBox").classList.toggle("hide", !G); $("newC").classList.add("hide"); $("wipeC").classList.add("hide"); $("bSave").textContent = `${(JSON.stringify(store).length / 1024).toFixed(1)} KB`; }
+function theme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.dataset.theme = t; $("themeBtn").textContent = "Theme: " + t; }
+load(); if (store.cur) { try { G = build(store.cur); logAt = G.fresh; } catch (e) { store.cur = null; G = null; } }
+document.querySelectorAll("nav [data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+$("begin").onclick = () => { const n = Math.floor(+$("seed").value); start(Number.isFinite(n) && n > 0 ? n : todaySeed()); }; $("rnd").onclick = () => { $("seed").value = 1 + Math.floor(Math.random() * 999999); };
+$("newB").onclick = () => $("newC").classList.remove("hide"); $("newN").onclick = () => $("newC").classList.add("hide"); $("newY").onclick = () => { store.cur = null; G = null; save(); go("walk"); };
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); theme(); };
+$("wipeB").onclick = () => $("wipeC").classList.remove("hide"); $("wipeN").onclick = () => $("wipeC").classList.add("hide"); $("wipeY").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} store = { seed: todaySeed(), advisor: "nudge", cur: null, pb: {}, runs: [], theme: "auto" }; G = null; theme(); go("walk"); };
+$("bId").textContent = BUILD; $("bStamp").textContent = STAMP; $("badge").textContent = BUILD + " · " + STAMP; theme(); go("walk");
+</script>
+</body>
+</html>
