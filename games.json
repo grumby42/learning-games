@@ -8,6 +8,7 @@
    {"file": "paid-passage.html", "name": "Paid Passage", "about": "Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's."},
    {"file": "last-good-copy.html", "name": "Last Good Copy", "about": "Race three updates to release. Rivals can send you back, but only as far as your last good copy."},
    {"file": "years-on-call.html", "name": "Years on Call", "about": "Live a whole security career, three years at a time. Split your time between work, learning, people and health."},
+   {"file": "set-and-sprung.html", "name": "Set and Sprung", "about": "Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails."},
    {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
    {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},
    {"url": "https://grumby42.github.io/uptime/", "name": "Uptime", "about": "A security-analyst RPG in several editions. It has its own repo, so this link needs a connection."}]},

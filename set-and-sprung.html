@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Set and Sprung</title>
+<!-- BUILD: ARCD-20261227-1826Z | SHIPPED: 2026-12-27T18:26:22Z -->
+<meta name="build-id" content="ARCD-20261227-1826Z">
+<meta name="shipped-utc" content="2026-12-27T18:26:22Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#8a4b08;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f2b36b;--acc-ink:#2b1500;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f2b36b;--acc-ink:#2b1500;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.ssQ{margin-top:8px}[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Set and Sprung</h1><div class="meta" id="hdr">chain reaction</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Build the chain that shuts the door</h2>
+    <p class="sub" style="margin:0">Sensor to relay to gate: wire up a trap that beats the intruder to the door, even when a part fails. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Set and Sprung"</h2>
+    <p>Catching an intruder is rarely one clever thing. It's a chain: something notices, something passes it on, something acts. This game is about building chains that are fast enough and that still work when a part doesn't.</p>
+    <p class="sub">Contraptions where one thing sets off the next are an old source of fun, in games and out of them. These rooms, parts, rules and words are new.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Chains multiply</summary>
+      <p>If every part of a chain has to work, and they fail independently, you multiply their chances. Five parts that each work 90% of the time make a chain that works about 59% of the time. Engineers call this Lusser's law, after Robert Lusser.</p></details>
+    <details><summary>Spares multiply the other way</summary>
+      <p>If either of two parts will do, you multiply the chances of failure instead. Two gates that each fail 10% of the time both fail only 1% of the time, as long as the same problem can't knock out both.</p></details>
+    <details><summary>The intruder has a chain too</summary>
+      <p>In 2011 three Lockheed Martin researchers described an intrusion as seven steps, from scouting the target to acting on its goal. The attacker needs every one. In their words, "just one mitigation disrupts the chain and the adversary."</p></details>
+    <details><summary>Chain reactions you don't want</summary>
+      <p>Google's reliability engineers define a cascading failure as "a failure that grows over time as a result of positive feedback." One overloaded server fails, its work lands on the others, and then they fail. A trap that shuts doors by itself can start one too, which is why false alarms cost you here.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Hutchins, Cloppert and Amin (2011) Intelligence-driven computer network defense informed by analysis of adversary campaigns and intrusion kill chains. Lockheed Martin.</li>
+      <li>Google, <i>Site Reliability Engineering</i>, chapter 22: Addressing Cascading Failures.</li>
+      <li>Wikipedia, Lusser's law.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Parts fail independently each night and are working again the next. A sensor in the room where the intruder is goes off at once; the signal takes a tick to reach each next part, and a gate shuts one tick after the signal arrives. Distances are counted across plus down. The chances shown come from playing the same 240 sample nights for every plan, so they can be off by a few points. A night is worth 70 points times your chance of a catch, plus 30 if you actually caught them. A false alarm that shuts a gate costs up to 40 points in the first mission and 90 in the others, mostly according to its chance. In the first mission a sensor has a 3% chance of going off for nothing. Taking a part out gives back half its price, rounded down. The numbers are invented. The expert adds whichever part or small chain does the most for its price tonight, without planning further ahead, so you can beat it. If the expert does badly on a seed, scores are measured against a minimum of 200 points.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the trap line =====================
+// 24 rooms, 6 across and 4 down. An intruder walks one of three known routes, a room a tick. You wire sensors, relays and gates to shut a door in front of them.
+const SS = { w: 6, h: 4, nights: 8, start: 12, pay: 4, sell: 0.5, N: 240 };
+const PART = { s: { n: "Sensor", c: 2, p: 0.8, reach: 1 }, r: { n: "Relay", c: 1, p: 0.9, reach: 3 }, g: { n: "Gate", c: 3, p: 0.9, reach: 0 } };
+const FALSE = [0.03, 0.12, 0.12];   // chance a night that each sensor goes off for nothing
+const SR = SS.w * SS.h, sx = i => i % SS.w, sy = i => Math.floor(i / SS.w), hop = (a, b) => Math.abs(sx(a) - sx(b)) + Math.abs(sy(a) - sy(b));
+function ssRoutes(r) {   // three different walks from the left wall to the vault on the right
+  const L = []; let guard = 0;
+  while (L.length < 3 && guard++ < 200) { let y = [0, 3, 1 + Math.floor(r() * 2)][L.length], x = 0; const P = [y * SS.w]; while (x < SS.w - 1) { const turn = r() < 0.42 && P.length < 9, d = r() < 0.5 ? -1 : 1, z = (y + d) * SS.w + x; if (turn && y + d >= 0 && y + d < SS.h && !P.includes(z)) { y += d; P.push(z); } else { x++; P.push(y * SS.w + x); } } if (P.length >= 7 && !L.some(q => q.filter(c => P.includes(c)).length > 4)) L.push(P); else if (guard > 150) L.push(P); }
+  return L;
+}
+// luck for a night is a fixed table of numbers per room, so every plan is judged on the same nights
+const LUCK = (() => { const r = rng(90210), T = []; for (let k = 0; k < SS.N; k++) T.push(Array.from({ length: SR }, () => [r(), r(), r()])); return T; })();
+function ssNew(seed, lvl) { const g = { seed, lvl, r: rng(seed * 83 + lvl * 167 + 53), t: 0, over: false, out: null, b: {}, cash: SS.start, w: [0.5, 0.3, 0.2], hist: [], log: [], pts: 0, spent: 0 }; g.R = ssRoutes(g.r); const k = Math.floor(g.r() * 3); g.w = [0, 1, 2].map(i => [0.5, 0.3, 0.2][(i + k) % 3]); return g; }
+// run the wiring: which gates shut, and when. trig(i) gives the tick a sensor goes off, or -1. L is one night's luck
+function wire1(b, ids, trig, L, rec) {
+  const at = {}, Q = []; for (const i of ids) if (b[i] === "s") { const t = trig(i); if (t >= 0 && L[i][0] < PART.s.p) { at[i] = t; Q.push([t, i]); if (rec) rec.push({ i, t, from: -1 }); } }
+  while (Q.length) { let m = 0; for (let k = 1; k < Q.length; k++) if (Q[k][0] < Q[m][0]) m = k; const [t, i] = Q.splice(m, 1)[0], reach = PART[b[i]].reach; if (!reach) continue;
+    for (const j of ids) { if (b[j] === "s" || at[j] != null || hop(i, j) > reach || i === j) continue; if (L[j][0] >= PART[b[j]].p) { at[j] = -1; if (rec) rec.push({ i: j, t: t + 1, from: i, dud: true }); continue; } at[j] = t + 1; if (rec) rec.push({ i: j, t: t + 1, from: i }); Q.push([t + 1, j]); } }
+  return at;
+}
+function walk(b, ids, R, L, rec) { const at = wire1(b, ids, i => R.indexOf(i), L, rec); for (let k = 0; k < R.length; k++) { const i = R[k]; if (b[i] === "g" && at[i] >= 0 && at[i] + 1 <= k) return k; } return -1; }   // a gate takes one more tick to shut
+const falseShut = (b, ids, L, q) => { const at = wire1(b, ids, i => L[i][1] < q ? 0 : -1, L); return ids.some(i => b[i] === "g" && at[i] >= 0); };
+function chance(g, b) { const ids = Object.keys(b).map(Number), n = SS.N; if (!ids.some(i => b[i] === "g") || !ids.some(i => b[i] === "s")) return { c: [0, 0, 0], all: 0, f: 0 }; const c = g.R.map(R => { let h = 0; for (let k = 0; k < n; k++) if (walk(b, ids, R, LUCK[k]) >= 0) h++; return h / n; }); let f = 0; for (let k = 0; k < n; k++) if (falseShut(b, ids, LUCK[k], FALSE[g.lvl])) f++; return { c, all: c.reduce((s, x, i) => s + x * g.w[i], 0), f: f / n }; }
+// tonight's points: mostly for the chance you built, partly for what happened, less false alarms
+const FCOST = [40, 90, 90], nightPts = (q, hit, fa, lvl) => 70 * q.all + 30 * hit - FCOST[lvl] * (0.8 * q.f + 0.2 * fa);
+// actions: ["p",part,room] place, ["d",room] take a part back for half its price, ["n"] run the night
+function ssStep(g, a) {
+  if (g.over) return;
+  if (a[0] === "p" && PART[a[1]] && Number.isInteger(a[2]) && a[2] >= 0 && a[2] < SR && !g.b[a[2]] && g.cash >= PART[a[1]].c) { g.b[a[2]] = a[1]; g.cash -= PART[a[1]].c; g.spent += PART[a[1]].c; return; }
+  if (a[0] === "d" && g.b[a[1]]) { g.cash += Math.floor(PART[g.b[a[1]]].c * SS.sell); delete g.b[a[1]]; return; }
+  if (a[0] !== "n") return;
+  const q = chance(g, g.b), ids = Object.keys(g.b).map(Number), L = Array.from({ length: SR }, () => [g.r(), g.r(), g.r()]), x = g.r(), k = x < g.w[0] ? 0 : x < g.w[0] + g.w[1] ? 1 : 2, rec = [], at = walk(g.b, ids, g.R[k], L, rec), hit = at >= 0 ? 1 : 0, fa = falseShut(g.b, ids, L, FALSE[g.lvl]) ? 1 : 0, p = nightPts(q, hit, fa, g.lvl);
+  g.pts += p; g.log.push({ t: g.t + 1, k, at, hit, fa, q, p, rec, b: { ...g.b }, w: g.w.slice() }); g.hist.push({ c: 100 * q.all, f: 100 * q.f, hit });
+  if (g.lvl === 1) { if (hit) { g.w = g.w.map((v, i) => i === k ? v * 0.6 : v); } } if (g.lvl === 2) { const e = q.c.map(c => Math.exp(-1.6 * c)), s = e.reduce((u, v) => u + v, 0); g.w = g.w.map((v, i) => 0.35 * v + 0.65 * e[i] / s); }
+  const s = g.w.reduce((u, v) => u + v, 0); g.w = g.w.map(v => v / s); g.cash += SS.pay; g.t++; if (g.t >= SS.nights) { g.over = true; g.out = "done"; }
+}
+const ssPoints = g => Math.max(0, Math.round(g.pts));
+// The expert tries whole small chains (sensor, relays, gate) and single additions, and builds whichever adds the most tonight for its price.
+let ssMemo = new Map();
+function ssPick(g) {
+  const key = g.seed + "/" + g.lvl + "/" + g.t + "/" + g.cash + "/" + JSON.stringify(g.b) + g.w.map(x => x.toFixed(3)); if (ssMemo.has(key)) return ssMemo.get(key);
+  const val = b => { const q = quick(g, b); return 100 * q.all - FCOST[g.lvl] * q.f; }, base = val(g.b), C = []; const free = i => !g.b[i];
+  const add = L => { const seen = new Set(); let c = 0; for (const [p, i] of L) { if (!free(i) || seen.has(i)) return; seen.add(i); c += PART[p].c; } if (c <= g.cash) C.push([L, c]); };
+  const on = [...new Set(g.R.flat())];
+  for (let i = 0; i < SR; i++) { add([["r", i]]); if (on.includes(i)) { add([["s", i]]); add([["g", i]]); } }
+  g.R.forEach(R => { for (let k = 0; k < Math.min(4, R.length - 3); k++) for (let j = 0; j < SR; j++) { if (hop(R[k], j) !== 1) continue; for (let m = k + 3; m < R.length; m++) if (hop(j, R[m]) <= 3 && j !== R[m]) add([["s", R[k]], ["r", j], ["g", R[m]]]); } });
+  let best = null, bv = 0.6; for (const [L, c] of C) { const b = { ...g.b }; for (const [p, i] of L) b[i] = p; const v = (val(b) - base) / Math.pow(c, 0.7); if (v > bv) { bv = v; best = L; } }
+  const a = best ? ["p", best[0][0], best[0][1]] : ["n"]; if (best) { let h = { ...g.b }, cash = g.cash; best.forEach(([p, i], n) => { const nx = best[n + 1]; ssMemo.set(g.seed + "/" + g.lvl + "/" + g.t + "/" + cash + "/" + JSON.stringify(h) + g.w.map(x => x.toFixed(3)), ["p", p, i]); h = { ...h, [i]: p }; cash -= PART[p].c; }); } ssMemo.set(key, a); if (ssMemo.size > 3000) ssMemo.clear(); return a;
+}
+function quick(g, b) { const ids = Object.keys(b).map(Number), n = 50; let f = 0; const all = g.R.reduce((s, R, i) => { let h = 0; for (let k = 0; k < n; k++) if (walk(b, ids, R, LUCK[k * 4]) >= 0) h++; return s + g.w[i] * h / n; }, 0); for (let k = 0; k < n; k++) if (falseShut(b, ids, LUCK[k * 4], FALSE[g.lvl])) f++; return { all, f: f / n }; }
+// The naive player builds one chain on the likeliest route and then only adds more sensors to it.
+const ssNaive = g => { const R = g.R[g.w.indexOf(Math.max(...g.w))], n = Object.keys(g.b).length; if (n === 0) { g.nv = null; } const has = p => Object.values(g.b).includes(p); if (!has("s")) return ["p", "s", R[0]]; const s0 = +Object.keys(g.b).find(i => g.b[i] === "s"); if (!has("r")) { const j = [...Array(SR).keys()].find(j => hop(s0, j) === 1 && !g.b[j]); if (j != null && g.cash >= 1) return ["p", "r", j]; } if (!has("g") && g.cash >= 3) { const r0 = +Object.keys(g.b).find(i => g.b[i] === "r"), Q = g.R.find(q => q.includes(s0)), m = Q.find((c, k) => k >= 3 && hop(c, r0) <= 3 && !g.b[c]); if (m != null) return ["p", "g", m]; } if (g.cash >= 2) { const c = g.R.flat().find(c => !g.b[c]); if (c != null && has("g")) return ["p", "s", c]; } return ["n"]; };
+const ssBots = { expert: ssPick, naive: ssNaive };
+const SM = i => ({ make: s => ssNew(s, i), step: ssStep, points: ssPoints, bots: ssBots, floor: 200 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { s0: SM(0), s1: SM(1), s2: SM(2) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1826Z", STAMP = "2026-12-27T18:26:22Z", KEY = "setandsprung.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const RN = i => "ABCDEF"[sx(i)] + (sy(i) + 1), RCOL = ["var(--s1)", "var(--s2)", "var(--s4)"], RD = ["", "7 5", "2 5"], RNM = ["Solid", "Dashed", "Dotted"];
+const SRULE2 = "An intruder comes through 24 rooms every night, one room a tick, along one of three known routes. Build a chain that shuts a gate in front of them. A sensor goes off when they enter its room and reaches rooms right next to it. A relay passes the signal on up to three rooms away. Each hop takes a tick, and a gate needs one more tick to shut. Any part can fail: a sensor works 80% of the time, a relay or gate 90%. You start with $12 and get $4 a night, for eight nights. Most of your score is the chance you built, not how the night turned out. ";
+const M = {
+  s0: { icon: "🪤", name: "One thing sets off another", tag: "Three routes, eight nights, and parts that fail.", unit: "night", brief: SRULE2 },
+  s1: { icon: "🔔", name: "Crying wolf", tag: "Sensors go off for nothing, and every false alarm costs you.", unit: "night", brief: SRULE2 + "Each sensor also has a 12% chance of going off for nothing each night. If that shuts a gate, the business stops and you lose points. An intruder who gets caught uses that route less." },
+  s2: { icon: "👑", name: "The one who studies you", tag: "The boss. Every night it looks for your weakest route.", unit: "night", brief: SRULE2 + "Each sensor also has a 12% chance of going off for nothing. This intruder watches what you build and moves toward whichever route is least protected." }
+};
+const ORDER = ["s0", "s1", "s2"];
+let sel = null;
+function ssMap(g, b, o) {   // o: live, e (a past night to show)
+  const Z = 60, X = i => 12 + sx(i) * Z + Z / 2, Y = i => 8 + sy(i) * Z + Z / 2, e = o.e, T = {}; if (e) for (const x of e.rec) T[x.i] = x;
+  let s = `<svg viewBox="0 0 384 256" role="group" aria-label="The rooms" style="display:block;width:100%;max-width:520px;margin:0 auto;touch-action:manipulation">`;
+  for (let i = 0; i < SR; i++) { const p = b[i]; s += `<g ${o.live ? `data-n="${i}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="Room ${RN(i)}, ${p ? PART[p].n : "empty"}"><rect x="${X(i) - 28}" y="${Y(i) - 28}" width="56" height="56" rx="6" fill="var(--chip)" stroke="${o.live && sel && sel.i === i ? "var(--ink)" : "var(--line)"}" stroke-width="${o.live && sel && sel.i === i ? 3 : 1}"/><text x="${X(i) - 24}" y="${Y(i) - 16}" font-size="10.5" fill="var(--ink2)">${RN(i)}</text></g>`; }
+  const only = e ? [e.k] : [0, 1, 2]; for (const k of only) { const R = g.R[k], off = (k - 1) * 7, pt = R.map(i => `${X(i) + off} ${Y(i) + off}`); s += `<path d="M${2} ${Y(R[0]) + off}L${pt.join("L")}L382 ${Y(R[R.length - 1]) + off}" fill="none" stroke="${RCOL[k]}" stroke-width="${e ? 5 : 3.5}" stroke-dasharray="${RD[k]}" stroke-linejoin="round" stroke-linecap="round" opacity=".8" pointer-events="none"/>`; }
+  if (e) for (const x of e.rec) if (x.from >= 0) s += `<line x1="${X(x.from)}" y1="${Y(x.from)}" x2="${X(x.i)}" y2="${Y(x.i)}" stroke="${x.dud ? "var(--bad)" : "var(--ink)"}" stroke-width="2" ${x.dud ? 'stroke-dasharray="3 3"' : ""} pointer-events="none"/>`;
+  for (const i of Object.keys(b).map(Number)) { const p = b[i], x = X(i), y = Y(i), t = T[i], f = "var(--acc)", dim = e && !(t && !t.dud) ? ' opacity=".45"' : ""; s += `<g pointer-events="none"${dim}>${p === "s" ? `<circle cx="${x}" cy="${y}" r="13" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>` : p === "r" ? `<path d="M${x} ${y - 15}L${x + 15} ${y}L${x} ${y + 15}L${x - 15} ${y}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>` : `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" rx="2" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>`}<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--acc-ink)">${p.toUpperCase()}</text></g>${e && t ? `<text x="${x + 24}" y="${y + 25}" text-anchor="end" font-size="11" font-weight="700" fill="${t.dud ? "var(--bad)" : "var(--ink)"}" stroke="var(--chip)" stroke-width="3" paint-order="stroke" pointer-events="none">${t.dud ? "failed" : "tick " + (p === "g" ? t.t + 1 : t.t)}</text>` : ""}`; }
+  if (e && e.hit) { const i = g.R[e.k][e.at]; s += `<rect x="${X(i) - 28}" y="${Y(i) - 28}" width="56" height="56" rx="6" fill="none" stroke="var(--good)" stroke-width="4" pointer-events="none"/>`; }
+  return s + "</svg>";
+}
+const ssTell = (g, e) => { const R = g.R[e.k], d = e.rec.filter(x => x.dud).length, gs = e.rec.filter(x => e.b[x.i] === "g" && !x.dud); return `<b>Night ${e.t}: ${e.hit ? `caught at ${RN(R[e.at])}.` : "they got through."}</b> They took the ${RNM[e.k].toLowerCase()} route, where your chance was ${pct(e.q.c[e.k])}.${e.hit ? "" : !e.rec.length ? (R.some(i => e.b[i] === "s") ? " No sensor on it went off." : " There was no sensor on it.") : gs.length ? " A gate shut, but too late or in the wrong place." : d ? ` ${d === 1 ? "A part" : d + " parts"} failed along the chain.` : " The signal never reached a gate."}${e.fa ? " <b>There was also a false alarm that shut a gate.</b>" : ""} ${e.p < 0 ? "−" : "+"}${Math.abs(Math.round(e.p))} points.`; };
+const ssWhy = (g, a) => a[0] === "n" ? "Nothing you can afford tonight adds enough." : a[1] === "s" ? "A chain can't start until something notices the intruder." : a[1] === "r" ? "Relays move faster than the intruder walks, and a second one covers for the first when it fails." : "It's far enough along the route for the signal to get there first.";
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = ssPick(g); return `The expert would ${a[0] === "n" ? "<b>run the night</b>" : `put a <b>${PART[a[1]].n.toLowerCase()}</b> in <b>${RN(a[2])}</b>`}. ${ssWhy(g, a)}`; }]));
+const nudgeS = g => { const B = Object.values(g.b), n = p => B.filter(x => x === p).length; if (!B.length) return null; const q = chance(g, g.b), w = g.w.indexOf(Math.max(...g.w)); if (g.lvl && q.f > 0.3) return `Your chance of a false alarm is ${pct(q.f)}. Each extra sensor adds to it.`; if (n("s") && n("g") && q.all < 0.02) return "Your chain never shuts a gate in time. Move the gate further along the route, or get a relay closer to the sensor."; if (q.c[w] < 0.3 && g.t > 0) return `The ${RNM[w].toLowerCase()} route is the likeliest, and you'd catch them there ${pct(q.c[w])} of the time.`; if (n("g") === 1 && g.t > 1) return "Everything depends on one gate, and one gate fails 10% of the time."; return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeS]));
+const playSs = () => {
+  const g = G, e = g.log[g.log.length - 1]; if (!sel || sel.t !== g.t) sel = { t: g.t, p: "s", i: null }; const q = chance(g, g.b);
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.t, SS.nights, `Night ${g.t + 1} of ${SS.nights}`, `$${g.cash} to spend`);
+  const see = e && sel.see; $("pState").innerHTML = (e ? note(ssTell(g, e) + ` <button type="button" class="chip" id="ssSee" style="margin-top:6px">${see ? "Back to tonight" : "Show last night on the map"}</button>`, e.hit ? "" : "warn") : "") + ssMap(g, see ? e.b : g.b, see ? { e } : { live: true }) +
+    `<table class="ssQ"><tr><th>Route</th><th>They'll take it</th><th>You'd catch them</th></tr>${[0, 1, 2].map(k => `<tr><td><svg width="30" height="8" aria-hidden="true"><line x1="2" y1="4" x2="28" y2="4" stroke="${RCOL[k]}" stroke-width="4" stroke-dasharray="${RD[k]}" stroke-linecap="round"/></svg> ${RNM[k]}</td><td>${pct(g.w[k])}</td><td>${pct(q.c[k])}</td></tr>`).join("")}<tr><td><b>Tonight</b></td><td></td><td><b>${pct(q.all)}</b></td></tr></table><p class="sub" style="margin:4px 0 0">Chance of a false alarm shutting a gate: ${pct(q.f)}.</p>`;
+  if ($("ssSee")) $("ssSee").onclick = () => { sel.see = !sel.see; playSs(); };
+  const i = sel.i; $("pCtl").innerHTML = see ? "" : (i != null && g.b[i] ? `<div class="note"><p style="margin:0 0 8px">${PART[g.b[i]].n} in ${RN(i)}. Take it out and get $${Math.floor(PART[g.b[i]].c * SS.sell)} back?</p><div class="row"><button class="ghost" id="ssD">Take it out</button><button class="ghost" id="ssK">Keep it</button></div></div>` : "") +
+    `<p style="margin:0 0 6px;font-weight:600;font-size:15px">Pick a part, then tap a room.</p><div class="chips">${Object.keys(PART).map(p => `<button type="button" class="chip" data-p="${p}" aria-pressed="${sel.p === p}">${PART[p].n} $${PART[p].c}</button>`).join("")}</div><p class="sub" style="margin:6px 0 0" aria-live="polite">${sel.m || { s: "Works 80% of the time. Its signal reaches rooms right next to it.", r: "Works 90% of the time. Its signal reaches up to three rooms away, counted across and down.", g: "Works 90% of the time, and takes one extra tick to shut. It only catches someone who hasn't passed it yet." }[sel.p]}</p>`;
+  if ($("ssD")) { $("ssD").onclick = () => { sel.i = null; act(["d", i]); }; $("ssK").onclick = () => { sel.i = null; playSs(); }; }
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { sel.p = b.dataset.p; sel.m = null; playSs(); });
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const j = +b.dataset.n; sel.m = null; if (g.b[j]) { sel.i = sel.i === j ? null : j; playSs(); return; } sel.i = null; if (g.cash < PART[sel.p].c) { sel.m = `A ${PART[sel.p].n.toLowerCase()} costs $${PART[sel.p].c}, and you have $${g.cash}.`; playSs(); return; } act(["p", sel.p, j]); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  $("pGo").textContent = "Run the night"; $("pGo").onclick = () => act(["n"]);
+  $("pChartH").textContent = "Your chance of catching them"; chart($("pChart"), g.hist.length > 1 ? [{ name: "Catch them", vals: g.hist.map(h => h.c), color: "var(--s1)" }, { name: "False alarm", vals: g.hist.map(h => h.f), color: "var(--s2)" }] : [], { xlabel: "night" });
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playSs]));
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "chain reaction"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, SS.nights) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "n") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { s0: "more sensors", s1: "more sensors", s2: "more sensors" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugeS = g => { const H = g.hist, B = Object.values(g.b), l = g.log[g.log.length - 1], wk = 100 * Math.min(...l.q.c); return [
+  { name: "Average chance of a catch", v: mean(H.map(h => h.c)), good: 70, ok: 45, hi: true, show: mean(H.map(h => h.c)).toFixed(0) + "%", dir: "Ideally 70% or more.", why: "This is what you controlled. The rest was luck." },
+  { name: "Your weakest route on the last night", v: wk, good: 60, ok: 30, hi: true, show: wk.toFixed(0) + "%", dir: "Ideally 60% or more.", why: "Someone who studies you will find it." },
+  { name: "Average chance of a false alarm", v: mean(H.map(h => h.f)), good: g.lvl ? 28 : 10, ok: g.lvl ? 40 : 20, hi: false, show: mean(H.map(h => h.f)).toFixed(0) + "%", dir: `Ideally ${g.lvl ? 28 : 10}% or less.`, why: "More sensors catch more, and also cry wolf more." },
+  { name: "Gates standing at the end", v: B.filter(x => x === "g").length, good: 3, ok: 2, hi: true, show: B.filter(x => x === "g").length, dir: "Ideally 3 or more.", why: "A second gate covers for the first when it fails." }]; };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeS]));
+const revealS = g => { const h = g.log.filter(e => e.hit).length, x = g.log.reduce((s, e) => s + e.q.c[e.k], 0), l = g.log[g.log.length - 1]; $("dRevealH").textContent = "Your last trap, and your luck"; $("dReveal").innerHTML = `<p style="margin-top:0">You caught them on <b>${h} of ${SS.nights}</b> nights. On the routes they took, your traps should have caught them about ${x.toFixed(1)} times. ${Math.abs(h - x) < 0.8 ? "Luck played little part." : h > x ? "Luck was on your side." : "Luck ran against you."}</p>${ssMap(g, l.b, {})}<div id="dSs" class="chart"></div><details><summary>Every night</summary><ul>${g.log.map(e => `<li>${ssTell(g, e)}</li>`).join("")}</ul></details>`; chart($("dSs"), [{ name: "Catch them", vals: g.hist.map(q => q.c), color: "var(--s1)" }, { name: "False alarm", vals: g.hist.map(q => q.f), color: "var(--s2)" }], { xlabel: "night" }); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealS]));
+const LESSON = { s0: g => `<p>A single chain of sensor, relay and gate works only when all three do: 80% of 90% of 90%, or about 65%. Better parts would help a little. A second way through helps a lot, because now both have to fail. The expert builds one chain that's fast enough, then adds the part whose failure would hurt most.</p><p><b>Carry this out:</b> write down every step between "something happens" and "someone acts on it", and guess how often each works. Multiply them. The answer is usually lower than people expect.</p>`,
+  s1: g => `<p>Every sensor you add catches a bit more and cries wolf a bit more. Past a point the second effect wins. The expert uses only a few sensors, in rooms that several routes share where it can, and spends the rest on relays and gates.</p><p><b>Carry this out:</b> before adding an alert, ask what it will cost each time it's wrong, and how often that will be. An alert nobody trusts isn't protection.</p>`,
+  s2: g => `<p>Against someone who studies you, a superb trap on one route is just a sign pointing at the others. The expert spreads its chances, so the weakest route is never very weak.</p><p><b>Carry this out:</b> don't ask how strong your best defense is. Ask where you'd go if you'd seen all of them.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
