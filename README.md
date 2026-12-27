@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T23:03:56Z
+Generated (UTC): 2026-12-27T23:05:40Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
