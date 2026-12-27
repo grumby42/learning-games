@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T18:30:29Z
+Generated (UTC): 2026-12-27T18:40:00Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -33,8 +33,8 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 | [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261027-0711Z |
 | [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261023-1747Z |
 | [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261023-1808Z |
-| [Red Queen](red-queen.html) | Breeding, superbugs, conservation and behavior, where human choices meet evolution. | ARCD-20261227-1807Z |
-| [Keystone](keystone.html) | Fisheries, kelp, invasions and food webs. | ARCD-20261227-1807Z |
+| [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261227-1839Z |
+| [Keystone](keystone.html) | Fisheries, kelp, invasions, returning wolves and food webs. | ARCD-20261227-1839Z |
 | [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261027-1729Z |
 | [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261027-1729Z |
 | [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261027-1729Z |

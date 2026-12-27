@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121315">
 <title>Keystone</title>
-<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
-<meta name="build-id" content="ARCD-20261227-1807Z">
-<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
+<!-- BUILD: ARCD-20261227-1839Z | SHIPPED: 2026-12-27T18:39:41Z -->
+<meta name="build-id" content="ARCD-20261227-1839Z">
+<meta name="shipped-utc" content="2026-12-27T18:39:41Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -121,7 +121,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <!-- ============ MISSIONS ============ -->
 <section data-tab="home">
   <div class="card">
-    <h2>Four ecosystems, four lessons</h2>
+    <h2>Five missions, five lessons</h2>
     <p class="sub" style="margin:0">Each mission is short, scored, and replayable. Your score is your result divided by an expert benchmark playing the same seed: <b>1000 means you matched the expert</b>, and more than 1000 means you beat it. The debrief shows where you landed and which habits to fix.</p>
   </div>
   <div class="card" id="missionList"></div>
@@ -207,7 +207,13 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>The standard invasion-management curve: prevention is cheapest, eradication of a small population is next, and once a population is established you can only pay for control forever. The trick is spending on <b>surveillance</b> before there's any visible problem, which always feels like waste right up until it isn't. Security teams call it threat hunting; the arithmetic is identical.</p></details>
   </div>
   <div class="card">
-    <h2>Mission 4: Food web puzzle</h2>
+    <h2>Mission 4: The wolves return</h2>
+    <p>Yellowstone's last wolf pack was killed in 1926. In 1995 and 1996, 31 gray wolves from western Canada were released there (<a href="https://www.nps.gov/yell/learn/nature/wolf-restoration.htm">National Park Service</a>). The northern elk herd went from 19,045 counted in January 1994 to 3,915 in 2013. Wolves contributed, and so did bears, which came to take a much larger share of calves, and a late-season hunt that removed 940 to 2,465 elk a year from 1995 to 2002. How much each one mattered is still unresolved (<a href="https://www.nps.gov/yell/learn/ys-24-1-the-challenge-of-understanding-northern-yellowstone-elk-dynamics-after-wolf-reintroduction.htm">Yellowstone Science</a>).</p>
+    <p><b>The famous story, and the catch.</b> You may have heard that wolves fixed Yellowstone's rivers. A 20-year experiment tells a more careful story. Willows grew more than three times taller where researchers both fenced out browsing animals and built simulated beaver dams than on ordinary ground. Fewer elk alone wasn't a quick fix, because the streams had changed while the predators were gone (<a href="https://www.eurekalert.org/news-releases/1033613">Colorado State University, 2024</a>). Scientists still debate how large the wolf effect is.</p>
+    <p><b>The people part.</b> The group Defenders of Wildlife paid ranchers more than $1.4 million for livestock lost to wolves over 23 years, partly to build tolerance for wolves (<a href="https://defenders.org/newsroom/defenders-shifts-focus-wolf-coexistence-partnerships">Defenders, 2010</a>).</p>
+  </div>
+  <div class="card">
+    <h2>Mission 5: Food web puzzle</h2>
     <p>This is a practice puzzle with the same shape as the ecosystem module in game-based hiring assessments like McKinsey's Solve: pick species that can live at a site, then build a food chain where everyone eats and nothing is eaten to zero. The feeding rules follow how preparation guides describe that assessment (biggest calorie provider eats first, always from the richest item on its menu, and ties split the meal). Species and numbers are this game's own, not the real test's, and the real test may differ.</p>
     <p>The skills are real either way: filter by hard constraints first, then reason about order of operations, then check margins. The scorer counts how many test runs you needed, because process matters as much as the answer.</p>
   </div>
@@ -242,7 +248,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   </div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">These are teaching models, simplified on purpose. Fishery: discrete logistic growth (r 0.5, K 1000) with an Allee effect below 150, lognormal year-to-year noise, a 3-year cold spell at a random year between 10 and 23, a survey that's off by about ±22%, and a catch cost per fish of 0.3·K/stock against a price of 1. Kelp: kelp, urchin and otter equations with saturating predation, an urchin refuge, and otters that also eat other forest prey; 4 sub-steps a year. Invasion: logistic snake growth (r 0.55) from 8 snakes, detection that improves with surveillance spend and snake density, trapping limited to 120 snakes per budget unit, and bird losses proportional to snake density and each species' vulnerability. Expert benchmarks are simple rules found by searching over strategies; a sharp player can beat them.</p>
+    <p class="sub" style="margin-top:0">These are teaching models, simplified on purpose. Fishery: discrete logistic growth (r 0.5, K 1000) with an Allee effect below 150, lognormal year-to-year noise, a 3-year cold spell at a random year between 10 and 23, a survey that's off by about ±22%, and a catch cost per fish of 0.3·K/stock against a price of 1. Kelp: kelp, urchin and otter equations with saturating predation, an urchin refuge, and otters that also eat other forest prey; 4 sub-steps a year. Invasion: logistic snake growth (r 0.55) from 8 snakes, detection that improves with surveillance spend and snake density, trapping limited to 120 snakes per budget unit, and bird losses proportional to snake density and each species' vulnerability. The wolves return: an invented valley, not Yellowstone. Elk, wolves, willows, water table and acceptance are index numbers with invented rates, moving one year at a time, and the size of the wolf effect is a choice made for the game, not a measurement. Expert benchmarks are simple rules found by searching over strategies; a sharp player can beat them.</p>
   </div>
 </section>
 
@@ -383,7 +389,7 @@ const INV_BOTS = {
   expert: g => g.eradicated ? [1, 0, 0] : g.detected ? [2, 8, g.s > 2000 ? 3 : 0] : [3, 0, 0]
 };
 
-// ===== Mission 4: food web puzzle (inspired by game-based hiring assessments) =====
+// ===== Mission 5: food web puzzle (inspired by game-based hiring assessments) =====
 const SPECIES = [
   // name, kind, provides, needs, eats, depth[min,max] m, temp[min,max] C
   ["Giant kelp", "plant", 4200, 0, [], [0, 30], [5, 20]],
@@ -462,6 +468,29 @@ function puzzleNew(seed) {
   return null;
 }
 
+// ===== Mission 4: the wolves =====
+// Bring back a predator. Wolves cut elk, fewer elk let willows grow, but only where the water table is high, and wolves only last if people let them.
+const WOLF = { years: 25, budget: 10, stock: 30, dam: 3, w0: 34 };
+function wolfNew(seed) { const r = rng(seed * 29 + 7), env = []; for (let t = 0; t <= WOLF.years; t++) env.push([gauss(r), gauss(r), gauss(r)]); return { kind: "wolf", seed, t: 0, env, W: 0, E: 100, L: 8, T: 42 + 8 * r(), D: 12, left: WOLF.stock, hist: [], pts: 0, spent: 0, over: false }; }
+// action: [wolves released 0..8, community fund 0..10, elk permits 0..3, dams built 0..3]
+function wolfStep(g, rel, fund, hunt, dams) {
+  rel = clamp(rel | 0, 0, Math.min(8, g.left)); fund = clamp(fund | 0, 0, 10); hunt = clamp(hunt | 0, 0, 3); dams = clamp(dams | 0, 0, 3); while (rel + fund + dams * WOLF.dam > WOLF.budget) { if (fund > 0) fund--; else if (dams > 0) dams--; else rel--; }
+  const [e1, e2, e3] = g.env[g.t], W0 = g.W, E0 = g.E, L0 = g.L, T0 = g.T, D0 = g.D; g.left -= rel; let W = g.W + rel;
+  const kill = W * 0.30 * g.E / (g.E + 35), poach = W * 0.5 * Math.pow(1 - g.T / 100, 2);
+  const E = clamp(g.E + 0.3 * g.E * (1 - g.E / 110) * (1 + 0.25 * e1) - kill - g.E * 0.05 * hunt, 3, 130);
+  W = Math.max(0, W + 0.36 * W * (1 - W / (g.E * 0.75 + 4)) + W * 0.06 * e2 - poach); if (W < 1.5) W = 0;
+  const cap = 18 + 0.8 * g.D, L = clamp(g.L + 0.34 * g.L * (1 - g.L / cap) - 0.0029 * g.E * g.L + 0.4, 2, 100), beaver = g.L > 38 ? 3 : 0;
+  const D = clamp(g.D * 0.95 + dams * 6 + beaver, 5, 100), T = clamp(g.T + 0.07 * (45 - g.T) + fund * 1.7 - g.W * 0.16 + hunt * 0.9 - (E < 25 ? 2 : 0) + 0.8 * e3, 0, 100);
+  const spent = rel + fund + dams * WOLF.dam, p = 0.6 * L + 0.7 * Math.min(W, 40) + 0.2 * T - 14; g.pts += p; g.spent += spent;
+  Object.assign(g, { W, E, L, D, T }); g.t++; g.hist.push({ t: g.t, W, E, L, D, T, rel, fund, hunt, dams, spent, poach, kill, beaver, p }); if (g.t >= WOLF.years) g.over = true; return g.hist[g.hist.length - 1];
+}
+const wolfPoints = g => Math.max(0, Math.round(g.pts));
+const WOLF_X = { w: 16, wait: 0, r: 8, T: 80, f: 7, g: 4, E: 35, h: 3 };
+const WOLF_BOTS = {
+  walk: g => g.t < 4 ? [8, 0, 0, 0] : [0, 0, 0, 0],   // release them and walk away
+  expert: g => { const o = WOLF_X, rel = g.W < o.w && g.left > 0 && g.t >= o.wait ? Math.min(o.r, g.left) : 0; let b = WOLF.budget - rel; const fund = Math.min(b, g.T < o.T ? o.f : o.g); b -= fund; return [rel, fund, g.E > o.E ? o.h : 0, Math.min(3, Math.floor(b / WOLF.dam))]; }
+};
+
 // ===== shared scorecard =====
 // Score = 1000 × your result ÷ the expert benchmark's result on the same seed. 1000 = matched the expert.
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
@@ -473,11 +502,12 @@ function band(v, good, ok, higherBetter) {
 function runBot(kind, seed, bot) {
   if (kind === "fish") { const g = fishNew(seed); while (!g.over) fishStep(g, FISH_BOTS[bot](g)); return g; }
   if (kind === "kelp") { const g = kelpNew(seed); while (!g.over) { const [a, b] = KELP_BOTS[bot](g); kelpStep(g, a, b); } return g; }
+  if (kind === "wolf") { const g = wolfNew(seed); while (!g.over) wolfStep(g, ...WOLF_BOTS[bot](g)); return g; }
   if (kind === "inv") { const g = invNew(seed); while (!g.over) { const [a, b, c] = INV_BOTS[bot](g); invStep(g, a, b, c); } return g; }
 }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "keystone.v1";
+const BUILD = "ARCD-20261227-1839Z", STAMP = "2026-12-27T18:39:41Z", KEY = "keystone.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -524,9 +554,17 @@ const M = {
     newGame: seed => puzzleNew(seed),
     result: g => g.points || 0,
     bench: seed => ({ naive: 300, naiveName: "solved on attempt 8", expert: 1000 }),
+  },
+  wolf: {
+    icon: "🐺", name: "The wolves return", tag: "Bring back a predator, and keep it.",
+    brief: "A mountain valley lost its wolves long ago. Elk have eaten the streamside willows down, the beavers left, and the streams cut deep and dry. You have 25 years, 30 wolves to release, and a budget of 10 a year. Goal: a recovered valley. Every year scores points for tall willows, a lasting wolf pack and neighbors who accept them.",
+    newGame: seed => wolfNew(seed),
+    apply: (g, a) => wolfStep(g, a[0], a[1], a[2], a[3]),
+    result: g => wolfPoints(g),
+    bench: seed => ({ naive: wolfPoints(runBot("wolf", seed, "walk")), naiveName: "walk away", expert: wolfPoints(runBot("wolf", seed, "expert")) }),
   }
 };
-const ORDER = ["fish", "kelp", "inv", "puz"];
+const ORDER = ["fish", "kelp", "inv", "wolf", "puz"];
 
 // ---------- tabs ----------
 function go(tab) {
@@ -602,8 +640,8 @@ function renderPlay() {
   $("pTitle").textContent = m.icon + " " + m.name;
   $("pBrief").textContent = m.brief;
   $("pGo").textContent = k === "puz" ? "Test this food web" : "Next year";
-  ({ fish: playFish, kelp: playKelp, inv: playInv, puz: playPuz })[k]();
-  const yrs = { fish: FISH.years, kelp: KELP.years, inv: INV.years }[k];
+  ({ fish: playFish, kelp: playKelp, inv: playInv, wolf: playWolf, puz: playPuz })[k]();
+  const yrs = { fish: FISH.years, kelp: KELP.years, inv: INV.years, wolf: WOLF.years }[k];
   $("pPace").innerHTML = k === "puz" ? pace(Math.min(G.tests || 0, 8), 8, `Tests used: ${G.tests || 0}`, "each extra test costs 100 points") : pace(G.t, yrs, `Year ${G.t + 1} of ${yrs}`, `${yrs - G.t} year${yrs - G.t === 1 ? "" : "s"} left`);
   $("pNote").insertAdjacentHTML("beforeend", advise(k));
   hdr();
@@ -635,6 +673,12 @@ function advise(k) {
     coach = `Surveillance <b>${sv}</b>, trapping <b>${tr}</b>, breeding <b>${br}</b>. ` + (!g.detected ? "No one has seen a snake yet, so spend on finding them: cheap now, priceless later." : g.eradicated ? "Keep a little surveillance on in case one was missed." : "They're confirmed. Trap hard while the numbers are still small enough to eradicate" + (br ? ", and secure the most endangered birds in captivity." : "."));
     if (!g.detected && g.t >= 2 && l && l.sv === 0) nudge = "Nobody has seen a snake. That's exactly what the first years of an invasion look like.";
     else if (g.detected && !g.eradicated && l && l.trap < 6) nudge = "Snakes are confirmed. A small population is the only kind you can still eradicate; it won't stay small.";
+  } else if (k === "wolf") {
+    const [rl, f, hn, d] = WOLF_BOTS.expert(g);
+    coach = `Release <b>${rl}</b>, community fund <b>${f}</b>, elk permits <b>${hn}</b>, stream dams <b>${d}</b>. ` + (g.T < 80 ? "Acceptance comes first: wolves that people won't put up with don't last." : g.W < 16 ? "The pack is still small, so top it up while people are on board." : g.L < 40 ? "Wolves have eased the browsing, so raise the water table to give the willows something to grow on." : "Everything is in place. Keep up the dams and the good will.");
+    if (g.T < 40 && g.W > 0) nudge = `Local acceptance is ${Math.round(g.T)}%. Below about half, wolves start disappearing, and it isn't disease.`;
+    else if (l && g.t >= 5 && g.E < 70 && g.D < 35) nudge = "Elk are down, but the willows are barely moving. Look at the water table.";
+    else if (l && g.t >= 4 && g.E > 85) nudge = "Elk are still near their peak. Willows can't outgrow that much browsing.";
   } else if (k === "puz") {
     coach = "Filter first: keep only species whose depth and temperature ranges both include this site. Then check that every consumer has something on its menu, and that the biggest calorie provider, which eats first, has plenty to eat.";
     if ((g.tests || 0) >= 2) nudge = "Before the next test, check each pick against the site's depth and temperature, then walk the feeding order by hand.";
@@ -719,6 +763,30 @@ function playInv() {
     { name: "Bird abundance index", vals: h.map(r => Math.round(r.avgBird * 100)).concat([invIndex(g)]), color: "var(--s3)" },
     { name: "Spending ×10", vals: h.map(r => Math.round(r.spent * 10)), color: "var(--s1)" }] : [], { xlabel: "year" });
 }
+// --- wolves screen
+function playWolf() {
+  const g = G, h = g.hist, last = h[h.length - 1];
+  $("pState").innerHTML = `<h2>Year ${g.t + 1} of ${WOLF.years}</h2>` + tiles([
+    ["Wolves", fmt(g.W)], ["Elk (100 = before)", fmt(g.E)],
+    ["Willow cover", Math.round(g.L) + "%"], ["Water table (100 = restored)", fmt(g.D)],
+    ["Local acceptance", g.T < 40 ? `<span class="no">${Math.round(g.T)}%</span>` : Math.round(g.T) + "%"], ["Recovery points", fmt(g.pts)]]) +
+    `<p class="sub">Willows need two things: fewer mouths and wet ground. Beavers move back in, and keep the streams dammed for you, once willow cover passes 38%.</p>`;
+  const p = last ? [last.rel, last.fund, last.hunt, last.dams] : [0, 0, 0, 0];
+  $("pCtl").innerHTML = `<p class="sub" style="margin-top:0">Budget: 10 a year. It doesn't carry over.</p>` +
+    stepper("wr", `Wolves to release (${g.left} left)`, Math.min(p[0], g.left), Math.min(8, g.left), "1 each.") +
+    stepper("wf", "Community fund", p[1], 10, "Pays ranchers for lost livestock, plus range riders and guard dogs. Raises acceptance.") +
+    stepper("wd", "Stream dams", p[3], 3, "3 each. Built by hand, the way beavers would. Raises the water table; dams wear out.") +
+    stepper("wh", "Elk hunting permits", p[2], 3, "Free. Each level takes about 5% of the elk and pleases hunters, but leaves less for the wolves.") + `<p class="sub" id="wSum" aria-live="polite"></p>`;
+  wireSteppers({});
+  const upd = () => { const s = num("wr") + num("wf") + WOLF.dam * num("wd"); $("pGo").disabled = s > WOLF.budget; $("wSum").innerHTML = `Spending <b>${s}</b> of 10.` + (s > 10 ? ` <span class="no">Take off ${s - 10}.</span>` : ""); };
+  ["wr", "wf", "wd"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("pGo").onclick = () => { $("pGo").disabled = false; act([num("wr"), num("wf"), num("wh"), num("wd")]); };
+  $("pNote").innerHTML = last ? note(`Year ${last.t}: +${Math.round(last.p)} points.` + (last.poach >= 1 ? ` About ${Math.round(last.poach)} wol${Math.round(last.poach) === 1 ? "f was" : "ves were"} killed by people.` : "") + (last.beaver ? " Beavers are at work on the streams." : ""), last.poach >= 2 ? "warn" : "") : "";
+  $("pChartH").textContent = "The valley over time";
+  if (!h.length) { $("pChart").innerHTML = '<p class="sub">Charts appear after the first year.</p>'; return; }
+  wolfCharts($("pChart"), h);
+}
+function wolfCharts(el, h) { multiples(el, [["Wolves", "W", "var(--s1)"], ["Elk (100 = before)", "E", "var(--s2)"], ["Willow cover (%)", "L", "var(--s3)"], ["Local acceptance (%)", "T", "var(--s4)"]].map(([name, k, color]) => ({ name, color, vals: h.map(r => Math.round(r[k])) }))); }
 // --- puzzle screen
 let sel = new Set();
 function playPuz() {
@@ -792,7 +860,7 @@ function renderDebrief() {
     <p>${m.name === "Food web puzzle" ? `Solved in <b>${g.tests}</b> test${g.tests > 1 ? "s" : ""} with a safety margin of <b>${Math.round(g.margin * 100)}%</b> (the widest possible here is ${Math.round(g.bestMargin * 100)}%).` : `You: <b>${fmtR(L.you)}</b>. Expert on the same seed: <b>${fmtR(L.bench.expert)}</b>. Naive "${esc(L.bench.naiveName)}": ${fmtR(L.bench.naive)}.`}</p>
     <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
       <div class="pt" style="left:${pos(naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(naiveS)}">${esc(L.bench.naiveName)} ${naiveS}</div>
-      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};top:30px">expert 1000</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(naiveS - 1000) < 160 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${Math.abs(L.score-1000)<120?(L.score<1000?-34:34):0}px">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${pbLine} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
   const gs = GAUGES[L.m](g);
@@ -834,6 +902,12 @@ const GAUGES = {
       { name: "Bird species still wild", v: sc.wild, good: 10, ok: 7, hi: true, show: sc.wild + " of 10", dir: "Ideally all 10.", why: "Captive birds are insurance, not a recovery." },
       { name: "Budget spent", v: g.spent, good: 100, ok: 180, hi: false, show: fmt(g.spent) + " of 300", dir: "Ideally low for the result.", why: "Early action is cheap; late action is expensive and often fails." }];
   },
+  wolf: g => { const l = g.hist[g.hist.length - 1], po = g.hist.reduce((a, h) => a + h.poach, 0); return [
+    { name: "Willow cover at the end", v: l.L, good: 60, ok: 35, hi: true, show: Math.round(l.L) + "%", dir: "Ideally 60% or more.", why: "Willows shade the stream, feed beavers and hold the banks together." },
+    { name: "Wolves at the end", v: l.W, good: 24, ok: 12, hi: true, show: fmt(l.W), dir: "Ideally 24 or more.", why: "A tiny pack can vanish in one bad year." },
+    { name: "Average acceptance", v: mean(g.hist.map(h => h.T)), good: 70, ok: 50, hi: true, show: Math.round(mean(g.hist.map(h => h.T))) + "%", dir: "Ideally 70% or more.", why: "Whether a predator stays is decided by the people who live next to it." },
+    { name: "Wolves killed by people", v: po, good: 10, ok: 35, hi: false, show: "about " + fmt(po), dir: "Ideally 10 or fewer.", why: "These losses come from low acceptance, and more releases won't fix that." },
+    { name: "Water table at the end", v: l.D, good: 80, ok: 45, hi: true, show: fmt(l.D) + " of 100", dir: "Ideally 80 or more.", why: "With dry ground, willows stay short even when the elk are gone." }]; },
   puz: g => [
     { name: "Tests used", v: g.tests, good: 1, ok: 3, hi: false, show: g.tests, dir: "Ideally 1.", why: "Assessments like this score your process: reasoning it through beats trial and error." },
     { name: "Safety margin", v: g.margin / g.bestMargin * 100, good: 80, ok: 50, hi: true, show: Math.round(g.margin * 100) + "% (best " + Math.round(g.bestMargin * 100) + "%)", dir: "Ideally high.", why: "The thinnest-margin species is the one a bad year kills." }]
@@ -864,6 +938,12 @@ const REVEAL = {
     chart($("dReveal"), [{ name: "True snake count", vals: h.map(r => Math.round(r.s)), color: "var(--s2)" }], { xlabel: "year" });
     $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">Snakes arrived in year ${g.arrive}. ${h.find(r => r.found) ? "Your first confirmed find was year " + h.find(r => r.found).t + "." : "You never confirmed one."} ${g.eradicated && g.s === 0 ? "You eradicated them." : "They were still there at the end."}</p>`);
   },
+  wolf: g => {
+    $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "Your valley against the expert's";
+    const x = runBot("wolf", g.seed, "expert"), S = [["Wolves", "W"], ["Willow cover (%)", "L"], ["Local acceptance (%)", "T"]];
+    $("dReveal").innerHTML = S.map(([n], i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${n}</b></div><div class="chart" id="wv${i}"></div>`).join("");
+    S.forEach(([n, k], i) => chart($("wv" + i), [{ name: "You", vals: g.hist.map(h => Math.round(h[k])), color: "var(--s1)" }, { name: "Expert", vals: x.hist.map(h => Math.round(h[k])), color: "var(--s3)", dash: true }], { h: 140, xlabel: "year" }));
+  },
   puz: g => {
     $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "Your web vs the widest-margin web";
     const mine = g.attempts[g.attempts.length - 1];
@@ -886,6 +966,8 @@ const LESSON = {
   },
   inv: (g, L) => `<p>The expert spends a little on surveillance every year <i>before</i> there's any sign of trouble. It usually finds the snakes within a few years, while there are dozens, and eradicates them for a fraction of the budget. Waiting until the birds visibly decline means waiting until there are thousands, which is past the point trapping can catch up.</p>
     <p><b>Carry this out:</b> exponential problems are invisible until they're unmanageable. That's the case for threat hunting, for audits, for screening tests: spend steadily on finding things while there's nothing to find.</p>`,
+  wolf: (g, L) => { const l = g.hist[g.hist.length - 1]; return `<p>${l.W < 12 ? "<b>The pack didn't last.</b> " : ""}${l.D < 45 ? "<b>The streams stayed dry</b>, so the willows had nothing to grow back with. " : ""}The expert buys acceptance early, releases wolves quickly while the good will lasts, and then puts what's left into the streams. In this model, wolves with good neighbors but no stream work reach about 620 of the expert's 1000. Dams with no wolves reach about 430. The full recovery needs both.</p>
+    <p><b>Carry this out:</b> putting back the missing piece doesn't always undo the damage, because the system settled into a new shape without it. Ask what else changed while it was gone. And a fix that the people nearby don't accept is a temporary fix, whether it's a predator, a policy or a security control.</p>`; },
   puz: (g, L) => `<p>Good process for this kind of puzzle: <b>1)</b> cross out everything that can't live at the site; <b>2)</b> pick producers; <b>3)</b> work out the feeding order from calories provided, and trace who each animal will actually eat; <b>4)</b> check margins before testing. Most failures come from a big eater picking the "richest" prey you didn't expect.</p>
     <p><b>Carry this out:</b> constraint-filtering first, then order of operations, then margin checks is the same approach used for capacity planning, change management and incident triage.</p>`
 };
@@ -945,8 +1027,14 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
+// redraw the play screen without losing numbers or choices the player has entered but not yet sent
+function redrawPlay() {
+  const kept = [...document.querySelectorAll("#pCtl input")].map(i => [i.id, i.value]);
+  renderPlay();
+  kept.forEach(([id, v]) => { const i = id && $(id); if (!i || i.disabled || i.value === v) return; const c = document.querySelector(`[data-ch="${id}"][data-v="${v}"]`); if (c) c.click(); else { i.value = v; i.dispatchEvent(new Event("input")); } });
+}
 let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
-  const vis = document.querySelector("section[data-tab]:not(.hide)"); if (vis && vis.dataset.tab === "play") renderPlay(); if (vis && vis.dataset.tab === "debrief") renderDebrief(); }, 200); });
+  const vis = document.querySelector("section[data-tab]:not(.hide)"); if (vis && vis.dataset.tab === "play") redrawPlay(); if (vis && vis.dataset.tab === "debrief") renderDebrief(); }, 200); });
 
 // ---------- boot ----------
 load(); applyTheme();

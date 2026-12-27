@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Red Queen</title>
-<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
-<meta name="build-id" content="ARCD-20261227-1807Z">
-<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
+<!-- BUILD: ARCD-20261227-1839Z | SHIPPED: 2026-12-27T18:39:07Z -->
+<meta name="build-id" content="ARCD-20261227-1839Z">
+<meta name="shipped-utc" content="2026-12-27T18:39:07Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -119,7 +119,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <!-- ============ MISSIONS ============ -->
 <section data-tab="home">
   <div class="card">
-    <h2>Four missions about how living things change</h2>
+    <h2>Five missions about how living things change</h2>
     <p class="sub" style="margin:0">Each mission puts you where human choices meet evolution: breeding, medicine, conservation, behavior. Your score is your result divided by an expert benchmark playing the same seed: <b>1000 means you matched the expert</b>. The debrief shows what was really going on underneath.</p>
   </div>
   <div class="card" id="missionList"></div>
@@ -219,6 +219,15 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>Markets often hold a stable mix of aggressive and accommodating firms. When the prize grows (V up) or fighting gets cheaper (C down), expect more aggression. To calm a market, raise the cost of fighting or shrink the prize.</p></details>
   </div>
   <div class="card">
+    <h2>Mission 5: The moving rust</h2>
+    <details open><summary>Boom and bust</summary>
+      <p>Plant breeders add a resistance gene, farmers love the new variety, and it spreads. The more it's planted, the bigger the reward for any disease strain that can beat it. The gene Yr17 went into northern European wheat in the mid 1970s. Yellow rust able to beat it wasn't found until 1994, in the UK and Denmark. Over the next four years, as Yr17 varieties covered more and more land there, that rust rose to 100% of what was sampled (<a href="https://www.agronomy-journal.org/articles/agro/abs/2000/07/a0701/a0701.html">Bayles and colleagues, 2000</a>).</p></details>
+    <details><summary>Does mixing really work?</summary>
+      <p>In a large trial in Yunnan, China, farmers grew disease-prone rice mixed with resistant rice. The disease-prone plants yielded 89% more than when grown alone, and rice blast was 94% less severe. By the end of the two-year program, fungicide sprays were no longer used (<a href="https://www.nature.com/nature/journal/v406/n6797/full/406718a0.html">Zhu and colleagues, 2000</a>). That was rice and a different fungus, so read it as support for the idea, not for this game's numbers.</p></details>
+    <details><summary>Why it's a Red Queen race</summary>
+      <p>The crop's defense and the disease keep changing to answer each other, so standing still means falling behind. Growing several defenses at once means that a strain that beats one still fails on the plant next door.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>Dugatkin, L. &amp; Trut, L. <i>How to Tame a Fox (and Build a Dog)</i> (2017).</li>
@@ -247,7 +256,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Breeder: 60 animals each generation, 24 additive tameness genes (starting frequency 25%), 6 of which also change coat pattern, about 35% heritability, and 30 genes with rare recessive defects that cut survival when an animal inherits two copies. Superbug: four strains (sensitive, resistant to the first-line drug, to the reserve drug, to both) with a small fitness cost for resistance, selection by the share of patients on each drug, extra mutation under short courses, and imported cases that keep sensitive strains around. The last thirty: logistic growth with survival and births lowered by inbreeding, diversity lost each generation in proportion to 1/(2·effective size), habitat that takes 3 years to matter, translocations that sometimes fail, and a corridor that, once complete, brings a wanderer about every 3 years. Hawks and doves: replicator dynamics from the classic payoff table with a little noise. Expert benchmarks are rules found by searching over strategies; you can beat them.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Breeder: 60 animals each generation, 24 additive tameness genes (starting frequency 25%), 6 of which also change coat pattern, about 35% heritability, and 30 genes with rare recessive defects that cut survival when an animal inherits two copies. Superbug: four strains (sensitive, resistant to the first-line drug, to the reserve drug, to both) with a small fitness cost for resistance, selection by the share of patients on each drug, extra mutation under short courses, and imported cases that keep sensitive strains around. The last thirty: logistic growth with survival and births lowered by inbreeding, diversity lost each generation in proportion to 1/(2·effective size), habitat that takes 3 years to matter, translocations that sometimes fail, and a corridor that, once complete, brings a wanderer about every 3 years. Hawks and doves: replicator dynamics from the classic payoff table with a little noise. The moving rust: the varieties, yields, prices and rust speeds are invented; matching rust grows with a variety's share of the fields and fades when it isn't grown, and real rust can also carry several of these abilities at once, which this model leaves out. The income score counts what you earn above 58 a season. Expert benchmarks are rules found by searching over strategies; you can beat them.</p>
   </div>
 </section>
 
@@ -497,16 +506,44 @@ const HD_BOTS = { naive: g => [50], expert: g => { const rd = HD_ROUNDS[g.t]; re
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+// ===================== Mission 5: The moving field =====================
+// Four wheat varieties, each with its own resistance gene, against a rust that evolves to beat whichever one is grown most.
+const WH = { seasons: 16, fields: 8, y: [100, 96, 93, 90], base: 58, mix: 3, spray: 8, move: 3, start: [5, 1, 1, 1] };
+const WH_WET = { dry: 0.55, normal: 1, wet: 1.5 };
+function whNew(seed) { const r = rng(seed * 23 + 11), g = { kind: "wh", seed, r, t: 0, v: WH.y.map(() => 0.01 + 0.015 * r()), hist: [], total: 0, over: false, wet: "normal", s: WH.start.slice() }; whSky(g); return g; }
+function whSky(g) { const x = g.r(); g.wet = x < 0.3 ? "dry" : x < 0.7 ? "normal" : "wet"; }
+// what a plan does this season: loss on each variety, income, and the rust it leaves behind
+function whPlan(v, a, wet) {
+  const s = a.slice(0, 4).map(x => x / WH.fields), mix = a[4], k = a[5], W = WH_WET[wet], sev = v.map((x, i) => s[i] ? Math.min(1, W * 1.7 * Math.pow(x, 0.7) * (mix ? 0.08 + 0.85 * s[i] : 0.45 + 0.55 * s[i]) * (1 - 0.35 * k)) : 0);
+  const crop = s.reduce((t, x, i) => t + x * WH.y[i] * (1 - 0.7 * sev[i]), 0), inc = crop - (mix ? WH.mix : 0) - k * WH.spray;
+  return { sev, crop, inc, v: v.map((x, i) => clamp(x + 2.6 * s[i] * x * (1 - x) * Math.sqrt(W) * Math.pow(0.8, k) - 0.34 * x * (1 - s[i]) + 0.003, 0.003, 1)) };
+}
+const whMoves = (p, a) => a.slice(0, 4).reduce((t, x, i) => t + Math.max(0, x - p[i]), 0);   // fields switched to a different variety
+// action: [fields of A, B, C, D (adding to 8), mixed 0/1, sprays 0..2]
+function whStep(g, act) {
+  let a = act.slice(0, 4).map(x => Math.max(0, x | 0)); if (a.reduce((x, y) => x + y, 0) !== WH.fields || whMoves(g.s, a) > WH.move) a = g.s.slice(); g.s = a.slice(); a.push(act[4] ? 1 : 0, clamp(act[5] | 0, 0, 2));
+  const P = whPlan(g.v, a, g.wet); g.total += P.inc; g.hist.push({ t: g.t + 1, a, wet: g.wet, sev: P.sev, crop: P.crop, inc: P.inc, v: g.v.slice() }); g.v = P.v; g.t++; if (g.t >= WH.seasons) g.over = true; else whSky(g); return g.hist[g.hist.length - 1];
+}
+const whPoints = g => Math.round(Math.max(0, g.total - WH.base * WH.seasons));
+const WH_ALL = []; for (let a = 0; a <= 8; a++) for (let b = 0; a + b <= 8; b++) for (let c = 0; a + b + c <= 8; c++) WH_ALL.push([a, b, c, 8 - a - b - c]);
+const WH_X = { q: 0.4, w: 55 };
+function whBest(g, X) { const left = WH.seasons - g.t - 1; let best = null, bv = -1e9; for (const s of WH_ALL) if (whMoves(g.s, s) <= WH.move) for (const m of [0, 1]) for (const k of [0, 1, 2]) { const a = [...s, m, k], P = whPlan(g.v, a, g.wet), val = P.inc - X.w * Math.min(1, left / 4) * P.v.reduce((t, x) => t + Math.pow(x, X.q), 0); if (val > bv) { bv = val; best = a; } } return best; }
+const WH_BOTS = {
+  naive: g => { const l = g.hist[g.hist.length - 1], e = WH.y.map((y, i) => l && l.a[i] ? y * (1 - 0.7 * l.sev[i]) : l ? y - 12 : y), i = e.indexOf(Math.max(...e)); const a = g.s.slice(); for (let n = 0; n < WH.move; n++) { const j = a.map((x, q) => q !== i && x ? e[q] : 1e9), k = j.indexOf(Math.min(...j)); if (j[k] < 1e9) { a[k]--; a[i]++; } } return a.concat([0, 0]); },   // everything on whichever variety looks best
+  expert: g => whBest(g, WH_X)
+};
+
 const EVO = {
   br: { make: brNew, step: brStep, points: brPoints, bots: BR_BOTS },
   sb: { make: sbNew, step: sbStep, points: sbPoints, bots: SB_BOTS },
   lt: { make: ltNew, step: ltStep, points: ltPoints, bots: LT_BOTS },
-  hd: { make: hdNew, step: hdStep, points: hdPoints, bots: HD_BOTS }
+  hd: { make: hdNew, step: hdStep, points: hdPoints, bots: HD_BOTS },
+  wh: { make: whNew, step: whStep, points: whPoints, bots: WH_BOTS }
 };
 function runBot(kind, seed, bot) { const E = EVO[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "redqueen.v1";
+const BUILD = "ARCD-20261227-1839Z", STAMP = "2026-12-27T18:39:07Z", KEY = "redqueen.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -545,9 +582,12 @@ const M = {
   lt: { icon: "🐆", name: "The last thirty", tag: "Save an isolated big cat population.", unit: "year",
     brief: "Twenty-six big cats are left in an isolated patch of swamp and forest. Kinked tails and heart defects are showing up. Over 25 years, with 10 a year, you can restore habitat, build a wildlife corridor with road underpasses (24 units to finish), or move unrelated cats in from elsewhere (4 each, and about a quarter don't survive the move). Goal: a population that is large and genetically healthy." },
   hd: { icon: "🕊️", name: "Hawks and doves", tag: "Predict where a population settles.", unit: "round",
-    brief: "Five rounds. Each round gives you a contest: the value of the prize and the cost of losing a fight. Hawks always fight; doves always back down. Predict what share of the population will be hawks once things settle, then watch evolution run. Scored on how close you get." }
+    brief: "Five rounds. Each round gives you a contest: the value of the prize and the cost of losing a fight. Hawks always fight; doves always back down. Predict what share of the population will be hawks once things settle, then watch evolution run. Scored on how close you get." },
+  wh: { icon: "🌾", name: "The moving rust", tag: "Feed a valley while the disease adapts.", unit: "season",
+    brief: "You choose the wheat for a valley of 8 fields over 16 seasons. Each of the four varieties resists rust in its own way, and the rust evolves to beat whichever one you grow most. The best yielder looks like the obvious choice, until it isn't. Seed is limited, so at most 3 fields can switch variety each season. Goal: the most income over all 16 seasons." }
 };
-const ORDER = ["br", "sb", "lt", "hd"];
+const ORDER = ["br", "sb", "lt", "hd", "wh"];
+const WHN = ["Amber", "Birch", "Copper", "Dune"], WHC = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 const ADV = {
   off: ["Off", "No hints. Just you and the numbers."],
   nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
@@ -626,7 +666,8 @@ const COACH = {
   br: g => { const [k, , o] = BR_BOTS.expert(g); return `The expert rule would breed the top <b>${k}</b>${o ? ` and bring in <b>${o}</b> outside fox` : ""}. Why: about a quarter of the herd keeps enough variety to keep improving, and one outsider whenever diversity dips under 85% puts back gene versions you've lost.`; },
   sb: g => `The expert rule: <b>test first</b>, <b>full course</b>, infection control <b>4</b>. Why: testing means most patients get the cheap first-line drug, the reserve drug is only used on bugs that need it, and full courses don't leave half-killed survivors.`,
   lt: g => { const [h, c, m] = LT_BOTS.expert(g); return `The expert rule this year: habitat <b>${h}</b>, corridor <b>${c}</b>, translocate <b>${m}</b>. Why: ${(g.corridor || 0) < LT.corridor ? "finish the corridor first, because once it's done, gene flow is free forever." : g.H < 0.7 ? "diversity is under 70% of healthy, so bring in new genes." : "genetics are fine, so grow the room they have."}`; },
-  hd: g => g.t < HD_ROUNDS.length ? `Think about where a hawk and a dove would earn exactly the same. That happens when the hawk share equals prize ÷ cost${HD_ROUNDS[g.t].V >= HD_ROUNDS[g.t].C ? ", unless the prize is worth at least as much as a lost fight costs" : ""}.` : ""
+  hd: g => g.t < HD_ROUNDS.length ? `Think about where a hawk and a dove would earn exactly the same. That happens when the hawk share equals prize ÷ cost${HD_ROUNDS[g.t].V >= HD_ROUNDS[g.t].C ? ", unless the prize is worth at least as much as a lost fight costs" : ""}.` : "",
+  wh: g => { const a = WH_BOTS.expert(g); return `The expert rule this season: ${WHN.map((n, i) => `${n} <b>${a[i]}</b>`).join(", ")}, ${a[4] ? "<b>mixed</b> within fields" : "in <b>separate</b> fields"}, <b>${a[5]}</b> spray${a[5] === 1 ? "" : "s"}. Why: it adds up this season's income and takes off a price for how much matching rust the plan leaves behind. The price fades in the last few seasons, when there's no future left to protect.`; }
 };
 const NUDGE = {
   br: g => { const h = g.hist, l = h[h.length - 1], p = h[h.length - 4];
@@ -643,7 +684,11 @@ const NUDGE = {
     if (l.H < 0.6) return `Diversity is down to ${pct(l.H / 0.9)} of a healthy population. Habitat won't fix that; only new, unrelated cats will.`;
     if (h.length >= 4 && h[h.length - 1].N < h[h.length - 4].N - 3) return `The population has been falling for several years. Check whether the cause is genetic (diversity) or room (habitat).`;
     return null; },
-  hd: g => { const l = g.hist[g.hist.length - 1]; return l && l.err > 0.1 ? `Last round you were ${Math.round(l.err * 100)} points off. Where would a hawk do exactly as well as a dove?` : null; }
+  hd: g => { const l = g.hist[g.hist.length - 1]; return l && l.err > 0.1 ? `Last round you were ${Math.round(l.err * 100)} points off. Where would a hawk do exactly as well as a dove?` : null; },
+  wh: g => { const l = g.hist[g.hist.length - 1], i = g.s.indexOf(Math.max(...g.s)); if (!l) return `${WHN[i]} covers ${g.s[i]} of 8 fields and looks healthy. What does that much of one variety do to the rust?`;
+    if (g.v[i] > 0.25 && g.s[i] >= 4) return `${pct(g.v[i])} of the rust can now beat ${WHN[i]}, your most planted variety. You can only move 3 fields a season, so start before it collapses.`;
+    if (g.wet === "wet" && !l.a[4]) return `A wet season is coming, and rust spreads fastest in the wet. Mixing varieties within a field slows it between plants.`;
+    return null; }
 };
 
 // ===== mission screens =====
@@ -738,6 +783,27 @@ const PLAY = {
     $("pNote").innerHTML = "";
     $("pChartH").textContent = "Your predictions vs reality";
     chart($("pChart"), g.hist.length ? [{ name: "Settled at", vals: g.hist.map(h => Math.round(h.final * 100)), color: "var(--acc)" }, { name: "You predicted", vals: g.hist.map(h => Math.round(h.pred * 100)), color: "var(--s1)" }] : [], { xlabel: "round", unit: "%" });
+  },
+  wh: () => {
+    const g = G, l = g.hist[g.hist.length - 1];
+    $("pPace").innerHTML = pace(g.t, WH.seasons, `Season ${g.t + 1} of ${WH.seasons}`, `income so far ${fmt(g.total)}`);
+    $("pState").innerHTML = `<h2>Season ${g.t + 1}: ${g.wet} weather ahead</h2>` + (l ? `<p>Last season earned <b>${fmt(l.inc)}</b> out of a possible 100.</p>` : "") +
+      `<table><tr><th style="text-align:left">Variety</th><th>Healthy yield</th><th>Rust that beats it</th><th>Lost last season</th></tr>${WHN.map((n, i) => `<tr><td style="text-align:left"><b>${n}</b></td><td>${WH.y[i]}</td><td>${g.v[i] > 0.25 ? `<span class="no">${pct(g.v[i])}</span>` : pct(g.v[i])}</td><td>${l && l.a[i] ? pct(0.7 * l.sev[i]) : "–"}</td></tr>`).join("")}</table>
+      <p class="sub">Wet weather helps rust spread; dry weather slows it. Rust that beats a variety builds up while you grow it and fades while you don't.</p>`;
+    const last = store.cur.actions[store.cur.actions.length - 1] || [0, 0, 0, 0, 0, 0];
+    $("pCtl").innerHTML = `<p class="sub" style="margin-top:0">Fill 8 fields. Up to 3 can switch variety this season.</p>` + WHN.map((n, i) => stepper("w" + i, `${n} fields (now ${g.s[i]})`, g.s[i], 8)).join("") +
+      choice("wm", "Planting", [[0, "Separate fields"], [1, "Mixed within fields"]], last[4], "Mixing slows rust between plants. Sorting the seed costs 3 a season.") +
+      choice("wk", "Fungicide sprays", [[0, "None"], [1, "One"], [2, "Two"]], last[5], "Each costs 8. Cuts losses and slows the rust's adapting.") + `<p class="sub" id="whSum" aria-live="polite"></p>`;
+    wire();
+    const get = () => [0, 1, 2, 3].map(i => num("w" + i)).concat(+$("wm").value, +$("wk").value);
+    const upd = () => { const a = get(), n = a[0] + a[1] + a[2] + a[3], mv = whMoves(g.s, a), ok = n === 8 && mv <= WH.move; $("pGo").disabled = !ok;
+      $("whSum").innerHTML = n !== 8 ? `<span class="no">${n} of 8 fields planted. ${n < 8 ? `Add ${8 - n}.` : `Remove ${n - 8}.`}</span>` : mv > WH.move ? `<span class="no">That switches ${mv} fields. There's seed for 3.</span>` : `Switching <b>${mv}</b> field${mv === 1 ? "" : "s"}. Expected income this season: <b>${fmt(whPlan(g.v, a, g.wet).inc)}</b>.`; };
+    ["w0", "w1", "w2", "w3", "wm", "wk"].forEach(id => $(id).addEventListener("input", upd)); upd();
+    $("pGo").textContent = "Plant and harvest";
+    $("pGo").onclick = () => { $("pGo").disabled = false; act(get()); };
+    $("pNote").innerHTML = "";
+    $("pChartH").textContent = "Rust that beats each variety";
+    chart($("pChart"), l ? WHN.map((n, i) => ({ name: n, vals: g.hist.map(h => Math.round(h.v[i] * 100)).concat([Math.round(g.v[i] * 100)]), color: WHC[i] })) : [], { xlabel: "season", unit: "%" });
   }
 };
 
@@ -754,7 +820,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { br: "breed the top 4", sb: "reserve drug, short courses", lt: "habitat only", hd: "always guess 50%" };
+const NAIVE = { br: "breed the top 4", sb: "reserve drug, short courses", lt: "habitat only", hd: "always guess 50%", wh: "chase the best yielder" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -795,7 +861,13 @@ const GAUGES = {
     { name: "Corridor", v: (g.corridor || 0) / LT.corridor, good: 1, ok: 0.5, hi: true, show: (g.corridor || 0) + " of " + LT.corridor, dir: "Ideally finished.", why: "A finished corridor keeps diversity coming after you stop paying." }]; },
   hd: g => { const e = mean(g.hist.map(h => h.err)) * 100, close = g.hist.filter(h => h.err <= 0.05).length; return [
     { name: "Average miss", v: e, good: 3, ok: 10, hi: false, show: e.toFixed(1) + " points", dir: "Ideally 3 or fewer.", why: "Small misses come from noise; big ones mean the rule isn't clicking yet." },
-    { name: "Rounds within 5 points", v: close, good: 5, ok: 3, hi: true, show: close + " of 5", dir: "Ideally all 5.", why: "The same rule works every round, including the tricky ones." }]; }
+    { name: "Rounds within 5 points", v: close, good: 5, ok: 3, hi: true, show: close + " of 5", dir: "Ideally all 5.", why: "The same rule works every round, including the tricky ones." }]; },
+  wh: g => { const inc = g.hist.map(h => h.inc), top = mean(g.hist.map(h => Math.max(...h.a.slice(0, 4)))) / 8, pk = Math.max(...g.hist.map(h => Math.max(...h.v)), ...g.v), sp = g.hist.reduce((t, h) => t + h.a[5], 0); return [
+    { name: "Average income", v: mean(inc), good: 80, ok: 70, hi: true, show: mean(inc).toFixed(0) + " a season", dir: "Ideally 80 or more.", why: "This is what the valley lives on." },
+    { name: "Worst season", v: Math.min(...inc), good: 67, ok: 50, hi: true, show: fmt(Math.min(...inc)), dir: "Ideally 67 or more.", why: "People eat every year, not on average. One collapse can undo years of good harvests." },
+    { name: "Biggest variety's share", v: top, good: 0.45, ok: 0.65, hi: false, show: pct(top) + " on average", dir: "Ideally 45% or less.", why: "The more of one variety there is, the more it pays the rust to beat it." },
+    { name: "Peak matching rust", v: pk, good: 0.55, ok: 0.75, hi: false, show: pct(pk), dir: "Ideally 55% or less.", why: "Well past this point a variety's resistance is failing and takes years to recover." },
+    { name: "Sprays used", v: sp, good: 6, ok: 12, hi: false, show: sp + " in 16 seasons", dir: "Ideally 6 or fewer.", why: "Sprays buy time. Variety does the lasting work." }]; }
 };
 const REVEAL = {
   br: g => { $("dRevealH").textContent = "What selection did to the herd";
@@ -811,7 +883,11 @@ const REVEAL = {
     $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">Cats you moved in that survived: ${g.migrants}. Wild cats that arrived through the corridor: ${g.natural || 0}.</p>`); },
   hd: g => { $("dRevealH").textContent = "The rule behind every round";
     $("dReveal").innerHTML = `<table><tr><th>Round</th><th>V</th><th>C</th><th>V ÷ C</th><th>You</th><th>Settled</th></tr>${g.hist.map(h => `<tr><td>${h.t}</td><td>${h.V}</td><td>${h.C}</td><td>${h.V >= h.C ? "≥ 1 → all hawks" : pct(h.ess)}</td><td>${pct(h.pred)}</td><td>${pct(h.final)}</td></tr>`).join("")}</table>
-      <p class="sub">At each stable mix, the average animal earned less than it would in a population of all doves (round 1: ${g.hist[0].payESS.toFixed(1)} vs ${g.hist[0].payDoves.toFixed(1)}).</p>`; }
+      <p class="sub">At each stable mix, the average animal earned less than it would in a population of all doves (round 1: ${g.hist[0].payESS.toFixed(1)} vs ${g.hist[0].payDoves.toFixed(1)}).</p>`; },
+  wh: g => { $("dRevealH").textContent = "Your fields and the rust that chased them"; const x = runBot("wh", g.seed, "expert"), n = runBot("wh", g.seed, "naive");
+    $("dReveal").innerHTML = `<div class="chart" id="whA"></div><h3 style="margin:14px 0 4px">Income each season</h3><div class="chart" id="whB"></div>`;
+    chart($("whA"), WHN.map((nm, i) => ({ name: "Beats " + nm, vals: g.hist.map(h => Math.round(h.v[i] * 100)), color: WHC[i] })), { xlabel: "season", unit: "%" });
+    chart($("whB"), [{ name: "You", vals: g.hist.map(h => Math.round(h.inc)), color: "var(--s1)" }, { name: "Expert", vals: x.hist.map(h => Math.round(h.inc)), color: "var(--good)" }, { name: "Best yielder", vals: n.hist.map(h => Math.round(h.inc)), color: "var(--bad)", dash: true }], { xlabel: "season" }); }
 };
 const LESSON = {
   br: g => { const l = g.hist[g.hist.length - 1]; return `<p>${l.lost > 3 ? `<b>You lost ${l.lost} tame gene versions for good.</b> That's the hidden cost of a tiny breeding pool: the line can never get as tame as it could have. ` : ""}${l.health < 0.8 ? "<b>Inbreeding hurt the herd.</b> " : ""}The expert rule breeds about 14 of 60, close to the under-20% share Belyaev used, and adds one outside fox whenever diversity dips. Fast progress and a healthy, improvable herd pull against each other; the skill is in the balance.</p>
@@ -821,7 +897,9 @@ const LESSON = {
   lt: g => `<p>${g.migrants === 0 && !(g.corridor >= LT.corridor) ? "<b>No new genes arrived.</b> Habitat raises how many cats the land can hold, but it can't undo inbreeding. " : ""}The expert rule finishes the corridor first, then moves cats in only when diversity drops under 70%, then grows habitat. One-time rescues help, like Florida's eight Texas pumas did, but diversity starts falling again unless genes keep flowing.</p>
     <p><b>Carry this out:</b> an isolated group, whether a team, a company or a community, slowly loses ideas the way a small population loses genes. A little regular outside input keeps it adaptable.</p>`,
   hd: g => `<p>The rule: if the prize is worth less than a lost fight costs, hawks settle at <b>V ÷ C</b> of the population, where hawks and doves earn the same. If the prize is worth at least as much as a lost fight costs, hawks take over. Round 5 starts with 90% hawks and lands in the same place, which is what "stable" means: the end point doesn't depend on where you start.</p>
-    <p><b>Carry this out:</b> when you see a market, an office or a negotiation with a steady mix of aggressive and accommodating players, ask what the prize is and what fighting costs. To get less aggression, raise the cost of fighting or shrink the prize.</p>`
+    <p><b>Carry this out:</b> when you see a market, an office or a negotiation with a steady mix of aggressive and accommodating players, ask what the prize is and what fighting costs. To get less aggression, raise the cost of fighting or shrink the prize.</p>`,
+  wh: g => { const top = mean(g.hist.map(h => Math.max(...h.a.slice(0, 4)))) / 8, mx = g.hist.filter(h => h.a[4]).length; return `<p>${top > 0.6 ? "<b>One variety carried most of your valley.</b> It paid well at first, and it also taught the rust exactly what to beat. " : ""}${mx < 6 ? "You rarely mixed varieties within fields, which is the cheapest protection here. " : ""}The expert spreads its bets, moves away from a variety before it fails, and mixes when the rust is building. Even a plain rule of two fields each, mixed, with no sprays at all, earns about 910 of the expert's 1000.</p>
+    <p><b>Carry this out:</b> a defense that everyone relies on is the one worth beating. The same goes for one vendor's security product on every machine, one password rule, or one supplier. Variety costs a little every year and saves you in the year that matters.</p>`; }
 };
 
 // ===== ARCD kit: charts =====
@@ -876,7 +954,13 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
-let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+// redraw the play screen without losing numbers or choices the player has entered but not yet sent
+function redrawPlay() {
+  const kept = [...document.querySelectorAll("#pCtl input")].map(i => [i.id, i.value]);
+  renderPlay();
+  kept.forEach(([id, v]) => { const i = id && $(id); if (!i || i.disabled || i.value === v) return; const c = document.querySelector(`[data-ch="${id}"][data-v="${v}"]`); if (c) c.click(); else { i.value = v; i.dispatchEvent(new Event("input")); } });
+}
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") redrawPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
 
 // ===== boot =====
 load(); applyTheme();
