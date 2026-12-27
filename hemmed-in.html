@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Hemmed In</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261227-2347Z | SHIPPED: 2026-12-27T23:47:01Z -->
+<meta name="build-id" content="ARCD-20261227-2347Z">
+<meta name="shipped-utc" content="2026-12-27T23:47:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -123,7 +123,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>Wall them in before they wall you in</h2>
-    <p class="sub" style="margin:0">Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time, or direct two responders from above. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -178,6 +178,14 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>Color every open square by who could reach it soonest. The border between the colors is the real front line, and it moves with every step. The expert and the intruders all play by counting those squares. Programs in a 2010 programming contest on this kind of game used the same idea, and its winner wrote up how it worked.</p></details>
     <details><summary>Two different games</summary>
       <p>Before you're walled apart, every move is about claiming ground from someone else. Afterward it's only about how much ground you have. This game stops at that moment and counts, because the round has already been decided.</p></details>
+    <details><summary>The shortest line to hold</summary>
+      <p>Two on the case is a small version of a famous problem: what is the least you can remove to separate one point from another? Mathematicians call that a minimum cut. When a round starts, try to find it by eye. In 450 test rounds, shutting one gate would have been enough about half the time, and two were enough in most of the rest. The hard part is being there in time, so you usually end up shutting more.</p></details>
+    <details><summary>Cops and robbers</summary>
+      <p>Mathematicians also study the chase. In their game, cops and a robber take turns moving between the points of a network. On a plain grid, two cops are enough to catch the robber and one isn't. On any connected map that can be drawn flat without lines crossing, three always are. That game has no exits, which is why your two responders need gates.</p></details>
+    <details><summary>One-way on purpose</summary>
+      <p>Real networks have one-way lanes too. A data diode is a device that lets data travel in only one direction. A plant can use one to send readings out to the office without giving anyone in the office a way back in to the controls.</p></details>
+    <details><summary>Move together, and quietly</summary>
+      <p>The US government's ransomware guide says to isolate affected systems in a coordinated way and to talk about it by phone or some other separate channel. Attackers may be reading your messages. If they learn you've noticed them, they may spread further to keep their access, or set off the ransomware before you can cut them off. It also says that if several parts of the network look affected, taking it offline at the switch may be the only practical choice.</p></details>
     <details><summary>Containment has a cost</summary>
       <p>Your walls block you too. In a real network, cutting links to stop an intruder also stops the people who need those links. The skill is in choosing the shortest wall that keeps the important part on your side.</p></details>
   </div>
@@ -186,6 +194,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <ul class="sub">
       <li>a1k0n (March 4, 2010) <a href="https://www.a1k0n.net/2010/03/04/google-ai-postmortem.html" target="_blank" rel="noopener">Google AI Challenge post-mortem</a>, a1k0n.net.</li>
       <li><a href="https://en.wikipedia.org/wiki/Blockade_(video_game)" target="_blank" rel="noopener">Blockade (Gremlin, 1976)</a>, designed by Lane Hauck.</li>
+      <li>Beveridge and others, <a href="https://ar5iv.arxiv.org/html/1108.2549" target="_blank" rel="noopener">Cops and Robbers on Geometric Graphs</a>, which sums up the grid and flat-map results.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Max-flow_min-cut_theorem" target="_blank" rel="noopener">Max-flow min-cut theorem</a>, Wikipedia.</li>
+      <li>NIST, <a href="https://csrc.nist.gov/glossary/term/data_diode" target="_blank" rel="noopener">Data diode</a>, from SP 800-82r3.</li>
+      <li>CISA, <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener">#StopRansomware Guide</a>.</li>
     </ul>
   </div>
 </section>
@@ -207,6 +219,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Model notes</h2>
     <p class="sub" style="margin-top:0">The board is 21 by 21 with a few random pillars, and a run is three rounds. Everyone moves at the same moment. A round ends when you crash, when every intruder has crashed, or when nobody can reach anyone else. Walling them off with the bigger pocket earns 100 points, and winning because they crashed earns 70, plus up to 50 for the open ground you hold; a draw earns 40; losing earns up to 35 for how long you lasted, plus 30 if you outlasted one of two intruders. Intruders pick the move that leaves them the most squares they can reach first. In the first two missions they make a random move 12% of the time. In the third they never do, and they also consider your reply. The expert plays the whole run in eight styles, from bold to cautious, and keeps the one that scored best on that seed, so it has some hindsight that you don't. Luck still matters with two intruders: going straight ahead matched the expert on about one seed in seven when this was tested. The Coach follows that same style. The same seed and the same moves always give the same result, at any speed. If the expert does badly on a seed, scores are measured against a minimum of 130 points.</p>
+    <p class="sub"><b>Doors and lanes.</b> Four rooms, with two openings in each of the four walls between them: three doors, three lanes and two plain gaps in all. Doors stay open for nine moves and shut for six. When the game counts who can reach what, it treats a shut door as passable, because it will open again. The intruder slips 6% of the time and otherwise plans for your reply.</p>
+    <p class="sub"><b>Two on the case.</b> Everyone moves one square at a time. The game stops for new orders when a gate shuts or the intruder comes through one. The intruder heads for the exit that costs it the fewest squares, and counts a gate your people could reach first as seven squares longer. It thinks again at each gate, and when a gate shuts. Containing it earns 100 points plus up to 50 for keeping the sealed-off area small. If it gets out you earn up to 30 for how long it took. Maps are only used if at least one plan is known to work. The expert tries every pair of orders and plays each one to the end with a simple rule. It knows exactly how the intruder thinks, and now you do too.</p>
   </div>
 </section>
 
@@ -231,18 +245,26 @@ const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) **
 // ===================== wall trails =====================
 // Everyone moves one square a tick and leaves wall behind. Once you're walled apart, the bigger pocket wins the round.
 const LT = { w: 21, h: 21, rounds: 3, win: 100, slip: 70, room: 50 };
-const LVL = [{ riv: 1, pil: 10, miss: 0.12, deep: 0 }, { riv: 2, pil: 8, miss: 0.12, deep: 0 }, { riv: 1, pil: 16, miss: 0, deep: 1 }];
+const LVL = [{ riv: 1, pil: 10, miss: 0.12, deep: 0 }, { riv: 2, pil: 8, miss: 0.12, deep: 0 }, { riv: 1, pil: 16, miss: 0, deep: 1 }, { riv: 1, pil: 3, miss: 0.06, deep: 1, rooms: true }];
+const DOOR = { open: 9, shut: 6 };   // doors run on a clock
+const doorOpen = (o, tk) => (tk + o.ph) % (DOOR.open + DOOR.shut) < DOOR.open, doorIn = (o, tk) => { const x = (tk + o.ph) % (DOOR.open + DOOR.shut); return x < DOOR.open ? DOOR.open - x : DOOR.open + DOOR.shut - x; };
 const DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0];
 const cell = (x, y) => y * LT.w + x, inside = (x, y) => x >= 0 && y >= 0 && x < LT.w && y < LT.h;
-const NX = Array.from({ length: LT.w * LT.h }, (_, c) => [0, 1, 2, 3].map(d => { const x = c % LT.w + DX[d], y = Math.floor(c / LT.w) + DY[d]; return inside(x, y) ? cell(x, y) : -1; }));
+const NX0 = Array.from({ length: LT.w * LT.h }, (_, c) => [0, 1, 2, 3].map(d => { const x = c % LT.w + DX[d], y = Math.floor(c / LT.w) + DY[d]; return inside(x, y) ? cell(x, y) : -1; }));
+let NX = NX0, SHUT = null;   // the board in play: its one-way lanes, and the doors that are shut right now
+function ltUse(g) { NX = g.nx || NX0; SHUT = null; if (g.door) { SHUT = new Uint8Array(LT.w * LT.h); for (const o of g.door) if (!doorOpen(o, g.tk)) SHUT[o.c] = 1; } }
 function ltNew(seed, lvl) { const g = { seed, lvl, r: rng(seed * 41 + lvl * 77 + 9), rd: 0, t: 0, hist: [], pts: 0, over: false, out: null }; ltRound(g); return g; }
 function ltRound(g) {
   const L = LVL[g.lvl], r = g.r, B = g.B = new Uint8Array(LT.w * LT.h); g.tk = 0; g.turns = 0;
-  for (let k = 0; k < L.pil; k++) { B[cell(2 + Math.floor(r() * 17), 5 + Math.floor(r() * 6))] = 9; B[cell(2 + Math.floor(r() * 17), 10 + Math.floor(r() * 6))] = 9; }
-  g.p = L.riv === 1 ? [{ c: cell(10, 18), d: 0 }, { c: cell(4 + Math.floor(r() * 13), 2), d: 2 }] : [{ c: cell(10, 18), d: 0 }, { c: cell(3, 3), d: 2 }, { c: cell(17, 3), d: 2 }];
+  g.nx = null; g.door = null; g.lane = null; if (L.rooms) {   // four rooms; each wall between them has a door on a clock, a one-way lane or a plain gap, and at least one of each
+    for (let i = 0; i < 21; i++) { B[cell(10, i)] = 9; B[cell(i, 10)] = 9; } g.door = []; g.lane = []; const nx = NX0.map(a => a.slice()), arms = [[1, 0], [1, 11], [0, 0], [0, 11]]; for (let i = 3; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [arms[i], arms[j]] = [arms[j], arms[i]]; }
+    arms.forEach(([v, from], i) => { const a = from + 1 + Math.floor(r() * 3), b = from + 6 + Math.floor(r() * 3), at = k => v ? cell(10, k) : cell(k, 10); [[a, i % 2 ? "lane" : "door"], [b, i < 2 ? "gap" : i === 2 ? "door" : "lane"]].forEach(([k, kind]) => { const c = at(k); B[c] = 0; if (kind === "door") g.door.push({ c, ph: Math.floor(r() * 15) }); if (kind === "lane") { const d = v ? (r() < 0.5 ? 1 : 3) : (r() < 0.5 ? 0 : 2), front = NX0[c][d]; nx[front][(d + 2) % 4] = -1; g.lane.push({ c, d }); } }); }); g.nx = nx;
+    for (let k = 0; k < L.pil * 2; k++) { const c = cell(2 + Math.floor(r() * 17), 2 + Math.floor(r() * 17)); if (!B[c] && NX0[c].every(y => y < 0 || !B[y]) && !g.door.concat(g.lane).some(o => o.c === c)) B[c] = 9; }
+  } else for (let k = 0; k < L.pil; k++) { B[cell(2 + Math.floor(r() * 17), 5 + Math.floor(r() * 6))] = 9; B[cell(2 + Math.floor(r() * 17), 10 + Math.floor(r() * 6))] = 9; }
+  if (L.rooms) { const s = r() < 0.5 ? 0 : 1; g.p = [{ c: cell(s ? 15 : 5, 18), d: 0 }, { c: cell(s ? 5 : 15, 2), d: 2 }]; B[g.p[0].c] = B[g.p[1].c] = 0; } else g.p = L.riv === 1 ? [{ c: cell(10, 18), d: 0 }, { c: cell(4 + Math.floor(r() * 13), 2), d: 2 }] : [{ c: cell(10, 18), d: 0 }, { c: cell(3, 3), d: 2 }, { c: cell(17, 3), d: 2 }];
   g.p.forEach((q, i) => { q.live = true; B[q.c] = i + 1; });
 }
-const legal = (B, c) => [0, 1, 2, 3].filter(d => NX[c][d] >= 0 && !B[NX[c][d]]);
+const legal = (B, c) => [0, 1, 2, 3].filter(d => NX[c][d] >= 0 && !B[NX[c][d]] && !(SHUT && SHUT[NX[c][d]]));
 function flood(B, c) { const S = new Uint8Array(B.length), Q = [c]; let n = 0; S[c] = 1; while (Q.length) { const x = Q.pop(); for (const y of NX[x]) if (y >= 0 && !S[y] && !B[y]) { S[y] = 1; n++; Q.push(y); } } return { n, S }; }
 function closer(B, me, foes) {   // squares I reach first minus squares they reach first
   const D = new Int16Array(B.length).fill(-1), W = new Int8Array(B.length); let F = [me], a = 0, b = 0, meet = false; W[me] = 1; D[me] = 0; for (const f of foes) { F.push(f); W[f] = 2; D[f] = 0; }
@@ -250,7 +272,7 @@ function closer(B, me, foes) {   // squares I reach first minus squares they rea
   return { v: a - b, a, b, meet };
 }
 function ltPick(g, i, o) {   // look at each move (and, if deep, the nearest rival's best reply), and prefer the one that leaves the most ground
-  const me = g.p[i], B = g.B, L = legal(B, me.c); if (!L.length) return me.d; const foes = g.p.filter((q, j) => j !== i && q.live); let best = L[0], bv = -1e9;
+  ltUse(g); const me = g.p[i], B = g.B, L = legal(B, me.c); if (!L.length) return me.d; const foes = g.p.filter((q, j) => j !== i && q.live); let best = L[0], bv = -1e9;
   for (const d of L) { const c = NX[me.c][d]; B[c] = 8; let v;
     const val = fs => { const k = closer(B, c, fs); return (k.meet ? k.v + (o.own || 0) * k.a : 3 * (flood(B, c).n - Math.max(0, ...fs.map(f => flood(B, f).n)))) + (k.a === 0 ? -400 : 0); };
     if (o.deep && foes.length) { const n = foes.reduce((m, q) => { const e = Math.abs(q.c % LT.w - c % LT.w) + Math.abs(Math.floor(q.c / LT.w) - Math.floor(c / LT.w)); return e < m[0] ? [e, q] : m; }, [999, null])[1], rest = foes.filter(q => q !== n).map(q => q.c), M = legal(B, n.c); v = M.length ? Math.min(...M.map(e => { const y = NX[n.c][e]; B[y] = 7; const z = val(rest.concat(y)); B[y] = 0; return z; })) : 400; }
@@ -260,32 +282,100 @@ function ltPick(g, i, o) {   // look at each move (and, if deep, the nearest riv
   return best;
 }
 function ltStep(g, d) {
-  if (g.over) return; const L = LVL[g.lvl], me = g.p[0]; d = d % 4;
+  if (g.over) return; ltUse(g); const L = LVL[g.lvl], me = g.p[0]; d = d % 4;
   const mv = g.p.map((q, i) => { if (!q.live) return -1; if (i === 0) return d === (me.d + 2) % 4 ? me.d : d; const l = legal(g.B, q.c); return g.r() < L.miss && l.length ? l[Math.floor(g.r() * l.length)] : ltPick(g, i, { deep: L.deep, near: 30 }); });
   if (mv[0] !== me.d) g.turns++;
-  const to = g.p.map((q, i) => q.live ? NX[q.c][mv[i]] : -2), hit = g.p.map((q, i) => q.live && (to[i] < 0 || g.B[to[i]] || to.some((c, j) => j !== i && c === to[i])));
+  const to = g.p.map((q, i) => q.live ? NX[q.c][mv[i]] : -2), hit = g.p.map((q, i) => q.live && (to[i] < 0 || g.B[to[i]] || (SHUT && SHUT[to[i]]) || to.some((c, j) => j !== i && c === to[i])));
   g.p.forEach((q, i) => { if (!q.live) return; q.d = mv[i]; if (hit[i]) q.live = false; else { q.c = to[i]; g.B[q.c] = i + 1; } });
   g.t++; g.tk++;
   const foes = g.p.slice(1).filter(q => q.live); let res = null, room = 0, theirs = 0;
   if (!me.live) res = foes.length ? "crash" : "draw"; else { room = flood(g.B, me.c).n; if (!foes.length) res = "crashwin"; else if (!closer(g.B, me.c, foes.map(q => q.c)).meet) { theirs = Math.max(...foes.map(q => flood(g.B, q.c).n)); res = room > theirs ? "boxwin" : room === theirs ? "draw" : "boxed"; } }
-  if (res) { const pts = res === "crashwin" || res === "boxwin" ? (res === "boxwin" ? LT.win : LT.slip) + Math.min(LT.room, Math.round(room * LT.room / 150)) : res === "draw" ? 40 : Math.min(35, Math.round(g.tk / 3)) + (foes.length < L.riv ? 30 : 0); g.pts += pts; g.hist.push({ t: g.rd + 1, res, pts, room, theirs, tk: g.tk, turns: g.turns, B: Array.from(g.B), heads: g.p.map(q => q.c) }); g.rd++; if (g.rd >= LT.rounds) { g.over = true; g.out = "done"; } else ltRound(g); }
+  if (res) { const pts = res === "crashwin" || res === "boxwin" ? (res === "boxwin" ? LT.win : LT.slip) + Math.min(LT.room, Math.round(room * LT.room / 150)) : res === "draw" ? 40 : Math.min(35, Math.round(g.tk / 3)) + (foes.length < L.riv ? 30 : 0); g.pts += pts; g.hist.push({ t: g.rd + 1, res, pts, room, theirs, tk: g.tk, turns: g.turns, B: Array.from(g.B), door: g.door, lane: g.lane, heads: g.p.map(q => q.c) }); g.rd++; if (g.rd >= LT.rounds) { g.over = true; g.out = "done"; } else ltRound(g); }
 }
 const ltPoints = g => g.pts;
 // The expert plays the whole run in eight styles and keeps the one that scores best on this seed.
 const LT_STY = [{ deep: 1, near: 60, own: 1, hug: 1 }, { deep: 1, near: 100, hug: 0.3 }, { deep: 1, near: 5, hug: 0.3 }, { deep: 0, near: 30, own: 1, hug: 0.3 }, { deep: 0, near: 60, own: 3, hug: 1.5 }, { deep: 1, near: 30, own: 3, hug: 3 }, { deep: 0, near: 100, own: 12, hug: 0.3 }, { deep: 1, near: 100, own: 12, hug: 2 }];
 let ltMemo = {};
 function ltStyle(seed, lvl) { const k = seed + "/" + lvl; if (ltMemo[k]) return ltMemo[k]; let best = null, bp = -1; for (const o of LT_STY) { const g = ltNew(seed, lvl); while (!g.over) ltStep(g, ltPick(g, 0, o)); if (g.pts > bp) { bp = g.pts; best = o; } } return ltMemo[k] = best; }
-const ltBots = { expert: g => ltPick(g, 0, ltStyle(g.seed, g.lvl)), naive: g => { const q = g.p[0], l = legal(g.B, q.c); return l.includes(q.d) || !l.length ? q.d : l[(g.seed + g.tk) % l.length]; } };
+const ltBots = { expert: g => ltPick(g, 0, ltStyle(g.seed, g.lvl)), naive: g => { ltUse(g); const q = g.p[0], l = legal(g.B, q.c); return l.includes(q.d) || !l.length ? q.d : l[(g.seed + g.tk) % l.length]; } };
 const LM = i => ({ make: s => ltNew(s, i), step: ltStep, points: ltPoints, bots: ltBots, floor: 130 });
+
+// ===================== two responders =====================
+// Sixteen rooms, numbered gates and a few exits. You give orders, they walk, and a gate shuts for good when the responder sent to it arrives.
+const TM = { rounds: 3, win: 100, small: 50, exits: [2, 3, 3], far: 12, look: 4 }, TW = [5, 10, 15], TS = [[0, 4], [6, 9], [11, 14], [16, 20]];
+const spanOf = v => TS.findIndex(s => v >= s[0] && v <= s[1]), manh = (a, b) => Math.abs(a % LT.w - b % LT.w) + Math.abs(Math.floor(a / LT.w) - Math.floor(b / LT.w));
+const roomOf = c => { const x = spanOf(c % LT.w), y = spanOf(Math.floor(c / LT.w)); return x < 0 || y < 0 ? -1 : y * 4 + x; };
+function tmNew(seed) { const g = { seed, team: true, r: rng(seed * 43 + 311), rd: 0, t: 0, hist: [], pts: 0, over: false, out: null }; tmRound(g); return g; }
+function tmMap(r, nx) {
+  const pick = s => s[0] + Math.floor(r() * (s[1] - s[0] + 1)), G = [], par = Array.from({ length: 16 }, (_, i) => i), root = a => par[a] === a ? a : root(par[a]), seg = [];
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 4; x++) { const a = y * 4 + x; if (x < 3) seg.push([a, a + 1, () => cell(TW[x], pick(TS[y]))]); if (y < 3) seg.push([a, a + 4, () => cell(pick(TS[x]), TW[y])]); }
+  for (let i = seg.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [seg[i], seg[j]] = [seg[j], seg[i]]; }
+  const rest = []; for (const s of seg) { const a = root(s[0]), b = root(s[1]); if (a !== b) { par[a] = b; G.push({ rm: [s[0], s[1]], c: s[2]() }); } else rest.push(s); }
+  for (const s of rest.slice(0, 2)) G.push({ rm: [s[0], s[1]], c: s[2]() });
+  const E = []; for (let k = 0; k < 200 && E.length < nx; k++) { const side = Math.floor(r() * 4), v = pick(TS[Math.floor(r() * 4)]), c = side === 0 ? cell(v, 0) : side === 1 ? cell(20, v) : side === 2 ? cell(v, 20) : cell(0, v); if (E.every(e => manh(e.c, c) > 9)) E.push({ rm: [roomOf(c), -1], c, exit: true }); }
+  G.sort((a, b) => a.c - b.c); return G.concat(E);
+}
+function tmDist(G) { const n = G.length, D = G.map((a, i) => G.map((b, j) => i === j ? 0 : a.rm.some(m => m >= 0 && b.rm.includes(m)) ? manh(a.c, b.c) : 999)); for (let k = 0; k < n; k++) if (!G[k].exit) for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) if (D[i][k] + D[k][j] < D[i][j]) D[i][j] = D[i][k] + D[k][j]; return D; }
+const tmRooms = (g, c) => { const m = roomOf(c), k = g.gates.findIndex(h => h.c === c); return k >= 0 ? g.gates[k].rm.filter(x => x >= 0) : [m]; };
+function tmFar(g, c, k) { if (k < 0) return 0; const m = g.far, z = c * 32 + k; return m[z] !== undefined ? m[z] : m[z] = tmFar0(g, c, k); }
+function tmFar0(g, c, k) { if (g.gates[k].c === c) return 0; const R = tmRooms(g, c); let b = 999; g.gates.forEach((h, i) => { if (h.c !== c && (!h.exit || i === k) && h.rm.some(m => R.includes(m))) b = Math.min(b, manh(c, h.c) + g.D[i][k]); }); return b; }
+function tmHop(g, c, k) { const m = g.hop, z = c * 32 + k; return m[z] !== undefined ? m[z] : m[z] = tmHop0(g, c, k); }
+function tmHop0(g, c, k) { const R = tmRooms(g, c); let b = 999, w = k; g.gates.forEach((h, i) => { if (h.c !== c && (!h.exit || i === k) && h.rm.some(m => R.includes(m))) { const v = manh(c, h.c) + g.D[i][k]; if (v < b) { b = v; w = i; } } }); return w; }
+function tmWalk(g, c, k) { const to = g.gates[k].c, m = manh(c, to); for (const d of [0, 1, 2, 3]) { const y = NX0[c][d]; if (y >= 0 && manh(y, to) < m && (y === to || roomOf(y) >= 0)) return y; } return c; }
+function tmRoute(g, c) {   // the intruder's plan: the shortest way to an exit, counting a gate your people would reach first as 7 squares longer
+  const G = g.gates, n = G.length, cost = Array(n).fill(999), prev = Array(n).fill(-1), done = Array(n).fill(false), near = G.map((h, i) => Math.min(tmFar(g, g.a[0].c, i), tmFar(g, g.a[1].c, i))), len = Array(n).fill(999), R = tmRooms(g, c);
+  G.forEach((h, i) => { if (!g.shut[i] && h.c !== c && h.rm.some(m => m >= 0 && R.includes(m))) { len[i] = manh(c, h.c); cost[i] = len[i] + (near[i] < len[i] ? 7 : 0); } });
+  for (;;) { let u = -1; for (let i = 0; i < n; i++) if (!done[i] && cost[i] < 999 && (u < 0 || cost[i] < cost[u])) u = i; if (u < 0) return null; done[u] = true; if (G[u].exit) { const p = [u]; while (prev[p[0]] >= 0) p.unshift(prev[p[0]]); return p; }
+    for (let j = 0; j < n; j++) if (!done[j] && !g.shut[j] && G[j].c !== c && G[j].rm.some(m => m >= 0 && G[u].rm.includes(m))) { const l = len[u] + manh(G[u].c, G[j].c), v = cost[u] + manh(G[u].c, G[j].c) + (near[j] < l ? 7 : 0); if (v < cost[j]) { cost[j] = v; len[j] = l; prev[j] = u; } } }
+}
+function tmPocket(g, c) { const S = new Set(tmRooms(g, c)), Q = [...S]; while (Q.length) { const m = Q.pop(); g.gates.forEach((h, i) => { if (g.shut[i] || !h.rm.includes(m)) return; for (const x of h.rm) if (x >= 0 && !S.has(x)) { S.add(x); Q.push(x); } }); } return S; }
+function tmRound(g) {
+  const r = g.r; for (let k = 0; k < 60; k++) { g.gates = tmMap(r, TM.exits[g.rd]); g.D = tmDist(g.gates); g.far = {}; g.hop = {}; g.shut = g.gates.map(() => false); g.tk = 0; g.turns = 0;
+    const at = m => cell(TS[m % 4][0] + 1 + Math.floor(r() * 2), TS[Math.floor(m / 4)][0] + 1 + Math.floor(r() * 2)), s = Math.floor(r() * 16), ex = g.gates.map((h, i) => i).filter(i => g.gates[i].exit);
+    g.x = at(s); g.a = [0, 0].map(() => ({ c: at(Math.floor(r() * 16)), o: -1 })); const e = ex.map(i => tmFar(g, g.x, i)); if (Math.min(...e) >= TM.far && g.a.every(q => manh(q.c, g.x) > 5) && g.a[0].c !== g.a[1].c && ex.length === TM.exits[g.rd]) { g.wait = 0; g.way = tmRoute(g, g.x); const n = g.gates.length; let ok = tmPlay(tmClone(g), tmRule(g)) >= TM.win; for (let j = 0; j < 14 && !ok; j++) ok = tmPlay(tmClone(g), [Math.floor(r() * n), Math.floor(r() * n)]) >= TM.win; if (ok) break; } }   // only maps that can be won
+  g.wait = 0; g.way = tmRoute(g, g.x); g.trail = [g.x]; g.log = [];
+}
+function tmTick(g) {   // one square each; returns true when there's something new to decide
+  let ev = false; g.tk++;
+  g.a.forEach((q, i) => { if (q.o < 0) return; if (q.c !== g.gates[q.o].c) q.c = tmWalk(g, q.c, tmHop(g, q.c, q.o)); if (q.c === g.gates[q.o].c && q.c !== g.x) { if (!g.shut[q.o]) { g.shut[q.o] = true; g.log.push([g.tk, i, q.o]); } q.o = -1; ev = true; } });
+  if (ev) g.way = tmRoute(g, g.x); if (!g.way) return "contained";
+  if (g.wait > 0) { g.wait--; return ev; }
+  g.x = tmWalk(g, g.x, g.way[0]); if (g.trail) g.trail.push(g.x);
+  if (g.x === g.gates[g.way[0]].c) { if (g.gates[g.way[0]].exit) return "escaped"; g.way = tmRoute(g, g.x); g.wait = TM.look; ev = true; if (!g.way) return "contained"; }
+  return ev;
+}
+const tmPts = (g, res) => res === "contained" ? TM.win + Math.round(TM.small * Math.max(0, 1 - (tmPocket(g, g.x).size - 1) / 8)) : Math.min(30, g.tk);
+function tmRun(g, a) { a.forEach((o, i) => { g.a[i].o = o >= 0 && o < g.gates.length && !g.shut[o] ? o : -1; }); let e = false, n = 0; while (!e && n++ < 40) e = tmTick(g); return typeof e === "string" ? e : n > 40 ? "escaped" : null; }
+function tmStep(g, a) {
+  if (g.over) return; const res = tmRun(g, a); g.t++; g.turns++; if (!res) return;
+  const S = tmPocket(g, g.x), pts = tmPts(g, res); g.pts += pts; g.hist.push({ t: g.rd + 1, res, pts, rooms: S.size, pocket: [...S], tk: g.tk, turns: g.turns, shut: g.shut.slice(), gates: g.gates, x: g.x, a: g.a.map(q => q.c), trail: g.trail, log: g.log });
+  g.rd++; if (g.rd >= TM.rounds) { g.over = true; g.out = "done"; } else tmRound(g);
+}
+const tmClone = g => ({ gates: g.gates, D: g.D, far: g.far, hop: g.hop, shut: g.shut.slice(), a: g.a.map(q => ({ ...q })), x: g.x, way: g.way, wait: g.wait, tk: g.tk, log: [] });
+function tmRule(g) {   // quick rule: each responder takes the first gate on the intruder's route that they can reach before it does
+  const w = g.way || [], out = [-1, -1], taken = new Set(); let l = g.wait, c = g.x; const arr = w.map((k, j) => { l += (j ? TM.look : 0) + manh(c, g.gates[k].c); c = g.gates[k].c; return l; });
+  [0, 1].forEach(i => { let k = w.findIndex((h, j) => !taken.has(h) && tmFar(g, g.a[i].c, h) <= arr[j]); if (k >= 0) { out[i] = w[k]; taken.add(w[k]); } else { let b = 999; g.gates.forEach((h, j) => { if (h.exit && !g.shut[j] && !taken.has(j)) { const f = tmFar(g, g.a[i].c, j); if (f < b) { b = f; out[i] = j; } } }); taken.add(out[i]); } });
+  return out;
+}
+function tmPlay(g, a) { let r = tmRun(g, a), n = 0; while (!r && n++ < 30) r = tmRun(g, tmRule(g)); return r ? tmPts(g, r) : 0; }
+function tmExpert(g) {   // tries every pair of orders, playing each one out with the quick rule
+  const L = g.gates.map((h, i) => i).filter(i => !g.shut[i]); let b = -1, best = [-1, -1];
+  const keep = [tmRule(g)]; for (const i of L) for (const j of L) if (i !== j) keep.push([i, j]);
+  for (const a of keep) { const v = tmPlay(tmClone(g), a) - 0.02 * (Math.max(0, tmFar(g, g.a[0].c, a[0])) + Math.max(0, tmFar(g, g.a[1].c, a[1]))); if (v > b) { b = v; best = a; } }
+  return best;
+}
+function tmChase(g) { const L = g.gates.map((h, i) => i).filter(i => !g.shut[i]).sort((p, q) => manh(g.x, g.gates[p].c) - manh(g.x, g.gates[q].c)); return [L[0], L[1] ?? L[0]]; }
+const tmBots = { expert: tmExpert, naive: tmChase };
+const TMK = { make: tmNew, step: tmStep, points: g => g.pts, bots: tmBots, floor: 130 };
 
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { t0: LM(0), t1: LM(1), t2: LM(2) };
+const MKT = { t0: LM(0), t1: LM(1), t2: LM(2), t3: LM(3), tm: TMK };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "hemmedin.v1";
+const BUILD = "ARCD-20261227-2347Z", STAMP = "2026-12-27T23:47:01Z", KEY = "hemmedin.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -320,15 +410,19 @@ const LRULE = "You and the intruders all move one square at a time, and everyone
 const M = {
   t0: { icon: "🧱", name: "Box them in", tag: "One intruder who sometimes slips.", unit: "round", brief: LRULE + "This intruder makes a careless turn now and then." },
   t1: { icon: "🪤", name: "Two at large", tag: "Two intruders, and they get in each other's way.", unit: "round", brief: LRULE + "There are two of them. Outlasting even one is worth points." },
-  t2: { icon: "👑", name: "The one who looks ahead", tag: "The boss. No slips, and it plans for your reply.", unit: "round", brief: LRULE + "This one never slips, and it thinks about your next move before it makes its own." }
+  t2: { icon: "👑", name: "The one who looks ahead", tag: "The boss. No slips, and it plans for your reply.", unit: "round", brief: LRULE + "This one never slips, and it thinks about your next move before it makes its own." },
+  t3: { icon: "🚪", name: "Doors and lanes", tag: "Four rooms, doors on a clock and lanes that only go one way.", unit: "round", brief: LRULE + "This arena has four rooms. A door counts down to when it opens or shuts, and a shut door is a wall. A lane can only be crossed the way its arrow points. Your trail seals any opening you go through." },
+  tm: { icon: "🧭", name: "Two on the case", tag: "You don't move. You send two responders to shut the right gates.", unit: "round", brief: "An intruder is loose in a building of sixteen rooms and wants out. You direct two responders. Send each one to a numbered gate, and it shuts for good when they get there. Your people have keys and can walk through shut gates. The intruder can't. It stops for four moves in every new room to look around. Close off every way to an exit and the round is yours, and the fewer rooms you cut off, the better. Three rounds." }
 };
-const ORDER = ["t0", "t1", "t2"];
+const ORDER = ["t0", "t1", "t2", "t3", "tm"];
 let sel = null, run = null;
 const PC = ["--acc", "--s2", "--s4"], ARW = ["▲", "▶", "▼", "◀"], DN = ["up", "right", "down", "left"], RT = { crash: "You hit a wall.", crashwin: "Every intruder hit a wall.", boxwin: "You walled them off with the bigger pocket.", boxed: "You were walled off with the smaller pocket.", draw: "Nobody came out ahead." };
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
-function ltDraw(cv, B, heads, live, hint) {
+function ltDraw(cv, B, heads, live, hint, ar) {
   const S = 20, c = cv.getContext("2d"); cv.width = LT.w * S; cv.height = LT.h * S; c.fillStyle = css("--card"); c.fillRect(0, 0, cv.width, cv.height); c.strokeStyle = css("--grid"); c.lineWidth = 1; c.beginPath(); for (let i = 0; i <= LT.w; i++) { c.moveTo(i * S, 0); c.lineTo(i * S, cv.height); c.moveTo(0, i * S); c.lineTo(cv.width, i * S); } c.stroke();
   for (let i = 0; i < B.length; i++) if (B[i]) { const x = i % LT.w * S, y = Math.floor(i / LT.w) * S; if (B[i] === 9) { c.fillStyle = css("--mute"); c.fillRect(x + 2, y + 2, S - 4, S - 4); } else { c.fillStyle = css(PC[B[i] - 1]); c.globalAlpha = 0.72; c.fillRect(x + 1, y + 1, S - 2, S - 2); c.globalAlpha = 1; if (B[i] === 2) { c.fillStyle = css("--card"); c.fillRect(x + 8, y + 8, 4, 4); } if (B[i] === 3) { c.strokeStyle = css("--card"); c.lineWidth = 2; c.beginPath(); c.moveTo(x + 5, y + 15); c.lineTo(x + 15, y + 5); c.stroke(); } } }
+  if (ar && ar.door) { c.textAlign = "center"; c.textBaseline = "middle"; for (const o of ar.door) if (!B[o.c]) { const x = o.c % LT.w * S, y = Math.floor(o.c / LT.w) * S, op = doorOpen(o, ar.tk); c.fillStyle = css(op ? "--card" : "--ink"); c.fillRect(x, y, S, S); c.strokeStyle = css("--ink"); c.lineWidth = 2; c.setLineDash(op ? [4, 3] : []); c.strokeRect(x + 1, y + 1, S - 2, S - 2); c.setLineDash([]); c.fillStyle = css(op ? "--ink" : "--card"); c.font = "700 14px system-ui,sans-serif"; c.fillText(doorIn(o, ar.tk), x + S / 2, y + S / 2 + 1); }
+    for (const o of ar.lane) if (!B[o.c]) { const x = o.c % LT.w * S + S / 2, y = Math.floor(o.c / LT.w) * S + S / 2; c.fillStyle = css("--s3"); c.fillRect(x - S / 2, y - S / 2, S, S); c.fillStyle = css("--card"); c.font = "700 15px system-ui,sans-serif"; c.fillText(ARW[o.d], x, y + 1); } }
   heads.forEach((h, i) => { const x = h % LT.w * S + S / 2, y = Math.floor(h / LT.w) * S + S / 2; c.fillStyle = css("--ink"); c.beginPath(); i === 0 ? c.arc(x, y, 9, 0, 7) : c.rect(x - 8, y - 8, 16, 16); c.fill(); c.fillStyle = css(PC[i]); c.beginPath(); i === 0 ? c.arc(x, y, 6, 0, 7) : c.rect(x - 5, y - 5, 10, 10); c.fill(); if (live && !live[i]) { c.strokeStyle = css("--bad"); c.lineWidth = 3; c.beginPath(); c.moveTo(x - 8, y - 8); c.lineTo(x + 8, y + 8); c.moveTo(x + 8, y - 8); c.lineTo(x - 8, y + 8); c.stroke(); } });
   if (hint != null) { const h = NX[heads[0]][hint]; if (h >= 0) { c.strokeStyle = css("--s3"); c.lineWidth = 3; c.strokeRect(h % LT.w * S + 3, Math.floor(h / LT.w) * S + 3, S - 6, S - 6); } }
 }
@@ -342,7 +436,7 @@ function ltTick(d) {
   if (g.t % 8 === 0 || !run) save(); ltPaint();
 }
 const ltWant = g => g.next != null ? g.next : g.p[0].d;
-function ltPaint() { const g = G, h = store.cur.adv === "coach" ? ltBots.expert(g) : null; if ($("ltc")) ltDraw($("ltc"), g.B, g.p.map(q => q.c), g.p.map(q => q.live), h); if ($("ltT")) $("ltT").textContent = `Move ${g.tk}`; }
+function ltPaint() { const g = G, h = store.cur.adv === "coach" ? ltBots.expert(g) : null; if ($("ltc")) ltDraw($("ltc"), g.B, g.p.map(q => q.c), g.p.map(q => q.live), h, g); if ($("ltT")) $("ltT").textContent = `Move ${g.tk}`; }
 function ltTurn(d) { const g = G; if (!g || !store.cur || !M[store.cur.m]) return; if (sel && sel.show) return; if (spd() === "step") { if (d !== (g.p[0].d + 2) % 4) ltTick(d); return; } if (d !== (g.p[0].d + 2) % 4) g.next = d; if (!run) ltGo(); }
 function ltGo() { const s = SPD.find(x => x[0] === spd()); if (!s[2] || run) return; run = setInterval(() => { if (document.hidden || !$("ltc") || !$("ltc").offsetParent) { ltStop(); ltBtn(); return; } ltTick(ltWant(G)); }, s[2]); ltBtn(); }
 function ltBtn() { const b = $("pGo"); b.disabled = false; b.classList.toggle("hide", spd() === "step"); b.textContent = run ? "Pause" : G && G.tk ? "Keep going" : "Start the round"; }
@@ -351,7 +445,7 @@ const playLt = () => {
   const g = G, l = g.hist[g.hist.length - 1]; ltStop();
   $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
   $("pPace").innerHTML = pace(g.rd, LT.rounds, `Round ${g.rd + 1} of ${LT.rounds}`, `${g.pts} points`);
-  $("pState").innerHTML = (l && g.tk === 0 ? note(`Round ${l.t}: ${RT[l.res]} +${l.pts} points.`, /win/.test(l.res) ? "" : "warn") : "") + `<canvas id="ltc" role="img" aria-label="Arena. You are the round marker." style="display:block;width:100%;max-width:440px;margin:0 auto;border:2px solid var(--ink2);border-radius:6px;touch-action:none"></canvas><div class="legend" style="justify-content:center"><span style="color:var(--acc)">● You</span><span style="color:var(--s2)">■ Intruder</span>${g.p.length > 2 ? '<span style="color:var(--s4)">■ Second intruder</span>' : ""}<span id="ltT"></span></div>
+  $("pState").innerHTML = (l && g.tk === 0 ? note(`Round ${l.t}: ${RT[l.res]} +${l.pts} points.`, /win/.test(l.res) ? "" : "warn") : "") + `<canvas id="ltc" role="img" aria-label="Arena. You are the round marker." style="display:block;width:100%;max-width:440px;margin:0 auto;border:2px solid var(--ink2);border-radius:6px;touch-action:none"></canvas><div class="legend" style="justify-content:center"><span style="color:var(--acc)">● You</span><span style="color:var(--s2)">■ Intruder</span>${g.p.length > 2 ? '<span style="color:var(--s4)">■ Second intruder</span>' : ""}<span id="ltT"></span></div>${g.door ? '<div class="legend" style="justify-content:center"><span>▢ Door, open</span><span>■ Door, shut</span><span style="color:var(--s3)">▲ One-way lane</span></div><p class="sub" style="text-align:center;margin:4px 0 0">The number is how many moves until the door changes.</p>' : ""}
     <div class="lpad">${[0, 3, 1, 2].map(d => `<button type="button" data-d="${d}" style="grid-area:${"urdl"[d]}" aria-label="${DN[d]}">${ARW[d]}</button>`).join("")}</div>`;
   $("pCtl").innerHTML = choice("lsp", "Speed", SPD.map(s => [s[0], s[1]]), spd()); wire(); $("lsp").addEventListener("input", () => { ltStop(); store.spd = $("lsp").value; save(); ltBtn(); });
   document.querySelectorAll("[data-d]").forEach(b => b.onpointerdown = e => { e.preventDefault(); ltTurn(+b.dataset.d); }); document.querySelectorAll("[data-d]").forEach(b => b.onclick = e => { if (e.detail === 0) ltTurn(+b.dataset.d); });
@@ -362,6 +456,44 @@ const playLt = () => {
 const PLAY = Object.fromEntries(ORDER.map(k => [k, playLt]));
 const COACH = Object.fromEntries(ORDER.map(k => [k, g => "The green outline on the board is the square the expert would take next. It picks the move that leaves the most ground you can reach before anyone else."]));
 const NUDGE = Object.fromEntries(ORDER.map(k => [k, g => { const l = g.hist[g.hist.length - 1]; if (!l || g.tk) return null; if (l.res === "boxed") return "You were cut off in the smaller pocket. Cross in front of them earlier, while there's still open ground to claim."; if (l.res === "crash" && l.tk < 25) return "That was an early crash. The slower speeds, or one move per tap, give you time to look ahead."; return null; }]));
+// ===== two responders: board and orders =====
+const AB = ["A", "B"];
+function tmEta(g, k) { if (g.gates[k].c === g.x) return 0; const n = g.gates.length, T = Array(n).fill(999), done = Array(n).fill(false), R = tmRooms(g, g.x); g.gates.forEach((h, i) => { if (!g.shut[i] && h.c !== g.x && h.rm.some(m => m >= 0 && R.includes(m))) T[i] = g.wait + manh(g.x, h.c); }); for (;;) { let u = -1; for (let i = 0; i < n; i++) if (!done[i] && T[i] < 999 && (u < 0 || T[i] < T[u])) u = i; if (u < 0) return null; if (u === k) return T[u]; done[u] = true; if (g.gates[u].exit) continue; for (let j = 0; j < n; j++) if (!done[j] && !g.shut[j] && g.gates[j].c !== g.x && g.gates[j].rm.some(m => m >= 0 && g.gates[u].rm.includes(m))) T[j] = Math.min(T[j], T[u] + TM.look + manh(g.gates[u].c, g.gates[j].c)); } }
+function tmDraw(cv, g, o) {
+  const S = 30, c = cv.getContext("2d"), P = tmPocket(g, g.x), xy = p => [p % LT.w * S + S / 2, Math.floor(p / LT.w) * S + S / 2], at = i => c.fillText(i[0], i[1], i[2] + 1); cv.width = cv.height = LT.w * S; c.fillStyle = css("--card"); c.fillRect(0, 0, cv.width, cv.height);
+  for (let m = 0; m < 16; m++) if (P.has(m)) { const a = TS[m % 4], b = TS[Math.floor(m / 4)]; c.fillStyle = css("--s2"); c.globalAlpha = 0.16; c.fillRect(a[0] * S, b[0] * S, (a[1] - a[0] + 1) * S, (b[1] - b[0] + 1) * S); c.globalAlpha = 1; }
+  c.fillStyle = css("--mute"); for (let i = 0; i < 21; i++) for (let j = 0; j < 21; j++) if (TW.includes(i) || TW.includes(j)) { const k = cell(i, j); if (!g.gates.some(h => h.c === k)) c.fillRect(i * S + 7, j * S + 7, S - 14, S - 14); }
+  for (const w of TW) for (const [ax, bx] of [[1, 0], [0, 1]]) for (let i = 0; i < 20; i++) { const p = ax ? cell(i, w) : cell(w, i), q = ax ? cell(i + 1, w) : cell(w, i + 1); if (g.gates.some(h => h.c === p || h.c === q)) continue; const [x, y] = xy(p); c.fillRect(x - 8, y - 8, ax ? S + 16 : 16, bx ? S + 16 : 16); }
+  const line = (pts, col, dash, w) => { c.strokeStyle = col; c.lineWidth = w; c.setLineDash(dash); c.beginPath(); pts.forEach((p, i) => { const [x, y] = xy(p); i ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke(); c.setLineDash([]); };
+  if (o.trail) line(o.trail, css("--s2"), [3, 6], 4); if (o.ord) o.ord.forEach((k, i) => { if (k < 0) return; const p = [g.a[i].c]; let n = 0; while (p[p.length - 1] !== g.gates[k].c && n++ < 60) p.push(tmWalk(g, p[p.length - 1], tmHop(g, p[p.length - 1], k))); line(p, css(i ? "--s3" : "--acc"), i ? [4, 8] : [14, 7], 5); });
+  c.textAlign = "center"; c.textBaseline = "middle"; g.gates.forEach((h, i) => { const [x, y] = xy(h.c), sh = g.shut[i], cx = clamp(x, 21, cv.width - 21), cy = clamp(y, 21, cv.height - 21); c.fillStyle = sh ? css("--ink") : css("--card"); c.strokeStyle = h.exit && !sh ? css("--bad") : css("--ink"); c.lineWidth = 3; c.beginPath(); if (sh) c.rect(cx - 17, cy - 17, 34, 34); else c.arc(cx, cy, 18, 0, 7); c.fill(); c.stroke(); if (h.exit && !sh) { c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, 13, 0, 7); c.stroke(); } if (o.hint && o.hint.includes(i)) { c.strokeStyle = css("--good"); c.lineWidth = 5; c.strokeRect(cx - 23, cy - 23, 46, 46); } c.fillStyle = sh ? css("--card") : css("--ink"); c.font = "700 20px system-ui,sans-serif"; at([i + 1, cx, cy]); });
+  const head = (p, col, t, sq) => { const [x0, y0] = xy(p), g0 = g.gates.some(h => h.c === p), x = clamp(x0 + (g0 ? 22 : 0), 16, cv.width - 16), y = clamp(y0 + (g0 ? 22 : 0), 16, cv.height - 16); c.fillStyle = col; c.strokeStyle = css("--card"); c.lineWidth = 3; c.beginPath(); sq ? c.rect(x - 14, y - 14, 28, 28) : c.arc(x, y, 16, 0, 7); c.fill(); c.stroke(); c.fillStyle = css("--card"); c.font = "700 20px system-ui,sans-serif"; at([t, x, y]); };
+  head(g.x, css("--s2"), "!", true); g.a.forEach((q, i) => head(q.c, css(i ? "--s3" : "--acc"), AB[i]));
+}
+const tmGate = (g, k) => `${g.gates[k].exit ? "exit" : "gate"} ${k + 1}`;
+const playTm = () => {
+  const g = G, l = g.hist[g.hist.length - 1]; ltStop(); if (!sel || !sel.tm || sel.t !== g.t || sel.seed !== g.seed) { sel = { tm: true, t: g.t, seed: g.seed, o: g.a.map(q => q.o), w: g.a[0].o < 0 || g.a[1].o >= 0 ? 0 : 1, open: sel && sel.open }; }
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pGo").classList.remove("hide"); $("pGo").textContent = "Go"; $("pPace").innerHTML = pace(g.rd, TM.rounds, `Round ${g.rd + 1} of ${TM.rounds}`, `${g.pts} points`);
+  const news = []; if (l && g.tk === 0) news.push(note(`Round ${l.t}: ${l.res === "contained" ? `contained, with ${l.rooms} ${l.rooms === 1 ? "room" : "rooms"} cut off.` : "the intruder got out."} +${l.pts} points.`, l.res === "contained" ? "" : "warn")); const ex = g.gates.map((h, i) => i).filter(i => g.gates[i].exit && !g.shut[i]), new1 = g.log.filter(x => x[0] === g.tk).map(x => `${AB[x[1]]} shut ${tmGate(g, x[2])}.`), here = g.gates.findIndex(h => h.c === g.x);
+  if (g.tk) news.push(note(`${new1.join(" ")}${here >= 0 && g.wait === TM.look ? ` The intruder came through gate ${here + 1} and is looking around.` : ""} It seems to be making for ${tmGate(g, g.way[0])}.`));
+  const ord = i => { const k = sel.o[i]; if (k < 0) return "waiting where they are"; const d = tmFar(g, g.a[i].c, k), e = tmEta(g, k); return `${tmGate(g, k)}, there in ${d}${e == null ? "" : `. The intruder could be there in ${e}`}`; };
+  $("pState").innerHTML = news.join("") + `<canvas id="tmc" role="img" aria-label="Map of sixteen rooms with numbered gates. The same choices are in the list below." style="display:block;width:100%;max-width:480px;margin:0 auto;border:2px solid var(--ink2);border-radius:6px"></canvas><div class="legend" style="justify-content:center"><span style="color:var(--s2)">■ Intruder</span><span>○ Gate</span><span style="color:var(--bad)">◎ Exit</span><span>■ Shut</span></div><p class="sub" style="margin-bottom:0">Shaded rooms are the ones the intruder can still reach.</p>`;
+  $("pCtl").innerHTML = `<div class="ctl"><span class="lbl">Who are you sending?</span><span class="sub">Then tap a numbered gate on the map, or pick one from the list.</span><div class="chips" style="margin-top:6px" role="group" aria-label="Who are you sending?">${AB.map((n, i) => `<button type="button" class="chip" data-w="${i}" aria-pressed="${sel.w === i}">Responder ${n}</button>`).join("")}<button type="button" class="chip" data-g="-1">Wait here</button></div></div><p style="font-size:14px;margin:8px 0" aria-live="polite">${AB.map((n, i) => `<b>${n}</b>: ${ord(i)}.`).join("<br>")}</p>
+    <details id="tmL" ${sel.open ? "open" : ""}><summary>List of gates</summary><div class="chips" style="margin-top:8px">${g.gates.map((h, i) => g.shut[i] ? "" : `<button type="button" class="chip" data-g="${i}" aria-pressed="${sel.o[sel.w] === i}">${h.exit ? "Exit" : "Gate"} ${i + 1}<span style="display:block;font-size:11px;opacity:.8">${AB[sel.w]} in ${tmFar(g, g.a[sel.w].c, i)}${tmEta(g, i) == null ? "" : `, it in ${tmEta(g, i)}`}</span></button>`).join("")}</div></details>`;
+  const redo = () => { const y = window.scrollY; renderPlay(); window.scrollTo(0, y); }, give = k => { sel.o[sel.w] = k; if (k >= 0 && sel.o[1 - sel.w] === k) sel.o[1 - sel.w] = -1; sel.w = 1 - sel.w; redo(); };
+  document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { sel.w = +b.dataset.w; redo(); }); document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => give(+b.dataset.g)); $("tmL").addEventListener("toggle", () => { if ($("tmL")) sel.open = $("tmL").open; });
+  const cv = $("tmc"), h = store.cur.adv === "coach" ? tmExpert(g) : null; tmDraw(cv, g, { ord: sel.o, hint: h }); cv.onclick = e => { const r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * 21 - 0.5, y = (e.clientY - r.top) / r.height * 21 - 0.5; let b = 2.6, k = -1; g.gates.forEach((q, i) => { const d = Math.hypot(q.c % 21 - x, Math.floor(q.c / 21) - y); if (!g.shut[i] && d < b) { b = d; k = i; } }); if (k >= 0) give(k); };
+  $("pGo").disabled = sel.o[0] < 0 && sel.o[1] < 0; if ($("pGo").disabled) $("pGo").textContent = "Give at least one order"; $("pGo").onclick = () => { const a = sel.o.slice(); act(a); };
+  $("pChartH").textContent = "Rounds so far"; $("pChart").innerHTML = g.hist.length ? `<table><tr><th>Round</th><th>Result</th><th>Rooms cut off</th><th>Points</th></tr>${g.hist.map(h => `<tr><td>${h.t}</td><td>${h.res === "contained" ? "Contained" : "Got out"}</td><td>${h.res === "contained" ? h.rooms : "–"}</td><td>${h.pts}</td></tr>`).join("")}</table>` : '<p class="sub">Each finished round is listed here.</p>';
+};
+document.addEventListener("click", e => { const b = e.target.closest("[data-tmuse]"); if (!b || !G || !G.team) return; const y = window.scrollY; sel.o = tmExpert(G).slice(); renderPlay(); window.scrollTo(0, y); });
+PLAY.tm = playTm;
+COACH.tm = g => { const a = tmExpert(g); return `The expert would send ${AB.map((n, i) => a[i] < 0 ? `${n} nowhere yet` : `<b>${n} to ${tmGate(g, a[i])}</b>`).join(" and ")}. It tried every pair of orders and kept the one that ends with the intruder in the fewest rooms.<div style="margin-top:8px"><button type="button" class="ghost" data-tmuse="1">Give those orders</button></div>`; };
+NUDGE.tm = g => {
+  const l = g.hist[g.hist.length - 1]; if (l && !g.tk && l.res === "escaped") return "It got out. Look for the fewest gates that stand between it and every exit, and send people there instead of toward the intruder.";
+  if (sel && sel.tm) for (const i of [0, 1]) { const k = sel.o[i]; if (k < 0) continue; const e = tmEta(g, k); if (e == null) return `The intruder can no longer get to ${tmGate(g, k)}. ${AB[i]} would be more use somewhere else.`; if (e < tmFar(g, g.a[i].c, k)) return `The intruder could be through ${tmGate(g, k)} before ${AB[i]} gets there. A gate farther along its way might be the safer one.`; }
+  if (l && !g.tk && l.rooms > 5) return `You contained it, but ${l.rooms} rooms were cut off. Shutting gates closer to it keeps more of the building working.`; return null;
+};
 const ADV = {
   off: ["Off", "No hints. Just you and the numbers."],
   nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
@@ -448,7 +580,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { t0: "straight ahead", t1: "straight ahead", t2: "straight ahead" };
+const NAIVE = { t0: "straight ahead", t1: "straight ahead", t2: "straight ahead", t3: "straight ahead", tm: "nearest gates" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -475,10 +607,22 @@ const gaugeLt = g => { const H = g.hist, w = H.filter(h => /win/.test(h.res)), b
   { name: "Space you held at the end", v: bx.length ? mean(bx.map(h => h.room)) : null, good: 110, ok: 50, hi: true, show: bx.length ? Math.round(mean(bx.map(h => h.room))) + " squares" : "–", dir: "Ideally 110 or more.", why: "The ground you can still reach is what decides a round." },
   { name: "Turns per ten moves", v: mean(H.map(h => 10 * h.turns / Math.max(1, h.tk))), good: 3.5, ok: 5, hi: false, show: mean(H.map(h => 10 * h.turns / Math.max(1, h.tk))).toFixed(1), dir: "Ideally under 3.5.", why: "Every wiggle uses up squares you'll want later." }]; };
 const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeLt]));
-const revealLt = g => { $("dRevealH").textContent = "How each round ended"; $("dReveal").innerHTML = g.hist.map((h, i) => `<p style="font-size:14px;margin:10px 0 6px"><b>Round ${h.t}.</b> ${RT[h.res]}${h.theirs ? ` You had ${h.room} squares and they had ${h.theirs}.` : ""} ${h.pts} points.</p><canvas data-r="${i}" role="img" aria-label="Final board of round ${h.t}" style="display:block;width:100%;max-width:300px;border:1px solid var(--line);border-radius:6px"></canvas>`).join(""); document.querySelectorAll("[data-r]").forEach(c => { const h = g.hist[+c.dataset.r]; ltDraw(c, h.B, h.heads); }); };
+const revealLt = g => { $("dRevealH").textContent = "How each round ended"; $("dReveal").innerHTML = g.hist.map((h, i) => `<p style="font-size:14px;margin:10px 0 6px"><b>Round ${h.t}.</b> ${RT[h.res]}${h.theirs ? ` You had ${h.room} squares and they had ${h.theirs}.` : ""} ${h.pts} points.</p><canvas data-r="${i}" role="img" aria-label="Final board of round ${h.t}" style="display:block;width:100%;max-width:300px;border:1px solid var(--line);border-radius:6px"></canvas>`).join(""); document.querySelectorAll("[data-r]").forEach(c => { const h = g.hist[+c.dataset.r]; ltDraw(c, h.B, h.heads, null, null, h); }); };
 const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealLt]));
 const LESSON = Object.fromEntries(ORDER.map(k => [k, g => `<p>New players chase the intruder. The expert ignores where they are now and asks which squares it can reach first. It claims the middle early, lays one long wall between them and the open ground, and only then worries about filling its own side neatly.</p>
   <p><b>Carry this out:</b> containing someone isn't the same as catching them. Decide which parts of the network they can't be allowed to reach, get there first, and wall that off. A wall in the wrong place boxes you in instead.</p>`]));
+
+GAUGES.tm = g => { const H = g.hist, X = runBot("tm", g.seed, "expert").hist, C = H.filter(h => h.res === "contained"), late = mean(H.map(h => h.log.length)); return [
+  { name: "Rounds contained", v: C.length, good: 3, ok: 2, hi: true, show: C.length + " of 3", dir: "Ideally all 3.", why: "Every map can be won with the right orders. The game checks before it uses one." },
+  { name: "Rooms cut off when you contained it", v: C.length ? mean(C.map(h => h.rooms)) : null, good: 3, ok: 5, hi: false, show: C.length ? `${mean(C.map(h => h.rooms)).toFixed(1)} on average (expert ${mean(X.map(h => h.rooms)).toFixed(1)})` : "–", dir: "Fewer is better.", why: "Whoever works in those rooms is locked in with the problem until you clear it." },
+  { name: "Gates shut per round", v: late, good: mean(X.map(h => h.log.length)) + 0.7, ok: mean(X.map(h => h.log.length)) + 2, hi: false, show: `${late.toFixed(1)} (expert ${mean(X.map(h => h.log.length)).toFixed(1)})`, dir: "Few, in the right places.", why: "A gate shut where the intruder wasn't going costs you the walk." }]; };
+REVEAL.tm = g => { const X = runBot("tm", g.seed, "expert"); $("dRevealH").textContent = "How each round ended"; const line = h => h.res === "contained" ? `contained it in ${h.rooms} ${h.rooms === 1 ? "room" : "rooms"}` : "it got out"; $("dReveal").innerHTML = `<p class="sub">The dotted line is the way the intruder went.</p>` + g.hist.map((h, i) => `<p style="font-size:14px;margin:12px 0 6px"><b>Round ${h.t}.</b> You: ${line(h)}, ${h.pts} points. Expert: ${line(X.hist[i])}, ${X.hist[i].pts} points${X.hist[i].log.length ? `, after shutting ${X.hist[i].log.map(q => q[2] + 1).join(", ")}` : ""}.</p><canvas data-tr="${i}" role="img" aria-label="Final map of round ${h.t}" style="display:block;width:100%;max-width:340px;border:1px solid var(--line);border-radius:6px"></canvas>`).join(""); document.querySelectorAll("[data-tr]").forEach(c => { const h = g.hist[+c.dataset.tr]; tmDraw(c, { gates: h.gates, shut: h.shut, x: h.x, a: h.a.map(c => ({ c })) }, { trail: h.trail }); }); };
+LESSON.tm = () => `<p>The intruder needs one open way out. You need to close them all, so a race along behind it is a race you lose. The way to win is to ignore where it's standing and find the gates that separate it from every exit. Work out which of those your people can reach first, start there, and let the rest go.</p>
+  <p>Then it tightens up. Shutting the exits themselves is safe, but it leaves the intruder most of the building. Each gate you close nearer to it gives rooms back to the people who need them, at the risk of arriving too late.</p>
+  <p><b>Carry this out:</b> when something is loose, ask what separates it from what matters, and who can get to that line in time. Give each person one place to hold. Then see if you can afford a tighter line.</p>`;
+LESSON.t3 = () => `<p>A door that's shut now will open again, so it isn't a wall. It's a wall with an appointment. The expert treats the ground behind a shut door as still open to both sides. What does close an opening for good is a trail through it, so it pays to get to a doorway before the intruder does.</p>
+  <p>One-way lanes are lopsided. If you can get into their room and they can't get into yours, you're the only one with a choice to make.</p>
+  <p><b>Carry this out:</b> openings decide more than open ground does. List the ways in and out, note which ones are timed and which only go one way, and take the opening that leaves you with more of them than the other side.</p>`;
 
 function chart(el, series, o) {
   o = o || {};
