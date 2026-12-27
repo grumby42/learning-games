@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Last Good Copy</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261227-2355Z | SHIPPED: 2026-12-27T23:55:59Z -->
+<meta name="build-id" content="ARCD-20261227-2355Z">
+<meta name="shipped-utc" content="2026-12-27T23:55:59Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -113,6 +113,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.chip:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -178,6 +179,12 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>In 1974 John W. Young worked out a rule of thumb for long computer jobs: the best time between saves is about the square root of 2 × the time a save takes × the average time between failures. If a save takes 1 minute and failures come every 200 minutes, save about every 20 minutes. Save more often and you waste time saving. Save less often and you lose too much work each time.</p></details>
     <details><summary>Risk is chance times distance</summary>
       <p>A 35% stop that would cost you two stops is a small risk. A 25% stop that would cost you eight is a big one. Multiply the two before you compare them.</p></details>
+    <details><summary>Borrowing against later</summary>
+      <p>In 1992 the programmer Ward Cunningham compared shipping code you know isn't quite right to going into debt. A little speeds you up, as long as you pay it back soon. If you don't, all the time spent working around it is the interest, and it can bring a whole organization to a stop. That's where the term "technical debt" comes from, and it's what mess stands for in the season.</p></details>
+    <details><summary>Flaky tests are everywhere</summary>
+      <p>In 2016 Google said about 1.5% of its test runs gave a flaky result, one that can pass or fail without the code changing. That sounds small, but almost 16% of its tests had some flakiness, and about 84% of the times a test went from passing to failing, a flaky test was involved. People learn to ignore an alarm that's usually wrong.</p></details>
+    <details><summary>Fast or stable?</summary>
+      <p>DORA, a long-running research program on how teams deliver software, says it has repeatedly found that speed and stability are not tradeoffs. The best teams do well on both. The season is built so you can see one way that could happen: fewer failures mean less work done twice.</p></details>
     <details><summary>Shared choices</summary>
       <p>Every tile you leave is one a rival can take. Sometimes the best tile isn't the one that helps you most. It's the one that would hurt you most in someone else's hands.</p></details>
     <details><summary>Try it on a few first</summary>
@@ -191,6 +198,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <li>Young, J. W. (1974) <a href="https://graal.ens-lyon.fr/~abenoit/CR02/papers/young.pdf" target="_blank" rel="noopener">A first order approximation to the optimum checkpoint interval</a>. <i>Communications of the ACM</i> 17(9).</li>
       <li>Google, <i>The Site Reliability Workbook</i>, <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">chapter 16: Canarying Releases</a>.</li>
       <li>CISA, <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener"><i>#StopRansomware Guide</i></a>.</li>
+      <li>Ward Cunningham (1992) <a href="https://c2.com/doc/oopsla92.html" target="_blank" rel="noopener">The WyCash Portfolio Management System</a>, OOPSLA '92.</li>
+      <li>Google Testing Blog (May 2016) <a href="https://testing.googleblog.com/2016/05/flaky-tests-at-google-and-how-we.html" target="_blank" rel="noopener">Flaky Tests at Google and How We Mitigate Them</a>.</li>
+      <li>DORA, <a href="https://dora.dev/guides/dora-metrics/" target="_blank" rel="noopener">software delivery performance metrics</a>.</li>
     </ul>
   </div>
 </section>
@@ -212,6 +222,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Model notes</h2>
     <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. New tiles are drawn with these chances out of ten: one 1, two each of 2, 3, 4 and 5, and one 6. You don't need an exact number to release. Rivals can't be landed on at stops 9, 18 and 27. A crew with a pair on a stop blocks others from landing there but not from passing. You score a point for each stop covered, 20 for each update released, 40 for finishing first, and your lead over the best rival. In the first mission rivals make a random move 20% of the time, in the second 12%, and in the third never. The failure percentages are invented, and real releases don't race head to head like this. The expert plays the whole race in eight styles and keeps the one that scored best on that seed, so it has some hindsight that you don't, and luck with the tiles still matters. If the expert does badly on a seed, scores are measured against a minimum of 90 points.</p>
+    <p class="sub"><b>The season.</b> Races score the same way, without counting update C. You start with 8 credits and 2 mess. Each point of mess adds 3.5% to the chance that any stop fails you, apart from good copies, and each level of tests cuts all of your chances by 40%. Mess grows by 2 after each race, plus 1 for a rush you used. The rivals play as they do in the second mission for two races, then as in the third. All of these numbers are invented. The expert tries eight shopping plans, several points at which to stop spending, and eight ways of racing, and keeps the best combination it finds for that seed.</p>
   </div>
 </section>
 
@@ -242,14 +253,15 @@ const rbTile = r => [1, 2, 2, 3, 3, 4, 4, 5, 5, 6][Math.floor(r() * 10)];
 function rbNew(seed, lvl) { const g = { seed, lvl, r: rng(seed * 61 + lvl * 137 + 29), t: 0, over: false, out: null, hist: [], log: [], at: [0, 1, 2].map(() => [0, 0, 0]), sv: [0, 1, 2].map(() => [0, 0, 0]), pool: [], back: [0, 0, 0], lost: [0, 0, 0], sent: 0, saves: 0 }; for (let k = 0; k < RB.pool; k++) g.pool.push(rbTile(g.r)); g.hist.push(rbSum(g)); return g; }
 const rbSum = g => g.at.map(a => a[0] + a[1] + a[2]);
 const homeN = (g, p) => g.at[p].filter(x => x >= RB.n).length;
-const fall = (g, p, u) => Math.max(g.sv[p][u], ...RB.cp.filter(c => c <= g.at[p][u]), 0);
+const cps = (g, p) => p === 0 && g.mod ? RB.cp.concat(g.mod.cp) : RB.cp;   // in a season you can own extra good-copy stops
+const fall = (g, p, u) => Math.max(g.sv[p][u], ...cps(g, p).filter(c => c <= g.at[p][u]), 0);
 const pair = (g, q, x) => g.at[q].filter(y => y === x).length > 1;
-const riskAt = (g, x) => g.lvl > 0 ? RISK[x] || 0 : 0;
+const riskAt = (g, x, p) => { const r = g.lvl > 0 ? RISK[x] || 0 : 0; return p === 0 && g.mod ? (x >= RB.n || cps(g, 0).includes(x) || FAULT.includes(x) ? 0 : Math.min(0.9, (r + g.mod.base) * g.mod.risk)) : r; };
 // where a move ends: null if a rival pair is in the way of landing
 function dest(g, p, u, n) {
   const from = g.at[p][u]; if (from >= RB.n) return null; let x = Math.min(RB.n, from + n), lane = 0; if (LANE[x]) { lane = x; x = LANE[x]; }
   const safe = x >= RB.n || RB.cp.includes(x); if (!safe && [0, 1, 2].some(q => q !== p && pair(g, q, x))) return null;
-  return { from, x, lane, fault: FAULT.includes(x), risk: riskAt(g, x), hit: safe || FAULT.includes(x) ? [] : [0, 1, 2].filter(q => q !== p).flatMap(q => g.at[q].map((y, v) => y === x ? [q, v] : null).filter(Boolean)) };
+  return { from, x, lane, fault: FAULT.includes(x), risk: riskAt(g, x, p), hit: safe || FAULT.includes(x) ? [] : [0, 1, 2].filter(q => q !== p).flatMap(q => g.at[q].map((y, v) => y === x ? [q, v] : null).filter(Boolean)) };
 }
 // moves: ["m",tile,update], ["s",tile,update] saves an update where it stands, ["x",tile] discards when nothing else is possible
 function rbMoves(g, p) { const L = [], seen = new Set(); g.pool.forEach((n, k) => { if (seen.has(n)) return; seen.add(n); for (let u = 0; u < 3; u++) if (dest(g, p, u, n)) L.push(["m", k, u]); }); let lo = 0; g.pool.forEach((n, k) => { if (n < g.pool[lo]) lo = k; }); for (let u = 0; u < 3; u++) if (g.at[p][u] > fall(g, p, u) && g.at[p][u] < RB.n) for (const k of new Set([lo, g.pool.indexOf(Math.max(...g.pool))])) L.push(["s", k, u]); return L.length ? L : [["x", 0]]; }
@@ -263,7 +275,7 @@ function rbDo(g, p, a) {
 // How good a move looks to crew p. o: risk aversion (fear), appetite for sending rivals back (bite), value of saving, look at tiles left for rivals (deny)
 function rbScore(g, p, a, o) {
   const at = g.at.map(x => x.slice()), sv = g.sv.map(x => x.slice()), n = g.pool[a[1]], pool = g.pool.filter((x, k) => k !== a[1]); let v = 0;
-  const F = (q, u) => Math.max(sv[q][u], ...RB.cp.filter(c => c <= at[q][u]), 0), sum = g.at.map(x => x[0] + x[1] + x[2]), top = q => (sum[q] >= Math.max(...sum.filter((x, i) => i !== p)) ? 1.3 : 0.7);
+  const F = (q, u) => Math.max(sv[q][u], ...cps(g, q).filter(c => c <= at[q][u]), 0), sum = g.at.map(x => x[0] + x[1] + x[2]), top = q => (sum[q] >= Math.max(...sum.filter((x, i) => i !== p)) ? 1.3 : 0.7);
   if (a[0] === "x") return -99; const u = a[2];
   if (a[0] === "m") { const d = dest(g, p, u, n); at[p][u] = d.x; if (d.fault) { at[p][u] = F(p, u); v += at[p][u] - d.from; } else { v += d.x - d.from; for (const [q, w] of d.hit) { v += o.bite * top(q) * (at[q][w] - F(q, w)); at[q][w] = F(q, w); } if (d.risk) v -= d.risk * (d.x - F(p, u)); } if (d.x >= RB.n) v += o.home; else if (RB.cp.includes(d.x)) v += 1; }
   else sv[p][u] = at[p][u];
@@ -276,6 +288,7 @@ const rbPick = (g, p, o) => { let best = null, bv = -1e9; for (const a of rbMove
 const RIV = [{ fear: 0.2, bite: 0.4, home: 3, near: 0.4, miss: 0.2 }, { fear: 0.4, bite: 0.5, home: 3, near: 0.4, miss: 0.12 }, { fear: 0.9, bite: 0.9, home: 5, near: 0.5, deny: 0.15, next: 0.2, miss: 0 }];
 function rbStep(g, a) {
   if (g.over || !rbDo(g, 0, a)) return;
+  if (a[3] && g.rush > 0 && homeN(g, 0) < 3) { g.rush--; g.rushed = true; g.log[g.log.length - 1].rush = true; return; } g.rushed = false;   // a rush: go again before the rivals do
   for (const p of [1, 2]) { if (homeN(g, p - 1) === 3) break; const L = rbMoves(g, p), o = RIV[g.lvl]; rbDo(g, p, g.r() < o.miss ? L[Math.floor(g.r() * L.length)] : rbPick(g, p, o)); }
   g.t++; g.hist.push(rbSum(g)); const w = [0, 1, 2].find(p => homeN(g, p) === 3); if (w != null) { g.over = true; g.win = w; g.out = w === 0 ? "won" : "beaten"; } else if (g.t >= RB.rounds) { g.over = true; g.out = "time"; }
 }
@@ -290,14 +303,53 @@ const rbNaive = g => { const L = rbMoves(g, 0).filter(a => a[0] === "m"); return
 const rbBots = { expert: g => rbPick(g, 0, rbStyle(g.seed, g.lvl)), naive: rbNaive };
 const RM = i => ({ make: s => rbNew(s, i), step: rbStep, points: rbPoints, bots: rbBots, floor: 90 });
 
+// ===================== the season =====================
+// Four short races. Winnings buy better tests, more good copies, a rush, or time to clean up. Whatever you don't spend counts a little at the end.
+const SS = { races: 4, start: 8, keep: 3, test: [5, 7, 9], copy: [5, 7], rush: [7, 10], clean: 2, extra: [[12, 24], [6, 33]], mess: 0.035, grow: 2, debt: 2, cut: 0.6 };
+const SS_RIV = [1, 1, 2, 2];
+function ssRace(g) {
+  const i = g.i, r = rbNew(g.seed * 7 + i * 13 + 5, SS_RIV[i]); r.at = [0, 1, 2].map(() => [0, 0, RB.n]); r.hist = [rbSum(r)];   // update C is already out, so a race is short
+  r.mod = { base: SS.mess * g.debt, risk: Math.pow(SS.cut, g.up.test), cp: SS.extra.slice(0, g.up.copy).flat() }; r.rush = g.up.rush; g.race = r; g.phase = "race"; g.debt0 = g.debt;
+}
+function ssNew(seed) { return { seed, season: true, i: 0, t: 0, phase: "shop", cr: SS.start, up: { test: 0, copy: 0, rush: 0 }, debt: SS.debt, race: null, pts: 0, hist: [], over: false, out: null }; }
+const ssCost = (g, b) => { let c = 0; for (const k of ["test", "copy", "rush"]) for (let j = 0; j < (b[k] || 0); j++) c += SS[k][g.up[k] + j] ?? 999; return c + (b.clean || 0) * SS.clean; };
+const ssRacePts = r => rbPoints(r) - RB.n - 20;   // leave out update C, which was already released
+function ssStep(g, a) {
+  if (g.over) return; g.t++;
+  if (g.phase === "shop") { const b = a[1] || {}; const c = ssCost(g, b); if (c <= g.cr && (b.clean || 0) <= g.debt) { g.cr -= c; for (const k of ["test", "copy", "rush"]) g.up[k] += b[k] || 0; g.debt -= b.clean || 0; g.buy = b; } else g.buy = {}; ssRace(g); return; }
+  const r = g.race; rbStep(r, a); if (!r.over) return;
+  const p = ssRacePts(r), w = Math.round(p / 10), used = g.up.rush - r.rush; g.pts += p; g.cr += w; g.debt += SS.grow + used;
+  g.hist.push({ i: g.i, pts: p, win: r.win, won: w, turns: r.t, lost: r.lost[0], back: r.back[0], fails: r.log.filter(e => e.p === 0).reduce((s, e) => s + e.back.filter(x => x.why === "risk").length, 0), used, debt: g.debt0, risk: r.mod.risk, buy: g.buy, up: { ...g.up }, race: r });
+  g.i++; g.phase = "shop"; g.race = null; if (g.i >= SS.races) { g.over = true; g.out = "done"; g.pts += g.cr * SS.keep; }
+}
+// the expert's plans: what to buy, in order of preference, before each race
+const SS_PLAN = [
+  ["test", "copy", "test", "clean", "copy", "test"], ["copy", "test", "copy", "test", "clean"], ["test", "test", "copy", "copy", "clean", "test"], ["clean", "test", "copy"], ["rush", "test", "clean", "copy", "rush"], ["test", "rush", "copy", "clean", "rush"], ["copy", "rush", "clean", "test"], ["rush", "rush", "clean", "test", "copy"]
+];
+function ssBuy(g, plan, last) {   // go down the list and buy the first things that fit; stop investing after race `last`
+  const b = { test: 0, copy: 0, rush: 0, clean: 0 }; if (g.i > last) { return b; } let go = true, n = 0;
+  const have = k => g.up[k] + b[k], want = {}; while (go && n++ < 20) { go = false; const cnt = {}; for (const k of plan) { cnt[k] = (cnt[k] || 0) + 1; if (k === "clean") { if (b.clean < g.debt) { const c = { ...b, clean: b.clean + 1 }; if (ssCost(g, c) <= g.cr) { b.clean++; go = true; break; } } } else if (have(k) < cnt[k] && have(k) < SS[k].length) { const c = { ...b, [k]: b[k] + 1 }; if (ssCost(g, c) <= g.cr) { b[k]++; go = true; } break; } } }
+  return b;
+}
+function rbRushPick(g, o) {   // go twice when the second move would be a good one
+  const a = rbPick(g, 0, o); if (!g.rush || a[0] !== "m") return a; const d = dest(g, 0, a[2], g.pool[a[1]]); if (d.fault || d.risk) return a; let best = 0;
+  g.pool.forEach((n, k) => { if (k === a[1]) return; for (let u = 0; u < 3; u++) { const from = u === a[2] ? d.x : g.at[0][u]; if (from >= RB.n) continue; let x = Math.min(RB.n, from + n); if (LANE[x]) x = LANE[x]; if (FAULT.includes(x) || riskAt(g, x, 0)) continue; best = Math.max(best, x - from + (x >= RB.n ? 4 : 0)); } });
+  return best >= 7 || g.t > 11 && best >= 4 ? [...a.slice(0, 3), 1] : a;
+}
+const ssPlay = (seed, pl, last, o) => { const g = ssNew(seed); while (!g.over) ssStep(g, g.phase === "shop" ? ["b", ssBuy(g, SS_PLAN[pl], last)] : rbRushPick(g.race, o)); return g; };
+let ssMemo = {};
+function ssBest(seed) { if (ssMemo[seed]) return ssMemo[seed]; let b = null; const T = (p, l, s) => { const g = ssPlay(seed, p, l, RB_STY[s]); if (!b || g.pts > b.pts) b = { p, l, s, pts: g.pts }; }; for (let p = 0; p < SS_PLAN.length; p++) for (const s of [0, 3]) T(p, 2, s); const p = b.p; for (let s = 0; s < 8; s++) T(p, 2, s); const s = b.s; for (const l of [-1, 0, 1, 3]) T(p, l, s); return ssMemo[seed] = b; }
+const ssBots = { expert: g => { const b = ssBest(g.seed); return g.phase === "shop" ? ["b", ssBuy(g, SS_PLAN[b.p], b.l)] : rbRushPick(g.race, RB_STY[b.s]); }, naive: g => g.phase === "shop" ? ["b", {}] : rbNaive(g.race) };
+const SSK = { make: ssNew, step: ssStep, points: g => g.pts, bots: ssBots, floor: 200 };
+
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { b0: RM(0), b1: RM(1), b2: RM(2) };
+const MKT = { b0: RM(0), b1: RM(1), b2: RM(2), ss: SSK };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "lastgoodcopy.v1";
+const BUILD = "ARCD-20261227-2355Z", STAMP = "2026-12-27T23:55:59Z", KEY = "lastgoodcopy.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -333,17 +385,18 @@ const RRULE = "Three crews each race three updates along 36 stops to release. Fo
 const M = {
   b0: { icon: "🏁", name: "Three to release", tag: "Two careless rivals, one pipeline.", unit: "turn", brief: RRULE + "The arrows are fast lanes. Stops marked ✕ always fail and send you back." },
   b1: { icon: "🎲", name: "Flaky tests", tag: "Some stops might send you back.", unit: "turn", brief: RRULE + "Stops with a percentage fail that often." },
-  b2: { icon: "👑", name: "The crews that plan", tag: "The boss. Both rivals count your tiles too.", unit: "turn", brief: RRULE + "Stops with a percentage fail that often. These rivals don't slip. They protect themselves, take tiles you need, and go for whoever is ahead." }
+  b2: { icon: "👑", name: "The crews that plan", tag: "The boss. Both rivals count your tiles too.", unit: "turn", brief: RRULE + "Stops with a percentage fail that often. These rivals don't slip. They protect themselves, take tiles you need, and go for whoever is ahead." },
+  ss: { icon: "📅", name: "The season", tag: "Four short races. Spend your winnings between them, or save them.", unit: "race", brief: "Four races, one after another. To keep them short, update C is already released when each one starts, so you're racing A and B. You start with a little mess, and mess can make any stop fail. Your points in a race also earn you credits, one for every ten. Between races you can spend them on better tests, more good copies, a rush, or cleaning up. The rivals get sharper for the last two races. The race itself: take one of four number tiles and move an update that many stops. Landing on a lone rival sends it back to its last good copy, and they can do the same to you." }
 };
-const ORDER = ["b0", "b1", "b2"];
+const ORDER = ["b0", "b1", "b2", "ss"];
 let sel = null;
 const RXY = x => { const i = x - 1, r = Math.floor(i / 6), c = i % 6; return [(r % 2 ? 5 - c : c) * 56 + 28, (5 - r) * 56 + 28]; };
 function rbMap(g) {
   const last = g.log.filter(e => e.t === g.t), Z = 56, pre = sel && sel.k != null && !g.over ? [0, 1, 2].map(u => dest(g, 0, u, g.pool[sel.k])) : [];
   let s = `<svg viewBox="-1 -1 338 382" role="img" aria-label="The pipeline. ${[0, 1, 2].map(p => RW[p] + " at " + g.at[p].map(x => x === 0 ? "start" : x >= RB.n ? "released" : x).join(", ")).join(". ")}" style="display:block;width:100%;max-width:450px;margin:0 auto">`;
-  for (let x = 1; x <= RB.n; x++) { const [cx, cy] = RXY(x), cp = RB.cp.includes(x), f = FAULT.includes(x), r = riskAt(g, x);
+  for (let x = 1; x <= RB.n; x++) { const [cx, cy] = RXY(x), cp = cps(g, 0).includes(x), f = FAULT.includes(x), r = riskAt(g, x, 0);
     s += `<rect x="${cx - 27}" y="${cy - 27}" width="54" height="54" rx="6" fill="${cp || x === RB.n ? "var(--grid)" : "var(--chip)"}" stroke="${cp ? "var(--good)" : f ? "var(--bad)" : "var(--line)"}" stroke-width="${cp || f ? 2 : 1}"/><text x="${cx - 23}" y="${cy - 14}" font-size="11" fill="var(--ink2)">${x}</text>`;
-    if (cp) s += `<text x="${cx + 23}" y="${cy - 14}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink)">copy</text>`; if (f) s += `<text x="${cx + 22}" y="${cy - 13}" text-anchor="end" font-size="13" font-weight="700" fill="var(--bad)">✕</text>`; if (r) s += `<text x="${cx + 23}" y="${cy - 14}" text-anchor="end" font-size="11" font-weight="700" fill="var(--bad)">${pct(r)}</text>`; if (x === RB.n) s += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Release</text>`; }
+    if (cp) s += `<text x="${cx + 23}" y="${cy - 14}" text-anchor="end" font-size="10.5" font-weight="700" fill="var(--ink)">${RB.cp.includes(x) ? "copy" : "yours"}</text>`; if (f) s += `<text x="${cx + 22}" y="${cy - 13}" text-anchor="end" font-size="13" font-weight="700" fill="var(--bad)">✕</text>`; if (r) s += `<text x="${cx + 23}" y="${cy - 14}" text-anchor="end" font-size="11" font-weight="700" fill="var(--bad)">${pct(r)}</text>`; if (x === RB.n) s += `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Release</text>`; }
   for (const k of Object.keys(LANE)) { const [a, b] = RXY(+k), [c, d] = RXY(LANE[k]), L = Math.hypot(c - a, d - b), ux = (c - a) / L, uy = (d - b) / L, x2 = c - ux * 20, y2 = d - uy * 20; s += `<line x1="${a}" y1="${b}" x2="${x2}" y2="${y2}" stroke="var(--s3)" stroke-width="5" stroke-linecap="round" opacity=".75"/><path d="M${x2 + ux * 9} ${y2 + uy * 9}L${x2 - uy * 7} ${y2 + ux * 7}L${x2 + uy * 7} ${y2 - ux * 7}Z" fill="var(--s3)"/>`; }
   pre.forEach((d, u) => { if (!d) return; const [x, y] = RXY(Math.max(1, d.x)); s += `<rect x="${x - 25}" y="${y - 25}" width="50" height="50" rx="6" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-dasharray="5 3"/>`; });
   const by = {}; g.at.forEach((a, p) => a.forEach((x, u) => { (by[x] = by[x] || []).push([p, u]); }));
@@ -360,12 +413,13 @@ const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = rbBots.expe
 const nudgeR = g => { const l = g.log.filter(e => e.t === g.t && e.p !== 0).flatMap(e => e.back).find(b => b.q === 0); if (l && l.a - l.b > 5) return `You lost ${l.a - l.b} stops there. Look at which tiles rivals could use before you leave an update on its own.`; const x = [0, 1, 2].map(u => [u, g.at[0][u] - fall(g, 0, u)]).filter(y => g.at[0][y[0]] < RB.n).sort((a, b) => b[1] - a[1])[0]; if (x && x[1] >= 7) return `${UN[x[0]]} is ${x[1]} stops past its last good copy.`; return null; };
 const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeR]));
 const playRb = () => {
-  const g = G, L = g.log.filter(e => e.t === g.t); if (!sel || sel.t !== g.t) sel = { t: g.t, k: null };
-  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
-  $("pPace").innerHTML = pace(rbSum(g)[0], 3 * RB.n, `Turn ${g.t + 1} of up to ${RB.rounds}`, `${rbSum(g)[0]} of ${3 * RB.n} stops covered`);
-  $("pState").innerHTML = (L.length ? note(L.map(rbSay).join("<br>")) : "") + rbMap(g);
+  const g = G.race || G, L = g.log.filter(e => e.t === (g.rushed ? g.t + 1 : g.t)); if (!sel || sel.n !== g.log.length || sel.race !== G.i) sel = { t: g.t, n: g.log.length, race: G.i, k: null };
+  $("pBrief").classList.toggle("hide", g.t > 0 || !!G.race); $("pNote").innerHTML = ""; const c0 = G.race ? RB.n : 0;   // in a season, update C is out before the race starts
+  $("pPace").innerHTML = pace(rbSum(g)[0] - c0, 3 * RB.n - c0, `${G.race ? `Race ${G.i + 1} of ${SS.races}, turn` : "Turn"} ${g.t + 1}${G.race ? "" : ` of up to ${RB.rounds}`}`, `${rbSum(g)[0] - c0} of ${3 * RB.n - c0} stops covered`);
+  $("pState").innerHTML = (L.length ? note(L.map(rbSay).join("<br>") + (g.rushed ? "<br><b>You rushed. Go again.</b>" : "")) : "") + rbMap(g) + (G.race ? `<p class="sub" style="margin-bottom:0">The percentages are your chances of failing there. Rivals only fail at the few stops that are flaky for everyone.</p>` : "");
   const mv = rbMoves(g, 0); if (mv[0][0] === "x") sel.k = 0;
   let h = `<p style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">${sel.k == null ? "Take a tile." : mv[0][0] === "x" ? "No update can move. Swap a tile." : `Use the ${g.pool[sel.k]} on which update?`}</p><div class="rbT">${g.pool.map((n, k) => `<button type="button" data-k="${k}" aria-pressed="${sel.k === k}" aria-label="tile ${n}">${n}</button>`).join("")}</div>`;
+  if (g.rush && !g.rushed && mv[0][0] !== "x") h += `<div class="chips" style="margin:10px 0 0"><button type="button" class="chip" id="rRush" aria-pressed="${!!sel.rush}">⚡ Rush: go twice (${g.rush} left)</button></div>`;
   if (sel.k != null && mv[0][0] !== "x") { const n = g.pool[sel.k];
     h += [0, 1, 2].map(u => { const from = g.at[0][u]; if (from >= RB.n) return `<p class="sub" style="margin:8px 0">${UN[u]} is released.</p>`; const d = dest(g, 0, u, n), f = d ? fall({ ...g, at: [g.at[0].map((y, v) => v === u ? d.x : y)] }, 0, u) : 0;
       const t = !d ? `${UN[u]}: a rival pair is in the way` : `${UN[u]}: ${from || "start"} to ${d.x >= RB.n ? "release" : d.x}${d.lane ? " by the fast lane" : ""}${d.fault ? `, fails back to ${rbTo(f)}` : ""}${d.hit.length ? `, sends back ${d.hit.map(([q]) => q === 1 ? "Lantern" : "Ninefold").join(" and ")}` : ""}${d.risk ? `, ${pct(d.risk)} chance it falls to ${rbTo(f)}` : ""}`;
@@ -373,11 +427,41 @@ const playRb = () => {
     const S = [0, 1, 2].filter(u => g.at[0][u] < RB.n && g.at[0][u] > fall(g, 0, u)); if (S.length) h += `<p class="sub" style="margin:10px 0 4px">Or spend the ${n} on a good copy, without moving:</p><div class="chips">${S.map(u => `<button type="button" class="chip" data-s="${u}">Save ${UN[u]} at ${g.at[0][u]}</button>`).join("")}</div>`; }
   $("pCtl").innerHTML = h;
   document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { sel.k = sel.k === +b.dataset.k ? null : +b.dataset.k; playRb(); });
-  document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => act(["m", sel.k, +b.dataset.u])); document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => act(["s", sel.k, +b.dataset.s]));
+  document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => act(sel.rush ? ["m", sel.k, +b.dataset.u, 1] : ["m", sel.k, +b.dataset.u])); if ($("rRush")) $("rRush").onclick = () => { sel.rush = !sel.rush; playRb(); }; document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => act(["s", sel.k, +b.dataset.s]));
   $("pGo").classList.toggle("hide", mv[0][0] !== "x"); $("pGo").textContent = "Swap a tile"; $("pGo").onclick = () => act(["x", 0]);
   $("pChartH").textContent = "Stops covered"; chart($("pChart"), g.hist.length > 1 ? [0, 1, 2].map(p => ({ name: RW[p], vals: g.hist.map(q => q[p]), color: RC[p] })) : [], { xlabel: "turn" });
 };
 const PLAY = Object.fromEntries(ORDER.map(k => [k, playRb]));
+// ===== the season: shop and races =====
+const SSI = {
+  test: ["🧪", "Better tests", "Every stop is 40% less likely to fail you. Lasts all season."],
+  copy: ["💾", "More good copies", (n) => `You also keep a good copy at stops ${SS.extra[n][0]} and ${SS.extra[n][1]}. Lasts all season.`],
+  rush: ["⚡", "A rush", "Once in every race, go twice in a row. Each time you use it adds 1 mess."]
+};
+const buyTxt = b => { const L = []; for (const k of ["test", "copy", "rush"]) if (b[k]) L.push({ test: "better tests", copy: "more good copies", rush: "a rush" }[k] + (b[k] > 1 ? ` ×${b[k]}` : "")); if (b.clean) L.push(`${b.clean} mess cleaned up`); return L.join(", ") || "nothing"; };
+const failPct = (g, debt, lv) => pct(SS.mess * debt * Math.pow(SS.cut, lv));
+const RNO = ["first", "second", "third", "last"];
+function playShop(g) {
+  if (!sel || !sel.shop || sel.i !== g.i) sel = { shop: true, i: g.i, b: { test: 0, copy: 0, rush: 0, clean: 0 } }; const b = sel.b, left = g.cr - ssCost(g, b), l = g.hist[g.hist.length - 1], debt = g.debt - b.clean, lv = g.up.test + b.test;
+  $("pBrief").classList.toggle("hide", g.i > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.i, SS.races, `Before race ${g.i + 1} of ${SS.races}`, `${g.pts} points`);
+  $("pState").innerHTML = (l ? note(`Race ${l.i + 1}: ${l.win === 0 ? "<b>you released first.</b>" : l.win ? `${RW[l.win]} released first.` : "time ran out."} ${l.pts} points and ${l.won} credits.${l.used ? ` Rushing added ${l.used} mess.` : ""}`, l.win === 0 ? "" : "warn") : "") + tiles([["Credits left", left], ["Mess", debt], ["An ordinary stop fails", failPct(g, debt, lv)]]) + `<p class="sub" style="margin-bottom:0">Mess grows by ${SS.grow} every race, whatever you do. Each point makes every stop fail ${(SS.mess * 100).toFixed(1)}% more often before tests are counted. Credits you keep to the end are worth ${SS.keep} points each.</p>`;
+  const item = k => { const [ic, n, d] = SSI[k], have = g.up[k] + b[k], next = SS[k][have], ok = next != null && next <= left; return `<div class="ctl"><span class="lbl">${ic} ${n}${have ? ` <span class="sub">(you have ${have}${b[k] ? ", one chosen now".replace("one", b[k] === 1 ? "one" : b[k]) : ""})</span>` : ""}</span><span class="sub">${next == null ? "You have all of these." : typeof d === "function" ? d(have) : d}</span><div class="chips" style="margin-top:6px">${next == null ? "" : `<button type="button" class="chip" data-buy="${k}" ${ok ? "" : "disabled"}>${ok ? "Buy" : "Costs"} for ${next}</button>`.replace("Costs for", "Costs")}${b[k] ? `<button type="button" class="chip" data-undo="${k}">Undo</button>` : ""}</div></div>`; };
+  $("pCtl").innerHTML = item("test") + item("copy") + item("rush") + `<div class="ctl"><span class="lbl">🧹 Clean up</span><span class="sub">Remove 1 mess for ${SS.clean} credits.${b.clean ? ` Removing ${b.clean} now.` : ""}</span><div class="chips" style="margin-top:6px"><button type="button" class="chip" data-buy="clean" ${debt > 0 && left >= SS.clean ? "" : "disabled"}>Remove 1</button>${b.clean ? '<button type="button" class="chip" data-undo="clean">Undo</button>' : ""}</div></div>`;
+  const again = () => { const y = window.scrollY; renderPlay(); window.scrollTo(0, y); }; document.querySelectorAll("[data-buy]").forEach(x => x.onclick = () => { b[x.dataset.buy]++; again(); }); document.querySelectorAll("[data-undo]").forEach(x => x.onclick = () => { b[x.dataset.undo]--; again(); });
+  $("pGo").classList.remove("hide"); $("pGo").disabled = false; $("pGo").textContent = `Start the ${RNO[g.i]} race`; $("pGo").onclick = () => { const a = ["b", { ...b }]; sel = null; act(a); };
+  $("pChartH").textContent = "The season so far"; $("pChart").innerHTML = g.hist.length ? ssTable(g) : '<p class="sub">Each finished race is listed here.</p>';
+}
+const ssTable = (g, X) => `<table><tr><th>Race</th><th>You bought</th><th>Mess</th><th>Points</th>${X ? "<th>Expert</th>" : ""}</tr>${g.hist.map((h, i) => `<tr><td>${h.i + 1}${h.win === 0 ? " ✓" : ""}</td><td>${buyTxt(h.buy)}</td><td>${h.debt}</td><td>${h.pts}</td>${X ? `<td>${X.hist[i].pts}</td>` : ""}</tr>`).join("")}</table><p class="sub">✓ means you released first.</p>`;
+PLAY.ss = () => G.phase === "shop" ? playShop(G) : playRb();
+COACH.ss = g => { const a = ssBots.expert(g); if (g.phase === "shop") return `The expert would buy <b>${buyTxt(a[1])}</b>${ssCost(g, a[1]) ? ` for ${ssCost(g, a[1])} credits` : ""}. ${g.i === 3 ? "This is the last race, so anything it buys has one race to pay for itself." : "What it buys now works in every race that's left."}<div style="margin-top:8px"><button type="button" class="ghost" data-ssuse="1">Choose that</button></div>`; const r = g.race; return `The expert would ${rbDesc(r, a)}${a[3] ? ", <b>and rush</b> to go again" : ""}. ${rbWhy(r, a)}`; };
+document.addEventListener("click", e => { if (!e.target.closest("[data-ssuse]") || !G || G.phase !== "shop") return; const y = window.scrollY; sel.b = { test: 0, copy: 0, rush: 0, clean: 0, ...ssBots.expert(G)[1] }; renderPlay(); window.scrollTo(0, y); });
+NUDGE.ss = g => {
+  if (g.phase !== "shop") return nudgeR(g.race); const l = g.hist[g.hist.length - 1], b = sel && sel.b ? sel.b : {}, debt = g.debt - (b.clean || 0), left = g.cr - ssCost(g, b);
+  if (g.i === 3 && ssCost(g, b)) return `This is the last race. What you've chosen costs ${ssCost(g, b)} credits, and those would be worth ${ssCost(g, b) * SS.keep} points if you kept them.`;
+  if (g.i < 3 && l && l.fails >= 2) return `Stops failed you ${l.fails} times in that race. Tests and cleaning up both bring that down, and they multiply.`;
+  if (g.i < 3 && debt >= 5) return `Mess is at ${debt}. It'll be ${debt + SS.grow} after this race if nobody cleans up.`;
+  if (g.i > 0 && g.i < 3 && left >= 14) return `You're holding ${left} credits. They're worth ${SS.keep} points each at the end, and nothing before that.`; return null;
+};
 const ADV = {
   off: ["Off", "No hints. Just you and the numbers."],
   nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
@@ -395,7 +479,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.data
 function hdr() {
   if (!store.cur) { $("hdr").textContent = "race"; return; }
   const m = M[store.cur.m];
-  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, RB.rounds) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? G.season ? Math.min(G.i + 1, SS.races) : Math.min(G.t + 1, RB.rounds) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
 }
 
 // ===== home =====
@@ -464,7 +548,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { b0: "biggest number first", b1: "biggest number first", b2: "biggest number first" };
+const NAIVE = { b0: "biggest number first", b1: "biggest number first", b2: "biggest number first", ss: "race and never spend" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -496,6 +580,16 @@ const revealRb = g => { const B = g.log.flatMap(e => e.back.map(b => ({ ...b, t:
 const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealRb]));
 const LESSON = Object.fromEntries(ORDER.map(k => [k, g => `<p>New players take the biggest number and push their front runner. The expert asks two things about every move: how far does this get me, and how far could I fall? It takes a small tile to reach a good copy, a fast lane or a teammate, and it notices which tiles it's leaving for the others. It rarely spends a turn on an extra good copy, because the free ones are never more than nine stops away.</p>
   <p><b>Carry this out:</b> before a risky change, name the last good copy you'd go back to and how much work you'd lose. If you can't name it, make one first.</p>`]));
+
+GAUGES.ss = g => { const X = runBot("ss", g.seed, "expert"), W = h => h.filter(x => x.win === 0).length, K = h => mean(h.map(x => x.race.mod.base * x.race.mod.risk)), F = h => h.reduce((s, x) => s + x.fails, 0), cost = h => { const u = { test: 0, copy: 0, rush: 0 }; return h.map(x => { const c = ssCost({ up: u }, x.buy); for (const k in u) u[k] += x.buy[k] || 0; return c; }); }, C = cost(g.hist), all = C.reduce((a, b) => a + b, 0); return [
+  { name: "Races won", v: W(g.hist), good: 3, ok: 2, hi: true, show: `${W(g.hist)} of 4 (expert ${W(X.hist)})`, dir: "Ideally 3 or 4.", why: "Finishing first is worth 40 points, and points become credits." },
+  { name: "Chance that an ordinary stop failed you", v: K(g.hist), good: 0.06, ok: 0.12, hi: false, show: `${pct(K(g.hist))} on average (expert ${pct(K(X.hist))})`, dir: "Ideally 6% or less.", why: "Mess pushes it up on its own. Tests and cleaning up both push it down." },
+  { name: "Stops that failed you", v: F(g.hist), good: 2, ok: 5, hi: false, show: `${F(g.hist)} (expert ${F(X.hist)})`, dir: "Ideally 2 or fewer all season.", why: "Partly luck. Tests and cleaning up change the odds." },
+  { name: "Spending done before the last race", v: all ? (all - C[3]) / all : null, good: 0.85, ok: 0.65, hi: true, show: all ? pct((all - C[3]) / all) : "nothing bought", dir: "Ideally 85% or more.", why: "Something bought in the first race works four times. In the last, it works once." }]; };
+REVEAL.ss = g => { const X = runBot("ss", g.seed, "expert"); $("dRevealH").textContent = "The season, race by race"; $("dReveal").innerHTML = ssTable(g, X) + `<p>You finished with ${g.cr} ${g.cr === 1 ? "credit" : "credits"}, worth ${g.cr * SS.keep} points, for ${g.pts} in all. The expert finished with ${X.cr} and ${X.pts} points.</p><p style="margin-bottom:4px"><b>What the expert bought</b></p><ul style="margin-top:0">${X.hist.map(h => `<li>Before race ${h.i + 1}: ${buyTxt(h.buy)}.</li>`).join("")}</ul>`; };
+LESSON.ss = () => `<p>In a single race, time spent on tests or tidying looks like time wasted. Over a season it's what the later races run on. In test seasons, spending early on cleaning up and tests, then stopping, beat spending nothing by about a tenth, and beat rushing by more than that.</p>
+  <p>The other half is knowing when to stop. An investment is only worth what's left of the season to use it in, so the same purchase can be the best one before the second race and a waste before the last.</p>
+  <p><b>Carry this out:</b> before you skip the cleanup to go faster, count how many more times you'll walk through that mess. Before you build something lasting, count how many more times you'll use it.</p>`;
 
 function chart(el, series, o) {
   o = o || {};
