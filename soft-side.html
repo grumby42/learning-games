@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>The Soft Side</title>
+<!-- BUILD: ARCD-20261227-2106Z | SHIPPED: 2026-12-27T21:06:54Z -->
+<meta name="build-id" content="ARCD-20261227-2106Z">
+<meta name="shipped-utc" content="2026-12-27T21:06:54Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#2f6b3a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a3dba8;--acc-ink:#0c2a12;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a3dba8;--acc-ink:#0c2a12;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.swV{display:block;width:100%;border-radius:10px;margin-bottom:10px}.swB{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.swL{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--ink2)}.swL b{color:var(--ink)}.swT{height:7px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:3px}.swT i{display:block;height:100%}.swG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swP{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:52px;margin:0}.swP+.swP{margin-top:8px}.swG .swP{margin:0}.swP[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.swG .swP:last-child:nth-child(odd){grid-column:1/-1}.swP:disabled,.swQ:disabled{opacity:.5}.swQ{display:block;width:100%;text-align:left;margin-top:8px;min-height:48px}.swQ.on{border-left:3px solid var(--acc);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 12px}.swQ.on p{margin:4px 0 0;font-size:14px}.chip,button.ghost{min-height:44px}.lwM{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.lwS{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;display:flex;flex-direction:column}.lwS span{font-size:12px;color:var(--ink2)}.lwS.up{border-left:4px solid var(--good)}.lwS.dn{border-left:4px solid var(--bad);background:var(--chip)}.lwS i{position:absolute;left:0;bottom:0;height:3px;background:var(--good)}.lwK{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.lwK div{display:flex;flex-direction:column}.lwH{display:flex;flex-wrap:wrap;gap:4px}.lwR{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.lwR>div:first-child{display:flex;flex-direction:column}.lwR .stepper{flex:none;display:flex;align-items:center;gap:4px}.lwR .stepper button{min-width:44px;min-height:44px}.lwR output{min-width:26px;text-align:center;font-weight:700;font-size:18px}.lwT{font-weight:650;margin:14px 0 6px}.lwI{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}.lwI.on{border-color:var(--acc)}.lwI p{margin:0 0 8px;font-size:15px}.lwO{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.lwO .chip{padding:4px 6px}.ssR>div{margin:9px 0;font-size:14px}.ssB{position:relative;height:12px;border-radius:4px;background:var(--chip);overflow:hidden;margin:3px 0}.ssB i,.ssB u{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.ssB i{background:var(--s1);opacity:.35}.ssB u{background:var(--bad)}.ssS{height:5px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:5px;max-width:170px}.ssS i{display:block;height:100%;background:var(--good)}.lwR>div:first-child{flex:1;min-width:0}.ssD{display:flex;gap:4px;margin-top:5px}.ssD i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}.ssD i.on{background:var(--ink2);border-color:var(--ink2)}.ssD i.at{box-shadow:0 0 0 2px var(--bad)}.ssO{opacity:.75}.lwI.ssO p{margin-bottom:3px}.lwI p.sub{font-size:13.5px;margin-bottom:4px}.ssL{padding:5px 0}.ssL:last-child{border:0}#pCtl h2{margin-top:20px}#pCtl h2:first-child{margin-top:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>The Soft Side</h1><div class="meta" id="hdr">adaptation</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>They're choosing, too</h2>
+    <p class="sub" style="margin:0">Whatever you defend, someone is deciding where to go instead. Think one move further than last month. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+<div class="card">
+    <h2>Why "The Soft Side"</h2>
+    <p>A defense that works changes what the other side does. This game is about the next move: where they go once a door closes, what they learn by watching you, and what it costs them to start again. It grew out of Red Queen, where rust and bacteria do the same thing without thinking.</p>
+    <p class="sub">Larkfield Mutual, the crews, their tools and every number in the model are invented. The history and research below are real.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>A door closes, and they move</summary>
+      <p>Microsoft announced it would start blocking a common trick, macros hidden in Office files, in late 2021 and early 2022. One security company measured what happened next. Between October 2021 and June 2022, attachments using macros fell by about 66%. Over the same months, campaigns using other kinds of files that got around the block rose by nearly 175% (<a href="https://www.proofpoint.com/us/blog/threat-insight/how-threat-actors-are-adapting-post-macro-world">Proofpoint, 2022</a>). The block worked, and the attackers were still there.</p></details>
+    <details><summary>Even good defenses get learned</summary>
+      <p>Codes and phone prompts at sign-in stop a lot. So attackers built kits that sit in the middle and pass the code along as it's typed. In Microsoft's 2026 report, those kits were 44.6% of the phishing techniques identified in its cases. Keys and passkeys that check the site's real address stop them (<a href="https://dev.to/hamzezn/phishing-that-survives-mfa-what-microsofts-2026-digital-defense-report-means-for-company-email-cc9">summary of the report</a>).</p></details>
+    <details><summary>Attacking the defense itself</summary>
+      <p>As security software on each machine got better, crews began carrying tools whose only job is to switch it off. In 2026 researchers at ESET described nearly 90 of them. More than half worked by bringing along a genuine but flawed driver and abusing it (<a href="https://thehackernews.com/2026/03/54-edr-killers-use-byovd-to-exploit-34.html">The Hacker News</a>).</p></details>
+    <details><summary>What's painful to change</summary>
+      <p>Security people sort clues by how much it hurts an attacker to change them. The internet's own standards body describes it this way: a file's exact fingerprint is precise, and trivial to change. Addresses cost more to replace. Tools and ways of working cost the most, and they're also the hardest for defenders to pin down, with more false alarms. It advises using clues from every level, not only the top (<a href="https://www.rfc-editor.org/rfc/rfc9424.html">RFC 9424, 2023</a>). The idea is known as the Pyramid of Pain, from David Bianco.</p></details>
+    <details><summary>Being unpredictable on purpose</summary>
+      <p>Since August 2007, police at Los Angeles International Airport have used a program to help choose where to put checkpoints and dog teams. It assumes someone is watching, weighs what each place is worth, and mixes the schedule so that watching doesn't help much (<a href="https://sigecom.hosting.acm.org/exchanges/volume_8/2/pita.pdf">Pita and colleagues</a>). It isn't an even shuffle. Valuable places come up more often.</p></details>
+    <details><summary>Spread out or double down?</summary>
+      <p>When a defense has shrinking returns and the attacker can choose, the useful question is how good their best option is, not how good your best defense is. That's why the expert spreads its points. It's a feature of this model, and real budgets have more to weigh. A single gaping hole still comes first.</p></details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Five ways in: each month, the share of attempts using each way grows or shrinks with how well it paid compared with the average, and the total number of attempts follows the average payoff. Each defense closes most of the gap to what you're paying for within two months, with shrinking returns. It wears as crews meet it, and changing it removes four-fifths of the wear. Twice a game, something in the news wears one of them suddenly. The watcher: the notebook mixes how often you've checked each room lately with whether you tend to go back the next night. They then pick by value times the chance you're elsewhere, with more randomness after being caught. What hurts them: hours, months out, fees and purses are invented, and real crews rarely quit so neatly. All five harm values, all prices and all speeds are invented. The expert plays its options forward using the same rules, and in the first and second missions it reads the model's exact numbers where you see bars and words. It keeps the best of several styles on each seed.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the soft side =====================
+// Whoever is attacking you is choosing, too. Close one way in and they try the next one.
+const WY = ["lure", "pass", "hole", "supp", "call"], DF = [...WY, "ready"], WV = { lure: 1, pass: 1.25, hole: 1.6, supp: 1.9, call: 1.35 };
+const SA = { months: 18, pts: 10, par: 23 }, ACT = { SPD: 2.1, LEARN: .24, FADE: .02, FLOOR: .035 };
+const grip = (s, w) => (1 - Math.exp(-.42 * s)) * .94 * (1 - w), soften = s => 1 - .4 * (1 - Math.exp(-.45 * s));
+function saNew(seed) { const r = rng(seed * 47 + 9), g = { m: "c0", seed, r, t: 0, n: SA.months, s: {}, w: {}, x: {}, E: 100, hist: [], pts: 0, loss: 0, over: false, ev: null, last: null }; let T = 0; DF.forEach(k => { g.s[k] = k === "lure" ? 3 : k === "ready" ? 1 : 1.5; g.w[k] = 0; }); WY.forEach(k => { g.x[k] = .5 + r(); T += g.x[k]; }); WY.forEach(k => g.x[k] /= T); const o = WY.map(k => [r(), k]).sort((a, b) => a[0] - b[0]); g.shock = { [4 + Math.floor(r() * 3)]: o[0][1], [10 + Math.floor(r() * 3)]: o[1][1] }; return g; }
+const saOk = a => a && DF.every(k => Number.isInteger(a.a[k]) && a.a[k] >= 0 && a.a[k] <= 6) && (a.f === "" || DF.includes(a.f) && a.f !== "ready") && DF.reduce((t, k) => t + a.a[k], 0) + (a.f ? 2 : 0) <= SA.pts;
+// one month, with no luck in it. The game adds a little noise to what you're told, not to what happens.
+function saGo(q, a) { DF.forEach(k => { q.s[k] += (a.a[k] - q.s[k]) * .6; }); if (a.f) q.w[a.f] *= .2; const b = {}, soft = soften(q.s.ready); let loss = 0, av = 0; WY.forEach(k => { b[k] = grip(q.s[k], q.w[k]); const p = (1 - b[k]) * WV[k]; av += q.x[k] * p; loss += q.x[k] * p; }); const was = { ...q.x }, tried = q.E; loss *= q.E / 100 * 12 * soft; let T = 0; WY.forEach(k => { const p = (1 - b[k]) * WV[k]; q.x[k] = Math.max(ACT.FLOOR, q.x[k] * Math.exp(ACT.SPD * (p - av))); T += q.x[k]; q.w[k] = clamp(q.w[k] + ACT.LEARN * was[k] * 2 * b[k] - ACT.FADE, 0, .85); }); WY.forEach(k => q.x[k] /= T); q.E = clamp(q.E + (60 + 75 * av - q.E) * .35, 40, 150); return { loss, b, was, tried }; }
+function saStep(g, act) { if (g.over || act[0] !== "month" || !saOk(act[1])) return; const o = saGo(g, act[1]); g.t++; g.loss += o.loss; g.pts += 100 * (1 - o.loss / SA.par) / SA.months * 10; const rep = {}; WY.forEach(k => { const n = Math.max(0, Math.round(o.tried * o.was[k] * (.9 + .2 * g.r()))); rep[k] = [n, Math.min(n, Math.round(n * (1 - o.b[k]) * (.94 + .12 * g.r())))]; }); g.ev = null; const z = g.shock[g.t]; if (z) { g.w[z] = clamp(g.w[z] + .5, 0, .85); g.ev = z; } g.hist.push({ loss: o.loss, x: { ...o.was }, rep, b: o.b, f: act[1].f, a: { ...act[1].a } }); if (g.t >= g.n) { g.over = true; g.pts = Math.max(0, Math.round(g.pts)); } }
+const saCopy = g => ({ s: { ...g.s }, w: { ...g.w }, x: { ...g.x }, E: g.E });
+// the expert plays each plan a few months forward and keeps the best, one point at a time
+const saPlay = S => g => { const H = Math.min(S.look, g.n - g.t), val = a => { const q = saCopy(g); let t = 0; for (let i = 0; i < H; i++) t += saGo(q, i ? { a: a.a, f: "" } : a).loss; return t; }; let B = null; for (const f of ["", ...WY]) { if (f && g.w[f] < S.min) continue; let n = SA.pts - (f ? 2 : 0); const a = { a: {}, f }; DF.forEach(k => a.a[k] = 0); while (n-- > 0) { let b = null; DF.forEach(k => { if (a.a[k] >= 6) return; a.a[k]++; const v = val(a); a.a[k]--; if (!b || v < b.v) b = { v, k }; }); a.a[b.k]++; } let v = val(a), go = 1; for (let z = 0; go && z < 8; z++) { go = 0; for (const p of DF) for (const q of DF) { if (p === q || !a.a[p] || a.a[q] >= 6) continue; a.a[p]--; a.a[q]++; const u = val(a); if (u < v - 1e-6) { v = u; go = 1; } else { a.a[p]++; a.a[q]--; } } } if (!B || v < B.v) B = { v, a }; } return ["month", B.a]; };
+// the beginner puts everything on whatever got through most last month
+function saNaive(g) { const h = g.hist[g.hist.length - 1], top = h ? WY.slice().sort((p, q) => h.rep[q][1] - h.rep[p][1]) : ["lure", "pass"], a = {}; DF.forEach(k => a[k] = 0); a[top[0]] = 6; a[top[1]] = 4; return ["month", { a, f: "" }]; }
+
+// ===================== the watcher: two checks a night, and somebody keeping count =====================
+const RM = ["vault", "card", "mail", "loan", "web", "staff"], NW = { nights: 24, k: 2 };
+function nwNew(seed) { const r = rng(seed * 61 + 23), v = RM.map(() => 4 + Math.floor(r() * 9)); v[Math.floor(r() * 6)] = 13; return { m: "c1", seed, r, t: 0, n: NW.nights, v, heat: .9, f: RM.map(() => 1 / 3), pair: RM.map(() => [1, 3, 1, 3]), prev: null, hist: [], pts: 0, over: false, last: null }; }
+// what the watcher expects tonight: how often you've been checking each room lately, and whether you tend to go back
+const nwGuess = g => RM.map((_, i) => { const P = g.pair[i], on = g.prev && g.prev.includes(i); return clamp(.55 * g.f[i] + .45 * (g.prev ? (on ? P[0] / P[1] : P[2] / P[3]) : 1 / 3), .02, .98); });
+const nwOdds = g => { const e = nwGuess(g).map((p, i) => g.v[i] * (1 - p)), mx = Math.max(...e), w = e.map(x => Math.exp((x - mx) / g.heat)), s = w.reduce((a, b) => a + b, 0); return w.map(x => x / s); };
+function nwStep(g, a) { if (g.over || a[0] !== "check" || !Array.isArray(a[1]) || a[1].length !== NW.k || a[1][0] === a[1][1] || a[1].some(x => !Number.isInteger(x) || x < 0 || x > 5)) return; const C = a[1], o = nwOdds(g), gs = nwGuess(g); let u = g.r(), i = 0; while (i < 5 && (u -= o[i]) > 0) i++; const hit = C.includes(i), loss = hit ? 0 : g.v[i], ex = o.reduce((t, p, j) => t + (C.includes(j) ? 0 : p * g.v[j]), 0); g.pts += hit ? 14 : 14 - 1.6 * loss; g.heat = clamp(g.heat * (hit ? 1.55 : .86), .6, 4.5);
+  RM.forEach((_, j) => { const on = C.includes(j); if (g.prev) { const P = g.pair[j], z = g.prev.includes(j) ? 0 : 2; P[z] = P[z] * .93 + (on ? 1 : 0); P[z + 1] = P[z + 1] * .93 + 1; } g.f[j] = g.f[j] * .82 + (on ? .18 : 0); }); g.prev = C.slice(); g.t++; g.hist.push({ C: C.slice(), i, hit, loss, ex, gs, gi: gs[i] }); if (g.t >= g.n) { g.over = true; g.pts = Math.max(0, Math.round(g.pts * 4)); } }
+const nwPlay = S => g => { const o = nwOdds(g), rr = rng(g.seed * 31 + g.t * 17 + S.z), w = o.map((p, i) => [Math.pow(p * g.v[i], S.pow) * (S.mix ? .35 + rr() : 1), i]).sort((a, b) => b[0] - a[0]); return ["check", [w[0][1], w[1][1]].sort((a, b) => a - b)]; };
+function nwNaive(g) { const o = g.v.map((v, i) => [v, i]).sort((a, b) => b[0] - a[0]); return ["check", [o[0][1], o[1][1]].sort((a, b) => a - b)]; }
+
+// ===================== what hurts them: four crews, four things you can take away =====================
+const LV = ["print", "addr", "tool", "habit"], HR = [1, 3, 6, 8], OUTM = [0, 0, 2, 7], FEE = [.5, 1.5, 5, 15], MO = { months: 16, hrs: 8, fuss: 6 };
+function whNew(seed) { const r = rng(seed * 73 + 41), C = [], ord = [0, 1, 2, 3].map(i => [r(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]); for (let i = 0; i < 4; i++) C.push({ d: 3 + Math.floor(r() * 7), purse: 9 + Math.floor(r() * 24), out: 0, gone: false, tool: i, habit: i, work: [0, 0, 0, 0], ver: 0, told: 0 }); C[ord[2]].tool = C[ord[0]].tool; C[ord[3]].habit = C[ord[2]].habit; C[ord[0]].habit = C[ord[1]].habit; return { m: "c2", seed, r, t: 0, n: MO.months, C, known: {}, hist: [], pts: 0, over: false, ev: [], fuss: 0, nx: 4 }; }
+const whMax = g => g.C.reduce((t, c) => t + c.d, 0);
+const whBusy = c => !c.gone && c.out === 0;
+function whOk(g, a) { if (!Array.isArray(a) || a.length !== 4) return false; let h = 0; for (let i = 0; i < 4; i++) { const q = a[i]; if (!Array.isArray(q) || q.length !== 4) return false; for (let l = 0; l < 4; l++) { if (!Number.isInteger(q[l]) || q[l] < 0) return false; if (q[l] && (!whBusy(g.C[i]) || g.C[i].work[l] + q[l] > HR[l])) return false; h += q[l]; } } return h <= MO.hrs; }
+function whStep(g, act) { if (g.over || act[0] !== "work" || !whOk(g, act[1])) return; const a = act[1], ev = [], down = {}; g.C.forEach((c, i) => LV.forEach((_, l) => { c.work[l] += a[i][l]; if (whBusy(c) && c.work[l] >= HR[l]) down[i] = Math.max(down[i] == null ? -1 : down[i], l); }));
+  // finishing a tool or a habit works on everyone who shares it
+  Object.keys(down).map(Number).forEach(i => { const l = down[i], c = g.C[i]; if (l < 2) return; const key = l === 2 ? "tool" : "habit"; g.C.forEach((x, j) => { if (j !== i && x[key] === c[key] && whBusy(x)) { down[j] = Math.max(down[j] == null ? -1 : down[j], l); ev.push(["same", i, j, l]); g.known[key + Math.min(i, j) + Math.max(i, j)] = 1; } }); });
+  let hits = 0, best = 0; const st = []; g.C.forEach((c, i) => { if (c.gone) { st.push("gone"); return; } if (down[i] === 0) { c.purse -= FEE[0]; c.work[0] = 0; if (c.purse <= 0) { c.gone = true; ev.push(["quit", i, 0]); st.push("quit"); return; } hits += c.d / 2; ev.push(["dent", i]); st.push("dent"); return; } if (down[i] != null) { const l = down[i]; c.purse -= FEE[l]; if (l === 3) { best++; } if (c.purse <= 0) { c.gone = true; ev.push(["quit", i, l]); st.push("quit"); return; } c.out = OUTM[l] + (l && g.r() < .3 ? 1 : 0); c.nl = l; if (!c.out) { c.work[0] = c.work[1] = 0; c.ver++; } ev.push(["down", i, l]); st.push("down"); return; } if (c.out > 0) { c.out--; if (c.out === 0) { for (let l = 0; l < 4; l++) if (l <= c.nl) c.work[l] = 0; if (c.nl >= 2) c.tool = g.nx++; if (c.nl >= 3) c.habit = g.nx++; c.ver++; ev.push(["back", i, c.nl]); } st.push("out"); return; } hits += c.d; c.purse += .8; st.push("hit"); });
+  if (best) { g.fuss += MO.fuss; g.pts -= MO.fuss; ev.push(["fuss"]); } g.pts += whMax(g) - hits; g.t++; g.ev = ev; g.hist.push({ hits, st, a, h: a.flat().reduce((x, y) => x + y, 0), top: Math.max(-1, ...Object.values(down)) }); if (g.t >= g.n) { g.over = true; g.saved = g.pts; g.pts = Math.max(0, Math.round((g.pts - .4 * whMax(g) * g.n) * 4)); } }
+const whZero = () => [0, 1, 2, 3].map(() => [0, 0, 0, 0]);
+const whPlay = S => g => { const a = whZero(); let h = MO.hrs; const left = g.n - g.t, big = c => S.big < 9 ? S.big : c.work[3] || c.purse > S.cut && g.C.filter(x => whBusy(x) && x.habit === c.habit).length > S.pair ? 3 : 2, put = (i, l, n) => { const x = Math.min(n, h, HR[l] - g.C[i].work[l] - a[i][l]); if (x > 0) { a[i][l] += x; h -= x; } }; const L = g.C.map((c, i) => i).filter(i => whBusy(g.C[i])).sort((x, y) => (g.C[y].work[big(g.C[y])] - g.C[x].work[big(g.C[x])]) * S.stick + g.C[y].d - g.C[x].d);
+  L.forEach((i, n) => { const c = g.C[i]; let l = big(c); while (l > 0 && Math.ceil((HR[l] - c.work[l]) / MO.hrs) >= left) l--; if (n < S.wide) put(i, l, HR[l]); }); if (S.fill >= 0) L.forEach(i => { if (a[i].some((x, l) => g.C[i].work[l] + x >= HR[l])) return; if (HR[S.fill] - g.C[i].work[S.fill] <= h) put(i, S.fill, HR[S.fill]); }); L.forEach(i => { if (a[i].some((x, l) => g.C[i].work[l] + x >= HR[l])) return; if (h) put(i, big(g.C[i]), h); }); return ["work", a]; };
+// the beginner blocks the exact file or address in front of them, every month, forever
+function whNaive(g) { const a = whZero(); let h = 4; g.C.forEach((c, i) => { if (whBusy(c) && h >= 1) { a[i][0] = 1; h--; } }); return ["work", a]; }
+
+const SS = { c0: { make: saNew, step: saStep, play: saPlay, naive: saNaive, S: [] }, c1: { make: nwNew, step: nwStep, play: nwPlay, naive: nwNaive, S: [] }, c2: { make: whNew, step: whStep, play: whPlay, naive: whNaive, S: [] } };
+for (const cut of [0, 7, 14]) for (const pair of [0, 1]) for (const fill of [-1, 0, 1]) for (const wide of [1, 2]) SS.c2.S.push({ big: 9, cut, pair, fill, wide, stick: 2 }); for (const look of [2, 4]) for (const min of [.2]) SS.c0.S.push({ look, min }); for (const pow of [1, .6]) for (const z of [1, 2, 3]) SS.c1.S.push({ pow, mix: 1, z }); SS.c1.S.push({ pow: 1, mix: 0, z: 0 }); for (const big of [1, 2, 3]) for (const fill of [-1, 0, 1]) for (const wide of [1, 2]) for (const stick of [0, 2]) SS.c2.S.push({ big, fill, wide, stick });
+function ssRun(seed, m, f) { const g = SS[m].make(seed); let n = 0; while (!g.over && n++ < 80) { const t = g.t; SS[m].step(g, f(g)); if (t === g.t) throw new Error("stuck " + m + seed + JSON.stringify(f(g))); } return g; }
+const SSB = {}; function ssBest(seed, m) { const k = m + seed; if (SSB[k]) return SSB[k]; let b = null; SS[m].S.forEach((S, i) => { const g = ssRun(seed, m, SS[m].play(S)); if (!b || g.pts > b.pts) b = { i, pts: g.pts, hist: g.hist, g }; }); return SSB[k] = b; }
+const ssExpert = g => SS[g.m].play(SS[g.m].S[ssBest(g.seed, g.m).i])(g);
+const ssMk = m => ({ make: SS[m].make, step: SS[m].step, points: g => g.pts, bots: { expert: g => ssExpert(g), naive: SS[m].naive }, floor: 300 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: ssMk("c0"), c1: ssMk("c1"), c2: ssMk("c2") };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-2106Z", STAMP = "2026-12-27T21:06:54Z", KEY = "softside.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  c0: { icon: "🚪", name: "Five ways in", tag: "Close one door, and they try the next.", unit: "month", brief: "You look after security at Larkfield Mutual, a small savings bank. There are five ways in, and dozens of crews trying all of them. They're not loyal to any one way. They drift toward whatever paid best last month. You have ten points a month to spread around, for eighteen months. A defense takes a couple of months to build up, fades if you stop paying for it, and wears thin as crews get used to it. You can also change one, so they have to learn it again." },
+  c1: { icon: "👁️", name: "The watcher", tag: "Two checks a night. Somebody is keeping count.", unit: "night", brief: "Somebody has been sitting quietly in Larkfield's network, and they're not in a hurry. Each night your two analysts can properly check two of six rooms. The watcher writes down which. Then they go where they think you won't be, and they like the valuable rooms best. After they're caught, they get jumpy and harder to predict. After an easy night, they relax. You have twenty-four nights." },
+  c2: { icon: "🎒", name: "What hurts them", tag: "Four crews. Take away something they'll miss.", unit: "month", brief: "Four crews keep coming back to Larkfield. You have eight hours a month to study them. Learn one exact file and you can block it, but they'll change it by the weekend. Learn their address, their tool or their habits, and it costs them much more to change. It also costs you longer to learn. Some of them work alike, and what stops one stops the other. You have sixteen months, and each crew has only so much money." } };
+const ORDER = ["c0", "c1", "c2"];
+let sel = null;
+const WN = { lure: ["Fake messages", "Filters, and staff who report things"], pass: ["Stolen passwords", "Security keys at sign-in"], hole: ["Unfixed holes", "Patching, quickly"], supp: ["Through a supplier", "Checks on who else has a way in"], call: ["Phone calls", "Always ringing back on a known number"], ready: ["Being ready", "Backups and drills. Everything that gets in does less harm"] };
+const NEWS = { lure: ["The fake messages are back. This month it's a parcel, a voicemail, and somebody's grandmother.", "Inboxes are filling up. One lure thanks staff for doing their security training.", "A crew has copied your own newsletter, typo and all."], pass: ["They're trying other people's old passwords on your sign-in page, thousands an hour.", "Somebody's selling a list of Larkfield sign-ins. Eleven of them still work.", "The sign-in page is busy at 4 am, and it isn't customers."], hole: ["Scanners are knocking on every machine you have, looking for the one you forgot.", "A flaw was announced on Tuesday. They were using it by Thursday.", "They've found a server that was switched on for a week in 2021 and never switched off."], supp: ["They've stopped knocking on your door. They're knocking on your printer company's.", "A supplier's invoice arrived from the right address, with the wrong bank account.", "The people who service the heating have been having computer trouble."], call: ["Someone rang the help desk as the chief executive. It really did sound like her.", "A polite man from 'the bank's own fraud team' is ringing the bank's fraud team.", "Three branches got the same call in one hour, from three different directors."] };
+const SHK = { lure: "A new kit writes perfect messages in any style. Your filters were trained on bad spelling.", pass: "A kit going around passes sign-in codes along the moment they're typed. Yours needs rethinking.", hole: "Someone published a way around the patch you were all relying on.", supp: "One of your suppliers has been bought by a company nobody's checked.", call: "Voice copies are good now. The old test, 'does it sound like them?', has stopped working." };
+const RN = [["Account records", "Every customer, and what they have."], ["Card system", "Live, busy and tempting."], ["Email", "Everyone's, going back years."], ["Loan files", "Income, debts and signatures."], ["Website", "A good place to stand while looking further in."], ["Staff records", "Names, salaries and home addresses."]];
+const CN = ["The Magpies", "Cold Lantern", "Third Shift", "Paper Boats"], CD = ["Quick hands, no patience.", "Tidy, quiet and expensive.", "Somebody's second job.", "A dozen teenagers and one adult."];
+const TOOLS = "Thimble,Bramble,Old Kettle,Skylark,Pocketknife,Marzipan,Tin Whistle,Harrow,Gooseberry,Lampblack,Sixpence,Bellows,Nettle,Clothes Peg,Dormouse,Treacle,Sandpiper,Hatpin,Ferret,Candlewick,Pepperpot,Weathercock,Cobbler,Shuttlecock,Parsnip,Moth,Hobnail,Turnstile,Whelk,Dustpan,Inkwell,Corkscrew,Barnacle,Trellis,Bootlace,Gimlet".split(",");
+const WHENS = ["on Sunday nights", "in the lunch hour", "just after payday", "in the school holidays", "before dawn", "right after closing time"], HOWS = ["reads the email before touching anything", "goes straight for the backups", "makes a spare account first", "copies the staff phone list", "sets off one alarm to see who comes", "clears the logs on the way in"];
+const hab = n => `works ${WHENS[n % 6]} and ${HOWS[(n + Math.floor(n / 6)) % 6]}`, LVN = [["The exact file", "Half a month's relief"], ["Their address", "Stops them this month"], ["Their tool", "Out for about 3 months"], ["Their habits", "Out for about 8 months"]];
+const WS = { lure: "fake messages", pass: "stolen passwords", hole: "unfixed holes", supp: "suppliers", call: "phone calls", ready: "being ready" }, rm = i => "the " + RN[i][0].toLowerCase();
+const cash = x => x < .05 ? "nothing" : (Math.round(x * 10) * 1000).toLocaleString("en-US"), btn = (t, s, d, on, off) => `<button type="button" class="ghost swP" ${d} aria-pressed="${!!on}" ${off ? "disabled" : ""}><b>${t}</b>${s ? `<span class="sub">${s}</span>` : ""}</button>`;
+const stp = (d, v, up, dn, name) => `<div class="stepper"><button type="button" ${d} data-d="-1" aria-label="${name}: one less" ${dn ? "" : "disabled"}>−</button><output>${v}</output><button type="button" ${d} data-d="1" aria-label="${name}: one more" ${up ? "" : "disabled"}>+</button></div>`;
+const stay = f => { const y = window.scrollY; f(); renderBody(); renderAdvice(); window.scrollTo(0, y); };
+const renderBody = () => PLAY[store.cur.m](), begin = g => { const key = g.m + g.seed + ":" + g.t; if (!sel || sel.key !== key) { sel = { key }; return true; } return false; };
+const topBar = (g, u, x) => { $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, g.n, `${u} ${Math.min(g.t + 1, g.n)} of ${g.n}`, x); $("pGo").classList.remove("hide"); };
+const setGo = (t, ok, a) => { $("pGo").textContent = t; $("pGo").disabled = !ok; $("pGo").onclick = () => act(a()); };
+const wearW = w => w < .08 ? "" : w < .25 ? "They're getting used to this." : w < .5 ? "They know this one well." : "They walk around this now.";
+const playA = () => { const g = G, h = g.hist[g.t - 1]; if (begin(g)) { const p = store.cur.actions.slice(-1)[0]; sel.a = p ? { ...p[1].a } : { lure: 0, pass: 0, hole: 0, supp: 0, call: 0, ready: 0 }; sel.f = ""; }
+  const used = () => DF.reduce((t, k) => t + sel.a[k], 0) + (sel.f ? 2 : 0), left = SA.pts - used(); topBar(g, "Month", `${cash(g.loss)} lost so far`);
+  const p2 = g.hist[g.t - 2], mv = h && p2 ? WY.slice().sort((a, b) => (h.x[b] - p2.x[b]) - (h.x[a] - p2.x[a]))[0] : null, big = h ? WY.slice().sort((a, b) => h.rep[b][1] * WV[b] - h.rep[a][1] * WV[a])[0] : null, mx = h ? Math.max(...WY.map(k => h.rep[k][0]), 1) : 1;
+  $("pState").innerHTML = `${h ? `<p style="margin-top:0">${NEWS[mv || big][(g.seed + g.t) % 3]}</p>` : `<p style="margin-top:0">The last person in your chair spent nearly everything on filtering email. It worked very well, for a while.</p>`}${g.ev ? note(`<b>News.</b> ${SHK[g.ev]}`, "warn") : ""}${h ? `<p>Last month cost <b>${cash(h.loss)}</b>${p2 ? (h.loss < p2.loss - .2 ? ", better than the month before" : h.loss > p2.loss + .2 ? ", worse than the month before" : ", about the same as before") : ""}. Most of the harm came through ${WS[big]}.</p><div class="ssR">${WY.map(k => `<div><span>${WN[k][0]}</span><div class="ssB"><i style="width:${(100 * h.rep[k][0] / mx).toFixed(0)}%"></i><u style="width:${(100 * h.rep[k][1] / mx).toFixed(0)}%"></u></div><span class="sub">${h.rep[k][0]} tried, ${h.rep[k][1]} got in</span></div>`).join("")}</div>` : ""}`;
+  $("pCtl").innerHTML = `<h2>This month's ten points</h2><p class="sub" style="margin-top:0"><b>${left} left.</b> Six is the most any one can use. The first points in each do the most.</p>${DF.map(k => `<div class="lwR"><div><b>${WN[k][0]}</b><span class="sub">${WN[k][1]}.${k === "ready" ? "" : ` One that gets in does ${WV[k] < 1.1 ? "the least" : WV[k] < 1.5 ? "middling" : WV[k] < 1.7 ? "serious" : "the most"} harm.`}</span><div class="ssS"><i style="width:${(k === "ready" ? (1 - soften(g.s.ready)) / .4 * 100 : grip(g.s[k], g.w[k]) * 100).toFixed(0)}%"></i></div>${k !== "ready" && wearW(g.w[k]) ? `<span class="sub no">${wearW(g.w[k])}</span>` : ""}</div>${stp(`data-s="${k}"`, sel.a[k], left > 0 && sel.a[k] < 6, sel.a[k] > 0, WN[k][0])}</div>`).join("")}<p class="sub">The thin bar shows how well each one works today.</p>
+    <h2>Change one, for 2 points</h2><p class="sub" style="margin-top:0">Do the same job a different way, so whatever they've learned about it stops helping.</p><div class="chips">${WY.map(k => `<button type="button" class="chip" data-f="${k}" aria-pressed="${sel.f === k}" ${sel.f !== k && left + (sel.f ? 2 : 0) < 2 ? "disabled" : ""}>${WN[k][0]}</button>`).join("")}</div>`;
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => stay(() => { sel.a[b.dataset.s] += +b.dataset.d; })); document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => stay(() => { sel.f = sel.f === b.dataset.f ? "" : b.dataset.f; })); setGo(left ? `Run the month with ${left} unspent` : "Run the month", true, () => ["month", { a: { ...sel.a }, f: sel.f }]);
+  $("pChartH").textContent = "Where they've been trying"; chart($("pChart"), WY.map((k, i) => ({ name: WN[k][0], vals: g.hist.map(q => Math.round(100 * q.rep[k][0] / Math.max(1, WY.reduce((t, z) => t + q.rep[z][0], 0)))), color: ["var(--s1)", "var(--okc)", "var(--good)", "var(--bad)", "var(--ink2)"][i] })), { h: 190, xlabel: "month", unit: "%" }); };
+const NIGHT = ["The coffee machine is the loudest thing in the building.", "Rain on the skylight, and a van that's been outside an hour.", "Somebody's left a radio on in the post room.", "The lifts go up and down by themselves. They always have.", "A cleaner says hello, and you both jump."];
+const playB = () => { const g = G, h = g.hist[g.t - 1]; if (begin(g)) sel.c = []; topBar(g, "Night", `${g.hist.filter(x => x.hit).length} caught, ${g.hist.filter(x => !x.hit).length} missed`); const coach = store.cur.adv === "coach", o = nwOdds(g), run = g.hist.slice(-3), jump = run.length ? run.filter(x => x.hit).length : 0;
+  $("pState").innerHTML = `<div aria-live="polite">${h ? note(h.hit ? `<b>Caught.</b> They went for ${rm(h.i)}, and you were there.` : `<b>They were in ${rm(h.i)}.</b> You weren't. It cost ${h.loss}.`, h.hit ? "" : "warn") : ""}</div><p>${NIGHT[(g.seed + g.t) % 5]} ${g.t < 2 ? "Whoever's watching has only just opened their notebook." : g.heat > 2.4 ? "They've had a fright. Tonight they could go anywhere." : g.heat < 1 ? "They've had it easy lately. They'll go exactly where their notes say you won't be." : "They're being careful, but they still trust their notes."}</p>`;
+  $("pCtl").innerHTML = `<h2>Check two rooms tonight</h2><p class="sub" style="margin-top:0">The dots are the last eight nights, newest on the right. Filled means you checked. A ring means they were there.</p><div class="swG">${RN.map((r, i) => `<button type="button" class="ghost swP" data-c="${i}" aria-pressed="${sel.c.includes(i)}"><b>${r[0]}</b><span class="sub">Worth ${g.v[i]}. ${r[1]}</span><span class="ssD">${Array.from({ length: 8 }, (_, n) => { const q = g.hist[g.t - 8 + n]; return `<i class="${q && q.C.includes(i) ? "on" : ""}${q && q.i === i ? " at" : ""}"></i>`; }).join("")}</span>${coach ? `<span class="sub">They'll come here: ${pct(o[i])}</span>` : ""}</button>`).join("")}</div>`;
+  document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => stay(() => { const i = +b.dataset.c; sel.c = sel.c.includes(i) ? sel.c.filter(x => x !== i) : sel.c.concat(i).slice(-2); })); setGo(sel.c.length < 2 ? `Pick ${2 - sel.c.length} more` : "Turn out the lights", sel.c.length === 2, () => ["check", sel.c.slice().sort((a, b) => a - b)]);
+  $("pChartH").textContent = "What it's cost, in all"; let t = 0; chart($("pChart"), [{ name: "Lost", vals: g.hist.map(x => t += x.loss), color: "var(--s1)" }], { h: 150, xlabel: "night" }); };
+const EVC = (g, e) => { const [k, i, l, x] = e, N = CN[i]; return { dent: [`${N}: blocked, for about two weeks. They changed one letter and came back.`, 0], down: [`<b>${N} ${l === 1 ? "had to move house" : l === 2 ? "lost their tool" : "have to learn to work differently"}.</b> ${l === 1 ? "They'll have a new address next month." : l === 2 ? "Building another will take them a while." : "That's the hardest thing to change, and they're gone for most of a year."}`, 0], same: [`What you learned about ${CN[i]} stopped <b>${CN[l]}</b> too. They work alike.`, 0], quit: [`<b>${N} gave up.</b> It stopped being worth the money.`, 0], back: [`<b>${N} ${l === 3 ? "are back, and they've changed their ways" : "are back with something new"}.</b>`, 1], fuss: ["Blocking a habit caught some honest people too. There were complaints.", 1] }[k]; };
+const playC = () => { const g = G, h = g.hist[g.t - 1]; if (begin(g)) sel.w = whZero(); const w = sel.w, used = w.flat().reduce((a, b) => a + b, 0), left = MO.hrs - used; topBar(g, "Month", `${left} hours left`);
+  $("pState").innerHTML = `${h ? `<p style="margin-top:0">Last month they did <b>${h.hits % 1 ? h.hits.toFixed(1) : h.hits}</b> of a possible ${whMax(g)} in damage.</p>` : `<p style="margin-top:0">Four folders on your desk, one for each crew. Three are thin. One has a coffee ring on it.</p>`}${g.ev.length ? note(g.ev.map(e => EVC(g, e)).filter(Boolean).map(e => `<p style="margin:4px 0">${e[0]}</p>`).join("")) : ""}`;
+  $("pCtl").innerHTML = `<h2>Eight hours of study</h2><p class="sub" style="margin-top:0"><b>${left} left.</b> Hours you put in are kept until a crew changes that thing. Finish one, and it's blocked this month.</p>${g.C.map((c, i) => { const bz = whBusy(c); return `<div class="lwI${bz ? "" : " ssO"}"><p><b>${CN[i]}</b> <span class="sub">${CD[i]}</span></p>${c.gone ? '<p class="sub">Gave up. Gone for good.</p>' : `<p class="sub">Uses <b>${TOOLS[c.tool % TOOLS.length]}</b>. Usually ${hab(c.habit)}.</p><p class="sub">Damage: <b>${c.d}</b> a month. Money: <b>${c.purse > 20 ? "plenty" : c.purse > 11 ? "enough" : c.purse > 5 ? "running low" : "nearly gone"}</b>.</p>${bz ? LV.map((k, l) => { const v = c.work[l] + w[i][l]; return `<div class="lwR ssL"><div><span>${LVN[l][0]} <b>${v}/${HR[l]}</b></span><span class="sub">${v >= HR[l] ? '<b class="ok">Blocked this month</b>' : LVN[l][1]}</span></div>${stp(`data-i="${i}" data-l="${l}"`, w[i][l], left > 0 && v < HR[l], w[i][l] > 0, CN[i] + ", " + LVN[l][0].toLowerCase())}</div>`; }).join("") : `<p class="sub">Out of action. Back in about ${c.out} month${c.out > 1 ? "s" : ""}.</p>`}`}</div>`; }).join("")}`;
+  document.querySelectorAll("[data-l]").forEach(b => b.onclick = () => stay(() => { w[+b.dataset.i][+b.dataset.l] += +b.dataset.d; })); setGo(left ? `Run the month with ${left} hour${left > 1 ? "s" : ""} unused` : "Run the month", true, () => ["work", w.map(x => x.slice())]);
+  $("pChartH").textContent = "Damage each month"; chart($("pChart"), [{ name: "Damage", vals: g.hist.map(x => x.hits), color: "var(--s1)" }], { h: 150, xlabel: "month" }); };
+const renderAdvice = () => { const e = $("pAdv"); if (!e || !store.cur || !G || G.over) return; const v = store.cur.adv, m = store.cur.m; const h = v === "coach" ? COACH[m](G) : v === "nudge" ? NUDGE[m](G) : null; e.innerHTML = h ? note(`<b class="tag">${v === "coach" ? "Coach" : "Nudge"}</b>${h}`, "adv") : ""; };
+const PLAY = { c0: playA, c1: playB, c2: playC };
+const COACH = {
+  c0: g => { const a = ssExpert(g)[1], l = DF.filter(k => a.a[k]).sort((x, y) => a.a[y] - a.a[x]); return `The expert would spend ${l.map(k => `<b>${a.a[k]}</b> on ${WS[k]}`).join(", ")}${a.f ? `, and change how <b>${WS[a.f]}</b> is handled` : ""}. It's trying to leave no way in that pays much better than the others${a.a.lure <= 1 ? ", and it doesn't mind if the crews drift to fake messages, because those do the least harm" : ""}.`; },
+  c1: g => { const a = ssExpert(g)[1], s = nwGuess(g); return `The expert would check <b>${a.map(i => rm(i)).join(" and ")}</b>. The watcher's notes say the chance of finding you there is only ${a.map(i => pct(s[i])).join(" and ")}, and those rooms are worth ${a.map(i => g.v[i]).join(" and ")}. That's exactly where they'd like to go.`; },
+  c2: g => { const a = ssExpert(g)[1], L = []; a.forEach((q, i) => q.forEach((x, l) => { if (x) L.push(`<b>${x}</b> on ${CN[i]}, ${LVN[l][0].toLowerCase()}${g.C[i].work[l] + x >= HR[l] ? ", which finishes it" : ""}`); })); return L.length ? `The expert would spend ${L.join("; ")}.` : "The expert would rest this month. Everyone worth studying is out of action."; } };
+const NUDGE = {
+  c0: g => { if (!sel) return null; const h = g.hist[g.t - 1], a = sel.a, z = WY.filter(k => a[k] >= 5); const worn = WY.slice().sort((x, y) => g.w[y] - g.w[x])[0]; if (g.w[worn] > .3 && a[worn] >= 2 && sel.f !== worn) return `${WN[worn][0]}: you're paying for this, but they've learned it. Changing how you do it may beat paying more.`; if (z.length && g.t) return `Six points on ${WS[z[0]]} will work, and then they'll go somewhere else. Where?`; const o = WY.filter(k => a[k] === 0 && WV[k] > 1.5); if (o.length) return `Nothing at all on ${WS[o[0]]}, and that way does serious harm.`; if (h && g.t > 2 && a.ready === 0) return "Being ready helps whichever way they come in. Nobody can drift away from it."; return g.t === 0 ? "You're not trying to win at one door. You're trying to leave no easy one." : null; },
+  c1: g => { const h = g.hist, s = nwGuess(g), mx = s.indexOf(Math.max(...s)); if (h.length > 2 && s[mx] > .62) return `You check ${rm(mx)} so often that nobody would bother going there. Is it still worth an analyst every night?`; const n = RM.map((_, i) => i).filter(i => h.length > 5 && !h.slice(-6).some(x => x.C.includes(i)) && g.v[i] >= 7); if (n.length) return `You haven't been to ${rm(n[0])} in six nights. They've noticed.`; if (h.length > 1 && !h[h.length - 1].hit && !h[h.length - 2].hit) return "Two misses in a row. Think about what your last few nights look like from outside."; return g.t === 0 ? "They want the valuable rooms, and they expect you to know that." : null; },
+  c2: g => { const h = g.hist, w = sel && sel.w; if (h.length > 2 && h.slice(-3).every(x => x.top <= 0)) return "You keep blocking the same crews for two weeks at a time. What would they find hard to replace?"; const p = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].find(([a, b]) => whBusy(g.C[a]) && whBusy(g.C[b]) && (g.C[a].habit === g.C[b].habit || g.C[a].tool === g.C[b].tool)); if (p) return `Read the folders for ${CN[p[0]]} and ${CN[p[1]]} side by side. Something in them is the same.`; const c = g.C.findIndex(c => whBusy(c) && c.purse <= 5); if (c >= 0) return `${CN[c]} are nearly out of money. One more loss might finish them.`; if (w && g.n - g.t < 3 && w.some(q => q[3])) return "There isn't much time left for a long study to pay off."; return null; } };
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "adaptation"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + ((G ? G.t : 0) + 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (!(store.cur.m === "fl" && a[0] === 0)) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "chases last month", c1: "guards the best two", c2: "blocks exact files" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const GAUGES = { c0: g => { const top = mean(g.hist.map(h => Math.max(...WY.map(k => (1 - h.b[k]) * WV[k])) / (WY.reduce((t, k) => t + (1 - h.b[k]) * WV[k], 0) / 5))), foc = mean(g.hist.map(h => Math.max(...WY.map(k => h.a[k])))), w = mean(WY.map(k => g.w[k])), ch = g.hist.filter(h => h.f).length, sv = Math.max(...WY.map(k => g.hist[g.t - 1].x[k])); return [
+    { name: "How much better your softest side paid", v: top, good: 1.4, ok: 1.7, hi: false, show: top.toFixed(1) + " times the average", dir: "Ideally 1.4 or less.", why: "The bigger the gap, the faster everyone moves to it." },
+    { name: "Most points in one place", v: foc, good: 4.2, ok: 5.2, hi: false, show: foc.toFixed(1) + " on average", dir: "Ideally about 4 or fewer.", why: "The sixth point does far less than the first." },
+    { name: "How well they know your defenses", v: w, good: .28, ok: .42, hi: false, show: pct(w), dir: "Ideally 28% or less at the end.", why: `A defense that never changes gets learned. You changed one ${ch} time${ch === 1 ? "" : "s"}.` },
+    { name: "Points kept for being ready", v: mean(g.hist.map(h => h.a.ready)), good: 2, ok: 1.2, hi: true, show: mean(g.hist.map(h => h.a.ready)).toFixed(1) + " a month", dir: "Ideally 2 or 3.", why: "It helps whichever way they choose." }]; },
+  c1: g => { const c = g.hist.filter(h => h.hit).length, pr = mean(g.hist.slice(2).flatMap(h => h.C.map(i => h.gs[i]))), n = RM.map((_, i) => g.hist.filter(h => h.C.includes(i)).length), wv = g.hist.reduce((t, h) => t + h.C.reduce((x, i) => x + g.v[i], 0), 0) / g.t / 2 / mean(g.v); return [
+    { name: "Nights you were there", v: c / g.t, good: .5, ok: .36, hi: true, show: `${c} of ${g.t}`, dir: "Ideally half or more. A pure guess gets a third.", why: "Checking where they think you won't be is worth more than guarding the best rooms." },
+    { name: "How expected your checks were", v: pr, good: .44, ok: .6, hi: false, show: pct(pr), dir: "Ideally 44% or less. The expert usually lands near there.", why: "This is the chance their notes gave to finding you in the rooms you chose." },
+    { name: "Rooms you kept in play", v: n.filter(x => x >= 3).length, good: 4, ok: 3, hi: true, show: `${n.filter(x => x >= 3).length} of 6`, dir: "Ideally four or more.", why: "A room you never check is a room they own." },
+    { name: "Value of the rooms you checked", v: wv, good: 1.1, ok: .95, hi: true, show: wv.toFixed(2) + " times the average", dir: "Ideally above 1.1.", why: "Surprising isn't enough if you're surprising them somewhere worthless." }]; },
+  c2: g => { const mx = whMax(g) * g.n, hit = g.hist.reduce((t, h) => t + h.hits, 0), H = [0, 1, 2, 3].map(l => g.hist.reduce((t, h) => t + h.a.reduce((x, q) => x + q[l], 0), 0)), T = H.reduce((a, b) => a + b, 0) || 1, gone = g.C.filter(c => c.gone).length, idle = 1 - T / (MO.hrs * g.n); return [
+    { name: "Damage prevented", v: 1 - hit / mx, good: .78, ok: .6, hi: true, show: pct(1 - hit / mx), dir: "Ideally 78% or more.", why: "Out of everything four crews could have done in sixteen months." },
+    { name: "Hours spent on tools and habits", v: (H[2] + H[3]) / T, good: .75, ok: .5, hi: true, show: pct((H[2] + H[3]) / T), dir: "Ideally 75% or more.", why: "Those are the things that cost them most to replace." },
+    { name: "Crews that gave up", v: gone, good: 2, ok: 1, hi: true, show: `${gone} of 4`, dir: "Ideally two or more.", why: "They run on money. Expensive losses end careers." },
+    { name: "Hours left unused", v: idle, good: .5, ok: .65, hi: false, show: pct(idle), dir: "Ideally half or fewer.", why: "Quiet months are fine once everyone's out." }]; } };
+const REVEAL = {
+  c0: g => { const b = ssBest(g.seed, "c0"); $("dRevealH").textContent = "What it cost, month by month"; $("dReveal").innerHTML = `<div id="ssC"></div><h2 style="margin-top:14px">Where the points went, on average</h2><table><tr><th style="text-align:left">Defense</th><th>You</th><th>Expert</th></tr>${DF.map(k => `<tr><td style="text-align:left">${WN[k][0]}</td><td>${mean(g.hist.map(h => h.a[k])).toFixed(1)}</td><td>${mean(b.hist.map(h => h.a[k])).toFixed(1)}</td></tr>`).join("")}</table><p class="sub">You lost ${cash(g.loss)}. The expert lost ${cash(b.hist.reduce((t, h) => t + h.loss, 0))} on the same seed.</p>`; chart($("ssC"), [{ name: "You", vals: g.hist.map(h => Math.round(h.loss * 10)), color: "var(--s1)" }, { name: "Expert", vals: b.hist.map(h => Math.round(h.loss * 10)), color: "var(--good)", dash: true }], { h: 180, xlabel: "month", unit: "k" }); },
+  c1: g => { $("dRevealH").textContent = "The watcher's notebook"; $("dReveal").innerHTML = `<p>For each night: where you went, how likely the notebook said that was, and where they went.</p><div style="overflow-x:auto"><table><tr><th>Night</th><th style="text-align:left">You checked</th><th style="text-align:left">They went to</th><th>Lost</th></tr>${g.hist.map((h, n) => `<tr><td>${n + 1}</td><td style="text-align:left">${h.C.map(i => `${RN[i][0]} (${pct(h.gs[i])})`).join(", ")}</td><td style="text-align:left">${RN[h.i][0]}</td><td>${h.hit ? '<b class="ok">caught</b>' : h.loss}</td></tr>`).join("")}</table></div>`; },
+  c2: g => { const b = ssBest(g.seed, "c2"); $("dRevealH").textContent = "What became of the crews"; $("dReveal").innerHTML = `<table><tr><th style="text-align:left">Crew</th><th>Months active</th><th style="text-align:left">In the end</th></tr>${g.C.map((c, i) => `<tr><td style="text-align:left">${CN[i]}</td><td>${g.hist.filter(h => h.st[i] === "hit" || h.st[i] === "dent").length}</td><td style="text-align:left">${c.gone ? "gave up" : c.out ? "out of action" : "still at it"}</td></tr>`).join("")}</table><div id="ssC" style="margin-top:14px"></div>`; chart($("ssC"), [{ name: "You", vals: g.hist.map(h => h.hits), color: "var(--s1)" }, { name: "Expert", vals: b.hist.map(h => h.hits), color: "var(--good)", dash: true }], { h: 170, xlabel: "month" }); } };
+const LESSON = {
+  c0: g => `<p>If you chase whatever hurt most last month, you're always one month behind, because the crews have read the same numbers. ${Math.max(...DF.map(k => mean(g.hist.map(h => h.a[k])))) > 4.5 ? "You put a lot in one place, and it held. Then they stopped using it. " : ""}What they feel isn't your strongest defense. It's your softest one.</p><p>You can also choose where they go. If some way in has to be the easiest, let it be the one that does the least harm.</p><p><b>Carry this out:</b> when you fix a problem and it goes quiet, don't write "solved." Ask where the people causing it went next.</p>`,
+  c1: g => `<p>Guarding the two best rooms every night feels responsible. It also tells the watcher exactly which four are free. And picking at random gives away nothing, but it spends as much time on the cheap rooms as on the good ones.</p><p>The best play sits between them. Visit valuable rooms more often, and never so regularly that anyone could set a clock by you.</p><p><b>Carry this out:</b> look at a check you do on a schedule, at work or at home. Would it still work if the person it's meant to catch had seen the schedule?</p>`,
+  c2: g => `<p>Blocking an exact file feels productive, because there's always another one to block. That's the trouble with it. It costs you an hour, and it costs them almost nothing.</p><p>Tools and habits take longer to learn, and while you study, the damage goes on. But a crew that has to change how it works has to spend real time and money. ${g.C.some(c => c.gone) ? "Some of yours decided it wasn't worth it." : ""}</p><p><b>Carry this out:</b> when you push back against something that keeps returning, ask what it would cost the other side to start again. If the answer is "nothing," push somewhere else.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
