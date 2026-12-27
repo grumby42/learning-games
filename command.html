@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Command</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -124,6 +124,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 .round{border-left:3px solid var(--acc);padding-left:10px}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -172,9 +173,9 @@ ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
     <details><summary>Fatigue</summary><p>Wildland fire agencies use a 2:1 work-to-rest standard, one hour of rest for every two hours of work, and treat shifts over 16 hours as exceptions that need justification. Initial attack is a recognized exception, which is why rest barely matters in the first-on-scene mission and matters more as an incident runs long.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>US Army, ADP 6-0 <i>Mission Command</i> (2019) and FM 5-0 <i>Planning and Orders Production</i>.</li>
-    <li>FEMA, <i>National Incident Management System</i>, 3rd ed. (2017), and ICS-100/200 courses.</li>
-    <li>NWCG, <i>Standards for Interagency Incident Business Management</i>, work/rest guidelines.</li>
+    <li>US Army, <a href="https://irp.fas.org/doddir/army/adp6_0.pdf" target="_blank" rel="noopener">ADP 6-0 <i>Mission Command</i></a> (2019) and FM 5-0 <i>Planning and Orders Production</i>.</li>
+    <li>FEMA, <a href="https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf" target="_blank" rel="noopener"><i>National Incident Management System</i></a>, 3rd ed. (2017), and ICS-100/200 courses.</li>
+    <li>NWCG, <a href="https://www.nwcg.gov/publications/902" target="_blank" rel="noopener"><i>Standards for Interagency Incident Business Management</i></a>, work/rest guidelines.</li>
     <li>Marquet, D. <i>Turn the Ship Around!</i> (2012): intent-based leadership on a submarine.</li>
   </ul></div>
 </section>
@@ -385,7 +386,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "command.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "command.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

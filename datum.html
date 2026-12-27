@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Datum</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -126,6 +126,7 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
 input[type=range]{width:100%;accent-color:var(--acc)}
 .big2{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -176,11 +177,11 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Calibration</summary><p>The survey mission asks for a probability, not a yes or no, and scores how close it is to what the evidence actually supports. "No photos, so it doesn't exist" and "one photo, so it does" are both overconfident. The honest answer moves with each piece of evidence, by an amount that depends on how good the evidence is.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>Koopman, B. O. <i>Search and Screening</i> (OEG Report 56, 1946; declassified 1958).</li>
-    <li>Stone, L. D., Keller, C. M., Kratzke, T. M., Strumpfer, J. P. "Search for the Wreckage of Air France Flight AF 447." <i>Statistical Science</i> 29(1), 2014.</li>
+    <li>Koopman, B. O. <a href="https://www.informs.org/content/download/288001/2755862/file/OEG56.pdf" target="_blank" rel="noopener"><i>Search and Screening</i></a> (OEG Report 56, 1946; declassified 1958).</li>
+    <li>Stone, L. D., Keller, C. M., Kratzke, T. M., Strumpfer, J. P. "<a href="https://arxiv.org/abs/1405.4720" target="_blank" rel="noopener">Search for the Wreckage of Air France Flight AF 447</a>." <i>Statistical Science</i> 29(1), 2014.</li>
     <li>Sontag, S. &amp; Drew, C. <i>Blind Man's Bluff</i> (1998), on Cold War submarine search.</li>
     <li>MacKenzie, D. I. et al. <i>Occupancy Estimation and Modeling</i> (2nd ed., 2017).</li>
-    <li>Sykes, B. et al. "Genetic analysis of hair samples attributed to yeti, bigfoot and other anomalous primates." <i>Proc. R. Soc. B</i> (2014).</li>
+    <li>Sykes, B. et al. "<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4100498" target="_blank" rel="noopener">Genetic analysis of hair samples attributed to yeti, bigfoot and other anomalous primates</a>." <i>Proc. R. Soc. B</i> (2014).</li>
   </ul></div>
 </section>
 
@@ -398,7 +399,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "datum.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "datum.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

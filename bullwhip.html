@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title>Bullwhip</title>
-<!-- BUILD: ARCD-20261227-2225Z | SHIPPED: 2026-12-27T22:25:43Z -->
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
 <!-- Original game and text. Mechanics modeled on the Beer Distribution Game (MIT System Dynamics Group, 1960s) as studied by J. Sterman (1989). -->
-<meta name="build-id" content="ARCD-20261227-2225Z">
-<meta name="shipped-utc" content="2026-12-27T22:25:43Z">
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -104,6 +104,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
 /* tap */.chip,button.ghost{min-height:44px}
 #pnGame .chip,#pnSetup .chip{min-height:44px;text-align:left}#pnGame .chip:disabled{opacity:.45}
+.learn a{color:color-mix(in srgb,var(--acc) 80%,var(--ink));text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -473,9 +474,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Sterman, J. (1989). Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment. <i>Management Science</i> 35(3).</li>
-      <li>Lee, H., Padmanabhan, V., Whang, S. (1997). The bullwhip effect in supply chains. <i>Sloan Management Review</i>.</li>
-      <li>Cachon, G., Lariviere, M. (1999). Capacity allocation using past sales: when to turn-and-earn. <i>Management Science</i> 45(5), 685–703.</li>
+      <li>Sterman, J. (1989). <a href="https://dspace.mit.edu/bitstream/handle/1721.1/2184/SWP-1933-18213539.pdf?sequence=1" target="_blank" rel="noopener">Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment</a>. <i>Management Science</i> 35(3).</li>
+      <li>Lee, H., Padmanabhan, V., Whang, S. (1997). <a href="https://sloanreview.mit.edu/article/the-bullwhip-effect-in-supply-chains" target="_blank" rel="noopener">The bullwhip effect in supply chains</a>. <i>Sloan Management Review</i>.</li>
+      <li>Cachon, G., Lariviere, M. (1999). <a href="https://faculty.wharton.upenn.edu/wp-content/uploads/2012/04/Cachon_lariviere_ms_turnearn.pdf" target="_blank" rel="noopener">Capacity allocation using past sales: when to turn-and-earn</a>. <i>Management Science</i> 45(5), 685–703.</li>
       <li>What went wrong at Cisco in 2001. <i>CIO</i> magazine.</li>
       <li>Senge, P. (1990). <i>The Fifth Discipline</i>, chapter 3.</li>
       <li>Meadows, D. (2008). <i>Thinking in Systems</i>.</li>
@@ -838,7 +839,7 @@ const pnScore = (g, ex) => Math.max(0, Math.round(1000 * g.profit / Math.max(500
 
 
 
-const BUILD = "ARCD-20261227-2225Z", STAMP = "2026-12-27T22:25:43Z";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z";
 const KEY = "bullwhip.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

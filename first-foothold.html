@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>First Foothold</title>
-<!-- BUILD: ARCD-20261227-2219Z | SHIPPED: 2026-12-27T22:19:34Z -->
-<meta name="build-id" content="ARCD-20261227-2219Z">
-<meta name="shipped-utc" content="2026-12-27T22:19:34Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -126,6 +126,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .sqT{width:100%;font-size:14px}.sqT td,.sqT th{text-align:left;vertical-align:top}.sqC{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:10px}.sqC p{margin:2px 0 8px}.sqC .chip,.sqR .chip{min-height:44px}.sqC .chip:disabled{opacity:.45}.sqR{display:flex;gap:8px;align-items:stretch;margin-top:6px}.sqP{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;text-align:left;background:none;border:1px solid var(--line);border-radius:10px;padding:6px 11px;color:var(--ink);font:inherit}.sqP:disabled{opacity:.5}.sqR.on .sqP{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.sqR .chip{flex:none}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -223,11 +224,12 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>MITRE ATT&amp;CK, Initial Access (tactic TA0001), attack.mitre.org. ATT&amp;CK is a trademark of The MITRE Corporation, which has no part in this game.</li>
-      <li>Kaspersky GReAT (March 8, 2018) The devil's in the Rich header. <i>Securelist</i>.</li>
-      <li>US Department of Justice (October 19, 2020) Six Russian GRU officers charged in connection with worldwide deployment of destructive malware.</li>
-      <li>Heuer, R. <i>Psychology of Intelligence Analysis</i>. CIA, Center for the Study of Intelligence.</li>
+      <li>MITRE ATT&amp;CK, <a href="https://attack.mitre.org/tactics/TA0001" target="_blank" rel="noopener">Initial Access (tactic TA0001)</a>, attack.mitre.org. ATT&amp;CK is a trademark of The MITRE Corporation, which has no part in this game.</li>
+      <li>Kaspersky GReAT (March 8, 2018) <a href="https://securelist.com/the-devils-in-the-rich-header/84348/" target="_blank" rel="noopener">The devil's in the Rich header</a>. <i>Securelist</i>.</li>
+      <li>US Department of Justice (October 19, 2020) <a href="https://www.justice.gov/archives/opa/pr/six-russian-gru-officers-charged-connection-worldwide-deployment-destructive-malware-and" target="_blank" rel="noopener">Six Russian GRU officers charged in connection with worldwide deployment of destructive malware</a>.</li>
+      <li>Heuer, R. <a href="https://www.cia.gov/resources/csi/static/Pyschology-of-Intelligence-Analysis.pdf" target="_blank" rel="noopener"><i>Psychology of Intelligence Analysis</i></a>. CIA, Center for the Study of Intelligence.</li>
       <li>Brier, G. (1950) Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review</i>.</li>
+      <li>An explainer on that score: <a href="https://library.virginia.edu/data/articles/a-brief-on-brier-scores" target="_blank" rel="noopener">A brief on Brier scores</a>, University of Virginia Library (2021).</li>
     </ul>
   </div>
 </section>
@@ -447,7 +449,7 @@ const MKT = {
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2219Z", STAMP = "2026-12-27T22:19:34Z", KEY = "foothold.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "foothold.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

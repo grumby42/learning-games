@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Underground</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -121,6 +121,7 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -169,11 +170,12 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
     <details><summary>Grade control and the value of information</summary><p>Before a bench is blasted, geologists drill closely spaced holes to decide which blocks go to the mill and which to the waste dump. Sending waste to the mill (dilution) and dumping ore (ore loss) both cost money. Drilling costs money too, so the right density depends on how erratic the grades are: a smooth bench needs little drilling; a nuggety one needs a lot. Mining geologists study this with simulations of exactly the kind the expert runs here.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>Exley, S. <i>Basic Cave Diving: A Blueprint for Survival</i> (NSS Cave Diving Section, 1979).</li>
+    <li>Exley, S. <a href="https://nsscds.org/?p=1960" target="_blank" rel="noopener"><i>Basic Cave Diving: A Blueprint for Survival</i></a> (NSS Cave Diving Section, 1979).</li>
     <li>Lane, K. F. <i>The Economic Definition of Ore: Cut-off Grades in Theory and Practice</i> (1988).</li>
     <li>Rendu, J.-M. <i>An Introduction to Cut-off Grade Estimation</i> (SME).</li>
     <li>Rossi, M. E. &amp; Deutsch, C. V. <i>Mineral Resource Estimation</i> (2014), on grade control.</li>
-  </ul></div>
+      <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Cutoff_grade" target="_blank" rel="noopener">Cutoff grade</a>: a short free introduction.</li>
+    </ul></div>
 </section>
 
 <section data-tab="about" class="hide">
@@ -381,7 +383,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "underground.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "underground.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

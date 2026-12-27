@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Reset</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -155,6 +155,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -205,12 +206,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Hot-air balloon: wires ahead</summary><p>Avoiding power lines is the best protection. If contact looks possible, decide early: climb over only if you're certain to clear, or vent and land short. Contact below the envelope's equator is the most dangerous. Secure the fuel and put the pilot lights out before ground or wire contact. Burner heat takes a few seconds to turn into lift, so a late burn may not arrive in time. (Guidance from an FAA-published article on balloon power-line safety; your flight manual and instructor take precedence.)</p></details>
   </div>
   <div class="card"><h2>Sources</h2><ul class="sub">
-    <li>FAA, AC 120-109A, <i>Stall Prevention and Recovery Training</i>: definitions of startle and surprise; the stall recovery template.</li>
-    <li>Landman, A. et al. (2020). The effectiveness of a mnemonic-type startle and surprise management procedure for pilots. <i>International Journal of Aerospace Psychology</i>.</li>
-    <li>BEA final report on Air France flight 447 (2012), as summarised by AVweb.</li>
-    <li>SKYbrary, "Degraded flight instrument display: guidance for flight crews".</li>
-    <li>FAA-published article "Power lines and thunderstorms" (balloon safety).</li>
-    <li>Trescott, M. "Engine failure after takeoff: turn back or land straight ahead?"</li>
+    <li>FAA, <a href="https://www.faa.gov/documentlibrary/media/advisory_circular/ac_120-109a.pdf" target="_blank" rel="noopener">AC 120-109A</a>, <i>Stall Prevention and Recovery Training</i>: definitions of startle and surprise; the stall recovery template.</li>
+    <li>Landman, A. et al. (2020). <a href="https://research.tudelft.nl/en/publications/the-effectiveness-of-a-mnemonic-type-startle-and-surprise-managem/" target="_blank" rel="noopener">The effectiveness of a mnemonic-type startle and surprise management procedure for pilots</a>. <i>International Journal of Aerospace Psychology</i>.</li>
+    <li>BEA final report on Air France flight 447 (2012), <a href="https://avweb.com/news/air-france-flight-447-final-report/" target="_blank" rel="noopener">as summarised by AVweb</a>.</li>
+    <li>SKYbrary, <a href="https://skybrary.aero/operational-issues/emergency-and-contingency/guidance-flight-crews" target="_blank" rel="noopener">"Degraded flight instrument display: guidance for flight crews"</a>.</li>
+    <li><a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/powerlines_and_thunderstorms.pdf" target="_blank" rel="noopener">FAA pamphlet, <i>Powerlines and Thunderstorms: Balloon Safety Tips</i> (FAA-P-8740-34)</a>.</li>
+    <li>Trescott, M. "<a href="https://maxtrescott.com/2009/05/engine-failure-after-takeoff-turn-back-to-the-runway-or-land-straight-ahead/" target="_blank" rel="noopener">Engine failure after takeoff: turn back or land straight ahead?</a>"</li>
   </ul></div>
 </section>
 
@@ -480,7 +481,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "reset.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "reset.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

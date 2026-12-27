@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Last Good Copy</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .rbT{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.rbT button{height:54px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-size:22px;font-weight:700;cursor:pointer}.rbT button[aria-pressed=true]{background:var(--acc);color:var(--acc-ink)}.rbM{display:block;width:100%;text-align:left;margin-top:6px}.rbM:disabled{opacity:.55}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -187,9 +188,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Young, J. W. (1974) A first order approximation to the optimum checkpoint interval. <i>Communications of the ACM</i> 17(9).</li>
-      <li>Google, <i>The Site Reliability Workbook</i>, chapter 16: Canarying Releases.</li>
-      <li>CISA, <i>#StopRansomware Guide</i>.</li>
+      <li>Young, J. W. (1974) <a href="https://graal.ens-lyon.fr/~abenoit/CR02/papers/young.pdf" target="_blank" rel="noopener">A first order approximation to the optimum checkpoint interval</a>. <i>Communications of the ACM</i> 17(9).</li>
+      <li>Google, <i>The Site Reliability Workbook</i>, <a href="https://sre.google/workbook/canarying-releases/" target="_blank" rel="noopener">chapter 16: Canarying Releases</a>.</li>
+      <li>CISA, <a href="https://www.cisa.gov/stopransomware/ransomware-guide" target="_blank" rel="noopener"><i>#StopRansomware Guide</i></a>.</li>
     </ul>
   </div>
 </section>
@@ -296,7 +297,7 @@ const MKT = { b0: RM(0), b1: RM(1), b2: RM(2) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "lastgoodcopy.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "lastgoodcopy.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

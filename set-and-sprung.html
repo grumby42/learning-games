@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Set and Sprung</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .ssQ{margin-top:8px}[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -185,9 +186,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Hutchins, Cloppert and Amin (2011) Intelligence-driven computer network defense informed by analysis of adversary campaigns and intrusion kill chains. Lockheed Martin.</li>
-      <li>Google, <i>Site Reliability Engineering</i>, chapter 22: Addressing Cascading Failures.</li>
-      <li>Wikipedia, Lusser's law.</li>
+      <li>Hutchins, Cloppert and Amin (2011) <a href="https://securityandtechnology.org/wp-content/uploads/2020/07/lm-white-paper-intel-driven-defense.pdf" target="_blank" rel="noopener">Intelligence-driven computer network defense informed by analysis of adversary campaigns and intrusion kill chains</a>. Lockheed Martin.</li>
+      <li>Google, <i>Site Reliability Engineering</i>, <a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">chapter 22: Addressing Cascading Failures</a>.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Lusser%27s_law" target="_blank" rel="noopener">Wikipedia, Lusser's law</a>.</li>
     </ul>
   </div>
 </section>
@@ -293,7 +294,7 @@ const MKT = { s0: SM(0), s1: SM(1), s2: SM(2) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "setandsprung.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "setandsprung.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

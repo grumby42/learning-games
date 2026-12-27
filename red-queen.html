@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Red Queen</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -111,6 +111,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -232,10 +233,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <h2>Further reading</h2>
     <ul class="sub">
       <li>Dugatkin, L. &amp; Trut, L. <i>How to Tame a Fox (and Build a Dog)</i> (2017).</li>
-      <li>Maynard Smith, J. &amp; Price, G. (1973) The logic of animal conflict. <i>Nature</i>.</li>
-      <li>Van Valen, L. (1973) A new evolutionary law. <i>Evolutionary Theory</i>.</li>
-      <li>Baym, M. et al. (2016) Spatiotemporal microbial evolution on antibiotic landscapes. <i>Science</i>.</li>
-      <li>Johnson, W. et al. (2010) Genetic restoration of the Florida panther. <i>Science</i>.</li>
+      <li>Maynard Smith, J. &amp; Price, G. (1973) <a href="https://www.nature.com/articles/246015a0" target="_blank" rel="noopener">The logic of animal conflict</a>. <i>Nature</i>.</li>
+      <li>Van Valen, L. (1973) <a href="https://www.mn.uio.no/cees/english/services/van-valen/evolutionary-theory/volume-1/vol-1-no-1-pages-1-30-l-van-valen-a-new-evolutionary-law.pdf" target="_blank" rel="noopener">A new evolutionary law</a>. <i>Evolutionary Theory</i>.</li>
+      <li>Baym, M. et al. (2016) <a href="https://pubmed.ncbi.nlm.nih.gov/27609891/" target="_blank" rel="noopener">Spatiotemporal microbial evolution on antibiotic landscapes</a>. <i>Science</i>.</li>
+      <li>Johnson, W. et al. (2010) <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6993177" target="_blank" rel="noopener">Genetic restoration of the Florida panther</a>. <i>Science</i>.</li>
       <li>Dawkins, R. <i>The Selfish Gene</i> (1976), chapter 5.</li>
     </ul>
   </div>
@@ -544,7 +545,7 @@ const EVO = {
 function runBot(kind, seed, bot) { const E = EVO[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "redqueen.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "redqueen.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

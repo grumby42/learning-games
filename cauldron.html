@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Cauldron</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -145,6 +145,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .jar{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0}.jar i{width:10px;height:10px;border-radius:50%;background:var(--chip)}.jar i.y{background:var(--good)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -201,8 +202,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Foxglove, 1785</summary><p>The physician William Withering heard of a country woman's herbal remedy for dropsy, the swelling that comes with failing hearts. Of its many herbs he picked out foxglove. He spent about ten years trying it in different preparations and doses, recording his failures as well as his successes. In 1785 he published accounts of 163 of his own cases. Digitalis drugs from foxglove are still used. Folk remedies sometimes hold real medicine; testing is how you find out which.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>The James Lind Library (jameslindlibrary.org): the history of fair tests of treatments.</li>
-    <li>Evans, I., Thornton, H., Chalmers, I. &amp; Glasziou, P. <i>Testing Treatments</i> (2nd ed., 2011).</li>
+    <li><a href="https://www.jameslindlibrary.org" target="_blank" rel="noopener">The James Lind Library</a> (jameslindlibrary.org): the history of fair tests of treatments.</li>
+    <li>Evans, I., Thornton, H., Chalmers, I. &amp; Glasziou, P. <a href="https://ncbi.nlm.nih.gov/books/n/tt2/pdf" target="_blank" rel="noopener"><i>Testing Treatments</i></a> (2nd ed., 2011).</li>
     <li>Goldacre, B. <i>Bad Science</i> (2008).</li>
     <li>Wald, A. <i>Sequential Analysis</i> (1947): the founding book on deciding as the data arrive.</li>
     <li>Pocock, S. J. <i>Clinical Trials: A Practical Approach</i> (1983).</li>
@@ -409,7 +410,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "cauldron.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "cauldron.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

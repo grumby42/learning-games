@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Then They Move</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .ssQ{margin-top:8px}[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -185,8 +186,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Shannon, C. (1950) Programming a computer for playing chess. <i>Philosophical Magazine</i> 41(314).</li>
-      <li>Schneier, B. (1999) Attack trees. <i>Dr. Dobb's Journal</i>, December.</li>
+      <li>Shannon, C. (1950) <a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess" target="_blank" rel="noopener">Programming a computer for playing chess</a>. <i>Philosophical Magazine</i> 41(314).</li>
+      <li>Schneier, B. (1999) <a href="https://www.schneier.com/academic/archives/1999/12/attack_trees.html" target="_blank" rel="noopener">Attack trees</a>. <i>Dr. Dobb's Journal</i>, December.</li>
     </ul>
   </div>
 </section>
@@ -293,7 +294,7 @@ const MKT = { c0: TT(0), c1: TT(1), c2: TT(2) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "thentheymove.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "thentheymove.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

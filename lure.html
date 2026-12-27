@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Lure</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -140,6 +140,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .shake{animation:sh .35s}@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -189,11 +190,11 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   </div>
   <div class="card"><h2>About escape rooms and games for security</h2><p class="sub" style="margin-top:0">Escape rooms and games are used in security awareness because people learn by doing and talk about it afterwards. The evidence on lasting behaviour change from any awareness format is limited, and this game doesn't claim to change anyone's clicking. What it can do is make the procedures familiar: verify, report, never pass on a code.</p></div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>Ho, G. et al. "Understanding the Efficacy of Phishing Training in Practice." IEEE Symposium on Security and Privacy, 2025.</li>
-    <li>FBI IC3, <i>2024 Internet Crime Report</i>.</li>
-    <li>CISA, NSA, FBI and MS-ISAC, <i>Phishing Guidance: Stopping the Attack Cycle at Phase One</i> (2023).</li>
-    <li>CISA, <i>Implementing Phishing-Resistant MFA</i> (fact sheet, 2022).</li>
-    <li>FTC consumer advice on text message scams; forward spam texts to 7726 (SPAM) in the US.</li>
+    <li>Ho, G. et al. "<a href="https://sysnet.ucsd.edu/~voelker/pubs/phishtrain-oakland25.pdf" target="_blank" rel="noopener">Understanding the Efficacy of Phishing Training in Practice</a>." IEEE Symposium on Security and Privacy, 2025.</li>
+    <li>FBI IC3, <a href="https://ic3.gov/AnnualReport/Reports/2024_IC3Report.pdf" target="_blank" rel="noopener"><i>2024 Internet Crime Report</i></a>.</li>
+    <li>CISA, NSA, FBI and MS-ISAC, <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" target="_blank" rel="noopener"><i>Phishing Guidance: Stopping the Attack Cycle at Phase One</i></a> (2023).</li>
+    <li>CISA, <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" target="_blank" rel="noopener"><i>Implementing Phishing-Resistant MFA</i></a> (fact sheet, 2022).</li>
+    <li>FTC <a href="https://consumer.ftc.gov/articles/how-recognize-report-spam-text-messages" target="_blank" rel="noopener">consumer advice on text message scams</a>; forward spam texts to 7726 (SPAM) in the US.</li>
   </ul></div>
 </section>
 
@@ -455,7 +456,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "lure.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "lure.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

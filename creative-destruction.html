@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Creative Destruction</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -111,6 +111,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -210,12 +211,12 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <ul class="sub">
       <li>Schumpeter, J. <i>Capitalism, Socialism and Democracy</i> (1942), chapter 7.</li>
       <li>Wright, T. (1936) Factors affecting the cost of airplanes. <i>Journal of the Aeronautical Sciences</i>.</li>
-      <li>Bass, F. (1969) A new product growth model for consumer durables. <i>Management Science</i>.</li>
+      <li>Bass, F. (1969) <a href="https://ideas.repec.org/a/inm/ormnsc/v15y1969i5p215-227.html" target="_blank" rel="noopener">A new product growth for model consumer durables</a>. <i>Management Science</i>.</li>
       <li>Christensen, C. <i>The Innovator's Dilemma</i> (1997).</li>
-      <li>Eisenmann, T., Parker, G., Van Alstyne, M. (2006) Strategies for two-sided markets. <i>Harvard Business Review</i>.</li>
-      <li>Zhu, F., Iansiti, M. (2019) Why some platforms thrive and others don't. <i>Harvard Business Review</i>.</li>
-      <li>Cusumano, M., Mylonadis, Y., Rosenbloom, R. (1992) Strategic maneuvering and mass-market dynamics: the triumph of VHS over Beta. <i>Business History Review</i>.</li>
-      <li>Lepore, J. (2014) The disruption machine. <i>The New Yorker</i>.</li>
+      <li>Eisenmann, T., Parker, G., Van Alstyne, M. (2006) <a href="https://hbr.org/2006/10/strategies-for-two-sided-markets" target="_blank" rel="noopener">Strategies for two-sided markets</a>. <i>Harvard Business Review</i>.</li>
+      <li>Zhu, F., Iansiti, M. (2019) <a href="https://maaw.info/ArticleSummaries/ArtSumZhuandIansiti2019.htm" target="_blank" rel="noopener">Why some platforms thrive and others don't</a>. <i>Harvard Business Review</i> (link is to a summary).</li>
+      <li>Cusumano, M., Mylonadis, Y., Rosenbloom, R. (1992) <a href="https://dspace.mit.edu/handle/1721.1/2343" target="_blank" rel="noopener">Strategic maneuvering and mass-market dynamics: the triumph of VHS over Beta</a>. <i>Business History Review</i>.</li>
+      <li>Lepore, J. (2014) <a href="https://jlepore.scholars.harvard.edu/publications/disruption-machine-what-gospel-innovation-gets-wrong-0" target="_blank" rel="noopener">The disruption machine</a>. <i>The New Yorker</i>.</li>
     </ul>
   </div>
 </section>
@@ -425,7 +426,7 @@ const MKT = {
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "destruction.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "destruction.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

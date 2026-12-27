@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Years on Call</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .yO{display:block;width:100%;text-align:left;margin-top:6px}.yO b,.yO .sub{display:block}.yO[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}.yT{display:grid;grid-template-columns:1fr 44px 26px 44px;gap:6px;align-items:center;margin-top:8px}.yT .sub{display:block;font-size:12.5px}.yT>b{text-align:center;font-size:18px}.yT button{height:44px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer}.yT button:disabled{opacity:.4}.yB>div{display:grid;grid-template-columns:72px 1fr 72px;gap:8px;align-items:center;font-size:13.5px;margin-top:5px}.yB i{display:block;height:10px;border-radius:5px;background:var(--grid);overflow:hidden}.yB i b{display:block;height:100%}.yB em{font-style:normal;color:var(--good);font-weight:650}.yB em.dn{color:var(--bad)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -185,10 +186,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Harvard Gazette (April 2017) Good genes are nice, but joy is better.</li>
-      <li>Federal Reserve (May 2026) <i>Economic Well-Being of U.S. Households in 2025</i>.</li>
-      <li>US Bureau of Labor Statistics, <i>Occupational Outlook Handbook</i>: Information Security Analysts.</li>
-      <li>Smithsonian, National Museum of American History: The Checkered Game of Life.</li>
+      <li>Harvard Gazette (April 2017) <a href="https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/" target="_blank" rel="noopener">Good genes are nice, but joy is better</a>.</li>
+      <li>Federal Reserve (May 2026) <a href="https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf" target="_blank" rel="noopener"><i>Economic Well-Being of U.S. Households in 2025</i></a>.</li>
+      <li>US Bureau of Labor Statistics, <i>Occupational Outlook Handbook</i>: <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noopener">Information Security Analysts</a>.</li>
+      <li>Smithsonian, National Museum of American History: <a href="https://www.si.edu/object/nmah_321475" target="_blank" rel="noopener">The Checkered Game of Life</a>.</li>
     </ul>
   </div>
 </section>
@@ -318,7 +319,7 @@ const MKT = { y0: YM(0), y1: YM(1), y2: YM(2) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "yearsoncall.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "yearsoncall.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

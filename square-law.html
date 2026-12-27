@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1311">
 <title>Square Law</title>
-<!-- BUILD: ARCD-20261227-2203Z | SHIPPED: 2026-12-27T22:03:16Z -->
-<meta name="build-id" content="ARCD-20261227-2203Z">
-<meta name="shipped-utc" content="2026-12-27T22:03:16Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -126,6 +126,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .log li{font-size:13px;margin:3px 0}
 @media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -210,10 +211,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>Lanchester, F. W. <i>Aircraft in Warfare: The Dawn of the Fourth Arm</i> (1916).</li>
+      <li>Lanchester, F. W. <a href="https://archive.org/details/aircraftinwarfar00lancrich/page/n9/mode/2up" target="_blank" rel="noopener"><i>Aircraft in Warfare: The Dawn of the Fourth Arm</i></a> (1916).</li>
       <li>Coram, R. <i>Boyd: The Fighter Pilot Who Changed the Art of War</i> (2002).</li>
       <li>Helmbold, R. L. (1993) Osipov: the "Russian Lanchester". <i>European Journal of Operational Research</i>.</li>
-      <li>Sun Tzu, <i>The Art of War</i>, chapter 13 on spies and information.</li>
+      <li>Sun Tzu, <i>The Art of War</i>, <a href="https://standardebooks.org/ebooks/sun-tzu/the-art-of-war/lionel-giles/text/chapter-13" target="_blank" rel="noopener">chapter 13 on spies and information</a>.</li>
     </ul>
   </div>
 </section>
@@ -483,7 +484,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2203Z", STAMP = "2026-12-27T22:03:16Z", KEY = "squarelaw.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "squarelaw.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

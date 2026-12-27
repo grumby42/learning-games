@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Horizon</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -126,6 +126,7 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
 .landbar i{display:block;height:100%}
 .seasons div.on{background:color-mix(in srgb,var(--s1) 22%,var(--chip))}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -177,11 +178,11 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Lehner, M. <i>The Complete Pyramids</i> (1997), and Lehner &amp; Hawass, <i>Giza and the Pyramids</i> (2017).</li>
     <li>Tallet, P. <i>Les papyrus de la mer Rouge I: le journal de Merer</i> (2017).</li>
-    <li>Sheisha, H. et al. "Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE." <i>PNAS</i> (2022).</li>
+    <li>Sheisha, H. et al. "<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9477388" target="_blank" rel="noopener">Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE</a>." <i>PNAS</i> (2022).</li>
     <li>Goldratt, E. <i>The Goal</i> (1984).</li>
     <li>Kemp, B. <i>Ancient Egypt: Anatomy of a Civilization</i> (3rd ed., 2018).</li>
-    <li>Moreno García, J. C. "Estates (Old Kingdom)." <i>UCLA Encyclopedia of Egyptology</i> (2008).</li>
-    <li>Bell, B. "The Dark Ages in Ancient History I: The First Dark Age in Egypt." <i>American Journal of Archaeology</i> (1971).</li>
+    <li>Moreno García, J. C. "<a href="https://journalpub.escholarship.org/nelc_uee/article/3944/galley/2520/download" target="_blank" rel="noopener">Estates (Old Kingdom)</a>." <i>UCLA Encyclopedia of Egyptology</i> (2008).</li>
+    <li>Bell, B. "<a href="https://giza.fas.harvard.edu/pubdocs/495/full/" target="_blank" rel="noopener">The Dark Ages in Ancient History I: The First Dark Age in Egypt</a>." <i>American Journal of Archaeology</i> (1971).</li>
   </ul></div>
 </section>
 
@@ -365,7 +366,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "horizon.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "horizon.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Dynasty</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -117,6 +117,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .meter i{display:block;height:100%;border-radius:7px}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -171,9 +172,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <details><summary>The debate</summary><p>Turchin wrote in a 2010 letter to <i>Nature</i> that the coming decade was likely to bring growing instability in the United States and western Europe, a forecast his supporters point to. Critics argue the theory fits history after the fact, that its variables are hard to measure, and that it treats complex societies too mechanically. A 2019 <i>Nature</i> paper by Turchin and colleagues on a different topic was retracted in 2021 after a critique. Treat both theories as lenses, not laws.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>Ibn Khaldun, <i>The Muqaddimah: An Introduction to History</i>, trans. F. Rosenthal (abridged ed., Princeton).</li>
-    <li>Goldstone, J. <i>Revolution and Rebellion in the Early Modern World</i> (1991).</li>
-    <li>Turchin, P. &amp; Nefedov, S. <i>Secular Cycles</i> (2009).</li>
+    <li>Ibn Khaldun, <a href="https://press.princeton.edu/books/paperback/9780691166285/the-muqaddimah" target="_blank" rel="noopener"><i>The Muqaddimah: An Introduction to History</i></a>, trans. F. Rosenthal (abridged ed., Princeton).</li>
+    <li>Goldstone, J. <a href="https://www.routledge.com/Revolution-and-Rebellion-in-the-Early-Modern-World-Population-Change-and/Goldstone/p/book/9781138222120" target="_blank" rel="noopener"><i>Revolution and Rebellion in the Early Modern World</i></a> (1991).</li>
+    <li>Turchin, P. &amp; Nefedov, S. <a href="https://peterturchin.com/books/secular-cycles" target="_blank" rel="noopener"><i>Secular Cycles</i></a> (2009).</li>
     <li>Turchin, P. <i>War and Peace and War</i> (2006).</li>
   </ul></div>
 </section>
@@ -407,7 +408,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "dynasty.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "dynasty.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

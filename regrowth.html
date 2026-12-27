@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Regrowth</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -151,6 +151,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -203,10 +204,10 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Costa Rica</summary><p>Forest cover fell to about a quarter of the country by the mid-1990s. A 1996 forestry law banned clearing established forest and created payments to private landowners for protecting and restoring it, funded mainly by a fuel tax and run from 1997 by the national forestry fund, FONAFIFO. By 2005 forest covered about half the country; how much of that was due to the payments is still debated.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>IPBES (2019). <i>Global Assessment Report on Biodiversity and Ecosystem Services</i>: summary for policymakers.</li>
+    <li>IPBES (2019). <a href="https://zenodo.org/record/3553459" target="_blank" rel="noopener"><i>Global Assessment Report on Biodiversity and Ecosystem Services</i>: summary for policymakers</a>.</li>
     <li>Tree, I. <i>Wilding</i> (2018), on Knepp.</li>
     <li>Hanski, I. <i>Metapopulation Ecology</i> (1999).</li>
-    <li>Reij, C., Tappan, G. and Smale, M. (2009). <i>Agroenvironmental Transformation in the Sahel: Another Kind of "Green Revolution"</i>. IFPRI.</li>
+    <li>Reij, C., Tappan, G. and Smale, M. (2009). <a href="https://pubs.usgs.gov/publication/70042448" target="_blank" rel="noopener"><i>Agroenvironmental Transformation in the Sahel: Another Kind of "Green Revolution"</i></a>. IFPRI.</li>
     <li>Rinaudo, T. <i>The Forest Underground</i> (2021), on farmer-managed natural regeneration.</li>
   </ul></div>
 </section>
@@ -424,7 +425,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "regrowth.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "regrowth.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

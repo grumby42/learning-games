@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Kindling</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -143,6 +143,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -197,15 +198,16 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>The precautionary approach</summary><p>Canada's 2009 fishery decision-making framework divides a stock's status into healthy, cautious and critical zones. In the healthy zone, the harvest rate shouldn't exceed a set maximum. In the cautious zone it should drop steadily as the stock falls. In the critical zone, fishing is kept to an absolute minimum and a rebuilding plan is required. The expert in this game uses the same shape of rule, but its thresholds are tuned to this game's imagined bank, not taken from any real stock.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>Holling, C. S. "Resilience and Stability of Ecological Systems", <i>Annual Review of Ecology and Systematics</i> (1973).</li>
+    <li>Holling, C. S. "<a href="https://sciences.ucf.edu/biology/d4lab/wp-content/uploads/sites/23/2024/08/Holling-1973.pdf" target="_blank" rel="noopener">Resilience and Stability of Ecological Systems</a>", <i>Annual Review of Ecology and Systematics</i> (1973).</li>
     <li>Gunderson, L. &amp; Holling, C. S. (eds.) <i>Panarchy</i> (2002).</li>
     <li>Pyne, S. <i>Fire in America</i> (1982).</li>
     <li>Ó Gráda, C. <i>Black '47 and Beyond</i> (1999).</li>
-    <li>Hutchings, J. A. &amp; Myers, R. A. "What can be learned from the collapse of a renewable resource? Atlantic cod, <i>Gadus morhua</i>, of Newfoundland and Labrador", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (1994).</li>
-    <li>Walters, C. &amp; Kitchell, J. F. "Cultivation/depensation effects on juvenile survival and recruitment", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (2001).</li>
-    <li>Fisheries and Oceans Canada. "A fishery decision-making framework incorporating the precautionary approach" (2009).</li>
+    <li>Hutchings, J. A. &amp; Myers, R. A. "<a href="https://scilit.com/publications/11f87cf1caff49d7966b68e29edf7d6b" target="_blank" rel="noopener">What can be learned from the collapse of a renewable resource? Atlantic cod, <i>Gadus morhua</i>, of Newfoundland and Labrador</a>", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (1994).</li>
+    <li>Walters, C. &amp; Kitchell, J. F. "<a href="https://filelib.wildlife.ca.gov/FileLib/IEP/MAST%20Report%20Revisions/WalterKitchell_CultivationDepensationCod_CJFAS2001.pdf" target="_blank" rel="noopener">Cultivation/depensation effects on juvenile survival and recruitment</a>", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (2001).</li>
+    <li>Fisheries and Oceans Canada. "<a href="https://www.dfo-mpo.gc.ca/reports-rapports/regs/sff-cpd/precaution-eng.htm" target="_blank" rel="noopener">A fishery decision-making framework incorporating the precautionary approach</a>" (2009).</li>
     <li>Kurlansky, M. <i>Cod</i> (1997).</li>
-  </ul></div>
+      <li>More on the cod, free to read: Myers, R. A., Hutchings, J. A. &amp; Barrowman, N. J. "<a href="https://dalspace.library.dal.ca/items/7148e0c8-ec2a-47d6-9849-ed063e1932a4" target="_blank" rel="noopener">Why do fish stocks collapse? The example of cod in Atlantic Canada</a>", <i>Ecological Applications</i> (1997).</li>
+    </ul></div>
 </section>
 
 <section data-tab="about" class="hide">
@@ -351,7 +353,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "kindling.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "kindling.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

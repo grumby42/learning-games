@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Envelope</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -134,6 +134,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -185,9 +186,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <details><summary>Go/no-go, and judging decisions by the dice</summary><p>Most balloon accidents are decided before lift-off: winds forecast to rise by landing time, fog in the low fields, storms in the area, or a load too heavy for the day's temperature. The "Morning call" mission scores the decision, using the real risk of each choice, not whether you got lucky. A bad call that worked out is still a bad call. Poker players call judging a decision by its outcome "resulting", and it's how risky habits get reinforced.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
-    <li>FAA, <i>Balloon Flying Handbook</i> (FAA-H-8083-11).</li>
-    <li>NTSB, <i>Heater Balloon Collision with Power Lines and Ground Impact, Lockhart, Texas, July 30, 2016</i> (AAR-17/03).</li>
-    <li>National Weather Service Albuquerque, Balloon Fiesta climatology and the "box".</li>
+    <li>FAA, <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/balloon_flying_handbook" target="_blank" rel="noopener"><i>Balloon Flying Handbook</i></a> (FAA-H-8083-11).</li>
+    <li>NTSB, <a href="https://www.ntsb.gov/investigations/AccidentReports/Reports/AAR1703.pdf" target="_blank" rel="noopener"><i>Impact with Power Lines, Heart of Texas Hot Air Balloon Rides, Lockhart, Texas, July 30, 2016</i></a> (AAR-17/03).</li>
+    <li>National Weather Service Albuquerque, <a href="https://www.weather.gov/abq/clifeatures_balloonfiesta" target="_blank" rel="noopener">Balloon Fiesta climatology and the "box"</a>.</li>
     <li>Duke, A. <i>Thinking in Bets</i> (2018), on separating decision quality from outcomes.</li>
   </ul></div>
 </section>
@@ -568,7 +569,7 @@ function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if 
 /*ENGINE-END*/
 
 const FUEL0 = B.tankGal * B.tanks;
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "envelope.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "envelope.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };

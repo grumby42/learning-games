@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Hemmed In</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<meta name="build-id" content="ARCD-20261227-2249Z">
+<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .lpad{display:grid;grid-template-areas:". u ." "l d r";gap:8px;max-width:300px;margin:12px auto 0}.lpad button{height:56px;border:1px solid var(--line);border-radius:12px;background:var(--chip);color:var(--ink);font-size:20px;cursor:pointer;touch-action:none;user-select:none}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -183,8 +184,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
-      <li>a1k0n (March 4, 2010) Google AI Challenge post-mortem, a1k0n.net.</li>
-      <li>Blockade (Gremlin, 1976), designed by Lane Hauck.</li>
+      <li>a1k0n (March 4, 2010) <a href="https://www.a1k0n.net/2010/03/04/google-ai-postmortem.html" target="_blank" rel="noopener">Google AI Challenge post-mortem</a>, a1k0n.net.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Blockade_(video_game)" target="_blank" rel="noopener">Blockade (Gremlin, 1976)</a>, designed by Lane Hauck.</li>
     </ul>
   </div>
 </section>
@@ -284,7 +285,7 @@ const MKT = { t0: LM(0), t1: LM(1), t2: LM(2) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "hemmedin.v1";
+const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "hemmedin.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
