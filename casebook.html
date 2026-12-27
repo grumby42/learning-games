@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Casebook</title>
+<!-- BUILD: ARCD-20261026-1901Z | SHIPPED: 2026-10-26T19:01:18Z -->
+<meta name="build-id" content="ARCD-20261026-1901Z">
+<meta name="shipped-utc" content="2026-10-26T19:01:18Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#0e7490;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#67e8f9;--acc-ink:#031a20;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#67e8f9;--acc-ink:#031a20;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:block !important;padding:12px}
+.opt[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.axis{margin:10px 0}.axis .tr{position:relative;height:10px;background:var(--chip);border-radius:5px;margin:4px 0}.axis .tr b{position:absolute;top:-3px;width:16px;height:16px;border-radius:50%;background:var(--acc);margin-left:-8px}.axis .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)}
+.yr{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.fmap{width:100%;max-width:420px;display:block;margin:6px auto;border-radius:8px;image-rendering:pixelated}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Casebook</h1><div class="meta" id="hdr">real decisions · no hindsight</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Real decisions. No hindsight allowed.</h2>
+    <p class="sub" style="margin:0">Six famous business decisions per run, from a shelf of real cases. For each, you know only what the people in the room knew. Choose, say how sure you are, then see what actually happened. Your score is for the quality of the decision given what was knowable, not for whether it happened to work out: a good call can fail, and a bad one can get lucky. Along the way you build a profile of your own decision habits.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">Facts are sourced (see Learn). Each case's scenario odds and option values are this game's estimates of what was reasonable to believe at the time.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>Nothing in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Judging a decision</h2>
+    <details open><summary>Decisions are not outcomes</summary><p>A decision is a bet made with the information available. Judging it by how it turned out, which the poker player and author Annie Duke calls "resulting", rewards luck and punishes good bets that lost. Business history is full of resulting. The winners' choices get called genius, and the losers' choices get called folly, even when the losers' choices were reasonable at the time.</p></details>
+    <details><summary>The model behind each case</summary><p>Every case has a few scenarios for how the world might go, each with a probability, and a value for each option in each scenario. An option's worth is its probability-weighted average, with outcomes that would destroy the company counted double. A company that dies doesn't get to play the next round. The probabilities are the game's estimates of what a well-informed insider could have believed then, not what happened.</p></details>
+    <details><summary>Calibration</summary><p>Before each reveal you say how sure you are that your choice was the best one. Good decision-makers know how much they know: when they say 90%, they're right about nine times in ten. Your calibration is scored with the Brier score, the squared gap between your confidence and whether you were right.</p></details>
+  </div>
+  <div class="card"><h2>Sources</h2><div id="srcList" class="sub"></div></div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Duke, A. <i>Thinking in Bets</i> (2018).</li>
+    <li>Grove, A. <i>Only the Paranoid Survive</i> (1996).</li>
+    <li>Rosenzweig, P. <i>The Halo Effect</i> (2007), on how outcomes colour our view of the decisions behind them.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each run draws six cases, in an order set by the seed. Choices earn up to 900 points: each case scores the share of the gap between its worst and best option (by expected value) that your option covers. Calibration earns up to 100: 100 × (1 − 4 × your average Brier score), where "right" means you picked the best option by the model. The expert picks the best option every time at 90% confidence. The naive benchmark always protects this year's numbers. Profile axes average the tags on the options you chose; they describe tendencies and aren't scored.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+const CASES = [
+{ id: "tylenol", year: "October 1982", co: "Johnson & Johnson", title: "Poison in the capsules",
+  role: "You're James Burke, chairman of Johnson & Johnson.",
+  brief: ["Seven people in the Chicago area have died after taking Extra-Strength Tylenol capsules laced with cyanide. Someone tampered with bottles on store shelves; it doesn't look like a factory problem. Nobody knows whether more poisoned bottles are out there, or who did it.", "Tylenol is the country's best-selling painkiller and a big slice of J&J's profit. The FBI and FDA are cautious about a hasty nationwide recall: it could reward the poisoner and invite copycats. Sales have already collapsed."],
+  data: [["Tylenol's share of US painkillers", "about 35%"], ["Share of J&J's profits", "15–20%"], ["Bottles in a national recall", "about 31 million"], ["Cost of a national recall", "about $100M"]],
+  q: "What do you do?",
+  options: [
+    { short: "Recall only the Chicago-area lots", text: "Pull the affected batches, cooperate with police, and keep Tylenol on shelves elsewhere.", naive: true, tags: { horizon: -0.5, risk: 0.5, who: -0.5, commit: -0.5, core: -1 } },
+    { short: "Recall every capsule nationwide", text: "Pull all Extra-Strength capsules, steer customers to tablets, and come back with tamper-resistant packaging.", tags: { horizon: 1, risk: -1, who: 1, commit: 1, core: -1 } },
+    { short: "Retire the Tylenol name", text: "Recall nationwide and relaunch the product under a new brand, free of the deaths.", tags: { horizon: 0, risk: 0, who: 0, commit: 1, core: 1 } },
+    { short: "Wait for the investigation", text: "Follow the authorities' lead, say little, and act when the facts are clearer.", tags: { horizon: -1, risk: 1, who: -1, commit: -1, core: -1 } }],
+  scen: [{ name: "More poisoned bottles turn up elsewhere", p: 0.3 }, { name: "It stays a local crime", p: 0.7 }],
+  pay: [[-95, -10], [-20, -30], [-70, -70], [-98, -4]], unit: "Values: change in the brand's long-run worth, illustrative units.",
+  actual: 1, happened: null,
+  reveal: ["Burke ordered the national recall of about 31 million bottles, at a cost of roughly $100 million. More than 2,000 salespeople urged doctors and pharmacists to recommend Tylenol tablets meanwhile. Within six weeks J&J unveiled triple-sealed packaging.", "Tylenol's share fell to about 7%, then recovered to about 30% by mid-1983 and close to its old level by the end of that year. The poisoner was never caught."],
+  verdict: "A good decision with a good outcome. The recall was the best call even though, as it turned out, no more poisoned bottles were found far from Chicago. Its value lay in protecting against the bad scenario and in the trust it bought.",
+  src: [["Fortune (1982)", "https://fortune.com/2012/10/07/the-fight-to-save-tylenol-fortune-1982"], ["Knowledge at Wharton", "https://knowledge.wharton.upenn.edu/article/tylenol-and-the-legacy-of-jjs-james-burke/"]] },
+
+{ id: "intel", year: "1985", co: "Intel", title: "Walk out the door and come back in",
+  role: "You're Andy Grove, Intel's president, talking with chairman Gordon Moore.",
+  brief: ["Intel built its name on memory chips: it was the first company to make DRAM a success. Now Japanese makers with cheaper financing are selling memory below cost, and Intel is losing money on every chip. Memory has shrunk to a minor part of what Intel sells, but it's still how the company sees itself.", "Meanwhile Intel's microprocessors sit inside IBM's PC, and a new chip, the 386, is in development. Getting out of memory would mean closing plants and cutting a large share of the workforce."],
+  data: [["Japanese rivals", "NEC, Toshiba, Hitachi"], ["Memory's place at Intel", "the founding business"], ["The 386", "in development"], ["Mood", "industry-wide price war"]],
+  q: "What should Intel do?",
+  options: [
+    { short: "Fight for memory", text: "Invest to match Japanese costs and defend the founding business.", naive: true, tags: { horizon: -0.5, risk: 0.5, who: -0.5, commit: 1, core: -1 } },
+    { short: "Exit memory, bet on microprocessors", text: "Close memory plants, cut deeply, and pour everything into the 386 and its successors.", tags: { horizon: 1, risk: 0.5, who: 0, commit: 1, core: 1 } },
+    { short: "Exit memory, spread the bets", text: "Leave memory but invest across many product lines rather than one.", tags: { horizon: 0.5, risk: -0.5, who: 0, commit: -0.5, core: 0.5 } },
+    { short: "Hold on and seek trade protection", text: "Keep memory alive, lobby Washington over dumping, and wait for prices to recover.", tags: { horizon: -1, risk: 0, who: -0.5, commit: -1, core: -1 } }],
+  scen: [{ name: "PCs boom on Intel's chip design", p: 0.5 }, { name: "The PC market fragments", p: 0.35 }, { name: "Memory prices recover", p: 0.15 }],
+  pay: [[-90, -120, 80], [200, -30, -20], [60, 20, 10], [-40, -80, 50]], unit: "Values: change in company value, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["Grove later told the story in Only the Paranoid Survive: he asked Moore what a new CEO would do if they were thrown out. Moore said he'd get out of memories. Grove: “Why shouldn't you and I walk out the door, come back and do it ourselves?”", "Intel exited DRAM, closed plants and cut roughly 7,000 jobs, nearly a third of its people. It lost $173 million in 1986. Then the 386 took off: Intel earned $248 million in 1987, held about 83% of the microprocessor market by 1992, and grew from about $2.7 billion in revenue in 1987 to about $21 billion in 1997."],
+  verdict: "A good decision with a good outcome. The exit beat staying even in the scenarios where the PC didn't take off, because fighting a subsidised price war could have sunk the company. The hard part was emotional: letting go of what the company thought it was.",
+  src: [["NPR", "https://www.npr.org/transcripts/150057676"], ["Intel 1987 annual report", "https://www.intel.it/content/www/it/it/history/history-1987-annual-report.html"]] },
+
+{ id: "blockbuster", year: "2000", co: "Blockbuster", title: "Fifty million for a money-loser",
+  role: "You're John Antioco, CEO of Blockbuster.",
+  brief: ["The founders of Netflix, a small DVD-by-mail company, offer to sell it to you for $50 million and run your online business. Netflix is losing far more than it earns. The dot-com bubble has just burst.", "Blockbuster has thousands of stores and nearly $5 billion in revenue, and a surprising share of it comes from late fees. DVDs are still a small part of the rental market, but they're growing fast, and they post easily."],
+  data: [["Netflix revenue, 2000", "$35.9M"], ["Netflix loss, 2000", "$57.4M"], ["Blockbuster revenue", "$4.96B"], ["Blockbuster stores", "7,677"]],
+  q: "Netflix's founders want $50 million. Your answer?",
+  options: [
+    { short: "Buy Netflix", text: "Pay the $50 million and let its founders build Blockbuster's online business.", tags: { horizon: 1, risk: 0.5, who: 0.5, commit: 0, core: 1 } },
+    { short: "Decline, but build your own online service now", text: "Keep the money and start an in-house online rental operation immediately.", tags: { horizon: 0.5, risk: 0, who: 0.5, commit: 0, core: 0.5 } },
+    { short: "Decline and watch", text: "It's a niche. Keep an eye on it and act if it grows.", tags: { horizon: -0.5, risk: -0.5, who: -0.5, commit: -1, core: -1 } },
+    { short: "Decline and double down on stores", text: "Stores, late fees and new releases are the business. Invest there.", naive: true, tags: { horizon: -1, risk: 0, who: -1, commit: 1, core: -1 } }],
+  scen: [{ name: "Online rental, then streaming, takes over", p: 0.25 }, { name: "Online stays a niche", p: 0.45 }, { name: "Something else (cable on-demand) wins", p: 0.3 }],
+  pay: [[500, -60, -60], [250, -80, -80], [-150, 30, -100], [-600, 50, -150]], unit: "Values: change in company value, $ millions (illustrative).",
+  actual: 2, happened: 0,
+  reveal: ["Blockbuster declined. It launched its own online service in 2004 and a mail-and-store hybrid in 2006, spending around $200 million on online, and for a while it was competitive.", "Netflix reached 20 million subscribers by 2010. Blockbuster filed for bankruptcy in September 2010 with about $1.46 billion in debt."],
+  verdict: "A bad decision with a bad outcome, though not for the reason usually told. Nobody in 2000 could be sure online rental would win; declining was defensible on the odds. The mistake was not seeing a cheap option: $50 million was about 1% of revenue, a small price to own a stake in the scenario that could kill the core business.",
+  src: [["CNBC", "https://www.cnbc.com/2020/09/22/how-netflix-almost-lost-the-movie-rental-wars-to-blockbuster.html"], ["Netflix S-1 filing", "https://www.sec.gov/Archives/edgar/data/0001065280/000101287002001044/ds1.txt"]] },
+
+{ id: "ford", year: "January 1914", co: "Ford Motor Company", title: "The workers keep leaving",
+  role: "You're Henry Ford, with your vice-president James Couzens.",
+  brief: ["Your moving assembly line is the wonder of industry, and the work on it is brutal and monotonous. Men quit in droves: last year you hired more than 50,000 people just to keep about 13,600 on the payroll. Every new hand has to be found, trained and brought up to speed.", "The company is enormously profitable. The going rate for a nine-hour day is a little over $2."],
+  data: [["Hired in 1913", "50,448"], ["Average workforce", "13,623"], ["Turnover", "about 370% a year"], ["Profit, 1913", "$27M"]],
+  q: "How do you deal with turnover?",
+  options: [
+    { short: "Keep wages, keep hiring", text: "Labour is plentiful. Absorb the hiring and training costs.", naive: true, tags: { horizon: -1, risk: -0.5, who: -1, commit: -1, core: -1 } },
+    { short: "A modest raise", text: "Pay 10–15% above the going rate.", tags: { horizon: 0, risk: -0.5, who: 0, commit: -0.5, core: 0 } },
+    { short: "Double pay through profit-sharing, on an 8-hour day", text: "Lift pay to $5 a day for qualifying workers via a profit-sharing bonus, and cut the day to eight hours.", tags: { horizon: 1, risk: 1, who: 1, commit: 1, core: 0.5 } },
+    { short: "Slow the line", text: "Make the work less punishing by running the line slower.", tags: { horizon: 0, risk: -0.5, who: 0.5, commit: 0, core: -0.5 } }],
+  scen: [{ name: "Turnover falls and productivity rises", p: 0.5 }, { name: "Turnover falls, productivity flat", p: 0.35 }, { name: "Workers take the money and still leave", p: 0.15 }],
+  pay: [[-5, -5, -5], [2, 0, -2], [15, -2, -10], [-3, -6, -8]], unit: "Values: yearly profit effect, $ millions (illustrative).",
+  actual: 2, happened: 0,
+  reveal: ["On 5 January 1914 Ford announced the $5 day and the eight-hour shift. The base wage stayed about the same; the rest came as a profit-sharing bonus for men over 22 with six months at Ford, on conditions policed by a “Sociological Department” that inspected workers' homes and habits. More than 10,000 men crowded the gates looking for jobs.", "Turnover fell dramatically and profit rose to $32 million in 1914. Economists still study it as a case of paying more to get more. The intrusive conditions were largely dropped by 1921."],
+  verdict: "A good decision with a good outcome, and a bolder one than it looks: it doubled the wage bill on a bet about behaviour. The bonus structure kept the downside limited if the bet failed. The moral policing that came with it is a reminder that a sound business decision can carry choices we wouldn't defend today.",
+  src: [["The Henry Ford museum", "https://www.thehenryford.org/explore/blog/fords-five-dollar-day/"], ["EBSCO Research Starters", "https://ebsco.com/research-starters/history/ford-announces-five-dollar-eight-hour-workday"]] },
+
+{ id: "kodak", year: "1981", co: "Eastman Kodak", title: "Ten years' warning",
+  role: "You're on Kodak's management committee.",
+  brief: ["Kodak dominates American photography: around 90% of film sales and 85% of camera sales. Film is extraordinarily profitable. Six years ago one of your own engineers built a working digital camera: 0.01 megapixels, 23 seconds to record each picture to cassette tape. Management called it cute and told him to keep quiet.", "Now Sony has shown an electronic camera, and your head of market intelligence has studied the threat. His conclusion: digital can replace film, but not yet. You have about ten years to prepare."],
+  data: [["US film sales", "about 90% Kodak"], ["US camera sales", "about 85% Kodak"], ["Film margins", "very high"], ["Time to prepare", "about 10 years"]],
+  q: "How do you use the ten years?",
+  options: [
+    { short: "Protect film", text: "Digital is years off and the margins are poor. Keep investing in film and maximise its profits.", naive: true, tags: { horizon: -1, risk: -0.5, who: -1, commit: 0.5, core: -1 } },
+    { short: "Build digital alongside film", text: "Fund digital businesses now, accept they'll eat into film, and shift the company over the decade.", tags: { horizon: 1, risk: 0, who: 0.5, commit: 0, core: 1 } },
+    { short: "Go all-in on digital now", text: "Stop investing in film and bet the company on a technology that isn't ready.", tags: { horizon: 1, risk: 1, who: 0, commit: 1, core: 1 } },
+    { short: "Diversify away from imaging", text: "Use film's profits to buy businesses in other industries, such as pharmaceuticals.", tags: { horizon: 0, risk: 0, who: -1, commit: -0.5, core: 0.5 } }],
+  scen: [{ name: "Digital replaces film within about 20 years", p: 0.6 }, { name: "Digital stays niche for decades", p: 0.25 }, { name: "Digital wins, but as a low-margin commodity", p: 0.15 }],
+  pay: [[-300, 150, -150], [100, -20, 20], [60, -150, -30], [-200, 40, -100]], unit: "Values: change in company value, illustrative units.",
+  actual: 0, happened: 0,
+  reveal: ["Kodak kept investing in film. It built the first megapixel sensor in 1986 but used digital mainly to support film. It bought Sterling Drug for $5.1 billion in 1988, and spent more than $500 million on the Advantix film system, which was almost entirely written off.", "Kodak's market value fell from over $30 billion in 1997 to about $265 million in 2011. It filed for bankruptcy in January 2012."],
+  verdict: "A bad decision with a bad outcome. Kodak didn't fail for lack of invention or warning: it invented the digital camera and was told it had a decade. Protecting film was only a winning bet if digital stayed niche. The expensive lesson is that a warning is only worth something if you act while the old business can still pay for the new one.",
+  src: [["IEEE Milestone: handheld digital camera", "https://ethw.org/Milestones:Handheld_Digital_Camera,_1975"], ["Chunka Mui, How Kodak failed", "https://chunkamui.medium.com/how-kodak-failed-e1f929e12aa7"]] },
+
+{ id: "southwest", year: "1972", co: "Southwest Airlines", title: "Three planes, four planes' schedule",
+  role: "You're Lamar Muse, president of a tiny Texas airline.",
+  brief: ["Southwest flies four Boeing 737s between Dallas, Houston and San Antonio at low fares. It's losing money, about $1.6 million so far, and there's almost nothing in the bank. Selling one plane would raise cash fast.", "Your ground-operations chief says his crews can turn a plane around at the gate in ten minutes. The big airlines take close to an hour."],
+  data: [["Cash in the bank, spring 1972", "$143"], ["Losses so far", "about $1.6M"], ["Fleet", "four 737s"], ["Rivals' turn time", "close to an hour"]],
+  q: "What do you do?",
+  options: [
+    { short: "Sell a plane, cut the schedule", text: "Raise the cash and fly fewer flights with three planes.", naive: true, tags: { horizon: -0.5, risk: -1, who: -0.5, commit: -0.5, core: -1 } },
+    { short: "Sell a plane, keep every flight", text: "Raise the cash and fly the four-plane schedule with three, using ten-minute turns.", tags: { horizon: 0.5, risk: 1, who: 1, commit: 1, core: 0.5 } },
+    { short: "Keep four planes and borrow", text: "Find loans to cover the losses until traffic grows.", tags: { horizon: 0, risk: 1, who: 0, commit: 0.5, core: -1 } },
+    { short: "Raise fares", text: "Stop the losses by charging more.", tags: { horizon: -1, risk: -0.5, who: -1, commit: 0, core: -1 } }],
+  scen: [{ name: "Crews really can turn planes in ten minutes", p: 0.6 }, { name: "Turns slip and delays pile up", p: 0.4 }],
+  pay: [[10, 10], [60, -30], [-40, -120], [-20, -20]], unit: "Values: change in the airline's prospects, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["Southwest sold a 737 (at a profit of about $500,000) and kept the full schedule by turning planes in ten minutes. Quick turns became the core of its low-cost model.", "Southwest went on to a long run of profitable years, still reported as unbroken around 2011. Its turns today average about 25 minutes, still quick by industry standards."],
+  verdict: "A good decision with a good outcome. It risked a messy schedule, but the downside was survivable, and the upside was a cost advantage rivals couldn't copy quickly. Borrowing with $143 in the bank was the option that could have killed the airline.",
+  src: [["Southwest 50: the 10-minute turn", "https://southwest50.com/our-stories/a-turning-point-the-birth-of-the-10-minute-turn"], ["CNBC", "https://www.cnbc.com/id/43768488"]] },
+
+{ id: "apple", year: "August 1997", co: "Apple Computer", title: "Making peace with the enemy",
+  role: "You're Steve Jobs, just back at Apple.",
+  brief: ["Apple lost $816 million last year and is heading for a loss of about $1 billion this year. Sales are shrinking. Developers and customers are wondering whether Apple will survive, and a key worry is whether Microsoft will keep making Office for the Mac.", "Apple has a long-running lawsuit against Microsoft over the look and feel of its interface. Microsoft is willing to deal."],
+  data: [["Loss, fiscal 1996", "$816M"], ["Loss, fiscal 1997", "about $1.04B"], ["Revenue", "$9.8B → $7.1B"], ["Key risk", "Office for Mac"]],
+  q: "How do you handle Microsoft?",
+  options: [
+    { short: "Keep suing", text: "Press the lawsuit for damages. Microsoft built Windows on Apple's ideas.", naive: true, tags: { horizon: -0.5, risk: 1, who: -0.5, commit: 1, core: -1 } },
+    { short: "Settle and partner", text: "Drop the suits, take a $150 million investment, secure Office for the Mac, and make Internet Explorer the default browser.", tags: { horizon: 1, risk: -0.5, who: 1, commit: 0.5, core: 0.5 } },
+    { short: "Look for a buyer", text: "Shop the company while it still has value.", tags: { horizon: -1, risk: -1, who: -1, commit: -1, core: -1 } },
+    { short: "License the Mac to clone makers", text: "Spread the Mac system across many hardware makers to grow the market.", tags: { horizon: 0, risk: 0, who: 0, commit: 0, core: 0.5 } }],
+  scen: [{ name: "Apple's new products catch on", p: 0.5 }, { name: "The turnaround stalls", p: 0.5 }],
+  pay: [[50, -150], [200, -40], [30, 30], [-20, -80]], unit: "Values: change in company value, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["At Macworld in August 1997, Jobs announced the deal: Microsoft bought $150 million of non-voting Apple stock and committed to future versions of Office for the Mac; Internet Explorer became the Mac's default (not only) browser; the companies cross-licensed patents and settled their disputes. The audience booed when Bill Gates appeared on the big screen.", "The iMac followed in 1998, and Apple made a $309 million profit that year."],
+  verdict: "A good decision with a good outcome. The money mattered less than the signal: Office for the Mac removed the risk that would have sunk Apple if its new products stumbled. Swallowing pride to remove a ruinous scenario is a recurring pattern in these cases.",
+  src: [["Microsoft press release (1997)", "https://news.microsoft.com/1997/08/06/microsoft-and-apple-affirm-commitment-to-build-next-generation-software-for-macintosh/"], ["Mental Floss", "https://www.mentalfloss.com/article/84258/date-1997-microsoft-invested-apple"]] },
+
+{ id: "ibm", year: "1980", co: "IBM", title: "A personal computer in a year",
+  role: "You're on IBM's management committee.",
+  brief: ["Small machines from Apple, Tandy and others are selling by the hundred thousand. IBM's own small computer costs about $10,000 and isn't selling. A team in Boca Raton, Florida, says it can ship a personal computer in about a year, but only by breaking IBM's habits: off-the-shelf parts, an Intel processor, a published design that others can build add-ons for, and an operating system from an outside supplier.", "An outside operating system would come from a small company, Microsoft, which doesn't yet have one and would buy one from a Seattle firm. IBM could insist on owning it, or on exclusive rights."],
+  data: [["Tandy TRS-80s sold, 1979", "100,000+"], ["IBM's small computer", "about $10,000"], ["Team's forecast", "220,000 units in 3 years"], ["Time to market", "about 1 year"]],
+  q: "How should IBM enter personal computers?",
+  options: [
+    { short: "Build it the IBM way", text: "Design every part in-house, proprietary and polished. Expect three or four years.", tags: { horizon: 0.5, risk: -0.5, who: 0, commit: 0.5, core: -1 } },
+    { short: "Open, fast, outside software", text: "Off-the-shelf parts, a published design, and a licensed operating system the supplier can sell to others.", tags: { horizon: -0.5, risk: 0.5, who: 0.5, commit: 0, core: 1 } },
+    { short: "Open and fast, but own the operating system", text: "Same fast, open hardware, but secure ownership or exclusive rights to the operating system.", tags: { horizon: 1, risk: 0.5, who: 0, commit: 0.5, core: 1 } },
+    { short: "Stay out", text: "Personal computers are hobbyist toys. Protect the mainframe business.", naive: true, tags: { horizon: -1, risk: -1, who: -1, commit: -1, core: -1 } }],
+  scen: [{ name: "PCs become a mass market, fast", p: 0.55 }, { name: "PCs stay a hobby niche", p: 0.45 }],
+  pay: [[100, -20], [250, 5], [450, -5], [-150, 10]], unit: "Values: change in company value, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["IBM chose the open, fast route. The PC launched in August 1981 at $1,565 and sold far beyond forecast: more than 750,000 units in 1983 and $4 billion in PC revenue by 1984. Microsoft, which had bought the operating system for about $50,000, was free to sell it to other makers.", "Clone makers such as Compaq copied the design legally. By 1988 buyers bought one and a half clones for every IBM PC, and the standard's profits flowed largely to Microsoft and Intel. IBM sold its PC business to Lenovo in 2004–05."],
+  verdict: "A good decision that left value on the table. Moving fast and open was right; it created the industry standard. Letting the operating system go is the part hindsight punishes, but the warning signs were visible then: whoever owned the software layer of an open standard would own the standard.",
+  src: [["IBM Personal Computer (Wikipedia)", "https://en.wikipedia.org/wiki/IBM_Personal_Computer"], ["IBM 8-K on the Lenovo sale (SEC)", "https://www.sec.gov/Archives/edgar/data/0000051143/000110465904038729/a04-14476_18k.htm"]] }
+];
+
+// =====================================================================
+// CASEBOOK — real business decisions, judged on what was knowable at the time.
+// Each case carries a small decision model: scenarios with probabilities as they could reasonably have been
+// judged then, and a value for each option in each scenario. The probabilities and values are this game's
+// estimates for teaching, not historical data; the facts in the briefs and reveals are sourced.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const CB = { per: 6 };
+// expected value of each option; ruinous outcomes (value ≤ -100) count double, because a firm that dies can't play again
+const cbUtil = v => v <= -100 ? 2 * v : v;
+function cbEV(c) { return c.options.map((o, i) => c.scen.reduce((s, sc, j) => s + sc.p * cbUtil(c.pay[i][j]), 0)); }
+function cbNew(seed) { const r = rng(seed * 89 + 7), idx = CASES.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return { kind: "cb", m: "cb", seed, order: idx.slice(0, CB.per), t: 0, rec: [], over: false }; }
+// a = { i: option index, conf: 50..95 (how sure you are it's the best call), peek: bool }
+function cbStep(g, a) {
+  if (g.over) return; const c = CASES[g.order[g.t]], ev = cbEV(c), best = Math.max(...ev), worst = Math.min(...ev), i = clamp(a.i | 0, 0, c.options.length - 1);
+  const kept = best - worst > 1e-9 ? (ev[i] - worst) / (best - worst) : 1, isBest = ev[i] >= best - 1e-9, conf = clamp(+a.conf || 70, 50, 95) / 100;
+  const brier = (conf - (isBest ? 1 : 0)) ** 2;   // calibration: how sure you were that this was the best call
+  g.rec.push({ c: g.order[g.t], i, ev: ev[i], best, worst, kept, isBest, conf, brier, peek: !!a.peek, bi: ev.indexOf(best) });
+  g.t++; if (g.t >= g.order.length) g.over = true;
+}
+const cbAcc = g => mean(g.rec.map(r => r.kept)), cbCal = g => mean(g.rec.map(r => r.brier));
+// 900 for choices, up to 100 for calibration (a perfectly sure, always-right player gets all of it)
+function cbPoints(g) { return Math.round(900 * cbAcc(g) + 100 * Math.max(0, 1 - 4 * cbCal(g))); }
+function cbExpert(g) { const c = CASES[g.order[g.t]], ev = cbEV(c); return { i: ev.indexOf(Math.max(...ev)), conf: 90, peek: true }; }
+function cbNaive(g) { const c = CASES[g.order[g.t]]; return { i: c.options.findIndex(o => o.naive), conf: 90, peek: false }; }   // protect this year's numbers
+function runCB(seed, bot) { const g = cbNew(seed), f = bot === "expert" ? cbExpert : cbNaive; while (!g.over) cbStep(g, f(g)); return g; }
+// the decision profile: tendencies, not grades. Each option is tagged on five axes from -1 to +1.
+const CB_AXES = [["horizon", "Time horizon", "this year", "the next decade"], ["risk", "Risk appetite", "cautious", "bold"], ["who", "Who comes first", "shareholders now", "customers and staff"], ["commit", "Commitment", "keep options open", "burn the boats"], ["core", "Core vs new", "defend the core", "back the new thing"]];
+function cbProfile(g) { const P = {}; for (const [k] of CB_AXES) { const v = g.rec.map(r => (CASES[r.c].options[r.i].tags || {})[k]).filter(x => x != null); P[k] = v.length ? mean(v) : null; } return P; }
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261026-1901Z", STAMP = "2026-10-26T19:01:18Z", KEY = "casebook.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. The analyst's model stays closed unless you open it."], nudge: ["Nudge", "Opens the analyst's model for you and flags short-termism and ruin risk."], coach: ["Coach", "Shows each option's expected value and the expert's pick. Saved as an assisted run."] };
+const MIS = {
+  cb: { icon: "📒", name: "The casebook", tag: "Six real decisions from business history. Judge them as they stood." }
+};
+const ORDER = ["cb"];
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${"case " + Math.min(G.t + 1, CB.per) + " of " + CB.per} · ${ADV[c.adv][0].toLowerCase()}` : "real decisions · no hindsight"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = cbNew(c.seed); for (const a of c.actions) cbStep(g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  playCB(); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); cbStep(G, a); save(); REV = true; renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== the casebook =====
+let REV = false, PICK = null, CONF = 70, PEEK = false;
+const fmtV = v => (v > 0 ? "+" : "") + v;
+function modelHTML(c, showEV) { const ev = cbEV(c);
+  return `<div style="overflow-x:auto;max-width:100%"><table style="min-width:${120 + 90 * c.scen.length}px"><tr><th>Option</th>${c.scen.map(s => `<th>${esc(s.name)}<br><span class="sub">${pct(s.p)}</span></th>`).join("")}${showEV ? "<th>Expected</th>" : ""}</tr>${c.options.map((o, i) => `<tr><td>${esc(o.short)}</td>${c.pay[i].map(v => `<td>${fmtV(v)}${v <= -100 ? " ☠" : ""}</td>`).join("")}${showEV ? `<td><b>${ev[i].toFixed(0)}</b></td>` : ""}</tr>`).join("")}</table></div>
+    <p class="sub">${esc(c.unit)} ☠ marks outcomes that would threaten the company's survival; they count double.</p>`; }
+function playCB() {
+  const g = G;
+  if (REV && g.rec.length) return playReveal();
+  if (g.over) return finish();
+  const c = CASES[g.order[g.t]], ev = cbEV(c), bi = ev.indexOf(Math.max(...ev)), showModel = PEEK || adv() !== "off";
+  $("playBody").innerHTML = `<div class="card"><span class="act">Case ${g.t + 1} of ${CB.per}</span><div class="yr">${esc(c.year)} · ${esc(c.co)}</div><h2 style="margin-top:4px">${esc(c.title)}</h2>
+      <p><b>${esc(c.role)}</b></p>${c.brief.map(p => `<p>${esc(p)}</p>`).join("")}
+      ${c.data ? tiles(c.data) : ""}</div>
+    <div class="card"><h2>${esc(c.q)}</h2>
+      ${c.options.map((o, i) => `<button class="ghost opt" data-i="${i}" aria-pressed="${PICK === i}"><b>${esc(o.short)}</b><br><span class="sub">${esc(o.text)}</span>${adv() === "coach" ? `<br><span class="sub">expected value ${ev[i].toFixed(0)}${i === bi ? " · best" : ""}</span>` : ""}</button>`).join("")}
+      <div style="margin-top:8px">${showModel ? `<h2 style="font-size:16px">The analyst's model</h2>${modelHTML(c, adv() === "coach")}` : `<button class="ghost" id="peek" style="width:100%">Open the analyst's model</button>`}</div>
+      ${choice("conf", "How sure are you this is the best call?", [[50, "Coin flip"], [60, "60%"], [70, "70%"], [80, "80%"], [90, "90%"], [95, "Certain"]], CONF)}
+      <div id="pv"></div>
+      <button class="big" id="go" ${PICK == null ? "disabled" : ""}>Decide</button>
+      ${coachNote(`The expert picks <b>${esc(c.options[bi].short)}</b>: the highest expected value once ruinous outcomes are weighted properly.`)}</div>${quitHTML()}`;
+  wire();
+  document.querySelectorAll(".opt").forEach(b => b.onclick = () => { PICK = +b.dataset.i; document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); $("go").disabled = false; upd(); });
+  if ($("peek")) $("peek").onclick = () => { PEEK = true; playCB(); };
+  const upd = () => { CONF = +$("conf").value; let n = ""; if (adv() === "nudge" && PICK != null) { const o = c.options[PICK]; if (c.pay[PICK].some(v => v <= -100)) n = "One scenario for this option threatens the company itself. Is the upside worth that?"; else if (o.naive) n = "This choice protects this year's numbers. Check what it does in the scenarios that worry you."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  $("conf").addEventListener("input", upd); upd();
+  $("go").onclick = () => { if (PICK == null) return; const a = { i: PICK, conf: CONF, peek: showModel }; PICK = null; PEEK = false; act(a); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+function playReveal() {
+  const g = G, r = g.rec[g.rec.length - 1], c = CASES[r.c], act_ = c.actual, hist = c.options[act_], happened = c.happened != null ? c.scen[c.happened] : null;
+  const good = r.kept >= 0.85, histGood = (() => { const ev = cbEV(c), b = Math.max(...ev), w = Math.min(...ev); return b - w > 1e-9 ? (ev[act_] - w) / (b - w) : 1; })();
+  $("playBody").innerHTML = `<div class="card"><span class="act">What happened</span><div class="yr">${esc(c.year)} · ${esc(c.co)}</div><h2 style="margin-top:4px">${esc(c.title)}</h2>
+      <p>You chose <b>${esc(c.options[r.i].short)}</b>${r.isBest ? " — the expert's choice too." : `. The expert would have chosen <b>${esc(c.options[r.bi].short)}</b>.`} Your call kept <b>${pct(r.kept)}</b> of the value at stake.</p>
+      <p><b>The real decision:</b> ${esc(hist.short)}.</p>${c.reveal.map(p => `<p>${esc(p)}</p>`).join("")}
+      ${happened ? `<p class="sub">In the game's model, history landed in the “${esc(happened.name)}” scenario, which it gave a ${pct(happened.p)} chance.</p>` : ""}
+      ${note(`<b class="tag">Hindsight check</b>${esc(c.verdict)}`, "adv")}
+      <h2 style="font-size:16px;margin-top:12px">The model</h2>${modelHTML(c, true)}
+      <button class="big" id="nx">${g.over ? "See the debrief" : "Next case"}</button></div>`;
+  $("nx").onclick = () => { REV = false; if (g.over) finish(); else { renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); } };
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  ex = cbPoints(runCB(c.seed, "expert")); you = cbPoints(g); nv = cbPoints(runCB(c.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { cb: "protect this year's numbers" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Scored on the decisions as they stood, not on how history turned out.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  debCB(g);
+}
+function debCB(g) {
+  const acc = cbAcc(g), cal = cbCal(g), P = cbProfile(g), nb = g.rec.filter(r => r.isBest).length, avgConf = mean(g.rec.map(r => r.conf)), hit = nb / g.rec.length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Decision quality", v: acc * 100, good: 90, ok: 70, hi: true, show: pct(acc), dir: "Ideally 100%.", why: "Average share of each case's value range your choices kept." },
+    { name: "Best calls", v: nb, good: CB.per - 1, ok: CB.per - 3, hi: true, show: `${nb} of ${CB.per}`, dir: "Most.", why: "Cases where you picked the highest expected value." },
+    { name: "Calibration (Brier)", v: cal, good: 0.12, ok: 0.22, hi: false, show: cal.toFixed(2), dir: "Lower is better.", why: `You were ${pct(avgConf)} sure on average and right ${pct(hit)} of the time.` }]);
+  $("dRevealH").textContent = "Your decision profile";
+  $("dReveal").innerHTML = CB_AXES.map(([k, name, lo, hi]) => P[k] == null ? "" : `<div class="axis"><b>${esc(name)}</b><div class="tr"><b style="left:${((P[k] + 1) / 2 * 100).toFixed(0)}%"></b></div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`).join("") + `<p class="sub">Tendencies, not grades. Good decisions can sit anywhere on these lines; what matters is whether the lean fits the case.</p>
+    <div style="overflow-x:auto;max-width:100%"><table style="min-width:520px"><tr><th>Case</th><th>You</th><th>Expert</th><th>History</th><th>Kept</th></tr>${g.rec.map(r => { const c = CASES[r.c]; return `<tr><td>${esc(c.year)} ${esc(c.co)}</td><td>${esc(c.options[r.i].short)}</td><td>${esc(c.options[r.bi].short)}</td><td>${esc(c.options[c.actual].short)}</td><td>${pct(r.kept)}</td></tr>`; }).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>History remembers outcomes, and outcomes flatter or punish decisions unfairly. Some celebrated calls were bold bets that happened to land; some notorious mistakes were sensible at the time. The skill these cases train is separating the two: what was known, what could happen, what each choice risked, and whether any of it could sink the company.</p><p><b>Carry this out:</b> when you review a decision, at work or anywhere, write down what you knew, the scenarios you saw, and how sure you were, before you learn the outcome. Then you can learn from the decision, not just the result.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cb.t", "1"); localStorage.removeItem("cb.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+let FIN = false;
+if (store.cur) { try { G = build(store.cur); if (G.over) FIN = true; } catch (e) { store.cur = null; G = null; } save(); }
+$("srcList").innerHTML = CASES.map(c => `<p><b>${esc(c.year)} · ${esc(c.co)}</b>: ${c.src.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>`).join("");
+if (FIN) finish(); else go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Load Factor</title>
+<!-- BUILD: ARCD-20261023-1819Z | SHIPPED: 2026-10-23T18:19:01Z -->
+<meta name="build-id" content="ARCD-20261023-1819Z">
+<meta name="shipped-utc" content="2026-10-23T18:19:01Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#be123c;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb7185;--acc-ink:#1a0509;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb7185;--acc-ink:#1a0509;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.seats{display:grid;grid-template-columns:repeat(20,1fr);gap:2px;margin:8px 0}
+.seats i{display:block;aspect-ratio:1/1;border-radius:2px}
+canvas.map{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--chip)}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.route{border:1.5px solid var(--line);border-radius:10px;padding:6px 8px;background:var(--card);font:inherit;font-size:12px;color:var(--ink);text-align:left;cursor:pointer}
+.route b{display:block;font-size:13px}
+.route[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.route.coach{box-shadow:0 0 0 2px var(--s3) inset}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
+</style>
+</head>
+<body>
+<header><h1>Load Factor</h1><div class="meta" id="hdr">seats · fares · networks</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>An empty seat can never be sold later</h2>
+    <p class="sub" style="margin:0">Airline seats are the textbook perishable product: when the door closes, an unsold seat is worth nothing. That's why airlines invented revenue management, overbook on purpose, and route passengers through hubs. Each mission is scored on expected value over hundreds of simulated days, so a decision gets credit for being right, not for being lucky. 1000 means you matched the expert.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">The airline, cities and fares are fictional. The rules, history and compensation limits in the Learn tab are real.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">Your decisions and the expert's</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Revenue management</h2>
+    <details open><summary>Littlewood's rule</summary><p>In 1972 Ken Littlewood, at British Overseas Airways Corporation, worked out the first seat-protection rule. Cheap fares tend to book early and expensive fares late. So should you sell one more cheap seat now, or hold it for a possible late, expensive passenger? Hold it as long as the chance that it will sell at the high fare, times the high fare, is worth more than the cheap fare. On a flight where business fares are four times saver fares, you protect a seat if there's better than a one-in-four chance someone will pay for it.</p></details>
+    <details><summary>EMSR</summary><p>Peter Belobaba, at MIT, extended the idea to many fare classes with "expected marginal seat revenue" in the late 1980s. The version used here (EMSR-b) protects seats for the top class against the next one down, then for the top two classes together against the cheapest, using a demand-weighted average fare. It's still a standard heuristic and the expert's method in this game.</p></details>
+    <details><summary>Spill and spoilage</summary><p>Protect too little and you "spill" high-fare passengers who would have paid more, because the seats went cheap. Protect too much and you "spoil" seats that fly empty. Every protection level trades one against the other; the right level depends on the fare ratio and how uncertain late demand is.</p></details>
+    <details><summary>Why it mattered</summary><p>After US airline deregulation in 1978, revenue management became a competitive weapon. American Airlines' system is widely credited with defeating low-cost upstarts in the mid-1980s by matching their fares on just enough seats, and a 1992 paper by American's own analysts estimated its yield management was worth about $1.4 billion over three years.</p></details>
+  </div>
+  <div class="card"><h2>Overbooking</h2>
+    <details open><summary>The arithmetic</summary><p>Some passengers don't show. If you sell exactly as many tickets as seats, those seats fly empty. If you sell more, sometimes more people show than fit, and someone gets bumped. The best authorization level balances the expected value of filling an empty seat against the expected cost of a bump: a classic "newsvendor" trade-off.</p></details>
+    <details><summary>US rules</summary><p>US airlines must ask for volunteers before bumping anyone involuntarily. Passengers bumped against their will are owed compensation: on domestic trips, 200% of the one-way fare (capped at $1,075) if they arrive 1–2 hours late, or 400% (capped at $2,150) if later. Those caps were adjusted for inflation by a rule effective January 2025.</p></details>
+    <details><summary>After United Flight 3411</summary><p>In April 2017, a passenger was dragged off an overbooked United flight in Chicago. The video changed the industry's math: airlines raised the amounts they offer volunteers and cut involuntary bumping dramatically. United's involuntary denied boardings fell from 0.23 per 10,000 passengers in 2017 to 0.01 in 2021. In the game, a bump costs compensation plus goodwill, and most bumps are volunteers.</p></details>
+  </div>
+  <div class="card"><h2>Networks</h2>
+    <details open><summary>Hub and spoke</summary><p>With 6 cities there are 15 possible routes. A plane flying straight from A to B only carries A–B passengers. A plane into a hub carries passengers bound for every other city that connects there, so it fills up on routes that could never support a nonstop. After deregulation, US carriers built hubs for exactly this reason. Connections cost something too: fewer people choose a one-stop trip, and they pay less for it.</p></details>
+    <details><summary>Point to point</summary><p>Southwest Airlines grew by flying point to point between busy pairs, avoiding the cost and fragility of hub banks. Both work; which one wins depends on how demand is spread. In the network mission, the expert builds the network that earns the most, and often parks a plane rather than fly a route that loses money.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Talluri, K. &amp; van Ryzin, G. <i>The Theory and Practice of Revenue Management</i> (2004).</li>
+    <li>Littlewood, K. "Forecasting and control of passenger bookings" (1972; reprinted 2005, <i>Journal of Revenue and Pricing Management</i>).</li>
+    <li>Smith, B., Leimkuhler, J. &amp; Darrow, R. "Yield Management at American Airlines." <i>Interfaces</i> (1992).</li>
+    <li>US DOT, "Bumping &amp; Oversales" consumer guide; 14 CFR Part 250.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. Fare buckets: 120 seats; fares $99, $189 and $429; each class's demand is normal around its forecast; cheaper classes book first; booking limits come from your protection levels; scored on average revenue over 400 simulated days (the same days for you and the expert). Overbooking: 150 seats; every ticket you authorise sells; each passenger shows independently at the route's rate, which itself varies a little day to day; three quarters of bumps are volunteers paid $450; involuntary bumps cost the DOT maximum (400% of the fare, capped at $2,150) plus $900 of goodwill and rebooking; scored on profit added over never overbooking, averaged over 600 days. Network: 6 cities; daily demand between each pair grows with both populations and shrinks with distance; up to 7 aircraft, each flying one route with 300 seats each way a day; a route costs $9,000 a day plus $22 per km; passengers without a nonstop can connect where both legs are flown, but only 65% of them will, at 90% of the fare; locals get seats first, then the most valuable connections. Scored on daily profit.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// LOAD FACTOR — teaching models of airline revenue management, overbooking and network design.
+// Fictional airline, cities and fares. Expected values are computed over many simulated days
+// with common random numbers, so a decision is scored on its quality, not on one lucky flight.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sum = a => a.reduce((x, y) => x + y, 0);
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+function Phi(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
+function invPhi(p) { let lo = -8, hi = 8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (Phi(m) < p) lo = m; else hi = m; } return (lo + hi) / 2; }
+
+// ---------- Mission 1: fare buckets (Littlewood / EMSR-b) ----------
+const FB = { cap: 120, fares: [99, 189, 429], names: ["Saver", "Flex", "Business"], flights: 6, sims: 400 };
+const FB_TYPES = [
+  { name: "Monday 6:40 am, to the capital", mu: [70, 45, 38] },
+  { name: "Saturday noon, to the beach", mu: [150, 22, 6] },
+  { name: "Thursday evening, hub to hub", mu: [95, 40, 22] },
+  { name: "Tuesday midday, small city", mu: [60, 28, 14] },
+  { name: "Friday 5 pm, conference week", mu: [80, 45, 45] },
+  { name: "Sunday night, return from holidays", mu: [125, 35, 10] }];
+function fbNew(seed) {
+  const r = rng(seed * 41 + 3), order = [0, 1, 2, 3, 4, 5].sort(() => r() - 0.5);
+  const flights = order.map(k => { const T = FB_TYPES[k], mu = T.mu.map(m => Math.round(m * (0.85 + 0.3 * r()))); return { name: T.name, mu, sd: mu.map(m => Math.max(3, Math.round(m * (0.25 + 0.15 * r())))) }; });
+  const draws = flights.map((f, k) => { const rr = rng(seed * 997 + k * 31 + 1); return Array.from({ length: FB.sims }, () => f.mu.map((m, i) => Math.max(0, Math.round(m + f.sd[i] * gauss(rr))))); });
+  return { kind: "fb", m: "fb", seed, flights, draws, t: 0, hist: [], over: false };
+}
+// cheap fares book first; protections hold seats back for the higher classes
+function fbRevenue(D, pY, pMY) {
+  const C = FB.cap, q = Math.min(D[0], Math.max(0, C - pMY)), m = Math.min(D[1], Math.max(0, C - q - pY)), y = Math.min(D[2], C - q - m);
+  return { rev: q * FB.fares[0] + m * FB.fares[1] + y * FB.fares[2], empty: C - q - m - y, spillY: D[2] - y, q, m, y };
+}
+function fbEval(g, k, pY, pMY) { const R = g.draws[k].map(D => fbRevenue(D, pY, pMY)); return { rev: mean(R.map(x => x.rev)), empty: mean(R.map(x => x.empty)), spillY: mean(R.map(x => x.spillY)), sample: R[0] }; }
+function emsrb(f) {
+  const [fQ, fM, fY] = FB.fares, [, mM, mY] = f.mu, [, sM, sY] = f.sd;
+  const pY = mY + sY * invPhi(1 - fM / fY);
+  const fbar = (fY * mY + fM * mM) / (mY + mM), sMY = Math.sqrt(sY * sY + sM * sM), pMY = (mY + mM) + sMY * invPhi(1 - fQ / fbar);
+  const a = clamp(Math.round(pY), 0, FB.cap); return [a, clamp(Math.round(pMY), a, FB.cap)];
+}
+function fbStep(g, a) {
+  let [pY, pMY] = a; pY = clamp(pY | 0, 0, FB.cap); pMY = clamp(pMY | 0, pY, FB.cap);
+  const E = fbEval(g, g.t, pY, pMY), X = emsrb(g.flights[g.t]), EX = fbEval(g, g.t, X[0], X[1]), N = fbEval(g, g.t, 0, 0);
+  g.hist.push({ k: g.t, pY, pMY, ...E, expert: X, exRev: EX.rev, naiveRev: N.rev }); g.t++; if (g.t >= FB.flights) g.over = true; return g.hist[g.hist.length - 1];
+}
+const fbExpert = g => emsrb(g.flights[g.t]), fbNaive = g => [0, 0];
+function fbPoints(g) { return Math.max(1, Math.round(sum(g.hist.map(h => h.rev)) / 100)); }
+function runFB(seed, bot) { const g = fbNew(seed); while (!g.over) fbStep(g, (bot === "expert" ? fbExpert : fbNaive)(g)); return g; }
+
+// ---------- Mission 2: overbooking ----------
+const OB = { cap: 150, flights: 6, sims: 600, volCost: 450, volShare: 0.75, goodwill: 900 };
+const OB_TYPES = [
+  { name: "Business shuttle, 7 am", p: 0.86, fare: 310 },
+  { name: "Leisure, nonrefundable, Saturday", p: 0.965, fare: 180 },
+  { name: "Mixed, weekday afternoon", p: 0.92, fare: 240 },
+  { name: "Last flight of the night", p: 0.9, fare: 260 },
+  { name: "Holiday peak, everyone shows", p: 0.975, fare: 290 },
+  { name: "Connecting bank, misconnects likely", p: 0.88, fare: 220 }];
+// involuntary bump: DOT 400% of the one-way fare, capped at $2,150 (rule effective January 2025), plus goodwill and rebooking
+const invCost = fare => Math.min(4 * fare, 2150) + OB.goodwill;
+function obNew(seed) {
+  const r = rng(seed * 43 + 7), order = [0, 1, 2, 3, 4, 5].sort(() => r() - 0.5);
+  const flights = order.map(k => ({ ...OB_TYPES[k], p: clamp(OB_TYPES[k].p + 0.02 * (r() - 0.5), 0.8, 0.99), spread: 0.015 + 0.02 * r() }));
+  const draws = flights.map((f, k) => { const rr = rng(seed * 1013 + k * 37 + 3); return Array.from({ length: OB.sims }, () => { const p = clamp(f.p + f.spread * gauss(rr), 0.6, 0.999); return Array.from({ length: 220 }, () => rr()).map(u => u < p); }); });
+  return { kind: "ob", m: "ob", seed, flights, draws, t: 0, hist: [], over: false };
+}
+function obDay(f, shows, auth) {
+  let n = 0; for (let i = 0; i < auth; i++) if (shows[i]) n++;
+  const boarded = Math.min(n, OB.cap), bumped = Math.max(0, n - OB.cap), vol = Math.min(bumped, Math.floor(bumped * OB.volShare + 0.5)), inv = bumped - vol;
+  return { profit: boarded * f.fare - vol * OB.volCost - inv * invCost(f.fare), empty: OB.cap - boarded, bumped, inv };
+}
+function obEval(g, k, auth) { const f = g.flights[k], R = g.draws[k].map(s => obDay(f, s, auth)); return { profit: mean(R.map(x => x.profit)), empty: mean(R.map(x => x.empty)), bumped: mean(R.map(x => x.bumped)), inv: mean(R.map(x => x.inv)), pBump: mean(R.map(x => x.bumped > 0 ? 1 : 0)) }; }
+function obBest(g, k) { let best = OB.cap, bv = -1e9; for (let a = OB.cap; a <= 200; a++) { const v = obEval(g, k, a).profit; if (v > bv) { bv = v; best = a; } } return best; }
+function obStep(g, auth) { auth = clamp(auth | 0, OB.cap, 200); const E = obEval(g, g.t, auth), X = obBest(g, g.t), EX = obEval(g, g.t, X); g.hist.push({ k: g.t, auth, ...E, expert: X, exProfit: EX.profit, naive: obEval(g, g.t, OB.cap).profit }); g.t++; if (g.t >= OB.flights) g.over = true; return g.hist[g.hist.length - 1]; }
+const obExpert = g => obBest(g, g.t), obNaive = g => OB.cap;
+function obPoints(g) { return Math.max(1, Math.round(100 + sum(g.hist.map(h => h.profit - h.naive)) / 20)); }   // what overbooking added (or cost) vs never overbooking
+function runOB(seed, bot) { const g = obNew(seed); while (!g.over) obStep(g, (bot === "expert" ? obExpert : obNaive)(g)); return g; }
+
+// ---------- Mission 3: the network ----------
+const NW = { demK: 60, planes: 7, seats: 300, conn: 0.65, connFare: 0.9, fixed: 9000, perKm: 22, fareBase: 60, fareKm: 0.14 };
+const CITY = ["Ashford", "Bellmere", "Corran", "Dunmore", "Eastvale", "Fairport"];
+function nwNew(seed) {
+  const r = rng(seed * 47 + 11), n = 6, pos = [], pop = [];
+  for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI + r() * 0.6; pos.push([500 + 380 * Math.cos(a), 500 + 380 * Math.sin(a)]); pop.push(Math.round(1 + 4 * r())); }
+  const h = Math.floor(r() * n); pos[h] = [500 + 60 * (r() - 0.5), 500 + 60 * (r() - 0.5)]; pop[h] = Math.max(pop[h], 3);   // one city sits in the middle
+  const pairs = []; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const km = Math.round(Math.hypot(pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]) * 1.6); pairs.push({ i, j, km, dem: Math.round(NW.demK * pop[i] * pop[j] / Math.pow(km / 600, 0.6) * (0.8 + 0.4 * r()) / 4), fare: Math.round(NW.fareBase + NW.fareKm * km) }); }
+  return { kind: "nw", m: "nw", seed, pos, pop, pairs, hubHint: h, chosen: null, over: false };
+}
+const pidx = (g, i, j) => g.pairs.findIndex(p => (p.i === i && p.j === j) || (p.i === j && p.j === i));
+// profit of a set of flown routes: locals first on each leg, then connections through any city with both legs flown, best fares first
+function nwEval(g, routes) {
+  const flown = new Set(routes), capLeft = {}; routes.forEach(k => capLeft[k] = NW.seats);
+  let rev = 0, cost = 0, flows = []; routes.forEach(k => { const p = g.pairs[k]; cost += NW.fixed + NW.perKm * p.km; });
+  // locals
+  g.pairs.forEach((p, k) => { if (flown.has(k)) { const pax = Math.min(p.dem, capLeft[k]); capLeft[k] -= pax; rev += pax * p.fare; flows.push({ k, via: null, pax }); } });
+  // connections, most valuable first
+  const opts = [];
+  g.pairs.forEach((p, k) => { if (flown.has(k)) return; for (let h = 0; h < g.pos.length; h++) { if (h === p.i || h === p.j) continue; const a = pidx(g, p.i, h), b = pidx(g, h, p.j); if (flown.has(a) && flown.has(b)) opts.push({ k, h, a, b, fare: p.fare * NW.connFare, dem: p.dem * NW.conn }); } });
+  opts.sort((x, y) => y.fare - x.fare);
+  const served = {};
+  for (const o of opts) { const left = o.dem - (served[o.k] || 0); if (left <= 0) continue; const pax = Math.min(left, capLeft[o.a], capLeft[o.b]); if (pax <= 0) continue; capLeft[o.a] -= pax; capLeft[o.b] -= pax; served[o.k] = (served[o.k] || 0) + pax; rev += pax * o.fare; flows.push({ k: o.k, via: o.h, pax }); }
+  const seats = routes.length * NW.seats * 2, carried = sum(flows.map(f => f.pax * (f.via == null ? 1 : 2)));   // both directions: demand figures are per direction
+  return { profit: 2 * rev - 2 * cost, rev: 2 * rev, cost: 2 * cost, flows, loadFactor: seats ? 2 * carried / seats : 0, served: sum(flows.map(f => f.pax)), totalDem: sum(g.pairs.map(p => p.dem)) };
+}
+function nwExpert(g) {   // exhaustive: every network of up to 7 routes (about 16,000 of them), best daily profit wins
+  if (g._best) return g._best.slice();
+  let best = [], bv = 0; const P = g.pairs.length, cur = [];
+  const rec = (start) => { if (cur.length) { const v = nwEval(g, cur).profit; if (v > bv) { bv = v; best = cur.slice(); } } if (cur.length >= NW.planes) return; for (let k = start; k < P; k++) { cur.push(k); rec(k + 1); cur.pop(); } };
+  rec(0); g._best = best; return best.slice();
+}
+function nwNaive(g) { return g.pairs.map((p, k) => [p.dem, k]).sort((a, b) => b[0] - a[0]).slice(0, NW.planes).map(x => x[1]); }
+function nwStep(g, routes) { g.chosen = [...new Set(routes)].slice(0, NW.planes); g.over = true; }
+function nwPoints(g) { return Math.max(1, Math.round(nwEval(g, g.chosen).profit / 100 + 300)); }
+function runNW(seed, bot) { const g = nwNew(seed); nwStep(g, bot === "expert" ? nwExpert(g) : nwNaive(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-1819Z", STAMP = "2026-10-23T18:19:01Z", KEY = "loadfactor.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const usd = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)).toLocaleString();
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Questions at the classic mistakes: first come first served, never overbooking, flying every plane."], coach: ["Coach", "Shows the expert's numbers and why. Saved as an assisted run."] };
+const MIS = {
+  fb: { icon: "🎟️", name: "Fare buckets", tag: "Six flights. How many seats do you hold back for late, high fares?" },
+  ob: { icon: "🧳", name: "Overbooking", tag: "Some won't show. How many tickets do you sell?" },
+  nw: { icon: "🗺️", name: "The network", tag: "Seven planes, six cities, fifteen possible routes." }
+};
+const ORDER = ["fb", "ob", "nw"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "nw" ? "network plan" : "flight " + Math.min(6, G.t + 1) + " of 6"} · ${ADV[c.adv][0].toLowerCase()}` : "seats · fares · networks"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, SEL = null;
+function build(c) {
+  if (c.m === "fb") { const g = fbNew(c.seed); for (const a of c.actions) fbStep(g, a); return g; }
+  if (c.m === "ob") { const g = obNew(c.seed); for (const a of c.actions) obStep(g, a); return g; }
+  const g = nwNew(c.seed); for (const a of c.actions) nwStep(g, a); return g;
+}
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; SEL = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ fb: playFB, ob: playOB, nw: playNW })[store.cur.m]();
+  hdr();
+}
+function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "fb") fbStep(G, a); else if (m === "ob") obStep(G, a); else nwStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+
+// ===== Fare buckets =====
+function seatBar(pY, pMY) { const C = FB.cap; return `<div class="seats" aria-label="Seat map">${Array.from({ length: C }, (_, i) => `<i style="background:${i < C - pMY ? "var(--s1)" : i < C - pY ? "var(--s4)" : "var(--acc)"}"></i>`).join("")}</div><div class="legend"><span><i style="background:var(--s1)"></i>Saver can book (${C - pMY})</span><span><i style="background:var(--s4)"></i>held for Flex or Business (${pMY - pY})</span><span><i style="background:var(--acc)"></i>held for Business only (${pY})</span></div>`; }
+function playFB() {
+  const g = G, f = g.flights[g.t], l = g.hist[g.hist.length - 1], X = emsrb(f);
+  const prev = l ? [l.pY, l.pMY] : [0, 0];
+  $("playBody").innerHTML = `<div class="card"><span class="act">Revenue management</span><h2>Flight ${g.t + 1}: ${esc(f.name)}</h2>
+      ${l ? `<p class="sub">Flight ${l.k + 1}: expected revenue ${usd(l.rev)} (expert ${usd(l.exRev)}, first come first served ${usd(l.naiveRev)}). On a typical day you sold ${l.sample.q} Saver, ${l.sample.m} Flex and ${l.sample.y} Business.</p>` : `<p>120 seats. Saver passengers book first, then Flex, then Business at the last minute. Set how many seats to hold back from the cheaper fares. Hold too few and late Business travellers find the plane full of $99 tickets; hold too many and seats fly empty.</p>`}
+      ${pace(g.t, FB.flights, `Flight ${g.t + 1} of ${FB.flights}`, `expected revenue so far ${usd(sum(g.hist.map(h => h.rev)))}`)}</div>
+    <div class="card"><table><tr><th>Fare</th><th>Price</th><th>Forecast demand</th></tr>${FB.names.map((n, i) => `<tr><td>${n}</td><td>$${FB.fares[i]}</td><td>${f.mu[i]} ± ${f.sd[i]}</td></tr>`).join("")}</table>
+      ${stepper("py", "Seats held for Business only", prev[0], FB.cap, "", [["none", 0], ["10", 10], ["25", 25], ["40", 40]])}
+      ${stepper("pmy", "Seats held for Flex and Business together", Math.max(prev[0], prev[1]), FB.cap, "", [["none", 0], ["40", 40], ["60", 60], ["90", 90]])}
+      <div id="sb"></div><div id="pv"></div>
+      <button class="big" id="go">Open the flight for sale</button>
+      ${advHTML(`EMSR-b holds <b>${X[0]}</b> for Business and <b>${X[1]}</b> for Flex and Business. Business is ${(FB.fares[2] / FB.fares[1]).toFixed(1)}× Flex, so a Business seat is worth holding while there's at least a ${pct(FB.fares[1] / FB.fares[2])} chance of selling it.`, null)}</div>${quitHTML()}`;
+  wire();
+  const upd = () => { let a = num("py"), b = Math.max(a, num("pmy")); const E = fbEval(G, G.t, a, b), N = fbEval(G, G.t, 0, 0);
+    $("sb").innerHTML = seatBar(a, b);
+    $("pv").innerHTML = `<p class="sub">Expected revenue <b>${usd(E.rev)}</b> (first come first served: ${usd(N.rev)}). Expected empty seats ${E.empty.toFixed(1)}; Business travellers turned away ${E.spillY.toFixed(1)}.</p>` + (store.cur.adv !== "off" && a === 0 && b === 0 ? note(`<b class="tag">Advisor</b>With nothing held back, Saver fares can sell every seat before a single Business traveller tries to book. How many of the ${f.mu[2]} expected Business passengers would find the flight full?`, "adv") : store.cur.adv !== "off" && E.empty > 12 ? note(`<b class="tag">Advisor</b>About ${E.empty.toFixed(0)} seats would fly empty on an average day. Is the late demand really there?`, "adv") : ""); };
+  ["py", "pmy"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => act([num("py"), Math.max(num("py"), num("pmy"))]);
+  wireQuit();
+}
+
+// ===== Overbooking =====
+function playOB() {
+  const g = G, f = g.flights[g.t], l = g.hist[g.hist.length - 1], X = obBest(g, g.t);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Overbooking</span><h2>Flight ${g.t + 1}: ${esc(f.name)}</h2>
+      ${l ? `<p class="sub">Flight ${l.k + 1}: you sold ${l.auth}. Overbooking added ${usd(l.profit - l.naive)} a day on average (expert ${usd(l.exProfit - l.naive)} selling ${l.expert}). Bumps per day ${l.bumped.toFixed(2)}, of which involuntary ${l.inv.toFixed(2)}.</p>` : `<p>150 seats, and demand to sell as many tickets as you like. Not everyone who books shows up. Sell too few and seats fly empty; sell too many and someone gets bumped, which costs compensation and goodwill.</p>`}
+      ${pace(g.t, OB.flights, `Flight ${g.t + 1} of ${OB.flights}`, `added so far ${usd(sum(g.hist.map(h => h.profit - h.naive)))}`)}</div>
+    <div class="card">${tiles([["Show-up rate (history)", pct(f.p)], ["Average fare", "$" + f.fare], ["Volunteer bump", "$" + OB.volCost], ["Involuntary bump", usd(invCost(f.fare)) + "*"]])}
+      <p class="sub">*DOT maximum (400% of the fare, capped at $2,150) plus rebooking and goodwill. About three quarters of bumps can be solved with volunteers.</p>
+      ${stepper("au", "Tickets to sell", l ? l.auth : 150, 200, "", [["150 (no overbooking)", 150], ["155", 155], ["160", 160], ["170", 170]], 150)}
+      <div id="pv"></div>
+      <button class="big" id="go">Close sales</button>
+      ${advHTML(`The expert sells <b>${X}</b>. It tries every number from 150 to 200 against the same 600 simulated days and keeps the most profitable: the point where one more ticket adds as much bump risk as it adds revenue.`, null)}</div>${quitHTML()}`;
+  wire();
+  const upd = () => { const a = num("au"), E = obEval(G, G.t, a), N = obEval(G, G.t, OB.cap);
+    $("pv").innerHTML = `<p class="sub">Expected: <b>${usd(E.profit - N.profit)}</b> a day vs never overbooking. Empty seats ${E.empty.toFixed(1)}; a bump on ${pct(E.pBump)} of days; involuntary bumps ${E.inv.toFixed(2)} a day.</p>` + (store.cur.adv !== "off" && a === OB.cap && f.p < 0.95 ? note(`<b class="tag">Advisor</b>About ${Math.round((1 - f.p) * 150)} people don't show on this flight on an average day. What are those empty seats costing?`, "adv") : store.cur.adv !== "off" && E.inv > 0.4 ? note(`<b class="tag">Advisor</b>Nearly half an involuntary bump a day. Each costs ${usd(invCost(f.fare))}: more than four fares.`, "adv") : ""); };
+  $("au").addEventListener("input", upd); upd();
+  $("go").onclick = () => act(num("au"));
+  wireQuit();
+}
+
+// ===== Network =====
+function drawNet(cv, g, sel, flows) {
+  const ctx = cv.getContext("2d"), W = cv.width, sc = W / 1000; ctx.clearRect(0, 0, W, W);
+  g.pairs.forEach((p, k) => { const a = g.pos[p.i], b = g.pos[p.j], on = sel.includes(k); ctx.strokeStyle = on ? cssv("--acc") : cssv("--line"); ctx.lineWidth = on ? 3 + 6 * Math.min(1, p.dem / 400) : 1; ctx.setLineDash(on ? [] : [4, 5]); ctx.beginPath(); ctx.moveTo(a[0] * sc, a[1] * sc); ctx.lineTo(b[0] * sc, b[1] * sc); ctx.stroke(); });
+  ctx.setLineDash([]);
+  g.pos.forEach((p, i) => { ctx.fillStyle = cssv("--s1"); ctx.beginPath(); ctx.arc(p[0] * sc, p[1] * sc, 8 + 4 * g.pop[i], 0, 7); ctx.fill(); ctx.fillStyle = cssv("--ink"); ctx.font = "bold 15px system-ui"; ctx.textAlign = "center"; ctx.fillText(CITY[i], p[0] * sc, p[1] * sc - 14 - 4 * g.pop[i]); });
+}
+function playNW() {
+  const g = G; if (!SEL) SEL = [];
+  const ex = nwExpert(g), E = nwEval(g, SEL), NV = nwEval(g, nwNaive(g));
+  const conn = E.flows.filter(f => f.via != null).reduce((s, f) => s + f.pax, 0);
+  const nudge = SEL.length === NW.planes && E.profit < nwEval(g, ex).profit * 0.9 ? "Every plane is flying. Is every route earning its keep? A parked plane costs nothing here." : SEL.length >= 4 && !conn ? "No connections yet. Which city could most of your routes meet at?" : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Network planning</span><h2>The network</h2>
+      <p>Six cities, seven aircraft. Each aircraft flies one route, 300 seats each way a day. Passengers without a nonstop will connect where both legs are flown, but only 65% of them, at a 10% discount. Pick up to seven routes. Daily demand per direction is on each route card.</p></div>
+    <div class="card"><canvas class="map" id="mp" width="600" height="600" aria-label="Network map"></canvas>
+      <div class="legend"><span>circle size = city population</span><span>solid = your routes (thicker = more nonstop demand)</span></div>
+      ${tiles([["Routes flown", `${SEL.length} of ${NW.planes}`], ["Daily profit", usd(E.profit)], ["Load factor", pct(E.loadFactor)], ["Passengers connecting", Math.round(conn * 2) + "/day"]])}
+      <div class="routes">${g.pairs.map((p, k) => `<button type="button" class="route${store.cur.adv === "coach" && ex.includes(k) ? " coach" : ""}" data-k="${k}" aria-pressed="${SEL.includes(k)}"><b>${CITY[p.i]}–${CITY[p.j]}</b>${p.dem} pax · ${p.km} km · $${p.fare}</button>`).join("")}</div>
+      <div style="height:10px"></div><button class="big" id="go" ${SEL.length ? "" : "disabled"}>Publish the schedule</button>
+      ${advHTML(`The outlined routes are the expert's network, earning ${usd(nwEval(g, ex).profit)} a day with ${ex.length} aircraft. It built it one route at a time, adding whatever raised profit most, then tried swapping each route for every other until nothing improved.`, nudge)}</div>${quitHTML()}`;
+  drawNet($("mp"), g, SEL);
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = +b.dataset.k, i = SEL.indexOf(k); if (i >= 0) SEL.splice(i, 1); else if (SEL.length < NW.planes) SEL.push(k); playNW(); });
+  $("go").onclick = () => { const a = SEL.slice(); SEL = null; act(a); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "fb") { you = fbPoints(g); ex = fbPoints(runFB(c.seed, "expert")); nv = fbPoints(runFB(c.seed, "naive")); }
+  else if (c.m === "ob") { you = obPoints(g); ex = obPoints(runOB(c.seed, "expert")); nv = obPoints(runOB(c.seed, "naive")); }
+  else { you = nwPoints(g); ex = nwPoints(runNW(c.seed, "expert")); nv = nwPoints(runNW(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; SEL = null; save(); go("debrief");
+}
+const NAIVE = { fb: "first come, first served", ob: "never overbook", nw: "fly the busiest pairs" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Scored on expected value, not luck.</p>`;
+  ({ fb: debFB, ob: debOB, nw: debNW })[L.m](g);
+}
+function debFB(g) {
+  const h = g.hist, empty = mean(h.map(x => x.empty)), spill = mean(h.map(x => x.spillY)), gap = mean(h.map(x => Math.abs(x.pY - x.expert[0])));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Revenue vs the expert", v: sum(h.map(x => x.rev)) / sum(h.map(x => x.exRev)), good: 0.99, ok: 0.95, hi: true, show: `${usd(sum(h.map(x => x.rev)))} vs ${usd(sum(h.map(x => x.exRev)))}`, dir: "Higher is better.", why: "Over six flights, averaged over 400 days each." },
+    { name: "Business travellers turned away (spill)", v: spill, good: 3, ok: 7, hi: false, show: spill.toFixed(1) + " a flight", dir: "Low.", why: "Each one is $429 that went to a $99 ticket or a competitor." },
+    { name: "Seats flying empty (spoilage)", v: empty, good: 6, ok: 12, hi: false, show: empty.toFixed(1) + " a flight", dir: "Low.", why: "Holding seats that never sell." },
+    { name: "Distance from the expert's Business protection", v: gap, good: 4, ok: 10, hi: false, show: gap.toFixed(1) + " seats", dir: "Close.", why: "" }]);
+  $("dRevealH").textContent = "Flight by flight";
+  $("dReveal").innerHTML = `<table><tr><th>Flight</th><th>You held</th><th>Expert held</th><th>You</th><th>Expert</th></tr>${h.map(x => `<tr><td>${esc(g.flights[x.k].name)}</td><td>${x.pY} / ${x.pMY}</td><td>${x.expert[0]} / ${x.expert[1]}</td><td>${usd(x.rev)}</td><td>${usd(x.exRev)}</td></tr>`).join("")}</table><p class="sub">Held: seats for Business only / seats for Flex and Business. Revenue is the average over 400 simulated days.</p>`;
+  $("dLesson").innerHTML = `<p>The expert asks the same question for every seat: is a late, expensive passenger likely enough to beat the certain cheap sale now? On business-heavy flights that means holding dozens of seats; on the Saturday beach flight, almost none. That's Littlewood's rule, extended to several fares. First come, first served fills the plane with the cheapest passengers.</p><p><b>Carry this out:</b> whenever capacity is fixed and some customers pay much more but come later (consulting hours, hotel rooms, event tickets, your own calendar), decide in advance how much to hold back for them, and check it against how often they actually show up.</p>`;
+}
+function debOB(g) {
+  const h = g.hist, inv = sum(h.map(x => x.inv)), empty = mean(h.map(x => x.empty));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Profit added by overbooking", v: sum(h.map(x => x.profit - x.naive)), good: sum(h.map(x => x.exProfit - x.naive)) * 0.95, ok: sum(h.map(x => x.exProfit - x.naive)) * 0.75, hi: true, show: `${usd(sum(h.map(x => x.profit - x.naive)))} a day across six flights (expert ${usd(sum(h.map(x => x.exProfit - x.naive)))})`, dir: "Higher is better.", why: "Compared with selling exactly 150." },
+    { name: "Involuntary bumps", v: inv, good: 0.8, ok: 1.5, hi: false, show: inv.toFixed(2) + " a day across six flights", dir: "Low.", why: "Each costs more than four fares, plus the passenger's day." },
+    { name: "Empty seats", v: empty, good: 5, ok: 9, hi: false, show: empty.toFixed(1) + " a flight", dir: "Low.", why: "No-shows nobody resold." }]);
+  $("dRevealH").textContent = "Flight by flight";
+  $("dReveal").innerHTML = `<table><tr><th>Flight</th><th>Shows</th><th>You sold</th><th>Expert</th><th>Added (you)</th></tr>${h.map(x => `<tr><td>${esc(g.flights[x.k].name)}</td><td>${pct(g.flights[x.k].p)}</td><td>${x.auth}</td><td>${x.expert}</td><td>${usd(x.profit - x.naive)}</td></tr>`).join("")}</table>`;
+  $("dLesson").innerHTML = `<p>Overbooking isn't greed or carelessness; it's the arithmetic of no-shows. The expert sells more where people often don't show (business shuttles, connecting banks) and almost none extra where everyone does (holiday peaks, nonrefundable leisure). The cost of a bump decides how far to push: after 2017, airlines found bumps far more expensive than they'd assumed, offered volunteers more, and cut involuntary bumping to nearly nothing.</p><p><b>Carry this out:</b> when you plan capacity around people who might not come (appointments, classes, registrations), measure the no-show rate, price both mistakes honestly, and set the overbooking from those, not from instinct.</p>`;
+}
+function debNW(g) {
+  const E = nwEval(g, g.chosen), EX = runNW(g.seed, "expert"), X = nwEval(EX, EX.chosen), NV = nwEval(g, nwNaive(g)), conn = E.flows.filter(f => f.via != null).reduce((s, f) => s + f.pax, 0) * 2;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Daily profit", v: E.profit, good: X.profit * 0.95, ok: X.profit * 0.8, hi: true, show: `${usd(E.profit)} (expert ${usd(X.profit)}, busiest pairs ${usd(NV.profit)})`, dir: "Higher is better.", why: "" },
+    { name: "Load factor", v: E.loadFactor, good: 0.8, ok: 0.65, hi: true, show: pct(E.loadFactor), dir: "High.", why: "Seats flown empty cost almost as much as full ones." },
+    { name: "Passengers connecting", v: conn, good: X.flows.filter(f => f.via != null).reduce((s, f) => s + f.pax, 0) * 2 * 0.7, ok: 1, hi: true, show: `${Math.round(conn)} a day (expert ${Math.round(X.flows.filter(f => f.via != null).reduce((s, f) => s + f.pax, 0) * 2)})`, dir: "Some.", why: "Connections fill seats on routes that couldn't fill them alone." },
+    { name: "Aircraft used", v: g.chosen.length, good: EX.chosen.length, ok: 0, hi: true, show: `${g.chosen.length} (expert ${EX.chosen.length})`, dir: "Only as many as pay.", why: "A plane on a losing route loses money every day." }]);
+  $("dRevealH").textContent = "Your network (left) and the expert's (right)";
+  $("dReveal").innerHTML = `<div class="row"><canvas class="map" id="m1" width="400" height="400" style="flex:1;min-width:0"></canvas><canvas class="map" id="m2" width="400" height="400" style="flex:1;min-width:0"></canvas></div><p class="sub">The expert flies: ${EX.chosen.map(k => `${CITY[g.pairs[k].i]}–${CITY[g.pairs[k].j]}`).join(", ")}.</p>`;
+  drawNet($("m1"), g, g.chosen); drawNet($("m2"), g, EX.chosen);
+  $("dLesson").innerHTML = `<p>A nonstop only carries its own two cities' passengers. A route into a well-placed hub carries passengers for every city that connects there, so it fills seats a nonstop never could. The expert usually builds around the central city, adds a nonstop only where demand is big enough to fill it alone, and leaves a plane on the ground rather than fly a route that loses money. Connections aren't free: fewer people take them, and they pay less.</p><p><b>Carry this out:</b> in any network (delivery routes, a support team, data pipelines) look for the node that lets one link serve many pairs, and price the cost of the extra hop honestly.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; SEL = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("lf.t", "1"); localStorage.removeItem("lf.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

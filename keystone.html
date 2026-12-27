@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#121315">
+<title>Keystone</title>
+<!-- BUILD: ARCD-20261023-0952Z | SHIPPED: 2026-10-23T09:52:46Z -->
+<meta name="build-id" content="ARCD-20261023-0952Z">
+<meta name="shipped-utc" content="2026-10-23T09:52:46Z">
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
+  --acc:#1a8a5e;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e8e5df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121315;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#8f8d86;--line:#2e2e2b;--chip:#262624;
+  --acc:#2fb07c;--acc-ink:#0b1310;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2a2a28;}}
+:root[data-theme="dark"]{
+  --bg:#121315;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#8f8d86;--line:#2e2e2b;--chip:#262624;
+  --acc:#2fb07c;--acc-ink:#0b1310;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2a2a28;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.sp{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin:6px 0;display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.sp.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.sp input{width:20px;height:20px;margin-top:2px;flex:none}
+.sp .nm{font-weight:650}
+.sp .meta{font-size:12px;color:var(--ink2)}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.feedlog{font-size:13px;margin:6px 0;padding-left:18px}
+.feedlog li{margin:3px 0}
+.ok{color:var(--good)} .no{color:var(--bad)}
+</style>
+</head>
+<body>
+<header><h1>Keystone</h1><div class="meta" id="hdr">ecosystems &amp; stewardship</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Four ecosystems, four lessons</h2>
+    <p class="sub" style="margin:0">Each mission is short, scored, and replayable. Your score is your result divided by an expert benchmark playing the same seed: <b>1000 means you matched the expert</b>, and more than 1000 means you beat it. The debrief shows where you landed and which habits to fix.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard, so your own bests stay your own.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed = same weather, same surprises. Replay a seed to beat your own score fairly, or roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card" id="pCtlCard"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next year</button><div id="pNote"></div></div>
+    <div class="card" id="pChartCard"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Abandon? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Abandon</button><button class="ghost" id="qNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">Each one says which direction is good and where the target band sits. Gauges show <i>how</i> you got your score. Some trade off against each other, and that's the point: there's rarely one number that captures doing well.</p><div id="dGauges"></div></div>
+    <div class="card" id="dRevealCard"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><div class="row"><button class="big" id="dSame">Replay same seed</button></div><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>How scoring works in every game</h2>
+    <p>Real performance is never judged only on "did it work." You're judged against <b>what a skilled operator would have done in the same conditions</b>, and on whether the system is healthier or more fragile than you found it. Every game in this series uses the same scorecard:</p>
+    <ul>
+      <li><b>Score (0 to ~1200).</b> Your result ÷ an expert benchmark on the same seed × 1000. Luck mostly cancels out because the benchmark faces the same weather.</li>
+      <li><b>Grade.</b> S ≥ 1000 (matched or beat the expert) · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300 · F below.</li>
+      <li><b>Benchmarks.</b> A naive bot (the common human mistake) and the expert bot, plotted on the same line as you, so you can see the gap.</li>
+      <li><b>Gauges.</b> Three or four health metrics, each with a direction (ideally high, ideally low, or aim for a value) and a green/amber/red band. They measure <i>how</i> you won, which tells you whether the result will repeat.</li>
+      <li><b>Personal bests.</b> Kept per mission and per seed. Replay the same seed to beat yourself fairly; switch seeds to prove the strategy is robust and not memorized.</li>
+    </ul>
+    <p>Why this matters outside games: a single number like profit, uptime or tickets closed is a <b>lagging indicator</b>. Gauges like stock health or detection time are <b>leading indicators</b>: they turn red before the score does. Learning to watch them is most of the skill.</p>
+  </div>
+  <div class="card">
+    <h2>Mission 1: The fishery</h2>
+    <details open><summary>Logistic growth and maximum sustainable yield</summary>
+      <p>A fish stock grows slowly when it's tiny (few parents), fastest at about half its maximum size, and slowly again near the maximum (crowding). That hump means there's a <b>maximum sustainable yield (MSY)</b>: in the textbook model it's r·K/4, taken by holding the stock at half of its carrying capacity K. In this game that's 125 a year at a stock of 500.</p></details>
+    <details><summary>Why fishing exactly at MSY is a trap</summary>
+      <p>MSY is a knife edge. A fixed catch at MSY is only sustainable if nothing ever goes wrong. One bad run of years pushes the stock below half, growth falls short of the catch, and the stock slides toward zero. In a quantitative-economics model with modest noise, a constant quota at MSY collapsed about two-thirds of simulated fisheries within 100 years, while constant <i>effort</i>, which catches less automatically as fish get scarce, never collapsed. In this game, a fixed 125 quota collapses almost every seed once the cold years hit.</p></details>
+    <details><summary>The Grand Banks cod</summary>
+      <p>Newfoundland's northern cod supported fishing for roughly 500 years. Catch limits had too little safety margin and were set from stock estimates that later proved far too optimistic. By 1992 the stock had fallen by more than 90% and Canada closed the fishery, putting tens of thousands of people out of work. It still hasn't fully recovered. Low stocks can stall because fish need enough neighbors to breed successfully (an <b>Allee effect</b>), which this game models.</p></details>
+    <details><summary>Economics: rent and open access</summary>
+      <p>Catching fish gets more expensive as fish get scarce. With open access, boats keep coming while there's any profit, until the stock is so low that profit is near zero. Economists (H. Scott Gordon, 1954) call this <b>rent dissipation</b>, a case of the tragedy of the commons. The most <i>profitable</i> stock level is actually above the MSY level, because a big stock is cheap to fish. Fish in the water are capital; the catch is the interest.</p></details>
+    <details><summary>Leading indicators</summary>
+      <p>The survey's juvenile count tells you about next year's fish before the adult numbers move. Real managers watch "recruitment" for exactly this reason. The expert bot in this game simply stops fishing in years when the young fish don't show up.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 2: The kelp coast</h2>
+    <details open><summary>Keystone species</summary>
+      <p>Ecologist Robert Paine pried every ochre sea star off a stretch of Washington shore starting in 1963. Without the predator, mussels and barnacles took over and the community fell from 15 species to 8. He coined "keystone species" for a species whose effect is far larger than its numbers.</p></details>
+    <details><summary>The otter-urchin-kelp cascade</summary>
+      <p>Sea otters eat urchins, and urchins eat kelp. Where otters were hunted out (the Maritime Fur Trade nearly wiped them out by the early 1900s), urchins exploded and mowed kelp forests down to bare rock called <b>urchin barrens</b>. Where otters returned, urchins became small and scarce and kelp came back. This is a <b>trophic cascade</b>: an effect that ripples down the food chain.</p></details>
+    <details><summary>Tipping points and hysteresis</summary>
+      <p>The game is tuned so that taking about 8% of otters a year is sustainable, but around 9% the whole coast flips to a barren. Once it's a barren, putting the otters back doesn't flip it back quickly. Barrens are a <b>second stable state</b>: starving urchins hang on, and kelp can't re-establish. The path out is slower and costlier than the path in. That's <b>hysteresis</b>, and it shows up in businesses (lost trust), infrastructure and careers too.</p></details>
+    <details><summary>An honest caveat: Yellowstone</summary>
+      <p>Yellowstone's 1995 wolf reintroduction is often told as a clean cascade (wolves → fewer elk → aspen and willows recover). The real picture is contested. A 2025 study reported a large rise in young aspen; critics found most of the gain in a few exceptional stands. Cougars, grizzlies, human hunting, bison and climate also shaped elk numbers. Scientists broadly agree wolves helped somewhat, but how much is unresolved. Cascades are real; tidy stories about them usually aren't.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 3: The invasion</h2>
+    <details open><summary>The brown tree snake on Guam</summary>
+      <p>The snake arrived on Guam by accident shortly after World War II, probably in military cargo. It spread for about two decades with little recognition of what it was doing. It eliminated 10 of the island's 12 native forest bird species (13 of 22 native breeding birds overall), plus bats and lizards, and still causes power outages by climbing on power lines. Two birds, the Guam rail and the Guam kingfisher, survived only because the last wild ones were taken into captive breeding.</p></details>
+    <details><summary>The lag phase</summary>
+      <p>Exponential growth looks like nothing for years, then like everything. Eight snakes doubling regularly are invisible for a decade. By the time birds visibly decline, there are thousands, and no trapping budget can catch up. This is the same curve as a pandemic's first weeks, a compounding debt, or an attacker's dwell time inside a network.</p></details>
+    <details><summary>Early detection, rapid response</summary>
+      <p>The standard invasion-management curve: prevention is cheapest, eradication of a small population is next, and once a population is established you can only pay for control forever. The trick is spending on <b>surveillance</b> before there's any visible problem, which always feels like waste right up until it isn't. Security teams call it threat hunting; the arithmetic is identical.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 4: Food web puzzle</h2>
+    <p>This is a practice puzzle with the same shape as the ecosystem module in game-based hiring assessments like McKinsey's Solve: pick species that can live at a site, then build a food chain where everyone eats and nothing is eaten to zero. The feeding rules follow how preparation guides describe that assessment (biggest calorie provider eats first, always from the richest item on its menu, and ties split the meal). Species and numbers are this game's own, not the real test's, and the real test may differ.</p>
+    <p>The skills are real either way: filter by hard constraints first, then reason about order of operations, then check margins. The scorer counts how many test runs you needed, because process matters as much as the answer.</p>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Meadows, D. <i>Thinking in Systems</i> (2008): stocks, flows, leverage points.</li>
+      <li>Paine, R. (1966) Food web complexity and species diversity. <i>American Naturalist</i>.</li>
+      <li>Estes, J. &amp; Palmisano, J. (1974) Sea otters: their role in structuring nearshore communities. <i>Science</i>.</li>
+      <li>Gordon, H. S. (1954) The economic theory of a common-property resource: the fishery.</li>
+      <li>Ostrom, E. <i>Governing the Commons</i> (1990): how communities avoid the tragedy.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, personal bests and history save in this browser. Clearing site data or using a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, personal bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card">
+    <h2>History</h2>
+    <div id="hist"></div>
+  </div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">These are teaching models, simplified on purpose. Fishery: discrete logistic growth (r 0.5, K 1000) with an Allee effect below 150, lognormal year-to-year noise, a 3-year cold spell at a random year between 10 and 23, a survey that's off by about ±22%, and a catch cost per fish of 0.3·K/stock against a price of 1. Kelp: kelp, urchin and otter equations with saturating predation, an urchin refuge, and otters that also eat other forest prey; 4 sub-steps a year. Invasion: logistic snake growth (r 0.55) from 8 snakes, detection that improves with surveillance spend and snake density, trapping limited to 120 snakes per budget unit, and bird losses proportional to snake density and each species' vulnerability. Expert benchmarks are simple rules found by searching over strategies; a sharp player can beat them.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// ===== shared helpers =====
+function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+
+// ===== Mission 1: the fishery =====
+// Logistic growth with an Allee effect (recovery stalls at low stock), environmental noise,
+// a noisy survey instead of the true stock, and catch costs that rise as fish get scarce.
+const FISH = { K: 1000, r: 0.5, allee: 150, sigma: 0.18, survey: 0.22, price: 1, cpu: 0.3, years: 40, cap: 0.7, start: 800 };
+function fishNew(seed) {
+  const r = rng(seed), env = [], obs = [];
+  for (let t = 0; t <= FISH.years + 1; t++) { env.push(Math.exp(FISH.sigma * gauss(r) - FISH.sigma * FISH.sigma / 2)); obs.push(Math.exp(FISH.survey * gauss(r) - FISH.survey * FISH.survey / 2)); }
+  const shock = 10 + Math.floor(r() * 14);                     // a run of cold years arrives at some point
+  for (let t = shock; t < shock + 3; t++) env[t] *= 0.25;
+  const g = { kind: "fish", seed, t: 0, x: FISH.start, env, obs, shock, hist: [], profit: 0, over: false, closed: 0 };
+  g.est = Math.round(g.x * obs[0]); g.young = "normal";
+  return g;
+}
+function fishStep(g, quota) {
+  const x = g.x, P = FISH;
+  const q = Math.max(0, quota);
+  const h = Math.min(q, x * P.cap);
+  const unitCost = P.cpu * P.K / Math.max(x, 1);
+  const profit = h * (P.price - unitCost);
+  const esc = x - h;
+  const growth = P.r * esc * (1 - esc / P.K) * Math.min(1, esc / P.allee);
+  const nx = Math.max(0, esc + growth * g.env[g.t]);
+  g.hist.push({ t: g.t + 1, x, est: g.est, quota: q, catch: h, profit, unitCost });
+  g.profit += profit; g.x = nx; g.t++;
+  g.est = Math.round(nx * g.obs[g.t]);
+  g.young = g.env[g.t] < 0.5 ? "few" : g.env[g.t] > 1.15 ? "many" : "normal";   // the survey's count of juvenile fish: a leading indicator
+  if (g.t >= P.years) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+const FISH_BOTS = {
+  greedy: g => FISH.cpu * FISH.K / Math.max(g.est, 1) < FISH.price ? Math.round(g.est * 0.4) : 0, // open access: fish whenever it pays
+  msy: g => 125,                                                              // fixed quota at the textbook MSY (rK/4 = 125)
+  expert: g => g.young === "few" ? 0 : Math.max(0, Math.round((g.est - 450) * 0.5)) // leave a cushion of fish; stop when the young fish don't show up
+};
+
+// ===== Mission 2: the kelp coast =====
+// Kelp <- urchins <- sea otters. Otter pelts pay now; kelp forest supports a fishery that pays every year.
+const KP = { graze: 0.8, eat: 2.5, hu: 150, rk: 1.2, ru: 0.6, drift: 0.3, ro: 0.25, mo: 0.08, crowd: 0.0006, refuge: 40, alt: 0.12 };
+const KELP = { years: 40, sub: 4, pelt: 4, fishPerKelp: 0.06, start: { k: 900, u: 60, o: 120 } };
+function kelpNew(seed) { const r = rng(seed), env = []; for (let t = 0; t <= KELP.years * KELP.sub + 4; t++) env.push(Math.exp(0.12 * gauss(r))); return { kind: "kelp", seed, t: 0, k: KELP.start.k, u: KELP.start.u, o: KELP.start.o, env, hist: [], value: 0, over: false }; }
+function kelpStep(g, pelts, urchinCull) {
+  const take = Math.min(Math.max(0, pelts), g.o * 0.6), cull = Math.min(Math.max(0, urchinCull), g.u * 0.5);
+  let k = g.k, u = g.u - cull, o = g.o - take;
+  const dt = 1 / KELP.sub;
+  for (let i = 0; i < KELP.sub; i++) {
+    const e = g.env[g.t * KELP.sub + i];
+    const graze = KP.graze * u * k / (k + 100);                 // urchins mow kelp
+    const exposed = Math.max(0, u - KP.refuge);                 // some urchins hide in crevices
+    const eatU = KP.eat * o * exposed / (exposed + KP.hu);      // otters eat urchins (each otter can only eat so many)
+    const dk = KP.rk * k * (1 - k / 1000) * e - graze;
+    const du = KP.ru * u * (1 - u / 2000) * (KP.drift + (1 - KP.drift) * k / (k + 300)) - eatU;
+    const doo = (KP.ro * exposed / (exposed + KP.hu) + KP.alt * k / (k + 300)) * o - KP.mo * o - KP.crowd * o * o; // crabs and clams in the forest feed otters too
+    k = Math.max(1, k + dk * dt); u = Math.max(0, u + du * dt); o = Math.max(0, o + doo * dt);
+  }
+  const fish = KELP.fishPerKelp * g.k;
+  const income = take * KELP.pelt + fish + cull * 0.4;
+  g.hist.push({ t: g.t + 1, k: g.k, u: g.u, o: g.o, pelts: take, cull, fish, income });
+  g.value += income; g.k = k; g.u = u; g.o = o; g.t++;
+  if (g.t >= KELP.years) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+const KELP_BOTS = {
+  greedy: g => [Math.round(g.o * 0.5), 0],
+  none: g => [0, 0],
+  expert: g => [Math.max(0, Math.round((g.o - 40) * 0.2)), g.k < 500 ? Math.round(g.u * 0.4) : 0]
+};
+
+// ===== Mission 3: the invasion =====
+// A snake arrives unseen. Birds fall as snakes rise. Each year you split a budget between
+// surveillance (finding them), trapping (removing them) and captive breeding (an insurance copy of each bird).
+const INV = { years: 30, budget: 10, birds: 10, K: 60000, r: 0.55, cap: 120 };
+function invNew(seed) {
+  const r = rng(seed), arrive = 1 + Math.floor(r() * 3), sens = [];
+  for (let i = 0; i < INV.birds; i++) sens.push(0.35 + r() * 1.3);   // how vulnerable each species is
+  const noise = []; for (let t = 0; t < 200; t++) noise.push(r());
+  return { kind: "inv", seed, t: 0, arrive, s: 0, sens, pop: sens.map(() => 1), captive: sens.map(() => false), noise, ni: 0, detected: false, hist: [], spent: 0, over: false, eradicated: false };
+}
+function invStep(g, sv, trap, breed) {
+  const spend = clamp(sv, 0, INV.budget) + clamp(trap, 0, INV.budget) + clamp(breed, 0, INV.budget);
+  const scale = spend > INV.budget ? INV.budget / spend : 1;
+  sv *= scale; trap *= scale; breed *= scale;
+  const rnd = () => g.noise[(g.ni++) % g.noise.length];
+  if (g.t + 1 === g.arrive) g.s = 8;
+  // surveillance: chance of a confirmed find grows with spend and with snake density
+  const dens = g.s / INV.K;
+  let found = false;
+  if (g.s > 0) { const p = 1 - Math.exp(-(0.03 + 0.12 * sv) * (0.6 + 400 * dens) * Math.min(1, g.s / 20 + 0.15)); found = rnd() < p; if (found) g.detected = true; }
+  // trapping only works once you know where to trap; cost per snake rises as they get scarce
+  let removed = 0;
+  if (g.detected && g.s > 0) { const kill = 1 - Math.exp(-0.32 * trap * Math.min(1, g.s / 150 + 0.35)); removed = Math.min(g.s * kill, trap * INV.cap); if (g.s - removed < 1.5 && trap > 0) removed = g.s; }
+  let s = Math.max(0, g.s - removed);
+  if (s > 0) s = s + INV.r * s * (1 - s / INV.K);
+  if (g.detected && s === 0) g.eradicated = true;
+  // birds: predation pressure scales with snake density, each species differently
+  const pressure = g.s / INV.K;
+  const newPop = g.pop.map((p, i) => clamp(p * (1 + 0.04 * (1 - p)) - p * g.sens[i] * pressure * 1.6, 0, 1));
+  // captive breeding: each 1 of budget secures about a third of a species per year, most-endangered first
+  let credits = breed / 3;
+  const order = newPop.map((p, i) => [p, i]).filter(([p, i]) => !g.captive[i] && p > 0.02).sort((a, b) => a[0] - b[0]);
+  for (const [p, i] of order) { if (credits >= 1) { g.captive[i] = true; credits -= 1; } }
+  g.hist.push({ t: g.t + 1, s: g.s, found, removed, sv, trap, breed, spent: sv + trap + breed, birds: g.pop.filter(p => p > 0.02).length, avgBird: mean(g.pop) });
+  g.spent += sv + trap + breed;
+  g.pop = newPop; g.s = s; g.t++;
+  if (g.t >= INV.years) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function invScore(g) {
+  const wild = g.pop.filter(p => p > 0.2).length;
+  const saved = g.pop.map((p, i) => p > 0.2 || g.captive[i]).filter(Boolean).length;
+  const left = INV.budget * INV.years - g.spent;
+  return { wild, saved, left, eradicated: g.eradicated && g.s === 0, points: wild * 150 + (saved - wild) * 50 + left + (g.s === 0 && g.t >= g.arrive ? 200 : 0) };
+}
+const INV_BOTS = {
+  wait: g => mean(g.pop) < 0.85 ? [1, 6, 3] : [0, 0, 0],               // act once the birds are visibly disappearing
+  expert: g => g.eradicated ? [1, 0, 0] : g.detected ? [2, 8, g.s > 2000 ? 3 : 0] : [3, 0, 0]
+};
+
+// ===== Mission 4: food web puzzle (inspired by game-based hiring assessments) =====
+const SPECIES = [
+  // name, kind, provides, needs, eats, depth[min,max] m, temp[min,max] C
+  ["Giant kelp", "plant", 4200, 0, [], [0, 30], [5, 20]],
+  ["Eelgrass", "plant", 2600, 0, [], [0, 10], [4, 25]],
+  ["Phytoplankton", "plant", 5000, 0, [], [0, 60], [2, 28]],
+  ["Coralline algae", "plant", 1800, 0, [], [5, 60], [8, 28]],
+  ["Krill", "grazer", 3100, 1900, ["Phytoplankton"], [0, 60], [0, 15]],
+  ["Copepod", "grazer", 2700, 1500, ["Phytoplankton", "Coralline algae"], [0, 60], [4, 28]],
+  ["Purple urchin", "grazer", 1500, 1300, ["Giant kelp", "Coralline algae"], [0, 40], [6, 20]],
+  ["Abalone", "grazer", 1100, 900, ["Giant kelp", "Eelgrass"], [0, 20], [8, 22]],
+  ["Green turtle", "grazer", 1300, 1200, ["Eelgrass"], [0, 15], [16, 30]],
+  ["Herring", "forager", 2300, 1400, ["Copepod", "Krill"], [0, 60], [3, 18]],
+  ["Sardine", "forager", 2000, 1300, ["Copepod", "Phytoplankton"], [0, 50], [10, 26]],
+  ["Rock crab", "forager", 900, 700, ["Purple urchin", "Abalone"], [0, 40], [6, 20]],
+  ["Kelp greenling", "forager", 800, 600, ["Rock crab", "Abalone"], [0, 30], [6, 18]],
+  ["Squid", "forager", 1500, 1000, ["Herring", "Sardine", "Krill"], [0, 60], [6, 24]],
+  ["Sea otter", "predator", 500, 1300, ["Purple urchin", "Abalone", "Rock crab"], [0, 25], [3, 18]],
+  ["Lingcod", "predator", 700, 900, ["Kelp greenling", "Herring", "Squid"], [10, 60], [5, 15]],
+  ["Harbor seal", "predator", 600, 1200, ["Herring", "Squid", "Lingcod"], [0, 60], [2, 20]],
+  ["Tuna", "predator", 900, 1400, ["Sardine", "Squid"], [0, 60], [15, 28]],
+  ["Reef shark", "apex", 300, 800, ["Tuna", "Green turtle", "Harbor seal"], [0, 60], [18, 30]],
+  ["Orca", "apex", 200, 900, ["Harbor seal", "Sea otter", "Tuna"], [0, 60], [0, 20]],
+  ["Sunflower star", "predator", 400, 600, ["Purple urchin", "Abalone"], [0, 40], [4, 16]],
+  ["Moray eel", "predator", 450, 650, ["Squid", "Rock crab", "Kelp greenling"], [5, 50], [16, 28]],
+  ["Pelican", "predator", 350, 700, ["Sardine", "Herring"], [0, 5], [10, 30]],
+  ["Gray whale", "grazer", 2000, 2900, ["Krill", "Copepod"], [0, 60], [2, 20]]
+].map(([name, kind, provides, needs, eats, depth, temp]) => ({ name, kind, provides, needs, eats, depth, temp }));
+
+// Feeding rules, as commonly described by prep sources for that assessment:
+// species eat in order of calories provided (highest first); each eats from the item on its menu that
+// currently provides the most; ties split the meal; eating lowers the prey's calories provided by the
+// eater's need; any species whose calories provided reach zero, or any animal that can't eat its fill, fails.
+function feed(names) {
+  const sp = names.map(n => SPECIES.find(s => s.name === n));
+  const cal = {}; sp.forEach(s => cal[s.name] = s.provides);
+  const order = sp.filter(s => s.needs > 0).sort((a, b) => b.provides - a.provides || a.name.localeCompare(b.name));
+  const log = [], dead = new Set();
+  for (const s of order) {
+    const menu = s.eats.filter(n => cal[n] != null && !dead.has(n));
+    if (!menu.length) { dead.add(s.name); log.push({ who: s.name, ok: false, why: "nothing it eats is here" }); continue; }
+    const top = Math.max(...menu.map(n => cal[n]));
+    const picks = menu.filter(n => cal[n] === top);
+    const each = s.needs / picks.length;
+    let ok = true;
+    for (const n of picks) { cal[n] -= each; if (cal[n] <= 0) { ok = false; dead.add(n); } }
+    log.push({ who: s.name, ate: picks, each, ok, why: ok ? "" : picks.filter(n => cal[n] <= 0).join(" & ") + " eaten to nothing" });
+    if (!ok) { /* the over-eaten prey dies; the eater went hungry */ dead.add(s.name); }
+  }
+  const survivors = sp.filter(s => !dead.has(s.name) && cal[s.name] > 0).map(s => s.name);
+  const margin = Math.min(...sp.map(s => cal[s.name] / s.provides));
+  return { ok: survivors.length === sp.length, survivors, dead: [...dead], cal, order: order.map(s => s.name), log, margin };
+}
+function fits(s, site) { return s.depth[0] <= site.depth && site.depth <= s.depth[1] && s.temp[0] <= site.temp && site.temp <= s.temp[1]; }
+function choose(n, k) { const out = [], idx = []; (function rec(i) { if (idx.length === k) { out.push(idx.slice()); return; } for (let j = i; j < n; j++) { idx.push(j); rec(j + 1); idx.pop(); } })(0); return out; }
+function puzzleNew(seed) {
+  const r = rng(seed * 7919 + 13);
+  for (let attempt = 0; attempt < 400; attempt++) {
+    const site = { depth: Math.round(2 + r() * 30), temp: Math.round(6 + r() * 16) };
+    const local = SPECIES.filter(s => fits(s, site));
+    if (local.length < 10) continue;
+    const pool = local.slice().sort(() => r() - 0.5).slice(0, Math.min(14, local.length));
+    // pool must also contain decoys that don't fit the site
+    const decoys = SPECIES.filter(s => !fits(s, site)).sort(() => r() - 0.5).slice(0, 4);
+    const size = 6;
+    let sols = 0, best = null;
+    for (const c of choose(pool.length, size)) {
+      const names = c.map(i => pool[i].name);
+      const f = feed(names);
+      if (f.ok) { sols++; if (!best || f.margin > best.margin) best = { names, margin: f.margin }; }
+    }
+    if (sols >= 1 && sols <= 40) {
+      const all = pool.concat(decoys).sort(() => r() - 0.5).map(s => s.name);
+      return { kind: "puz", seed, site, size, pool: all, solutions: sols, bestMargin: best.margin, bestNames: best.names, tests: 0, over: false };
+    }
+  }
+  return null;
+}
+
+// ===== shared scorecard =====
+// Score = 1000 × your result ÷ the expert benchmark's result on the same seed. 1000 = matched the expert.
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, higherBetter) {
+  if (v == null || !isFinite(v)) return "na";
+  if (higherBetter) return v >= good ? "good" : v >= ok ? "ok" : "poor";
+  return v <= good ? "good" : v <= ok ? "ok" : "poor";
+}
+function runBot(kind, seed, bot) {
+  if (kind === "fish") { const g = fishNew(seed); while (!g.over) fishStep(g, FISH_BOTS[bot](g)); return g; }
+  if (kind === "kelp") { const g = kelpNew(seed); while (!g.over) { const [a, b] = KELP_BOTS[bot](g); kelpStep(g, a, b); } return g; }
+  if (kind === "inv") { const g = invNew(seed); while (!g.over) { const [a, b, c] = INV_BOTS[bot](g); invStep(g, a, b, c); } return g; }
+}
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-0952Z", STAMP = "2026-10-23T09:52:46Z", KEY = "keystone.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const money = n => (n < 0 ? "−$" : "$") + Math.abs(Math.round(n)).toLocaleString();
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+const ADV = { off: ["Off", "No hints. Just you and the system."], nudge: ["Nudge", "Speaks up when a leading indicator turns, or when you're heading for a known trap."], coach: ["Coach", "Shows what the expert would do this turn, and why. Saved as an assisted run."] };
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+const pbKey = (m, adv) => m + (adv === "coach" ? "+coach" : "");
+
+// ---------- mission definitions ----------
+const M = {
+  fish: {
+    icon: "🐟", name: "The fishery", tag: "Harvest a living stock for 40 years.",
+    brief: "You manage a cod-like fishery for 40 years. Each year you set the catch quota. You never see the true number of fish, only a survey that can be off by a fifth either way, plus a count of young fish. Catching fish costs more as they get scarce. Goal: the most profit over the whole 40 years.",
+    newGame: seed => fishNew(seed),
+    apply: (g, a) => fishStep(g, a[0]),
+    result: g => g.profit,
+    bench: seed => ({ naive: runBot("fish", seed, "greedy").profit, naiveName: "open access", expert: runBot("fish", seed, "expert").profit }),
+  },
+  kelp: {
+    icon: "🦦", name: "The kelp coast", tag: "Otter pelts now, or a forest forever?",
+    brief: "You govern a stretch of coast in the fur-trade era for 40 years. Sea otter pelts sell for $4 each. The kelp forest shelters fish that pay out every year in proportion to how much kelp there is. You can also harvest urchins for a small price. Goal: the most total income over 40 years.",
+    newGame: seed => kelpNew(seed),
+    apply: (g, a) => kelpStep(g, a[0], a[1]),
+    result: g => g.value,
+    bench: seed => ({ naive: runBot("kelp", seed, "greedy").value, naiveName: "pelt rush", expert: runBot("kelp", seed, "expert").value }),
+  },
+  inv: {
+    icon: "🐍", name: "The invasion", tag: "Something got off the cargo plane.",
+    brief: "You run conservation on an island with 10 native forest bird species, for 30 years. You get a budget of 10 a year to split between surveillance, trapping and captive breeding. Rumor says snakes stowed away in military cargo, but no one has seen one. Unspent money counts a little toward your score. Birds count a lot.",
+    newGame: seed => invNew(seed),
+    apply: (g, a) => invStep(g, a[0], a[1], a[2]),
+    result: g => invScore(g).points,
+    bench: seed => ({ naive: invScore(runBot("inv", seed, "wait")).points, naiveName: "wait and see", expert: invScore(runBot("inv", seed, "expert")).points }),
+  },
+  puz: {
+    icon: "🧩", name: "Food web puzzle", tag: "Build a chain where everyone eats.",
+    brief: "Pick exactly 6 species that can live at this site and that, under the feeding rules, all survive. Each Test runs the feeding and shows what happened. The fewer tests you need, the better your process score. A wider safety margin scores better too.",
+    newGame: seed => puzzleNew(seed),
+    result: g => g.points || 0,
+    bench: seed => ({ naive: 300, naiveName: "solved on attempt 8", expert: 1000 }),
+  }
+};
+const ORDER = ["fish", "kelp", "inv", "puz"];
+
+// ---------- tabs ----------
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  if (tab === "home") renderHome();
+  if (tab === "play") renderPlay();
+  if (tab === "debrief") renderDebrief();
+  if (tab === "about") renderAbout();
+  hdr();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+
+// ---------- home ----------
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[k], pa = store.pb[k + "+coach"];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+  hdr();
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ---------- running a mission ----------
+// Saved as {mission, seed, actions[]} and rebuilt by replay, so saves are tiny and exact.
+let G = null;
+function build(cur) {
+  const m = M[cur.m]; const g = m.newGame(cur.seed);
+  if (cur.m === "puz") { g.tests = cur.actions.length; g.attempts = cur.actions.slice(); if (cur.done) finalizePuzzle(g); return g; }
+  for (const a of cur.actions) m.apply(g, a);
+  return g;
+}
+function startMission(k, seed, adv) {
+  store.cur = { m: k, seed, adv: adv || store.advisor, actions: [] }; save();
+  G = build(store.cur); go("play");
+}
+$("pQuit").onclick = () => $("qBox").classList.remove("hide");
+$("qNo").onclick = () => $("qBox").classList.add("hide");
+$("qYes").onclick = () => { $("qBox").classList.add("hide"); store.cur = null; save(); G = null; go("home"); };
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "ecosystems & stewardship"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + (store.cur.m === "puz" ? "tests " + store.cur.actions.length : "year " + (G ? G.t : 0)) + " · " + ADV[store.cur.adv || "off"][0].toLowerCase();
+}
+
+function stepper(id, label, val, max, help, quick) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="0" max="${max}" value="${val}"><button data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function wireSteppers(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(0, (+i.value || 0) - (step[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + (step[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+}
+const num = id => { const v = Math.round(+$(id).value); return Number.isFinite(v) && v > 0 ? Math.min(v, +$(id).max) : 0; };
+function tiles(list) { return `<div class="grid">${list.map(([k, v, wide]) => `<div class="tile${wide ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`; }
+
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) { hdr(); return; }
+  if (!G) G = build(store.cur);
+  const k = store.cur.m, m = M[k];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  $("pGo").textContent = k === "puz" ? "Test this food web" : "Next year";
+  ({ fish: playFish, kelp: playKelp, inv: playInv, puz: playPuz })[k]();
+  const yrs = { fish: FISH.years, kelp: KELP.years, inv: INV.years }[k];
+  $("pPace").innerHTML = k === "puz" ? pace(Math.min(G.tests || 0, 8), 8, `Tests used: ${G.tests || 0}`, "each extra test costs 100 points") : pace(G.t, yrs, `Year ${G.t + 1} of ${yrs}`, `${yrs - G.t} year${yrs - G.t === 1 ? "" : "s"} left`);
+  $("pNote").insertAdjacentHTML("beforeend", advise(k));
+  hdr();
+}
+function act(a) {
+  store.cur.actions.push(a); M[store.cur.m].apply(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// --- advisor: nudges watch leading indicators; the coach shows the expert bot's move for this exact state
+function advise(k) {
+  const mode = (store.cur && store.cur.adv) || "off"; if (mode === "off") return "";
+  const g = G, h = g.hist || [], l = h[h.length - 1]; let coach = null, nudge = null;
+  if (k === "fish") {
+    const q = FISH_BOTS.expert(g);
+    coach = `Quota <b>${fmt(q)}</b>. ` + (g.young === "few" ? "The young fish didn't show up, so close for a year: next year's stock is already short." : "Keep a cushion of about 450 fish in the water and take half of whatever the survey shows above it. Fish in the water are capital; the catch is the interest.");
+    if (g.young === "few" && (!l || l.quota > 0)) nudge = "The survey found few young fish. That's next year's catch, already missing.";
+    else if (l && g.est < 500 && l.quota > 0.15 * g.est) nudge = `The survey says about ${fmt(g.est)}. Below half the maximum, the stock grows more slowly than you're taking it.`;
+    else if (l && l.profit < 0) nudge = "You lost money last year: fish are scarce, so each one costs more to catch. That's the stock talking.";
+    else if (!l) nudge = "The textbook maximum sustainable yield here is 125 a year. Why might fishing at exactly that number be a trap?";
+  } else if (k === "kelp") {
+    const [p, c] = KELP_BOTS.expert(g), cp = g.u > 0 ? Math.round(100 * c / g.u) : 0;
+    coach = `Take <b>${fmt(p)}</b> pelts and harvest <b>${cp}%</b> of urchins. Keep a breeding base of about 40 otters and take a fifth of the rest; harvest urchins only when the kelp falls below half.`;
+    if (l && l.pelts > 0.08 * (l.o + l.pelts)) nudge = "That's more than about 8% of the otters. Somewhere near 9% the coast flips to urchin barrens, and climbing back out takes far longer than falling in.";
+    else if (l && g.k < 400 && g.u > l.u) nudge = "Urchins are climbing and the kelp is thinning. Barrens look like this a few years before they arrive.";
+  } else if (k === "inv") {
+    const [sv, tr, br] = INV_BOTS.expert(g);
+    coach = `Surveillance <b>${sv}</b>, trapping <b>${tr}</b>, breeding <b>${br}</b>. ` + (!g.detected ? "No one has seen a snake yet, so spend on finding them: cheap now, priceless later." : g.eradicated ? "Keep a little surveillance on in case one was missed." : "They're confirmed. Trap hard while the numbers are still small enough to eradicate" + (br ? ", and secure the most endangered birds in captivity." : "."));
+    if (!g.detected && g.t >= 2 && l && l.sv === 0) nudge = "Nobody has seen a snake. That's exactly what the first years of an invasion look like.";
+    else if (g.detected && !g.eradicated && l && l.trap < 6) nudge = "Snakes are confirmed. A small population is the only kind you can still eradicate; it won't stay small.";
+  } else if (k === "puz") {
+    coach = "Filter first: keep only species whose depth and temperature ranges both include this site. Then check that every consumer has something on its menu, and that the biggest calorie provider, which eats first, has plenty to eat.";
+    if ((g.tests || 0) >= 2) nudge = "Before the next test, check each pick against the site's depth and temperature, then walk the feeding order by hand.";
+  }
+  let out = "";
+  if (mode === "coach" && coach) out += note(`<b class="tag">Coach</b>${coach}`, "adv");
+  if (nudge) out += note(`<b class="tag">Advisor</b>${nudge}`, "adv");
+  return out;
+}
+
+// --- fishery screen
+function playFish() {
+  const g = G, h = g.hist, last = h[h.length - 1];
+  $("pState").innerHTML = `<h2>Year ${g.t + 1} of ${FISH.years}</h2>` + tiles([
+    ["Survey estimate of fish", fmt(g.est)],
+    ["Young fish in the survey", g.young === "few" ? '<span class="no">few</span>' : g.young === "many" ? '<span class="ok">many</span>' : "normal"],
+    ["Cost per fish at this level", "$" + (FISH.cpu * FISH.K / Math.max(g.est, 1)).toFixed(2)],
+    ["Profit so far", money(g.profit)],
+    ["Last year's catch", last ? fmt(last.catch) : "–"],
+    ["Last year's profit", last ? money(last.profit) : "–"]]) +
+    `<p class="sub">Fish sell for $1.00. The survey is an estimate, not a count. Fish need about 20 years of good management to rebuild after a crash, if they rebuild at all.</p>`;
+  const lastQ = last ? Math.round(last.quota) : 100;
+  $("pCtl").innerHTML = stepper("q", "Catch quota this year", lastQ, 600, "", [["Same (" + lastQ + ")", lastQ], ["−20%", Math.round(lastQ * 0.8)], ["+20%", Math.round(lastQ * 1.2)], ["Close (0)", 0]]);
+  wireSteppers({ q: 5 });
+  $("pGo").onclick = () => act([num("q")]);
+  $("pNote").innerHTML = last ? note(`Year ${last.t}: quota ${fmt(last.quota)}, caught ${fmt(last.catch)} at $${last.unitCost.toFixed(2)} each → ${money(last.profit)}.`, last.profit < 0 ? "bad" : "") : "";
+  $("pChartH").textContent = "Survey estimate vs catch";
+  chart($("pChart"), h.length ? [
+    { name: "Survey estimate", vals: h.map(r => r.est), color: "var(--s1)" },
+    { name: "Catch", vals: h.map(r => r.catch), color: "var(--s2)" }] : [], { xlabel: "year" });
+}
+// --- kelp screen
+function playKelp() {
+  const h = G.hist, last = h[h.length - 1];
+  $("pState").innerHTML = `<h2>Year ${G.t + 1} of ${KELP.years}</h2>` + tiles([
+    ["Sea otters", fmt(G.o)],
+    ["Urchins per m²", (G.u / 100).toFixed(1)],
+    ["Kelp canopy", Math.round(G.k / 10) + "%"],
+    ["Fish income next year", money(KELP.fishPerKelp * G.k)],
+    ["Income so far", money(G.value), true]]);
+  const lastP = last ? Math.round(last.pelts) : 0;
+  $("pCtl").innerHTML = stepper("p", "Otter pelts to take ($4 each)", lastP, 999, "", [["Same (" + lastP + ")", lastP], ["None", 0], ["5%", Math.round(G.o * 0.05)], ["Half", Math.round(G.o * 0.5)]]) +
+    stepper("c", "Urchin harvest (% of urchins)", 0, 50, "Worth about " + money(G.u * 0.01 * 0.4) + " per 1%. Also takes grazing pressure off the kelp.", [["None", 0], ["10%", 10], ["30%", 30]]);
+  wireSteppers({});
+  $("pGo").onclick = () => act([num("p"), Math.round(G.u * num("c") / 100)]);
+  $("pNote").innerHTML = last ? note(`Year ${last.t}: ${fmt(last.pelts)} pelts ${money(last.pelts * KELP.pelt)}, fish ${money(last.fish)}${last.cull ? ", urchins " + money(last.cull * 0.4) : ""}.`) : "";
+  $("pChartH").textContent = "The coast over time";
+  if (!h.length) { $("pChart").innerHTML = '<p class="sub">Charts appear after the first year.</p>'; return; }
+  multiples($("pChart"), [
+    { name: "Kelp canopy (%)", vals: h.map(r => r.k / 10).concat([G.k / 10]), color: "var(--s3)" },
+    { name: "Urchins per m²", vals: h.map(r => r.u / 100).concat([G.u / 100]), color: "var(--s4)" },
+    { name: "Sea otters", vals: h.map(r => r.o).concat([G.o]), color: "var(--s1)" }]);
+}
+// --- invasion screen
+function invIndex(g) { return Math.round(mean(g.pop) * 100); }
+function playInv() {
+  const g = G, h = g.hist, last = h[h.length - 1];
+  const seen = g.pop.filter(p => p > 0.02).length, cap = g.captive.filter(Boolean).length;
+  const snakeTxt = !g.detected ? "none confirmed" : g.s === 0 ? '<span class="ok">none found</span>' : "~" + fmt(g.s * (0.7 + 0.6 * g.noise[g.t % 50]));
+  $("pState").innerHTML = `<h2>Year ${g.t + 1} of ${INV.years}</h2>` + tiles([
+    ["Snakes (estimate)", snakeTxt],
+    ["Bird species seen", seen + " of " + INV.birds],
+    ["Bird abundance index", invIndex(g) + " / 100"],
+    ["Species in captive breeding", cap],
+    ["Budget unspent so far", fmt(INV.budget * g.t - g.spent), true]]) +
+    (last && last.found ? note("Surveillance confirmed a snake this year.", "warn") : "");
+  const sum = () => num("sv") + num("tr") + num("br");
+  const prev = last ? [last.sv, last.trap, last.breed].map(Math.round) : [0, 0, 0];
+  $("pCtl").innerHTML = `<p class="sub" style="margin-top:0">Budget: 10 per year. Unspent money is kept.</p>` +
+    stepper("sv", "Surveillance", prev[0], 10, "Dogs, traps as detectors, night searches. Finds snakes sooner, at any density.") +
+    stepper("tr", "Trapping and removal", g.detected ? prev[1] : 0, 10, g.detected ? "Removes snakes. Each unit can catch at most about 120 a year." : "You can't trap what you haven't found. Locate snakes first.") +
+    stepper("br", "Captive breeding", prev[2], 10, "About 3 per species. Secures an insurance population, most-endangered first.") +
+    `<p class="sub" id="sumLine"></p>`;
+  if (!g.detected) $("tr").disabled = true;
+  wireSteppers({});
+  const upd = () => { const s = sum(); $("sumLine").innerHTML = `Spending <b>${s}</b> of 10` + (s > 10 ? ' <span class="no">over budget, will be scaled down</span>' : ""); };
+  ["sv", "tr", "br"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("pGo").onclick = () => act([num("sv"), g.detected ? num("tr") : 0, num("br")]);
+  $("pNote").innerHTML = last && last.removed > 0 ? note(`Trapping removed about ${fmt(last.removed)} snakes last year.`) : "";
+  $("pChartH").textContent = "What you can see";
+  chart($("pChart"), h.length ? [
+    { name: "Bird abundance index", vals: h.map(r => Math.round(r.avgBird * 100)).concat([invIndex(g)]), color: "var(--s3)" },
+    { name: "Spending ×10", vals: h.map(r => Math.round(r.spent * 10)), color: "var(--s1)" }] : [], { xlabel: "year" });
+}
+// --- puzzle screen
+let sel = new Set();
+function playPuz() {
+  const g = G;
+  if (!g) { $("pState").innerHTML = "Couldn't build a puzzle for this seed. Try another."; return; }
+  const sp = n => SPECIES.find(s => s.name === n);
+  $("pState").innerHTML = `<h2>Site: ${g.site.depth} m deep, ${g.site.temp} °C</h2>
+    <p class="sub">A species can live here only if both the depth and the temperature fall inside its ranges. Producers need no food. Selected: <b id="selN">${sel.size}</b> of ${g.size}. Tests used: <b>${g.tests}</b>.</p>` +
+    g.pool.map(n => { const s = sp(n); return `<label class="sp${sel.has(n) ? " on" : ""}"><input type="checkbox" data-sp="${esc(n)}"${sel.has(n) ? " checked" : ""}>
+      <div><div class="nm">${esc(n)} <span class="mute" style="font-weight:400">· ${s.kind}</span></div>
+      <div class="meta">provides ${fmt(s.provides)} · needs ${s.needs ? fmt(s.needs) : "–"}${s.eats.length ? " · eats " + s.eats.map(esc).join(", ") : ""}</div>
+      <div class="meta">depth ${s.depth[0]}–${s.depth[1]} m · ${s.temp[0]}–${s.temp[1]} °C</div></div></label>`; }).join("");
+  document.querySelectorAll("[data-sp]").forEach(cb => cb.onchange = () => { cb.checked ? sel.add(cb.dataset.sp) : sel.delete(cb.dataset.sp); cb.closest(".sp").classList.toggle("on", cb.checked); $("selN").textContent = sel.size; $("pGo").disabled = sel.size !== g.size; });
+  $("pCtl").innerHTML = `<p class="sub" style="margin:0">Feeding order: the species providing the most calories eats first. Each eats from whatever on its menu currently provides the most; on a tie it splits the meal. Eating lowers the prey's calories by the eater's need. If anything hits zero, or anyone can't eat, the web fails.</p>`;
+  $("pGo").disabled = sel.size !== g.size;
+  $("pGo").onclick = () => testPuzzle();
+  const lastTry = g.attempts && g.attempts.length ? g.attempts[g.attempts.length - 1] : null;
+  $("pNote").innerHTML = lastTry ? feedReport(lastTry, g) : "";
+  $("pChartCard").classList.add("hide");
+}
+function feedReport(names, g) {
+  const bad = names.filter(n => !fits(SPECIES.find(s => s.name === n), g.site));
+  if (bad.length) return note(`Test ${g.tests}: ${bad.map(esc).join(", ")} can't live at this site.`, "bad");
+  const f = feed(names);
+  return note(`Test ${g.tests}: ${f.ok ? '<b class="ok">everyone survived</b>' : '<b class="no">the web failed</b>'}` +
+    `<ol class="feedlog">${f.log.map(l => `<li class="${l.ok ? "" : "no"}">${esc(l.who)} ${l.ate ? "ate " + l.ate.map(esc).join(" + ") + " (" + fmt(l.each) + " each)" : ""}${l.ok ? "" : " → " + esc(l.why)}</li>`).join("")}</ol>`, f.ok ? "" : "bad");
+}
+function testPuzzle() {
+  const names = [...sel];
+  store.cur.actions.push(names); G.tests = store.cur.actions.length; G.attempts = store.cur.actions.slice();
+  const okSite = names.every(n => fits(SPECIES.find(s => s.name === n), G.site));
+  if (okSite && feed(names).ok) { store.cur.done = true; finalizePuzzle(G); save(); return finish(); }
+  save(); renderPlay();
+}
+function finalizePuzzle(g) {
+  const names = g.attempts[g.attempts.length - 1], f = feed(names);
+  g.over = true; g.margin = f.margin;
+  g.points = Math.max(0, Math.round(1000 * (0.75 + 0.25 * Math.min(1.2, f.margin / g.bestMargin)) - 100 * (g.tests - 1)));
+}
+function note(html, cls) { return `<div class="note ${cls || ""}">${html}</div>`; }
+
+// ---------- finishing + scorecard ----------
+function finish() {
+  const cur = store.cur, m = M[cur.m], g = G;
+  const b = m.bench(cur.seed), you = m.result(g);
+  const score = Math.max(0, Math.round(1000 * you / b.expert));
+  const gr = grade(score);
+  const key = pbKey(cur.m, cur.adv), sk = key + ":" + cur.seed;
+  const prevBest = store.pb[key] ? store.pb[key].score : null, prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (prevBest == null || score > prevBest) store.pb[key] = { score, grade: gr, seed: cur.seed };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv || "off", score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv || "off", actions: cur.actions.slice(), done: cur.done, score, grade: gr, you, bench: b, prevBest, prevSeed };
+  store.cur = null; G = null; sel = new Set(); save();
+  $("pChartCard").classList.remove("hide");
+  go("debrief");
+}
+
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions, done: L.done });
+  $("dTitle").textContent = m.icon + " " + m.name + " · seed " + L.seed + (L.adv === "coach" ? " · coached" : "");
+  const fmtR = L.m === "fish" || L.m === "kelp" ? money : fmt;
+  const naiveS = Math.round(1000 * L.bench.naive / L.bench.expert);
+  const pbLine = L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`;
+  const lo = Math.min(0, naiveS, L.score), hi = Math.max(1200, L.score);
+  const pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <p>${m.name === "Food web puzzle" ? `Solved in <b>${g.tests}</b> test${g.tests > 1 ? "s" : ""} with a safety margin of <b>${Math.round(g.margin * 100)}%</b> (the widest possible here is ${Math.round(g.bestMargin * 100)}%).` : `You: <b>${fmtR(L.you)}</b>. Expert on the same seed: <b>${fmtR(L.bench.expert)}</b>. Naive "${esc(L.bench.naiveName)}": ${fmtR(L.bench.naive)}.`}</p>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(naiveS)}">${esc(L.bench.naiveName)} ${naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};top:30px">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${Math.abs(L.score-1000)<120?(L.score<1000?-34:34):0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${pbLine} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  const gs = GAUGES[L.m](g);
+  $("dGauges").innerHTML = gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div>
+    <div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g, L);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) startMission(L.m, L.seed, L.adv); };
+$("dHome").onclick = () => go("home");
+
+// Gauges: direction + target band. hi=true means higher is better.
+const GAUGES = {
+  fish: g => {
+    const xs = g.hist.map(h => h.x), c = g.hist.map(h => h.catch), cv = mean(c) > 0 ? sd(c) / mean(c) : null;
+    const avg = mean(xs) / FISH.K * 100, low = xs.filter(x => x < 0.2 * FISH.K).length;
+    const ppf = c.reduce((a, b) => a + b, 0) > 0 ? g.profit / c.reduce((a, b) => a + b, 0) : null;
+    return [
+      { name: "Average stock", v: avg, good: 50, ok: 35, hi: true, show: Math.round(avg) + "% of max", dir: "Ideally high, at least 50%.", why: "Fish in the water are your capital; a big stock is cheap to catch and survives bad years." },
+      { name: "Years in the danger zone", v: low, good: 0, ok: 2, hi: false, show: low + " yrs below 20%", dir: "Ideally zero.", why: "Below 20%, breeding stalls and one more bad year can end the fishery." },
+      { name: "Catch swings", v: cv, good: 0.35, ok: 0.6, hi: false, show: cv == null ? "–" : (cv * 100).toFixed(0) + "% variation", dir: "Ideally low, under 35%.", why: "Boats, crews and processing plants need a steady catch. Wild swings break the industry even if the fish survive." },
+      { name: "Profit per fish caught", v: ppf, good: 0.4, ok: 0.2, hi: true, show: ppf == null ? "–" : "$" + ppf.toFixed(2), dir: "Ideally high, $0.40 or more.", why: "Low margins mean you're fishing a depleted stock, paying more for each fish." }];
+  },
+  kelp: g => {
+    const ks = g.hist.map(h => h.k), os = g.hist.map(h => h.o);
+    const fishInc = g.hist.reduce((a, h) => a + h.fish, 0), pelt = g.hist.reduce((a, h) => a + h.pelts * KELP.pelt, 0);
+    const barren = ks.filter(k => k < 200).length;
+    return [
+      { name: "Average kelp canopy", v: mean(ks) / 10, good: 70, ok: 40, hi: true, show: Math.round(mean(ks) / 10) + "%", dir: "Ideally high, 70% or more.", why: "The forest is the asset that pays every year." },
+      { name: "Fewest otters", v: Math.min(...os.concat([g.o])), good: 40, ok: 15, hi: true, show: fmt(Math.min(...os.concat([g.o]))), dir: "Ideally high, at least 40.", why: "Below the keystone's threshold, urchins escape control." },
+      { name: "Years as an urchin barren", v: barren, good: 0, ok: 3, hi: false, show: barren + " yrs", dir: "Ideally zero.", why: "Barrens are a trap: they persist even after otters return." },
+      { name: "Income from renewables", v: (fishInc + 1e-9) / (g.value + 1e-9) * 100, good: 70, ok: 50, hi: true, show: Math.round(fishInc / Math.max(g.value, 1) * 100) + "% from fish", dir: "Ideally high, 70% or more.", why: "A business that lives on one-time sales of its own capital is liquidating, not earning." }];
+  },
+  inv: g => {
+    const det = g.hist.find(h => h.found), sc = invScore(g), peak = Math.max(...g.hist.map(h => h.s));
+    return [
+      { name: "Year of first detection", v: det ? det.t - g.arrive + 1 : 99, good: 4, ok: 8, hi: false, show: det ? (det.t - g.arrive + 1) + " yrs after arrival" : "never", dir: "Ideally low, within 4 years.", why: "Every year undetected multiplies the problem." },
+      { name: "Peak snakes", v: peak, good: 200, ok: 2000, hi: false, show: fmt(peak), dir: "Ideally low, under 200.", why: "Past about 2,000, trapping can't keep up; you're paying for control forever." },
+      { name: "Bird species still wild", v: sc.wild, good: 10, ok: 7, hi: true, show: sc.wild + " of 10", dir: "Ideally all 10.", why: "Captive birds are insurance, not a recovery." },
+      { name: "Budget spent", v: g.spent, good: 100, ok: 180, hi: false, show: fmt(g.spent) + " of 300", dir: "Ideally low for the result.", why: "Early action is cheap; late action is expensive and often fails." }];
+  },
+  puz: g => [
+    { name: "Tests used", v: g.tests, good: 1, ok: 3, hi: false, show: g.tests, dir: "Ideally 1.", why: "Assessments like this score your process: reasoning it through beats trial and error." },
+    { name: "Safety margin", v: g.margin / g.bestMargin * 100, good: 80, ok: 50, hi: true, show: Math.round(g.margin * 100) + "% (best " + Math.round(g.bestMargin * 100) + "%)", dir: "Ideally high.", why: "The thinnest-margin species is the one a bad year kills." }]
+};
+
+const REVEAL = {
+  fish: g => {
+    $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "The true stock vs what the survey told you";
+    const h = g.hist;
+    chart($("dReveal"), [
+      { name: "True stock", vals: h.map(r => Math.round(r.x)), color: "var(--s3)" },
+      { name: "Survey estimate", vals: h.map(r => r.est), color: "var(--s1)", dash: true },
+      { name: "Catch", vals: h.map(r => Math.round(r.catch)), color: "var(--s2)" },
+      { name: "Half of max (MSY level)", vals: h.map(() => 500), color: "var(--mute)", dash: true, w: 1 }], { xlabel: "year" });
+    $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">The cold years hit in years ${g.shock + 1}–${g.shock + 3}. The survey's juvenile count dropped to "few" each of those years.</p>`);
+  },
+  kelp: g => {
+    $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "The cascade";
+    const h = g.hist;
+    multiples($("dReveal"), [
+      { name: "Sea otters", vals: h.map(r => r.o), color: "var(--s1)" },
+      { name: "Urchins per m²", vals: h.map(r => r.u / 100), color: "var(--s4)" },
+      { name: "Kelp canopy (%)", vals: h.map(r => r.k / 10), color: "var(--s3)" }]);
+  },
+  inv: g => {
+    $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "The snakes you couldn't see";
+    const h = g.hist;
+    chart($("dReveal"), [{ name: "True snake count", vals: h.map(r => Math.round(r.s)), color: "var(--s2)" }], { xlabel: "year" });
+    $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">Snakes arrived in year ${g.arrive}. ${h.find(r => r.found) ? "Your first confirmed find was year " + h.find(r => r.found).t + "." : "You never confirmed one."} ${g.eradicated && g.s === 0 ? "You eradicated them." : "They were still there at the end."}</p>`);
+  },
+  puz: g => {
+    $("dRevealCard").classList.remove("hide"); $("dRevealH").textContent = "Your web vs the widest-margin web";
+    const mine = g.attempts[g.attempts.length - 1];
+    $("dReveal").innerHTML = `<table><tr><th>Yours</th><th style="text-align:left">Widest margin</th></tr>${mine.map((n, i) => `<tr><td>${esc(n)}</td><td style="text-align:left">${esc(g.bestNames[i] || "")}</td></tr>`).join("")}</table>
+      <p class="sub">${g.solutions} different 6-species webs work at this site.</p>`;
+  }
+};
+
+const LESSON = {
+  fish: (g, L) => {
+    const collapsed = g.hist.some(h => h.x < 150);
+    return `<p>${collapsed ? "<b>Your stock fell into the collapse zone.</b> That's what happened to Grand Banks cod: quotas set too close to the edge, estimates that ran optimistic, and then bad years. " : ""}The expert rule here is simple: <b>leave a cushion</b> (only catch what the survey shows above about 450), and <b>catch nothing in a year when the young fish don't show up</b>. A fixed quota at the textbook maximum yield (125) collapses almost every seed once the cold years hit.</p>
+    <p><b>The trade-off:</b> the expert's catch swings hard, because it shuts down in bad years. A plain rule of catching about 15% of the survey every year earns roughly 97% of the expert's profit with about a third of the swing. Real fisheries argue about exactly this: maximum profit or a stable industry. Try both, and decide which gauge you care about.</p>
+    <p><b>Carry this out:</b> any resource that regrows (a fishery, a team's energy, a client relationship, a forest) has a harvest level that looks optimal on paper and is fragile in practice. Run below it, and watch the leading indicator, not the lagging one.</p>`;
+  },
+  kelp: (g, L) => {
+    const barren = g.hist.some(h => h.k < 200);
+    return `<p>${barren ? "<b>Your coast flipped to an urchin barren.</b> Notice that it didn't flip back quickly even when you stopped hunting. " : "You kept the forest. "}On this coast, taking about 8% of otters a year is sustainable; around 9%, the whole coast flips. The expert takes only otters above a floor of about 40 and keeps the forest's income flowing.</p>
+    <p><b>Carry this out:</b> the most valuable species isn't always the one you sell. Look for the keystone (the person, process or control that holds everything else in place) before cutting it for short-term gain. Tipping points rarely announce themselves, and the way back costs far more than the way in.</p>`;
+  },
+  inv: (g, L) => `<p>The expert spends a little on surveillance every year <i>before</i> there's any sign of trouble. It usually finds the snakes within a few years, while there are dozens, and eradicates them for a fraction of the budget. Waiting until the birds visibly decline means waiting until there are thousands, which is past the point trapping can catch up.</p>
+    <p><b>Carry this out:</b> exponential problems are invisible until they're unmanageable. That's the case for threat hunting, for audits, for screening tests: spend steadily on finding things while there's nothing to find.</p>`,
+  puz: (g, L) => `<p>Good process for this kind of puzzle: <b>1)</b> cross out everything that can't live at the site; <b>2)</b> pick producers; <b>3)</b> work out the feeding order from calories provided, and trace who each animal will actually eat; <b>4)</b> check margins before testing. Most failures come from a big eater picking the "richest" prey you didn't expect.</p>
+    <p><b>Carry this out:</b> constraint-filtering first, then order of operations, then margin checks is the same approach used for capacity planning, change management and incident triage.</p>`
+};
+
+// ---------- charts ----------
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as the years go by.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 210, L = 44, R = 12, T = 10, B = 26;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || "chart")}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${t >= 1000 ? (t / 1000) + "k" : +t.toFixed(2)}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + 1}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  hover(el, series, x, n, L, R, W);
+}
+function multiples(el, series) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel: "year", label: s.name }));
+}
+function hover(el, series, x, n, L, R, W) {
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>Year ${i + 1}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : (Math.abs(s.vals[i]) < 10 ? (+s.vals[i]).toFixed(1) : fmt(s.vals[i]))}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+
+// ---------- about ----------
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("ks.t", "1"); localStorage.removeItem("ks.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th><th>Grade</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv || "off"][0]}</td><td>${r.score}</td><td>${r.grade}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+  const vis = document.querySelector("section[data-tab]:not(.hide)"); if (vis && vis.dataset.tab === "play") renderPlay(); if (vis && vis.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ---------- boot ----------
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+if (store.cur && store.cur.m === "puz" && store.cur.actions.length) sel = new Set(store.cur.actions[store.cur.actions.length - 1]);
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

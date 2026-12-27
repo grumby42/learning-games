@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Command</title>
+<!-- BUILD: ARCD-20261023-0324Z | SHIPPED: 2026-10-23T03:24:31Z -->
+<meta name="build-id" content="ARCD-20261023-0324Z">
+<meta name="shipped-utc" content="2026-10-23T03:24:31Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#8a5a12;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#e6a740;--acc-ink:#1a1206;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#e6a740;--acc-ink:#1a1206;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.org{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0;font-size:12px}
+.org .lvl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.org .box{border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--chip);text-align:center;min-width:64px}
+.org .box b{display:block;font-size:12px}
+.org .box.warn{border-color:var(--okc)} .org .box.bad{border-color:var(--bad)} .org .box.ic{border-color:var(--acc)}
+.org .stem{width:2px;height:10px;background:var(--line)}
+.span{font-weight:650}
+.span.good{color:var(--good)} .span.ok{color:var(--okc)} .span.poor{color:var(--bad)}
+ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
+.round{border-left:3px solid var(--acc);padding-left:10px}
+</style>
+</head>
+<body>
+<header><h1>Command</h1><div class="meta" id="hdr">leadership · structure · intent</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Two tracks about leading people under pressure</h2>
+    <p class="sub" style="margin:0">The military track is about planning time, orders and intent. The incident command track is about building the right organization as an emergency grows. Both use the same idea: your job isn't doing the work, it's setting up the people who do. Every mission is scored against an expert benchmark on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you led, not just how it ended.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><span class="act">Military track</span><h2>Planning, orders and intent</h2>
+    <details open><summary>Troop leading procedures</summary><p>The US Army's eight steps for small-unit leaders: receive the mission, issue a warning order, make a tentative plan, initiate movement, conduct reconnaissance, complete the plan, issue the order, supervise and refine. The second step comes early on purpose: a warning order tells subordinates what's coming so they can start preparing while you're still planning.</p></details>
+    <details><summary>The one-third, two-thirds rule</summary><p>Army planning doctrine tells leaders to use no more than a third of the available time for their own planning and leave two thirds to subordinates, who have their own planning, rehearsals and preparation to do. In the "Time to plan" mission, the model assumes each echelon below you needs about five times your time to prepare. Under that assumption the best split lands between about a quarter and three fifths depending on the situation, and the one-third rule scores within about 10% of the best every time. The rule is a strong default, not a law.</p></details>
+    <details><summary>Mission command</summary><p>Army doctrine (ADP 6-0, 2019) lists seven principles: build cohesive teams through mutual trust, create shared understanding, provide a clear commander's intent, exercise disciplined initiative, use mission orders, ensure competence, and accept risk. Its roots are in 19th-century Prussian practice; Helmuth von Moltke wrote that inaction is worse than choosing the wrong means. Commander's intent tells subordinates the purpose and the end state, so that when the plan breaks or the radio goes quiet, they can still act in the direction you wanted.</p></details>
+    <details><summary>Why it matters when radios fail</summary><p>In "Radios down", the enemy jams communications for a few hours. Teams waiting for detailed orders stall; teams that know the intent keep working. The price of intent is some initiative errors from less experienced teams. Doctrine calls that accepting risk.</p></details>
+  </div>
+  <div class="card"><span class="act">Incident command track</span><h2>Building the organization</h2>
+    <details open><summary>Where ICS came from</summary><p>Deadly wildfires in Southern California in 1970 exposed failures that weren't about equipment: unclear chains of command, incompatible radio terms, no common planning process, and individuals "freelancing" without direction. Agencies formed FIRESCOPE in the early 1970s and developed the Incident Command System. It later became the model for the US National Incident Management System (NIMS).</p></details>
+    <details><summary>Span of control</summary><p>One supervisor should directly manage between three and seven people or units, with five ideal. Past seven, add a layer: divisions (by geography) or groups (by function). Under three, the position can usually be folded into the level above. In the game, coordination drops and freelancing injuries rise as spans pass seven.</p></details>
+    <details><summary>Command and general staff</summary><p>The Incident Commander can appoint a Safety Officer (and other command staff) and, as an incident grows, Operations, Planning, Logistics and Finance/Administration sections. Each takes a person off the line, so on a small incident the IC keeps those duties; the structure expands only as needed. That's called modular organization.</p></details>
+    <details><summary>Transfer of command</summary><p>As an incident grows, command often passes to someone more qualified. Every transfer includes a transfer-of-command briefing, oral, written or both. Skipping it saves minutes and costs the new IC the picture: where crews are, what was promised, what's about to go wrong.</p></details>
+    <details><summary>Unified command</summary><p>When several agencies or jurisdictions each have legal responsibility, their commanders share command: one set of objectives, one incident action plan, one Operations Section Chief. Without it, agencies work to different objectives on the same ground.</p></details>
+    <details><summary>Fatigue</summary><p>Wildland fire agencies use a 2:1 work-to-rest standard, one hour of rest for every two hours of work, and treat shifts over 16 hours as exceptions that need justification. Initial attack is a recognized exception, which is why rest barely matters in the first-on-scene mission and matters more as an incident runs long.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>US Army, ADP 6-0 <i>Mission Command</i> (2019) and FM 5-0 <i>Planning and Orders Production</i>.</li>
+    <li>FEMA, <i>National Incident Management System</i>, 3rd ed. (2017), and ICS-100/200 courses.</li>
+    <li>NWCG, <i>Standards for Interagency Incident Business Management</i>, work/rest guidelines.</li>
+    <li>Marquet, D. <i>Turn the Ship Around!</i> (2012): intent-based leadership on a submarine.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Time to plan: plan quality and subordinate readiness each rise with their share of the time, with diminishing returns; subordinates need about five times as much time per unit of complexity, and a warning order lets them use 60% of your planning time too. Organization missions: the problem grows a fixed percentage each turn and is worked down by units; each unit's output depends on fatigue (it drops past 16 hours on the line) and on coordination, which falls as spans of control pass 5–7; urgent situations each turn are handled by leaders acting on intent, or by you if you have attention left; jammed radios stop units that are waiting for orders; agencies outside unified command coordinate less well; a rushed transfer of command halves the new IC's attention for three turns. Expert benchmarks are simple rules that follow doctrine; you can beat them.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+// =====================================================================
+// MISSION A · TIME TO PLAN  (troop leading procedures, the 1/3–2/3 rule, the warning order)
+// Five orders arrive, each with a different amount of time before the operation.
+// You choose whether to send a warning order right away and how much of the time you keep for your own planning.
+// The model is built so that doctrine's rule of thumb sits near the optimum; the debrief says so.
+// =====================================================================
+const TP_ROUNDS = [
+  { hours: 24, cx: 2, text: "A company raid on a supply point, 24 hours from now. Moderate complexity." },
+  { hours: 6, cx: 1, text: "Secure a road junction in 6 hours. Simple task, little time." },
+  { hours: 12, cx: 3, text: "A night river crossing in 12 hours. Complex: engineers, boats, fire support." },
+  { hours: 36, cx: 2, text: "Relieve a unit in place, 36 hours out. Moderate complexity, lots of time." },
+  { hours: 4, cx: 2, text: "Counter-attack ordered: 4 hours. Moderate complexity, almost no time." }
+];
+function tpEval(rd, keep, warno) {
+  const H = rd.hours, c = rd.cx;
+  const mine = keep * H, theirs = (1 - keep) * H + (warno ? 0.6 * keep * H : 0);   // a warning order lets them prepare while you plan
+  const plan = 1 - Math.exp(-mine / (0.6 * c)), ready = 1 - Math.exp(-theirs / (3 * c));   // assumption: each echelon below needs ~5x your time to prepare
+  return { plan, ready, p: Math.pow(plan, 0.7) * Math.pow(ready, 0.9) };
+}
+function tpBest(rd) { let best = { p: -1 }; for (let k = 0.05; k <= 0.951; k += 0.01) { const e = tpEval(rd, k, true); if (e.p > best.p) best = { ...e, keep: Math.round(k * 100) / 100 }; } return best; }
+function tpNew(seed) { const r = rng(seed * 3 + 1); const order = [0, 1, 2, 3, 4].sort(() => r() - 0.5); return { kind: "tp", seed, t: 0, rounds: order.map(i => TP_ROUNDS[i]), hist: [], over: false, r }; }
+function tpStep(g, act) {
+  const rd = g.rounds[g.t], keep = clamp(act[0], 5, 95) / 100, warno = !!act[1];
+  const e = tpEval(rd, keep, warno), best = tpBest(rd);
+  const success = g.r() < e.p;
+  g.hist.push({ t: g.t + 1, rd, keep, warno, ...e, best, success });
+  g.t++; if (g.t >= g.rounds.length) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function tpPoints(g) { return Math.round(1000 * mean(g.hist.map(h => h.p / h.best.p))); }
+const TP_BOTS = { naive: g => [80, 0], expert: g => [33, 1] };
+
+// =====================================================================
+// THE ORGANIZATION SIMULATOR (shared by the other three missions)
+// A problem grows each turn (fire, or an enemy's ability to react). Crews or squads work it down.
+// What you control is the organization: how many resources, how they're grouped under leaders,
+// whether leaders act on intent or wait for you, rest rotation, and staff roles.
+// =====================================================================
+function spanFactor(n) { return n <= 2 ? 0.95 : n <= 5 ? 1 : n === 6 ? 0.96 : n === 7 ? 0.92 : n <= 9 ? 0.8 : n <= 12 ? 0.66 : 0.5; }
+const SC = {
+  // ICS 1: first on scene at a wildland-urban interface fire
+  ics1: { name: "First on scene", track: "ics", turns: 12, turnLabel: "hour", hrs: 1, T0: 18, grow: 0.22, workK: 1.6, start: 3, arrive: 2, maxReq: 6, cost: 1, damageK: 1, events: 0.25, jam: [], staff: ["safety"], special: [], unitWord: "engine company", unitsWord: "engine companies", groupWord: "division", problemWord: "Fire size (acres)", leaderWord: "supervisor", contain: 0.5 },
+  // ICS 2: the incident keeps growing; command transfers; police and EMS arrive
+  ics2: { name: "It keeps growing", track: "ics", turns: 16, turnLabel: "2-hour period", hrs: 2, T0: 40, grow: 0.2, workK: 1.5, start: 8, arrive: 3, maxReq: 10, cost: 1, damageK: 1, events: 0.35, jam: [], staff: ["safety", "logistics", "planning"], special: ["transfer", "unified"], unitWord: "crew", unitsWord: "crews", groupWord: "division", problemWord: "Fire size (acres)", leaderWord: "supervisor", contain: 0.5 },
+  // Military: a raid where the enemy jams radios part of the time
+  mil2: { name: "Radios down", track: "mil", turns: 10, turnLabel: "hour", hrs: 1, T0: 30, grow: 0.12, workK: 1.4, start: 9, arrive: 99, maxReq: 0, cost: 0, damageK: 1.2, events: 0.4, jam: "seeded", staff: [], special: [], unitWord: "team", unitsWord: "teams", groupWord: "squad", problemWord: "Enemy capacity to react", leaderWord: "squad leader", contain: 0.5 }
+};
+function orgNew(kind, seed) {
+  const S = SC[kind], r = rng(seed * 101 + kind.length * 7);
+  const crews = []; for (let i = 0; i < S.start; i++) crews.push({ id: i + 1, fat: 0, grp: null, comp: 0.6 + 0.4 * r() });
+  let jam = [];
+  if (S.jam === "seeded") { const a = 2 + Math.floor(r() * 3); jam = [a, a + 1, a + 4 + Math.floor(r() * 2)]; }
+  const g = { kind, S, seed, r, t: 0, T: S.T0, crews, nextId: S.start + 1, groups: 0, pending: [], staff: {}, mode: "central", hist: [], over: false, damage: 0, injuries: 0, cost: 0, contained: null, jam, icSkill: kind === "ics2" ? 0.7 : 1, transfer: null, uc: false, agencies: false, eventsMissed: 0, eventsHandled: 0 };
+  if (kind === "ics2") { g.transferAt = 3 + Math.floor(r() * 2); g.agencyAt = 5 + Math.floor(r() * 3); }
+  return g;
+}
+// action: { req, groups, mode: "central"|"intent", rest, staff: {safety,logistics,planning}, choice }
+function orgStep(g, act) {
+  const S = g.S, r = g.r, ev = [];
+  act = act || {};
+  // arrivals
+  g.pending = g.pending.filter(p => { if (p.at <= g.t) { for (let i = 0; i < p.n; i++) g.crews.push({ id: g.nextId++, fat: 0, grp: null, comp: 0.55 + 0.45 * r() }); ev.push(`${p.n} ${p.n > 1 ? S.unitsWord : S.unitWord} arrived.`); return false; } return true; });
+  // requests
+  const req = clamp(act.req | 0, 0, S.maxReq);
+  if (req) { g.pending.push({ at: g.t + S.arrive, n: req }); ev.push(`Requested ${req} more ${req > 1 ? S.unitsWord : S.unitWord}; due in ${S.arrive} ${S.turnLabel}s.`); }
+  // staff (each staff role takes one resource off the line)
+  for (const k of S.staff) g.staff[k] = !!(act.staff && act.staff[k]);
+  const staffCount = S.staff.filter(k => g.staff[k]).length;
+  g.mode = act.mode === "intent" ? "intent" : "central";
+  // special choices
+  if (S.special.includes("transfer") && g.t === g.transferAt) {
+    const c = act.choice || "keep";
+    g.transfer = c === "brief" || c === "rush" ? c : "keep";
+    if (c === "brief") { g.icSkill = 1; ev.push("Command transferred to the arriving battalion chief after a full briefing."); }
+    else if (c === "rush") { g.icSkill = 0.8; g.rushUntil = g.t + 3; ev.push("Command transferred without a briefing. The new IC doesn't know where crews are or what was promised; it will take a few periods to rebuild the picture."); }
+    else ev.push("You kept command. The battalion chief is assigned elsewhere.");
+  }
+  if (S.special.includes("unified") && g.t >= g.agencyAt) {
+    if (!g.agencies) { g.agencies = true; ev.push("Police and EMS have arrived with their own commanders: evacuations, road closures, patients."); }
+    g.uc = act.choice === "unified" || (g.uc && act.choice !== "single");
+  }
+  if (g.rushUntil && g.t >= g.rushUntil) { g.icSkill = 1; g.rushUntil = null; }
+  // organize: leaders come from the crews; crews split evenly across groups
+  const avail = g.crews.length - staffCount;
+  const groups = clamp(act.groups | 0, 0, Math.max(0, Math.floor(avail / 2)));
+  g.groups = groups;
+  const rest = clamp(act.rest | 0, 0, Math.max(0, avail - groups));
+  const pool = g.crews.slice().sort((a, b) => b.fat - a.fat);
+  const resting = new Set(pool.slice(0, rest).map(c => c.id));
+  const line = g.crews.filter(c => !resting.has(c.id)).slice(staffCount);   // first ones peel off as staff
+  const workers = line.slice(groups);                                        // the next ones become group leaders
+  const perGroup = groups ? Math.ceil(workers.length / groups) : 0;
+  const icSpan = (groups || workers.length) + staffCount + (g.agencies && g.uc ? 0 : 0);
+  const grpSpan = groups ? perGroup : 0;
+  const jammed = g.jam.includes(g.t + 1);
+  // work
+  const logisticsShort = S.staff.includes("logistics") && g.crews.length > 12 && !g.staff.logistics;
+  let W = 0;
+  for (const c of workers) {
+    const fatF = 1 - 0.06 * Math.max(0, c.fat - 16);                                 // fatigue in hours on the line; it bites past a 16-hour shift
+    let coord = groups ? spanFactor(grpSpan) * Math.pow(spanFactor(icSpan), 0.3) : spanFactor(icSpan);
+    if (jammed) coord *= g.mode === "intent" ? 0.9 * (0.7 + 0.3 * c.comp) : 0.35;      // without intent, teams freeze when orders can't get through
+    if (g.mode === "intent" && !jammed) coord *= 0.97 + 0.08 * (c.comp - 0.6);          // some initiative errors from less experienced teams
+    if (g.mode === "central" && groups) coord *= 0.92;                                  // every adjustment waits for the commander's approval
+    if (logisticsShort) coord *= 0.85;
+    if (g.agencies && !g.uc) coord *= 0.88;                                             // agencies working to different objectives
+    W += Math.max(0, fatF) * coord * g.icSkill;
+  }
+  // events that need a decision this turn (a spot fire, a flank, a casualty, an enemy patrol)
+  let events = 0; for (let i = 0; i < 3; i++) if (r() < S.events) events++;
+  let handled = 0;
+  const icAttention = Math.max(0, 6 - icSpan) + (g.staff.planning ? 1 : 0);
+  for (let i = 0; i < events; i++) {
+    let ok;
+    if (g.mode === "intent" && groups) ok = r() < 0.9;                       // leaders on the ground act on intent
+    else if (jammed) ok = r() < 0.15;                                        // can't reach you
+    else ok = handled < icAttention * (g.rushUntil ? 0.5 : 1) ? r() < 0.9 : r() < 0.2;                 // you handle what your attention allows
+    if (ok) handled++; else { g.T += 4 * S.damageK; g.eventsMissed++; }
+  }
+  g.eventsHandled += handled;
+  if (events) ev.push(`${events} urgent situation${events > 1 ? "s" : ""}: ${handled} handled${events - handled ? `, ${events - handled} not` : ""}.`);
+  // the problem grows, work knocks it down
+  const before = g.T;
+  g.T = Math.max(0, g.T * (1 + S.grow) - W * S.workK);
+  // fatigue, injuries
+  let inj = 0;
+  for (const c of g.crews) {
+    if (resting.has(c.id)) c.fat = Math.max(0, c.fat - 2 * S.hrs); else c.fat += S.hrs;     // 2:1 work-to-rest: an hour of rest recovers two of work
+    const risk = (0.004 + 0.006 * Math.max(0, c.fat - 12)) * (g.staff.safety ? 0.5 : 1) * (groups ? (grpSpan > 7 ? 1.6 : 1) : (icSpan > 7 ? 1.6 : 1));   // freelancing when spans blow out
+    if (r() < risk) inj++;
+  }
+  if (inj) { g.injuries += inj; ev.push(`${inj} injur${inj > 1 ? "ies" : "y"} on the line.`); }
+  g.damage += g.T * S.damageK * 0.1;
+  g.cost += g.crews.length * S.cost;
+  if (jammed) ev.push("Radios jammed this hour.");
+  if (g.contained == null && g.T <= S.contain) { g.contained = g.t + 1; ev.push(S.track === "ics" ? "Fire contained." : "The enemy can no longer react. Objective secured."); }
+  g.hist.push({ t: g.t + 1, T: g.T, before, W, crews: g.crews.length, groups, grpSpan, icSpan, rest, staffCount, events, handled, jammed, mode: g.mode, inj, avgFat: mean(g.crews.map(c => c.fat)), maxFat: Math.max(0, ...g.crews.map(c => c.fat)), ev });
+  g.t++;
+  if (g.t >= S.turns || g.contained != null) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function orgPoints(g) {
+  const S = g.S, Dref = 3 * S.T0, Cref = Math.max(1, S.start * S.turns * 1.3);
+  const outcome = g.contained != null ? 1 + 0.4 * (S.turns - g.contained) / S.turns : Math.max(0.12, 0.6 * Math.exp(-g.T / (2 * S.T0)));
+  const dmg = Math.exp(-g.damage / Dref), safe = Math.exp(-0.15 * g.injuries), cost = S.cost ? Math.exp(-Math.max(0, g.cost - Cref) / Cref) : 1;
+  return Math.round(1000 * outcome * dmg * safe * cost);
+}
+// expert rule: request early and enough, keep spans near 5, delegate on intent, rest crews before they burn out,
+// stand up a safety officer early and logistics/planning when the incident grows, transfer with a briefing,
+// and form unified command when other agencies arrive
+function orgExpert(g) {
+  const S = g.S, a = { req: 0, groups: 0, mode: "intent", rest: 0, staff: {}, choice: null };
+  const incoming = g.pending.reduce((x, p) => x + p.n, 0), have = g.crews.length + incoming;
+  const need = Math.ceil(g.T * (1 + S.grow) * 1.6 / (S.workK * S.arrive + 1)) + 2;
+  if (S.maxReq && have < need) a.req = Math.min(S.maxReq, need - have);
+  for (const k of S.staff) a.staff[k] = k === "safety" ? g.crews.length >= 6 : g.crews.length >= 12;
+  const staffN = S.staff.filter(k => a.staff[k]).length, avail = g.crews.length - staffN;
+  const tired = g.crews.filter(c => c.fat >= 14).length;
+  a.rest = tired ? Math.min(Math.floor(avail / 3), tired) : 0;
+  const work = avail - a.rest;
+  a.groups = work >= 6 ? Math.max(1, Math.round(work / 6)) : 0;
+  if (S.special.includes("transfer") && g.t === g.transferAt) a.choice = "brief";
+  if (S.special.includes("unified") && g.t >= g.agencyAt) a.choice = "unified";
+  return a;
+}
+// naive: one person runs everything directly, asks for help late, never rests anyone
+function orgNaive(g) {
+  const S = g.S, a = { req: 0, groups: 0, mode: "central", rest: 0, staff: {}, choice: null };
+  if (S.maxReq && g.t >= 2 && g.t % 3 === 2) a.req = Math.ceil(S.maxReq / 2);
+  if (S.special.includes("transfer") && g.t === g.transferAt) a.choice = "keep";
+  if (S.special.includes("unified") && g.t >= g.agencyAt) a.choice = "single";
+  return a;
+}
+function runOrg(kind, seed, bot) { const g = orgNew(kind, seed); while (!g.over) orgStep(g, (bot === "expert" ? orgExpert : orgNaive)(g)); return g; }
+function runTp(seed, bot) { const g = tpNew(seed); while (!g.over) tpStep(g, TP_BOTS[bot](g)); return g; }
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-0324Z", STAMP = "2026-10-23T03:24:31Z", KEY = "command.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up when spans blow out, help is late, crews are exhausted, or radios fail."], coach: ["Coach", "Shows what the doctrine-based expert would do this turn, and why. Saved as an assisted run."] };
+const MIS = {
+  tp: { track: "Military", icon: "🗺️", name: "Time to plan", tag: "Five orders, five deadlines. How much time do you keep?" },
+  mil2: { track: "Military", icon: "📻", name: "Radios down", tag: "A raid where the enemy jams your radios." },
+  ics1: { track: "Incident command", icon: "🚒", name: "First on scene", tag: "You're the first engine at a growing wildland fire." },
+  ics2: { track: "Incident command", icon: "🔥", name: "It keeps growing", tag: "More crews, a new IC, and other agencies arriving." }
+};
+const ORDER = ["tp", "mil2", "ics1", "ics2"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "tp" ? "order " + (G.t + 1) + " of 5" : SC[c.m].turnLabel + " " + (G.t + 1) + " of " + SC[c.m].turns} · ${ADV[c.adv][0].toLowerCase()}` : "leadership · structure · intent"; }
+
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  let lastTrack = "";
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)]; const head = m.track !== lastTrack ? `<span class="act">${esc(m.track)}</span>` : ""; lastTrack = m.track;
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body">${head}<b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null;
+function build(c) { if (c.m === "tp") { const g = tpNew(c.seed); for (const a of c.actions) tpStep(g, a); return g; } const g = orgNew(c.m, c.seed); for (const a of c.actions) orgStep(g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  if (store.cur.m === "tp") playTp(); else playOrg();
+  hdr();
+}
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+
+// ===== Time to plan =====
+function playTp() {
+  const g = G, rd = g.rounds[g.t], l = g.hist[g.hist.length - 1];
+  const lastKeep = l ? Math.round(l.keep * 100) : 50;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Military</span><h2>Time to plan</h2><p>Five orders come down, each with a different deadline. For each, decide whether to send your platoon leaders a warning order right away, and what share of the time you'll keep for your own planning. The rest is theirs: their own plans, rehearsals, ammunition, vehicles.</p>${pace(g.t, 5, `Order ${g.t + 1} of 5`, l ? `last success chance ${pct(l.p)}` : "")}</div>
+    ${l ? `<div class="card"><h2>Order ${l.t}: result</h2><p>${esc(l.rd.text)}</p>${tiles([["Your plan quality", pct(l.plan)], ["Unit readiness", pct(l.ready)], ["Chance of success", pct(l.p)], ["Outcome", l.success ? '<span class="ok">mission accomplished</span>' : '<span class="no">mission failed</span>']])}
+      <p class="sub">You kept ${pct(l.keep)}${l.warno ? " and sent a warning order" : " and sent no warning order"}. The best split here was about ${pct(l.best.keep)} with a warning order, for a ${pct(l.best.p)} chance.</p></div>` : ""}
+    <div class="card round"><h2>Order ${g.t + 1}</h2><p>${esc(rd.text)}</p>${tiles([["Time until the operation", rd.hours + " hours"], ["Complexity", ["", "simple", "moderate", "complex"][rd.cx]]])}
+      ${stepper("keep", "Share of the time you keep for your own planning (%)", lastKeep, 95, "", [["20%", 20], ["33%", 33], ["50%", 50], ["80%", 80]], 5)}
+      ${choice("warno", "Warning order", [[1, "Send one now"], [0, "Wait until my plan is done"]], l ? (l.warno ? 1 : 0) : 0)}
+      <p class="sub" id="split"></p>
+      <button class="big" id="go">Issue the order</button>
+      ${advHTML("Send the warning order at once, and keep about a third of the time. Your subordinates have their own planning, rehearsals and preparation to fit into the rest, and their readiness limits success more than your plan's polish does.", l && l.keep > 0.6 ? "Last time you kept most of the time. Your plan was polished, but your teams weren't ready." : l && !l.warno ? "Without a warning order, your teams sat idle while you planned." : null)}</div>${quitHTML()}`;
+  wire({ keep: 5 });
+  const upd = () => { const k = num("keep"); $("split").textContent = `You: ${(rd.hours * k / 100).toFixed(1)} hours. Your teams: ${(rd.hours * (100 - k) / 100).toFixed(1)} hours${+$("warno").value ? ", plus a head start while you plan" : ""}.`; };
+  ["keep", "warno"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => { const a = [num("keep"), +$("warno").value]; store.cur.actions.push(a); tpStep(G, a); save(); if (G.over) return finish(); playTp(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== organization missions =====
+const BRIEF = {
+  mil2: "You lead a platoon raid on an enemy position. Your teams wear down the enemy's ability to react; if it isn't broken fast, it grows. You decide how teams are organized under squad leaders, and whether leaders wait for your orders or act on your intent. The enemy will jam your radios at some point; you won't know when.",
+  ics1: "You're the officer on the first engine at a wildland fire spreading toward homes. Size it up, ask for help early enough, organize arriving engines into divisions, and decide when you need a safety officer. Help takes 2 hours to arrive.",
+  ics2: "A large fire with 8 crews already working. Every turn is a 2-hour period. More crews take 3 periods to arrive. A more senior chief will arrive to take command, and police and EMS will arrive with their own commanders. Keep spans manageable, rotate tired crews, and stand up staff as the incident grows."
+};
+function spanClass(n) { return n >= 3 && n <= 7 ? "good" : n <= 9 || n < 3 ? "ok" : "poor"; }
+function playOrg() {
+  const g = G, S = g.S, l = g.hist[g.hist.length - 1], c = store.cur;
+  const lastA = c.actions[c.actions.length - 1] || { req: 0, groups: 0, mode: "central", rest: 0, staff: {}, choice: null };
+  const incoming = g.pending.reduce((x, p) => x + p.n, 0);
+  const staffOpts = S.staff;
+  const special = S.special.includes("transfer") && g.t === g.transferAt ? "transfer" : S.special.includes("unified") && g.t >= g.agencyAt ? "unified" : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">${S.track === "ics" ? "Incident command" : "Military"}</span><h2>${esc(S.name)}</h2><p>${esc(BRIEF[g.kind])}</p>${pace(g.t, S.turns, `${S.turnLabel[0].toUpperCase() + S.turnLabel.slice(1)} ${g.t + 1} of ${S.turns}`, `${S.problemWord.toLowerCase()}: ${fmt(g.T)}`)}</div>
+    <div class="card"><h2>Situation</h2>${tiles([
+      [S.problemWord, fmt(g.T) + (l ? ` <span class="sub">${l.T > l.before ? "▲ growing" : "▼ shrinking"}</span>` : "")],
+      [S.unitsWord[0].toUpperCase() + S.unitsWord.slice(1) + " on scene", g.crews.length + (incoming ? ` <span class="sub">+${incoming} en route</span>` : "")],
+      ["Longest time on the line", (l ? Math.round(l.maxFat) : 0) + " h"],
+      ["Injuries", g.injuries],
+      ["Urgent situations last turn", l ? `${l.handled} of ${l.events} handled` : "–"],
+      [S.track === "mil" ? "Radios" : "Command", S.track === "mil" ? (l && l.jammed ? '<span class="no">jammed last hour</span>' : "working") : (g.transfer === "brief" || g.transfer === "rush" ? "battalion chief" : "you")]])}
+      ${l ? orgChart(l) : ""}${l && l.ev.length ? `<ul class="log">${l.ev.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div>
+    <div class="card">
+      ${S.maxReq ? stepper("req", `Request more ${S.unitsWord} (arrive in ${S.arrive} ${S.turnLabel}${S.arrive > 1 ? "s" : ""})`, 0, S.maxReq, "Each costs money every turn it's assigned.") : ""}
+      ${stepper("grp", `${S.groupWord[0].toUpperCase() + S.groupWord.slice(1)}s (each needs a ${S.leaderWord} from your ${S.unitsWord})`, lastA.groups, Math.max(0, Math.floor(g.crews.length / 2)), "")}
+      <p class="sub" id="spanLine"></p>
+      ${stepper("rest", `${S.unitsWord[0].toUpperCase() + S.unitsWord.slice(1)} to rest this ${S.turnLabel}`, 0, Math.max(0, g.crews.length - 1), "The most tired go first. 2:1 work to rest.")}
+      ${choice("mode", "How leaders act", [["central", "Wait for my orders"], ["intent", "Act on my intent"]], lastA.mode)}
+      ${staffOpts.length ? `<div class="ctl"><span class="lbl">Staff (each takes one ${S.unitWord} off the line)</span><div class="chips" style="margin-top:6px">${staffOpts.map(k => `<button type="button" class="chip" id="st_${k}" aria-pressed="${!!(lastA.staff && lastA.staff[k])}">${{ safety: "Safety officer", logistics: "Logistics section", planning: "Planning section" }[k]}</button>`).join("")}</div></div>` : ""}
+      ${special === "transfer" ? choice("choice", "A battalion chief has arrived and can take command", [["brief", "Transfer with a full briefing"], ["rush", "Transfer now, skip the briefing"], ["keep", "Keep command myself"]], "brief") : special === "unified" ? choice("choice", "Police and EMS commanders are here", [["unified", "Form unified command"], ["single", "Keep single command; they coordinate with me"]], g.uc ? "unified" : "unified") : ""}
+      <div style="height:10px"></div><button class="big" id="go">Run the ${S.turnLabel}</button>
+      ${advHTML(orgCoach(), orgNudge())}</div>
+    <div class="card"><h2>${esc(S.problemWord)}</h2><div id="oc"></div></div>${quitHTML()}`;
+  wire();
+  staffOpts.forEach(k => { const b = $("st_" + k); b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); upd(); }; });
+  const act = () => ({ req: S.maxReq ? num("req") : 0, groups: num("grp"), rest: num("rest"), mode: $("mode").value, staff: Object.fromEntries(staffOpts.map(k => [k, $("st_" + k).getAttribute("aria-pressed") === "true"])), choice: special ? $("choice").value : (g.uc ? "unified" : null) });
+  const upd = () => { const a = act(), st = staffOpts.filter(k => a.staff[k]).length, avail = Math.max(0, g.crews.length - st), grp = Math.min(a.groups, Math.floor(avail / 2)), workers = Math.max(0, avail - grp - Math.min(a.rest, avail - grp)), per = grp ? Math.ceil(workers / grp) : 0, ic = (grp || workers) + st;
+    $("spanLine").innerHTML = grp ? `Each ${S.leaderWord} would supervise about <span class="span ${spanClass(per)}">${per}</span>; you'd supervise <span class="span ${spanClass(ic)}">${ic}</span>.` : `With no ${S.groupWord}s, you'd supervise all <span class="span ${spanClass(ic)}">${ic}</span> directly.`; };
+  document.querySelectorAll("#playBody input").forEach(i => i.addEventListener("input", upd)); upd();
+  $("go").onclick = () => { const a = act(); store.cur.actions.push(a); orgStep(G, a); save(); if (G.over) return finish(); playOrg(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  chart($("oc"), g.hist.length ? [{ name: S.problemWord, vals: g.hist.map(h => Math.round(h.T)), color: "var(--bad)" }, { name: "Work done", vals: g.hist.map(h => +(h.W * S.workK).toFixed(1)), color: "var(--s3)" }] : [], { xlabel: S.turnLabel.replace("2-hour ", "") });
+  wireQuit();
+}
+function orgChart(l) {
+  const S = G.S, staff = G.S.staff.filter(k => G.staff[k]);
+  return `<div class="org" aria-label="Your organization"><div class="box ic"><b>${S.track === "ics" ? "Incident Commander" : "Platoon leader"}</b>span <span class="span ${spanClass(l.icSpan)}">${l.icSpan}</span>${G.uc ? " · unified" : ""}</div>
+    ${staff.length ? `<div class="lvl">${staff.map(k => `<div class="box">${{ safety: "Safety", logistics: "Logistics", planning: "Planning" }[k]}</div>`).join("")}</div>` : ""}
+    <div class="stem"></div><div class="lvl">${l.groups ? Array.from({ length: l.groups }, (_, i) => `<div class="box ${l.grpSpan > 9 ? "bad" : l.grpSpan > 7 ? "warn" : ""}"><b>${S.groupWord[0].toUpperCase() + S.groupWord.slice(1)} ${String.fromCharCode(65 + i)}</b>${l.grpSpan} ${S.unitsWord}</div>`).join("") : `<div class="box ${l.icSpan > 9 ? "bad" : l.icSpan > 7 ? "warn" : ""}">${l.icSpan - G.S.staff.filter(k => G.staff[k]).length} ${S.unitsWord} report to you</div>`}</div></div>`;
+}
+function orgCoach() {
+  const a = orgExpert(G), S = G.S, parts = [];
+  if (a.req) parts.push(`request <b>${a.req}</b> more ${S.unitsWord}`);
+  parts.push(a.groups ? `organize <b>${a.groups}</b> ${S.groupWord}${a.groups > 1 ? "s" : ""}` : `keep ${S.unitsWord} reporting to you directly (small enough)`);
+  if (a.rest) parts.push(`rest <b>${a.rest}</b>`);
+  const st = S.staff.filter(k => a.staff[k]); if (st.length) parts.push("appoint " + st.map(k => ({ safety: "a safety officer", logistics: "logistics", planning: "planning" })[k]).join(", "));
+  parts.push(a.mode === "intent" ? "let leaders act on intent" : "keep direct control");
+  if (a.choice === "brief") parts.push("transfer command <b>with a briefing</b>"); if (a.choice === "unified") parts.push("form <b>unified command</b>");
+  return `The expert this ${S.turnLabel}: ${parts.join("; ")}. Why: ask for help before you need it (it takes ${S.arrive} ${S.turnLabel}s), keep everyone's span near five, and push decisions down to the people who can see the problem.`;
+}
+function orgNudge() {
+  const g = G, S = g.S, l = g.hist[g.hist.length - 1]; if (!l) return S.maxReq ? `Size-up: ${fmt(g.T)} ${S.problemWord.toLowerCase()} growing about ${Math.round(S.grow * 100)}% per ${S.turnLabel}. Help takes ${S.arrive} ${S.turnLabel}s. What will it be by then?` : null;
+  if (l.groups ? l.grpSpan > 7 : l.icSpan > 7) return `Span of control is ${l.groups ? l.grpSpan : l.icSpan}. Past seven, coordination falls apart and people start freelancing. Add a ${S.groupWord}.`;
+  if (l.jammed && l.mode === "central") return "Radios were jammed and your teams were waiting for orders. Teams that know your intent keep working when the radio goes quiet.";
+  if (l.events - l.handled >= 2) return `${l.events - l.handled} urgent situations went unhandled. You can't make every decision yourself; give leaders the authority to act.`;
+  if (S.maxReq && l.T > l.before && !g.pending.length && g.t >= 1) return `It's still growing and nothing is en route. Help takes ${S.arrive} ${S.turnLabel}s.`;
+  if (l.maxFat >= 16) return `Someone has been on the line ${Math.round(l.maxFat)} hours. Past 16, output drops and injuries rise.`;
+  return null;
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "tp") { you = tpPoints(g); ex = 1000; nv = tpPoints(runTp(c.seed, "naive")); }
+  else { you = orgPoints(g); ex = orgPoints(runOrg(c.m, c.seed, "expert")); nv = orgPoints(runOrg(c.m, c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, actions: c.actions.slice(), score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { tp: "keep 80%, no warning order", mil2: "wait for my orders", ics1: "run it all myself, ask late", ics2: "run it all myself, ask late" };
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = ${L.m === "tp" ? "best possible split" : "expert"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 160 ? "top:30px" : ""}">${L.m === "tp" ? "best" : "expert"} 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  if (L.m === "tp") return debriefTp(g);
+  const S = g.S, h = g.hist, maxSpan = Math.max(...h.map(x => x.groups ? x.grpSpan : x.icSpan)), overTurns = h.filter(x => (x.groups ? x.grpSpan : x.icSpan) > 7).length;
+  const missed = g.eventsMissed, total = g.eventsMissed + g.eventsHandled, firstReq = L.actions.findIndex(a => a.req > 0);
+  const gauges = [
+    { name: S.track === "ics" ? "Contained" : "Objective secured", v: g.contained ?? 99, good: Math.round(S.turns * 0.5), ok: S.turns, hi: false, show: g.contained ? `${S.turnLabel} ${g.contained}` : "not by the end", dir: `Ideally by ${S.turnLabel} ${Math.round(S.turns * 0.5)}.`, why: "Every turn it runs, it grows." },
+    { name: "Turns with a span over 7", v: overTurns, good: 0, ok: 2, hi: false, show: `${overTurns} (largest span ${maxSpan})`, dir: "Ideally 0.", why: "Spans past seven break coordination and invite freelancing." },
+    { name: "Urgent situations missed", v: total ? missed / total : 0, good: 0.15, ok: 0.3, hi: false, show: `${missed} of ${total}`, dir: "Ideally under 15%.", why: "Decisions that wait for one person don't get made in time." },
+    { name: "Injuries", v: g.injuries, good: 0, ok: 1, hi: false, show: g.injuries, dir: "Ideally 0.", why: "Fatigue and blown spans are what hurt people." }];
+  if (S.maxReq) gauges.push({ name: "First request for help", v: firstReq < 0 ? 99 : firstReq + 1, good: 1, ok: 2, hi: false, show: firstReq < 0 ? "never" : `${S.turnLabel} ${firstReq + 1}`, dir: "Ideally in the first turn.", why: "Help is always further away than the problem." });
+  $("dGauges").innerHTML = gaugesHTML(gauges);
+  $("dRevealH").textContent = S.track === "mil" ? `The radios were jammed in hours ${g.jam.map(x => x).join(", ")}` : "How the problem and your organization moved";
+  $("dReveal").innerHTML = `<div id="rv1"></div><div id="rv2"></div>`;
+  chart($("rv1"), [{ name: S.problemWord, vals: h.map(x => Math.round(x.T)), color: "var(--bad)" }], { xlabel: S.turnLabel.replace("2-hour ", "") });
+  chart($("rv2"), [{ name: "Your span", vals: h.map(x => x.icSpan), color: "var(--s1)" }, { name: "Leaders' span", vals: h.map(x => x.grpSpan), color: "var(--s4)" }, { name: "Limit (7)", vals: h.map(() => 7), color: "var(--mute)", dash: true, w: 1 }], { xlabel: S.turnLabel.replace("2-hour ", ""), h: 160 });
+  $("dLesson").innerHTML = ({
+    mil2: `<p>${h.some(x => x.jammed && x.mode === "central") ? "<b>When the radios went down, your teams were waiting for orders</b>, and they stopped. " : ""}The expert organizes teams under squad leaders and gives them intent: the purpose and the end state. When the jamming starts, they keep working toward it. Mission command accepts a little risk from initiative to buy a lot of resilience.</p><p><b>Carry this out:</b> before the plan breaks, make sure every leader can answer "what are we trying to achieve, and why?" without asking you.</p>`,
+    ics1: `<p>${firstReq < 0 || firstReq > 1 ? "<b>Help was requested late.</b> A fire growing 22% an hour is far bigger by the time help arrives. " : ""}The expert's size-up projects where the fire will be when help arrives and asks for that much right away. Once more than about six engines are working, it adds divisions so no one supervises more than five to seven. On a small incident the IC keeps the safety role; it hands it off when the organization grows.</p><p><b>Carry this out:</b> in the first minutes, your most important job is asking for enough, early. Organization comes next.</p>`,
+    ics2: `<p>${g.transfer === "keep" ? "<b>You kept command</b> when a more qualified chief arrived. " : g.transfer === "rush" ? "<b>The transfer skipped the briefing</b>, and the new IC spent periods rebuilding the picture. " : ""}${g.agencies && !g.uc ? "<b>Police and EMS worked to their own objectives</b> without unified command. " : ""}The expert keeps every span near five, transfers command with a full briefing, forms unified command when other agencies arrive, adds logistics and planning as the incident passes about a dozen crews, and rotates crews before they pass 16 hours. In this run most crews never got near 16 hours before containment, so rest mattered little; on a longer incident it would.</p><p><b>Carry this out:</b> the organization has to grow at least as fast as the problem. That's what ICS's modular structure is for.</p>`
+  })[L.m];
+}
+function debriefTp(g) {
+  const h = g.hist, avgKeep = mean(h.map(x => x.keep)), warnos = h.filter(x => x.warno).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Warning orders sent", v: warnos, good: 5, ok: 3, hi: true, show: warnos + " of 5", dir: "Ideally every time.", why: "It costs nothing and gives your teams a head start." },
+    { name: "Average time you kept", v: Math.abs(avgKeep - 0.35), good: 0.1, ok: 0.2, hi: false, show: pct(avgKeep), dir: "Aim near a third.", why: "Your teams need most of the time; their readiness limits success." },
+    { name: "Success chance vs best possible", v: mean(h.map(x => x.p / x.best.p)), good: 0.95, ok: 0.85, hi: true, show: pct(mean(h.map(x => x.p / x.best.p))), dir: "Ideally 95% or more.", why: "This is your score's basis." }]);
+  $("dRevealH").textContent = "Each order: your split vs the best";
+  $("dReveal").innerHTML = `<table><tr><th>Order</th><th>Hours</th><th>You kept</th><th>Best</th><th>Your chance</th><th>Best chance</th></tr>${h.map(x => `<tr><td>${x.t}</td><td>${x.rd.hours}</td><td>${pct(x.keep)}${x.warno ? " + W" : ""}</td><td>${pct(x.best.keep)} + W</td><td>${pct(x.p)}</td><td>${pct(x.best.p)}</td></tr>`).join("")}</table><p class="sub">W = warning order. The best split changes with time and complexity; the one-third rule comes within about 10% of the best in every case here.</p>`;
+  $("dLesson").innerHTML = `<p>Send the warning order at once and keep about a third of the time. In this model your teams need roughly five times as much preparation as you need for planning, because each echelon below you has its own planning, rehearsals and logistics to do. That assumption is built into the model, and it's the reasoning behind the doctrine's rule of thumb. When time is very short, keeping a little more can be right; keeping most of it rarely is.</p><p><b>Carry this out:</b> the moment you get a task, tell your team what's coming. A rough heads-up now is worth more than a perfect plan they get too late to use.</p>`;
+}
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cm.t", "1"); localStorage.removeItem("cm.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

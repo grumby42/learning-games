@@ -1,0 +1,794 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Creative Destruction</title>
+<!-- BUILD: ARCD-20261227-1701Z | SHIPPED: 2026-12-27T17:01:04Z -->
+<meta name="build-id" content="ARCD-20261227-1701Z">
+<meta name="shipped-utc" content="2026-12-27T17:01:04Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#2347a8;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#7f9cf0;--acc-ink:#0a0f1f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#7f9cf0;--acc-ink:#0a0f1f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Creative Destruction</h1><div class="meta" id="hdr">markets &amp; strategy</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Four missions about how markets evolve</h2>
+    <p class="sub" style="margin:0">Price wars on a learning curve, launching a product into a market that adopts by word of mouth, leading an incumbent when a cheaper technology arrives, and building a marketplace nobody wants to join first. Your score is your result divided by an expert benchmark playing the same seed: <b>1000 means you matched the expert</b>. The debrief shows what was really going on underneath.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Creative Destruction"</h2>
+    <p>Economist Joseph Schumpeter (1942) called capitalism's core process "creative destruction": new products, methods and firms keep replacing old ones, and the replacement is where growth comes from. It's evolution with firms instead of organisms. Variation comes from new ideas, selection from customers and capital, and the losers exit. Each mission here is one well-studied piece of that process.</p>
+  </div>
+  <div class="card">
+    <h2>Mission 1: The learning curve</h2>
+    <details open><summary>Wright's law</summary>
+      <p>In 1936 aeronautical engineer Theodore Wright noticed that every time an aircraft factory doubled its total output, the labor needed per plane fell by a steady percentage. The pattern holds for many technologies. Solar module prices fell about 20% with each doubling of total installed capacity, from about $106 per watt in 1976 to under $0.40 by 2019. It doesn't hold for everything; bicycles and fridges never got exponentially cheaper.</p></details>
+    <details><summary>Forward pricing</summary>
+      <p>In the 1960s the Boston Consulting Group turned this into strategy: if costs fall with volume, the firm with the most volume gets the lowest costs and can price everyone else out. That's why firms sometimes price below today's cost, betting on tomorrow's. It's how many electronics and memory-chip price wars played out, and it's a bet that fails if the cash runs out first, or if a rival is willing to bleed longer.</p></details>
+    <details><summary>Shakeouts</summary>
+      <p>New industries often start with many firms and end with a few. The firms that survive are usually the ones that got ahead on the cost curve early. In this game, a rival that runs out of cash leaves the market.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 2: The launch</h2>
+    <details open><summary>The Bass diffusion model</summary>
+      <p>Frank Bass (1969) modeled new-product adoption with two forces: <b>innovation</b> (p), people who buy because of outside influence like advertising, and <b>imitation</b> (q), people who buy because others already have. Across many products the average is about p = 0.03 and q = 0.38 per year, so word of mouth does most of the work. Sales trace a hump: slow, then fast, then a peak, then a decline as fewer people are left to buy. The peak arrives at about ln(q/p) ÷ (p + q) years.</p></details>
+    <details><summary>Building for the peak</summary>
+      <p>The classic launch mistake is to extrapolate growth and build for it. Growth looks strongest just before it slows. Several companies that scaled up for pandemic-era demand found themselves with excess inventory and capacity when demand fell back in 2022. The game's naive strategy assumes the recent growth rate will continue, and it pays for that with idle factories.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 3: The disruptor</h2>
+    <details open><summary>The innovator's dilemma</summary>
+      <p>Clayton Christensen built his theory from a complete database of the disk-drive industry. Again and again, well-run leaders lost to newcomers whose products started out worse: smaller drives that held less, which only customers no one else wanted would buy. Those products improved faster than mainstream customers' needs grew, and eventually they were good enough and cheaper. The leaders weren't careless. They listened to their best customers, who wanted better versions of what they already had.</p></details>
+    <details><summary>Kodak</summary>
+      <p>A Kodak engineer, Steven Sasson, built one of the first digital cameras in 1975. Kodak had the technology for decades, but film was enormously profitable and digital wasn't. Kodak filed for bankruptcy in 2012. Christensen's advice was to put the new business in a separate unit, so it isn't judged by the old business's margins. That's the "separate unit" option in this game.</p></details>
+    <details><summary>The theory's critics</summary>
+      <p>Disruption theory is influential and contested. Historian Jill Lepore (2014) argued its case studies were selectively chosen. A 2015 study by Andrew King and Baljir Baatartogtokh reviewed cases Christensen had cited and found that only a small minority fit all the theory's key conditions. Many incumbents survive new technologies, and many "disruptors" fail. Use it as one lens, not a law.</p></details>
+  </div>
+  <div class="card">
+    <h2>Mission 4: The tipping point</h2>
+    <details open><summary>Two-sided markets</summary>
+      <p>Some products connect two groups who each come for the other: shoppers and shops, players and game makers, cardholders and stores. Eisenmann, Parker and Van Alstyne (2006) describe a <b>subsidy side</b>, which is charged less than it otherwise would be because its numbers attract the other, and a <b>money side</b>, which pays for access. In this mission shoppers are the subsidy side and shops are the money side.</p></details>
+    <details><summary>Winner takes all, sometimes</summary>
+      <p>The same article says one platform tends to serve the whole market when using two at once is costly, when each new user makes it more valuable to the others, and when nobody strongly wants special features. Take one of those away and rivals can coexist.</p></details>
+    <details><summary>Why cities matter</summary>
+      <p>Zhu and Iansiti (2019) point out that networks have shapes. Ride-hailing is a set of separate city clusters, so a rival can attack one city at a time. Travelers and hosts on a home-rental site connect across the world, which is much harder to break into. This mission is the first kind: winning one city does nothing for the next, except pay for it.</p></details>
+    <details><summary>VHS and Betamax</summary>
+      <p>Sony's Betamax reached the market first, in the mid-1970s, and had sold more than 100,000 machines before JVC introduced VHS in September 1976. VHS caught up by 1978. By 1984 about 40 companies backed VHS and only about a dozen backed Beta. As people moved from taping shows to renting films, video stores stocked the format most customers owned, which sold more of those machines. In 1988 Sony began making VHS recorders itself. Being first wasn't enough.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Schumpeter, J. <i>Capitalism, Socialism and Democracy</i> (1942), chapter 7.</li>
+      <li>Wright, T. (1936) Factors affecting the cost of airplanes. <i>Journal of the Aeronautical Sciences</i>.</li>
+      <li>Bass, F. (1969) A new product growth model for consumer durables. <i>Management Science</i>.</li>
+      <li>Christensen, C. <i>The Innovator's Dilemma</i> (1997).</li>
+      <li>Eisenmann, T., Parker, G., Van Alstyne, M. (2006) Strategies for two-sided markets. <i>Harvard Business Review</i>.</li>
+      <li>Zhu, F., Iansiti, M. (2019) Why some platforms thrive and others don't. <i>Harvard Business Review</i>.</li>
+      <li>Cusumano, M., Mylonadis, Y., Rosenbloom, R. (1992) Strategic maneuvering and mass-market dynamics: the triumph of VHS over Beta. <i>Business History Review</i>.</li>
+      <li>Lepore, J. (2014) The disruption machine. <i>The New Yorker</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Learning curve: unit cost = 100 × (cumulative units ÷ 10)<sup>log₂0.8</sup>; market size rises as the average price falls (elasticity 1.6) and grows 15% a year; your share follows a logistic function of your price relative to the rival's; fixed costs 40 a year; a firm with negative cash exits. Launch: quarterly Bass model (innovation 0.004 + 0.002 per advertising unit, imitation 0.22 + 0.02 per referral unit); market size 1,600–2,400, with a research estimate that can be off by 20%; half of unmet demand is lost, half waits. Disruptor: three segments whose performance needs grow 3–5% a year; customers buy the cheapest good-enough product (known brands get about a 10% edge), otherwise the best they can afford; losers keep 25% of a segment through inertia. Tipping point: in each city the share of shoppers moves 55% of the way each quarter toward a logistic choice between you, the rival and neither, driven by the share of shops, perks and a small habit bonus once a city is won; shops respond the same way to shoppers and fees. All cities, costs and the rival are invented. Expert benchmarks are rules found by searching over strategies; you can beat them.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+
+// ===================== Mission 1: The learning curve =====================
+// Two firms sell the same new product. Unit cost falls 20% every time a firm's cumulative output doubles
+// (Wright's law). The market grows as the price falls. Price low to grow volume, but don't run out of cash.
+const LC = { years: 12, c0: 100, learn: 0.8, cum0: 10, cash0: 400, base: 60, elast: 1.6, sens: 5, rivalMargin: 0.3, fixed: 40 };
+function lcNew(seed) { const r = rng(seed * 11 + 1); const env = []; for (let t = 0; t < 20; t++) env.push(Math.exp(0.08 * gauss(r))); return { kind: "lc", seed, t: 0, you: { cum: LC.cum0, cash: LC.cash0, price: 130 }, rival: { cum: LC.cum0, cash: LC.cash0, price: 130 }, env, hist: [], over: false, profit: 0, bust: false }; }
+const lcCost = cum => LC.c0 * Math.pow(cum / LC.cum0, Math.log2(LC.learn));
+function lcStep(g, act) {
+  const yp = clamp(+act[0], 1, 400), yc = lcCost(g.you.cum), rc = lcCost(g.rival.cum);
+  const rp = Math.max(rc * (1 + LC.rivalMargin), 1);     // the rival prices at cost plus 30%
+  const rivalIn = !g.rivalOut;
+  const avgP = g.rivalOut ? yp : (yp + rp) / 2;
+  const market = LC.base * Math.pow(100 / avgP, LC.elast) * g.env[g.t] * (1 + 0.15 * g.t);   // cheaper → more buyers; slow organic growth
+  const sy = rivalIn ? 1 / (1 + Math.exp(-LC.sens * Math.log(rp / yp))) : 1;     // share follows relative price
+  const qy = market * sy, qr = market - qy;
+  const py = qy * (yp - yc) - LC.fixed, pr = rivalIn ? qr * (rp - rc) - LC.fixed : 0;
+  g.you.cash += py; g.rival.cash += pr; g.you.cum += qy; g.rival.cum += qr;
+  g.profit += py;
+  g.hist.push({ t: g.t + 1, yp, rp, yc, rc, market, sy, qy, qr, py, pr, cash: g.you.cash, rcash: g.rival.cash });
+  g.t++;
+  if (rivalIn && g.rival.cash < 0) { g.rivalOut = g.t; }
+  if (g.you.cash < 0) { g.bust = true; g.over = true; }
+  if (g.t >= LC.years) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+// end value: profit already banked + the next 5 years of the position you hold at today's costs and prices
+function lcPoints(g) { if (g.bust) return Math.round(Math.max(0, g.profit * 0.1)); const l = g.hist[g.hist.length - 1]; const future = 8 * Math.max(0, l.qy * (l.yp - lcCost(g.you.cum)) - LC.fixed) * 1.3; return Math.round(Math.max(0, g.you.cash - LC.cash0 + future) / 10); }
+const LC_BOTS = {
+  naive: g => [Math.round(lcCost(g.you.cum) * 1.3)],                                   // cost-plus, like the rival
+  expert: g => [Math.round(Math.max(lcCost(g.you.cum), lcCost(g.rival.cum) * 1.3 * 0.7))]  // undercut the rival by 30%, never below your own cost
+};
+
+// ===================== Mission 2: The launch =====================
+// A new product spreads by the Bass model: innovators respond to advertising (p), imitators to people who already own it (q).
+// Factories take two quarters to build. Too little capacity: lost sales. Too much: idle plants after the peak.
+const LA = { q: 24, M: 2000, price: 1.0, unit: 0.4, capCost: 1.3, capHold: 0.15, lead: 2, p0: 0.004, q0: 0.22, mk: 1 };
+function laNew(seed) { const r = rng(seed * 5 + 9); const M = Math.round(LA.M * (0.8 + 0.4 * r())); const est = Math.round(M * (0.8 + 0.4 * r()) / 50) * 50; return { kind: "la", seed, t: 0, M, est, adopted: 0, cap: 20, pipe: [0, 0], hist: [], over: false, profit: 0, lostSales: 0 }; }
+// action: [advertising 0-10, referral 0-10, capacity to add]
+function laStep(g, act) {
+  const ad = clamp(act[0] | 0, 0, 10), ref = clamp(act[1] | 0, 0, 10), add = clamp(act[2] | 0, 0, 200);
+  const p = LA.p0 + 0.002 * ad, q = LA.q0 + 0.02 * ref;     // quarterly coefficients
+  const F = g.adopted / g.M;
+  const want = Math.max(0, (p + q * F) * (g.M - g.adopted));   // demand this quarter
+  g.cap += g.pipe.shift(); g.pipe.push(add);
+  const sold = Math.min(want, g.cap), lost = want - sold;
+  g.adopted += sold + lost * 0.5;                             // half the frustrated buyers buy elsewhere (gone); half wait
+  g.adopted = Math.min(g.adopted, g.M);
+  const pr = sold * (LA.price - LA.unit) - add * LA.capCost - g.cap * LA.capHold - (ad + ref) * LA.mk;
+  g.profit += pr; g.lostSales += lost * 0.5;
+  g.hist.push({ t: g.t + 1, inn: p * (g.M - g.adopted + sold + lost * 0.5), want, sold, lost, cap: g.cap, add, ad, ref, profit: pr, adopted: g.adopted, F: g.adopted / g.M, util: g.cap ? sold / g.cap : 0 });
+  g.t++; if (g.t >= LA.q) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function laPoints(g) { return Math.round(Math.max(0, g.profit)); }
+const LA_BOTS = {
+  naive: g => { const h = g.hist, l = h[h.length - 1], p = h[h.length - 2]; const gr = l && p && p.want > 0 ? Math.min(2, l.want / p.want) : 1.3; const fc = l ? l.want * gr * gr : 25; return [5, 0, Math.max(0, Math.round(fc - g.cap - g.pipe.reduce((a, b) => a + b, 0)))]; },  // assume recent growth keeps compounding
+  expert: g => { const F = g.adopted / g.M, p = LA.p0 + 0.002 * 4, q = LA.q0; const need = (p + q * Math.min(1, F + 0.1)) * (g.M - g.adopted) * 0.7; return [g.t < 8 ? 4 : 0, 0, Math.max(0, Math.round(need - g.cap - g.pipe.reduce((a, b) => a + b, 0)))]; }  // modest ads early; build for ~70% of projected demand
+};
+
+// ===================== Mission 3: The disruptor =====================
+// You lead an incumbent with the best product. A new technology starts far worse but improves much faster.
+// Customers buy the cheapest product that's good enough for them; if nothing is, they buy the best.
+const DS = { years: 15, segs: [{ name: "Premium", need: 100, size: 20, pay: 3.0 }, { name: "Mainstream", need: 70, size: 50, pay: 2.0 }, { name: "Value", need: 40, size: 40, pay: 1.2 }], needGrowth: 0.04 };
+function dsNew(seed) {
+  const r = rng(seed * 3 + 17);
+  return { kind: "ds", seed, r, t: 0, A: 110, B: 25, entrantB: 22 + 6 * r(), eg: 1.25 + 0.13 * r(), ng: 0.03 + 0.02 * r(), bOwn: false, bUnit: null, hist: [], over: false, profit: 0, cash: 0 };
+}
+// action: [rnd share to new tech 0-100, launch mode 0=none 1=inside 2=separate unit]
+function dsStep(g, act) {
+  const toB = clamp(+act[0], 0, 100) / 100, mode = clamp(act[1] | 0, 0, 2);
+  if (mode && !g.bUnit) g.bUnit = mode === 1 ? "inside" : "separate";
+  const budget = 30;
+  g.A *= 1 + 0.06 * (1 - toB) + 0.01;                          // sustaining improvements
+  g.B *= 1 + 0.06 + 0.42 * toB;                                // your own new-tech lab
+  g.entrantB *= g.eg;                                          // the entrant keeps improving regardless
+  const growth = Math.pow(1 + g.ng, g.t);
+  // products on offer: [owner, perf, price, unitCost]
+  const offers = [["you", g.A, null, 1.0]];
+  if (g.bUnit) offers.push(["youB", g.B, g.bUnit === "inside" ? 1.9 : 0.9, 0.45]);   // inside, the new product inherits premium pricing
+  offers.push(["entrant", g.entrantB, 0.85, 0.45]);
+  let rev = { you: 0, youB: 0, entrant: 0 }, units = { you: 0, youB: 0, entrant: 0 }, segRes = [];
+  for (const s of DS.segs) {
+    const need = s.need * growth;
+    const priced = offers.map(([o, perf, price, c]) => [o, perf, price == null ? s.pay * 0.95 : price, c]);
+    const good = priced.filter(o => o[1] >= need && o[2] <= s.pay);
+    let pick;
+    const eff = o => o[2] * (o[0] === "entrant" ? 1 : 0.9);       // buyers give a known brand about a 10% edge
+    if (good.length) pick = good.sort((a, b) => eff(a) - eff(b))[0];
+    else pick = priced.filter(o => o[2] <= s.pay).sort((a, b) => b[1] - a[1])[0] || priced[0];
+    // a little inertia: incumbents keep 25% of a segment they lose
+    const keep = pick[0] === "you" ? 1 : 0.25;
+    units[pick[0]] += s.size * (1 - (pick[0] === "you" ? 0 : keep)); units.you += pick[0] === "you" ? 0 : s.size * keep;
+    rev[pick[0]] += s.size * (1 - (pick[0] === "you" ? 0 : keep)) * pick[2]; rev.you += pick[0] === "you" ? 0 : s.size * keep * s.pay * 0.95;
+    segRes.push(pick[0]);
+  }
+  const pYou = rev.you - units.you * 1.0, pB = rev.youB - units.youB * 0.45;
+  const pr = pYou + pB - budget * 0.5;
+  g.profit += pr;
+  g.hist.push({ t: g.t + 1, A: g.A, B: g.B, E: g.entrantB, segs: segRes, unitsYou: units.you, unitsB: units.youB, unitsE: units.entrant, profit: pr, toB, bUnit: g.bUnit, needs: DS.segs.map(s => s.need * growth) });
+  g.t++; if (g.t >= DS.years) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function dsPoints(g) { const l = g.hist[g.hist.length - 1]; const share = (l.unitsYou + l.unitsB) / (l.unitsYou + l.unitsB + l.unitsE); return Math.round(Math.max(0, g.profit + 5 * l.profit) * (0.5 + 0.5 * share)); }
+const DS_BOTS = {
+  naive: g => [0, 0],                                                          // listen to your best customers: improve the old product
+  expert: g => [g.t < 2 ? 15 : 45, g.t >= 3 ? 2 : 0]                           // fund the new tech early; launch it in a separate unit
+};
+
+// ===================== Mission 4: The tipping point =====================
+// A marketplace app is only worth using where the other side already is. Shoppers come for shops, shops come for shoppers,
+// and that has to happen city by city. A rival opens everywhere at once.
+const PF = { q: 14, cities: 8, cash0: 220, pull: 0.45, speed: 0.55, habit: 0.7, run: 3, perk: 0.035, gross: 1.6, openCost: 6 };
+function pfNew(seed) {
+  const r = rng(seed * 7 + 23), size = Array.from({ length: PF.cities }, () => Math.round(30 + 70 * r())).sort((a, b) => a - b);
+  const c = size.map(z => ({ z, b: 0, s: 0, rb: 0, rs: 0, open: 0, ropen: 0 }));
+  const order = c.map((_, i) => i).sort(() => r() - 0.5), first = 4 + Math.floor(r() * 3);
+  order.forEach((i, k) => c[i].ropen = first + Math.round(k * 1.3));   // when the rival arrives in each city
+  const noise = Array.from({ length: PF.q }, () => c.map(() => 0.05 * gauss(r)));
+  return { kind: "pf", seed, t: 0, c, rperk: 5.5 + 2 * r(), noise, cash: PF.cash0, profit: 0, hist: [], over: false, bust: false };
+}
+const pfWon = c => c.b >= 0.5 || (!!c.won && c.b >= 0.35);   // a city is won at half its shoppers, and lost again below 35%
+const pfShare = (me, other, none) => { const a = Math.exp(me), b = Math.exp(other), n = Math.exp(none); return [a / (a + b + n), b / (a + b + n)]; };
+// action: [new cities to open, total shopper-perk budget, shop fee %]
+function pfStep(g, act) {
+  const add = clamp(act[0] | 0, 0, PF.cities), budget = clamp(act[1] | 0, 0, 100), fee = clamp(+act[2] || 0, 0, 30) / 100, q = g.t + 1;
+  let opened = 0; for (const c of g.c) if (!c.open && opened < add) { c.open = q; opened++; }   // opens the smallest first: cheapest to fill
+  const need = g.c.reduce((a, c) => a + (c.open && !pfWon(c) ? c.z : 0), 0), perk = need ? Math.min(12, budget / (need * PF.perk)) : 0;   // the budget is spread over every city still filling up
+  let rev = 0, perks = 0, run = 0;
+  g.c.forEach((c, i) => {
+    if (c.b >= 0.5) c.won = 1; else if (c.b < 0.35) c.won = 0;
+    const on = !!c.open, ron = q >= c.ropen, mine = on && !c.won ? perk : 0, f = c.won ? fee : 0, hab = c.won ? PF.habit : 0;               // perks stop in a city once half its shoppers use you, and fees start
+    const theirs = ron && c.rb < 0.5 ? g.rperk : 0, n = g.noise[g.t][i];
+    const [tb, trb] = pfShare(on ? 5.5 * c.s + PF.pull * mine + hab + n : -9, ron ? 5.5 * c.rs + PF.pull * theirs : -9, 3.2);
+    const [ts, trs] = pfShare(on ? 5.5 * c.b - 7 * f + 0.6 : -9, ron ? 5.5 * c.rb - 7 * 0.12 + 0.6 : -9, 1.8);
+    c.b += PF.speed * (tb - c.b); c.rb += PF.speed * (trb - c.rb); c.s += PF.speed * (ts - c.s); c.rs += PF.speed * (trs - c.rs);
+    if (on) { rev += c.z * c.b * c.s * f * 4 * PF.gross; perks += mine * c.z * PF.perk; run += PF.run; }
+  });
+  const pr = rev - perks - run - opened * PF.openCost;
+  g.cash += pr; g.profit += pr;
+  g.hist.push({ t: q, open: g.c.filter(c => c.open).length, tipped: g.c.filter(pfWon).length, lost: g.c.filter(c => c.rb >= 0.5).length, add: opened, budget, perk, fee: Math.round(fee * 100), rev, perks, run, profit: pr, cash: g.cash,
+    users: g.c.reduce((a, c) => a + c.z * c.b, 0), rusers: g.c.reduce((a, c) => a + c.z * c.rb, 0), snap: g.c.map(c => [c.open, c.b, c.s, c.rb, pfWon(c)]) });
+  g.t++; if (g.cash < 0) { g.bust = true; g.over = true; } if (g.t >= PF.q) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+// end value: cash made, plus six more quarters at the last quarter's profit
+function pfPoints(g) { if (g.bust) return 0; const l = g.hist[g.hist.length - 1]; return Math.round(Math.max(0, g.profit + 6 * Math.max(0, l.profit))); }
+function pfRule(g, p) {   // fight for a few cities at a time, and only start what the cash can finish
+  const hot = g.c.filter(c => c.open && !pfWon(c)), shut = g.c.filter(c => !c.open), l = g.hist[g.hist.length - 1], room = Math.max(0, g.cash) * p.dare + (l ? l.rev : 0);
+  let z = hot.reduce((a, c) => a + c.z, 0), add = 0;
+  while (add < shut.length && hot.length + add < p.focus && (z + shut[add].z) * PF.perk * p.perk <= room) z += shut[add++].z;
+  return [add, Math.min(100, Math.round(p.perk * z * PF.perk)), p.fee];
+}
+const PF_BOTS = { naive: g => [g.t === 0 ? PF.cities : 0, 30, 15], expert: g => pfRule(g, PF_EXPERT) };
+const PF_EXPERT = { focus: 3, dare: 0.4, perk: 12, fee: 20 };
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = {
+  lc: { make: lcNew, step: lcStep, points: lcPoints, bots: LC_BOTS },
+  la: { make: laNew, step: laStep, points: laPoints, bots: LA_BOTS },
+  ds: { make: dsNew, step: dsStep, points: dsPoints, bots: DS_BOTS },
+  pf: { make: pfNew, step: pfStep, points: pfPoints, bots: PF_BOTS }
+};
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1701Z", STAMP = "2026-12-27T17:01:04Z", KEY = "destruction.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  lc: { icon: "📉", name: "The learning curve", tag: "Win a price war with your own cost curve.", unit: "year",
+    brief: "You and one rival both make a new gadget. Every time your total output doubles, your cost per unit falls 20%. The rival always prices at its cost plus 30%. Each year you set your price. Cheaper means more sales, which means lower costs, but if your cash goes below zero you're out. Goal: the most valuable business after 12 years." },
+  la: { icon: "🚀", name: "The launch", tag: "Ride the adoption curve without a factory glut.", unit: "quarter",
+    brief: "You're launching a new product over 6 years. Some buyers come from advertising; most come because people they know already have one. Factories take two quarters to come online and cost money every quarter whether busy or idle. You don't know the exact market size; research gives you an estimate. Goal: the most profit." },
+  ds: { icon: "🏭", name: "The disruptor", tag: "Lead an incumbent through a new technology.", unit: "year",
+    brief: "Your company makes the best product in the market. A new technology has appeared: much worse today, much cheaper, and improving fast. Customers buy the cheapest product that's good enough for them. Each year you split research between your old technology and the new one, and decide whether and how to launch a new-technology product. Goal: profit now and a strong position after 15 years." },
+  pf: { icon: "🧲", name: "The tipping point", tag: "Build a marketplace nobody wants to join first.", unit: "quarter",
+    brief: "Your app connects shoppers with local shops in eight cities. Shoppers only come if the shops are there, and shops only come if the shoppers are. Each quarter you choose how many cities to open, how much to spend on perks for shoppers, and what fee to charge shops. Perks are split across every city you haven't won yet. A city is won when half its shoppers use you; then perks stop there and fees start. A rival with its own perks is coming. If your cash goes below zero, you're out. Goal: the most valuable business after 14 quarters." }
+};
+const PF_CITY = ["Alderwick", "Brackmoor", "Corvane", "Dunmere", "Eastholt", "Farrowby", "Greywater", "Highmarsh"]; // invented
+const ORDER = ["lc", "la", "ds", "pf"];
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "markets & strategy"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + ((G ? G.t : 0) + 0) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+const COACH = {
+  lc: g => { const p = LC_BOTS.expert(g)[0]; return `The expert rule would price at <b>${p}</b>: 30% under the rival's price, but never below your own cost. Why: a big price gap wins most of the market, the extra volume drives your cost down faster than the rival's, and staying above cost protects your cash.`; },
+  la: g => { const a = LA_BOTS.expert(g); return `The expert rule this quarter: advertising <b>${a[0]}</b>, referrals <b>${a[1]}</b>, add capacity <b>${a[2]}</b>. Why: early ads seed the first buyers, then word of mouth does the work for free. Capacity is built for about 70% of projected demand, because idle factories cost more than a few delayed sales.`; },
+  ds: g => { const a = DS_BOTS.expert(g); return `The expert rule: put <b>${a[0]}%</b> of research into the new technology${a[1] === 2 ? " and run it as a <b>separate unit</b>" : g.t < 3 ? ", and launch in a separate unit from year 4" : ""}. Why: the new technology starts too weak for your customers, but it improves faster than their needs grow. A separate unit can price it cheaply without the old business's margins getting in the way.`; },
+  pf: g => { const a = PF_BOTS.expert(g), hot = g.c.filter(c => c.open && !pfWon(c)).length; return `The expert rule: open <b>${a[0]}</b> new ${a[0] === 1 ? "city" : "cities"}, spend <b>${a[1]}</b> on perks, charge shops <b>${a[2]}%</b>. Why: ${a[1] === 0 && a[0] === 0 ? "every open city is won, so there is nothing left to buy." : a[0] === 0 && hot ? "it finishes the cities it has started before opening more, because the cash has to last until they pay." : "it fights for no more than three cities at a time, and only as many as the cash can finish, with strong perks in each. The same money spread over eight would win none."}`; }
+};
+const NUDGE = {
+  lc: g => { const l = g.hist[g.hist.length - 1]; if (!l) return null;
+    if (l.yp < l.yc) return `You sold below your own cost last year (price ${Math.round(l.yp)}, cost ${Math.round(l.yc)}). That only works if the volume drives cost down before the cash runs out. Cash: ${Math.round(g.you.cash)}.`;
+    if (g.you.cash < 150) return `Cash is down to ${Math.round(g.you.cash)}. Below zero, the company is finished.`;
+    if (l.sy < 0.45) return `The rival is outselling you (${Math.round(l.sy * 100)}% share for you). Its costs are falling faster than yours.`;
+    return null; },
+  la: g => { const h = g.hist, l = h[h.length - 1], p = h[h.length - 2], q = h[h.length - 3]; if (!l) return null;
+    if (l.cap && l.sold / l.cap < 0.6) return `Your factories ran at ${Math.round(l.sold / l.cap * 100)}% last quarter. Idle capacity still costs money every quarter.`;
+    if (l.lost / Math.max(1, l.want) > 0.15) return `You couldn't supply ${Math.round(l.lost / l.want * 100)}% of demand. Half of those buyers are gone for good.`;
+    if (p && q && l.want > p.want && (l.want - p.want) < (p.want - q.want) * 0.8) return `Demand is still rising, but more slowly each quarter. In this kind of curve, that usually means the peak is near. Building for continued growth now leads to a glut.`;
+    return null; },
+  ds: g => { const l = g.hist[g.hist.length - 1]; if (!l) return null;
+    const lost = DS.segs.map((s, i) => l.segs[i] === "entrant" ? s.name : null).filter(Boolean);
+    if (lost.length && !g.bUnit) return `The entrant has taken the ${lost.join(" and ")} segment${lost.length > 1 ? "s" : ""}. It started at the bottom; it rarely stays there.`;
+    if (l.E > l.needs[1] * 0.8 && l.toB < 0.2) return `The new technology is close to good enough for mainstream customers, and you're putting ${Math.round(l.toB * 100)}% of research into it.`;
+    return null; },
+  pf: g => { const l = g.hist[g.hist.length - 1], hot = g.c.filter(c => c.open && !pfWon(c)); if (!l) return null;
+    if (g.cash < 80 && l.profit < 0) return `Cash is ${Math.round(g.cash)} and you lost ${Math.round(-l.profit)} last quarter. Below zero, the company is finished.`;
+    if (hot.length && l.perk < 5) return `Your perks worked out thin last quarter, spread over ${hot.length} unfinished ${hot.length === 1 ? "city" : "cities"}. If a city isn't climbing toward half, the money there is mostly wasted.`;
+    if (l.fee > 25) return `At a ${l.fee}% fee, shops leave, and shoppers follow them out.`;
+    if (l.fee === 0 && l.tipped) return `You've won ${l.tipped} ${l.tipped === 1 ? "city" : "cities"} and you're charging shops nothing. That's the side that pays.`;
+    if (!hot.length && l.open < PF.cities && g.cash > 150) return `Every city you've opened is won and you have ${Math.round(g.cash)} in cash. The rival is filling the ones you haven't opened.`;
+    return null; }
+};
+const PLAY = {
+  lc: () => {
+    const g = G, l = g.hist[g.hist.length - 1], yc = lcCost(g.you.cum), rc = lcCost(g.rival.cum), rp = Math.round(rc * 1.3);
+    $("pPace").innerHTML = pace(g.t, LC.years, `Year ${g.t + 1} of ${LC.years}`, `cash ${Math.round(g.you.cash)}`);
+    $("pState").innerHTML = `<h2>Year ${g.t + 1}</h2>` + tiles([
+      ["Your cost per unit", Math.round(yc)], ["Rival's price this year", g.rivalOut ? '<span class="ok">out of business</span>' : rp],
+      ["Your market share last year", l ? Math.round(l.sy * 100) + "%" : "–"], ["Cash", Math.round(g.you.cash) < 150 ? `<span class="no">${Math.round(g.you.cash)}</span>` : Math.round(g.you.cash)],
+      ["Units made so far", fmt(g.you.cum)], ["Your cost after the next doubling", Math.round(yc * LC.learn)]]) +
+      (g.rivalOut ? note(`The rival ran out of cash in year ${g.rivalOut} and left the market.`) : "");
+    const lastP = l ? Math.round(l.yp) : 130;
+    $("pCtl").innerHTML = stepper("pr", "Your price per unit", lastP, 400, `Fixed costs are ${LC.fixed} a year whether you sell or not.`, [["Match rival (" + rp + ")", rp], ["Rival −15%", Math.round(rp * 0.85)], ["Rival −30%", Math.round(rp * 0.7)], ["Your cost (" + Math.round(yc) + ")", Math.round(yc)], ["Cost + 30%", Math.round(yc * 1.3)]], 1);
+    wire({ pr: 2 });
+    $("pGo").textContent = "Run the year";
+    $("pGo").onclick = () => act([num("pr")]);
+    $("pNote").innerHTML = l ? note(`Year ${l.t}: you sold ${fmt(l.qy)} at ${Math.round(l.yp)} (cost ${Math.round(l.yc)}), profit ${fmt(l.py)}.`, l.py < 0 ? "bad" : "") : "";
+    $("pChartH").textContent = "Prices and your cost";
+    chart($("pChart"), g.hist.length ? [{ name: "Your cost", vals: g.hist.map(h => Math.round(h.yc)), color: "var(--s3)" }, { name: "Your price", vals: g.hist.map(h => Math.round(h.yp)), color: "var(--s1)" }, { name: "Rival price", vals: g.hist.map(h => Math.round(h.rp)), color: "var(--s2)" }] : [], { xlabel: "year" });
+  },
+  la: () => {
+    const g = G, l = g.hist[g.hist.length - 1], pipe = g.pipe.reduce((a, b) => a + b, 0);
+    $("pPace").innerHTML = pace(g.t, LA.q, `Quarter ${g.t + 1} of ${LA.q}`, `profit ${fmt(g.profit)}`);
+    $("pState").innerHTML = `<h2>Quarter ${g.t + 1}</h2>` + tiles([
+      ["Demand last quarter", l ? fmt(l.want) : "–"], ["Sold last quarter", l ? fmt(l.sold) : "–"],
+      ["Factory capacity now", fmt(g.cap)], ["Capacity being built", fmt(pipe)],
+      ["Customers so far", fmt(g.adopted)], ["Research estimate of total market", "about " + fmt(g.est)]]) +
+      `<p class="sub">Each unit sells for $1.00 and costs $0.40 to make. New capacity costs $1.30 per unit of quarterly output, plus $0.15 per unit every quarter to keep running, busy or not.</p>`;
+    const lastA = store.cur.actions[store.cur.actions.length - 1] || [4, 0, 0];
+    $("pCtl").innerHTML = stepper("ad", "Advertising (reaches people who try new things)", lastA[0], 10, "Costs 1 per unit per quarter.") +
+      stepper("rf", "Referral rewards (boosts word of mouth)", lastA[1], 10, "Costs 1 per unit per quarter.") +
+      stepper("cp", "Capacity to add (arrives in 2 quarters)", 0, 200, "", [["0", 0], ["+10", 10], ["+25", 25], ["+50", 50]]);
+    wire({ cp: 5 });
+    $("pGo").textContent = "Run the quarter";
+    $("pGo").onclick = () => act([num("ad"), num("rf"), num("cp")]);
+    $("pNote").innerHTML = l && l.lost > 0.5 ? note(`You were short ${fmt(l.lost)} units last quarter.`, "warn") : "";
+    $("pChartH").textContent = "Demand vs capacity";
+    chart($("pChart"), g.hist.length ? [{ name: "Demand", vals: g.hist.map(h => Math.round(h.want)), color: "var(--s1)" }, { name: "Capacity", vals: g.hist.map(h => h.cap), color: "var(--s2)" }] : [], { xlabel: "quarter" });
+  },
+  ds: () => {
+    const g = G, l = g.hist[g.hist.length - 1], gr = Math.pow(1 + g.ng, g.t);
+    $("pPace").innerHTML = pace(g.t, DS.years, `Year ${g.t + 1} of ${DS.years}`, `profit ${fmt(g.profit)}`);
+    const segRows = DS.segs.map((s, i) => `<tr><td>${s.name}</td><td>${Math.round(s.need * gr)}</td><td>${l ? { you: "you (old tech)", youB: "you (new tech)", entrant: '<span class="no">entrant</span>' }[l.segs[i]] : "you (old tech)"}</td></tr>`).join("");
+    $("pState").innerHTML = `<h2>Year ${g.t + 1}</h2>` + tiles([
+      ["Your product's performance", Math.round(g.A)], ["Your new-tech lab", Math.round(g.B)],
+      ["Entrant's new-tech product", Math.round(g.entrantB)], ["Profit last year", l ? fmt(l.profit) : "–"]]) +
+      `<table style="margin-top:10px"><tr><th>Segment</th><th>Performance needed</th><th>Bought from last year</th></tr>${segRows}</table>
+       <p class="sub">The entrant prices at 0.85. Your old product prices near what each segment will pay. ${g.bUnit ? `Your new-tech product is run ${g.bUnit === "inside" ? "inside the main business, at premium prices (1.90)" : "as a separate unit, at 0.90"}.` : "You haven't launched a new-tech product."}</p>`;
+    const lastA = store.cur.actions[store.cur.actions.length - 1] || [0, 0];
+    $("pCtl").innerHTML = stepper("rb", "Research going to the new technology (%)", lastA[0], 100, "The rest improves your current product.", [["0%", 0], ["15%", 15], ["45%", 45], ["75%", 75]]) +
+      (g.bUnit ? `<p class="sub">New-tech product launched (${g.bUnit === "inside" ? "inside the main business" : "separate unit"}). This can't be undone.</p><input type="hidden" id="lm" value="0">`
+        : choice("lm", "New-tech product", [[0, "Not yet"], [1, "Launch inside the main business"], [2, "Launch as a separate unit"]], 0, "Inside, it shares the main business's pricing and margin targets. A separate unit sets its own."));
+    wire({ rb: 5 });
+    $("pGo").textContent = "Run the year";
+    $("pGo").onclick = () => act([num("rb"), +$("lm").value]);
+    $("pNote").innerHTML = "";
+    $("pChartH").textContent = "Performance vs what customers need";
+    chart($("pChart"), g.hist.length ? [{ name: "Your product", vals: g.hist.map(h => Math.round(h.A)), color: "var(--s1)" }, { name: "Entrant", vals: g.hist.map(h => Math.round(h.E)), color: "var(--s2)" }, { name: "Your new tech", vals: g.hist.map(h => Math.round(h.B)), color: "var(--s3)" }, { name: "Mainstream need", vals: g.hist.map(h => Math.round(h.needs[1])), color: "var(--mute)", dash: true, w: 1 }] : [], { xlabel: "year" });
+  },
+  pf: () => {
+    const g = G, l = g.hist[g.hist.length - 1], hot = g.c.filter(c => c.open && !pfWon(c)), shut = g.c.filter(c => !c.open);
+    $("pPace").innerHTML = pace(g.t, PF.q, `Quarter ${g.t + 1} of ${PF.q}`, `cash ${fmt(g.cash)}`);
+    $("pState").innerHTML = `<h2>Quarter ${g.t + 1}</h2>` + tiles([["Cash", g.cash < 80 ? `<span class="no">${fmt(g.cash)}</span>` : fmt(g.cash)], ["Profit last quarter", l ? fmt(l.profit) : "–"], ["Cities won", g.c.filter(pfWon).length + " of " + PF.cities], ["Open, not won yet", hot.length]]) + pfTable(g) +
+      `<p class="sub">Opening a city costs ${PF.openCost}, and running it costs ${PF.run} a quarter. New cities open smallest first, because small ones are cheaper to fill.</p>`;
+    const a = store.cur.actions[store.cur.actions.length - 1] || [0, 30, 15];
+    $("pCtl").innerHTML = (shut.length ? stepper("oc", "New cities to open", 0, shut.length, "", [["0", 0], ["1", 1], ["3", Math.min(3, shut.length)], ["All " + shut.length, shut.length]]) : '<p class="sub">You\'re in every city.</p><input type="hidden" id="oc" min="0" max="0" value="0">') +
+      stepper("pk", "Shopper perks, total for the quarter", Math.min(100, a[1]), 100, "Split over your unwon cities by size. You're only charged for perks that are used.", [["0", 0], ["25", 25], ["50", 50], ["100", 100]]) +
+      `<p class="sub" id="pfEach" aria-live="polite"></p>` +
+      stepper("fe", "Fee charged to shops (%)", a[2], 30, "Only charged in cities you've won. The rival takes 12%.", [["5%", 5], ["10%", 10], ["15%", 15], ["20%", 20]]);
+    wire({ pk: 5 });
+    const each = () => { const k = num("oc"), z = hot.concat(shut.slice(0, k)).reduce((x, c) => x + c.z, 0), p = z ? Math.min(12, num("pk") / (z * PF.perk)) : 0;
+      $("pfEach").innerHTML = z ? `Perk strength in each unwon city: <b>${p.toFixed(1)}</b> out of 12.` : "No unwon cities, so perks won't be spent."; };
+    ["oc", "pk"].forEach(i => $(i).addEventListener("input", each)); each();
+    $("pGo").textContent = "Run the quarter";
+    $("pGo").onclick = () => act([num("oc"), num("pk"), num("fe")]);
+    $("pNote").innerHTML = l ? note(`Quarter ${l.t}: shop fees brought in ${fmt(l.rev)}. Perks cost ${fmt(l.perks)}, running cities ${fmt(l.run)}${l.add ? `, and opening ${l.add} more ${fmt(l.add * PF.openCost)}` : ""}.`, l.profit < 0 ? "warn" : "") : "";
+    $("pChartH").textContent = "Shoppers using each app";
+    chart($("pChart"), g.hist.length ? [{ name: "You", vals: g.hist.map(h => Math.round(h.users)), color: "var(--s1)" }, { name: "Rival", vals: g.hist.map(h => Math.round(h.rusers)), color: "var(--s2)" }] : [], { xlabel: "quarter" });
+  }
+};
+function pfTable(g) { return `<table style="margin-top:10px"><tr><th>City (size)</th><th>Shoppers</th><th>Shops</th><th>Rival's shoppers</th></tr>${g.c.map((c, i) => `<tr><td>${PF_CITY[i]} (${c.z})</td><td>${c.open ? (pfWon(c) ? `<span class="ok">${pct(c.b)} won</span>` : pct(c.b)) : '<span class="mute">not open</span>'}</td><td>${c.open ? pct(c.s) : "–"}</td><td>${g.t >= c.ropen ? (c.rb >= 0.5 ? `<span class="no">${pct(c.rb)}</span>` : pct(c.rb)) : "–"}</td></tr>`).join("")}</table>`; }
+
+// ===== finish + scorecard =====
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), exp = E.points(runBot(cur.m, cur.seed, "expert")), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { lc: "cost plus 30%", la: "forecast compounding growth", ds: "improve the old product", pf: "all cities at once" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = Math.abs(L.score - 1000) < 120, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert on this seed</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:36px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 160 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const GAUGES = {
+  lc: g => { const l = g.hist[g.hist.length - 1], minCash = Math.min(...g.hist.map(h => h.cash)), below = g.hist.filter(h => h.yp < h.yc).length; return [
+    { name: "Market share at the end", v: l.sy, good: 0.7, ok: 0.5, hi: true, show: Math.round(l.sy * 100) + "%", dir: "Ideally 70% or more.", why: "Share is what keeps your cost falling faster than anyone else's." },
+    { name: "Your cost vs the rival's", v: lcCost(g.you.cum) / lcCost(g.rival.cum), good: 0.85, ok: 1, hi: false, show: Math.round(lcCost(g.you.cum) / lcCost(g.rival.cum) * 100) + "% of theirs", dir: "Ideally 85% or less.", why: "A durable cost advantage is the prize of the learning curve." },
+    { name: "Lowest cash", v: minCash, good: 200, ok: 50, hi: true, show: Math.round(minCash), dir: "Ideally above 200.", why: "Running near zero means one bad year ends the company." },
+    { name: "Years selling below cost", v: below, good: 1, ok: 3, hi: false, show: below, dir: "Ideally 0–1.", why: "Forward pricing works briefly; for long, it's just losing money." }]; },
+  la: g => { const want = g.hist.reduce((a, h) => a + h.want, 0), sold = g.hist.reduce((a, h) => a + h.sold, 0), util = sold / Math.max(1, g.hist.reduce((a, h) => a + h.cap, 0)), endIdle = 1 - g.hist[g.hist.length - 1].util; return [
+    { name: "Demand you couldn't supply", v: (want - sold) / Math.max(1, want), good: 0.05, ok: 0.12, hi: false, show: Math.round((want - sold) / Math.max(1, want) * 100) + "%", dir: "Ideally 5% or less.", why: "Lost buyers are revenue you paid marketing to create." },
+    { name: "Average factory use", v: util, good: 0.85, ok: 0.7, hi: true, show: Math.round(util * 100) + "%", dir: "Ideally 85% or more.", why: "Every idle unit of capacity costs money every quarter." },
+    { name: "Idle capacity at the end", v: endIdle, good: 0.3, ok: 0.5, hi: false, show: Math.round(endIdle * 100) + "%", dir: "Ideally 30% or less.", why: "After the peak, demand falls; capacity built for the peak sits idle." },
+    { name: "Market reached", v: g.adopted / g.M, good: 0.85, ok: 0.65, hi: true, show: Math.round(g.adopted / g.M * 100) + "%", dir: "Ideally 85% or more.", why: "Whoever didn't buy from you in six years mostly never will." }]; },
+  ds: g => { const l = g.hist[g.hist.length - 1], share = (l.unitsYou + l.unitsB) / (l.unitsYou + l.unitsB + l.unitsE), launch = g.hist.findIndex(h => h.bUnit), newShare = l.unitsB / Math.max(1, l.unitsYou + l.unitsB); return [
+    { name: "Your market share at the end", v: share, good: 0.6, ok: 0.35, hi: true, show: Math.round(share * 100) + "%", dir: "Ideally 60% or more.", why: "Incumbents usually lose share from the bottom up." },
+    { name: "Your sales from the new technology", v: newShare, good: 0.5, ok: 0.25, hi: true, show: Math.round(newShare * 100) + "%", dir: "Ideally half or more by the end.", why: "Cannibalizing yourself beats being cannibalized." },
+    { name: "Year you launched", v: launch < 0 ? 99 : launch + 1, good: 4, ok: 7, hi: false, show: launch < 0 ? "never" : "year " + (launch + 1), dir: "Ideally by year 4.", why: "Launch while the new tech is still small and you can learn cheaply." }]; },
+  pf: g => { const l = g.hist[g.hist.length - 1], fights = g.hist.filter(h => h.perks > 0), thin = fights.length ? mean(fights.map(h => h.perk)) : null, first = g.hist.findIndex(h => h.tipped > 0), low = Math.min(...g.hist.map(h => h.cash)); return [
+    { name: "Cities won at the end", v: l.tipped, good: 7, ok: 4, hi: true, show: l.tipped + " of " + PF.cities, dir: "Ideally 7 or 8.", why: "A won city mostly holds itself; an unwon one drains cash." },
+    { name: "Average perk strength where you fought", v: thin, good: 7, ok: 4.5, hi: true, show: thin == null ? "–" : thin.toFixed(1) + " of 12", dir: "Ideally 7 or more.", why: "Below the level that tips a city, spending buys almost nothing." },
+    { name: "First city won", v: first < 0 ? 99 : first + 1, good: 3, ok: 5, hi: false, show: first < 0 ? "never" : "quarter " + (first + 1), dir: "Ideally by quarter 3.", why: "The first win pays for the next ones." },
+    { name: "Lowest cash", v: low, good: 20, ok: 0, hi: true, show: Math.round(low), dir: "Ideally above 20.", why: "Running close to zero is normal here. Going under ends it." }]; }
+};
+const REVEAL = {
+  lc: g => { $("dRevealH").textContent = "The two cost curves";
+    chart($("dReveal"), [{ name: "Your cost", vals: g.hist.map(h => Math.round(h.yc)), color: "var(--s3)" }, { name: "Rival's cost", vals: g.hist.map(h => Math.round(h.rc)), color: "var(--s2)" }], { xlabel: "year" });
+    $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">You made ${fmt(g.you.cum)} units in total; the rival made ${fmt(g.rival.cum)}. ${g.rivalOut ? `The rival went out of business in year ${g.rivalOut}.` : "Both firms survived."}${g.bust ? " Your company ran out of cash." : ""}</p>`); },
+  la: g => { $("dRevealH").textContent = "Where your buyers came from";
+    chart($("dReveal"), [{ name: "From advertising", vals: g.hist.map(h => Math.round(Math.min(h.want, h.inn))), color: "var(--s4)" }, { name: "From word of mouth", vals: g.hist.map(h => Math.round(Math.max(0, h.want - h.inn))), color: "var(--s1)" }, { name: "Capacity", vals: g.hist.map(h => h.cap), color: "var(--s2)", dash: true, w: 1 }], { xlabel: "quarter" });
+    $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">The real market was ${fmt(g.M)}; research estimated about ${fmt(g.est)}.</p>`); },
+  ds: g => { $("dRevealH").textContent = "Who won each segment, year by year";
+    $("dReveal").innerHTML = `<table><tr><th>Year</th>${DS.segs.map(s => `<th>${s.name}</th>`).join("")}</tr>${g.hist.map(h => `<tr><td>${h.t}</td>${h.segs.map(s => `<td>${{ you: "old", youB: '<span class="ok">new</span>', entrant: '<span class="no">entrant</span>' }[s]}</td>`).join("")}</tr>`).join("")}</table>`; },
+  pf: g => { $("dRevealH").textContent = "City by city";
+    $("dReveal").innerHTML = `<div style="overflow-x:auto"><table><tr><th>City</th>${g.hist.map(h => `<th>${h.t}</th>`).join("")}</tr>${g.c.map((c, i) => `<tr><td>${PF_CITY[i]}</td>${g.hist.map(h => { const x = h.snap[i]; return `<td>${x[4] ? '<span class="ok">●</span>' : x[3] >= 0.5 ? '<span class="no">✗</span>' : x[0] ? "○" : "·"}</td>`; }).join("")}</tr>`).join("")}</table></div><p class="sub">By quarter: <span class="ok">●</span> won, ○ open but not won, <span class="no">✗</span> the rival has over half, · not open.${g.bust ? " Your company ran out of cash." : ""}</p>`; }
+};
+const LESSON = {
+  lc: g => `<p>${g.bust ? "<b>You ran out of cash.</b> Pricing below cost bets that volume will cut your costs before the money runs out. " : ""}The expert rule prices about 30% under the rival but never below its own cost. It wins most of the market, its costs fall faster, and the gap compounds every year. Cost-plus pricing, the naive strategy, splits the market and leaves the race to chance.</p>
+    <p><b>Carry this out:</b> where costs fall with experience (solar panels, batteries, chips, even a team's process), early volume is worth more than early margin, as long as the cash lasts. Before you play this game for real, know whether your costs actually follow a learning curve; many products don't.</p>`,
+  la: g => `<p>Most of your buyers came from word of mouth, not ads. That's typical: across many products, imitation outweighs innovation by roughly ten to one. The expert spends modestly on ads early, then lets word of mouth run, and builds capacity for about 70% of projected demand. Building for the peak means paying for idle factories on the way down.</p>
+    <p><b>Carry this out:</b> when growth is still positive but slowing, the peak is usually near. That's when trend forecasts are most wrong. In this model referral rewards didn't pay for themselves, because word of mouth happened anyway.</p>`,
+  ds: g => `<p>${g.bUnit === "inside" ? "<b>Launching inside the main business priced the new product like the old one, and it didn't sell.</b> " : !g.bUnit ? "<b>You never launched the new technology.</b> " : ""}The expert funds the new technology early and launches it as a separate unit with its own prices. The old product stays the best on performance the whole game, but customers stop needing that much performance.</p>
+    <p><b>Carry this out:</b> your best customers will tell you to improve what you already sell. They're right about today and wrong about the market. Watch the cheap, worse option that's improving faster than customers' needs grow.</p>`,
+  pf: g => `<p>${g.bust ? "<b>You ran out of cash.</b> " : ""}Below a certain level of use, a marketplace shrinks back toward empty; above it, each side pulls in the other. The expert picks at most three small cities, spends enough in each to cross that line, stops paying, and lets the shop fees fund the next ones. Opening everywhere at once spreads the same money too thin to cross the line anywhere.</p>
+    <p><b>Carry this out:</b> when something is only useful once others use it (a marketplace, a messaging tool, a threat-sharing group), don't launch it to everyone. Find the smallest group where it can be fully useful, fill that, then move to the next. And work out which side needs to be paid to show up, and which side will pay because they did.</p>`
+};
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

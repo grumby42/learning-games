@@ -1,0 +1,1109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14161a">
+<title>Bullwhip</title>
+<!-- BUILD: ARCD-20261227-1652Z | SHIPPED: 2026-12-27T16:52:01Z -->
+<!-- Original game and text. Mechanics modeled on the Beer Distribution Game (MIT System Dynamics Group, 1960s) as studied by J. Sterman (1989). -->
+<meta name="build-id" content="ARCD-20261227-1652Z">
+<meta name="shipped-utc" content="2026-12-27T16:52:01Z">
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
+  --acc:#2a78d6;--acc-ink:#fff;--good:#0ca30c;--warn:#b5651d;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e8e5df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121315;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#8f8d86;--line:#2e2e2b;--chip:#262624;
+  --acc:#3987e5;--acc-ink:#0d1117;--good:#3cc47c;--warn:#e09a4d;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2a2a28;}}
+:root[data-theme="dark"]{
+  --bg:#121315;--card:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mute:#8f8d86;--line:#2e2e2b;--chip:#262624;
+  --acc:#3987e5;--acc-ink:#0d1117;--good:#3cc47c;--warn:#e09a4d;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2a2a28;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.card h3{font-size:14px;margin:14px 0 6px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.opt:first-of-type{border-top:0}
+.opt input{margin-top:3px;width:20px;height:20px;flex:none}
+.opt b{display:block;font-size:14px}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.bad .v{color:var(--bad)}
+.stepper{display:flex;align-items:center;gap:8px;margin:10px 0}
+.stepper button{width:52px;height:52px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:24px;cursor:pointer}
+.stepper input{flex:1;min-width:0;height:52px;text-align:center;font-size:26px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.coach{border-color:var(--s3)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.pill{display:inline-block;font-size:11px;padding:2px 7px;border-radius:999px;background:var(--chip);color:var(--ink2);margin-left:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.flow{display:flex;align-items:stretch;gap:4px;overflow-x:auto;padding-bottom:4px}
+.flow .st{flex:1;min-width:76px;border:1px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:12px}
+.flow .st.me{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.flow .st .n{font-size:18px;font-weight:650;font-variant-numeric:tabular-nums}
+.flow .ar{align-self:center;color:var(--mute);font-size:12px}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+</style>
+</head>
+<body>
+<header><h1>Bullwhip</h1><div class="meta" id="hdr">supply chain game</div></header>
+<main>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play">
+  <div class="card" id="modeCard">
+    <h2>Choose a game</h2>
+    <div class="chips" id="modeChips"></div>
+    <p class="sub" id="modeDesc" style="margin-bottom:0"></p>
+  </div>
+  <div id="shSetup" class="hide">
+    <div class="card">
+      <h2>Five shops, one supplier, not enough to go round</h2>
+      <p class="sub" style="margin:0">You run one of five shops selling the same popular gadget. Customers want about 10 a week from you. You earn $10 on each one sold, a customer who finds the shelf empty is gone, and stock costs $0.25 a week to keep. Early on, the supplier's output drops to roughly half of what the shops need. The supplier won't say for how long. Some time after supply recovers, a new model arrives, and every gadget you still hold or have coming loses you $12.</p>
+    </div>
+    <div class="card">
+      <h2>How the supplier shares out a shortage</h2>
+      <div class="chips" id="shRule"></div><p class="sub" id="shRuleD"></p>
+      <h3>Can shops cancel?</h3>
+      <div class="chips" id="shCxl"></div><p class="sub" id="shCxlD" style="margin-bottom:0"></p>
+    </div>
+    <div class="card">
+      <h2>Advisor</h2>
+      <div class="chips" id="shAdv"></div><p class="sub" id="shAdvD"></p>
+      <h3>Seed</h3>
+      <p class="sub" style="margin-top:0">Same seed, same shortage, same customers. Now playing seed <b id="shSeedV"></b>.</p>
+      <div class="chips" id="shSeed"></div>
+    </div>
+    <button class="big" id="shStart">Open the shop</button>
+    <p class="sub" style="text-align:center" id="shPb"></p>
+  </div>
+  <div id="shGame" class="hide">
+    <div class="card">
+      <h2 id="shWk"></h2>
+      <div id="shPace"></div>
+      <div id="shNews"></div>
+      <div class="grid" style="margin-top:8px">
+        <div class="tile"><div class="k">Arrived this week</div><div class="v" id="shArr"></div></div>
+        <div class="tile"><div class="k">Customers wanted</div><div class="v" id="shWant"></div></div>
+        <div class="tile"><div class="k">On your shelf</div><div class="v" id="shInv"></div></div>
+        <div class="tile" id="shLostT"><div class="k">Turned away this week</div><div class="v" id="shLost"></div></div>
+        <div class="tile"><div class="k">On the road, arriving within 2 weeks</div><div class="v" id="shRoad"></div></div>
+        <div class="tile"><div class="k">Ordered but not shipped</div><div class="v" id="shOpen"></div></div>
+        <div class="tile" style="grid-column:1/-1"><div class="k">Profit so far</div><div class="v" id="shProfit"></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>New order to the supplier</h2>
+      <div class="stepper">
+        <button id="shMinus" aria-label="Order one less">−</button>
+        <input id="shIn" type="number" inputmode="numeric" min="0" max="999" value="10" aria-label="Gadgets to order">
+        <button id="shPlus" aria-label="Order one more">+</button>
+      </div>
+      <div class="chips" id="shQuick"></div>
+      <div style="height:10px"></div>
+      <div id="shNote"></div>
+      <button class="big" id="shPlace">Send order</button>
+      <div id="shAfter"></div>
+    </div>
+    <div class="card"><h2>Your history</h2><div class="chart" id="shMine"></div></div>
+    <button class="ghost" id="shQuit" style="width:100%">Abandon this game</button>
+    <div class="card hide" id="shQ" style="margin-top:12px"><p style="margin-top:0">Abandon? It won't be logged.</p><div class="row"><button class="ghost" id="shQY">Abandon</button><button class="ghost" id="shQN">Keep playing</button></div></div>
+  </div>
+
+  <div id="setup">
+    <div class="card">
+      <h2>You run one link of a beer supply chain</h2>
+      <p class="sub" style="margin:0">Four companies pass beer from a factory to customers: Factory → Distributor → Wholesaler → Retailer → customers. Every week you see what arrived and what was ordered from you, you ship what you can, and you order from your supplier. Orders take time to travel up the chain and beer takes time to come down. Each case in your storeroom costs $0.50 a week. Each case you owe and can't ship costs $1.00 a week. The goal is the lowest total cost for the <b>whole chain</b>.</p>
+    </div>
+    <div class="card">
+      <h2>Your role</h2>
+      <div class="chips" id="roleChips"></div>
+      <p class="sub" id="roleDesc"></p>
+    </div>
+    <div class="card">
+      <h2>Customer demand</h2>
+      <div class="chips" id="scenChips"></div>
+      <p class="sub" id="scenDesc"></p>
+    </div>
+    <div class="card">
+      <h2>Rules of the world <span class="pill">the experiment</span></h2>
+      <p class="sub" style="margin-top:0">Leave these off for the classic game. Turn one on later and replay to see what it changes.</p>
+      <div class="opt"><input type="checkbox" id="oShare"><label for="oShare"><b>Share customer data</b><span class="sub">Every company sees what customers actually buy, not just the order from the company below. (Point-of-sale data sharing.)</span></label></div>
+      <div class="opt"><input type="checkbox" id="oFast"><label for="oFast"><b>Shorter lead times</b><span class="sub">Orders and shipments each take 1 week instead of 2, and the factory brews in 2 weeks instead of 3.</span></label></div>
+      <div class="opt"><input type="checkbox" id="oTeam"><label for="oTeam"><b>Disciplined teammates</b><span class="sub">The other three companies count everything already on order before ordering more. Off: they behave the way typical players do in studies.</span></label></div>
+      <div class="opt"><input type="checkbox" id="oPeek"><label for="oPeek"><b>See the whole chain</b><span class="sub">Watch everyone's stock during the game. Real managers usually can't.</span></label></div>
+    </div>
+    <div class="card">
+      <h2>Help while playing</h2>
+      <div class="opt"><input type="checkbox" id="oAssist"><label for="oAssist"><b>Show my supply line</b><span class="sub">Shows how much beer you've ordered that hasn't arrived yet. Most players lose track of this, and that's the main reason the game goes wrong.</span></label></div>
+      <div style="margin-top:10px"><b>Advisor</b><div class="chips" id="advChips" style="margin-top:6px"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+    </div>
+    <button class="big" id="startBtn">Start the game</button>
+    <p class="sub" style="text-align:center" id="pbLine"></p>
+    <p class="sub" style="text-align:center">The game runs a few dozen weeks. The exact end isn't shown, so plan as if it keeps going.</p>
+  </div>
+
+  <div id="game" class="hide">
+    <div class="card">
+      <h2 id="wkTitle">Week 1</h2>
+      <div id="wkPace"></div>
+      <div id="custLine" class="sub hide"></div>
+      <div class="grid" style="margin-top:8px">
+        <div class="tile"><div class="k">Beer arrived from <span class="supName"></span></div><div class="v" id="vArr">0</div></div>
+        <div class="tile"><div class="k" id="kInc">New order from below</div><div class="v" id="vInc">0</div></div>
+        <div class="tile"><div class="k">Shipped this week</div><div class="v" id="vOut">0</div></div>
+        <div class="tile" id="tBack"><div class="k">Owed, can't ship yet</div><div class="v" id="vBack">0</div></div>
+        <div class="tile"><div class="k">In your storeroom</div><div class="v" id="vInv">0</div></div>
+        <div class="tile"><div class="k">Your cost so far</div><div class="v" id="vCost">$0</div></div>
+        <div class="tile hide" id="tSL" style="grid-column:1/-1"><div class="k">On order from <span class="supName"></span>, not arrived yet (your supply line)</div><div class="v" id="vSL">0</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Your order to <span class="supName"></span></h2>
+      <div class="stepper">
+        <button id="minus" aria-label="Order one less">−</button>
+        <input id="orderIn" type="number" inputmode="numeric" min="0" max="999" value="4" aria-label="Cases to order">
+        <button id="plus" aria-label="Order one more">+</button>
+      </div>
+      <div class="chips" id="quick"></div>
+      <div style="height:10px"></div>
+      <div id="advNote"></div>
+      <button class="big" id="placeBtn">Place order</button>
+      <div id="afterNote"></div>
+    </div>
+    <div class="card hide" id="peekCard">
+      <h2>The whole chain</h2>
+      <div class="flow" id="flow"></div>
+      <p class="sub">Each box shows stock minus what that company owes. Negative means they're behind.</p>
+    </div>
+    <div class="card">
+      <h2>Your history</h2>
+      <div class="chart" id="chMine"></div>
+    </div>
+    <button class="ghost" id="quitBtn" style="width:100%">Abandon this game</button>
+    <div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Abandon? It won't be logged.</p><div class="row"><button class="ghost" id="qYes">Abandon</button><button class="ghost" id="qNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section data-tab="results" class="hide">
+  <div id="shRes" class="hide">
+    <div class="card"><h2 id="shRT"></h2><div id="shRS"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="shRG"></div></div>
+    <div class="card"><h2>What the supplier saw</h2><p class="sub" style="margin-top:0">Unshipped orders on the supplier's books, against what all five shops really needed. The gap is phantom demand.</p><div class="chart" id="shC1"></div><p class="sub" id="shC1T"></p></div>
+    <div class="card"><h2>Your shop</h2><div class="chart" id="shC2"></div></div>
+    <div class="card"><h2>Same shortage, different rules</h2><div id="shRR"></div></div>
+    <div class="card"><h2>Try next</h2><div id="shRN"></div><div style="height:8px"></div><button class="big" id="shAgain">Set up another run</button></div>
+  </div>
+  <div id="resEmpty" class="card"><h2>No finished game yet</h2><p class="sub">Play a game to the end and the debrief appears here, with the whole chain revealed.</p></div>
+  <div id="resBody" class="hide">
+    <div class="card">
+      <h2 id="resTitle">Debrief</h2>
+      <div id="resScore"></div>
+      <div id="resSummary"></div>
+    </div>
+    <div class="card">
+      <h2>Gauges</h2>
+      <p class="sub" style="margin-top:0">Your habits, each with a direction and a target band. These are what you control from your seat, whatever your teammates do.</p>
+      <div id="resGauges"></div>
+    </div>
+    <div class="card">
+      <h2>Orders at every link</h2>
+      <p class="sub" style="margin-top:0">Customer demand is the gray line. Each company's orders swing harder than the orders it received. That growing swing is the bullwhip.</p>
+      <div class="chart" id="chOrders"></div>
+    </div>
+    <div class="card">
+      <h2>Stock minus what's owed</h2>
+      <p class="sub" style="margin-top:0">Below zero, a company owes customers beer it doesn't have. Above zero, it's paying to store beer.</p>
+      <div class="chart" id="chNet"></div>
+    </div>
+    <div class="card">
+      <h2>Scorecard</h2>
+      <div id="resTable"></div>
+    </div>
+    <div class="card">
+      <h2>How you ordered</h2>
+      <div id="resFit"></div>
+    </div>
+    <div class="card">
+      <h2>Try next</h2>
+      <div id="resNext"></div>
+      <div style="height:8px"></div>
+      <button class="big" id="againBtn">Set up another run</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section data-tab="lab" class="hide">
+  <div class="card">
+    <h2>Lab notebook</h2>
+    <p class="sub" style="margin-top:0">Every finished run is logged here so you can compare. Change one rule at a time, the way you'd run any experiment.</p>
+    <div id="labTable"></div>
+  </div>
+  <div class="card">
+    <h2>Same demand, no humans</h2>
+    <p class="sub" style="margin-top:0">The whole chain run by the computer under each set of rules, so you can see what each fix is worth on its own. Total chain cost for the full game.</p>
+    <div class="chips" id="labScen"></div>
+    <div id="labMatrix" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>What this game is</h2>
+    <p>The Beer Distribution Game came out of MIT's System Dynamics Group in the 1960s, building on Jay Forrester's work on why factories swing between overtime and layoffs. Business schools still run it in the first week because almost everyone fails it the same way. This version is original code with the same structure: four companies, delays on orders and shipments, and costs for holding stock and for falling behind.</p>
+    <p>The surprising part: demand barely changes. In the classic setup it steps from 4 cases to 8 once and stays there. Yet the factory ends up seeing orders of 30 to 50 cases, then nothing for weeks, while the chain carries piles of beer nobody wants. No one in the chain is foolish. The structure of the chain does it.</p>
+  </div>
+
+  <div class="card">
+    <h2>The core mechanics</h2>
+    <details open><summary>Stocks and flows</summary>
+      <p>Your storeroom is a <b>stock</b>: it only changes through <b>flows</b> in (deliveries) and out (shipments). You can't set a stock directly; you can only change a flow and wait. Bank balances, staffing levels, CO₂ in the air, and a SOC's alert queue all work this way.</p></details>
+    <details><summary>Delays</summary>
+      <p>Your order takes 2 weeks to reach your supplier and their beer takes 2 weeks to reach you, so anything you do now shows up about 4 weeks later. Delays turn a sensible correction into an overcorrection, like a shower that takes 10 seconds to respond to the knob.</p></details>
+    <details><summary>The supply line</summary>
+      <p>The supply line is everything you've ordered that hasn't arrived. Most players treat it as if it doesn't exist. They see an empty storeroom, order more, see it still empty next week, and order more again, even though the first orders are already on the way. When it all arrives, they're buried.</p>
+      <p>A rough target for your supply line is <b>lead time × demand per week</b>. At 8 cases a week and a 4-week round trip, about 32 cases should be in the pipe. This is Little's Law, the same relation used to size queues, help desks and production lines.</p></details>
+    <details><summary>Anchoring and adjustment</summary>
+      <p>John Sterman's 1989 study found that players follow a simple rule of thumb: start from expected demand, then add a fraction of the gap between the stock they want and the stock they have. Fitting that rule to real players showed they gave the supply line far less weight than it deserves. In a later study with steady, announced demand, the typical weight on the supply line was well below the correct value of 1, and for nearly half of the players it was indistinguishable from zero. The "How you ordered" card in the debrief fits this same rule to your own orders.</p></details>
+    <details><summary>Backlog and phantom orders</summary>
+      <p>When you're behind, it's tempting to order your backlog on top of your normal order, every week. That counts the same shortage several times. Upstream, those inflated orders look like real demand, so suppliers order more too. The extra orders are "phantom" demand: nobody is going to drink that beer.</p></details>
+    <details><summary>Why it gets worse upstream</summary>
+      <p>Each company forecasts from the orders it receives, not from real customers. Each one adds its own overreaction, so swings compound link by link. The factory, furthest from customers, sees the wildest swings. The debrief measures this as a <b>bullwhip ratio</b>: how much a company's orders vary compared to customer demand.</p></details>
+  </div>
+
+  <div class="card">
+    <h2>The four causes, and the fixes</h2>
+    <p>Hau Lee, V. Padmanabhan and Seungjin Whang named the effect in a 1997 paper and listed four causes:</p>
+    <table>
+      <tr><th>Cause</th><th style="text-align:left">Fix that real companies use</th></tr>
+      <tr><td>Each link forecasts from the orders it receives</td><td style="text-align:left">Share real sales data up the chain; shorten lead times</td></tr>
+      <tr><td>Ordering in big batches</td><td style="text-align:left">Order smaller and more often; mixed loads; third-party logistics</td></tr>
+      <tr><td>Price swings and promotions</td><td style="text-align:left">Steady "everyday low" pricing so buyers don't stock up</td></tr>
+      <tr><td>Shortage gaming: ordering extra when supply looks tight</td><td style="text-align:left">Ration by past sales, not current orders; share capacity data</td></tr>
+    </table>
+    <p class="sub">The beer chain models the first cause, and its "Share customer data" and "Shorter lead times" rules are the fixes. The shortage models the last one. Batching and price swings aren't modeled here.</p>
+  </div>
+
+  <div class="card">
+    <h2>The shortage: when asking for more is the smart move</h2>
+    <details open><summary>Why everyone exaggerates</summary>
+      <p>Suppose a supplier can fill half of what's ordered, and shares it out by order size. Every shop that needs 10 learns to ask for 20. Now the supplier can fill a quarter, so they ask for 40. Nobody is lying for fun: with that rule, the honest shop gets the smallest slice. Lee, Padmanabhan and Whang list this as one of the four causes of the bullwhip.</p></details>
+    <details><summary>Why it ends badly</summary>
+      <p>The supplier can't tell real demand from phantom orders. When supply recovers, the exaggerated orders either all ship, and the shops are buried, or all vanish, and the supplier is. The 1997 paper gives real cases: memory-chip buyers in the 1980s placing duplicate orders with several suppliers, and Hewlett-Packard's LaserJet III, where resellers cancelled once rationing ended and HP was left with millions in excess inventory and capacity.</p></details>
+    <details><summary>The fix is the rule, not the people</summary>
+      <p>Share by <b>past sales</b> and a bigger order wins nothing. The paper says General Motors had long done this, and that Texas Instruments and HP were moving to it. Car makers call it "turn-and-earn". It has costs. Cachon and Lariviere (1999) found it tends to raise the supplier's profit, but can hurt the chain as a whole when capacity is extremely tight. Dealers who sold little last time can also stay stuck with little.</p></details>
+    <details><summary>Free cancellation</summary>
+      <p>The same paper warns that generous return and cancellation terms make gaming worse, because exaggerating costs nothing. Play "By order size" with "Free cancellation" and look at the supplier's chart in the debrief.</p></details>
+    <details><summary>Cisco, 2001</summary>
+      <p>Cisco wrote off about $2.2 billion of inventory in 2001 after a boom turned. One explanation quoted in CIO magazine is this game in miniature: a buyer who needs 100 parts and expects to receive 80 asks for 120.</p></details>
+    <p class="sub">What's simplified: five equal shops, one product, one supplier, a fixed price, and rivals who follow one rule of thumb (ask for what you need, scaled up by how short you were last time, at most five times). The size and length of the shortage, the costs and the rumours are invented for the game.</p>
+  </div>
+
+  <div class="card">
+    <h2>Where it shows up in the real world</h2>
+    <ul>
+      <li><b>Diapers.</b> Babies use diapers at a steady rate, yet Procter &amp; Gamble saw big swings in distributor orders for Pampers. It's the textbook case in Lee's paper.</li>
+      <li><b>Toilet paper, 2020.</b> A short burst of panic buying caused empty shelves, then a glut once the extra orders arrived.</li>
+      <li><b>Chips, 2021–2023.</b> Automakers cancelled orders, then scrambled, then double-ordered during the shortage. The chain swung from shortage to excess inventory.</li>
+      <li><b>Pilot and mechanic hiring.</b> Training takes years, so airlines hire hard in a shortage and freeze in a downturn, and the pipeline overshoots both ways.</li>
+      <li><b>A SOC or help desk.</b> Hiring analysts to chase today's alert backlog, ignoring the hires already in onboarding, is the same supply-line mistake.</li>
+      <li><b>Housing, hogs, cattle.</b> Build or breed when prices are high; the supply arrives years later and prices crash. Economists call this the cobweb or hog cycle.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Lessons to carry out of the game</h2>
+    <ul>
+      <li>Count what's already coming before acting again. Ask "what's in the pipe?"</li>
+      <li>Close gaps gradually. Fixing everything this week guarantees an overshoot.</li>
+      <li>Don't re-order the same shortage every week.</li>
+      <li>Push for real end-demand data; a forecast built from someone else's orders inherits their panic.</li>
+      <li>Shorter delays beat smarter forecasting.</li>
+      <li>When it goes wrong, people blame customers, suppliers or each other. Look at the structure first.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>In an interview</h2>
+    <p>If someone asks about systems thinking, this game gives you a concrete story: a delay hid feedback, decisions that were reasonable locally made the whole system worse, and the fix was information and structure, not effort. Peter Senge's <i>The Fifth Discipline</i> opens with this game for that reason. A good one-line takeaway: <i>"The structure of a system drives its behavior more than the people in it."</i></p>
+  </div>
+
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Sterman, J. (1989). Modeling managerial behavior: misperceptions of feedback in a dynamic decision making experiment. <i>Management Science</i> 35(3).</li>
+      <li>Lee, H., Padmanabhan, V., Whang, S. (1997). The bullwhip effect in supply chains. <i>Sloan Management Review</i>.</li>
+      <li>Cachon, G., Lariviere, M. (1999). Capacity allocation using past sales: when to turn-and-earn. <i>Management Science</i> 45(5), 685–703.</li>
+      <li>What went wrong at Cisco in 2001. <i>CIO</i> magazine.</li>
+      <li>Senge, P. (1990). <i>The Fifth Discipline</i>, chapter 3.</li>
+      <li>Meadows, D. (2008). <i>Thinking in Systems</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ LOG ============ -->
+<section data-tab="log" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress and your lab notebook save in this browser automatically. Clearing site data or a private window erases them.</p>
+    <div class="row">
+      <button class="ghost" id="themeBtn">Theme: auto</button>
+      <button class="ghost" id="wipeBtn">Erase all saved data</button>
+      <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase the current game and the whole lab notebook?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Model details</h2>
+    <p class="sub" style="margin-top:0">Starting state: every company holds 12 cases, owes nothing, and has 4 cases moving in every slot of its pipeline. Order delay 2 weeks, shipping delay 2 weeks, factory brewing 3 weeks (all 1/1/2 with shorter lead times). Costs $0.50 per case held and $1.00 per case owed, per week. Computer players use Sterman's anchoring-and-adjustment rule: order = forecast + α × (target − stock − β × supply line). Typical: α 0.36, β 0.28, close to average fitted values from studies. Disciplined: α 0.40, β 1. Forecasts are exponentially smoothed (weight 0.36).</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="play" aria-current="true">Play</button>
+  <button data-go="results">Debrief</button>
+  <button data-go="lab">Lab</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="log">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+const ROLES = ["Retailer", "Wholesaler", "Distributor", "Factory"];
+const COST = { hold: 0.5, back: 1 };
+const WEEKS = 36;
+const TARGET_INV = 12;
+const THETA = 0.36; // demand-forecast smoothing weight
+const POLICY = {
+  typical: { alpha: 0.36, beta: 0.28, label: "typical human" },
+  disciplined: { alpha: 0.4, beta: 1, label: "disciplined" }
+};
+
+function rng(seed) { let s = (seed >>> 0) || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+
+const SCEN = {
+  step: { name: "Classic step", short: "Step", desc: "Customers buy 4 cases a week, then 8 from week 5 on, and it stays there. This is the original setup.",
+    gen: () => w => (w < 5 ? 4 : 8) },
+  shock: { name: "Panic buying", short: "Panic", desc: "Steady at 4, then a 3-week rush of 12 starting week 6, then back to 4 for good. Think toilet paper in 2020.",
+    gen: () => w => (w >= 6 && w <= 8 ? 12 : 4) },
+  season: { name: "Seasonal", short: "Season", desc: "Steady at 4 for a month, then demand swings between about 2 and 10 on a 12-week cycle.",
+    gen: () => w => (w < 5 ? 4 : Math.max(0, Math.round(6 + 4 * Math.sin((w - 5) * 2 * Math.PI / 12)))) },
+  noise: { name: "Noisy", short: "Noisy", desc: "Steady at 4 for a month, then random demand from 2 to 8 cases. The same sequence every replay, so runs are comparable.",
+    gen: () => { const r = rng(20261022), a = []; for (let w = 0; w <= 60; w++) a.push(w < 5 ? 4 : 2 + Math.floor(r() * 7)); return w => a[w]; } }
+};
+
+const sum = a => a.reduce((x, y) => x + y, 0);
+const mean = a => a.length ? sum(a) / a.length : 0;
+const variance = a => { const m = mean(a); return a.length ? mean(a.map(x => (x - m) ** 2)) : 0; };
+
+function newGame(o) {
+  const opt = Object.assign({ role: 0, scen: "step", vis: "own", fast: false, team: "typical", assist: false, coach: false }, o || {});
+  const Ls = opt.fast ? 1 : 2, Lo = opt.fast ? 1 : 2, P = opt.fast ? 2 : 3;
+  const fill = n => Array(n).fill(4);
+  const g = {
+    opt, week: 0, over: false, phase: "order",
+    Ls, Lo, P,
+    st: ROLES.map(() => ({ inv: TARGET_INV, back: 0, Lhat: 4, cost: 0, hist: [] })),
+    ship: [fill(Ls), fill(Ls), fill(Ls)],      // ship[k]: shipments travelling to stage k (k=0..2)
+    ord: [null, fill(Lo), fill(Lo), fill(Lo)],  // ord[k]: orders travelling to stage k (k=1..3)
+    prod: fill(P),                              // factory production line
+    cust: [],                                   // customer demand by week (index = week)
+    cur: null
+  };
+  g.SLstar = [0, 1, 2].map(() => 4 * Ls + 4 * (Lo - 1)).concat([4 * (P - 1)]);
+  g.demandFn = SCEN[opt.scen].gen();
+  return g;
+}
+
+function supplyLine(g, k) {
+  if (k === 3) return sum(g.prod);
+  return sum(g.ship[k]) + sum(g.ord[k + 1]) + g.st[k + 1].back;
+}
+
+function startWeek(g) {
+  g.week++;
+  const w = g.week, d = g.demandFn(w);
+  g.cust[w] = d;
+  const cur = [];
+  for (let k = 0; k < 4; k++) {
+    const s = g.st[k];
+    const arr = k < 3 ? g.ship[k].shift() : g.prod.shift();
+    s.inv += arr;
+    const inc = k === 0 ? d : g.ord[k].shift();
+    const need = inc + s.back;
+    const out = Math.min(s.inv, need);
+    s.inv -= out; s.back = need - out;
+    if (k > 0) g.ship[k - 1].push(out);
+    const signal = g.opt.vis !== "own" ? d : inc; // shared POS data: everyone forecasts from real customer demand
+    s.Lhat += THETA * (signal - s.Lhat);
+    cur.push({ arr, inc, out });
+  }
+  g.cur = cur;
+  return cur;
+}
+
+function policyOrder(g, k, p) {
+  const s = g.st[k];
+  const S = s.inv - s.back, SL = supplyLine(g, k);
+  const Sp = TARGET_INV + p.beta * g.SLstar[k];
+  return Math.max(0, Math.round(s.Lhat + p.alpha * (Sp - S - p.beta * SL)));
+}
+
+function endWeek(g, playerOrder) {
+  const w = g.week, orders = [];
+  for (let k = 0; k < 4; k++) {
+    const s = g.st[k];
+    const sl = supplyLine(g, k);
+    const coach = policyOrder(g, k, POLICY.disciplined);
+    let o;
+    if (k === g.opt.role && playerOrder != null) o = Math.max(0, Math.round(playerOrder));
+    else o = policyOrder(g, k, POLICY[g.opt.team]);
+    orders.push(o);
+    const c = COST.hold * s.inv + COST.back * s.back;
+    s.cost += c;
+    s.hist.push({ w, cust: g.cust[w], arr: g.cur[k].arr, inc: g.cur[k].inc, out: g.cur[k].out, inv: s.inv, back: s.back, order: o, sl, Lhat: s.Lhat, cost: c, coach });
+  }
+  for (let k = 0; k < 4; k++) { if (k < 3) g.ord[k + 1].push(orders[k]); else g.prod.push(orders[k]); }
+  if (w >= WEEKS) g.over = true;
+  return orders;
+}
+
+// Run a whole chain with every stage on one policy, for benchmarks.
+function simulate(opt, team) {
+  const g = newGame(Object.assign({}, opt, { team, role: -1 }));
+  while (!g.over) { startWeek(g); endWeek(g, null); }
+  return g;
+}
+
+function chainCost(g) { return sum(g.st.map(s => s.cost)); }
+
+function bullwhip(g) {
+  const dv = variance(g.cust.slice(1));
+  return g.st.map(s => dv > 0 ? variance(s.hist.map(h => h.order)) / dv : null);
+}
+
+// Estimate the player's own anchoring-and-adjustment weights (Sterman 1989 form):
+// order - forecast = c + b1 * effectiveInventory + b2 * supplyLine; alpha = -b1, beta = b2 / b1
+function fitPolicy(hist) {
+  const rows = hist.map(h => [1, h.inv - h.back, h.sl, h.order - h.Lhat]);
+  if (rows.length < 10) return null;
+  const X = [[0, 0, 0], [0, 0, 0], [0, 0, 0]], y = [0, 0, 0];
+  for (const r of rows) for (let i = 0; i < 3; i++) { y[i] += r[i] * r[3]; for (let j = 0; j < 3; j++) X[i][j] += r[i] * r[j]; }
+  const b = solve3(X, y);
+  if (!b) return null;
+  const alpha = -b[1];
+  if (!(alpha > 0.03)) return { alpha, beta: null };
+  return { alpha, beta: b[2] / b[1] };
+}
+function solve3(A, b) {
+  const M = A.map((r, i) => r.concat([b[i]]));
+  for (let c = 0; c < 3; c++) {
+    let p = c; for (let r = c + 1; r < 3; r++) if (Math.abs(M[r][c]) > Math.abs(M[p][c])) p = r;
+    if (Math.abs(M[p][c]) < 1e-9) return null;
+    [M[c], M[p]] = [M[p], M[c]];
+    for (let r = 0; r < 3; r++) if (r !== c) { const f = M[r][c] / M[c][c]; for (let j = c; j < 4; j++) M[r][j] -= f * M[c][j]; }
+  }
+  return M.map((r, i) => r[3] / r[i]);
+}
+/*ENGINE-END*/
+/*SHORT-ENGINE-START*/
+// The shortage: five shops, one supplier, too little to go round.
+const SH = { shops: 5, base: 10, cap: 75, lead: 2, margin: 10, hold: 0.25, left: 12, stock0: 20 };
+const SH_RULE = { orders: "By order size", sales: "By past sales" };
+const SH_CXL = { firm: "Firm orders", free: "Free cancellation" };
+
+function shWorld(seed) {
+  const r = rng(Math.imul((seed >>> 0) + 1, 2654435761) >>> 0); for (let i = 0; i < 8; i++) r();
+  const start = 4 + Math.floor(r() * 4), len = 8 + Math.floor(r() * 7), low = 26 + Math.floor(r() * 9);
+  const end = start + len + 7 + Math.floor(r() * 4);
+  const d = Array.from({ length: SH.shops }, () => Array.from({ length: end + 1 }, () => SH.base - 3 + Math.floor(r() * 7)));
+  const news = {}; // trade-press rumours: one real, and often one that comes to nothing
+  if (r() < 0.6) news[start + 3 + Math.floor(r() * 3)] = 1;
+  news[start + len - 1 - Math.floor(r() * 2)] = 1;
+  const nerve = Array.from({ length: SH.shops }, () => 0.8 + r() * 0.7);
+  return { start, stop: start + len, low, end, d, news, nerve };
+}
+function shNew(o) {
+  const w = shWorld(o.seed), fresh = () => ({ inv: SH.stock0, open: 0, pipe: Array(SH.lead).fill(SH.base), fc: SH.base, fill: 1, profit: 0, lost: 0, sold: 0, asked: 0, want: 0, sales: [], hist: [], got: null });
+  const g = { opt: o, w, week: 0, over: false, shops: Array.from({ length: SH.shops }, fresh), book: [] };
+  shStart(g); return g;
+}
+function shStart(g) {
+  g.week++;
+  g.shops.forEach((s, i) => {
+    const arr = s.pipe.shift(); s.inv += arr;
+    const want = g.w.d[i][g.week], sold = Math.min(s.inv, want);
+    s.inv -= sold; s.sold += sold; s.want += want; s.lost += want - sold; s.sales.push(sold);
+    s.profit += sold * SH.margin - s.inv * SH.hold;
+    s.fc += 0.2 * (want - s.fc); s.cur = { arr, want, sold };
+  });
+}
+const shPos = s => s.inv + sum(s.pipe);            // stock in hand plus stock on the road
+const shNeed = s => Math.max(0, s.fc * (SH.lead + 2) - shPos(s)); // what an honest order would ask for
+function shSplit(cap, open, weight) {                // share out cap by weight, never more than a shop has open
+  const out = open.map(() => 0); let left = Math.min(cap, sum(open));
+  while (left > 0) {
+    const live = open.map((o, i) => o > out[i] ? weight[i] : 0), tot = sum(live); if (!tot) break;
+    const raw = live.map((v, i) => Math.min(open[i] - out[i], left * v / tot)), fl = raw.map(Math.floor);
+    if (sum(fl) === 0) { let b = -1; raw.forEach((v, i) => { if (v > 0 && (b < 0 || v > raw[b])) b = i; }); fl[b] = 1; }
+    fl.forEach((v, i) => out[i] += v); left -= sum(fl);
+  }
+  return out;
+}
+// How a shop orders: ask for what you need, blown up by how short you were last time, up to a limit.
+function shPolicy(g, i, p) {
+  const s = g.shops[i], need = shNeed(s), boost = Math.min(p.max, 1 / Math.max(0.05, s.fill));
+  const early = p.weeks == null || (s.since != null && g.week - s.since < p.weeks); // experts only push at the start
+  const spare = p.safe || 0;
+  const target = Math.max(0, need + spare) * (1 + (early ? (boost - 1) * p.push : 0));
+  return Math.round(target - s.open);               // negative means "cancel this many" where that's allowed
+}
+const SH_RIVAL = { max: 5, push: 1 };
+const SH_EXPERT = { // tuned by search on seeds 0-89; sees only what a player sees
+  "orders|firm": { max: 5, push: 1, weeks: 5, safe: 20 }, "orders|free": { max: 8, push: 1.5, safe: -8 },
+  "sales|firm": { max: 1, push: 0, safe: -8 }, "sales|free": { max: 1, push: 0, safe: -8 } };
+function shEnd(g, mine) {
+  const o = g.opt, wk = g.week, cap = wk >= g.w.start && wk < g.w.stop ? g.w.low : SH.cap;
+  const asks = g.shops.map((s, i) => {
+    let q = i === 0 ? Math.round(mine) : shPolicy(g, i, o.rule === "sales" ? { max: 1, push: 0 } : { max: SH_RIVAL.max, push: SH_RIVAL.push * g.w.nerve[i] });
+    if (q < 0) q = o.cxl === "free" ? -Math.min(-q, s.open) : 0;
+    s.needNow = Math.max(0, Math.round(shNeed(s)));
+    s.open += q; if (q > 0) s.asked += q; return q;
+  });
+  const open = g.shops.map(s => s.open);
+  const wt = o.rule === "sales" ? g.shops.map(s => mean(s.sales.slice(0, g.w.start)) || SH.base) : open;
+  const got = shSplit(cap, open, wt);
+  g.book.push({ wk, open: sum(open), need: sum(g.shops.map(s => s.needNow)), cap, real: sum(g.w.d.map(a => a[wk])) });
+  g.shops.forEach((s, i) => {
+    s.fill = s.open ? got[i] / s.open : 1; s.lastOpen = s.open; s.got = got[i];
+    if (s.fill < 0.999 && s.since == null) s.since = wk + 1;
+    s.open -= got[i]; s.pipe.push(got[i]);
+    s.hist.push({ w: wk, q: asks[i], got: got[i], open: s.open, inv: s.inv, want: s.cur.want, sold: s.cur.sold, lost: s.cur.want - s.cur.sold, need: s.needNow, short: s.fill < 0.999 });
+  });
+  if (wk >= g.w.end) {
+    g.over = true;
+    g.shops.forEach(s => { s.leftover = s.inv + sum(s.pipe) + (o.cxl === "firm" ? s.open : 0); s.profit -= s.leftover * SH.left; });
+  } else shStart(g);
+  return got;
+}
+function shReplay(o, orders) { const g = shNew(o); for (const q of orders) { if (g.over) break; shEnd(g, q); } return g; }
+function shBot(o, p) { const g = shNew(o); while (!g.over) shEnd(g, shPolicy(g, 0, p)); return g; }
+const shKey = o => o.rule + "|" + o.cxl;
+const shExpert = o => shBot(o, SH_EXPERT[shKey(o)]);
+const shScore = (g, ex) => Math.max(0, Math.round(1000 * g.shops[0].profit / Math.max(300, ex.shops[0].profit)));
+/*SHORT-ENGINE-END*/
+
+
+const BUILD = "ARCD-20261227-1652Z", STAMP = "2026-12-27T16:52:01Z";
+const KEY = "bullwhip.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const money = n => "$" + (Math.round(n * 100) / 100).toLocaleString(undefined, { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const SERIES = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
+
+let store = { setup: { role: 0, scen: "step", share: false, fast: false, team: false, peek: false, assist: false, coach: false, adv: "nudge" }, game: null, orders: [], last: null, runs: [], theme: "auto" };
+let G = null, SG = null;
+
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// Games are saved as their option set + the player's order list, then replayed. Deterministic, tiny saves.
+function optsFromSetup(s) { const adv = s.adv || (s.coach ? "coach" : "nudge"); return { role: s.role, scen: s.scen, vis: s.share ? "share" : "own", fast: s.fast, team: s.team ? "disciplined" : "typical", assist: s.assist, coach: adv === "coach", adv, peek: s.peek }; }
+const ADV = { off: ["Off", "No hints. The classic game."], nudge: ["Nudge", "Speaks up when you're about to make the classic mistake: forgetting what's already on order, or panicking at a backlog."], coach: ["Coach", "Shows what a disciplined manager would order this week, and why, before you order. Scored on a separate \"assisted\" board."] };
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+function replay(opts, orders) { const g = newGame(opts); startWeek(g); for (const o of orders) { endWeek(g, o); if (g.over) break; startWeek(g); } return g; }
+
+// ---------- scorecard ----------
+// Score = 1000 × (whole-chain cost with an expert in your seat) ÷ (whole-chain cost with you), same rules and demand.
+function seatSim(opts, pol) { const g = newGame(opts); while (!g.over) { startWeek(g); endWeek(g, policyOrder(g, opts.role, POLICY[pol])); } return g; }
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+function pbKey(o) { return [o.role, o.scen, o.vis, o.fast ? 1 : 0, o.team].join("|") + (o.adv === "coach" || (o.adv == null && o.coach) ? "|coach" : ""); }
+function scoreGame(g) {
+  const o = g.opt, ex = chainCost(seatSim(o, "disciplined")), nv = chainCost(seatSim(o, "typical"));
+  return { score: Math.max(0, Math.round(1000 * ex / chainCost(g))), naive: Math.round(1000 * ex / nv), expertCost: ex, naiveCost: nv, leverage: nv / ex };
+}
+
+// ---------- tabs ----------
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  if (tab === "results") renderResults();
+  if (tab === "lab") renderLab();
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+
+// ---------- setup ----------
+const ROLE_DESC = [
+  "You sell to customers and see real demand directly. Your mistakes start the whip.",
+  "You supply the retailer and only see the retailer's orders, not customers.",
+  "Two steps from customers. You feel the retailer's and wholesaler's reactions stacked together.",
+  "You brew the beer, 3 weeks per batch, with no supplier to blame. You catch the whole whip."
+];
+function chip(label, on, fn) { const b = document.createElement("button"); b.className = "chip"; b.textContent = label; b.setAttribute("aria-pressed", on ? "true" : "false"); b.onclick = fn; return b; }
+function renderSetup() {
+  const s = store.setup;
+  $("roleChips").replaceChildren(...ROLES.map((r, i) => chip(r, s.role === i, () => { s.role = i; save(); renderSetup(); })));
+  $("roleDesc").textContent = ROLE_DESC[s.role];
+  $("scenChips").replaceChildren(...Object.keys(SCEN).map(k => chip(SCEN[k].name, s.scen === k, () => { s.scen = k; save(); renderSetup(); })));
+  $("scenDesc").textContent = SCEN[s.scen].desc;
+  const pb = (store.pb || {})[pbKey(optsFromSetup(s))];
+  $("pbLine").textContent = pb ? "Your best with this exact setup: " + pb.grade + " " + pb.score : "No score yet with this exact setup.";
+  if (!s.adv) s.adv = s.coach ? "coach" : "nudge";
+  $("advChips").replaceChildren(...Object.entries(ADV).map(([k, [n]]) => chip(n, s.adv === k, () => { s.adv = k; s.coach = k === "coach"; save(); renderSetup(); })));
+  $("advDesc").textContent = ADV[s.adv][1];
+  for (const [id, key] of [["oShare", "share"], ["oFast", "fast"], ["oTeam", "team"], ["oPeek", "peek"], ["oAssist", "assist"]]) {
+    $(id).checked = !!s[key]; $(id).onchange = e => { s[key] = e.target.checked; save(); };
+  }
+}
+$("startBtn").onclick = () => {
+  store.game = optsFromSetup(store.setup); store.orders = []; save();
+  G = replay(store.game, []); showGame();
+};
+$("quitBtn").onclick = () => $("qBox").classList.remove("hide");
+$("qNo").onclick = () => $("qBox").classList.add("hide");
+$("qYes").onclick = () => { $("qBox").classList.add("hide"); store.game = null; store.orders = []; store.last = null; save(); G = null; showSetup(); };
+function showSetup() { $("setup").classList.remove("hide"); $("game").classList.add("hide"); renderSetup(); hdr(); shShow(); }
+
+// ---------- game ----------
+function hdr() {
+  if (SG) { $("hdr").innerHTML = "The shortage · week " + SG.week + "<br>" + esc(SH_RULE[SG.opt.rule].toLowerCase()) + ", " + esc(SH_CXL[SG.opt.cxl].toLowerCase()); return; }
+  if (!G) { $("hdr").textContent = "supply chain game"; return; }
+  $("hdr").innerHTML = esc(ROLES[G.opt.role]) + " · week " + G.week + "<br>" + esc(SCEN[G.opt.scen].short) + (G.opt.vis === "share" ? " · shared data" : "") + (G.opt.fast ? " · fast" : "") + (G.opt.team === "disciplined" ? " · disciplined team" : "");
+}
+function showGame() {
+  $("setup").classList.add("hide"); $("modeCard").classList.add("hide"); $("game").classList.remove("hide");
+  const k = G.opt.role, s = G.st[k], c = G.cur[k];
+  document.querySelectorAll(".supName").forEach(e => e.textContent = k === 3 ? "your brewery" : "the " + ROLES[k + 1].toLowerCase());
+  $("wkTitle").textContent = "Week " + G.week;
+  $("wkPace").innerHTML = pace(G.week - 1, WEEKS + 12, `Week ${G.week} of a few dozen`, "the end is hidden on purpose");
+  $("kInc").textContent = k === 0 ? "Customers wanted" : "New order from the " + ROLES[k - 1].toLowerCase();
+  $("vArr").textContent = c.arr; $("vInc").textContent = c.inc; $("vOut").textContent = c.out;
+  $("vBack").textContent = s.back; $("tBack").classList.toggle("bad", s.back > 0);
+  $("vInv").textContent = s.inv; $("vCost").textContent = money(s.cost);
+  const showCust = G.opt.vis === "share" && k !== 0;
+  $("custLine").classList.toggle("hide", !showCust);
+  if (showCust) $("custLine").textContent = "Shared data: customers bought " + G.cust[G.week] + " cases at the store this week.";
+  $("tSL").classList.toggle("hide", !G.opt.assist);
+  $("vSL").textContent = supplyLine(G, k);
+  const lastOrder = s.hist.length ? s.hist[s.hist.length - 1].order : 4;
+  $("orderIn").value = lastOrder;
+  $("quick").replaceChildren(
+    chip("Same as last (" + lastOrder + ")", false, () => $("orderIn").value = lastOrder),
+    chip("Match new order (" + c.inc + ")", false, () => $("orderIn").value = c.inc),
+    chip("0", false, () => $("orderIn").value = 0));
+  $("afterNote").innerHTML = store.last ? store.last : "";
+  $("advNote").innerHTML = advise();
+  $("peekCard").classList.toggle("hide", !G.opt.peek);
+  if (G.opt.peek) renderFlow();
+  drawMine();
+  hdr();
+}
+// advisor: the coach shows the disciplined policy's order for this exact state; nudges watch for the two classic errors
+function advise() {
+  const mode = G.opt.adv || (G.opt.coach ? "coach" : "off"); if (mode === "off") return "";
+  const k = G.opt.role, s = G.st[k], c = G.cur[k], sl = supplyLine(G, k), ex = policyOrder(G, k, POLICY.disciplined), h = s.hist, last = h[h.length - 1];
+  let out = "";
+  if (mode === "coach") out += `<div class="note adv"><b class="tag">Coach</b>A disciplined manager would order <b>${ex}</b> this week. They replace what's being ordered from them, then adjust gently toward a target stock, counting the ${sl} case${sl === 1 ? "" : "s"} already on the way as if they'd arrived.</div>`;
+  let nudge = null;
+  const normal = Math.round(G.SLstar[k]);
+  if (last && s.back > 0 && sl > 1.3 * normal) nudge = `You owe ${s.back}, but ${sl} cases are already on their way (a normal pipeline here is about ${normal}). Ordering more now mostly arrives after the shortage is over, as a glut.`;
+  else if (last && s.inv > 3 * Math.max(4, c.inc) && last.order > 0) nudge = `You're holding ${s.inv} cases, about ${Math.round(s.inv / Math.max(1, c.inc))} weeks' worth. Every case costs $0.50 a week to keep.`;
+  else if (!last) nudge = "Before ordering: beer takes several weeks to arrive. What have you already ordered that hasn't shown up yet?";
+  if (nudge) out += `<div class="note adv"><b class="tag">Advisor</b>${nudge}</div>`;
+  return out;
+}
+function renderFlow() {
+  const parts = [];
+  for (let k = 3; k >= 0; k--) {
+    const s = G.st[k];
+    parts.push(`<div class="st${k === G.opt.role ? " me" : ""}"><div>${esc(ROLES[k])}</div><div class="n" style="color:${s.inv - s.back < 0 ? "var(--bad)" : "inherit"}">${s.inv - s.back}</div><div class="mute">orders ${s.hist.length ? s.hist[s.hist.length - 1].order : 4}</div></div>`);
+    parts.push(`<div class="ar">→</div>`);
+  }
+  parts.push(`<div class="st"><div>Customers</div><div class="n">${G.cust[G.week]}</div><div class="mute">this week</div></div>`);
+  $("flow").innerHTML = parts.join("");
+}
+$("minus").onclick = () => $("orderIn").value = Math.max(0, (+$("orderIn").value || 0) - 1);
+$("plus").onclick = () => $("orderIn").value = Math.min(999, (+$("orderIn").value || 0) + 1);
+$("placeBtn").onclick = () => {
+  let o = Math.round(+$("orderIn").value);
+  if (!Number.isFinite(o) || o < 0) o = 0; if (o > 999) o = 999;
+  const k = G.opt.role, wk = G.week, s = G.st[k];
+  endWeek(G, o); store.orders.push(o);
+  const h = s.hist[s.hist.length - 1];
+  let note = `<div class="note">Week ${wk}: you ordered <b>${o}</b>. You held ${h.inv} and owed ${h.back}, costing ${money(h.cost)} this week.</div>`;
+  if (G.opt.coach) {
+    const diff = o - h.coach;
+    note += `<div class="note coach">Coach: a manager counting the full supply line (${h.sl} on order) would have ordered <b>${h.coach}</b>${diff === 0 ? ", the same as you." : diff > 0 ? `, ${diff} fewer than you.` : `, ${-diff} more than you.`}</div>`;
+  }
+  store.last = note;
+  if (G.over) { finishGame(); return; }
+  startWeek(G); save(); showGame(); window.scrollTo({ top: 0, behavior: "smooth" });
+};
+$("orderIn").addEventListener("keydown", e => { if (e.key === "Enter") $("placeBtn").click(); });
+
+function finishGame() {
+  const g = G, k = g.opt.role;
+  const typ = simulate(g.opt, "typical"), dis = simulate(g.opt, "disciplined");
+  store.runs.unshift({ t: new Date().toISOString(), adv: g.opt.adv || (g.opt.coach ? "coach" : "off"), role: k, scen: g.opt.scen, vis: g.opt.vis, fast: g.opt.fast, team: g.opt.team,
+    you: Math.round(g.st[k].cost), chain: Math.round(chainCost(g)), typical: Math.round(chainCost(typ)), disc: Math.round(chainCost(dis)),
+    bw: bullwhip(g)[k], fit: fitPolicy(g.st[k].hist) });
+  const sc = scoreGame(g), key = pbKey(g.opt);
+  store.pb = store.pb || {};
+  const prev = store.pb[key] ? store.pb[key].score : null;
+  if (prev == null || sc.score > prev) store.pb[key] = { score: sc.score, grade: grade(sc.score) };
+  store.runs[0].score = sc.score; store.runs[0].grade = grade(sc.score);
+  store.runs = store.runs.slice(0, 60);
+  store.lastGame = { opts: g.opt, orders: store.orders.slice(), prev };
+  store.game = null; store.orders = []; store.last = null; store.lastKind = "beer"; save();
+  G = null; showSetup(); go("results");
+}
+
+// ---------- charts ----------
+function lineChart(el, series, o) {
+  o = o || {};
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 220, L = 36, R = 12, T = 10, B = 26;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  const ticks = []; for (let t = lo; t <= hi + 1e-9; t += step) ticks.push(t);
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || "chart")}">`;
+  for (const t of ticks) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)" stroke-width="1"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${Math.round(t)}</text>`;
+  if (lo < 0) svg += `<line x1="${L}" x2="${W - R}" y1="${y(0)}" y2="${y(0)}" stroke="var(--mute)" stroke-width="1"/>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (x(i) < W - R - 38) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + 1}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">week</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" stroke-width="1" visibility="hidden"/>`;
+  svg += `<rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  const legend = series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}${s.dash ? ";opacity:.7" : ""}"></i>${esc(s.name)}</span>`).join("")}</div>` : "";
+  el.innerHTML = legend + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh");
+  let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = ((ev.touches ? ev.touches[0].clientX : ev.clientX) - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>Week ${i + 1}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] ?? "–"}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "26px";
+  };
+  const leave = () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move); sv.addEventListener("pointerleave", leave);
+}
+function drawMine() {
+  const h = G.st[G.opt.role].hist;
+  if (!h.length) { $("chMine").innerHTML = '<p class="sub">Your orders and stock will chart here as the weeks go by.</p>'; return; }
+  lineChart($("chMine"), [
+    { name: "Orders received", vals: h.map(r => r.inc), color: "var(--mute)", dash: true },
+    { name: "Your orders", vals: h.map(r => r.order), color: "var(--s1)" },
+    { name: "Stock minus owed", vals: h.map(r => r.inv - r.back), color: "var(--s2)" }], { h: 190, label: "Your history" });
+}
+
+// ---------- results ----------
+function renderResults() {
+  const sh = store.lastKind === "short" && store.short && store.short.lastGame;
+  $("shRes").classList.toggle("hide", !sh);
+  if (sh) { $("resEmpty").classList.add("hide"); $("resBody").classList.add("hide"); shResults(sh); return; }
+  const lg = store.lastGame;
+  $("resEmpty").classList.toggle("hide", !!lg); $("resBody").classList.toggle("hide", !lg);
+  if (!lg) return;
+  const g = replay(lg.opts, lg.orders), k = g.opt.role, run = store.runs[0];
+  const typ = simulate(g.opt, "typical"), dis = simulate(g.opt, "disciplined");
+  const bw = bullwhip(g), cust = g.cust.slice(1, WEEKS + 1);
+  const peakF = Math.max(...g.st[3].hist.map(h => h.order)), peakFw = g.st[3].hist.find(h => h.order === peakF).w;
+  const worstBack = Math.max(...g.st.map(s => Math.max(...s.hist.map(h => h.back))));
+  const maxCust = Math.max(...cust);
+  const me = g.st[k];
+  $("resTitle").textContent = "Debrief: " + ROLES[k] + ", " + SCEN[g.opt.scen].name + (g.opt.adv === "coach" || (g.opt.adv == null && g.opt.coach) ? " (coached)" : "");
+  const sc = scoreGame(g), gr = grade(sc.score), prev = lg.prev;
+  const lo = Math.min(0, sc.naive, sc.score), hi = Math.max(1200, sc.score, sc.naive), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = (a, b) => Math.abs(a - b) < 110;
+  $("resScore").innerHTML = `<div class="score"><div class="gr">${gr}</div><div><div class="big">${sc.score}</div><div class="sub">score · 1000 = a disciplined manager in your seat</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(sc.naive)};background:var(--bad)"></div><div class="lb" style="left:${pos(sc.naive)};${near(sc.naive, 1000) ? "margin-left:-30px" : ""}">typical ${sc.naive}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${near(sc.naive, 1000) ? "margin-left:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(sc.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(sc.score)};top:30px;color:var(--ink);font-weight:650">you ${sc.score}</div></div>
+    <p class="sub" style="margin-top:34px">${prev == null ? "First score with this exact setup." : sc.score > prev ? `<b>New best for this setup</b> (was ${prev}).` : `Best for this setup: ${prev}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>
+    ${sc.leverage < 1.15 ? `<div class="note">From this seat, with these teammates, even a perfect manager barely changes the chain's total (typical ${money(sc.naiveCost)} vs disciplined ${money(sc.expertCost)}). Most of the damage happened downstream of you. That's the lesson of this seat: you can't fix a system from the end of it. Your gauges are the fairer read here.</div>` : ""}`;
+  const ord = me.hist.map(h => h.order), inc = me.hist.map(h => h.inc);
+  const vr = a => { const m = a.reduce((x, y) => x + y, 0) / a.length; return a.reduce((x, y) => x + (y - m) ** 2, 0) / a.length; };
+  const amp = vr(inc) > 0 ? vr(ord) / vr(inc) : null;
+  const fb = fitPolicy(me.hist), beta = fb && fb.beta != null ? Math.max(0, fb.beta) : null;
+  const owedWeeks = me.hist.filter(h => h.back > 0).length, peakInv = Math.max(...me.hist.map(h => h.inv));
+  const chainX = chainCost(g) / chainCost(simulate(g.opt, "disciplined"));
+  const GA = [
+    { name: "How much you amplified", v: amp, good: 1.2, ok: 2, show: amp == null ? "–" : amp.toFixed(1) + "× the swing you received", dir: "Ideally low, 1.2× or less.", why: "Above 1, you passed a bigger whip up the chain than the one you were handed." },
+    { name: "Weight on your supply line", v: beta == null ? null : Math.abs(beta - 1), good: 0.25, ok: 0.6, show: beta == null ? "–" : beta.toFixed(2), dir: "Aim for 1.0.", why: "1 means you counted every case already on its way. Most players land near 0.3." },
+    { name: "Weeks you owed beer", v: owedWeeks, good: 3, ok: 8, show: owedWeeks + " of " + me.hist.length, dir: "Ideally 3 or fewer.", why: "Each case owed costs twice what a case stored does." },
+    { name: "Peak storeroom", v: peakInv, good: 24, ok: 48, show: peakInv + " cases", dir: "Ideally 24 or less (twice the starting 12).", why: "A big peak means beer you ordered twice arrived all at once." },
+    { name: "Whole chain vs a disciplined chain", v: chainX, good: 1.25, ok: 2, show: chainX.toFixed(1) + "×", dir: "Ideally 1.25× or less.", why: "Partly out of your hands with typical teammates. Turn on disciplined teammates to see your own effect clearly." }];
+  $("resGauges").innerHTML = GA.map(x => { const st = band(x.v, x.good, x.ok, false); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: ${x.show}</div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  const cc = chainCost(g), ratio = cc / chainCost(dis);
+  $("resSummary").innerHTML = `
+    <div class="grid">
+      <div class="tile"><div class="k">Your cost</div><div class="v">${money(me.cost)}</div></div>
+      <div class="tile"><div class="k">Whole chain cost</div><div class="v">${money(cc)}</div></div>
+      <div class="tile"><div class="k">Biggest customer week</div><div class="v">${maxCust}</div></div>
+      <div class="tile"><div class="k">Biggest factory order</div><div class="v">${peakF}</div></div>
+    </div>
+    <p>Customers never bought more than <b>${maxCust}</b> cases in a week, but the factory was asked for <b>${peakF}</b> in week ${peakFw}. ${worstBack > 0 ? `At the worst point, one company owed <b>${worstBack}</b> cases it didn't have.` : "Nobody ever fell behind, which is rare."}</p>
+    <p>Your chain cost ${ratio >= 1.05 ? `<b>${ratio.toFixed(1)}×</b> what a disciplined chain costs on the same demand` : "about the same as a disciplined chain on the same demand. Well played"} (${money(chainCost(dis))}). A chain of typical players costs ${money(chainCost(typ))}.</p>`;
+  lineChart($("chOrders"), [{ name: "Customers", vals: cust, color: "var(--mute)", dash: true }].concat(g.st.map((s, i) => ({ name: ROLES[i] + (i === k ? " (you)" : ""), vals: s.hist.map(h => h.order), color: SERIES[i], w: i === k ? 3 : 2 }))), { label: "Orders by company" });
+  lineChart($("chNet"), g.st.map((s, i) => ({ name: ROLES[i] + (i === k ? " (you)" : ""), vals: s.hist.map(h => h.inv - h.back), color: SERIES[i], w: i === k ? 3 : 2 })), { label: "Stock minus owed by company" });
+  $("resTable").innerHTML = `<table><tr><th>Company</th><th>Cost</th><th>Peak order</th><th>Bullwhip</th></tr>` +
+    g.st.map((s, i) => `<tr${i === k ? ' style="font-weight:650"' : ""}><td>${esc(ROLES[i])}${i === k ? " (you)" : ""}</td><td>${money(s.cost)}</td><td>${Math.max(...s.hist.map(h => h.order))}</td><td>${bw[i] == null ? "–" : (bw[i] >= 100 ? Math.round(bw[i]) : bw[i].toFixed(1)) + "×"}</td></tr>`).join("") +
+    `<tr><td>Disciplined chain</td><td>${money(chainCost(dis))}</td><td>${Math.max(...dis.st[3].hist.map(h => h.order))}</td><td>${bullwhip(dis)[3] == null ? "–" : bullwhip(dis)[3].toFixed(1) + "× (factory)"}</td></tr></table>
+    <p class="sub">Bullwhip = how much that company's orders varied, compared with customer demand. 1× means orders swung no more than real demand did. Anything above 1 is amplification.</p>`;
+  const f = fitPolicy(me.hist);
+  let fit;
+  if (!f) fit = `<p class="sub">Not enough variation in your orders to estimate your rule of thumb.</p>`;
+  else if (f.beta == null) fit = `<p>Your orders barely responded to your own stock level, so there's no clear rule to fit. You may have followed the incoming orders closely, which passes swings straight up the chain.</p>`;
+  else {
+    const b = Math.max(0, f.beta);
+    fit = `<p>Fitting Sterman's rule to your ${me.hist.length} orders: you closed about <b>${Math.round(f.alpha * 100)}%</b> of your stock gap each week, and gave stuff already on order a weight of about <b>${b.toFixed(2)}</b>.</p>
+      <p>${b >= 0.75 ? "That's close to the correct weight of 1. You counted your supply line, which is the single most important habit in this game." : b >= 0.4 ? "The correct weight is 1. You counted some of what was already coming, but not all of it, so you ordered some beer twice." : "The correct weight is 1. Like most players in the studies, you mostly ignored beer that was already on its way, so you kept ordering for a shortage you'd already fixed."}</p>
+      <p class="sub">This is an estimate from a short game, so treat it as a rough read, not a grade.</p>`;
+  }
+  $("resFit").innerHTML = fit;
+  const tries = [];
+  if (g.opt.vis === "own") tries.push("Replay the same setup with <b>Share customer data</b> on.");
+  if (!g.opt.fast) tries.push("Replay with <b>Shorter lead times</b> on and watch the factory line.");
+  if (!g.opt.assist) tries.push("Turn on <b>Show my supply line</b> and try to keep it near lead time × demand.");
+  if (g.opt.role !== 3) tries.push("Play the <b>Factory</b>. It's where the whip lands.");
+  if (g.opt.team !== "disciplined") tries.push("Turn on <b>Disciplined teammates</b> to see how much of the damage came from the others.");
+  $("resNext").innerHTML = "<ul>" + tries.slice(0, 3).map(t => `<li>${t}</li>`).join("") + "</ul>";
+}
+$("againBtn").onclick = () => go("play");
+
+// ---------- lab ----------
+let labScen = "step";
+function renderLab() {
+  const runs = store.runs;
+  $("labTable").innerHTML = runs.length ? `<table><tr><th>Run</th><th>Rules</th><th>You</th><th>Chain</th><th>Grade</th></tr>` +
+    runs.slice(0, 25).map(r => `<tr><td>${esc(ROLES[r.role])}<br><span class="mute">${esc(SCEN[r.scen].short)}</span></td><td style="text-align:left;font-size:12px">${[r.vis === "share" ? "shared data" : "", r.fast ? "fast" : "", r.team === "disciplined" ? "disc. team" : ""].filter(Boolean).join(", ") || "classic"}</td><td>${money(r.you)}</td><td>${money(r.chain)}</td><td>${r.grade ? r.grade + " " + r.score : "–"}</td></tr>`).join("") + "</table>"
+    : `<p class="sub">No finished runs yet.</p>`;
+  $("labScen").replaceChildren(...Object.keys(SCEN).map(k => chip(SCEN[k].name, labScen === k, () => { labScen = k; renderLab(); })));
+  const combos = [["Classic", {}], ["Shared data", { vis: "share" }], ["Shorter lead times", { fast: true }], ["Both fixes", { vis: "share", fast: true }]];
+  $("labMatrix").innerHTML = `<table><tr><th>Rules</th><th>Typical players</th><th>Disciplined</th><th>Factory peak (typical)</th></tr>` + combos.map(([name, o]) => {
+    const opts = Object.assign({ scen: labScen }, o), t = simulate(opts, "typical"), d = simulate(opts, "disciplined");
+    return `<tr><td>${name}</td><td>${money(chainCost(t))}</td><td>${money(chainCost(d))}</td><td>${Math.max(...t.st[3].hist.map(h => h.order))}</td></tr>`;
+  }).join("") + `</table>`;
+}
+
+// ---------- about / theme ----------
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+  if (G && !$("game").classList.contains("hide")) drawMine();
+  if (SG) shDraw();
+  if (!document.querySelector('section[data-tab="results"]').classList.contains("hide")) renderResults(); }, 200); });
+
+// ---------- the shortage ----------
+const MODES = { beer: ["The beer chain", "Run one link of a four-company chain. A small change in demand turns into a whip."], short: ["The shortage", "Compete with four other shops for scarce stock. When supply is shared by order size, everyone exaggerates."] };
+const SH_RULE_D = { orders: "Each shop gets a share in proportion to its unshipped orders. Ask for more, get more.", sales: "Each shop's share is set by what it sold before the shortage. A bigger order doesn't get a bigger share." };
+const SH_CXL_D = { firm: "Once ordered, it's yours. Everything unshipped is delivered eventually, wanted or not.", free: "Any shop can cancel unshipped orders at no cost, at any time." };
+const SH_ADV_D = { off: "No hints.", nudge: "Speaks up when phantom orders are piling up, or when you're falling behind by asking for too little.", coach: "Shows what the expert would order and why. Scored on a separate \"assisted\" board." };
+const daySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+function shStore() { if (!store.short) store.short = { rule: "orders", cxl: "firm", seed: daySeed(), game: null, orders: [], pb: {} }; return store.short; }
+const shPbKey = o => shKey(o) + "|" + o.seed + (o.adv === "coach" ? "|coach" : "");
+let shCancel = false;
+function shShow() { // which panel is visible on the Play tab
+  const mode = store.mode || "beer", busy = !!G || !!SG;
+  $("modeCard").classList.toggle("hide", busy);
+  $("modeChips").replaceChildren(...Object.keys(MODES).map(k => chip(MODES[k][0], mode === k, () => { store.mode = k; save(); shShow(); })));
+  $("modeDesc").textContent = MODES[mode][1];
+  if (!G) $("setup").classList.toggle("hide", busy || mode !== "beer");
+  $("shSetup").classList.toggle("hide", busy || mode !== "short");
+  $("shGame").classList.toggle("hide", !SG);
+  if (SG) shRender(); else if (mode === "short") shRenderSetup();
+}
+function shOpts() { const s = shStore(); return { rule: s.rule, cxl: s.cxl, seed: s.seed, adv: store.setup.adv || "nudge" }; }
+function shRenderSetup() {
+  const s = shStore(), adv = store.setup.adv || "nudge", pick = (id, names, cur, set) => $(id).replaceChildren(...Object.keys(names).map(k => chip(names[k], cur === k, () => { set(k); save(); shRenderSetup(); })));
+  pick("shRule", SH_RULE, s.rule, k => s.rule = k); $("shRuleD").textContent = SH_RULE_D[s.rule];
+  pick("shCxl", SH_CXL, s.cxl, k => s.cxl = k); $("shCxlD").textContent = SH_CXL_D[s.cxl];
+  pick("shAdv", { off: "Off", nudge: "Nudge", coach: "Coach" }, adv, k => { store.setup.adv = k; store.setup.coach = k === "coach"; }); $("shAdvD").textContent = SH_ADV_D[adv];
+  $("shSeedV").textContent = s.seed;
+  $("shSeed").replaceChildren(chip("Today's seed", s.seed === daySeed(), () => { s.seed = daySeed(); save(); shRenderSetup(); }), chip("New random seed", false, () => { s.seed = 1 + Math.floor(Math.random() * 999999); save(); shRenderSetup(); }));
+  const pb = s.pb[shPbKey(shOpts())];
+  $("shPb").textContent = pb == null ? "No score yet with this seed and these rules." : "Your best here: " + grade(pb) + " " + pb + ".";
+}
+$("shStart").onclick = () => { const s = shStore(); s.game = shOpts(); s.orders = []; SG = shNew(s.game); save(); shShow(); hdr(); window.scrollTo(0, 0); };
+$("shQuit").onclick = () => $("shQ").classList.remove("hide");
+$("shQN").onclick = () => $("shQ").classList.add("hide");
+$("shQY").onclick = () => { $("shQ").classList.add("hide"); const s = shStore(); s.game = null; s.orders = []; SG = null; save(); showSetup(); };
+function shRender() {
+  const g = SG, s = g.shops[0], h = s.hist[s.hist.length - 1];
+  $("shWk").textContent = "Week " + g.week;
+  $("shPace").innerHTML = pace(g.week - 1, 34, "Week " + g.week, "the new model's date isn't announced");
+  let news = "";
+  if (h && s.fill < 0.999) news += `<div class="note"><b>Supplier notice:</b> demand exceeds supply. Last week you had ${s.lastOpen} on order and ${h.got} shipped (${Math.round(s.fill * 100)}%).</div>`;
+  else if (h && g.week > 2 && s.hist.some(x => x.short)) news += `<div class="note"><b>Supplier notice:</b> your whole order shipped last week.</div>`;
+  if (g.w.news[g.week]) news += `<div class="note"><b>Trade press:</b> talk of extra production coming online soon. These stories aren't always right.</div>`;
+  $("shNews").innerHTML = news;
+  $("shArr").textContent = s.cur.arr; $("shWant").textContent = s.cur.want; $("shInv").textContent = s.inv;
+  $("shLost").textContent = s.cur.want - s.cur.sold; $("shLostT").classList.toggle("bad", s.cur.want > s.cur.sold);
+  $("shRoad").textContent = sum(s.pipe); $("shOpen").textContent = s.open; $("shProfit").textContent = shMoney(s.profit);
+  shCancel = false; $("shIn").value = h ? Math.max(0, h.q) : 10; shQuick(); shAdvice(); shDraw();
+}
+const shMoney = n => (n < 0 ? "−" : "") + money(Math.abs(Math.round(n)));
+function shQuick() {
+  const s = SG.shops[0], avg = Math.round(s.fc), c = [chip("0", false, () => $("shIn").value = 0), chip("A week's sales (" + avg + ")", false, () => $("shIn").value = avg), chip("Double (" + 2 * avg + ")", false, () => $("shIn").value = 2 * avg)];
+  if (SG.opt.cxl === "free" && s.open) c.push(chip((shCancel ? "✓ Cancelling " : "Cancel ") + s.open + " unshipped", shCancel, () => { shCancel = !shCancel; shQuick(); }));
+  $("shQuick").replaceChildren(...c);
+}
+function shAdvice() {
+  const g = SG, s = g.shops[0], o = g.opt, need = Math.round(shNeed(s)), short = s.fill < 0.999; let out = "";
+  if (o.adv === "coach") {
+    const q = shPolicy(g, 0, SH_EXPERT[shKey(o)]), can = q < 0 && o.cxl === "free" && s.open > 0;
+    const why = o.rule === "sales" ? "Your share is already set by past sales, so the expert only asks for what it can sell." : o.cxl === "free" ? "Cancelling is free, so the expert exaggerates while stock is short and cancels the rest once it isn't. The supplier pays for that." : s.since != null && g.week - s.since >= 5 ? "The expert exaggerated only in the first weeks of the shortage. Anything ordered now is likely to land after it's over." : short ? "Shares follow order size, so the expert exaggerates early, while there's still time to sell what it wins." : "No rationing right now. The expert keeps a cushion in case that changes.";
+    out += `<div class="note adv"><b class="tag">Coach</b>${can ? `The expert would <b>cancel</b> all ${s.open} unshipped and order <b>${Math.max(0, s.open + q)}</b>.` : `The expert would order <b>${Math.max(0, q)}</b>.`} ${why}</div>`;
+  }
+  if (o.adv !== "off") {
+    let n = null;
+    if (s.open > 2 * Math.max(need, 10) && o.cxl === "firm") n = `You have ${s.open} unshipped, and selling at your usual pace you need about ${need}. All of it is coming, and you can't cancel.`;
+    else if (!short && s.open === 0 && shPos(s) > 6 * s.fc) n = `You have about ${Math.round(shPos(s) / s.fc)} weeks of stock on the shelf or on the road. The new model will make leftovers worth much less.`;
+    else if (short && o.rule === "orders" && s.open < need) n = `You need about ${need} more than you have coming, and only ${s.open} is on order. The other shops are asking for more than they need.`;
+    if (n) out += `<div class="note adv"><b class="tag">Advisor</b>${n}</div>`;
+  }
+  $("shNote").innerHTML = out;
+}
+function shDraw() {
+  const h = SG.shops[0].hist;
+  if (!h.length) { $("shMine").innerHTML = '<p class="sub">Your shelf and your unshipped orders will chart here.</p>'; return; }
+  shLines($("shMine"), h);
+}
+function shLines(el, h) { lineChart(el, [{ name: "Customers wanted", vals: h.map(r => r.want), color: "var(--mute)", dash: true }, { name: "On the shelf", vals: h.map(r => r.inv), color: "var(--s1)" }, { name: "Ordered, not shipped", vals: h.map(r => r.open), color: "var(--s2)" }], { h: 190, label: "Your shop week by week" }); }
+$("shMinus").onclick = () => $("shIn").value = Math.max(0, (+$("shIn").value || 0) - 1);
+$("shPlus").onclick = () => $("shIn").value = Math.min(999, (+$("shIn").value || 0) + 1);
+$("shIn").addEventListener("keydown", e => { if (e.key === "Enter") $("shPlace").click(); });
+$("shPlace").onclick = () => {
+  const s = shStore(), me = SG.shops[0]; let q = Math.round(+$("shIn").value); if (!Number.isFinite(q) || q < 0) q = 0; if (q > 999) q = 999;
+  const wk = SG.week, dropped = shCancel ? me.open : 0;
+  shEnd(SG, q - dropped); s.orders.push(q - dropped);
+  if (SG.over) { shFinish(); return; }
+  save(); shShow(); hdr();
+  $("shAfter").innerHTML = `<div class="note">Week ${wk}: ${dropped ? `you cancelled ${dropped} and ` : "you "}ordered <b>${q}</b>. The supplier shipped you <b>${me.got}</b>, arriving in week ${wk + SH.lead}.</div>`;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
+function shFinish() {
+  const s = shStore(), o = SG.opt, sc = shScore(SG, shExpert(o)), key = shPbKey(o), prev = s.pb[key];
+  if (prev == null || sc > prev) s.pb[key] = sc;
+  s.lastGame = { opts: o, orders: s.orders.slice(), prev: prev == null ? null : prev }; s.game = null; s.orders = []; store.lastKind = "short"; SG = null; $("shAfter").innerHTML = ""; save(); showSetup(); go("results");
+}
+function shResults(lg) {
+  const o = lg.opts, g = shReplay(o, lg.orders), me = g.shops[0], ex = shExpert(o), hon = shBot(o, { max: 1, push: 0 }), wild = shBot(o, { max: 8, push: 1.5 }), sc = shScore(g, ex);
+  const top = Math.max(1100, sc), pos = v => (Math.max(0, Math.min(1, v / top)) * 100).toFixed(1) + "%", hs = shScore(hon, ex);
+  $("shRT").textContent = "Debrief: The shortage" + (o.adv === "coach" ? " (coached)" : "");
+  $("shRS").innerHTML = `<div class="score"><div class="gr">${grade(sc)}</div><div><div class="big">${sc}</div><div class="sub">score · 1000 = an expert in your shop, same seed</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with the expert"><div class="ln"></div><div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)}">expert 1000</div><div class="pt" style="left:${pos(sc)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(sc)};top:30px;color:var(--ink);font-weight:650">you ${sc}</div></div>
+    <p class="sub" style="margin-top:34px">${lg.prev == null ? "First score with this seed and these rules." : sc > lg.prev ? `<b>New best</b> (was ${lg.prev}).` : `Best here: ${lg.prev}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>
+    <table><tr><th>In your shop, this seed</th><th>Profit</th><th>Turned away</th><th>Left over</th></tr>${[["You", me], ["Expert", ex.shops[0]], ["Always asks for exactly what it needs", hon.shops[0]], ["Exaggerates the whole way through", wild.shops[0]]].map(([n, s]) => `<tr><td>${n}</td><td>${shMoney(s.profit)}</td><td>${s.lost}</td><td>${s.leftover}</td></tr>`).join("")}</table>
+    <p>Supply was cut from week ${g.w.start} to week ${g.w.stop - 1}, to ${g.w.low} a week for five shops that sell about 50 between them. The new model arrived after week ${g.w.end}.</p>`;
+  const served = me.sold / me.want, ratio = me.asked / me.want, exS = ex.shops[0].sold / ex.shops[0].want, exL = ex.shops[0].leftover;
+  const GA = [
+    { n: "Customers served", st: band(served, exS - 0.03, exS - 0.12, true), show: Math.round(served * 100) + "%", why: `Ideally high. The expert served ${Math.round(exS * 100)}% on this seed.` },
+    { n: "Left over when the new model came", st: band(me.leftover, Math.max(40, exL), Math.max(80, exL + 40), false), show: me.leftover + " gadgets", why: `Ideally low; each one cost you $${SH.left}. The expert had ${exL}. Counts the shelf, the road${o.cxl === "firm" ? " and firm orders not yet shipped" : ""}.` },
+    { n: "Ordered, compared with what customers wanted", st: o.cxl === "free" && o.rule === "orders" ? "na" : band(ratio, 1.3, 1.8, false), show: ratio.toFixed(1) + "×", why: o.cxl === "free" && o.rule === "orders" ? "Not graded under these rules, because exaggerating is free for you. That is the flaw in the rules." : "Ideally 1.3× or less. Above that, you were ordering phantoms." }];
+  $("shRG").innerHTML = GA.map(x => `<div class="gauge"><div class="st ${x.st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[x.st]}</div><div class="gb"><div><b>${x.n}</b>: ${x.show}</div><div class="sub">${x.why}</div></div></div>`).join("");
+  lineChart($("shC1"), [{ name: "On the supplier's books", vals: g.book.map(b => b.open), color: "var(--s2)" }, { name: "Really needed by the five shops", vals: g.book.map(b => b.need), color: "var(--s1)" }], { label: "Orders on the books against real need" });
+  const pk = g.book.reduce((a, b) => b.open > a.open ? b : a);
+  $("shC1T").textContent = `At the peak, in week ${pk.wk}, the supplier had ${pk.open} on its books. The shops needed about ${pk.need}. Customers were buying about ${pk.real} a week.`;
+  shLines($("shC2"), me.hist);
+  const rows = []; for (const rule of ["orders", "sales"]) for (const cxl of ["firm", "free"]) { const b = shBot({ seed: o.seed, rule, cxl }, rule === "sales" ? { max: 1, push: 0 } : { max: SH_RIVAL.max, push: 1 }); rows.push([rule, cxl, mean(b.shops.map(s => s.profit)), Math.max(...b.book.map(x => x.open))]); }
+  $("shRR").innerHTML = `<p class="sub" style="margin-top:0">All five shops run by the computer, on your seed, with the same supply and the same customers.</p><table><tr><th>Rules</th><th>Average shop profit</th><th>Peak on supplier's books</th></tr>${rows.map(r => `<tr${r[0] === o.rule && r[1] === o.cxl ? ' style="font-weight:650"' : ""}><td>${SH_RULE[r[0]]}, ${SH_CXL[r[1]].toLowerCase()}</td><td>${shMoney(r[2])}</td><td>${r[3]}</td></tr>`).join("")}</table><p class="sub">The computer shops exaggerate only where the rule rewards it.</p>`;
+  $("shRN").innerHTML = "<ul>" + [o.rule === "orders" ? "Replay this seed with stock shared <b>By past sales</b>. The supply is identical." : "Replay this seed with stock shared <b>By order size</b> and see how long you stay honest.", o.cxl === "firm" ? "Turn on <b>Free cancellation</b>, then look at what the supplier saw." : "Switch to <b>Firm orders</b>, where every exaggeration arrives."].map(t => `<li>${t}</li>`).join("") + "</ul>";
+}
+$("shAgain").onclick = () => go("play");
+
+// ---------- boot ----------
+load(); applyTheme();
+$("bId").textContent = BUILD; $("bStamp").textContent = STAMP; $("badge").textContent = BUILD + " · " + STAMP;
+$("bSave").textContent = (() => { try { localStorage.setItem("bw.t", "1"); localStorage.removeItem("bw.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+if (store.game) { G = replay(store.game, store.orders); if (G.over) { store.game = null; save(); G = null; showSetup(); } else showGame(); }
+else if (store.short && store.short.game) { SG = shReplay(store.short.game, store.short.orders); store.mode = "short"; showSetup(); }
+else showSetup();
+</script>
+</body>
+</html>

@@ -1,0 +1,988 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Envelope</title>
+<!-- BUILD: ARCD-20261023-1732Z | SHIPPED: 2026-10-23T17:32:25Z -->
+<meta name="build-id" content="ARCD-20261023-1732Z">
+<meta name="shipped-utc" content="2026-10-23T17:32:25Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#c2410c;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb923c;--acc-ink:#1a0c04;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb923c;--acc-ink:#1a0c04;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+#map{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);touch-action:none;background:var(--chip)}
+.inst{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.inst .tile{padding:8px}
+.inst .v{font-size:20px;font-variant-numeric:tabular-nums}
+.inst .k{font-size:11px}
+.hot .v{color:var(--bad)} .warmish .v{color:var(--okc)}
+.ctlrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.hold{min-height:84px;border-radius:14px;border:2px solid var(--line);font:inherit;font-size:20px;font-weight:800;letter-spacing:.06em;color:var(--ink);background:var(--card);user-select:none;-webkit-user-select:none;touch-action:none;cursor:pointer}
+.hold small{display:block;font-size:11px;font-weight:500;letter-spacing:0;color:var(--mute)}
+#burnBtn{border-color:var(--acc)} #burnBtn.on{background:var(--acc);color:var(--acc-ink)} #burnBtn.on small{color:var(--acc-ink)}
+#ventBtn{border-color:var(--s1)} #ventBtn.on{background:var(--s1);color:#fff}
+.ladder{display:flex;flex-direction:column-reverse;gap:2px;font-size:12px;margin-top:6px}
+.ladder .r{display:grid;grid-template-columns:64px 28px 1fr;align-items:center;gap:6px;padding:3px 6px;border-radius:6px}
+.ladder .r.me{background:color-mix(in srgb,var(--acc) 18%,transparent);font-weight:700}
+.ladder .ar{display:inline-block;font-size:16px;line-height:1}
+.speeds{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.daycard .fc td{padding:3px 6px}
+#revealMap{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+</style>
+</head>
+<body>
+<header><h1>Envelope</h1><div class="meta" id="hdr">hot air · heavy decisions</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>You can't steer a balloon. You can only choose your height.</h2>
+    <p class="sub" style="margin:0">A short burn starts lifting you a few seconds later, but the climb keeps building long after you let go, and the heat stays for minutes. The wind blows a different way at every height, so the only way to get somewhere is to pick the right layer at the right time. And the most important decisions happen on the ground, before you inflate. Scores compare you to an expert pilot flying the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No flight in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">Your flight and the expert's</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>How a hot-air balloon flies</h2>
+    <details open><summary>Lift is a density difference</summary><p>Hot air is lighter than cool air. A typical sport balloon holds about 77,000 cubic feet (2,190 m³) of air. Heated to around 100 °C on a cool morning at sea level, that air weighs roughly 600 kg less than the same volume of outside air, and that difference has to carry the envelope, basket, burners, fuel tanks and people. On a hot day, or at a high field like Albuquerque's (about 5,000 ft), the outside air is thinner and warmer, so the same balloon carries much less. That's why flight manuals have load charts, why most flying happens in the cool of early morning, and why the "Morning call" mission matters.</p></details>
+    <details><summary>The envelope has a temperature limit</summary><p>Envelope fabric weakens with heat. The type certificates for balloons of this size set the limit at 120 °C (250 °F), and many envelopes carry a temperature flag or gauge. Pilots plan loads so that normal flight leaves a margin below the limit, because the margin is what lets you climb away from trouble.</p></details>
+    <details><summary>Quick to start, slow to stop</summary><p>A 3–5 second burn reaches the top of the envelope and starts lifting within a few seconds. But thousands of kilograms of air are now moving, so the climb keeps building for 15–20 seconds after you let go, and the extra heat takes minutes to fade. A normal round balloon climbs and descends at up to around 600 feet per minute. Beginners burn when they see themselves sinking and then shoot upward; experienced pilots burn in short bursts for where they'll be, not where they are. It's the same lesson as the supply chain in Bullwhip: delays turn reactions into oscillations.</p></details>
+    <details><summary>Steering with the wind</summary><p>A balloon moves with the air it's in, so it never feels wind: the basket is calm even at 20 knots. The only control over direction is height, because wind direction and speed change with altitude. Near the ground, friction slows the wind and turns it; in the Northern Hemisphere, winds commonly turn clockwise (veer) with height. Before launch, pilots release small helium "pibal" balloons and watch which way they go at each height. In the air, the GPS track tells you the wind at your level.</p></details>
+    <details><summary>The Albuquerque box</summary><p>On some calm, clear fall mornings in Albuquerque, cool air that drained down the Rio Grande valley overnight sits under an inversion a few hundred feet deep and flows from the north. Above it the wind often comes from the south. Pilots take off heading south, climb into the southerly flow to come back north, and drop down again, flying a loop and landing near where they started. The National Weather Service describes it as a few-days-a-year event: a 10-year check found about two box days between October 5 and 15. Sunshine breaks it up by mid-morning. "The box" mission is a fictional valley with the same kind of winds.</p></details>
+  </div>
+  <div class="card"><h2>Decisions that matter more than flying skill</h2>
+    <details open><summary>Power lines</summary><p>Contact with power lines is one of the deadliest kinds of balloon accident. In 2016 near Lockhart, Texas, a commercial balloon struck power lines and all 16 people aboard died, the deadliest balloon accident in US history. The NTSB found the pilot's pattern of poor decision-making led to launching and to continuing into fog and clouds, which led to the balloon descending near or into a power line. It cited the pilot's impairing medical conditions and medications and the FAA's policy of not requiring medical certificates for commercial balloon pilots as contributing. The FAA later issued a rule, signed in November 2022, requiring commercial balloon pilots carrying passengers for hire to hold a second-class medical certificate.</p></details>
+    <details><summary>Minimum altitudes</summary><p>US rules (14 CFR 91.119) require aircraft, balloons included, to stay at least 1,000 feet above the highest obstacle over congested areas, except when necessary for takeoff or landing. The game counts the time you spend lower than that over towns.</p></details>
+    <details><summary>The point of no return</summary><p>Stop heating altogether and the balloon doesn't just drift down: it keeps speeding up as the envelope cools, toward something like 1,200–1,600 feet per minute. Somewhere in that range the rushing air can pinch the mouth of the envelope shut. After that, the burner can't heat the air inside. The last-ditch option is a burn-through: burning into the collapsed lower envelope in the hope that the still-inflated portion above the equator catches enough heat to slow the descent. It may work, it may partly work, or the whole envelope may burn. It's a high-risk maneuver whose real lesson is never to need it: manage the descent rate early. In the game, a burn-through recovers fully, partly, or fails, with odds that are illustrations, not statistics.</p></details>
+    <details><summary>Takeoff and landing math</summary><p>Takeoffs and landings are happiest in 8 knots or less; stronger or gusting winds get tricky. Your landing momentum comes from the wind in the lowest 250 feet you descend through, not just the surface reading, unless the field is long enough to absorb it. That turns into simple arithmetic: coming over 50-ft trees at 300 fpm takes about 10 seconds, and in 8 knots you drift about 135 ft in that time, before the basket even touches and starts dragging. The game uses about 24 ft of field per knot plus 33 ft. Takeoff is the same in reverse: how many seconds until the downwind edge arrives, and can you climb over the obstacles there in that time with today's load and temperature?</p></details>
+    <details><summary>Cloud clearance</summary><p>Balloons fly under the same visual flight rules as other aircraft (14 CFR 91.155). In most controlled airspace below 10,000 ft, that means 3 miles of visibility and staying 500 ft below, 1,000 ft above and 2,000 ft horizontally from clouds. Near the ground in uncontrolled airspace by day the minimums are lower, but a low ceiling still caps how high you can go, and fog hides the fields you need to land in. The Lockhart flight continued above fog and clouds.</p></details>
+    <details><summary>Hot days</summary><p>Over about 90 °F, a flight gets hard on the people aboard, and the balloon has to run its envelope hotter to carry the same weight, especially if it climbs high. Hot days call for lighter loads, lower flights, or staying on the ground.</p></details>
+    <details><summary>Fuel</summary><p>Burners are powerful but used in short bursts: the FAA's Balloon Flying Handbook describes a typical burner at about 18.5 million BTU an hour, around 200 gallons an hour with the flame on, and an average balloon needing one 4-second burn every 25 to 40 seconds to stay level. Weather moves that a lot. On a summer day you may burn every 30–60 seconds; in winter, every 1–3 minutes. A hot envelope loses heat much faster (radiation grows with the fourth power of temperature), and on a hot day the envelope has to run hotter to carry the same weight. So 40 gallons that lasts a comfortable two hours on a winter morning may give you a bit over one in summer. There's no regulatory fuel reserve for balloons the way there is for airplanes. Pilots set their own, and the game uses a common kind of habit: land with at least a quarter of your fuel. Fuel is your ability to say "not this field".</p></details>
+    <details><summary>Go/no-go, and judging decisions by the dice</summary><p>Most balloon accidents are decided before lift-off: winds forecast to rise by landing time, fog in the low fields, storms in the area, or a load too heavy for the day's temperature. The "Morning call" mission scores the decision, using the real risk of each choice, not whether you got lucky. A bad call that worked out is still a bad call. Poker players call judging a decision by its outcome "resulting", and it's how risky habits get reinforced.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>FAA, <i>Balloon Flying Handbook</i> (FAA-H-8083-11).</li>
+    <li>NTSB, <i>Heater Balloon Collision with Power Lines and Ground Impact, Lockhart, Texas, July 30, 2016</i> (AAR-17/03).</li>
+    <li>National Weather Service Albuquerque, Balloon Fiesta climatology and the "box".</li>
+    <li>Duke, A. <i>Thinking in Bets</i> (2018), on separating decision quality from outcomes.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser. Keyboard: hold Space to burn, hold V to vent, P to pause.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A teaching model, simplified on purpose; not a flight simulator and not training for real flight. Balloon: 2,190 m³ envelope, 120 °C limit, 210 kg empty system, 85 kg pilot, 80 kg per passenger, two 20-gallon tanks (40 gal). Lift is the envelope volume times outside air density times (1 − outside temperature ÷ envelope temperature). The burner is rated like the typical burner in the FAA Balloon Flying Handbook (about 18.5 million BTU/hr, roughly 200 gallons an hour while the flame is on); about 70% of that heat is assumed to end up in the envelope. The envelope loses heat by convection (more when air rushes past it in a fast descent) and by radiation, which grows with the fourth power of its temperature, so hot days cost far more fuel than cold ones. Level flight works out to a 4–5 second burn about every 70 seconds at 20 °F (about 13 gal/hr) and about every 40–45 seconds at 86 °F (about 23 gal/hr), so 40 gallons lasts roughly 3 hours level on a cold morning and under 2 hours on a hot one, less with climbs and maneuvering. The vent dumps hot air quickly. Vertical motion includes drag and the inertia of the air inside and around the envelope, which is what makes it slow to respond. Burner heat reaches the envelope 3 seconds after the burn, so a 3–5 second burn starts lifting within a few seconds; drag is set so a normal balloon climbs and descends at up to around 600 fpm. The atmosphere cools 6.5 °C per km, except under a morning inversion. Winds are interpolated between layers and drift you exactly; turbulence and stronger surface winds arrive when the morning heats up. With no heat, the envelope cools faster the faster it falls, so the descent builds toward about 1,200–1,600 fpm; past about 1,200 fpm for several seconds the mouth pinches shut and the burner stops working. Holding the burner for 5 seconds while collapsed attempts a burn-through: about 30% recover fully, 30% recover with a scorched envelope that holds heat poorly, and 40% set the envelope on fire. Power lines are 12 m tall; crossing below 14 m counts as contact. Landing momentum is the average wind in the lowest 250 ft; after touchdown the basket drags for about 4 seconds of ground speed plus 10 m, and anything in that distance (trees, buildings, water, a fence line) is where you stop. The expert pilot sees only what you see: its own instruments, the GPS track and the pre-flight wind readings. It plans two legs ahead every minute. Morning call: maximum loads come from the same lift formula at the field's elevation and temperature, planned to 100 °C; climb rate comes from the spare lift against drag; the flight math is worked on the forecast plus 5 °F; risks are fixed numbers per hazard and are illustrations, not statistics. Pilot-experience details (burner response, ~600 fpm rates, the 1,200–1,600 fpm no-heat descent and mouth collapse, 8 kt limits, the lowest 250 ft as landing momentum, hot-day limits, field-length and cloud-clearance math) were checked with a commercial balloon pilot and instructor.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// ENVELOPE — a teaching model of hot-air balloon flight.
+// Physics: lift from the density difference between hot and ambient air; envelope heat from the burner,
+// lost to the outside air; drag; added mass. Steering only by choosing altitude in layered winds.
+// Numbers are for a ~77,000 cu ft (2,190 m³) sport balloon: 120 °C envelope limit and ~700 kg maximum
+// take-off mass, as on European type certificates for that size. Everything else is simplified on purpose.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const FT = 3.28084, KT = 1.94384, GAL_KG = 1.93;   // m→ft, m/s→kt, kg of propane per US gallon
+
+const B = {
+  V: 2190, Tmax: 393.15, cp: 1005, Uc: 400, Krad: 2.8e-5, burnerW: 3.49e6, burnKgS: 0.108, ventK: 0.022,
+  CdA: 75, added: 0.15, heatDelay: 3, g: 9.81, empty: 210, pilot: 85, pax: 80, tankGal: 20, tanks: 2
+};
+// ---------- atmosphere ----------
+// ambient temperature (K) at height above the field; an optional inversion: cold pooled air below `top`, warmer air above
+function Tamb(w, h) { let T = w.T0 - 0.0065 * h; if (w.inv) T += h < w.inv.top ? 0 : w.inv.dT * Math.exp(-(h - w.inv.top) / 600); return T; }
+function Pamb(w, h) { return w.P0 * Math.exp(-B.g * (h) / (287.05 * Tamb(w, h / 2))); }
+function rho(w, h) { return Pamb(w, h) / (287.05 * Tamb(w, h)); }
+function liftKg(w, h, Te) { const r = rho(w, h); return B.V * r * (1 - Tamb(w, h) / Te); }
+// ---------- winds: layers given as [heightAGL m, from-direction deg, speed m/s]; returns velocity the balloon drifts with
+function windAt(w, h, t) {
+  const L = w.layers; let i = 0; while (i < L.length - 2 && h > L[i + 1][0]) i++;
+  const a = L[i], b = L[i + 1], f = clamp((h - a[0]) / (b[0] - a[0]), 0, 1);
+  const comp = l => { const th = l[1] * Math.PI / 180; return [-l[2] * Math.sin(th), -l[2] * Math.cos(th)]; }; // wind FROM th blows toward th+180
+  let [ua, va] = comp(a), [ub, vb] = comp(b), u = ua + (ub - ua) * f, v = va + (vb - va) * f;
+  if (w.breakup && t > w.breakup.at && h < 400) {   // after the surface heats, the low-level pattern mixes out toward the upper flow and strengthens
+    const k = clamp((t - w.breakup.at) / 1800, 0, 1), up = comp(w.breakup.to);
+    u = u + (up[0] - u) * k; v = v + (up[1] - v) * k;
+  }
+  return [u, v];
+}
+function dirSpd(u, v) { const s = Math.hypot(u, v); let d = Math.atan2(-u, -v) * 180 / Math.PI; if (d < 0) d += 360; return [Math.round(d) % 360, s]; }
+
+// ---------- terrain: 200 m cells ----------
+const CELL = 200, NC = 120;
+const LAND = { pasture: 0, crop: 1, trees: 2, town: 3, water: 4 };
+function terrainNew(r, opts) {
+  const g = new Uint8Array(NC * NC);
+  for (let i = 0; i < NC * NC; i++) g[i] = r() < 0.45 ? LAND.crop : LAND.pasture;
+  const blob = (kind, n, rad) => { for (let k = 0; k < n; k++) { const cx = Math.floor(r() * NC), cy = Math.floor(r() * NC), rr = rad * (0.6 + 0.8 * r()); for (let y = 0; y < NC; y++) for (let x = 0; x < NC; x++) { const d = Math.hypot(x - cx, y - cy) + 1.5 * (r() - 0.5); if (d < rr) g[y * NC + x] = kind; } } };
+  blob(LAND.trees, 30, 3.2); blob(LAND.town, opts.towns || 3, 3.5);
+  // a river
+  let x = Math.floor(NC * (0.15 + 0.7 * r())); for (let y = 0; y < NC; y++) { g[y * NC + x] = LAND.water; if (r() < 0.3) x = clamp(x + (r() < 0.5 ? -1 : 1), 1, NC - 2); g[y * NC + x] = LAND.water; }
+  // power lines along a few section roads (x = const or y = const), 12 m tall
+  const lines = [];
+  for (let k = 0; k < (opts.lines || 4); k++) { const c = (4 + Math.floor(r() * (NC - 8))) * CELL; lines.push(k % 2 ? { x: c } : { y: c }); }
+  return { g, lines, at(x, y) { const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL); if (cx < 0 || cy < 0 || cx >= NC || cy >= NC) return LAND.trees; return g[cy * NC + cx]; } };
+}
+function setCell(T, x, y, kind, rad) { const cx = Math.floor(x / CELL), cy = Math.floor(y / CELL); for (let dy = -rad; dy <= rad; dy++) for (let dx = -rad; dx <= rad; dx++) { const X = cx + dx, Y = cy + dy; if (X >= 0 && Y >= 0 && X < NC && Y < NC) T.g[Y * NC + X] = kind; } }
+
+// ---------- missions ----------
+const MISSIONS = {
+  level: { name: "Level off", limit: 900, speed: 2 },
+  layers: { name: "Steer by layers", limit: 5400, speed: 6 },
+  box: { name: "The box", limit: 5400, speed: 6 }
+};
+function balNew(m, seed) {
+  const r = rng(seed * 7 + m.length * 101);
+  const w = { T0: 278 + 10 * r(), P0: 101325, layers: null, inv: null, breakup: null, elevFt: 800 };
+  let pax = 2, start = [NC * CELL / 2, NC * CELL / 2], target = null;
+  if (m === "level") { w.layers = [[0, 200, 1.5], [300, 230, 3], [700, 250, 5], [1500, 260, 7], [3000, 270, 9]]; pax = 1 + Math.floor(r() * 3); }
+  if (m === "layers") {
+    const base = Math.floor(r() * 360), spread = 70 + 70 * r(), sgn = r() < 0.5 ? -1 : 1;   // directions turn with height
+    w.layers = [[0, base, 1.5 + r()], [150, base + sgn * spread * 0.25, 2.5 + 2 * r()], [400, base + sgn * spread * 0.55, 4 + 2 * r()], [800, base + sgn * spread * 0.8, 5 + 3 * r()], [1500, base + sgn * spread, 7 + 3 * r()], [3000, base + sgn * spread * 1.1, 10]];
+    w.breakup = { at: 4200 + 900 * r(), to: [0, base + sgn * spread * 0.6, 7] };
+  }
+  if (m === "box") {
+    w.elevFt = 5000; w.P0 = 84300; w.T0 = 276 + 6 * r();
+    const top = 180 + 120 * r(), sN = 2 + 1.5 * r(), sS = 3 + 3 * r(), tilt = -25 + 50 * r();
+    w.inv = { top, dT: 4 + 3 * r() };
+    w.layers = [[0, 0 + tilt * 0.3, sN], [top * 0.8, 10 + tilt * 0.3, sN * 1.1], [top * 1.25, 180 + tilt, sS], [900, 190 + tilt, sS + 1], [1500, 210 + tilt, sS + 3], [3000, 240, 12]];
+    w.breakup = { at: 3600 + 1800 * r(), to: [0, 210 + tilt, 5] };
+    pax = 1 + Math.floor(r() * 2);
+  }
+  const T = terrainNew(r, { towns: m === "box" ? 6 : 10, lines: m === "level" ? 0 : 12 });
+  setCell(T, start[0], start[1], LAND.pasture, 1);
+  const g = { kind: "bal", m, seed, w, T, t: 0, x: start[0], y: start[1], h: 0, v: 0, fuel: B.tankGal * B.tanks, start: start.slice(), target, pax,
+    burn: 0, vent: 0, flying: false, landed: false, over: false, maxTe: 0, overT: 0, burnS: 0, ventS: 0, lowTown: 0, strike: false, close: 0, track: [], ev: [], bandS: 0, maxH: 0, touch: null };
+  g.mass = B.empty + B.pilot + B.pax * pax + g.fuel * GAL_KG;
+  // stand the balloon up just short of neutral buoyancy
+  g.Te = equilibTe(g, 0) - 2;
+  if (m === "layers") { g.target = placeTarget(g, r); setCell(T, g.target[0], g.target[1], LAND.pasture, 1); }
+  if (m === "box") g.target = start.slice();
+  if (m === "level") g.targetH = 1000 / FT;
+  return g;
+}
+function equilibTe(g, h) { const r = rho(g.w, h), Ta = Tamb(g.w, h); const m = g.mass; return Ta / (1 - m / (B.V * r)); }
+// a reachable target: drift a reference plan (low layer, then a mid layer) and put the field where it ends
+function placeTarget(g, r) {
+  const hs = [90, 210, 400, 650, 800];
+  for (let k = 0; k < 40; k++) {
+    const t1 = 600 + 1200 * r(), t2 = 600 + 1200 * r(), h1 = hs[Math.floor(r() * hs.length)], h2 = hs[Math.floor(r() * hs.length)];
+    let x = g.x, y = g.y;
+    for (let t = 0; t < t1 + t2; t += 10) { const [u, v] = windAt(g.w, t < t1 ? h1 : h2, t); x += u * 10; y += v * 10; }
+    const d = Math.hypot(x - g.x, y - g.y);
+    if (x > 2000 && y > 2000 && x < NC * CELL - 2000 && y < NC * CELL - 2000 && d > 4000 && t1 + t2 >= MINFLIGHT) return [x, y];
+  }
+  return [g.x + 5000, g.y];
+}
+// one second of flight. inp = {burn:0|1, vent:0|1}
+function balStep(g, inp) {
+  if (g.over) return;
+  const w = g.w, dt = 1;
+  const burning = inp.burn && g.fuel > 0, venting = !!inp.vent;
+  const Ta = Tamb(w, g.h), r = rho(w, g.h), mIn = B.V * r * Ta / g.Te;
+  // heat loss: convection (stronger when air rushes past a falling envelope) plus radiation, which grows with the 4th power of temperature
+  let Q = -B.Uc * (1 + 5 * Math.abs(g.v)) * (g.Te - Ta) - B.Krad * (Math.pow(g.Te, 4) - Math.pow(Ta, 4));
+  // the flame's heat takes a few seconds to rise to the crown and mix: it arrives heatDelay seconds after the burn
+  if (!g.heatQ) g.heatQ = [];
+  // a collapsed (pinched-shut) mouth: the flame can't get heat into the envelope, unless a burn-through recovers it
+  let eff = g.collapsed ? 0 : g.damaged ? 0.55 : 1;
+  if (g.collapsed && burning) { g.btS = (g.btS || 0) + 1; if (g.btS >= 5) { const rr = rng((g.seed * 7919 + g.t * 104729 + 31) % 2147483647); rr(); rr(); const roll = rr();
+      if (roll < 0.3) { g.collapsed = false; g.damaged = true; g.ev.push([g.t, "Burn-through worked: the mouth reopened and the envelope caught the heat. The lower panels are scorched."]); eff = 0.55; }
+      else if (roll < 0.6) { g.collapsed = false; g.damaged = true; g.ev.push([g.t, "Burn-through partly worked: some heat is getting in, but the scorched envelope holds it poorly."]); eff = 0.55; }
+      else { g.burned = true; g.ev.push([g.t, "Burn-through failed: the envelope caught fire."]); } } }
+  g.heatQ.push(burning ? B.burnerW * eff : 0); if (g.heatQ.length > B.heatDelay) Q += g.heatQ.shift();
+  if (burning) { g.fuel = Math.max(0, g.fuel - B.burnKgS / GAL_KG * dt); g.mass -= B.burnKgS * dt; g.burnS++; }
+  g.Te += Q * dt / (mIn * B.cp);
+  if (venting) { g.Te -= B.ventK * (g.Te - Ta) * dt; g.ventS++; }
+  g.Te = Math.max(Ta, g.Te);
+  if (g.Te > B.Tmax) g.overT++;
+  g.maxTe = Math.max(g.maxTe, g.Te);
+  // vertical: buoyancy − weight − drag, with air inside and added mass moving too
+  const L = liftKg(w, g.h, g.Te) * (g.collapsed ? 0.85 : 1), net = (L - g.mass) * B.g, M = g.mass + mIn + B.added * B.V * r;
+  const turb = w.breakup && g.t > w.breakup.at ? 0.25 * Math.sin(g.t * 0.07 + g.seed) * clamp((g.t - w.breakup.at) / 1200, 0, 1) : 0;
+  let a = (net - B.CdA * r * g.v * Math.abs(g.v)) / M + turb * 0.05;
+  if (!g.flying && g.h <= 0 && net <= 0) { g.v = 0; a = 0; }
+  else if (!g.flying && net > 0) { g.flying = true; g.liftT = g.t; g.ev.push([g.t, "Lift-off."]); }
+  if (g.burned) a = (-(g.mass + 30) * B.g - B.CdA * 0.3 * r * g.v * Math.abs(g.v)) / M;   // a burning envelope: little lift, little drag
+  g.v += a * dt; g.h += g.v * dt; g.aEst = a;
+  // descending past about 1,200 fpm, the mouth can pinch shut
+  if (g.flying && !g.collapsed && !g.burned && g.v < -6.1) { g.fastS = (g.fastS || 0) + 1; if (g.fastS >= 6) { g.collapsed = true; g.btS = 0; g.ev.push([g.t, `Descending at ${Math.round(-g.v * FT * 60)} fpm, the mouth pinched shut. The burner can't heat the envelope.`]); } } else if (g.v > -5) g.fastS = 0;
+  g.minV = Math.min(g.minV ?? 0, g.v);
+  // horizontal drift with the wind at this height
+  if (g.flying) { const [u, v] = windAt(w, Math.max(0, g.h), g.t); g.x += u * dt; g.y += v * dt; }
+  g.maxH = Math.max(g.maxH, g.h);
+  // power lines: crossing one low is the classic fatal balloon accident
+  if (g.flying && g.prev) for (const ln of g.T.lines) {
+    const crossed = ln.x != null ? (g.prev[0] - ln.x) * (g.x - ln.x) < 0 : (g.prev[1] - ln.y) * (g.y - ln.y) < 0;
+    if (crossed && g.h < 14) { g.strike = true; g.ev.push([g.t, "Contact with power lines."]); }
+    else if (crossed && g.h < 40) { g.close++; g.ev.push([g.t, `Crossed power lines with only ${Math.round(g.h * FT)} ft to spare.`]); }
+  }
+  g.prev = [g.x, g.y];
+  if (g.flying && g.T.at(g.x, g.y) === LAND.town && g.h < 1000 / FT && g.h > 15) g.lowTown++;
+  if (g.m === "level" && Math.abs(g.h - g.targetH) <= 100 / FT) g.bandS++;
+  if (g.t % 10 === 0) g.track.push([Math.round(g.x), Math.round(g.y), Math.round(g.h)]);
+  g.t++;
+  // touchdown
+  if (g.flying && g.h <= 0) {
+    const lw = landingWind(g), land = g.T.at(g.x, g.y), room = roomAhead(g, lw);
+    g.touch = { vz: -g.v, wind: Math.hypot(lw[0], lw[1]), land, x: g.x, y: g.y, t: g.t, room: room.d, stopIn: room.blocker, need: stopNeed(Math.hypot(lw[0], lw[1])) };
+    g.h = 0; g.v = 0; g.landed = true; g.over = true;
+    g.ev.push([g.t, "Touchdown."]);
+  }
+  if (g.m === "level" && (g.bandS >= 300 || g.t >= MISSIONS.level.limit)) g.over = true;
+  if (g.m !== "level" && g.t >= MISSIONS[g.m].limit && !g.over) { g.over = true; g.timeout = true; g.ev.push([g.t, "Out of time: the morning's thermals arrived and you had to put it down wherever you were."]); }
+  if (g.strike) g.over = true;
+}
+// landing momentum comes from the wind in the lowest 250 ft (76 m) you descend through
+function landingWind(g) { let u = 0, v = 0, n = 0; for (let h = 0; h <= 76; h += 8) { const w = windAt(g.w, h, g.t); u += w[0]; v += w[1]; n++; } return [u / n, v / n]; }
+// after touchdown the basket drags while the envelope is deflated: model it as ~4 s at ground speed plus 10 m
+function stopNeed(spd) { return 10 + 4 * spd; }
+function roomAhead(g, lw) {
+  const s = Math.hypot(lw[0], lw[1]); if (s < 0.2) return { d: 999, blocker: null };
+  const ux = lw[0] / s, uy = lw[1] / s;
+  for (let d = 0; d <= 300; d += 5) { const x = g.x + ux * d, y = g.y + uy * d, k = g.T.at(x, y);
+    if (k >= 2) return { d, blocker: ["", "", "trees", "buildings", "water"][k] };
+    for (const ln of g.T.lines) if ((ln.x != null && Math.abs(ln.x - x) < 3) || (ln.y != null && Math.abs(ln.y - y) < 3)) return { d, blocker: "a fence line and power poles" }; }
+  return { d: 999, blocker: null };
+}
+// ---------- scoring ----------
+function balReport(g) {
+  const R = { collapsed: !!g.collapsed || !!g.damaged || !!g.burned, burned: !!g.burned, damaged: !!g.damaged, maxDescFpm: Math.round(-(g.minV || 0) * FT * 60), fuelLeft: g.fuel, fuelPct: g.fuel / (B.tankGal * B.tanks), overT: g.overT, maxTeF: Math.round((g.maxTe - 273.15) * 9 / 5 + 32), strike: g.strike, close: g.close, lowTown: g.lowTown, t: g.t };
+  if (g.m === "level") {
+    R.band = g.bandS; R.overshootFt = Math.max(0, Math.round((g.maxH - g.targetH) * FT));
+    let p = (g.burned ? 0.03 : g.collapsed || g.damaged ? 0.3 : 1) * 2 * g.bandS + (g.bandS >= 300 ? 0.5 * (MISSIONS.level.limit - g.t) : 0) + 4 * g.fuel - 3 * g.overT - 0.3 * Math.max(0, R.overshootFt - 100);
+    R.points = Math.max(1, Math.round(p)); return R;
+  }
+  const tc = g.touch || { vz: 2.5, wind: 6, land: g.T.at(g.x, g.y), x: g.x, y: g.y };
+  R.dist = Math.hypot(tc.x - g.target[0], tc.y - g.target[1]); R.vz = tc.vz; R.windKt = tc.wind * KT; R.land = tc.land;
+  R.need = tc.need || stopNeed(tc.wind); R.room = tc.room ?? 999; R.stopIn = tc.stopIn; R.short = R.room < R.need;
+  const near = Math.exp(-R.dist / 1500);
+  const landQ = [1, 0.75, 0.35, 0.2, 0.15][tc.land];
+  // touchdown: about 600 fpm (3 m/s) is a hard arrival; landing winds over 8 kt (4.1 m/s) get tricky
+  const hard = (tc.vz > 3 || tc.wind > 5.2 ? 0.6 : tc.vz > 2 || tc.wind > 4.1 ? 0.85 : 1) * (R.short ? 0.5 : 1);
+  const fuelQ = R.fuelPct >= 0.25 ? 1 : 0.5 + 2 * R.fuelPct;
+  let p = 1000 * (0.25 + 0.75 * near) * landQ * hard * fuelQ * (g.timeout ? 0.6 : 1) * Math.exp(-g.overT / 60) * Math.exp(-0.15 * g.close) * Math.exp(-g.lowTown / 400);
+  if (g.strike || g.burned) p *= 0.03; else if (g.collapsed || g.damaged) p *= 0.3;
+  R.near = near; R.landQ = landQ; R.hard = hard; R.fuelQ = fuelQ; R.points = Math.max(1, Math.round(p));
+  return R;
+}
+
+// ---------- the expert pilot (sees only what a pilot sees: own altitude, vario, envelope temp, GPS track, pibal) ----------
+// altitude hold: anticipate where you'll be in ~40 s and burn early; vent only if well above
+function holdCtl(g, tgt, vmax) {
+  const a = g.aEst || 0, H = 35, pred = g.h + g.v * H + 0.25 * a * H * H, err = tgt - pred;   // project the trend, including where the speed is heading
+  const tooFast = g.v + 0.5 * a * 10 < -2.8;   // never let a descent run past about 550 fpm
+  const burn = (err > 5 || tooFast) && g.v < (vmax || 2.5) && g.Te < B.Tmax - 8 && !g.collapsed ? 1 : 0;   // heat keeps arriving for a few seconds after the burn: leave margin
+  const vent = !tooFast && pred > tgt + 30 && g.v > -0.5 && g.h > 20 ? 1 : 0;
+  return { burn, vent };
+}
+// predicted touchdown if you go to height h, hold it for T seconds, then descend at `rate` m/s (kinematic: drift only)
+function predictLanding(g, h, T, rate) {
+  let x = g.x, y = g.y, z = g.h, t = g.t; const dt = 10;
+  while (Math.abs(z - h) > 5) { const [u, v] = windAt(g.w, z, t); x += u * dt; y += v * dt; z += Math.sign(h - z) * Math.min(1.5 * dt, Math.abs(h - z)); t += dt; }
+  for (let k = 0; k < T; k += dt) { const [u, v] = windAt(g.w, z, t); x += u * dt; y += v * dt; t += dt; }
+  while (z > 0) { const [u, v] = windAt(g.w, z, t); x += u * dt; y += v * dt; z -= rate * dt; t += dt; }
+  return [x, y, t];
+}
+function townLowSecs(g, h, T) {   // seconds a plan would spend below 1,000 ft over a town while cruising
+  let x = g.x, y = g.y, t = g.t, n = 0; const dt = 20;
+  for (let k = 0; k < T; k += dt) { const [u, v] = windAt(g.w, h, t); x += u * dt; y += v * dt; t += dt; if (h < 305 && g.T.at(x, y) === LAND.town) n += dt; }
+  return n;
+}
+const MINFLIGHT = 1500;   // passengers paid for a real flight: about 25 minutes minimum before landing
+// two-leg planner: go to h1 for T1, then h2 for T2, then descend. Drift is linear in each leg, so it's cheap to search.
+const PH = [30, 90, 150, 210, 300, 400, 500, 650, 800, 950];
+function planBest(g) {
+  const t = g.t, W = h => windAt(g.w, h, t), memo = {};
+  const I = (a, b, rate) => { const k = a + ":" + b + ":" + rate; if (memo[k]) return memo[k]; let x = 0, y = 0, z = a, n = 0; const st = Math.sign(b - a) * 10; while (Math.abs(b - z) > 5 && n < 400) { const [u, v] = W(z), dt = 10 / rate; x += u * dt; y += v * dt; z += st; n++; } return memo[k] = [x, y, Math.abs(b - a) / rate]; };
+  const h0 = Math.max(0, Math.round(g.h / 10) * 10), airborne = g.flying ? g.t - g.liftT : 0, lim = MISSIONS[g.m].limit - 150 - g.t;
+  let best = { c: Infinity };
+  for (const h1 of PH) { const a = I(h0, h1, 1.5), w1 = W(h1);
+    for (const h2 of PH) { const b = I(h1, h2, 1.5), d = I(h2, 0, 1.3), w2 = W(h2);
+      for (let T1 = 0; T1 <= 3600; T1 += 180) for (let T2 = 0; T2 <= 3600 - T1; T2 += 180) {
+        const tt = a[2] + T1 + b[2] + T2 + d[2]; if (airborne + tt < MINFLIGHT || tt > lim || g.fuel - tt * 0.0075 < 10) continue;   // land with a quarter of the fuel
+        const x = g.x + a[0] + w1[0] * T1 + b[0] + w2[0] * T2 + d[0], y = g.y + a[1] + w1[1] * T1 + b[1] + w2[1] * T2 + d[1];
+        const c = Math.hypot(x - g.target[0], y - g.target[1]) + 0.08 * (T1 + T2) + [0, 150, 900, 1500, 1500][g.T.at(x, y)];
+        if (c < best.c) best = { c, h1, T1, h2, T2, x, y, tt };
+      } } }
+  // what if we start down now?
+  const d0 = I(h0, 0, 1.3), xn = g.x + d0[0], yn = g.y + d0[1];
+  best.now = Math.hypot(xn - g.target[0], yn - g.target[1]) + [0, 150, 900, 1500, 1500][g.T.at(xn, yn)];
+  best.nowOk = airborne + d0[2] >= MINFLIGHT;
+  return best;
+}
+function balExpert(g) {
+  if (g.m === "level") return holdCtl(g, g.targetH, 3);
+  if (g.flying && g.liftT == null) g.liftT = g.t;
+  if (!g.plan) g.plan = { h: 200, next: 0, descend: false };
+  const P = g.plan;
+  if (!P.descend && g.t >= P.next) {
+    P.next = g.t + 60; const b = planBest(g); P.best = b;
+    if (b.c < Infinity) P.h = b.h1;
+    if (g.flying && b.nowOk && b.now <= b.c + 60) P.descend = true;
+    if (b.c === Infinity && g.flying && b.nowOk) P.descend = true;
+  }
+  if (g.fuel < 5 || g.t > MISSIONS[g.m].limit - 400) P.descend = true;
+  if (P.descend) {
+    // keep 70 m over power lines that are close ahead on the current track
+    const [u, v] = windAt(g.w, g.h, g.t), ahead = ln => ln.x != null ? (ln.x - g.x) * u > 0 && Math.abs(ln.x - g.x) < Math.abs(u) * 60 + 80 : (ln.y - g.y) * v > 0 && Math.abs(ln.y - g.y) < Math.abs(v) * 60 + 80;
+    if (g.T.lines.some(ahead) && g.h < 70) return holdCtl(g, 70, 1.5);
+    const [uu, vv] = windAt(g.w, g.h, g.t);
+    if ([0, 30, 60].some(s => g.T.at(g.x + uu * s, g.y + vv * s) === LAND.town) && g.h > 150) return holdCtl(g, 320, 1.5);   // don't descend into a town
+    // look where this descent will put you: if it's trees, a town or water, level off and drift on to open ground
+    const tg = Math.max(5, g.h / 1.3), lw = windAt(g.w, g.h * 0.5, g.t), spot = g.T.at(g.x + lw[0] * tg, g.y + lw[1] * tg);
+    if (spot >= 2 && g.fuel > 3) return holdCtl(g, Math.max(g.h, 40), 1.5);
+    if (g.h < 25) return { burn: g.v < -2 ? 1 : 0, vent: g.v > -0.3 ? 1 : 0 };   // committed: let it settle, a touch of vent if it floats
+    const want = g.h > 80 ? -1.5 : -1.0;
+    return { burn: g.v < want - 0.2 && g.Te < B.Tmax - 3 ? 1 : 0, vent: g.v > want + 1 && g.h > 30 ? 1 : 0 };
+  }
+  // keep 1,000 ft over towns below or about to pass beneath
+  const [uu, vv] = windAt(g.w, g.h, g.t), townNear = [0, 30, 60, 90].some(s => g.T.at(g.x + uu * s, g.y + vv * s) === LAND.town);
+  return holdCtl(g, townNear ? Math.max(P.h, 320) : P.h, 2.5);
+}
+function balNaive(g) {   // burns when sinking, vents when climbing; flies one height; heads down when close or when fuel is a third gone
+  if (g.m === "level") return { burn: g.v < 0.2 && g.h < g.targetH + 50 ? 1 : 0, vent: g.h > g.targetH + 150 ? 1 : 0 };
+  if (g.flying && g.liftT == null) g.liftT = g.t;
+  const descend = g.fuel < 27 || (g.flying && g.t - g.liftT > MINFLIGHT && Math.hypot(g.target[0] - g.x, g.target[1] - g.y) < 700);
+  if (descend) return { burn: g.v < -2.5 ? 1 : 0, vent: 0 };
+  return { burn: g.h < 300 && g.v < 0.5 ? 1 : 0, vent: 0 };
+}
+function runBal(m, seed, bot) { const g = balNew(m, seed), f = bot === "expert" ? balExpert : balNaive; while (!g.over) balStep(g, f(g)); return g; }
+
+// ---------- Morning call: go / no-go and loading ----------
+// max gross mass at planning envelope temperature (100 °C leaves room to climb out of trouble before the 120 °C limit)
+function maxGross(elevFt, tempF, TeC) { const T0 = (tempF - 32) * 5 / 9 + 273.15, P = 101325 * Math.pow(1 - 2.25577e-5 * elevFt / FT, 5.25588), r = P / (287.05 * T0); return B.V * r * (1 - T0 / (TeC + 273.15)); }
+// itemised weights (kg): a 77k system with three empty 20-gal tanks
+const WT = { envelope: 100, basket: 55, burner: 23, tanks: 32 };   // two empty 20-gal tanks
+function rhoAt(elevFt, tempF) { const T0 = (tempF - 32) * 5 / 9 + 273.15, P = 101325 * Math.pow(1 - 2.25577e-5 * elevFt / FT, 5.25588); return P / (287.05 * T0); }
+// the morning's flight math, for n passengers under conditions c (forecast or actual)
+function flightMath(d, n, c) {
+  const gross = B.empty + d.pilotKg + d.fuelKg + n * B.pax, plan = maxGross(d.elevFt, c.tempF, 100), limit = maxGross(d.elevFt, c.tempF, 120);
+  const ex = Math.max(0, plan - gross), climb = Math.min(800, Math.sqrt(ex * B.g / (B.CdA * rhoAt(d.elevFt, c.tempF))) * FT * 60);   // steady climb at 212 °F
+  const w = Math.max(c.wind, c.gust || 0), wms = w / KT;
+  const toTime = d.fieldFt / FT / Math.max(0.3, d.sfcNow / KT), toNeed = (d.obstFt + 50) / (toTime / 60);   // fpm needed to pass the downwind edge 50 ft above the obstacles
+  const approachS = 50 / (300 / 60), landNeedFt = Math.round((wms * approachS + stopNeed(wms)) * FT);  // over 50-ft obstacles at 300 fpm, then the drag
+  return { gross, plan, limit, margin: plan - gross, climb, toTime, toNeed, landNeedFt, perKnotFt: Math.round((approachS + 4) / KT * FT), cloudOk: c.ceiling >= 2000, visOk: c.vis >= 3, hot: c.tempF > 90 };
+}
+function morningNew(seed) {
+  const r = rng(seed * 13 + 5), days = [];
+  for (let i = 0; i < 6; i++) {
+    const elevFt = [800, 800, 800, 2500, 5000, 5000][Math.floor(r() * 6)], tempF = Math.round(r() < 0.1 ? 90 + 8 * r() : 42 + 36 * r());
+    const sfcNow = Math.round(1 + 6 * r()), wind = Math.round(sfcNow + (r() < 0.18 ? 4 + 6 * r() : 2 * r())), gust = r() < 0.1 ? wind + 6 + Math.round(6 * r()) : 0, aloft = Math.round(5 + 25 * r());
+    const vis = r() < 0.07 ? 1 + Math.floor(r() * 2) : 10, fog = vis < 3 || r() < 0.03, ceiling = r() < 0.08 ? 800 + 100 * Math.floor(r() * 10) : 3000 + 500 * Math.floor(r() * 10);
+    const storms = r() < 0.06, booked = 1 + Math.floor(r() * 3), fieldFt = 300 + 100 * Math.floor(r() * 6), obstFt = [30, 50, 60, 80][Math.floor(r() * 4)], fieldsFt = 400 + 100 * Math.floor(r() * 8);
+    const truth = { wind: Math.max(0, wind + Math.round((r() - 0.5) * 4)), gust: gust ? gust + Math.round((r() - 0.5) * 4) : (r() < 0.04 ? wind + 8 : 0), tempF: tempF + Math.round((r() - 0.3) * 8), fog: fog && r() < 0.8, storms: storms && r() < 0.7, ceiling: ceiling + Math.round((r() - 0.6) * 400), vis, roll: r() };
+    days.push({ i, elevFt, tempF, sfcNow, wind, gust, aloft, vis, fog, ceiling, storms, booked, fieldFt, obstFt, fieldsFt, truth, pilotKg: B.pilot, emptyKg: B.empty, fuelKg: B.tankGal * B.tanks * GAL_KG });
+  }
+  return { kind: "morning", m: "morning", seed, days, t: 0, hist: [], over: false };
+}
+function morningMaxPax(d, tempF, TeC) { return Math.max(0, Math.floor((maxGross(d.elevFt, tempF, TeC) - d.emptyKg - d.pilotKg - d.fuelKg) / B.pax)); }
+const FC = d => ({ tempF: d.tempF, wind: d.wind, gust: d.gust, ceiling: d.ceiling, vis: d.vis });
+// the risks of flying n passengers in conditions T (illustrative numbers, not statistics)
+function morningRisk(d, n, T) {
+  const M = flightMath(d, n, T), lim = M.limit - M.gross, risk = [], add = (p, why) => risk.push([p, why]);
+  if (lim < 0) add(0.7, "too heavy: it couldn't climb without exceeding the envelope limit");
+  else if (M.margin < 0) add(0.12, "heavy: the envelope ran close to its limit, with no margin to climb away from trouble");
+  if (M.climb < M.toNeed) add(0.5, `couldn't climb fast enough to clear the ${d.obstFt}-ft obstacles at the end of the launch field`);
+  if (T.tempF > 90) add(0.25, `${T.tempF} °F: hard on the people aboard, and the envelope runs hot`);
+  const lw = Math.max(T.wind, T.gust || 0);
+  if (lw > 12) add(0.6, `a ${lw} kt landing: dragged across the field`); else if (lw > 8) add(0.25, `a ${lw} kt landing: a long, bumpy drag`);
+  if (T.gust && T.gust - T.wind >= 8) add(0.2, `gusts to ${T.gust} kt made the landing unpredictable`);
+  if (flightMath(d, n, T).landNeedFt > d.fieldsFt) add(0.3, `the landing needed about ${flightMath(d, n, T).landNeedFt} ft of open field and the fields out there are about ${d.fieldsFt} ft`);
+  if (T.fog || T.vis < 3) add(0.5, "fog hid the landing fields");
+  if (T.ceiling < 2000) add(0.3, `clouds at ${T.ceiling} ft: no room to stay 500 ft below them`);
+  if (T.storms) add(0.5, "a storm's gust front arrived during the flight");
+  const p = Math.min(0.95, 1 - risk.reduce((q, [x]) => q * (1 - x), 1));
+  return { p, why: risk.map(x => x[1]) };
+}
+// action: number of passengers to fly (0 = cancel)
+function morningStep(g, n) {
+  const d = g.days[g.t], T = d.truth; n = clamp(n | 0, 0, d.booked);
+  const rec = { i: g.t, n, pts: 0, out: "" };
+  const R1 = morningRisk(d, 1, T);
+  if (n === 0) { rec.pts = 0; rec.out = R1.p < 0.15 ? "Cancelled. It would have been a fine flight." : "Cancelled. Good call: " + R1.why.join("; ") + "."; }
+  else {
+    const R = morningRisk(d, n, T), bad = T.roll < R.p;
+    rec.pts = (1 - R.p) * (40 + 60 * n) - R.p * (200 + 40 * n);   // scored on the decision (expected value), not on the dice
+    rec.bad = bad; rec.risk = R.p;
+    rec.out = bad ? "Incident: " + R.why.join("; ") + "." : R.why.length ? `Flew ${n} passenger${n > 1 ? "s" : ""} and got away with it (${R.why.join("; ")}). The risk was real.` : `Flew ${n} passenger${n > 1 ? "s" : ""}. A good flight.`;
+  }
+  g.hist.push(rec); g.t++; if (g.t >= g.days.length) g.over = true; return rec;
+}
+function morningPoints(g) { return Math.max(1, 100 + g.hist.reduce((s, h) => s + h.pts, 0)); }
+// expert: works the numbers on the forecast, with 5 °F and a little wind of margin
+function morningExpert(g) {
+  const d = g.days[g.t], F = { ...FC(d), tempF: d.tempF + 5 };
+  if (d.wind > 8 || (d.gust && (d.gust > 12 || d.gust - d.wind >= 8)) || d.vis < 3 || d.fog || d.storms || d.ceiling < 2000 || d.tempF > 90) return 0;
+  for (let n = d.booked; n >= 0; n--) { const M = flightMath(d, n, F); if (M.margin >= 0 && M.climb >= M.toNeed * 1.3 && M.landNeedFt <= d.fieldsFt) return n; }
+  return 0;
+}
+function morningNaive(g) { const d = g.days[g.t]; return d.sfcNow > 10 ? 0 : d.booked; }
+function runMorning(seed, bot) { const g = morningNew(seed); while (!g.over) morningStep(g, (bot === "expert" ? morningExpert : morningNaive)(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const FUEL0 = B.tankGal * B.tanks;
+const BUILD = "ARCD-20261023-1732Z", STAMP = "2026-10-23T17:32:25Z", KEY = "envelope.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Just the instruments."], nudge: ["Nudge", "Speaks up about the envelope limit, fast descents near the ground, power lines ahead, low flight over towns, and fuel."], coach: ["Coach", "Shows the expert's plan for this moment: which height, for how long, and why. Saved as an assisted run."] };
+const MIS = {
+  level: { icon: "🎈", name: "Level off", tag: "Climb to 1,000 ft and hold it. Harder than it sounds." },
+  layers: { icon: "🧭", name: "Steer by layers", tag: "Land in a field miles away using only the winds." },
+  box: { icon: "🔁", name: "The box", tag: "Fly a loop on a valley morning and land where you started." },
+  morning: { icon: "☀️", name: "Morning call", tag: "Six mornings. Who flies, how many, or nobody?" }
+};
+const ORDER = ["level", "layers", "box", "morning"];
+const ftS = m => Math.round(m * FT).toLocaleString() + " ft";
+const distS = m => { const ft = m * FT; return ft < 2000 ? Math.round(ft / 10) * 10 + " ft" : (m / 1609.34).toFixed(1) + " mi"; };
+const cToF = K => Math.round((K - 273.15) * 9 / 5 + 32);
+const compass = d => ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"][Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
+
+function go(tab) {
+  if (tab !== "play") pauseLoop();
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "morning" ? "morning " + Math.min(6, G.t + 1) + " of 6" : (c.launched ? Math.floor(G.t / 60) + " min" : "pre-flight")} · ${ADV[c.adv][0].toLowerCase()}` : "hot air · heavy decisions"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== state: flights are saved as input events [tick, burn, vent] and rebuilt by replay =====
+let G = null;
+function build(c) {
+  if (c.m === "morning") { const g = morningNew(c.seed); for (const a of c.actions) morningStep(g, a); return g; }
+  const g = balNew(c.m, c.seed); let k = 0, inp = { burn: 0, vent: 0 };
+  for (let t = 0; t < c.t && !g.over; t++) { while (k < c.ev.length && c.ev[k][0] <= g.t) { inp = { burn: c.ev[k][1], vent: c.ev[k][2] }; k++; } balStep(g, inp); }
+  g.inp = inp; return g;
+}
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [], ev: [], t: 0, launched: false }; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  if (store.cur.m === "morning") playMorning(); else if (!store.cur.launched) preflight(); else cockpit();
+  hdr();
+}
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => { pauseLoop(); $("qBox").classList.remove("hide"); }; $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+
+// ===== pre-flight =====
+function pibal(g) {   // the pre-flight wind readings: what small helium balloons showed at launch, with a little error
+  const r = rng(g.seed * 31 + 3), hs = [0, 300, 600, 1000, 1500, 2000, 2500, 3000];
+  return hs.map(f => { const [u, v] = windAt(g.w, f / FT, 0), [d, s] = dirSpd(u, v); return [f, (d + Math.round((r() - 0.5) * 24) + 360) % 360, Math.max(0, Math.round(s * KT + (r() - 0.5) * 2))]; });
+}
+const BRIEF = {
+  level: g => `A calm morning with ${g.pax} passenger${g.pax > 1 ? "s" : ""}. Climb to 1,000 ft above the field and hold within 100 ft of it for 5 minutes in total. Fuel used and anything over the envelope limit count against you. You have 15 minutes.`,
+  layers: g => `Your chase crew is waiting at a farm field ${distS(Math.hypot(g.target[0] - g.x, g.target[1] - g.y))} to the ${compass(Math.atan2(g.target[0] - g.x, g.target[1] - g.y) * 180 / Math.PI)}. Get there using the winds at different heights, and land in or near it. Your ${g.pax} passengers paid for a real flight, so plan on at least 25 minutes in the air. Land with a quarter of your fuel left. The morning's thermals start in about an hour and a quarter; be on the ground by then.`,
+  box: g => `A high valley field at about 5,000 ft, cold and still. Overnight, cool air has drained down the valley and pooled under a warmer layer a few hundred feet up. Fly at least 25 minutes and land back at the launch field. ${g.pax} passenger${g.pax > 1 ? "s" : ""} aboard, and the thin air means less lift than you're used to.`
+};
+function preflight() {
+  const g = G, pb = pibal(g);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Pre-flight</span><h2>${esc(MIS[g.m].name)}</h2><p>${esc(BRIEF[g.m](g))}</p></div>
+    <div class="card"><h2>Pibal: winds at launch</h2><p class="sub" style="margin-top:0">From small helium balloons released before launch. Directions are where the wind comes <i>from</i>; arrows show where it will carry you. Readings are approximate.</p>
+      <div class="ladder">${pb.map(([f, d, s]) => `<div class="r"><span>${f ? f.toLocaleString() + " ft" : "surface"}</span><span class="ar" style="transform:rotate(${d + 180}deg)" aria-hidden="true">↑</span><span>from ${compass(d)} (${d}°) ${s} kt</span></div>`).join("")}</div></div>
+    <div class="card">${tiles([["Load", `pilot + ${g.pax} passenger${g.pax > 1 ? "s" : ""}`], ["Gross weight", Math.round(g.mass) + " kg"], ["Fuel", Math.round(g.fuel) + " gal (2 tanks)"], ["Outside air", Math.round((g.w.T0 - 273.15) * 9 / 5 + 32) + " °F"], ["Field elevation", g.w.elevFt.toLocaleString() + " ft"], ["Envelope now", cToF(g.Te) + " °F"]])}
+      <p class="sub">The envelope is inflated and standing, just short of lifting. Hold <b>Burn</b> to heat it. A 3–5 second burn starts lifting within a few seconds, and keeps building for 15–20 seconds after. Hold <b>Vent</b> to let hot air out.</p>
+      <button class="big" id="launch">Start the flight</button>${advHTML(g.m === "level" ? "Burn in short bursts and watch the vertical speed, not the altimeter. Stop burning well before you reach 1,000 ft: the heat you've already added keeps lifting you for a while." : "Start low to see which way the surface wind takes you, then climb to the layer that heads toward " + (g.m === "box" ? "the far end of your loop" : "the target") + ". The coach updates every minute in flight.", null)}</div>${quitHTML()}`;
+  $("launch").onclick = () => { store.cur.launched = true; save(); cockpit(); hdr(); };
+  wireQuit();
+}
+
+// ===== cockpit (real time) =====
+let raf = null, lastTs = 0, acc = 0, speed = 1, paused = false, saveAt = 0, lastAdv = 0;
+const SPEEDS = { level: [1, 2, 4], layers: [1, 4, 8, 16], box: [1, 4, 8, 16] };
+function cockpit() {
+  const g = G; speed = SPEEDS[g.m][g.m === "level" ? 1 : 1]; paused = false;
+  $("playBody").innerHTML = `<div class="card" style="padding-bottom:12px">
+      <canvas id="map" width="600" height="600" aria-label="Map around the balloon"></canvas>
+      <div class="inst" id="inst"></div>
+      <div class="speeds"><span class="sub">Time:</span><span class="chips" id="spd">${SPEEDS[g.m].map(x => `<button type="button" class="chip" data-sp="${x}" aria-pressed="${x === speed}">${x}×</button>`).join("")}</span><button type="button" class="chip" id="pz" aria-pressed="false">Pause</button><span class="chips" id="zm"><button type="button" class="chip" data-z="1.5" aria-pressed="false">near</button><button type="button" class="chip" data-z="4" aria-pressed="true">mid</button><button type="button" class="chip" data-z="10" aria-pressed="false">far</button></span></div>
+      <div class="ctlrow"><button class="hold" id="burnBtn" aria-pressed="false">BURN<small>hold · Space</small></button><button class="hold" id="ventBtn" aria-pressed="false">VENT<small>hold · V</small></button></div>
+      ${pace(0, 1, "", "").replace('class="pace"', 'class="pace" id="pc"')}
+      <div id="adv" aria-live="polite"></div></div>
+    <div class="card"><h2>Winds by height</h2><p class="sub" style="margin-top:0">Pibal readings from launch. Your own GPS track (top row of instruments) is the truth at your height right now.</p><div class="ladder" id="lad"></div></div>
+    ${quitHTML()}`;
+  document.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => { speed = +b.dataset.sp; document.querySelectorAll("[data-sp]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+  document.querySelectorAll("[data-z]").forEach(b => b.onclick = () => { zoom = +b.dataset.z; document.querySelectorAll("[data-z]").forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); });
+  $("pz").onclick = () => { paused = !paused; $("pz").setAttribute("aria-pressed", paused); $("pz").textContent = paused ? "Resume" : "Pause"; if (paused) save(); };
+  const hold = (id, key) => { const b = $(id); const on = v => { setInput(key, v); b.classList.toggle("on", !!v); b.setAttribute("aria-pressed", !!v); };
+    b.addEventListener("pointerdown", e => { e.preventDefault(); b.setPointerCapture?.(e.pointerId); on(1); });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(ev => b.addEventListener(ev, () => on(0)));
+    b.addEventListener("contextmenu", e => e.preventDefault()); return on; };
+  burnOn = hold("burnBtn", "burn"); ventOn = hold("ventBtn", "vent");
+  const pb = pibal(G);
+  $("lad").innerHTML = pb.map(([f, d, s]) => `<div class="r" data-f="${f}"><span>${f ? f.toLocaleString() + " ft" : "surface"}</span><span class="ar" style="transform:rotate(${d + 180}deg)" aria-hidden="true">↑</span><span>from ${compass(d)} ${s} kt</span></div>`).join("");
+  wireQuit(); $("qBtn").addEventListener("click", () => { paused = true; });
+  draw(); instruments(); startLoop();
+}
+let burnOn = () => {}, ventOn = () => {}, zoom = 4;
+function setInput(key, v) {
+  if (!G || G.over) return; const inp = Object.assign({ burn: 0, vent: 0 }, G.inp); if (inp[key] === v) return;
+  inp[key] = v; G.inp = inp; store.cur.ev.push([G.t, inp.burn, inp.vent]);
+}
+document.addEventListener("keydown", e => { if (!store.cur || !store.cur.launched || !G || G.kind !== "bal" || e.repeat) return; if (e.code === "Space") { e.preventDefault(); burnOn(1); } if (e.key === "v" || e.key === "V") ventOn(1); if (e.key === "p" || e.key === "P") $("pz")?.click(); });
+document.addEventListener("keyup", e => { if (!G || G.kind !== "bal") return; if (e.code === "Space") burnOn(0); if (e.key === "v" || e.key === "V") ventOn(0); });
+window.addEventListener("pagehide", () => { if (store.cur && store.cur.launched) save(); });
+document.addEventListener("visibilitychange", () => { if (document.hidden) { if (store.cur) save(); paused = true; $("pz") && ($("pz").textContent = "Resume", $("pz").setAttribute("aria-pressed", true)); burnOn(0); ventOn(0); } });
+function startLoop() { cancelAnimationFrame(raf); lastTs = 0; acc = 0; raf = requestAnimationFrame(loop); }
+function pauseLoop() { cancelAnimationFrame(raf); raf = null; }
+function loop(ts) {
+  if (!G || G.kind !== "bal") return;
+  if (lastTs) { const dt = Math.min(0.25, (ts - lastTs) / 1000); if (!paused) acc += dt * speed; }
+  lastTs = ts;
+  let n = 0; while (acc >= 1 && !G.over && n < 40) { balStep(G, G.inp || { burn: 0, vent: 0 }); store.cur.t = G.t; acc -= 1; n++; }
+  if (n) { draw(); instruments(); if (ts - saveAt > 3000) { save(); saveAt = ts; } }
+  if (G.over) { burnOn(0); ventOn(0); save(); return setTimeout(finish, 600); }
+  raf = requestAnimationFrame(loop);
+}
+function instruments() {
+  const g = G, [u, v] = windAt(g.w, Math.max(0, g.h), g.t), [d, s] = dirSpd(u, v), teF = cToF(g.Te), fpm = Math.round(g.v * FT * 60 / 10) * 10;
+  const tgt = g.target ? `${distS(Math.hypot(g.target[0] - g.x, g.target[1] - g.y))} ${compass(Math.atan2(g.target[0] - g.x, g.target[1] - g.y) * 180 / Math.PI)}` : `${Math.round((g.h - g.targetH) * FT)} ft`;
+  $("inst").innerHTML = [
+    ["Altitude (AGL)", Math.round(g.h * FT).toLocaleString() + " ft"], ["Vertical speed", (fpm > 0 ? "+" : "") + fpm + " fpm"], [g.collapsed ? "Envelope: MOUTH COLLAPSED" : g.damaged ? "Envelope (scorched)" : `Envelope (limit 250 °F)`, g.collapsed ? "hold BURN to burn through" : teF + " °F", g.collapsed || teF >= 245 ? "hot" : teF >= 235 || g.damaged ? "warmish" : ""],
+    ["GPS track", g.flying ? `${s * KT < 0.5 ? "–" : compass((d + 180) % 360)} ${Math.round(s * KT)} kt` : "on the ground"], [g.target ? "Target" : "From 1,000 ft", tgt], [`Fuel (${Math.round(100 * g.fuel / FUEL0)}%)`, `${Math.round(g.fuel)} gal`, g.fuel < 8 ? "hot" : g.fuel < 11 ? "warmish" : ""]
+  ].map(([k, v, c]) => `<div class="tile ${c || ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+  const lim = MISSIONS[g.m].limit, done = g.m === "level" ? g.bandS / 300 : g.t / lim;
+  $("pc").outerHTML = pace(done, 1, g.m === "level" ? `In the band: ${Math.floor(g.bandS / 60)}:${String(g.bandS % 60).padStart(2, "0")} of 5:00` : `${Math.floor(g.t / 60)} min flown${g.liftT != null && g.t - g.liftT < 1500 ? ` · ${Math.ceil((1500 - (g.t - g.liftT)) / 60)} min until passengers are satisfied` : ""}`, g.m === "level" ? `${Math.floor((lim - g.t) / 60)} min left` : `thermals in ~${Math.max(0, Math.round((lim - g.t) / 60))} min`).replace('class="pace"', 'class="pace" id="pc"');
+  const me = [0, 300, 600, 1000, 1500, 2000, 2500, 3000].reduce((a, b) => Math.abs(b - g.h * FT) < Math.abs(a - g.h * FT) ? b : a);
+  document.querySelectorAll("#lad .r").forEach(r => r.classList.toggle("me", +r.dataset.f === me));
+  if (g.t - lastAdv >= 5 || g.t < lastAdv) { lastAdv = g.t; $("adv").innerHTML = advHTML(coachText(), nudgeText()); }
+}
+let planCache = { t: -999, b: null };
+function coachText() {
+  const g = G; if (store.cur.adv !== "coach") return null;
+  if (g.m === "level") { const c = holdCtl(g, g.targetH, 3); return c.burn ? "Burn now. On your current trend you'll come up short." : c.vent ? "Vent a little. At this rate you'll overshoot." : "Hold off. The heat you've already added is still working."; }
+  if (!g.flying) return "Burn steadily until you lift off, then ease off: the climb will keep building for a while.";
+  if (g.t - planCache.t >= 60 || g.t < planCache.t) { planCache = { t: g.t, b: planBest(g) }; }
+  const b = planCache.b; if (!b || b.c === Infinity) return "Head down and land in the next good field.";
+  if (b.nowOk && b.now <= b.c + 60) return `Start your descent now. Coming straight down from here should put you about ${distS(b.now)} from the target. Aim for 200–300 fpm and watch for lines.`;
+  const w1 = dirSpd(...windAt(g.w, b.h1, g.t)), w2 = dirSpd(...windAt(g.w, b.h2, g.t));
+  return `Go to about <b>${Math.round(b.h1 * FT / 50) * 50} ft</b> (wind from ${compass(w1[0])} ${Math.round(w1[1] * KT)} kt) for ${Math.round(b.T1 / 60)} min, then <b>${Math.round(b.h2 * FT / 50) * 50} ft</b> (from ${compass(w2[0])}) for ${Math.round(b.T2 / 60)} min, then descend. That plan lands about ${distS(Math.max(0, b.c - 0.04 * (b.T1 + b.T2)))} from the target.`;
+}
+function nudgeText() {
+  const g = G; if (store.cur.adv === "off") return null;
+  const teF = cToF(g.Te), [u, v] = windAt(g.w, Math.max(0, g.h), g.t);
+  if (g.collapsed) return "The mouth has pinched shut. The only option left is a burn-through: burn into the collapsed lower envelope and hope the inflated top catches the heat. It may work, partly work, or set the envelope on fire.";
+  if (g.flying && g.v < -4 && !(g.inp && g.inp.burn)) return `Descending at ${Math.round(-g.v * FT * 60)} fpm and not burning. With no heat the balloon keeps speeding up toward 1,200–1,600 fpm, and somewhere around 1,200 the mouth can pinch shut. Burn now.`;
+  if (teF >= 240) return `Envelope at ${teF} °F. The limit is 250 °F; ease off the burner.`;
+  const ahead = g.T.lines.find(ln => ln.x != null ? (ln.x - g.x) * u > 0 && Math.abs(ln.x - g.x) < Math.abs(u) * 90 + 60 : (ln.y - g.y) * v > 0 && Math.abs(ln.y - g.y) < Math.abs(v) * 90 + 60);
+  if (g.flying && ahead && g.h < 60) return `Power lines ahead, about ${distS(ahead.x != null ? Math.abs(ahead.x - g.x) : Math.abs(ahead.y - g.y))} away, and you're at ${Math.round(g.h * FT)} ft. Climb now, or be certain you'll clear them.`;
+  if (g.flying && g.v < -2.5 && g.h < 150) return `Coming down at ${Math.round(-g.v * FT * 60)} fpm with ${Math.round(g.h * FT)} ft to go. A burn takes a while to bite; burn now if you want a soft landing.`;
+  if (g.flying && g.T.at(g.x, g.y) === LAND.town && g.h < 305 && g.h > 15) return "You're below 1,000 ft over a town. US rules require 1,000 ft over congested areas.";
+  if (g.m === "level" && g.v > 2 && g.inp && g.inp.burn) return "You're already climbing fast and still burning. That heat will show up as an overshoot.";
+  if (g.m !== "level" && g.fuel < 11 && g.fuel > 5) return `Fuel at ${Math.round(100 * g.fuel / FUEL0)}%. Pick your landing while you still have choices.`;
+  if (g.m !== "level" && MISSIONS[g.m].limit - g.t < 900) return "Thermals are coming. Be on the ground soon.";
+  return null;
+}
+// ---- the map
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+const LANDC = () => [cssv("--good"), cssv("--okc"), cssv("--s3"), cssv("--mute"), cssv("--s1")];
+function drawMap(cv, cx, cy, R, tracks, g, opts) {
+  const ctx = cv.getContext("2d"), W = cv.width, sc = W / (2 * R), X = x => (x - cx) * sc + W / 2, Y = y => W / 2 - (y - cy) * sc;
+  ctx.clearRect(0, 0, W, W); const lc = LANDC();
+  const c0x = Math.max(0, Math.floor((cx - R) / CELL)), c1x = Math.min(NC - 1, Math.floor((cx + R) / CELL)), c0y = Math.max(0, Math.floor((cy - R) / CELL)), c1y = Math.min(NC - 1, Math.floor((cy + R) / CELL));
+  for (let y = c0y; y <= c1y; y++) for (let x = c0x; x <= c1x; x++) { const k = g.T.g[y * NC + x]; ctx.fillStyle = lc[k]; ctx.globalAlpha = [0.28, 0.42, 0.6, 0.55, 0.55][k]; ctx.fillRect(X(x * CELL), Y((y + 1) * CELL), CELL * sc + 0.6, CELL * sc + 0.6); }
+  ctx.globalAlpha = 1; ctx.strokeStyle = cssv("--ink"); ctx.lineWidth = 2; ctx.setLineDash([6, 4]);
+  for (const ln of g.T.lines) { ctx.beginPath(); if (ln.x != null) { ctx.moveTo(X(ln.x), 0); ctx.lineTo(X(ln.x), W); } else { ctx.moveTo(0, Y(ln.y)); ctx.lineTo(W, Y(ln.y)); } ctx.stroke(); }
+  ctx.setLineDash([]);
+  if (g.target) { ctx.strokeStyle = cssv("--acc"); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(X(g.target[0]), Y(g.target[1]), Math.max(8, 150 * sc), 0, 7); ctx.stroke(); ctx.beginPath(); ctx.arc(X(g.target[0]), Y(g.target[1]), 3, 0, 7); ctx.fillStyle = cssv("--acc"); ctx.fill(); }
+  for (const tr of tracks) { ctx.strokeStyle = tr.color; ctx.lineWidth = tr.w || 2.5; ctx.beginPath(); tr.pts.forEach((p, i) => i ? ctx.lineTo(X(p[0]), Y(p[1])) : ctx.moveTo(X(p[0]), Y(p[1]))); ctx.stroke(); if (tr.end) { const p = tr.pts[tr.pts.length - 1]; ctx.fillStyle = tr.color; ctx.beginPath(); ctx.arc(X(p[0]), Y(p[1]), 6, 0, 7); ctx.fill(); } }
+  if (opts && opts.balloon && g.target) {   // arrow to an off-map target
+    const tx = X(g.target[0]), ty = Y(g.target[1]);
+    if (tx < 0 || ty < 0 || tx > W || ty > W) { const a = Math.atan2(ty - W / 2, tx - W / 2), r = W / 2 - 22, ex = W / 2 + r * Math.cos(a), ey = W / 2 + r * Math.sin(a);
+      ctx.save(); ctx.translate(ex, ey); ctx.rotate(a); ctx.fillStyle = cssv("--acc"); ctx.beginPath(); ctx.moveTo(14, 0); ctx.lineTo(-8, -9); ctx.lineTo(-8, 9); ctx.closePath(); ctx.fill(); ctx.restore(); }
+  }
+  if (opts && opts.balloon) { ctx.fillStyle = cssv("--acc"); ctx.strokeStyle = cssv("--card"); ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(X(g.x), Y(g.y), 9, 0, 7); ctx.fill(); ctx.stroke(); }
+  // scale bar and north
+  const bar = R > 3000 ? 1609.34 : 304.8 * 2; ctx.fillStyle = cssv("--ink"); ctx.fillRect(12, W - 18, bar * sc, 3); ctx.font = "13px system-ui"; ctx.fillText(R > 3000 ? "1 mi" : "2,000 ft", 12, W - 24); ctx.fillText("N ↑", W - 34, 20);
+}
+function draw() { const g = G, cv = $("map"); if (!cv) return; const R = zoom * 1000; drawMap(cv, g.x, g.y, R, [{ pts: g.track.concat([[g.x, g.y]]), color: cssv("--s1") }], g, { balloon: true }); }
+
+// ===== Morning call =====
+function playMorning() {
+  const g = G, d = g.days[g.t], l = g.hist[g.hist.length - 1];
+  const temps = [40, 50, 60, 70, 80, 90, 100];
+  $("playBody").innerHTML = `<div class="card"><span class="act">Go / no-go</span><h2>Morning call</h2><p>You run a small ride company with a 77,000 cu ft balloon. Each morning, work the numbers, then decide how many of the booked passengers fly, or cancel. Scoring judges the decision with the real risk, not the luck of the dice.</p>${pace(g.t, 6, `Morning ${g.t + 1} of 6`, "")}</div>
+    ${l ? `<div class="card"><h2>Morning ${l.i + 1}: what happened</h2><p>${esc(l.out)}</p>${l.n ? `<p class="sub">The risk of that decision, given the real conditions: about ${Math.round(Math.min(0.95, l.risk || 0) * 100)}%.</p>` : ""}</div>` : ""}
+    <div class="card daycard"><h2>Morning ${g.t + 1}: the 5:30 am briefing</h2>
+      <table class="fc">
+      <tr><td>Launch field</td><td><b>${d.elevFt.toLocaleString()} ft</b> elevation · <b>${d.fieldFt} ft</b> long downwind · <b>${d.obstFt} ft</b> trees at the far edge</td></tr>
+      <tr><td>Temperature at launch</td><td><b>${d.tempF} °F</b></td></tr>
+      <tr><td>Wind at launch (surface)</td><td><b>${d.sfcNow} kt</b></td></tr>
+      <tr><td>Wind in the lowest 250 ft at landing time (about 1 hour after launch)</td><td><b>${d.wind} kt</b>${d.gust ? `, <b>gusting ${d.gust}</b>` : ""}</td></tr>
+      <tr><td>Winds at 3,000 ft</td><td>${d.aloft} kt</td></tr>
+      <tr><td>Ceiling / visibility</td><td><b>${d.ceiling >= 3000 ? "none below 3,000 ft" : d.ceiling.toLocaleString() + " ft overcast"}</b> · <b>${d.vis >= 10 ? "10+ mi" : d.vis + " mi"}</b>${d.fog ? " · fog in the low fields" : ""}</td></tr>
+      <tr><td>Storms</td><td>${d.storms ? "<b>Thunderstorms forecast within 50 mi this morning</b>" : "none forecast"}</td></tr>
+      <tr><td>Landing fields along the likely track</td><td>about <b>${d.fieldsFt} ft</b> of open ground</td></tr>
+      <tr><td>Passengers booked</td><td><b>${d.booked}</b> (80 kg each)</td></tr></table>
+      <h2 style="margin-top:14px">Load chart at ${d.elevFt.toLocaleString()} ft</h2><p class="sub" style="margin-top:0">Maximum passengers with pilot, system and full fuel, planning to 212 °F (100 °C) in the envelope. The limit is 250 °F; the gap is your margin to climb out of trouble.</p>
+      <div style="overflow-x:auto"><table><tr><th>Outside air</th>${temps.map(t => `<th>${t} °F</th>`).join("")}</tr><tr><td>Max passengers</td>${temps.map(t => `<td>${morningMaxPax(d, t, 100)}</td>`).join("")}</tr></table></div>
+      ${choice("pax", "Decision", [[0, "Cancel"], ...Array.from({ length: d.booked }, (_, i) => [i + 1, `Fly ${i + 1}`])], 0)}
+      <div id="math"></div>
+      <div style="height:10px"></div><button class="big" id="decide">Make the call</button>
+      ${advHTML(morningCoach(d), morningNudge(d))}</div>${quitHTML()}`;
+  wire();
+  const upd = () => { $("math").innerHTML = mathHTML(d, Math.max(1, +$("pax").value)); }; $("pax").addEventListener("input", upd); upd();
+  $("decide").onclick = () => { const n = +$("pax").value; store.cur.actions.push(n); morningStep(G, n); save(); if (G.over) return finish(); playMorning(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+// the flight-by-flight math, worked on the forecast (with +5 °F of margin) for n passengers
+function mathHTML(d, n) {
+  const F = { tempF: d.tempF + 5, wind: d.wind, gust: d.gust, ceiling: d.ceiling, vis: d.vis }, M = flightMath(d, n, F), ok = b => b ? '<b class="ok">✓</b>' : '<b class="no">✗</b>';
+  const lw = Math.max(d.wind, d.gust || 0);
+  return `<h2 style="margin-top:14px">Flight math for ${n} passenger${n > 1 ? "s" : ""}</h2><p class="sub" style="margin-top:0">Worked on the forecast plus 5 °F, because mornings warm up and forecasts miss.</p>
+    <table class="fc">
+      <tr><td colspan="2"><b>Weight</b></td></tr>
+      <tr><td>Envelope ${WT.envelope} · basket ${WT.basket} · burner ${WT.burner} · empty tanks ${WT.tanks} · fuel ${Math.round(d.fuelKg)} · pilot ${d.pilotKg} · passengers ${n} × ${B.pax}</td><td><b>${Math.round(M.gross)} kg</b></td></tr>
+      <tr><td>Maximum at ${F.tempF} °F, planning to 212 °F</td><td><b>${Math.round(M.plan)} kg</b> ${ok(M.margin >= 0)} (${M.margin >= 0 ? Math.round(M.margin) + " kg spare" : Math.round(-M.margin) + " kg over"})</td></tr>
+      <tr><td colspan="2"><b>Takeoff</b></td></tr>
+      <tr><td>The far edge comes in ${Math.round(M.toTime)} s at ${d.sfcNow} kt; to pass 50 ft over the ${d.obstFt}-ft trees you need</td><td><b>${Math.round(M.toNeed)} fpm</b></td></tr>
+      <tr><td>Steady climb available at 212 °F with this load</td><td><b>${Math.round(M.climb)} fpm</b> ${ok(M.climb >= M.toNeed * 1.3)}</td></tr>
+      <tr><td colspan="2"><b>Landing</b></td></tr>
+      <tr><td>Field needed in ${lw} kt: 10 s of approach over 50-ft obstacles at 300 fpm, plus the drag (about ${M.perKnotFt} ft per knot, plus 33 ft)</td><td><b>${M.landNeedFt} ft</b> ${ok(M.landNeedFt <= d.fieldsFt)}</td></tr>
+      <tr><td>Wind for landing (lowest 250 ft, gusts count)</td><td><b>${lw} kt</b> ${ok(lw <= 8 && !(d.gust && d.gust - d.wind >= 8))}</td></tr>
+      <tr><td colspan="2"><b>Weather</b></td></tr>
+      <tr><td>Cloud clearance: cruising to ~1,500 ft and staying 500 ft below clouds needs a ceiling of 2,000 ft or more</td><td>${ok(M.cloudOk)}</td></tr>
+      <tr><td>Visibility 3 miles or more, no fog</td><td>${ok(M.visOk && !d.fog)}</td></tr>
+      <tr><td>Outside air 90 °F or less (people and fabric)</td><td>${ok(d.tempF <= 90)}</td></tr>
+      <tr><td>No storms forecast</td><td>${ok(!d.storms)}</td></tr>
+    </table>`;
+}
+function morningCoach(d) {
+  const reasons = [], lw = Math.max(d.wind, d.gust || 0);
+  if (d.wind > 8) reasons.push(`${d.wind} kt in the lowest 250 ft at landing time`); if (d.gust && (d.gust > 12 || d.gust - d.wind >= 8)) reasons.push(`gusts to ${d.gust} kt`);
+  if (d.vis < 3 || d.fog) reasons.push("fog and low visibility"); if (d.ceiling < 2000) reasons.push(`a ${d.ceiling} ft ceiling leaves no room to stay 500 ft below the clouds`);
+  if (d.storms) reasons.push("storms in the area"); if (d.tempF > 90) reasons.push(`${d.tempF} °F is too hot for the people aboard and the fabric`);
+  if (reasons.length) return `Cancel: ${reasons.join("; ")}.`;
+  const n = morningExpert({ days: [d], t: 0 });
+  if (!n) return "Cancel: no load works today. Check the takeoff climb and landing-field lines in the flight math.";
+  return `Fly <b>${n}</b>. That's the most passengers for which the weight, the takeoff climb (with 30% to spare) and the landing field all check out at the forecast plus 5 °F${n < d.booked ? `; ${d.booked - n} will have to rebook` : ""}.`;
+}
+function morningNudge(d) {
+  if (d.wind - d.sfcNow >= 4) return `It's ${d.sfcNow} kt at launch but forecast ${d.wind} kt in the lowest 250 ft by landing time. Which one will you be landing in?`;
+  if (d.gust) return `Gusts to ${d.gust} kt: plan for the gust, not the average.`;
+  if (d.elevFt >= 5000) return "A high field: thinner air means less lift and a slower climb. Work the takeoff line before you promise anyone a ride.";
+  if (d.tempF > 85) return `${d.tempF} °F already at 5:30 am. It's going to be a hot morning.`;
+  return null;
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G; if (!c) return;
+  let you, ex, nv, exG = null, nvG = null;
+  if (c.m === "morning") { you = morningPoints(g); ex = morningPoints(runMorning(c.seed, "expert")); nv = morningPoints(runMorning(c.seed, "naive")); }
+  else { exG = runBal(c.m, c.seed, "expert"); nvG = runBal(c.m, c.seed, "naive"); you = balReport(g).points; ex = balReport(exG).points; nv = balReport(nvG).points; }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { level: "chase the altimeter", layers: "one height, hope", box: "one height, hope", morning: "fly everyone" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  if (L.m === "morning") return debriefMorning(g);
+  const R = balReport(g), E = runBal(L.m, L.seed, "expert"), RE = balReport(E), fuelUsed = FUEL0 - g.fuel;
+  if (L.m === "level") {
+    $("dGauges").innerHTML = gaugesHTML([
+      { name: "Time within 100 ft of 1,000 ft", v: R.band, good: 300, ok: 180, hi: true, show: `${Math.floor(R.band / 60)}:${String(R.band % 60).padStart(2, "0")} of 5:00`, dir: "Ideally all 5 minutes, quickly.", why: "Holding level is the foundation of every other skill." },
+      { name: "Biggest overshoot above 1,000 ft", v: R.overshootFt, good: 150, ok: 400, hi: false, show: R.overshootFt + " ft", dir: "Ideally under 150 ft.", why: "Overshoot is the signature of burning for where you are, not where you'll be." },
+      { name: "Fuel used", v: fuelUsed, good: (FUEL0 - E.fuel) * 1.15, ok: (FUEL0 - E.fuel) * 1.5, hi: false, show: fuelUsed.toFixed(1) + " gal (expert " + (FUEL0 - E.fuel).toFixed(1) + ")", dir: "Lower is better.", why: "Climbing too high and venting it away is burning money." },
+      { name: "Fastest descent", v: R.maxDescFpm, good: 700, ok: 1000, hi: false, show: R.maxDescFpm + " fpm" + (R.collapsed ? (R.burned ? " · <b class=\"no\">envelope burned</b>" : " · <b class=\"no\">mouth collapsed</b>") : ""), dir: "Ideally under about 700 fpm.", why: "Past about 1,200 fpm the mouth can pinch shut, and the only way back is a burn-through." },
+      { name: "Time over the envelope limit", v: R.overT, good: 0, ok: 5, hi: false, show: R.overT + " s (peak " + R.maxTeF + " °F)", dir: "Ideally 0.", why: "Overheating damages the fabric." }]);
+  } else {
+    $("dGauges").innerHTML = gaugesHTML([
+      { name: "Distance from the target at touchdown", v: R.dist, good: 300, ok: 1000, hi: false, show: distS(R.dist) + " (expert " + distS(RE.dist) + ")", dir: "Ideally within about 1,000 ft.", why: "Your chase crew and the landowner are waiting there." },
+      { name: "Where you landed", v: R.land === 0 ? 1 : R.land === 1 ? 0.5 : 0, good: 1, ok: 0.5, hi: true, show: ["an open pasture", "a planted crop", "trees", "a town", "water"][R.land], dir: "Ideally an open field.", why: "Crop damage costs landowner goodwill; trees, towns and water hurt people." },
+      { name: "Touchdown", v: Math.max(R.vz / 1.6, R.windKt / 8), good: 1, ok: 1.4, hi: false, show: `${Math.round(R.vz * FT * 60)} fpm, ${Math.round(R.windKt)} kt in the lowest 250 ft`, dir: "Ideally under 300 fpm, in 8 kt or less.", why: "The wind you descend through is the momentum you land with." },
+      { name: "Room to stop", v: R.room >= R.need ? 1 : 0, good: 1, ok: 1, hi: true, show: R.room >= 999 ? `plenty (needed ${Math.round(R.need * FT)} ft)` : `${Math.round(R.room * FT)} ft before ${esc(R.stopIn || "an obstacle")} (needed ${Math.round(R.need * FT)} ft)`, dir: "Ideally more than you need.", why: "After touchdown the basket drags while the envelope comes down; faster wind, longer drag." },
+      { name: "Fuel at touchdown", v: R.fuelPct, good: 0.25, ok: 0.15, hi: true, show: Math.round(R.fuelPct * 100) + "%", dir: "Ideally a quarter or more.", why: "Fuel is your ability to say \"not this field\"." },
+      { name: "Power line crossings below 130 ft", v: R.close + (R.strike ? 10 : 0), good: 0, ok: 1, hi: false, show: R.strike ? "<b class=\"no\">contact</b>" : R.close, dir: "Ideally 0.", why: "Wires are hard to see and kill more balloonists than anything else." },
+      { name: "Time below 1,000 ft over towns", v: R.lowTown, good: 0, ok: 60, hi: false, show: Math.round(R.lowTown / 60) + " min", dir: "Ideally 0.", why: "14 CFR 91.119, except when landing or taking off." },
+      { name: "Fastest descent", v: R.maxDescFpm, good: 700, ok: 1000, hi: false, show: R.maxDescFpm + " fpm" + (R.collapsed ? (R.burned ? " · <b class=\"no\">envelope burned</b>" : " · <b class=\"no\">mouth collapsed</b>") : ""), dir: "Ideally under about 700 fpm.", why: "Past about 1,200 fpm the mouth can pinch shut, and the only way back is a burn-through." },
+      { name: "Peak envelope temperature", v: R.maxTeF, good: 240, ok: 250, hi: false, show: R.maxTeF + " °F", dir: "Ideally under 240 °F.", why: "The limit is 250 °F." }]);
+  }
+  // reveal: both tracks on a map, and altitude over time
+  const pts = g.track.concat(E.track), xs = pts.map(p => p[0]).concat(g.target ? [g.target[0]] : []), ys = pts.map(p => p[1]).concat(g.target ? [g.target[1]] : []);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2, R2 = Math.max(1200, (Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys))) / 2 + 600);
+  $("dRevealH").textContent = L.m === "level" ? "Your altitude and the expert's" : "Your flight and the expert's";
+  $("dReveal").innerHTML = (L.m === "level" ? "" : `<canvas id="revealMap" width="600" height="600" aria-label="Map of both flights"></canvas><div class="legend"><span><i style="background:var(--s1)"></i>you</span><span><i style="background:var(--s4)"></i>expert</span><span><i style="background:var(--ink);height:2px"></i>power lines (dashed)</span><span><i style="background:var(--acc)"></i>target</span></div>`) + `<div id="altc" style="margin-top:10px"></div><ul class="log">${g.ev.slice(-8).map(e => `<li>${Math.floor(e[0] / 60)} min: ${esc(e[1])}</li>`).join("")}</ul>`;
+  if (L.m !== "level") drawMap($("revealMap"), cx, cy, R2, [{ pts: E.track, color: cssv("--s4"), end: true }, { pts: g.track, color: cssv("--s1"), end: true, w: 3 }], g, {});
+  const n = Math.max(g.track.length, E.track.length), samp = tr => Array.from({ length: n }, (_, i) => tr[i] ? Math.round(tr[i][2] * FT) : 0);
+  chart($("altc"), [{ name: "You (ft)", vals: samp(g.track), color: "var(--s1)" }, { name: "Expert (ft)", vals: samp(E.track), color: "var(--s4)" }].concat(L.m === "level" ? [{ name: "Target", vals: Array(n).fill(1000), color: "var(--mute)", dash: true, w: 1 }] : []), { xlabel: "×10 s", h: 180 });
+  $("dLesson").innerHTML = ({
+    level: `<p>${R.overshootFt > 300 ? `<b>You overshot by ${R.overshootFt} ft.</b> ` : ""}A short burn starts lifting within seconds, but the climb keeps building for a while after, and the extra heat lingers for minutes. So the expert burns for where it <i>will</i> be: it projects its altitude ahead along the current trend and burns only when that projection falls short. Watch the vertical speed, not the altimeter.</p><p><b>Carry this out:</b> any system with a delay (inventory, hiring, a thermostat, a budget) punishes reacting to the current reading. Act on the trend.</p>`,
+    layers: `<p>${R.dist > 1000 ? `<b>You landed ${distS(R.dist)} from the target.</b> ` : ""}The expert never fights the wind. Every minute it asks: if I go to this height for this long, then that height, then come down, where do I land? It picks the best plan and flies it, then asks again. Most of its flight is spent holding a height, not burning.</p><p><b>Carry this out:</b> when you can't push directly toward a goal, find the currents that already go there, and spend your effort switching between them at the right moments.</p>`,
+    box: `<p>${R.dist > 1000 ? `<b>You landed ${distS(R.dist)} from launch.</b> ` : ""}The expert drifts out in the cold surface flow, climbs through the inversion into the opposite wind, and comes back over the field before dropping in. Climbing through the inversion takes extra heat because the air above is warmer, and the thin air at 5,000 ft leaves less margin, so the expert watches the envelope temperature closely.</p><p><b>Carry this out:</b> the same place can have opposite conditions a few hundred feet apart. Before deciding something can't be done, check whether another layer is moving the way you need.</p>`
+  })[L.m];
+}
+function debriefMorning(g) {
+  const h = g.hist, flew = h.filter(x => x.n > 0), risky = flew.filter(x => (x.risk || 0) >= 0.2), cancels = h.filter(x => x.n === 0), goodCancels = cancels.filter(x => /would have been a fine flight/.test(x.out)), paxFlown = h.reduce((s, x) => s + x.n, 0), lucky = risky.filter(x => !x.bad).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Flights with a real risk of an incident (20% or more)", v: risky.length, good: 0, ok: 1, hi: false, show: risky.length, dir: "Ideally 0.", why: lucky ? `${lucky} of them went fine. That was luck, not judgment.` : "Bad conditions are bad whether or not anything happens." },
+    { name: "Good mornings cancelled", v: goodCancels.length, good: 0, ok: 1, hi: false, show: goodCancels.length, dir: "Ideally 0.", why: "Cancelling everything isn't safety; it's going out of business." },
+    { name: "Passengers flown", v: paxFlown, good: 1, ok: 0, hi: true, show: paxFlown, dir: "More, safely.", why: "The business only works if people fly." }]);
+  $("dRevealH").textContent = "Each morning";
+  $("dReveal").innerHTML = h.map(x => { const d = g.days[x.i], T = d.truth, en = morningExpert({ days: [d], t: 0 }); return `<div style="border-top:1px solid var(--line);padding:8px 0"><b>Morning ${x.i + 1}</b> (${d.elevFt.toLocaleString()} ft, forecast ${d.tempF} °F, ${d.wind} kt${d.gust ? " gusting " + d.gust : ""} at landing): you ${x.n ? "flew " + x.n : "cancelled"}. Expert: ${en ? "fly " + en : "cancel"}.<div class="sub">Actually: ${T.tempF} °F, ${T.wind} kt${T.gust ? " gusting " + T.gust : ""} at landing, ceiling ${T.ceiling.toLocaleString()} ft${T.fog ? ", fog" : ""}${T.storms ? ", storms" : ""}. ${esc(x.out)}</div></div>`; }).join("");
+  $("dLesson").innerHTML = `<p>Most balloon accidents are decided before the envelope comes off the trailer: the wind at landing time, the fog in the low fields, the storm forty miles away, the extra passenger on a hot morning at a high field. The expert reads the forecast for <i>landing</i> time, adds a margin to the temperature, and loads to the chart. This mission scored your decisions by their real risk, not by the dice: ${lucky ? `you got away with ${lucky} risky flight${lucky > 1 ? "s" : ""}, and they still cost you points.` : "no risky flights got lucky this time."}</p><p><b>Carry this out:</b> judge decisions by what you knew and the risk you took, not by how they turned out. Rewarding a lucky bad call teaches you to make it again.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [], ev: [], t: 0, launched: false }; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("en.t", "1"); localStorage.removeItem("en.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+if (store.cur && store.cur.launched && G && G.kind === "bal") { paused = true; $("pz") && ($("pz").textContent = "Resume", $("pz").setAttribute("aria-pressed", true)); }
+</script>
+</body>
+</html>

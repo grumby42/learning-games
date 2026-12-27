@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Datum</title>
+<!-- BUILD: ARCD-20261023-1747Z | SHIPPED: 2026-10-23T17:47:44Z -->
+<meta name="build-id" content="ARCD-20261023-1747Z">
+<meta name="shipped-utc" content="2026-10-23T17:47:44Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#1d4ed8;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#60a5fa;--acc-ink:#06101f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#60a5fa;--acc-ink:#06101f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer;background:var(--chip)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
+.sites{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.site{border:1.5px solid var(--line);border-radius:10px;padding:6px 4px;text-align:center;background:var(--card);font:inherit;font-size:12px;color:var(--ink);cursor:pointer;min-height:64px}
+.site b{display:block;font-size:13px}
+.site.cam{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.site.kit{outline:2px dashed var(--s4);outline-offset:-4px}
+.site .ph{color:var(--okc);font-weight:700}
+.site.coach{box-shadow:0 0 0 2px var(--s3) inset}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.big2{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<header><h1>Datum</h1><div class="meta" id="hdr">the mathematics of finding things</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Searching is a numbers game you can learn</h2>
+    <p class="sub" style="margin:0">Where is it most likely to be? How likely am I to see it if I look there? What does it mean that I looked and didn't find it? Navies, coast guards, crash investigators and field biologists all answer those three questions the same way, with a probability map updated after every search. Each mission is scored on the quality of your decisions, not on whether the dice were kind: 1000 means you matched an expert searcher on the same seed.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">All places, aircraft, vessels and surveys in the missions are fictional. The Learn tab covers the real history.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really out there</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Search theory</h2>
+    <details open><summary>Where it came from</summary><p>During the Second World War, a US Navy operations research group hunting German U-boats worked out the mathematics of search: how likely you are to detect something given how much effort you spend and how well your sensor sees. Bernard Koopman wrote much of it up in <i>Search and Screening</i> (1946, classified until 1958). A key idea is that effort has diminishing returns: looking twice at the same patch finds less the second time, because whatever you could easily see is already found or not there.</p></details>
+    <details><summary>The update rule</summary><p>Suppose a square has probability <i>p</i> of holding the target, and a search of it would detect the target with probability <i>q</i>. If you search it and find nothing, its probability falls to <i>p</i>(1 − <i>q</i>) ÷ (1 − <i>pq</i>), and every other square's probability rises by dividing by (1 − <i>pq</i>). Failure is information. The map you search on tomorrow should never be the map you started with.</p></details>
+    <details><summary>Probability isn't the whole story</summary><p>The best place to search is not where the target is most likely, but where the <i>chance of finding it</i> (probability × detection) is highest. A likely cell on rough, sonar-shadowed seabed may be worth less than a slightly less likely cell on flat mud. That's the logic the expert uses: each next sweep goes where it adds the most detection probability.</p></details>
+    <details><summary>USS Scorpion, 1968</summary><p>When the submarine USS Scorpion was lost in 1968, Navy scientist John Craven's team assembled the scenarios for how it might have sunk, weighted them, and built a probability map. Combined with acoustic recordings of the sinking, the search found the wreck southwest of the Azores, under more than 3,000 m of water, that October. Similar methods had helped find a hydrogen bomb lost off Palomares, Spain, in 1966.</p></details>
+    <details><summary>Air France 447, 2009–2011</summary><p>Air France 447 went down in the Atlantic in June 2009. Searchers listened for the flight recorders' underwater beacons and heard nothing, and two seasons of searching failed. In late 2010, analysts at Metron built a Bayesian map that combined all the earlier searches, including the possibility that both beacons had failed and the earlier "nothing heard" therefore meant less than assumed. Searching from that map in 2011, an underwater vehicle found the wreckage within about a week. "The wreck" mission is built on that lesson: a negative search is only as strong as the assumption behind it.</p></details>
+  </div>
+  <div class="card"><h2>Tracking a moving target</h2>
+    <details open><summary>Predict, then update</summary><p>A moving target's probability map has to move too. Each hour the map spreads out along the ways the target could have gone (prediction), then shrinks where you looked and found nothing (update). Engineers call this a Bayes filter; the Kalman filter in every GPS receiver is a close cousin. The naive mistake is searching where the target <i>was</i>.</p></details>
+  </div>
+  <div class="card"><h2>Is anything there at all?</h2>
+    <details open><summary>Imperfect detection</summary><p>Field biologists learned the hard way that "we didn't see it" doesn't mean "it isn't there". A camera at a site where a shy animal lives might catch it only a few weeks out of a hundred. Occupancy models (developed by MacKenzie and colleagues in the early 2000s) use repeated surveys of the same sites to estimate the detection rate and correct for it. That's why the expert repeats sites rather than only spreading out.</p></details>
+    <details><summary>False positives</summary><p>Camera traps also produce convincing photos of the wrong thing: a bear standing up, a person, a shadow, a hoax. A blurry photo raises the probability a little; a decisive test (here, DNA from a hair snare) can settle it. In 2014, a genetics team led by Bryan Sykes tested 30 hair samples that people had attributed to Bigfoot, the Yeti and similar creatures. Every one came from a known animal (bears, cows, horses and others) or a human; two Himalayan samples first looked like an unusual bear, and later studies attributed them to known brown bears.</p></details>
+    <details><summary>Calibration</summary><p>The survey mission asks for a probability, not a yes or no, and scores how close it is to what the evidence actually supports. "No photos, so it doesn't exist" and "one photo, so it does" are both overconfident. The honest answer moves with each piece of evidence, by an amount that depends on how good the evidence is.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Koopman, B. O. <i>Search and Screening</i> (OEG Report 56, 1946; declassified 1958).</li>
+    <li>Stone, L. D., Keller, C. M., Kratzke, T. M., Strumpfer, J. P. "Search for the Wreckage of Air France Flight AF 447." <i>Statistical Science</i> 29(1), 2014.</li>
+    <li>Sontag, S. &amp; Drew, C. <i>Blind Man's Bluff</i> (1998), on Cold War submarine search.</li>
+    <li>MacKenzie, D. I. et al. <i>Occupancy Estimation and Modeling</i> (2nd ed., 2017).</li>
+    <li>Sykes, B. et al. "Genetic analysis of hair samples attributed to yeti, bigfoot and other anomalous primates." <i>Proc. R. Soc. B</i> (2014).</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. The wreck: a 14 × 14 grid; the prior is a weighted mix of three scenarios; each sweep of a cell detects with probability 0.75 on smooth seabed and 0.35 on rough ground; last year's acoustic search covered the glide area with 90% detection <i>if</i> the beacons worked, and they worked with probability 0.5; 7 days of 12 sweeps. Score: the expected share of probability found by each day under the correct model, averaged over the season (if you find it early, the rest of the season is filled with the expert's plan, so luck neither helps nor hurts). The quiet boat: a 12 × 12 grid; the boat holds course 60% of the time, turns 45° 30% of the time, stops 10%; each dip detects 70% in its cell and 20% in the 8 neighbours; 5 dips an hour for 12 hours. Score: the expected detection probability of your dips each hour, averaged. The survey: 16 sites; the animal exists with prior probability 25%; if it does, each site is occupied with an unknown rate (10–50%) and a camera at an occupied site photographs it in a given week with an unknown rate (3–15%); 3% of camera-weeks anywhere produce a convincing false photo; a hair-snare DNA kit at an occupied site succeeds half the time and never gives a false positive. Score: how close your probability is to the correct posterior (squared), times how decisive the evidence you gathered turned out to be. The expert searchers place each unit of effort where it adds the most detection, and report the correct posterior.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// DATUM — a teaching model of search theory: Bayesian search for a lost object, tracking a moving target,
+// and deciding whether a rare animal is there at all. All places and scenarios are fictional.
+// Scoring is on decision quality (expected detection, calibration to the evidence), not on the dice.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sum = a => a.reduce((x, y) => x + y, 0);
+const norm = a => { const s = sum(a); return s > 0 ? a.map(x => x / s) : a.map(() => 1 / a.length); };
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const pod = (q, k) => 1 - Math.pow(1 - q, k);   // k independent sweeps, each detecting with probability q
+
+// ---------- Mission 1: the wreck (stationary target, Bayesian search) ----------
+const WR = { N: 14, days: 7, sweeps: 12, beaconPOD: 0.9, beaconWorks: 0.5 };
+function wreckNew(seed) {
+  const r = rng(seed * 11 + 3), N = WR.N, idx = (x, y) => y * N + x;
+  const lkp = [4 + Math.floor(r() * 3), 5 + Math.floor(r() * 4)], hd = r() * 2 * Math.PI;
+  const h1 = [lkp[0] + 2.5 * Math.cos(hd), lkp[1] + 2.5 * Math.sin(hd)], h2 = [lkp[0] - 3.5 * Math.cos(hd + 0.6) + 2, lkp[1] - 3 * Math.sin(hd + 0.6)];
+  const W = [0.45 + 0.1 * r(), 0, 0]; W[1] = 0.3 + 0.1 * r(); W[2] = 1 - W[0] - W[1];
+  const hyp = [
+    { name: "Glide ahead from the last position", w: W[0], c: h1, s: 1.4 },
+    { name: "Back-drift from where debris was found", w: W[1], c: h2, s: 1.9 },
+    { name: "Anywhere within range", w: W[2], c: lkp, s: 0 }];
+  const prior = new Array(N * N).fill(0), comp = hyp.map(() => new Array(N * N).fill(0));
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+    hyp.forEach((h, k) => { const d2 = (x - h.c[0]) ** 2 + (y - h.c[1]) ** 2; comp[k][idx(x, y)] = h.s ? Math.exp(-d2 / (2 * h.s * h.s)) : (Math.sqrt((x - lkp[0]) ** 2 + (y - lkp[1]) ** 2) <= 6.5 ? 1 : 0); });
+  }
+  hyp.forEach((h, k) => { const c = norm(comp[k]); for (let i = 0; i < N * N; i++) prior[i] += h.w * c[i]; });
+  // seafloor: rough ground (canyons, ridges) halves what a sweep can see
+  const q = new Array(N * N).fill(0.75);
+  for (let b = 0; b < 4; b++) { const cx = Math.floor(r() * N), cy = Math.floor(r() * N), rr = 1.5 + 2 * r(); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x - cx) ** 2 + (y - cy) ** 2 < rr * rr) q[idx(x, y)] = 0.35; }
+  // phase 1 (last year): listened for the beacons around the glide hypothesis; reported 90% POD "if the beacons worked"
+  const p1 = new Array(N * N).fill(false);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x - h1[0]) ** 2 + (y - h1[1]) ** 2 <= 5.3) p1[idx(x, y)] = true;
+  // the truth: sample a wreck and whether the beacons worked, consistent with phase 1 having found nothing
+  let truth, beacon;
+  for (let k = 0; k < 500; k++) { let u = r(), i = 0; while (i < N * N - 1 && (u -= prior[i]) > 0) i++; const b = r() < WR.beaconWorks; if (b && p1[i] && r() < WR.beaconPOD) continue; truth = i; beacon = b; break; }
+  // what a correct analyst believes now: prior × (1 − P(beacon) × 0.9) in phase-1 cells
+  const post = norm(prior.map((p, i) => p * (p1[i] ? 1 - WR.beaconWorks * WR.beaconPOD : 1)));
+  return { kind: "wreck", m: "wreck", seed, N, lkp, hyp, prior, q, p1, truth, beacon, belief: post.slice(), start: post.slice(), t: 0, plan: [], hist: [], found: null, over: false, r };
+}
+// action: array of cell indexes (one entry per sweep; repeats allowed)
+function wreckStep(g, cells) {
+  const N2 = g.N * g.N, k = new Array(N2).fill(0);
+  for (const c of cells.slice(0, WR.sweeps)) if (c >= 0 && c < N2) k[c]++;
+  g.plan.push(k);
+  // did we find it? (each sweep of the true cell has its own chance)
+  const rr = rng(g.seed * 1009 + g.t * 31 + 7); let found = false;
+  for (let j = 0; j < k[g.truth]; j++) if (rr() < g.q[g.truth]) found = true;
+  const before = g.belief.slice(), pd = sum(before.map((p, i) => p * pod(g.q[i], k[i])));
+  if (!found) g.belief = norm(before.map((p, i) => p * (1 - pod(g.q[i], k[i]))));
+  g.hist.push({ day: g.t + 1, k, pd, found, mass: before });
+  g.t++;
+  if (found) { g.found = g.t; g.over = true; } else if (g.t >= WR.days) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+// expert (Stone/Koopman): give each next sweep to the cell with the most extra detection probability
+function wreckGreedy(belief, q, n) {
+  const k = new Array(belief.length).fill(0), out = [];
+  for (let j = 0; j < n; j++) { let best = -1, bi = 0; for (let i = 0; i < belief.length; i++) { const gain = belief[i] * (pod(q[i], k[i] + 1) - pod(q[i], k[i])); if (gain > best) { best = gain; bi = i; } } k[bi]++; out.push(bi); }
+  return out;
+}
+function wreckExpert(g) { return wreckGreedy(g.belief, g.q, WR.sweeps); }
+// naive: search where the prior map was hottest, trust last year's "90%", and don't update after failures
+function wreckNaive(g) { const b = norm(g.prior.map((p, i) => p * (g.p1[i] ? 0.1 : 1))); const ord = b.map((p, i) => [p, i]).sort((a, c) => c[0] - a[0]); return ord.slice(0, WR.sweeps).map(x => x[1]); }
+// score: expected cumulative detection under the correct model, area under the curve over the season.
+// If the wreck is found early, the rest of the season is filled with the expert's continuation (neutral).
+function wreckPoints(g) {
+  const N2 = g.N * g.N, ks = g.plan.map(k => k.slice());
+  if (ks.length < WR.days) { let b = g.belief.slice(); // continue from the state before the find, as if not yet found
+    const kk = new Array(N2).fill(0); ks.forEach(k => k.forEach((v, i) => kk[i] += v));
+    b = norm(g.start.map((p, i) => p * (1 - pod(g.q[i], kk[i]))));
+    while (ks.length < WR.days) { const cells = wreckGreedy(b, g.q, WR.sweeps), k = new Array(N2).fill(0); cells.forEach(c => k[c]++); ks.push(k); k.forEach((v, i) => kk[i] += v); b = norm(g.start.map((p, i) => p * (1 - pod(g.q[i], kk[i])))); } }
+  const cum = new Array(N2).fill(0); let auc = 0; const curve = [];
+  for (const k of ks) { k.forEach((v, i) => cum[i] += v); const C = sum(g.start.map((p, i) => p * pod(g.q[i], cum[i]))); curve.push(C); auc += C; }
+  g.curve = curve;
+  return Math.max(1, Math.round(1000 * auc / WR.days));
+}
+function runWreck(seed, bot) { const g = wreckNew(seed), f = bot === "expert" ? wreckExpert : wreckNaive; while (!g.over) wreckStep(g, f(g)); return g; }
+
+// ---------- Mission 2: the quiet boat (moving target, a Bayes filter) ----------
+const QB = { N: 12, hours: 12, dips: 5, podIn: 0.7, podAdj: 0.2 };
+const DIRS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+function boatNew(seed) {
+  const r = rng(seed * 23 + 9), N = QB.N;
+  const datum = [3 + Math.floor(r() * 6), 3 + Math.floor(r() * 6)];
+  // belief over (cell, heading): starts around the datum with unknown heading
+  const B = new Array(N * N * 8).fill(0);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const d2 = (x - datum[0]) ** 2 + (y - datum[1]) ** 2; if (d2 <= 2) for (let h = 0; h < 8; h++) B[(y * N + x) * 8 + h] = Math.exp(-d2); }
+  const belief = norm(B);
+  let u = r(), s = 0; while (s < belief.length - 1 && (u -= belief[s]) > 0) s++;
+  const sub = { x: Math.floor(s / 8) % N, y: Math.floor(Math.floor(s / 8) / N), h: s % 8 };
+  return { kind: "boat", m: "boat", seed, N, datum, belief, sub, t: 0, hist: [], contacts: 0, over: false, r: rng(seed * 101 + 77), path: [[sub.x, sub.y]] };
+}
+// motion: mostly holds course, sometimes turns 45°, occasionally stops to drift quietly; bounces off the area edge
+function boatMove(N, x, y, h, u) {
+  let nh = h, mv = 1;
+  if (u < 0.15) nh = (h + 1) % 8; else if (u < 0.3) nh = (h + 7) % 8; else if (u < 0.4) mv = 0;
+  let nx = x + DIRS[nh][0] * mv, ny = y + DIRS[nh][1] * mv;
+  if (nx < 0 || ny < 0 || nx >= N || ny >= N) { nh = (nh + 4) % 8; nx = clamp(x + DIRS[nh][0] * mv, 0, N - 1); ny = clamp(y + DIRS[nh][1] * mv, 0, N - 1); }
+  return [nx, ny, nh];
+}
+const MOVE = [[0.15, 1, 1], [0.15, 7, 1], [0.1, 0, 0], [0.6, 0, 1]];   // [prob, heading change, moves?]
+function predict(g) {
+  const N = g.N, out = new Array(N * N * 8).fill(0);
+  for (let s = 0; s < g.belief.length; s++) { const p = g.belief[s]; if (p < 1e-12) continue; const c = Math.floor(s / 8), h = s % 8, x = c % N, y = Math.floor(c / N);
+    for (const [pr, dh, mv] of MOVE) { let nh = (h + dh) % 8, nx = x + DIRS[nh][0] * mv, ny = y + DIRS[nh][1] * mv; if (nx < 0 || ny < 0 || nx >= N || ny >= N) { nh = (nh + 4) % 8; nx = clamp(x + DIRS[nh][0] * mv, 0, N - 1); ny = clamp(y + DIRS[nh][1] * mv, 0, N - 1); } out[(ny * N + nx) * 8 + nh] += p * pr; } }
+  return out;
+}
+function cellMass(g, B) { const N2 = g.N * g.N, m = new Array(N2).fill(0); for (let s = 0; s < B.length; s++) m[Math.floor(s / 8)] += B[s]; return m; }
+function dipPOD(g, dips) {   // probability of detecting a submarine in each cell given these dips
+  const N = g.N, miss = new Array(N * N).fill(1);
+  for (const d of dips) { const dx = d % N, dy = Math.floor(d / N); for (let y = dy - 1; y <= dy + 1; y++) for (let x = dx - 1; x <= dx + 1; x++) if (x >= 0 && y >= 0 && x < N && y < N) miss[y * N + x] *= 1 - (x === dx && y === dy ? QB.podIn : QB.podAdj); }
+  return miss.map(m => 1 - m);
+}
+// one hour: the boat moves, you dip, the filter updates
+function boatStep(g, dips) {
+  dips = dips.slice(0, QB.dips);
+  const [nx, ny, nh] = boatMove(g.N, g.sub.x, g.sub.y, g.sub.h, g.r()); g.sub = { x: nx, y: ny, h: nh }; g.path.push([nx, ny]);
+  const prior = predict(g), mass = cellMass(g, prior), P = dipPOD(g, dips);
+  const pd = sum(mass.map((m, i) => m * P[i]));   // expected detection this hour: the decision-quality score
+  const cell = ny * g.N + nx, hit = g.r() < P[cell];
+  if (hit) { g.contacts++; const B = new Array(prior.length).fill(0); for (let h = 0; h < 8; h++) B[cell * 8 + h] = prior[cell * 8 + h]; g.belief = norm(B); }
+  else g.belief = norm(prior.map((p, s) => p * (1 - P[Math.floor(s / 8)])));
+  g.hist.push({ hour: g.t + 1, dips, pd, hit, cell, mass });
+  g.t++; if (g.t >= QB.hours) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function boatGreedy(g) {   // place each dip where it adds the most expected detection, on the predicted map
+  const mass = cellMass(g, predict(g)), dips = [];
+  for (let j = 0; j < QB.dips; j++) { let best = -1, bi = 0; const base = dipPOD(g, dips);
+    for (let c = 0; c < mass.length; c++) { const P = dipPOD(g, dips.concat([c])); let gain = 0; for (let i = 0; i < mass.length; i++) if (P[i] !== base[i]) gain += mass[i] * (P[i] - base[i]); if (gain > best) { best = gain; bi = c; } }
+    dips.push(bi); }
+  return dips;
+}
+function boatExpert(g) { return boatGreedy(g); }
+// naive: keeps dipping around the last place it was heard (no prediction of movement)
+function boatNaive(g) { const last = [...g.hist].reverse().find(h => h.hit); const c = last ? last.cell : g.datum[1] * g.N + g.datum[0], x = c % g.N, y = Math.floor(c / g.N); return [[0, 0], [1, 0], [0, 1], [-1, 0]].map(([dx, dy]) => clamp(y + dy, 0, g.N - 1) * g.N + clamp(x + dx, 0, g.N - 1)); }
+function boatPoints(g) { return Math.max(1, Math.round(1000 * sum(g.hist.map(h => h.pd)) / QB.hours)); }
+function runBoat(seed, bot) { const g = boatNew(seed), f = bot === "expert" ? boatExpert : boatNaive; while (!g.over) boatStep(g, f(g)); return g; }
+
+// ---------- Mission 3: is anything out there? (occupancy with false positives) ----------
+const CR = { sites: 16, rounds: 4, cams: 10, dna: 3, prior: 0.25, fp: 0.03, pGrid: [0.03, 0.06, 0.09, 0.12, 0.15], psiGrid: [0.1, 0.2, 0.3, 0.4, 0.5], dnaP: 0.5 };
+function cryNew(seed) {
+  const r = rng(seed * 37 + 5);
+  const exists = r() < CR.prior, p = CR.pGrid[Math.floor(r() * 5)], psi = CR.psiGrid[Math.floor(r() * 5)];
+  const occ = Array.from({ length: CR.sites }, () => exists && r() < psi);
+  return { kind: "cry", m: "cry", seed, exists, p, psi, occ, t: 0, obs: Array.from({ length: CR.sites }, () => ({ weeks: 0, photos: 0, dna: [] })), dnaLeft: CR.dna, hist: [], over: false, answer: null, r: rng(seed * 59 + 3) };
+}
+// action: { cams: [site indexes] (≤10), dna: [site indexes] (uses kits) }
+function cryStep(g, a) {
+  const cams = (a.cams || []).slice(0, CR.cams), dna = (a.dna || []).slice(0, g.dnaLeft), log = [];
+  for (const s of cams) { const o = g.obs[s]; o.weeks++; const real = g.occ[s] && g.r() < g.p, fake = g.r() < CR.fp; if (real || fake) { o.photos++; log.push(s); } }
+  for (const s of dna) { g.dnaLeft--; const pos = g.occ[s] && g.r() < CR.dnaP; g.obs[s].dna.push(pos); }
+  g.hist.push({ round: g.t + 1, cams, dna, photos: log }); g.t++;
+  if (g.t >= CR.rounds) g.over = true;   // then the player gives an answer
+  return g.hist[g.hist.length - 1];
+}
+// the correct posterior P(exists | everything seen), marginalising over detection rate, occupancy and which sites are occupied
+function cryPosterior(g) {
+  const lik = (w, k, rate) => Math.pow(rate, k) * Math.pow(1 - rate, w - k);
+  let L1 = 0, n = 0;
+  for (const p of CR.pGrid) for (const psi of CR.psiGrid) { let L = 1; const rOcc = 1 - (1 - p) * (1 - CR.fp);
+    for (const o of g.obs) { const pos = o.dna.filter(Boolean).length, neg = o.dna.length - pos;
+      const occ = psi * lik(o.weeks, o.photos, rOcc) * Math.pow(CR.dnaP, pos) * Math.pow(1 - CR.dnaP, neg), un = (1 - psi) * lik(o.weeks, o.photos, CR.fp) * (pos ? 0 : 1); L *= occ + un; }
+    L1 += L; n++; }
+  L1 /= n;
+  let L0 = 1; for (const o of g.obs) { if (o.dna.some(Boolean)) L0 = 0; L0 *= lik(o.weeks, o.photos, CR.fp); }
+  return CR.prior * L1 / (CR.prior * L1 + (1 - CR.prior) * L0);
+}
+// expert: spread cameras so every site gets looked at, then repeat the sites with photos; send hair kits where photos are; answer the posterior
+function cryExpert(g) {
+  const order = g.obs.map((o, i) => [o.photos * 3 - o.weeks + (o.dna.length ? -5 : 0), i]).sort((a, b) => b[0] - a[0]);
+  const cams = order.slice(0, CR.cams).map(x => x[1]);
+  const withPhotos = g.obs.map((o, i) => [o.photos - o.dna.length * 1.5, i]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0]);
+  const dna = withPhotos.slice(0, Math.min(g.dnaLeft, g.t >= 1 ? 2 : 1)).map(x => x[1]);
+  return { cams, dna };
+}
+function cryNaive(g) { return { cams: Array.from({ length: CR.cams }, (_, i) => i), dna: g.t === CR.rounds - 1 ? [0, 1, 2].slice(0, g.dnaLeft) : [] }; }
+const H2 = p => p <= 0 || p >= 1 ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+function cryPoints(g, answer) {
+  const pb = cryPosterior(g), calib = Math.max(0, 1 - Math.abs(answer - pb) / 0.5), info = 1 - H2(pb);
+  return { pb, calib, info, points: Math.max(1, Math.round(1000 * (0.4 + 0.6 * info) * calib * calib)) };
+}
+function runCry(seed, bot) { const g = cryNew(seed), f = bot === "expert" ? cryExpert : cryNaive; while (!g.over) cryStep(g, f(g)); const pb = cryPosterior(g); g.answer = bot === "expert" ? pb : (g.obs.some(o => o.photos > 0) ? 0.95 : 0.05); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-1747Z", STAMP = "2026-10-23T17:47:44Z", KEY = "datum.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints, and no probability map in the submarine hunt: you dead-reckon from the last contact."], nudge: ["Nudge", "Questions at the moments searchers usually go wrong."], coach: ["Coach", "Outlines the expert's choices on the map and shows the correct probability. Saved as an assisted run."] };
+const MIS = {
+  wreck: { icon: "🛩️", name: "The wreck", tag: "A lost aircraft on the seabed. Last year's search heard nothing." },
+  boat: { icon: "🛥️", name: "The quiet boat", tag: "Track a submarine that keeps moving. Search ahead, not behind." },
+  cry: { icon: "🦶", name: "Is anything out there?", tag: "Cameras, blurry photos and hair snares. How sure can you be?" }
+};
+const ORDER = ["wreck", "boat", "cry"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "wreck" ? "day " + Math.min(WR.days, G.t + 1) + " of " + WR.days : c.m === "boat" ? "hour " + Math.min(QB.hours, G.t + 1) + " of " + QB.hours : G.over ? "your answer" : "week " + (G.t + 1) + " of " + CR.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "the mathematics of finding things"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, PLAN = [];
+function build(c) {
+  if (c.m === "wreck") { const g = wreckNew(c.seed); for (const a of c.actions) wreckStep(g, a); return g; }
+  if (c.m === "boat") { const g = boatNew(c.seed); for (const a of c.actions) boatStep(g, a); return g; }
+  const g = cryNew(c.seed); for (const a of c.actions) cryStep(g, a); return g;
+}
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = []; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ wreck: playWreck, boat: playBoat, cry: playCry })[store.cur.m]();
+  hdr();
+}
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+
+// ---------- grid drawing ----------
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+function drawGrid(cv, N, opt) {
+  const ctx = cv.getContext("2d"), W = cv.width, s = W / N; ctx.clearRect(0, 0, W, W);
+  const hot = cssv("--acc"), maxP = opt.heat ? Math.max(...opt.heat) || 1 : 1;
+  for (let i = 0; i < N * N; i++) { const x = (i % N) * s, y = Math.floor(i / N) * s;
+    if (opt.rough && opt.rough[i]) { ctx.fillStyle = cssv("--mute"); ctx.globalAlpha = 0.18; ctx.fillRect(x, y, s, s); }
+    if (opt.heat) { ctx.fillStyle = hot; ctx.globalAlpha = 0.08 + 0.82 * Math.pow(opt.heat[i] / maxP, 0.7); ctx.fillRect(x + 1, y + 1, s - 2, s - 2); }
+    ctx.globalAlpha = 1; }
+  ctx.strokeStyle = cssv("--line"); ctx.lineWidth = 1; for (let k = 0; k <= N; k++) { ctx.beginPath(); ctx.moveTo(k * s, 0); ctx.lineTo(k * s, W); ctx.stroke(); ctx.beginPath(); ctx.moveTo(0, k * s); ctx.lineTo(W, k * s); ctx.stroke(); }
+  if (opt.outline) { ctx.strokeStyle = cssv("--s1"); ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); for (let i = 0; i < N * N; i++) if (opt.outline[i]) { const x = (i % N) * s, y = Math.floor(i / N) * s; const nb = (dx, dy) => { const X = i % N + dx, Y = Math.floor(i / N) + dy; return X >= 0 && Y >= 0 && X < N && Y < N && opt.outline[Y * N + X]; };
+      if (!nb(0, -1)) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + s, y); ctx.stroke(); } if (!nb(0, 1)) { ctx.beginPath(); ctx.moveTo(x, y + s); ctx.lineTo(x + s, y + s); ctx.stroke(); } if (!nb(-1, 0)) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + s); ctx.stroke(); } if (!nb(1, 0)) { ctx.beginPath(); ctx.moveTo(x + s, y); ctx.lineTo(x + s, y + s); ctx.stroke(); } } ctx.setLineDash([]); }
+  if (opt.coach) { ctx.strokeStyle = cssv("--s3"); ctx.lineWidth = 3; for (const i of new Set(opt.coach)) { ctx.strokeRect((i % N) * s + 3, Math.floor(i / N) * s + 3, s - 6, s - 6); } }
+  if (opt.counts) { ctx.font = `bold ${Math.round(s * 0.45)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; opt.counts.forEach((c, i) => { if (!c) return; const x = (i % N + 0.5) * s, y = (Math.floor(i / N) + 0.5) * s; ctx.fillStyle = cssv("--ink"); ctx.beginPath(); ctx.arc(x, y, s * 0.36, 0, 7); ctx.fill(); ctx.fillStyle = cssv("--card"); ctx.fillText(c, x, y + 1); }); }
+  if (opt.marks) for (const [i, ch, col] of opt.marks) { const x = (i % N + 0.5) * s, y = (Math.floor(i / N) + 0.5) * s; ctx.font = `bold ${Math.round(s * 0.6)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillStyle = col || cssv("--ink"); ctx.fillText(ch, x, y + 1); }
+  if (opt.path) { ctx.strokeStyle = cssv("--s4"); ctx.lineWidth = 3; ctx.beginPath(); opt.path.forEach(([x, y], k) => { const X = (x + 0.5) * s, Y = (y + 0.5) * s; k ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.stroke(); }
+}
+function cellAt(cv, e, N) { const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * N), y = Math.floor((e.clientY - r.top) / r.height * N); return x >= 0 && y >= 0 && x < N && y < N ? y * N + x : -1; }
+
+// ---------- The wreck ----------
+function playWreck() {
+  const g = G, l = g.hist[g.hist.length - 1], N = g.N, used = PLAN.length;
+  const inP1 = PLAN.filter(c => g.p1[c]).length, ex = wreckExpert(g);
+  const nudge = !l && inP1 >= 4 ? "You're putting a lot of effort where last year's search already listened. Its 90% only held if the beacons worked. How much does that search really tell you?" : l && PLAN.some(c => l.k[c] >= 2) ? "You searched some of these cells yesterday and found nothing. Has their probability changed on the map?" : !l ? "Is the most likely cell always the best place to look? Check the seabed: rough ground hides things." : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Search planner</span><h2>The wreck</h2>
+      <p>${l ? `Day ${l.day}: nothing found. The map has been updated: searched cells cool down, everything else warms up.` : `An aircraft went down in deep water a year ago. Three scenarios explain where it might be: ${g.hyp.map(h => `<b>${esc(h.name.toLowerCase())}</b> (${pct(h.w)})`).join(", ")}. Last year's team listened for the recorders' beacons around the glide area (dashed) and heard nothing. They reported 90% coverage <i>if</i> the beacons were working, and nobody knows whether they were.`}</p>
+      <div id="pcw">${pace(g.t, WR.days, `Day ${g.t + 1} of ${WR.days}`, `${WR.sweeps - used} of ${WR.sweeps} sonar sweeps left today`)}</div></div>
+    <div class="card"><canvas class="grid" id="gc" width="560" height="560" aria-label="Search grid"></canvas>
+      <div class="legend"><span><i style="background:var(--acc)"></i>probability (darker = likelier)</span><span><i style="background:var(--mute);opacity:.4"></i>rough seabed: a sweep sees 35%, not 75%</span><span><i style="border:2px dashed var(--s1)"></i>last year's acoustic search</span><span>✈ last known position</span></div>
+      <p class="sub">Tap a cell to send a sonar sweep there (tap again for another). Each sweep on smooth seabed has a 75% chance of seeing the wreck if it's there.</p>
+      <div class="row"><button class="ghost" id="clr">Clear today's plan</button><button class="ghost" id="auto">Fill the rest like the expert</button></div>
+      <div style="height:10px"></div><button class="big" id="go" ${used ? "" : "disabled"}>Run day ${g.t + 1} (${used} sweep${used === 1 ? "" : "s"})</button>
+      ${advHTML(`The outlined cells are where the expert would sweep today. It puts each sweep where <b>probability × chance of seeing it</b> gains the most, and counts last year's search as covering only about ${pct(WR.beaconWorks * WR.beaconPOD)} (90% coverage × a 50% chance the beacons worked).`, nudge)}</div>${quitHTML()}`;
+  const cv = $("gc");
+  const draw = () => { const counts = new Array(N * N).fill(0); PLAN.forEach(c => counts[c]++); drawGrid(cv, N, { heat: g.belief, rough: g.q.map(q => q < 0.5), outline: g.p1, counts, coach: store.cur.adv === "coach" ? ex : null, marks: [[g.lkp[1] * N + g.lkp[0], "✈"]] });
+    $("go").disabled = !PLAN.length; $("go").textContent = `Run day ${g.t + 1} (${PLAN.length} sweep${PLAN.length === 1 ? "" : "s"})`; $("pcw").innerHTML = pace(g.t, WR.days, `Day ${g.t + 1} of ${WR.days}`, `${WR.sweeps - PLAN.length} of ${WR.sweeps} sonar sweeps left today`); };
+  draw();
+  cv.onclick = e => { const c = cellAt(cv, e, N); if (c < 0 || PLAN.length >= WR.sweeps) return; PLAN.push(c); draw(); };
+  $("clr").onclick = () => { PLAN = []; draw(); };
+  $("auto").onclick = () => { const k = new Array(N * N).fill(0); PLAN.forEach(c => k[c]++); const b = G.belief.map((p, i) => p); while (PLAN.length < WR.sweeps) { let best = -1, bi = 0; for (let i = 0; i < b.length; i++) { const gain = b[i] * (pod(G.q[i], k[i] + 1) - pod(G.q[i], k[i])); if (gain > best) { best = gain; bi = i; } } k[bi]++; PLAN.push(bi); } draw(); };
+  $("go").onclick = () => { const a = PLAN.slice(); store.cur.actions.push(a); PLAN = []; const rec = wreckStep(G, a); save(); if (G.over) return finish(); playWreck(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ---------- The quiet boat ----------
+function playBoat() {
+  const g = G, N = g.N, l = g.hist[g.hist.length - 1], showMap = store.cur.adv !== "off";
+  const pred = cellMass(g, predict(g)), ex = boatExpert(g), lastHit = [...g.hist].reverse().find(h => h.hit);
+  const since = lastHit ? g.t - lastHit.hour + 1 : g.t + 1;
+  const nudge = since >= 2 && PLAN.some(c => (lastHit ? c === lastHit.cell : c === g.datum[1] * N + g.datum[0])) ? `The last contact was ${since} hour${since > 1 ? "s" : ""} ago. The boat moves about a cell an hour, so where is it <i>now</i>?` : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Anti-submarine search</span><h2>The quiet boat</h2>
+      <p>${l ? (l.hit ? `<b>Contact!</b> Hour ${l.hour}: a dip heard the submarine. It won't stay there.` : `Hour ${l.hour}: no contact.`) : "A submarine was last detected at the marked datum. It's moving: mostly holding course, sometimes turning, occasionally stopping to drift silently. Each hour you can lower 5 sonar dips; a dip hears the boat 70% of the time in its own cell and 20% in the cells around it. Keep finding it."}</p>
+      ${pace(g.t, QB.hours, `Hour ${g.t + 1} of ${QB.hours}`, `contacts so far: ${g.contacts}`)}</div>
+    <div class="card"><canvas class="grid" id="gc" width="560" height="560" aria-label="Search area"></canvas>
+      <div class="legend">${showMap ? '<span><i style="background:var(--acc)"></i>where it could be by now</span>' : '<span>Advisor off: no probability map. Dead-reckon from the last contact.</span>'}<span>◎ datum</span><span>● contact</span></div>
+      <p class="sub">Tap cells to place this hour's ${QB.dips} dips (tap a dip again to remove it).</p>
+      <div style="height:6px"></div><button class="big" id="go" ${PLAN.length ? "" : "disabled"}>Dip (${PLAN.length} of ${QB.dips})</button>
+      ${advHTML(`The outlined cells are the expert's dips: it moves the map forward an hour first, then dips where the predicted probability is highest, spacing dips so their coverage doesn't overlap much.`, nudge)}</div>${quitHTML()}`;
+  const cv = $("gc"), marks = [[g.datum[1] * N + g.datum[0], "◎"]].concat(g.hist.filter(h => h.hit).map(h => [h.cell, "●", cssv("--bad")]));
+  const draw = () => { const counts = new Array(N * N).fill(0); PLAN.forEach(c => counts[c] = "D"); drawGrid(cv, N, { heat: showMap ? pred : null, counts, coach: store.cur.adv === "coach" ? ex : null, marks }); $("go").disabled = !PLAN.length; $("go").textContent = `Dip (${PLAN.length} of ${QB.dips})`; };
+  draw();
+  cv.onclick = e => { const c = cellAt(cv, e, N); if (c < 0) return; const k = PLAN.indexOf(c); if (k >= 0) PLAN.splice(k, 1); else if (PLAN.length < QB.dips) PLAN.push(c); draw(); };
+  $("go").onclick = () => { const a = PLAN.slice(); store.cur.actions.push(a); PLAN = []; boatStep(G, a); save(); if (G.over) return finish(); playBoat(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ---------- Is anything out there? ----------
+let CRMODE = "cam", KITS = [];
+function playCry() {
+  const g = G;
+  if (g.over) return answerCry();
+  const l = g.hist[g.hist.length - 1], ex = cryExpert(g), pb = cryPosterior(g);
+  const zeroSites = g.obs.filter(o => o.weeks >= 2 && o.photos === 0).length;
+  const nudge = l && l.photos.length && !l.dna.length && g.dnaLeft ? "A photo is suggestive, not conclusive: about 3% of camera-weeks anywhere catch a bear on its hind legs, a person, or a hoax. What would settle it?" : zeroSites >= 6 ? `${zeroSites} sites have no photos after two or more weeks. If the detection rate is around 8% a week, an occupied site goes unphotographed for two weeks about 85% of the time. How much should that move you?` : !l ? "Spread out to see more sites, or repeat sites to learn how detectable the animal is? Good surveys do both." : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Field survey</span><h2>Is anything out there?</h2>
+      <p>${l ? `Week ${l.round}: ${l.photos.length ? `<b>${l.photos.length} photo${l.photos.length > 1 ? "s" : ""}</b> of something large and upright (site${l.photos.length > 1 ? "s" : ""} ${l.photos.map(s => s + 1).join(", ")})` : "no interesting photos"}${l.dna.length ? `; hair kit${l.dna.length > 1 ? "s" : ""}: ${l.dna.map(s => `site ${s + 1} ${g.obs[s].dna[g.obs[s].dna.length - 1] ? "<b>unknown primate DNA</b>" : "known animals only"}`).join(", ")}` : ""}.` : "A rural county has decades of sightings of a large, upright, hairy animal in its forest. You've been asked a narrow question: given a proper survey, how likely is it that such an animal really lives there? Before any survey, a fair starting point is 25%."}</p>
+      ${pace(g.t, CR.rounds, `Week ${g.t + 1} of ${CR.rounds}`, `${CR.cams} cameras a week · ${g.dnaLeft} hair kit${g.dnaLeft === 1 ? "" : "s"} left`)}</div>
+    <div class="card"><div class="chips" style="margin-bottom:8px"><button type="button" class="chip" id="mCam" aria-pressed="${CRMODE === "cam"}">Place cameras (${PLAN.length}/${CR.cams})</button><button type="button" class="chip" id="mKit" aria-pressed="${CRMODE === "kit"}" ${g.dnaLeft ? "" : "disabled"}>Hair kits (${KITS.length}/${g.dnaLeft})</button></div>
+      <div class="sites">${g.obs.map((o, i) => `<button type="button" class="site${PLAN.includes(i) ? " cam" : ""}${KITS.includes(i) ? " kit" : ""}${store.cur.adv === "coach" && (ex.cams.includes(i) || ex.dna.includes(i)) ? " coach" : ""}" data-s="${i}"><b>Site ${i + 1}</b>${o.weeks} wk · <span class="${o.photos ? "ph" : ""}">${o.photos} photo${o.photos === 1 ? "" : "s"}</span>${o.dna.length ? `<br>DNA: ${o.dna.map(d => d ? "✔" : "✗").join("")}` : ""}</button>`).join("")}</div>
+      <p class="sub">Tap sites to place this week's cameras. Switch to hair kits to put a DNA snare at a site: it only works if the animal is really there, half the time, and it never lies.</p>
+      <button class="big" id="go" ${PLAN.length ? "" : "disabled"}>Run week ${g.t + 1}</button>
+      ${advHTML(`Right now the evidence supports <b>${pct(pb)}</b>. The outlined sites are the expert's plan: cameras on sites with photos or few weeks so far, hair kits where the photos are.`, nudge)}</div>${quitHTML()}`;
+  $("mCam").onclick = () => { CRMODE = "cam"; playCry(); }; $("mKit").onclick = () => { CRMODE = "kit"; playCry(); };
+  document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => { const s = +b.dataset.s, L = CRMODE === "cam" ? PLAN : KITS, cap = CRMODE === "cam" ? CR.cams : g.dnaLeft, k = L.indexOf(s); if (k >= 0) L.splice(k, 1); else if (L.length < cap) L.push(s); playCry(); });
+  $("go").onclick = () => { const a = { cams: PLAN.slice(), dna: KITS.slice() }; store.cur.actions.push(a); PLAN = []; KITS = []; cryStep(G, a); save(); playCry(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+function answerCry() {
+  const g = G, photos = g.obs.reduce((s, o) => s + o.photos, 0), pos = g.obs.some(o => o.dna.some(Boolean)), negs = g.obs.reduce((s, o) => s + o.dna.filter(d => !d).length, 0);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Your report</span><h2>How likely is it that the animal lives in this forest?</h2>
+      <p>Four weeks, ${g.obs.reduce((s, o) => s + o.weeks, 0)} camera-weeks across ${g.obs.filter(o => o.weeks).length} sites: <b>${photos} photo${photos === 1 ? "" : "s"}</b>${g.obs.some(o => o.dna.length) ? `, hair kits: ${pos ? "<b>unknown primate DNA found</b>" : `${negs} with known animals only`}` : ""}. You started at 25%.</p>
+      <div class="big2" id="pv">25%</div><input type="range" id="pr" min="0" max="100" step="1" value="25" aria-label="Your probability">
+      <p class="sub">Scored on how close you are to what the evidence actually supports, and on how decisive the evidence you gathered turned out to be.</p>
+      <button class="big" id="sub">Submit the report</button>${advHTML(`The evidence supports <b>${pct(cryPosterior(g))}</b>.`, "Every week without a photo nudges the number down a little; one photo nudges it up a little; only the DNA can move it a lot.")}</div>${quitHTML()}`;
+  $("pr").oninput = () => $("pv").textContent = $("pr").value + "%";
+  $("sub").onclick = () => { store.cur.answer = +$("pr").value / 100; save(); finish(); };
+  wireQuit();
+}
+
+// ---------- finish & debrief ----------
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "wreck") { you = wreckPoints(g); ex = wreckPoints(runWreck(c.seed, "expert")); nv = wreckPoints(runWreck(c.seed, "naive")); }
+  else if (c.m === "boat") { you = boatPoints(g); ex = boatPoints(runBoat(c.seed, "expert")); nv = boatPoints(runBoat(c.seed, "naive")); }
+  else { const e = runCry(c.seed, "expert"), n = runCry(c.seed, "naive"); you = cryPoints(g, c.answer).points; ex = cryPoints(e, e.answer).points; nv = cryPoints(n, n.answer).points; }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; PLAN = []; KITS = []; save(); go("debrief");
+}
+const NAIVE = { wreck: "trust last year, search the hot spot", boat: "dip where it was", cry: "photo = yes, none = no" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Scored on decision quality, not luck.</p>`;
+  ({ wreck: debWreck, boat: debBoat, cry: debCry })[L.m](g, L);
+}
+function debWreck(g) {
+  const E = runWreck(g.seed, "expert"); wreckPoints(g); wreckPoints(E); const N = g.N, k = new Array(N * N).fill(0); g.plan.forEach(p => p.forEach((v, i) => k[i] += v));
+  const p1effort = sum(g.plan.map(p => sum(p.filter((v, i) => g.p1[i])))), total = sum(k), rough = sum(g.plan.map(p => sum(p.filter((v, i) => g.q[i] < 0.5))));
+  const repeatsAfterFail = g.plan.slice(1).reduce((s, p, d) => s + p.filter((v, i) => v && g.plan[d][i] >= 2).length, 0);
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Chance of finding it within the season (your plan)", v: g.curve[g.curve.length - 1], good: E.curve[E.curve.length - 1] * 0.95, ok: E.curve[E.curve.length - 1] * 0.8, hi: true, show: `${pct(g.curve[g.curve.length - 1])} (expert ${pct(E.curve[E.curve.length - 1])})`, dir: "Higher is better.", why: "What the plan was worth before anyone knew the answer." },
+    { name: "Effort spent inside last year's search area", v: total ? p1effort / total : 0, good: 0.25, ok: 0.45, hi: false, show: pct(total ? p1effort / total : 0), dir: "Depends on the beacons. It's worth some, not most.", why: "If the beacons failed, last year's 90% meant nothing there." },
+    { name: "Sweeps on rough seabed", v: total ? rough / total : 0, good: 0.2, ok: 0.35, hi: false, show: pct(total ? rough / total : 0), dir: "Only when the probability there is high.", why: "A sweep there sees 35%, not 75%." },
+    { name: "Same cells hammered again after failing", v: repeatsAfterFail, good: 3, ok: 8, hi: false, show: repeatsAfterFail, dir: "Low.", why: "Diminishing returns: the second and third look at a cell find less." }]);
+  $("dRevealH").textContent = `The wreck was ${g.found ? `found on day ${g.found}` : "not found this season"}`;
+  $("dReveal").innerHTML = `<canvas class="grid" id="rv" width="560" height="560"></canvas><div class="legend"><span>✖ the wreck</span><span>numbers: your sweeps</span><span><i style="border:2px dashed var(--s1)"></i>last year's search</span></div>
+    <p class="sub">The beacons ${g.beacon ? "<b>were working</b>, so last year's search really did clear most of its area" : "<b>had failed</b>, so last year's search never had a chance of hearing anything"}. The wreck lay ${g.q[g.truth] < 0.5 ? "on rough seabed" : "on smooth seabed"}${g.p1[g.truth] ? ", inside last year's search area" : ""}.</p><div id="cv2"></div>`;
+  drawGrid($("rv"), N, { heat: g.start, rough: g.q.map(q => q < 0.5), outline: g.p1, counts: k, marks: [[g.truth, "✖", cssv("--bad")], [g.lkp[1] * N + g.lkp[0], "✈"]] });
+  chart($("cv2"), [{ name: "You: chance found by day", vals: g.curve.map(x => Math.round(x * 100)), color: "var(--s1)" }, { name: "Expert", vals: E.curve.map(x => Math.round(x * 100)), color: "var(--s4)" }], { xlabel: "day", h: 170 });
+  $("dLesson").innerHTML = `<p>The expert never searches the same map twice. After every empty day it updates: cells it searched cool down, everything else warms up. It puts each sweep where <i>probability × chance of seeing</i> gains the most, so it often skips the single likeliest cell when it's on rough ground. And it reads last year's "90%" for what it was: 90% only if the beacons worked, which is a coin flip. That's how Air France 447 was found in 2011 after two failed seasons.</p><p><b>Carry this out:</b> when a search (for a bug, a lost file, a root cause) comes up empty, write down what it would have caught and what it couldn't. "We looked and didn't find it" is only as strong as the assumption behind the looking.</p>`;
+}
+function debBoat(g) {
+  const E = runBoat(g.seed, "expert"), mineHits = g.contacts, avg = mean(g.hist.map(h => h.pd)), eavg = mean(E.hist.map(h => h.pd));
+  const behind = g.hist.filter((h, k) => { const lastHit = g.hist.slice(0, k).reverse().find(x => x.hit); return lastHit && h.dips.includes(lastHit.cell) && k - lastHit.hour >= 1; }).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Expected detection per hour", v: avg, good: eavg * 0.95, ok: eavg * 0.75, hi: true, show: `${pct(avg)} (expert ${pct(eavg)})`, dir: "Higher is better.", why: "How well your dips covered where the boat could have been." },
+    { name: "Contacts", v: mineHits, good: E.contacts * 0.8, ok: E.contacts * 0.5, hi: true, show: `${mineHits} (expert ${E.contacts} on its own run)`, dir: "More is better.", why: "These include luck; the score above doesn't." },
+    { name: "Dips at an old contact position", v: behind, good: 1, ok: 3, hi: false, show: behind, dir: "Low.", why: "It moved. Search where it is going, not where it was." }]);
+  $("dRevealH").textContent = "The submarine's actual track";
+  $("dReveal").innerHTML = `<canvas class="grid" id="rv" width="560" height="560"></canvas><div class="legend"><span><i style="background:var(--s4)"></i>the boat's track</span><span>D: your dips (all hours)</span><span>● your contacts</span></div><div id="cv2"></div>`;
+  const N = g.N, counts = new Array(N * N).fill(0); g.hist.forEach(h => h.dips.forEach(d => counts[d] = (counts[d] || 0) + 1));
+  drawGrid($("rv"), N, { counts, path: g.path, marks: [[g.datum[1] * N + g.datum[0], "◎"]].concat(g.hist.filter(h => h.hit).map(h => [h.cell, "●", cssv("--bad")])) });
+  chart($("cv2"), [{ name: "You (expected detection %)", vals: g.hist.map(h => Math.round(h.pd * 100)), color: "var(--s1)" }, { name: "Expert", vals: E.hist.map(h => Math.round(h.pd * 100)), color: "var(--s4)" }], { xlabel: "hour", h: 170 });
+  $("dLesson").innerHTML = `<p>A moving target's map has to move too. Each hour the expert pushes its map forward along every way the boat could have gone, then dips where that predicted map is hottest, and then shrinks the places it looked and heard nothing. After a contact, it collapses the map onto that cell, and starts spreading it again. The classic mistake is to keep searching where the target was last seen.</p><p><b>Carry this out:</b> whenever what you're tracking moves (a customer, a competitor, a threat actor in a network), ask where it can be by now, not where you last saw it.</p>`;
+}
+function debCry(g, L) {
+  const R = cryPoints(g, L.answer), E = runCry(g.seed, "expert"), RE = cryPoints(E, E.answer), sites = g.obs.filter(o => o.weeks).length, repeats = g.obs.filter(o => o.weeks >= 2).length, kits = sum(g.obs.map(o => o.dna.length));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Your answer vs what the evidence supports", v: Math.abs(L.answer - R.pb), good: 0.05, ok: 0.15, hi: false, show: `${pct(L.answer)} vs ${pct(R.pb)}`, dir: "Ideally within 5 points.", why: "Overconfidence in either direction is the usual failure." },
+    { name: "How decisive your evidence was", v: R.info, good: Math.max(0.3, RE.info * 0.9), ok: Math.max(0.15, RE.info * 0.6), hi: true, show: `${Math.round(R.info * 100)} / 100 (expert ${Math.round(RE.info * 100)})`, dir: "Higher is better.", why: "Where you put cameras and kits decides how much you can learn." },
+    { name: "Sites surveyed / surveyed more than once", v: Math.min(sites, repeats) / CR.sites, good: 0.5, ok: 0.25, hi: true, show: `${sites} / ${repeats}`, dir: "Some of each.", why: "Spreading finds occupied sites; repeating tells you how detectable the animal is." },
+    { name: "Hair kits used", v: kits, good: 2, ok: 1, hi: true, show: `${kits} of ${CR.dna}`, dir: "Use them where the photos are.", why: "Decisive evidence beats more ambiguous evidence." }]);
+  $("dRevealH").textContent = g.exists ? "The animal does live in this forest" : "There is no such animal in this forest";
+  $("dReveal").innerHTML = `<p>${g.exists ? `It occupied ${g.occ.filter(Boolean).length} of the 16 sites, and a camera at an occupied site caught it only ${pct(g.p)} of weeks.` : "Every photo was a bear, a person, a shadow or a hoax: about 3% of camera-weeks produce one anywhere."} ${sum(g.obs.map(o => o.photos))} photos in total.</p>
+    <div style="overflow-x:auto;max-width:100%"><table><tr><th>Site</th>${g.obs.map((o, i) => `<th>${i + 1}</th>`).join("")}</tr><tr><td>Weeks</td>${g.obs.map(o => `<td>${o.weeks}</td>`).join("")}</tr><tr><td>Photos</td>${g.obs.map(o => `<td>${o.photos}</td>`).join("")}</tr><tr><td>Lived there</td>${g.occ.map(x => `<td>${x ? "✔" : ""}</td>`).join("")}</tr></table></div>
+    <p class="sub">Your report doesn't get scored on whether the animal really exists: only on whether your number matched the evidence you had. A well-calibrated 20% that turns out wrong is still good science.</p>`;
+  $("dLesson").innerHTML = `<p>The expert treats every piece of evidence for what it's worth. Weeks without photos lower the probability, but slowly, because a shy animal is rarely photographed even where it lives. A blurry photo raises it, but only a little, because cameras catch convincing false positives all the time. A hair-snare DNA result can move it a long way. The expert reports exactly what the evidence supports: not "no", not "yes", but a number.</p><p><b>Carry this out:</b> before arguing that something is or isn't real, ask two things about the evidence: how often would I see this if it were true, and how often would I see it if it weren't?</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = []; KITS = []; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("dt.t", "1"); localStorage.removeItem("dt.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over && store.cur.m !== "cry") { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

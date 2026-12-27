@@ -1,0 +1,756 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f1311">
+<title>Square Law</title>
+<!-- BUILD: ARCD-20261022-1645Z | SHIPPED: 2026-10-22T16:45:46Z -->
+<meta name="build-id" content="ARCD-20261022-1645Z">
+<meta name="shipped-utc" content="2026-10-22T16:45:46Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#2f6b3a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#6fcf86;--acc-ink:#0b140d;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#6fcf86;--acc-ink:#0b140d;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.mini .stepper button{width:40px;height:40px;font-size:20px}
+.mini .stepper input{height:40px;font-size:20px}
+.mini label{font-size:13px}
+.mini .sub{font-size:12px}
+.row3 .ctl,.row3 .ctl:first-of-type{border-top:0;padding:6px 0;display:flex;flex-direction:column;justify-content:flex-end}
+.tile .v .small{font-size:15px;font-weight:600}
+.armyline{font:13px ui-monospace,Menlo,Consolas,monospace}
+.toggle{display:flex;gap:8px;align-items:center;padding:8px 0}
+.preview{border-radius:8px;padding:8px 10px;background:var(--chip);font-size:14px}
+.log li{font-size:13px;margin:3px 0}
+@media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><h1>Square Law</h1><div class="meta" id="hdr">economy · intel · timing</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>A turn-based strategy game about doing more with what you have</h2>
+    <p class="sub" style="margin:0">You and an opponent each start with one base and six workers. Build an economy, scout, choose units that counter theirs, and attack when the numbers favor you. Each turn is 30 seconds of game time; the game ends at turn 40 or when a main base falls. Your score is your result divided by an expert benchmark playing the same seed against the same opponent: 1000 means you matched the expert.</p>
+  </div>
+  <div class="card">
+    <h2>Opponent</h2>
+    <p class="sub" style="margin-top:0">The opponent follows one of three plans, picked by the seed. You won't know which until you scout or get hit.</p>
+    <div class="chips" id="diffChips"></div>
+    <p class="sub" id="diffDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+  <div class="card"><button class="big" id="startBtn">Start the game</button><p class="sub" id="pbLine" style="margin-bottom:0"></p></div>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No game running</h2><p class="sub">Start one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished game yet</h2><p class="sub">Finish a game and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you played, not just how it ended. Each says which way is good and where the target sits.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What the opponent was doing</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>Battles</h2><div id="dBattles"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Lanchester's square law</h2>
+    <details open><summary>The idea</summary>
+      <p>In 1916, engineer Frederick Lanchester (and, independently, the Russian M. Osipov) modeled battles with simple equations. When every soldier can aim at any enemy, each side loses troops in proportion to the size of the other side. Work through the math and fighting strength grows with the <b>square</b> of numbers. Twice as many troops is four times the strength; a force half the size needs four times the firepower per soldier just to break even.</p></details>
+    <details><summary>What it means for you</summary>
+      <p>Concentrate. Twenty riflemen beat ten and lose only a few; the same twenty sent in two waves of ten lose to ten defenders twice over. Trickling units into a fight is the most common way to lose an army that should have won. The battle preview on the play screen runs the same math on your latest scouting report.</p></details>
+    <details><summary>Where it breaks down</summary>
+      <p>The square law describes attrition between forces that can all shoot at each other. Real battles add terrain, surprise, morale and command. Military historian Robert Helmbold found that the defender's advantage predicts outcomes better than the raw force ratio does, and modern models often use an exponent between 1 and 2. This game gives defenders a bonus and towers for that reason. Treat the square law as a strong pull, not a guarantee.</p></details>
+  </div>
+  <div class="card">
+    <h2>Economy</h2>
+    <details open><summary>Workers are compound interest</summary>
+      <p>A worker costs 50 and mines 10 a turn, so it pays for itself in five turns and then funds more workers. Skipping workers early costs you far more than 50 later. The same logic applies to training, tooling and automation in any business.</p></details>
+    <details><summary>Diminishing returns</summary>
+      <p>Each mineral patch pays full rate for two workers, half for a third, and nothing for more. Past 16 workers on one base, the 17th earns half and the 25th earns nothing. That's when you expand. Every input has a point where the next unit earns less: staffing a project, ads in one channel, servers on one app.</p></details>
+    <details><summary>Banked minerals are idle capital</summary>
+      <p>Minerals sitting unspent do nothing. Strong players keep their bank low, spending on workers, production and army every turn, and save deliberately only for a big purchase like an expansion.</p></details>
+    <details><summary>Supply blocks are bottlenecks</summary>
+      <p>Every unit uses supply, and depots raise the cap. Run out and production stops while minerals pile up. Build supply before you need it, the same way you'd add capacity before demand arrives.</p></details>
+  </div>
+  <div class="card">
+    <h2>Intelligence and decisions</h2>
+    <details open><summary>Value of information</summary>
+      <p>A scout costs 50, the price of one worker. It tells you which of three very different plans you face, and the right response to each is different: towers and riflemen against a rush, anti-tank teams against armor, and a timing attack or a fast expansion against a greedy economy. Information is worth what it changes about your decision.</p></details>
+    <details><summary>The OODA loop</summary>
+      <p>Air Force fighter pilot and strategist John Boyd described decisions as a loop: observe, orient, decide, act. Whoever cycles through it faster and more accurately forces the other side to react to an old picture. Boyd's ideas shaped US Marine Corps doctrine, and he advised Defense Secretary Dick Cheney ahead of the 1991 Gulf War. Scouting is observe; reading their plan is orient; your build is decide and act.</p></details>
+    <details><summary>Timing windows</summary>
+      <p>A greedy opponent spends early on economy instead of army. For a few turns they're rich in workers and poor in soldiers. Hitting in that window wins; hitting after it closes runs into a bigger army fed by a bigger economy. Startups attacking incumbents, or incumbents squeezing startups before they scale, follow the same clock.</p></details>
+    <details><summary>Counters</summary>
+      <p>Riflemen are cheap and good against AT teams. Armor shreds riflemen. AT teams destroy armor but fold to riflemen. No unit is best; the best unit is the one that beats what they built.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Lanchester, F. W. <i>Aircraft in Warfare: The Dawn of the Fourth Arm</i> (1916).</li>
+      <li>Coram, R. <i>Boyd: The Fighter Pilot Who Changed the Art of War</i> (2002).</li>
+      <li>Helmbold, R. L. (1993) Osipov: the "Russian Lanchester". <i>European Journal of Operational Research</i>.</li>
+      <li>Sun Tzu, <i>The Art of War</i>, chapter 13 on spies and information.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each base has 8 mineral patches: 10 per worker per turn for the first two workers on a patch, 5 for the third, nothing beyond. Supply: 10 per base, 8 per depot. Units: riflemen (50, 1 supply), AT teams (75, 1 supply), armor (150, 3 supply, needs a factory). Each barracks or factory turns out 3 supply of units a turn. Combat: aimed-fire attrition in small steps, with fire spread across enemy unit types by numbers and a counter table; a side that loses 80% of its starting strength breaks off; defenders get a 15% bonus plus their towers. A winning attacker damages the expansion first, then workers, then the main base (600 HP). The opponent follows one of three scripted plans with timings shifted per seed. On Normal it mines at 75% of your rate, on Hard 90%, on Brutal 100%.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+// ---------------- rules ----------------
+// One turn is 30 seconds of game time. 40 turns max.
+const R = {
+  turns: 40, nodes: 8, perWorker: 10, thirdWorker: 5,              // a mineral patch pays full for 2 workers, half for a 3rd, nothing beyond
+  worker: 50, depot: 100, depotSup: 8, baseSup: 10, supMax: 100,
+  build: { barracks: { cost: 150, time: 2 }, factory: { cost: 200, time: 3, needs: "barracks" }, tower: { cost: 100, time: 1 }, expansion: { cost: 400, time: 3 }, depot: { cost: 100, time: 1 } },
+  scout: 50, mainHP: 600, expHP: 300, aiEco: 0.8
+};
+// Units: cost, supply, firepower, hit points; EFF[a][t] = how well a's fire works against t
+const U = {
+  rifle: { name: "Riflemen", cost: 50, sup: 1, p: 1.0, h: 10, from: "barracks" },
+  at: { name: "AT team", cost: 75, sup: 1, p: 1.0, h: 10, from: "barracks" },
+  armor: { name: "Armor", cost: 150, sup: 3, p: 3.0, h: 40, from: "factory" }
+};
+const EFF = {
+  rifle: { rifle: 1, at: 1.2, armor: 0.4, tower: 0.6 },
+  at: { rifle: 0.5, at: 0.8, armor: 4.0, tower: 0.8 },
+  armor: { rifle: 1.7, at: 0.9, armor: 1.0, tower: 1.0 },
+  tower: { rifle: 1, at: 1, armor: 1 }
+};
+const TOWER = { p: 4, h: 60 };
+const TYPES = ["rifle", "at", "armor"];
+
+function side(name) {
+  return { name, min: 150, workers: 6, bases: 1, expBuilding: 0, expHP: 0, mainHP: R.mainHP, sup: R.baseSup, depots: 0,
+    bld: { barracks: 0, factory: 0, tower: 0 }, queue: [], army: { rifle: 0, at: 0, armor: 0 }, lost: { rifle: 0, at: 0, armor: 0, workers: 0 }, killed: 0, mined: 0, floatSum: 0, blocked: 0, spentArmy: 0 };
+}
+function supUsed(s) { return s.workers + TYPES.reduce((a, t) => a + s.army[t] * U[t].sup, 0); }
+function supCap(s) { return Math.min(R.supMax, R.baseSup * s.bases + R.depotSup * s.depots); }
+function income(s) {
+  const nodes = R.nodes * s.bases; let w = s.workers, inc = 0;
+  const full = Math.min(w, nodes * 2); inc += full * R.perWorker; w -= full;
+  const third = Math.min(w, nodes); inc += third * R.thirdWorker;
+  return inc;
+}
+function armyValue(a) { return TYPES.reduce((x, t) => x + a[t] * U[t].cost, 0); }
+function armyStrength(a) { return Math.sqrt(TYPES.reduce((x, t) => x + a[t] * U[t].p * U[t].h, 0)) ; }
+
+// ---------------- combat: Lanchester square law with a counter matrix ----------------
+// Each step, every unit fires; its fire is spread over enemy unit types in proportion to their numbers.
+function battle(att, def, opt) {
+  const A = { ...att }, D = { ...def }, towers = opt.towers || 0, defBonus = opt.defBonus || 1.15;
+  const A0 = TYPES.reduce((x, t) => x + att[t] * U[t].h, 0), D0 = TYPES.reduce((x, t) => x + def[t] * U[t].h, 0) + towers * TOWER.h;
+  let T = towers, log = [];
+  for (let step = 0; step < 40; step++) {
+    const aTot = TYPES.reduce((x, t) => x + A[t], 0), dTot = TYPES.reduce((x, t) => x + D[t], 0) + T;
+    if (aTot < 0.05 || dTot < 0.05) break;
+    const hpA = TYPES.reduce((x, t) => x + A[t] * U[t].h, 0), hpD = TYPES.reduce((x, t) => x + D[t] * U[t].h, 0) + T * TOWER.h;
+    if (hpA < A0 * 0.2 || hpD < D0 * 0.2) break;                 // a side that has lost 80% breaks off
+    const dmgToD = {}, dmgToA = {};
+    for (const t of ["rifle", "at", "armor", "tower"]) { dmgToD[t] = 0; dmgToA[t] = 0; }
+    for (const a of TYPES) for (const t of ["rifle", "at", "armor", "tower"]) { const share = (t === "tower" ? T : D[t]) / dTot; dmgToD[t] += A[a] * U[a].p * EFF[a][t] * share * 0.25; }
+    for (const d of TYPES.concat(["tower"])) { const n = d === "tower" ? T : D[d], p = d === "tower" ? TOWER.p : U[d].p; for (const t of TYPES) { const share = A[t] / aTot; dmgToA[t] += n * p * EFF[d][t] * share * 0.25 * defBonus; } }
+    for (const t of TYPES) { D[t] = Math.max(0, D[t] - dmgToD[t] / U[t].h); A[t] = Math.max(0, A[t] - dmgToA[t] / U[t].h); }
+    T = Math.max(0, T - dmgToD.tower / TOWER.h);
+  }
+  const hpA = TYPES.reduce((x, t) => x + A[t] * U[t].h, 0), hpD = TYPES.reduce((x, t) => x + D[t] * U[t].h, 0) + T * TOWER.h;
+  const attWon = hpA / Math.max(1, A0) > hpD / Math.max(1, D0);
+  const round = o => { const r = {}; for (const t of TYPES) r[t] = Math.round(o[t] * 100) / 100; return r; };
+  return { attWon, A: round(A), D: round(D), towers: T };
+}
+
+// ---------------- the opponent ----------------
+// Three styles, picked by the seed. The player only learns which by scouting or by being hit.
+const STYLES = {
+  rush: { name: "Rush", plan: { barracksAt: 1, barracks: 2, expandAt: 99, factoryAt: 99, workerCap: 12, attackTurns: [7, 11, 15, 19, 23, 27, 31, 35], mix: { rifle: 1 } } },
+  tech: { name: "Armor tech", plan: { barracksAt: 2, barracks: 1, expandAt: 14, factoryAt: 4, workerCap: 20, attackTurns: [13, 19, 25, 31, 37], mix: { armor: 0.7, rifle: 0.3 } } },
+  boom: { name: "Economic boom", plan: { barracksAt: 6, barracks: 2, expandAt: 2, factoryAt: 9, workerCap: 34, attackTurns: [20, 27, 34], mix: { rifle: 0.5, armor: 0.3, at: 0.2 } } }
+};
+function aiTurn(g) {
+  const s = g.ai, P = g.plan, t = g.t, r = g.r;
+  if (t === P.barracksAt && !s.bld.barracks) { s.bld.barracks = 1; s.min -= 150; }
+  if (t === P.barracksAt + 3 && P.barracks > 1) { s.bld.barracks = 2; s.min -= 150; }
+  if (t === P.factoryAt && !s.bld.factory) { s.bld.factory = 1; s.min -= 200; }
+  if (t === P.expandAt && s.bases === 1) { s.expBuilding = 3; s.min -= 400; }
+  if (t === 8 && g.style === "boom") { s.bld.tower += 1; s.min -= 100; }
+  // workers, depots, then army, spending what it has
+  while (s.workers < P.workerCap && s.min >= 50 && supUsed(s) < supCap(s)) { s.workers++; s.min -= 50; if (s.workers % 3 === 0) break; }
+  if (supCap(s) - supUsed(s) < 4 && s.min >= 100 && supCap(s) < R.supMax) { s.depots++; s.min -= 100; }
+  let guard = 0; const cap = { barracks: 3 * s.bld.barracks, factory: 3 * s.bld.factory };   // same production limits as the player
+  while (guard++ < 20) {
+    const want = Object.entries(P.mix).sort((a, b) => (s.army[a[0]] / (b[1] + 1e-9)) - (s.army[b[0]] / (a[1] + 1e-9)));
+    let bought = false;
+    for (const [u] of want) {
+      if (U[u].from === "factory" && !s.bld.factory) continue;
+      if (U[u].from === "barracks" && !s.bld.barracks) continue;
+      if (cap[U[u].from] < U[u].sup) continue;
+      if (s.min >= U[u].cost && supUsed(s) + U[u].sup <= supCap(s)) { s.army[u]++; s.min -= U[u].cost; cap[U[u].from] -= U[u].sup; bought = true; break; }
+    }
+    if (!bought) break;
+  }
+  return P.attackTurns.includes(t) && armyValue(s.army) > 300;
+}
+
+// ---------------- game ----------------
+function rtsNew(seed) {
+  const r = rng(seed * 41 + 7), styles = Object.keys(STYLES);
+  const g = { kind: "rts", seed, r, t: 0, aiEco: R.aiEco, style: styles[Math.floor(r() * styles.length)], you: side("you"), ai: side("ai"), intel: null, log: [], hist: [], over: false, result: null, battles: [] };
+  const P = STYLES[g.style].plan, j = () => Math.floor(r() * 3) - 1;      // each seed shifts the opponent's timings by up to a turn
+  g.plan = { ...P, attackTurns: P.attackTurns.map(t => t + j()), expandAt: P.expandAt + (P.expandAt < 50 ? j() : 0), factoryAt: P.factoryAt + (P.factoryAt < 50 ? j() : 0), workerCap: P.workerCap + 2 * j() };
+  return g;
+}
+// action: { workers, depots, build: {barracks, factory, tower, expansion}, train: {rifle, at, armor}, scout, attack }
+function rtsStep(g, act) {
+  const s = g.you, e = g.ai, events = [];
+  act = act || {};
+  // --- your orders (pay for what you can afford, in a fixed order) ---
+  const pay = c => { if (s.min >= c) { s.min -= c; return true; } return false; };
+  // scouting is paid first: cheap, and worth more than almost anything else early
+  if (act.scout && pay(R.scout)) {
+    const noise = () => 0.8 + 0.4 * g.r();
+    g.intel = { turn: g.t + 1, workers: Math.round(e.workers * noise()), bases: e.bases + (e.expBuilding ? 0.5 : 0), expanding: !!e.expBuilding, barracks: e.bld.barracks, factory: e.bld.factory, towers: e.bld.tower, army: Object.fromEntries(TYPES.map(t => [t, Math.round(e.army[t] * noise())])) };
+    events.push("Scout report in.");
+  }
+  const B = act.build || {};
+  if (B.expansion && s.bases === 1 && !s.expBuilding && pay(R.build.expansion.cost)) { s.expBuilding = R.build.expansion.time; events.push("Expansion started."); }
+  for (const k of ["barracks", "factory"]) for (let i = 0; i < (B[k] | 0); i++) { if (k === "factory" && !s.bld.barracks) break; if (pay(R.build[k].cost)) s.queue.push({ k, done: g.t + R.build[k].time }); }
+  for (let i = 0; i < (B.tower | 0); i++) if (pay(R.build.tower.cost)) s.queue.push({ k: "tower", done: g.t + 1 });
+  for (let i = 0; i < (act.depots | 0); i++) if (pay(R.depot)) s.queue.push({ k: "depot", done: g.t + 1 });
+  const wq = Math.min(act.workers | 0, 2 * s.bases);
+  for (let i = 0; i < wq; i++) { if (supUsed(s) + 1 > supCap(s)) { s.blocked++; events.push("Supply blocked: build depots."); break; } if (pay(R.worker)) s.workers++; }
+  const T = act.train || {}, cap = { barracks: 3 * s.bld.barracks, factory: 3 * s.bld.factory };
+  for (const u of TYPES) for (let i = 0; i < (T[u] | 0); i++) {
+    if (cap[U[u].from] < U[u].sup) break;
+    if (supUsed(s) + U[u].sup > supCap(s)) { s.blocked++; events.push("Supply blocked: build depots."); break; }
+    if (!pay(U[u].cost)) break;
+    s.army[u]++; cap[U[u].from] -= U[u].sup; s.spentArmy += U[u].cost;
+  }
+  // --- the opponent decides ---
+  const aiAttacks = aiTurn(g);
+  // --- your attack resolves at their base ---
+  if (act.attack && armyValue(s.army) > 0) {
+    const res = battle(s.army, e.army, { towers: e.bld.tower });
+    const before = { ...s.army }, ebefore = { ...e.army };
+    s.army = res.A; e.army = res.D; e.bld.tower = Math.round(res.towers);
+    for (const t of TYPES) { s.lost[t] += before[t] - res.A[t]; e.lost[t] += ebefore[t] - res.D[t]; }
+    s.killed += armyValue(ebefore) - armyValue(res.D);
+    let dmg = 0;
+    if (res.attWon) {
+      dmg = TYPES.reduce((x, t) => x + res.A[t] * U[t].p, 0) * 12;
+      if (e.bases > 1) { e.expHP -= dmg; if (e.expHP <= 0) { e.bases = 1; dmg = -e.expHP; e.expHP = 0; events.push("You destroyed their expansion."); } else dmg = 0; }
+      const wk = Math.min(e.workers, Math.round(dmg / 25)); e.workers -= wk; e.lost.workers += wk; dmg -= wk * 10;
+      e.mainHP -= Math.max(0, dmg);
+    }
+    g.battles.push({ t: g.t + 1, who: "you", won: res.attWon, sent: before, enemy: ebefore, towers: e.bld.tower, left: res.A, eleft: res.D });
+    events.push(res.attWon ? "Your attack broke their defense." : "Your attack was repulsed.");
+    if (e.mainHP <= 0) { g.over = true; g.result = "win"; }
+  }
+  // --- their attack resolves at your base ---
+  if (!g.over && aiAttacks) {
+    const res = battle(e.army, s.army, { towers: s.bld.tower });
+    const before = { ...e.army }, ybefore = { ...s.army };
+    e.army = res.A; s.army = res.D; s.bld.tower = Math.round(res.towers);
+    for (const t of TYPES) { e.lost[t] += before[t] - res.A[t]; s.lost[t] += ybefore[t] - res.D[t]; }
+    s.killed += armyValue(before) - armyValue(res.A);
+    if (res.attWon) {
+      let dmg = TYPES.reduce((x, t) => x + res.A[t] * U[t].p, 0) * 12;
+      if (s.bases > 1) { s.expHP -= dmg; if (s.expHP <= 0) { s.bases = 1; dmg = -s.expHP; s.expHP = 0; events.push("They destroyed your expansion."); } else dmg = 0; }
+      const wk = Math.min(s.workers, Math.round(dmg / 25)); s.workers -= wk; s.lost.workers += wk; dmg -= wk * 10;
+      s.mainHP -= Math.max(0, dmg);
+      events.push(`They attacked with ${fmtArmy(before)} and broke through.`);
+    } else events.push(`They attacked with ${fmtArmy(before)} and were driven off.`);
+    g.battles.push({ t: g.t + 1, who: "ai", won: res.attWon, sent: before, enemy: ybefore, towers: s.bld.tower, left: res.A, eleft: res.D });
+    g.lastSeen = { turn: g.t + 1, army: Object.fromEntries(TYPES.map(t => [t, Math.round(before[t])])) };
+    if (s.mainHP <= 0) { g.over = true; g.result = "loss"; }
+  }
+  // --- construction, economy ---
+  for (const p of [s, e]) {
+    if (p.expBuilding) { p.expBuilding--; if (!p.expBuilding) { p.bases = 2; p.expHP = R.expHP; if (p === s) events.push("Expansion finished: 8 more mineral patches and 10 supply."); } }
+  }
+  s.queue = s.queue.filter(q => { if (q.done <= g.t + 1) { if (q.k === "depot") s.depots++; else s.bld[q.k]++; return false; } return true; });
+  for (const p of [s, e]) { const inc = income(p) * (p === e ? g.aiEco : 1); p.min += inc; p.mined += inc; }
+  s.floatSum += s.min;
+  g.hist.push({ t: g.t + 1, min: s.min, inc: income(s), workers: s.workers, sup: supUsed(s), cap: supCap(s), army: { ...s.army }, armyVal: armyValue(s.army), enemyVal: armyValue(e.army), events });
+  g.t++;
+  if (!g.over && g.t >= R.turns) { g.over = true; g.result = "time"; }
+  return g.hist[g.hist.length - 1];
+}
+function fmtArmy(a) { const parts = TYPES.filter(t => a[t] >= 0.5).map(t => Math.round(a[t]) + " " + U[t].name.toLowerCase()); return parts.length ? parts.join(", ") : "nothing"; }
+function rtsPoints(g) {
+  const s = g.you, e = g.ai;
+  if (g.result === "win") return Math.round(1500 - 15 * g.t + 2 * s.workers);
+  if (g.result === "loss") return Math.round(12 * g.t);
+  const mine = armyValue(s.army) + s.workers * 50 + s.bases * 400 + Math.max(0, s.mainHP);
+  const theirs = armyValue(e.army) + e.workers * 50 + e.bases * 400 + Math.max(0, e.mainHP);
+  return Math.round(700 * mine / (mine + theirs) + 200 * (1 - e.mainHP / R.mainHP));
+}
+
+// ---------------- benchmark players ----------------
+// Expert: workers to two per patch, depots ahead of need, barracks early, scout on turn 3 and every few turns,
+// counter what it sees, expand when safe, and attack only with a clear edge.
+// Expert: workers every turn until two per patch, depots ahead of need, one barracks early,
+// scout on turns 3 and 5 (and every 6 after), then commit to the answer for what the scout saw.
+function rtsExpert(g) {
+  const s = g.you, a = { workers: 0, depots: 0, build: {}, train: {}, scout: 0, attack: 0 };
+  const nodes = R.nodes * (s.bases + (s.expBuilding ? 1 : 0));
+  if (s.workers < nodes * 2) a.workers = 2 * s.bases;
+  const pend = s.queue.filter(q => q.k === "depot").length;
+  if (supCap(s) + pend * R.depotSup - supUsed(s) < 4 + 4 * s.bases && supCap(s) < R.supMax) a.depots = 1;
+  const has = k => s.bld[k] + s.queue.filter(q => q.k === k).length;
+  if (!has("barracks")) a.build.barracks = 1;
+  if (g.t === 3 || g.t === 5 || (g.t > 5 && g.t % 6 === 5)) a.scout = 1;
+  const intel = g.intel;
+  if (intel && (!g.read || g.read === "unknown")) g.read = (intel.bases > 1 || intel.expanding) ? "boom" : intel.factory ? "tech" : (intel.barracks >= 2 || intel.army.rifle >= 3) ? "rush" : intel.turn >= 6 ? "tech" : "unknown";
+  if (g.lastSeen && (!g.read || g.read === "unknown")) g.read = g.lastSeen.army.armor ? "tech" : "rush";
+  const read = g.read === "unknown" ? null : g.read;
+  const enemyArmy = intel ? intel.army : g.lastSeen ? g.lastSeen.army : { rifle: 0, at: 0, armor: 0 };
+  if (read === "rush") { if (has("tower") < 1) a.build.tower = 1; if (has("barracks") < 2) a.build.barracks = 1; a.train.rifle = 6; }
+  if (read === "tech") { if (has("barracks") < 2 && s.workers >= 14) a.build.barracks = 1; a.train.at = 4; a.train.rifle = 2; }
+  if (read === "boom") { if (has("barracks") < 2 && s.workers >= 12) a.build.barracks = 1; a.train.rifle = 6; }
+  const held = g.battles.some(b => b.who === "ai" && !b.won);
+  const wantExp = s.bases === 1 && !s.expBuilding && s.workers >= 15 && (read === "boom" ? g.t >= 9 : held || g.t >= 22);
+  if (wantExp) { a.build.expansion = 1; if (s.min < R.build.expansion.cost && armyValue(s.army) >= 500) { a.train = {}; a.build.barracks = 0; } }
+  // attack: a timing window against a greedy opponent, or a clear edge on fresh intel
+  const mine = armyStrength(s.army), theirs = armyStrength(enemyArmy) + (intel ? intel.towers * 6 : 0);
+  const fresh = intel && g.t - intel.turn <= 3;
+  if (read === "boom" && g.t >= 12 && g.t <= 18 && mine > theirs * 1.3 && armyValue(s.army) >= 700) a.attack = 1;
+  if (fresh && mine > theirs * 1.6 && armyValue(s.army) > 1000) a.attack = 1;
+  if (g.t >= 30 && mine > theirs * 1.2) a.attack = 1;
+  return a;
+}
+// Naive: pure economy. Workers and an expansion first, army only once rich, never scouts.
+function rtsNaive(g) {
+  const s = g.you, a = { workers: 2 * s.bases, depots: supCap(s) - supUsed(s) < 3 ? 1 : 0, build: {}, train: {}, scout: 0, attack: 0 };
+  if (g.t === 4 && s.bases === 1) a.build.expansion = 1;
+  if (g.t >= 12 && !s.bld.barracks) a.build.barracks = 1;
+  if (s.bld.barracks) a.train.rifle = 6;
+  if (g.t >= 30 && armyValue(s.army) > 2000) a.attack = 1;
+  return a;
+}
+const RTS_BOTS = { expert: rtsExpert, naive: rtsNaive };
+function runRts(seed, bot) { const g = rtsNew(seed); while (!g.over) rtsStep(g, RTS_BOTS[bot](g)); return g; }
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261022-1645Z", STAMP = "2026-10-22T16:45:46Z", KEY = "squarelaw.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", diff: "normal", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up when something's going wrong: supply blocks, floating minerals, no intel, a losing attack."], coach: ["Coach", "Shows what the expert would do this turn, and why. Saved as an assisted run."] };
+const DIFF = { normal: ["Normal", 0.75, "The opponent mines at 75% of your rate. Sound play wins."], hard: ["Hard", 0.9, "90% of your rate. Mistakes get punished."], brutal: ["Brutal", 1.0, "Same economy as you. Even the expert doesn't always win."] };
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { $("hdr").innerHTML = store.cur && G ? `turn ${G.t + 1} of ${R.turns}<br>${DIFF[store.cur.diff][0].toLowerCase()} · ${ADV[store.cur.adv][0].toLowerCase()}` : "economy · intel · timing"; }
+
+function pbKey(diff, assisted) { return diff + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("diffChips").innerHTML = Object.entries(DIFF).map(([k, [n]]) => `<button type="button" class="chip" data-diff="${k}" aria-pressed="${store.diff === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-diff]").forEach(b => b.onclick = () => { store.diff = b.dataset.diff; save(); renderHome(); });
+  $("diffDesc").textContent = DIFF[store.diff][2];
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+  const pb = store.pb[pbKey(store.diff, false)];
+  $("pbLine").textContent = store.cur ? "A game is in progress. Starting a new one replaces it." : pb ? `Best on ${DIFF[store.diff][0]}: ${pb.grade} ${pb.score}` : "";
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+$("startBtn").onclick = () => { store.cur = { seed: store.seed, diff: store.diff, adv: store.advisor, actions: [] }; save(); G = build(store.cur); go("play"); };
+
+let G = null;
+function build(c) { R.aiEco = DIFF[c.diff][1]; const g = rtsNew(c.seed); for (const a of c.actions) rtsStep(g, a); return g; }
+function runBench(c, bot) { R.aiEco = DIFF[c.diff][1]; const g = rtsNew(c.seed); while (!g.over) rtsStep(g, RTS_BOTS[bot](g)); return g; }
+
+// ===== play =====
+let lastOrders = null;
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const g = G, s = g.you, l = g.hist[g.hist.length - 1], cap = supCap(s), used = supUsed(s);
+  const nodes = R.nodes * s.bases, sat = Math.min(s.workers, nodes * 2);
+  const intel = g.intel, seen = g.lastSeen;
+  const prodCap = { barracks: 3 * s.bld.barracks, factory: 3 * s.bld.factory };
+  const pendQ = s.queue.map(q => q.k).reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {});
+  const o = lastOrders || { workers: 2, depots: 0, barracks: 0, factory: 0, tower: 0, expansion: 0, rifle: 0, at: 0, armor: 0, scout: 0, attack: 0 };
+  $("playBody").innerHTML = `
+    <div class="card"><h2>Turn ${g.t + 1}</h2>${pace(g.t, R.turns, `Turn ${g.t + 1} of ${R.turns}`, `main base ${Math.max(0, Math.round(s.mainHP))}/${R.mainHP}`)}
+      ${tiles([["Minerals", fmt(s.min)], ["Income per turn", fmt(income(s))],
+        ["Workers", `${s.workers} <span class="sub">${s.workers > nodes * 2 ? "oversaturated" : `${sat}/${nodes * 2} full-rate`}</span>`], ["Supply", `${Math.round(used)}/${cap}${cap - used < 3 ? ' <span class="no">nearly full</span>' : ""}`],
+        ["Bases", s.bases + (s.expBuilding ? ` <span class="sub">+1 in ${s.expBuilding}</span>` : "")], ["Production", `<span class="small">${s.bld.barracks} barracks · ${s.bld.factory} factory · ${s.bld.tower} tower</span>${Object.keys(pendQ).length ? ` <span class="sub">(building: ${Object.entries(pendQ).map(([k, n]) => n + " " + k).join(", ")})</span>` : ""}`],
+        ["Your army", `<span class="armyline">${esc(fmtArmy(s.army))}</span>`, true]])}
+      ${l && l.events.length ? `<ul class="log">${l.events.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div>
+    <div class="card"><h2>Intelligence</h2>${intel ? `<p style="margin-top:0">Scout report from turn ${intel.turn} (${g.t + 1 - intel.turn} turn${g.t + 1 - intel.turn === 1 ? "" : "s"} old):</p>
+      <p class="armyline">~${intel.workers} workers · ${intel.expanding ? "expanding" : intel.bases + " base" + (intel.bases > 1 ? "s" : "")} · ${intel.barracks} barracks · ${intel.factory} factory · ${intel.towers} tower<br>army: ~${esc(fmtArmy(intel.army))}</p>` : '<p class="sub" style="margin-top:0">No scout report yet. You don\'t know what they\'re building.</p>'}
+      ${seen ? `<p class="sub">Their last attack (turn ${seen.turn}) brought ${esc(fmtArmy(seen.army))}.</p>` : ""}</div>
+    <div class="card mini"><h2>Orders</h2>
+      <p class="sub" style="margin-top:0">Paid in this order: scout, expansion, buildings, towers, depots, workers, units. Whatever you can't afford is skipped.</p>
+      <div class="row3">
+        ${stepper("o_workers", "Workers (50)", o.workers, 2 * s.bases, `up to ${2 * s.bases}/turn`)}
+        ${stepper("o_depots", "Depots (100)", o.depots, 3, "+8 supply")}
+        ${stepper("o_tower", "Towers (100)", 0, 3, "defend home")}
+        ${stepper("o_barracks", "Barracks (150)", 0, 2, "2 turns")}
+        ${stepper("o_factory", "Factory (200)", 0, 1, s.bld.barracks ? "3 turns" : "needs barracks")}
+        <div class="ctl"><span class="lbl">Expansion (400)</span><span class="sub">${s.bases > 1 ? "done" : s.expBuilding ? "building" : "8 patches, 3 turns"}</span><div class="chips" style="margin-top:6px"><button type="button" class="chip" id="o_exp" aria-pressed="false" ${s.bases > 1 || s.expBuilding ? "disabled" : ""}>Expand</button></div></div>
+      </div>
+      <h2 style="margin-top:10px">Train <span class="sub">(${prodCap.barracks} barracks supply, ${prodCap.factory} factory supply this turn)</span></h2>
+      <div class="row3">
+        ${stepper("o_rifle", "Riflemen (50)", o.rifle, 12, "beat AT")}
+        ${stepper("o_at", "AT teams (75)", o.at, 12, "beat armor")}
+        ${stepper("o_armor", "Armor (150)", o.armor, 4, s.bld.factory ? "beat riflemen" : "needs factory")}
+      </div>
+      <div class="chips" style="margin-top:10px"><button type="button" class="chip" id="o_scout" aria-pressed="false">Send a scout (50)</button><button type="button" class="chip" id="o_attack" aria-pressed="false" ${armyValue(s.army) ? "" : "disabled"}>Attack with everything</button></div>
+      <div id="preview" style="margin-top:8px"></div>
+      <p class="sub" id="costLine"></p>
+      <button class="big" id="endTurn">End turn</button>
+      ${advBox()}
+    </div>
+    <div class="card"><h2>Your economy and army</h2><div id="sqChart"></div></div>
+    <button class="ghost" id="qBtn" style="width:100%">Concede this game</button>
+    <div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Concede? It won't be scored.</p><div class="row"><button class="ghost" id="qYes">Concede</button><button class="ghost" id="qNo">Keep playing</button></div></div>`;
+  wire();
+  const tog = id => { const b = $(id); b.onclick = () => { b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true"); upd(); }; };
+  tog("o_exp"); tog("o_scout"); tog("o_attack");
+  const orders = () => ({ workers: num("o_workers"), depots: num("o_depots"), build: { barracks: num("o_barracks"), factory: num("o_factory"), tower: num("o_tower"), expansion: $("o_exp").getAttribute("aria-pressed") === "true" ? 1 : 0 }, train: { rifle: num("o_rifle"), at: num("o_at"), armor: num("o_armor") }, scout: $("o_scout").getAttribute("aria-pressed") === "true" ? 1 : 0, attack: $("o_attack").getAttribute("aria-pressed") === "true" ? 1 : 0 });
+  const upd = () => {
+    const a = orders(), cost = a.workers * 50 + a.depots * 100 + a.build.tower * 100 + a.build.barracks * 150 + a.build.factory * 200 + a.build.expansion * 400 + a.train.rifle * 50 + a.train.at * 75 + a.train.armor * 150 + a.scout * 50;
+    $("costLine").innerHTML = `Orders cost <b>${fmt(cost)}</b>; you have <b>${fmt(s.min)}</b>.${cost > s.min ? ' <span class="no">Later items in the payment order will be skipped.</span>' : cost < s.min - 150 ? " You'll bank " + fmt(s.min - cost) + "." : ""}`;
+    const enemy = intel ? intel.army : seen ? seen.army : null;
+    if (a.attack) {
+      if (!enemy) $("preview").innerHTML = `<div class="preview">No intel: you're attacking blind.</div>`;
+      else { const r = battle(s.army, enemy, { towers: intel ? intel.towers : 0 }); $("preview").innerHTML = `<div class="preview"><b>Battle preview</b> vs their army as last seen${intel ? ` (turn ${intel.turn})` : ""}: you'd <b class="${r.attWon ? "ok" : "no"}">${r.attWon ? "likely win" : "likely lose"}</b>, keeping about ${esc(fmtArmy(r.A))}. Their army may have grown since.</div>`; }
+    } else $("preview").innerHTML = "";
+  };
+  document.querySelectorAll("#playBody input").forEach(i => i.addEventListener("input", upd)); upd();
+  $("endTurn").onclick = () => {
+    const a = orders(); lastOrders = { workers: a.workers, depots: 0, rifle: a.train.rifle, at: a.train.at, armor: a.train.armor };
+    store.cur.actions.push(a); rtsStep(G, a); save();
+    if (G.over) return finish();
+    renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide");
+  $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); };
+  chart($("sqChart"), g.hist.length ? [{ name: "Income", vals: g.hist.map(h => h.inc), color: "var(--s3)" }, { name: "Army value ÷ 10", vals: g.hist.map(h => Math.round(h.armyVal / 10)), color: "var(--s1)" }] : [], { xlabel: "turn" });
+  hdr();
+}
+function advBox() {
+  const mode = store.cur.adv; if (mode === "off") return "";
+  let h = "";
+  if (mode === "coach") h += note(`<b class="tag">Coach</b>${coachText()}`, "adv");
+  const n = nudgeText(); if (n) h += note(`<b class="tag">Advisor</b>${n}`, "adv");
+  return h;
+}
+function coachText() {
+  const g = G, a = rtsExpert(g);   // the expert only reads state (and remembers its read of the opponent)
+  const parts = [];
+  if (a.workers) parts.push(`${a.workers} worker${a.workers > 1 ? "s" : ""}`);
+  if (a.depots) parts.push(`${a.depots} depot`);
+  for (const k of ["barracks", "factory", "tower", "expansion"]) if (a.build[k]) parts.push(k === "expansion" ? "save for / start the expansion" : `${a.build[k]} ${k}`);
+  for (const t of TYPES) if (a.train[t]) parts.push(`${a.train[t]} ${U[t].name.toLowerCase()}`);
+  if (a.scout) parts.push("a scout"); if (a.attack) parts.push("<b>attack</b>");
+  const read = g.read && g.read !== "unknown" ? { rush: "a rush", tech: "an armor build", boom: "a greedy economy" }[g.read] : null;
+  return `The expert this turn: ${parts.join(", ") || "nothing new"}. ${read ? `It reads the opponent as ${read}, and plays the answer to that.` : "It doesn't know the opponent's plan yet, so it's scouting and building economy."}`;
+}
+function nudgeText() {
+  const g = G, s = g.you, cap = supCap(s), used = supUsed(s), l = g.hist[g.hist.length - 1];
+  if (cap - used < 3 && cap < R.supMax && !s.queue.some(q => q.k === "depot")) return "You're about to be supply blocked. Build a depot this turn or production stops.";
+  if (s.min > 450 && !(s.bases === 1 && !s.expBuilding && s.min < 600)) return `You're banking ${fmt(s.min)} minerals. Unspent minerals don't fight or mine.`;
+  if (!g.intel && g.t >= 5) return "Five turns in with no scout. You're guessing what they're building.";
+  if (g.intel && g.t + 1 - g.intel.turn > 8) return `Your last scout report is ${g.t + 1 - g.intel.turn} turns old. Their army has changed since.`;
+  const enemy = g.intel ? g.intel.army : g.lastSeen ? g.lastSeen.army : null;
+  if (enemy && enemy.armor >= 2 && s.army.at < enemy.armor * 2) return "They have armor. AT teams cost half as much as armor and destroy it.";
+  return null;
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G, you = rtsPoints(g);
+  const ex = rtsPoints(runBench(c, "expert")), nv = rtsPoints(runBench(c, "naive"));
+  R.aiEco = DIFF[c.diff][1];
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const assisted = c.adv === "coach", key = pbKey(c.diff, assisted), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ seed: c.seed, diff: c.diff, adv: c.adv, score, grade: gr, result: g.result, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, actions: c.actions.slice(), score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; lastOrders = null; save(); go("debrief");
+}
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), s = g.you, e = g.ai;
+  const res = { win: `Victory on turn ${g.t}`, loss: `Defeat on turn ${g.t}`, time: "Time ran out" }[g.result];
+  $("dTitle").textContent = `${res} · ${DIFF[L.diff][0]} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}">greedy, no scouting ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 160 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Win early and you score higher.</p>`;
+  const firstScout = g.hist.findIndex((h, i) => L.actions[i] && L.actions[i].scout);
+  const lostVal = TYPES.reduce((x, t) => x + s.lost[t] * U[t].cost, 0) + s.lost.workers * 50;
+  const trade = s.killed / Math.max(1, lostVal);
+  const peakW = Math.max(...g.hist.map(h => h.workers));
+  const gauges = [
+    { name: "Average minerals banked", v: s.floatSum / Math.max(1, g.t), good: 150, ok: 300, hi: false, show: fmt(s.floatSum / Math.max(1, g.t)), dir: "Ideally under 150.", why: "Banked minerals are idle capital." },
+    { name: "Supply-blocked turns", v: s.blocked, good: 0, ok: 2, hi: false, show: s.blocked, dir: "Ideally 0.", why: "A supply block stops all production while minerals pile up." },
+    { name: "First scout", v: firstScout < 0 ? 99 : firstScout + 1, good: 4, ok: 8, hi: false, show: firstScout < 0 ? "never" : "turn " + (firstScout + 1), dir: "Ideally by turn 4.", why: "Until you scout, you're guessing which of three plans you face." },
+    { name: "Trade efficiency", v: trade, good: 1.5, ok: 1, hi: true, show: trade.toFixed(1) + "× (value destroyed ÷ value lost)", dir: "Ideally 1.5× or better.", why: "Concentrated, well-countered forces trade far better than trickles." },
+    { name: "Peak workers", v: peakW, good: 28, ok: 18, hi: true, show: peakW, dir: "Ideally 28 or more.", why: "A second base's workers are what pay for a winning army." }];
+  $("dGauges").innerHTML = gauges.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  const P = g.plan, st = STYLES[g.style];
+  $("dRevealH").textContent = `They were playing: ${st.name}`;
+  $("dReveal").innerHTML = `<p>${{ rush: "Riflemen from turn 1 on two barracks, few workers, and attacks from about turn 7, then every four turns.", tech: "One barracks, an early factory for armor, and pushes from about turn 13, expanding around turn 14.", boom: "An early expansion and up to ~34 workers, one tower, little army until a big mixed attack around turn 20." }[g.style]} This seed's attack turns: ${P.attackTurns.filter(t => t <= g.t).map(t => t + 1).join(", ") || "none before the game ended"}.</p><div id="dvc"></div>`;
+  chart($("dvc"), [{ name: "Your army value", vals: g.hist.map(h => h.armyVal), color: "var(--s1)" }, { name: "Their army value", vals: g.hist.map(h => h.enemyVal), color: "var(--s2)" }], { xlabel: "turn" });
+  $("dBattles").innerHTML = g.battles.length ? `<table><tr><th>Turn</th><th style="text-align:left">Who attacked</th><th style="text-align:left">Attackers → defenders</th><th>Result</th></tr>${g.battles.map(b => `<tr><td>${b.t}</td><td style="text-align:left">${b.who === "you" ? "you" : "they"}</td><td style="text-align:left;font-size:12px">${esc(fmtArmy(b.sent))} → ${esc(fmtArmy(b.enemy))}${b.towers ? " + towers" : ""}</td><td>${(b.who === "you") === b.won ? '<span class="ok">you won</span>' : '<span class="no">you lost</span>'}</td></tr>`).join("")}</table>` : '<p class="sub">No battles.</p>';
+  const lostAtt = g.battles.filter(b => b.who === "you" && !b.won);
+  $("dLesson").innerHTML = `<p>${lostAtt.length ? `<b>${lostAtt.length} of your attacks failed.</b> Under the square law, attacking with too little is worse than waiting: you lose the units and they keep theirs. ` : ""}${firstScout < 0 || firstScout > 6 ? "<b>Late or no scouting</b> meant guessing their plan. " : ""}The expert scouts on turns 3 and 5, reads the plan, and plays the answer: towers and riflemen against a rush, AT teams against armor, and an attack in the window before a greedy economy turns into an army. It builds workers every turn until each patch has two, then expands.</p>
+    <p><b>Carry this out:</b> compound the engine early, find out what you're up against before committing, pick the tool that beats it, and concentrate when you strike.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.cur = { seed: L.seed, diff: L.diff, adv: L.adv, actions: [] }; save(); G = build(store.cur); lastOrders = null; go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("sq.t", "1"); localStorage.removeItem("sq.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Seed</th><th>Level</th><th>Result</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${r.seed}</td><td>${DIFF[r.diff][0]}${r.adv === "coach" ? " (coached)" : ""}</td><td>${r.result}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished games yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Dynasty</title>
+<!-- BUILD: ARCD-20261025-1555Z | SHIPPED: 2026-10-25T15:55:02Z -->
+<meta name="build-id" content="ARCD-20261025-1555Z">
+<meta name="shipped-utc" content="2026-10-25T15:55:02Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#6d28d9;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a78bfa;--acc-ink:#10061f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a78bfa;--acc-ink:#10061f;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Dynasty</h1><div class="meta" id="hdr">cohesion · elites · cycles</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Why do states rise, prosper and fall apart?</h2>
+    <p class="sub" style="margin:0">Two big theories try to answer it. Ibn Khaldun, writing in 1377, argued that a dynasty's group cohesion (<i>asabiyya</i>) wears away within a few generations of comfort. Modern structural-demographic theory (Jack Goldstone; Peter Turchin and Sergey Nefedov) points at population pressure, too many elites chasing too few positions, and a strained treasury. Both are debated models, not laws. Here you can feel how they behave. 1000 means you matched an expert ruler on the same seed.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">A fictional realm. The theories are real; the numbers are illustrations.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No reign in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The chronicle</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Succession: how lines last</h2>
+    <details open><summary>The problem every monarchy has</summary><p>Every ruler dies, and nature doesn't guarantee an able adult son. A hereditary state has to answer three questions before that day comes: who inherits, what happens if there's no one, and who governs if the heir is a child or a fool. The houses that lasted centuries had good answers to all three. Mostly they did it by making the ruler's personal ability matter less.</p></details>
+    <details><summary>Japan: the figurehead that endures</summary><p>The Japanese imperial house is the oldest continuous hereditary monarchy. Historians can document it from Emperor Kinmei in the 6th century; earlier emperors are legendary. The present emperor, Naruhito, is counted as the 126th. For much of that time regents and later shoguns held real power while emperors reigned, so a weak emperor didn't threaten the line. Heirs were adopted from designated cadet branches when the main line failed.</p></details>
+    <details><summary>The Spanish Habsburgs: the inbreeding trap</summary><p>Marrying cousins and nieces kept lands and claims inside the family. A 2009 study (Alvarez, Ceballos and Quinteiro, <i>PLoS ONE</i>) estimated the inbreeding coefficient across the dynasty, which ruled Spain from 1516 to 1700. It rose from 0.025 for the founder, Philip I, to 0.254 for Charles II, higher than the child of a brother–sister union. Only about half the dynasty's children lived to their first birthday, compared with roughly 80% in Spanish villages of the time. Charles II died childless in 1700, and his death set off the War of the Spanish Succession.</p></details>
+    <details><summary>The Ottomans: from contest to seniority</summary><p>For centuries Ottoman princes competed for the throne, and the winner often had his brothers killed. That produced able, battle-tested sultans, but it left the dynasty a single life away from extinction more than once. In 1617, with the heir only 13, the council passed the throne to the late sultan's brother instead. Over the following decades succession by the eldest male of the house became the rule, and princes waited confined in the palace's <i>kafes</i> ("cage"). Successions grew calmer and the dynasty lasted into the 20th century. But sultans came to the throne with no experience of governing, and real power drifted to viziers and the army.</p></details>
+    <details><summary>Rome: adoption, and Commodus</summary><p>From 96 to 180 CE, a run of Roman emperors (Nerva, Trajan, Hadrian, Antoninus Pius, Marcus Aurelius) were mostly chosen by adoption. Several of them had no surviving son of their own. Gibbon called it the happiest period in the empire's history. Marcus Aurelius did have a son, and named Commodus his heir. Commodus's misrule ended with his murder in 192, followed by the Year of the Five Emperors.</p></details>
+    <details><summary>Venice: a republic built against dynasty</summary><p>The Venetian Republic lasted over a thousand years, until 1797, and deliberately avoided becoming a hereditary dynasty. From 1268 its doge was chosen through ten alternating rounds of drawing lots and voting in the Great Council. The point was to stop any great family from steering the election.</p></details>
+  </div>
+  <div class="card"><h2>Ibn Khaldun and asabiyya</h2>
+    <details open><summary>The Muqaddimah</summary><p>Ibn Khaldun, a North African historian and statesman, wrote the <i>Muqaddimah</i> in 1377 as the introduction to a world history. Its central idea is <i>asabiyya</i>, group feeling or cohesion: the willingness of a group to stand together and sacrifice for each other. It is strongest among hardy groups on the frontier of settled civilisation, and that's where new dynasties come from.</p></details>
+    <details><summary>The life span of a dynasty</summary><p>Once a frontier group conquers the city, comfort and luxury go to work on its cohesion. Ibn Khaldun wrote that dynasties, like people, have a natural life span, and that a dynasty rarely lasts beyond three generations of about forty years, roughly 120 years. The founders remember the hard life; their children learned from them; the grandchildren only imitate; and eventually rulers come to rely on paid clients and mercenaries instead of their own people, until a more cohesive group from the periphery takes over.</p></details>
+    <details><summary>Renewal</summary><p>Cohesion isn't only spent; it can be rebuilt, often by shared struggle at a frontier. Peter Turchin later built a mathematical version of the idea, arguing that the most cohesive groups form where very different peoples meet.</p></details>
+  </div>
+  <div class="card"><h2>Structural-demographic theory</h2>
+    <details open><summary>The three pressures</summary><p>Jack Goldstone's study of early-modern revolutions (1991) and Peter Turchin and Sergey Nefedov's <i>Secular Cycles</i> (2009) describe long cycles of a century or two in agrarian states. As population grows toward what the land can feed, wages fall and rents rise. Cheap labour makes the elite richer, so the elite multiplies faster than the positions available for it. The state's costs grow faster than its revenue. When commoners are squeezed, elites compete bitterly for too few positions and the treasury is stretched, the society is fragile, and a crisis can set off civil war.</p></details>
+    <details><summary>The stress index</summary><p>Turchin and Goldstone combine the three pressures into a "political stress" indicator: mass mobilisation potential, times elite mobilisation potential, times state fiscal distress. The game's stress index follows that shape. It doesn't predict when a war starts, only how dry the forest is.</p></details>
+    <details><summary>Ways out</summary><p>The theory's historical examples include peaceful resolutions as well as violent ones: periods when elites accepted limits on their numbers or wealth, investment raised what the land could support, and the state kept its finances sound. In the game, those are public works, curbs on elite growth, matching offices to the elite, relief in hard decades, and not running up debt.</p></details>
+    <details><summary>The debate</summary><p>Turchin wrote in a 2010 letter to <i>Nature</i> that the coming decade was likely to bring growing instability in the United States and western Europe, a forecast his supporters point to. Critics argue the theory fits history after the fact, that its variables are hard to measure, and that it treats complex societies too mechanically. A 2019 <i>Nature</i> paper by Turchin and colleagues on a different topic was retracted in 2021 after a critique. Treat both theories as lenses, not laws.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Ibn Khaldun, <i>The Muqaddimah: An Introduction to History</i>, trans. F. Rosenthal (abridged ed., Princeton).</li>
+    <li>Goldstone, J. <i>Revolution and Rebellion in the Early Modern World</i> (1991).</li>
+    <li>Turchin, P. &amp; Nefedov, S. <i>Secular Cycles</i> (2009).</li>
+    <li>Turchin, P. <i>War and Peace and War</i> (2006).</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Illustrative models. The secular cycle: decades; population grows logistically toward what the land supports; commoner wages fall as population nears that limit; output beyond wages is rent, and rich rents make elites multiply faster; elite pressure is elites ÷ offices; fiscal distress is debt relative to revenue; the stress index is the product of commoner distress, elite pressure and fiscal distress; the chance of civil war in a decade rises with stress (each seed fixes the dice for each decade, so you and the expert face the same luck); civil war kills about 30% of the population and nearly half the elite, and wipes the debt. Score: the sum over decades of population × wages (a quarter in war decades), minus 150 per civil war. Four generations: 20-year turns; cohesion falls 20% a generation, faster with luxury, and a frontier campaign renews it; income depends on taxes and cohesion; unpaid mercenaries may revolt; a frontier rival grows stronger every generation, and the dynasty falls if the rival's power exceeds yours. Score: years the dynasty lasts plus prosperity. The expert rulers follow the theories' own advice; the four-generations expert looks two generations ahead. The long line: each turn is one reign, lasting from the ruler's accession to a death age drawn between 38 and 72. A child ruler means a regency until 16. Ruling well raises legitimacy over time; institutions slowly decay unless rebuilt. Government quality blends the institutions with the ruler's own ability, so strong institutions blunt both great and terrible rulers. Regents and nobles may seize power when legitimacy, institutions and ability are all low. If legitimacy is still at least 45%, they keep the line as figureheads; otherwise the line falls. Wars and famines strike more often the longer a reign lasts; strength against them comes from prosperity, legitimacy, institutions and a foreign alliance. The number of sons a ruler leaves falls as inbreeding rises: each in-family marriage moves the coefficient halfway toward 0.25. Scoring follows the same rules for you and the expert, and each reign number has fixed dice for both of you. Score: prosperity summed over every year the line holds the throne, plus 200 for reaching a thousand years. The expert uses the ruler-chooses law, clears inbreeding first, builds institutions, and names the ablest heir while weighing what each choice costs in legitimacy.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// DYNASTY — teaching models of two theories of rise and decline:
+// structural-demographic theory (Goldstone; Turchin & Nefedov) and Ibn Khaldun's asabiyya.
+// Both are contested models of history, not laws; the numbers are illustrative.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const mean = a => a.length ? sum(a) / a.length : 0;
+
+// ---------- Mission 1: the secular cycle ----------
+const SCY = { decades: 20, r: 0.24, taxes: [0.08, 0.12, 0.16], officeCost: 0.035, workCost: 0.35, reliefCost: 0.3 };
+function scNew(seed) {
+  const r = rng(seed * 61 + 5), rolls = Array.from({ length: SCY.decades }, () => r());
+  return { kind: "sc", m: "sc", seed, rolls, N: 3 + r(), K: 10, E: 18 + 4 * r(), P: 24, D: 0, t: 0, hist: [], wars: 0, prosper: 0, over: false };
+}
+const wageOf = (N, K, relief) => clamp(1.55 - 1.25 * N / K + 0.07 * (relief || 0), 0.2, 1.4);
+// one decade. a = { tax: 0|1|2, offices: change in positions, curb: bool, works: 0..2, relief: 0..2 }
+function scStep(g, a, dry) {
+  const tax = SCY.taxes[clamp(a.tax ?? 1, 0, 2)], works = clamp(a.works | 0, 0, 2), relief = clamp(a.relief | 0, 0, 2), dOff = clamp(a.offices | 0, -10, 10);
+  let { N, K, E, P, D } = g;
+  P = Math.max(10, P + dOff);
+  const w = wageOf(N, K, relief), Y = Math.pow(N, 0.75) * Math.pow(K, 0.25) * 3, rent = Math.max(0.1, Y - N * w * 0.7);
+  const rev = tax * Y * 10, cost = SCY.officeCost * P * 10 + SCY.workCost * works * 10 + SCY.reliefCost * relief * 10 + 1.5;
+  D = Math.max(0, D + cost - rev);
+  // elites multiply when rents are rich (cheap labour); curbs (sumptuary laws, taxing great estates, closing titles) slow them but anger them
+  const eliteGrowth = (0.06 + 0.5 * (rent / E) - (a.curb ? 0.12 : 0)) * (E > 4 * P ? 0.3 : 1);
+  const E2 = Math.max(5, E * (1 + eliteGrowth));
+  // stress: commoners' distress × elite competition for positions × state fiscal distress
+  const MMP = clamp(1.25 - w, 0.05, 1.2) * (0.6 + 0.6 * N / K), EMP = (E2 / P) * (a.curb ? 1.08 : 1), SFD = 1 + D / Math.max(1, rev);
+  const psi = MMP * EMP * SFD;
+  const pWar = clamp((psi - 0.75) * 0.55, 0, 0.85), war = g.rolls[g.t] < pWar;
+  let N2 = N + SCY.r * N * (1 - N / K), K2 = K + 0.55 * works;
+  if (war) { N2 = N * 0.7; K2 = K2 * 0.95; }
+  const rec = { decade: g.t + 1, w, Y, rev, cost, D, MMP, EMP, SFD, psi, pWar, war, N: N2, E: war ? E2 * 0.55 : E2, P, K: K2, a: { tax: a.tax ?? 1, offices: dOff, curb: !!a.curb, works, relief } };
+  if (dry) return rec;
+  g.N = N2; g.K = K2; g.E = rec.E; g.P = P; g.D = war ? 0 : D; g.hist.push(rec); g.t++;
+  g.prosper += (war ? 0.25 : 1) * N * w; if (war) g.wars++;
+  if (g.t >= SCY.decades) g.over = true;
+  return rec;
+}
+function scPoints(g) { return Math.max(1, Math.round(g.prosper * 10 - 150 * g.wars)); }
+// expert: grow the land early, keep elites matched to positions, curb when they outrun them, relieve hard times, never let debt run
+function scExpert(g) {
+  const w = wageOf(g.N, g.K, 0), ratio = g.E / g.P;
+  const a = { tax: g.D > 1 ? 2 : 1, offices: ratio > 0.95 ? Math.min(6, Math.ceil(g.E * 1.05 - g.P)) : 0, curb: ratio > 0.95, works: g.N / g.K > 0.4 ? 2 : 1, relief: w < 0.75 ? 1 : 0 };
+  for (let k = 0; k < 8; k++) { const r = scStep(g, a, true); if (r.D <= Math.max(0.5, g.D * 0.7)) break; if (a.works > 1) a.works--; else if (a.relief) a.relief--; else if (a.tax < 2) a.tax = 2; else if (a.works) a.works--; else if (a.offices > 0) a.offices--; else break; }
+  return a;
+}
+function scNaive(g) { return { tax: 1, offices: g.E > g.P ? 3 : 0, curb: false, works: 0, relief: 0 }; }   // hand out offices whenever elites ask; no curbs, no investment
+function runSC(seed, bot) { const g = scNew(seed), f = bot === "expert" ? scExpert : scNaive; while (!g.over) scStep(g, f(g)); return g; }
+
+// ---------- Mission 2: four generations (asabiyya) ----------
+const FG = { turns: 8, years: 20 };
+function fgNew(seed) { const r = rng(seed * 67 + 9); return { kind: "fg", m: "fg", seed, A: 1, wealth: 4, merc: 0, rival: 0.25 + 0.15 * r(), rivalGrow: 0.13 + 0.05 * r(), rolls: Array.from({ length: FG.turns }, () => r()), t: 0, hist: [], fallen: null, prosper: 0, over: false }; }
+// a = { luxury: 0..2, campaign: bool, merc: hire 0..2 (each unit costs 1 wealth a generation), taxes: 0 low | 1 normal | 2 heavy }
+function fgStep(g, a, dry) {
+  const lux = clamp(a.luxury | 0, 0, 2), camp = !!a.campaign, hire = clamp(a.merc | 0, 0, 2), tax = clamp(a.taxes ?? 1, 0, 2);
+  let A = g.A, wealth = g.wealth, merc = g.merc + hire;
+  // settled life erodes cohesion each generation; luxury erodes it faster; a frontier campaign renews it (and costs)
+  A = A * 0.8 - 0.06 * lux + (camp ? 0.16 : 0);
+  const income = [2.2, 3, 3.5][tax] * (0.6 + 0.4 * Math.min(1, A + 0.3)) - (tax === 2 ? 0.4 * g.t / FG.turns : 0);   // heavy taxes slowly ruin the productive base
+  wealth += income - lux * 0.8 - (camp ? 1.2 : 0) - merc * 1.0;
+  let revolt = false;
+  if (wealth < 0) { revolt = g.rolls[g.t] < 0.6; merc = Math.max(0, merc - 1); wealth = 0; }   // unpaid mercenaries are the classic danger
+  A = clamp(A, 0.05, 1.2);
+  const power = A * 3 + merc * 0.9 + (lux ? 0.1 * lux : 0), rival = g.rival + g.rivalGrow * (g.t + 1);
+  const fall = revolt || rival * 3 > power;
+  const prosper = (0.5 + 0.35 * lux + 0.25 * Math.min(A, 1)) * (tax === 0 ? 1.1 : tax === 2 ? 0.85 : 1);
+  const rec = { turn: g.t + 1, year: (g.t + 1) * FG.years, A, wealth, merc, power, rival: rival * 3, revolt, fall, prosper, a: { luxury: lux, campaign: camp, merc: hire, taxes: tax } };
+  if (dry) return rec;
+  Object.assign(g, { A, wealth, merc }); g.hist.push(rec); g.prosper += prosper; g.t++;
+  if (fall) { g.fallen = g.t * FG.years; g.over = true; }
+  if (g.t >= FG.turns) g.over = true;
+  return rec;
+}
+function fgPoints(g) { const yrs = g.fallen ?? FG.turns * FG.years; return Math.max(1, Math.round(4 * yrs + 60 * g.prosper)); }
+const FG_ACTS = []; for (let lux = 0; lux <= 2; lux++) for (const camp of [false, true]) for (let m = 0; m <= 2; m++) for (let tx = 0; tx <= 2; tx++) FG_ACTS.push({ luxury: lux, campaign: camp, merc: m, taxes: tx });
+function fgValue(g, depth) {   // best total of (survival, prosperity) over the next `depth` generations
+  if (depth === 0 || g.over) return 0.6 * Math.min(1.2, g.A) + 0.1 * Math.min(5, g.wealth);
+  let bv = -1e9;
+  for (const a of FG_ACTS) { const c = { ...g, hist: [], rolls: g.rolls }; const r = fgStep(c, a); const v = c.fallen != null ? -50 : r.prosper + fgValue(c, depth - 1); if (v > bv) bv = v; }
+  return bv;
+}
+function fgExpert(g) {   // looks two generations ahead
+  let best = FG_ACTS[0], bv = -1e9;
+  for (const a of FG_ACTS) { const c = { ...g, hist: [], rolls: g.rolls }; const r = fgStep(c, a); const v = c.fallen != null ? -50 : r.prosper + fgValue(c, 2); if (v > bv) { bv = v; best = a; } }
+  return best;
+}
+function fgNaive(g) { return { luxury: 2, campaign: false, merc: g.t >= 3 ? 1 : 0, taxes: 1 }; }   // enjoy the palace; buy soldiers when things look shaky
+function runFG(seed, bot) { const g = fgNew(seed), f = bot === "expert" ? fgExpert : fgNaive; while (!g.over) fgStep(g, f(g)); return g; }
+
+// ---------- Mission 3: the long line (succession over a thousand years) ----------
+// Illustrative model of why some royal lines lasted centuries: a rule everyone accepts, a deep pool of
+// eligible heirs, institutions that govern through bad or child rulers, and avoiding the inbreeding trap.
+const LL = { years: 1000, laws: ["primo", "senior", "designate", "contest"], focuses: ["offices", "marry_in", "marry_out", "cadet", "educate", "glory"] };
+const LL_LAW = { primo: "Eldest son", senior: "Eldest of the house", designate: "Ruler chooses", contest: "Strongest claimant" };
+function llNew(seed) {
+  const r = rng(seed * 71 + 13);
+  return { kind: "ll", m: "ll", seed, year: 0, k: 0, L: 0.6, I: 0.2, F: 0, pool: 1, P: 0.5, ally: false, edu: false, law: "primo",
+    ruler: { age: 28 + Math.round(6 * r()), ab: 0.55 + 0.3 * r(), kind: "founder", n: 1 }, phase: "reign", cands: null, pend: null,
+    hist: [], pts: 0, over: false, end: null, crises: 0, regencies: 0, wars: 0 };
+}
+function llRolls(seed, k) { const r = rng(seed * 7919 + k * 104729 + 3); return Array.from({ length: 30 }, () => r()); }
+// legitimacy lost (or, below zero, gained) when this candidate takes the throne under this law: the rule everyone expects confers it
+const llLegit = (c, I, law) => law === "senior" && c.kind !== "adopt" ? -0.03 : (c.kind === "son" ? (c.eldest ? 0 : 0.04) : c.kind === "kin" ? 0.06 : 0.2 * (1 - I)) - (law === "primo" && c.kind === "son" && c.eldest ? 0.05 : 0);
+// rule a reign. a = { focus, law }
+function llReign(g, a, dry) {
+  if (g.phase !== "reign") return null;
+  const d = llRolls(g.seed, g.k), focus = LL.focuses.includes(a.focus) ? a.focus : "offices", law = LL.laws.includes(a.law) ? a.law : g.law;
+  let { L, I, F, pool, P, ally } = g; const ru = g.ruler, P0 = P;
+  if (law !== g.law) L -= 0.08;                               // a new rule of succession looks like a usurpation in waiting
+  const deathAge = 38 + 34 * d[0];
+  let yrs = Math.max(3, Math.round(deathAge - ru.age)); const cut = g.year + yrs > LL.years; if (cut) yrs = LL.years - g.year;
+  const reg = ru.age < 16 ? Math.min(yrs, 16 - ru.age) : 0;
+  let ab = ru.ab, events = [], fig = false, end = null;
+  // regents and over-mighty nobles: legitimacy and institutions decide whether they keep the line as figureheads or replace it
+  const pR = reg ? 0.5 * (1 - I) * (1 - L) : 0, pC = 1.6 * (1 - L) * Math.max(0, 0.55 - ab) * (1 - I);
+  if ((reg && d[4] < pR) || d[3] < pC) {
+    if (L >= 0.45) { fig = true; ab = 0.4; L -= 0.06; I += 0.04; events.push(reg ? "A regent seized power but ruled in the child's name." : "Great nobles took power but kept the ruler as a figurehead."); }
+    else { end = "deposed"; events.push(reg ? "The regent took the throne for his own family." : "A noble faction deposed the ruler and ended the line."); }
+  }
+  const abEff = fig ? 0.4 : (reg * 0.35 + (yrs - reg) * ab) / Math.max(1, yrs), gv = I * 0.7 + (1 - I) * abEff;
+  // the reign's focus
+  let edu = false;
+  if (focus === "offices") { I += (1 - I) * 0.3 * Math.min(1, yrs / 15); P -= 0.02; }
+  if (focus === "marry_in") { L += 0.1; F = 0.5 * F + 0.125; ally = false; } else if (focus === "marry_out") { F = 0.5 * F; ally = true; L -= 0.02; } else { F = 0.5 * F + 0.02; }
+  if (focus === "cadet") { pool = Math.min(4, pool + 1); P -= 0.03; }
+  if (focus === "educate") edu = true;
+  if (focus === "glory") { if (abEff > 0.5) { L += 0.15; P += 0.03; } else { L -= 0.1; P -= 0.05; } }
+  I *= Math.pow(0.992, yrs);
+  L += (0.25 * (gv - 0.5) - 0.01) * Math.min(1.5, yrs / 20);   // good government earns legitimacy over time; bad government spends it
+  P += (gv - P) * Math.min(1, yrs / 25);
+  // war, famine, invasion: the hazard grows with the length of the reign
+  let crisis = false;
+  if (!end && d[1] < 1 - Math.pow(0.988, yrs)) {
+    crisis = true; const sev = 0.25 + 0.55 * d[2], R = 0.4 * P + 0.35 * L + 0.25 * I + (ally ? 0.12 : 0);
+    if (sev > R + 0.2) { end = "conquered"; events.push("Invasion: the realm was overrun."); }
+    else { P -= 0.35 * sev; L -= 0.05; events.push(sev > 0.55 ? "A great war or famine shook the realm." : "A hard war was weathered."); }
+  }
+  L = clamp(L, 0.05, 1); I = clamp(I, 0, 1); P = clamp(P, 0.05, 1.2);
+  if (d[24] < 0.12 * pool) pool--;                              // cadet branches die out too
+  const pts = yrs * (0.5 + (P0 + P) / 2);
+  const rec = { rollFight: d[27], k: g.k, n: ru.n, from: g.year, yrs, age: ru.age, kind: ru.kind, ab: ru.ab, reg, fig, focus, law, L, I, F, P, pool, crisis, events, end, pts, gv };
+  if (dry) return rec;
+  Object.assign(g, { L, I, F, P, pool, ally, edu, law }); g.pts += pts; g.year += yrs; g.hist.push(rec);
+  if (reg) g.regencies++; if (crisis) g.crises++;
+  if (end) { g.end = end; g.over = true; return rec; }
+  if (g.year >= LL.years) { g.end = "survived"; g.over = true; return rec; }
+  // the succession
+  const c = llCands(g, d, deathAge);
+  rec.cands = c.length;
+  if (law === "designate") { g.phase = "pick"; g.cands = c; g.pend = rec; return rec; }
+  llResolve(g, c, law, null, rec);
+  return rec;
+}
+function llCands(g, d, fAge) {
+  const m = 1.8 * Math.max(0.05, 1 - 2.4 * g.F); let n = 0, p = Math.exp(-m), cum = p; while (d[5] > cum && n < 4) { n++; p *= m / n; cum += p; }
+  const c = [], cage = g.law === "senior" ? 0.7 : 1;
+  for (let i = 0; i < n; i++) { const age = Math.max(1, Math.round(fAge - 22 - 5 * i - 8 * d[10 + i])); const ab = clamp((d[6 + i] + (g.edu ? 0.18 : 0) - 1.2 * g.F) * cage, 0, 1);
+    c.push({ kind: "son", eldest: i === 0, age, ab, rep: age >= 16 ? clamp(ab + (d[19 + i] - 0.5) * 0.35, 0, 1) : null }); }
+  for (let i = 0; i < g.pool; i++) { const ab = clamp(d[14 + i] * 0.95 * cage, 0, 1); c.push({ kind: "kin", age: 30 + Math.round(20 * d[25 + Math.min(i, 3)]), ab, rep: clamp(ab + (d[23 - i] - 0.5) * 0.35, 0, 1) }); }
+  if (g.law === "designate" || true) { const ab = 0.45 + 0.5 * d[18]; c.push({ kind: "adopt", age: 28 + Math.round(10 * d[29]), ab, rep: clamp(ab + (d[28] - 0.5) * 0.35, 0, 1) }); }
+  return c;
+}
+function llResolve(g, c, law, pick, rec) {
+  const blood = c.filter(x => x.kind !== "adopt"), adults = blood.filter(x => x.age >= 16); let h = null;
+  if (law === "designate") h = c[clamp(pick | 0, 0, c.length - 1)];
+  else if (law === "primo") h = blood[0] || null;
+  else if (law === "senior") h = adults.length ? adults.reduce((a, b) => b.age > a.age ? b : a) : blood[0] || null;
+  else if (law === "contest") {
+    h = adults.length ? adults.reduce((a, b) => b.ab > a.ab ? b : a) : blood[0] || null;
+    if (adults.length >= 2) { g.P = clamp(g.P - 0.12, 0.05, 1.2); g.L = clamp(g.L - 0.05, 0.05, 1); g.pool = Math.max(0, g.pool - 1); g.wars++; rec.events.push("A war of succession: " + adults.length + " claimants fought for the throne."); }
+  }
+  if (!h) { g.end = "extinct"; g.over = true; rec.end = "extinct"; rec.events.push("No heir of the blood was left. The line died out."); return; }
+  g.L = clamp(g.L - llLegit(h, g.I, law), 0.05, 1);
+  // passing over a grown eldest son invites a fight unless institutions make the choice stick
+  const eld = blood.find(x => x.eldest); if (law === "designate" && eld && h !== eld && eld.age >= 16 && rec.rollFight < 0.45 * (1 - g.I)) { g.P = clamp(g.P - 0.1, 0.05, 1.2); g.L = clamp(g.L - 0.06, 0.05, 1); g.wars++; rec.events.push("The passed-over eldest son rebelled; the realm paid for it."); }
+  if (h.kind === "kin") g.pool = Math.max(0, g.pool - 1);
+  const sons = blood.filter(x => x.kind === "son").length - (h.kind === "son" ? 1 : 0);   // brothers who don't inherit become the next generation's kin
+  if (law !== "contest" || adults.length < 2) g.pool = Math.min(4, g.pool + (law === "senior" ? sons : Math.min(1, sons)));
+  rec.heir = { kind: h.kind, age: h.age, ab: h.ab, eldest: !!h.eldest };
+  g.ruler = { age: h.age, ab: h.ab, kind: h.kind, n: g.ruler.n + 1 };
+  g.k++; g.phase = "reign"; g.cands = null; g.pend = null;
+}
+function llStep(g, a) { if (g.over) return null; if (a.t === "pick") { if (g.phase !== "pick") return null; const rec = g.pend; llResolve(g, g.cands, "designate", a.i, rec); return rec; } return llReign(g, a); }
+function llPoints(g) { return Math.max(1, Math.round(g.pts + (g.end === "survived" ? 200 : 0))); }
+function llPickExpert(g) { let bi = 0, bv = -1e9; g.cands.forEach((c, i) => { const v = (c.rep ?? 0.45) - (c.age < 16 ? 0.15 * (1 - g.I) : 0) - 1.2 * llLegit(c, g.I, "designate") * (g.L < 0.45 ? 1.5 : 1); if (v > bv) { bv = v; bi = i; } }); return { t: "pick", i: bi }; }
+function llExpert(g) {
+  if (g.phase === "pick") return llPickExpert(g);
+  const rep = g.ruler.age >= 16 ? g.ruler.ab : 0.4;   // a ruler's ability is plain to see by the time he reigns
+  let focus;
+  if (g.F > 0.05) focus = "marry_out";
+  else if (g.I < 0.5) focus = "offices";
+  else if (g.L < 0.5) focus = rep > 0.6 ? "glory" : "marry_out";
+  else if (g.I < 0.75) focus = "offices";
+  else focus = "marry_out";
+  return { focus, law: "designate" };
+}
+function llNaive(g) { if (g.phase === "pick") return { t: "pick", i: 0 }; return { focus: "marry_in", law: "primo" }; }   // keep the blood royal, eldest son inherits
+function runLL(seed, bot) { const g = llNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? llExpert : llNaive; let s = 0; while (!g.over && s++ < 400) llStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261025-1555Z", STAMP = "2026-10-25T15:55:02Z", KEY = "dynasty.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Rule by instinct."], nudge: ["Nudge", "Warns when one of the three pressures, or your cohesion, is heading somewhere dangerous."], coach: ["Coach", "Shows the expert ruler's choice for this decade or generation. Saved as an assisted run."] };
+const MIS = {
+  sc: { icon: "🏛️", name: "The secular cycle", tag: "Two hundred years. Keep the realm out of civil war." },
+  fg: { icon: "🐎", name: "Four generations", tag: "A conquering clan settles in the city. How long can it last?" },
+  ll: { icon: "👑", name: "The long line", tag: "A thousand years, one royal house. Every death is a succession." }
+};
+const ORDER = ["sc", "fg", "ll"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "sc" ? "decade " + (G.t + 1) + " of " + SCY.decades : c.m === "ll" ? "year " + G.year + " of " + LL.years : "generation " + (G.t + 1)} · ${ADV[c.adv][0].toLowerCase()}` : "cohesion · elites · cycles"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, PLAN = null;
+function build(c) { if (c.m === "ll") { const g = llNew(c.seed); for (const a of c.actions) llStep(g, a); return g; } if (c.m === "sc") { const g = scNew(c.seed); for (const a of c.actions) scStep(g, a); return g; } const g = fgNew(c.seed); for (const a of c.actions) fgStep(g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ sc: playSC, fg: playFG, ll: playLL })[store.cur.m](); hdr();
+}
+function act(a) { store.cur.actions.push(a); if (store.cur.m === "sc") scStep(G, a); else if (store.cur.m === "ll") llStep(G, a); else fgStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Abdicate (leave this mission)</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+const meter = (v, max, col) => `<div class="meter"><i style="width:${clamp(100 * v / max, 2, 100).toFixed(1)}%;background:${col}"></i></div>`;
+
+// ===== secular cycle =====
+function phaseOf(g) { const w = wageOf(g.N, g.K, 0), r = g.E / g.P, last = g.hist[g.hist.length - 1]; if (last && last.war) return ["Crisis", "var(--bad)"]; if (w > 0.95 && r < 1.2) return ["Expansion", "var(--good)"]; if (w > 0.75) return ["Stagflation", "var(--okc)"]; return ["Strain", "var(--bad)"]; }
+function playSC() {
+  const g = G, l = g.hist[g.hist.length - 1], ex = scExpert(g), w = wageOf(g.N, g.K, 0), [ph, pc] = phaseOf(g);
+  if (!PLAN) PLAN = l ? { ...l.a, offices: 0 } : { tax: 1, offices: 0, curb: false, works: 1, relief: 0 };
+  const exTxt = `${["low", "normal", "high"][ex.tax]} taxes; ${ex.offices > 0 ? "create " + ex.offices + " offices" : ex.offices < 0 ? "abolish " + -ex.offices + " offices" : "no new offices"}; ${ex.curb ? "curb elite growth" : "no curbs"}; public works ${ex.works}; relief ${ex.relief}`;
+  $("playBody").innerHTML = `<div class="card"><span class="act">The realm</span><h2>Decade ${g.t + 1} of ${SCY.decades} <span class="phase" style="color:${pc}">${ph}</span></h2>
+      <p>${l ? (l.war ? "<b class=\"no\">Civil war.</b> Factions of the nobility fought for the throne; the countryside was ravaged. The debts died with the old regime." : `A decade of peace. Stress was ${l.psi.toFixed(2)}, and the chance of civil war was about ${pct(l.pWar)}.`) : "A young realm with open land, high wages and a modest nobility. You'll rule through the generations, a decade at a time. Watch the three pressures."}</p>
+      ${pace(g.t, SCY.decades, `${g.t * 10} years of the dynasty`, `civil wars: ${g.wars}`)}</div>
+    <div class="card">${tiles([[`Population (land feeds ~${g.K.toFixed(1)} M)`, g.N.toFixed(2) + " M"], ["Wages (1 = comfortable)", w.toFixed(2)], ["Elite families / offices", `${Math.round(g.E)} / ${g.P}`], ["Treasury debt", g.D.toFixed(1)]])}
+      <b>Commoners' distress</b>${meter(clamp(1.25 - w, 0, 1.2), 1.2, "var(--bad)")}
+      <b>Elite competition</b> (elites per office)${meter(g.E / g.P, 2.5, "var(--okc)")}
+      <b>Fiscal distress</b>${meter(g.D, 20, "var(--s1)")}
+      <div id="ch"></div></div>
+    <div class="card"><h2>This decade's decrees</h2>
+      ${choice("tax", "Taxes", [[0, "Low"], [1, "Normal"], [2, "High"]], PLAN.tax)}
+      ${stepper("off", "Offices to create (or abolish, below 0)", PLAN.offices + 10, 20, "Shown +10: 10 means no change. Each office costs the treasury.", [["abolish 5", 5], ["none", 10], ["+3", 13], ["+6", 16]], 0)}
+      ${choice("curb", "Elite growth", [[0, "Leave it"], [1, "Curb it (sumptuary laws, tax great estates)"]], PLAN.curb ? 1 : 0)}
+      ${choice("works", "Public works (irrigation, new land)", [[0, "None"], [1, "Some"], [2, "Major"]], PLAN.works)}
+      ${choice("relief", "Relief for the poor (granaries, remissions)", [[0, "None"], [1, "Some"], [2, "Major"]], PLAN.relief)}
+      <div id="pv"></div>
+      <button class="big" id="go">Rule the decade</button>
+      ${advHTML(`The expert ruler this decade: ${exTxt}. It invests in land while it's cheap to, keeps offices roughly matched to the elite and curbs elite growth when it runs ahead, relieves hard times, and refuses to let debt pile up.`, null)}</div>${quitHTML()}`;
+  wire();
+  const read = () => ({ tax: +$("tax").value, offices: num("off") - 10, curb: +$("curb").value === 1, works: +$("works").value, relief: +$("relief").value });
+  const upd = () => { PLAN = read(); const r = scStep(G, PLAN, true);
+    $("pv").innerHTML = `<p class="sub">Projected: stress index <b>${r.psi.toFixed(2)}</b>, chance of civil war this decade about <b>${pct(r.pWar)}</b>; debt ${r.D.toFixed(1)}.</p>` + (store.cur.adv !== "off" ? (r.EMP > 1.4 ? note(`<b class="tag">Advisor</b>There are ${(r.EMP).toFixed(1)} elite families for every office. Disappointed elites are the ones who raise armies.`, "adv") : r.D > 6 ? note(`<b class="tag">Advisor</b>The treasury is borrowing heavily. Fiscal distress multiplies every other pressure.`, "adv") : w < 0.75 && !PLAN.relief ? note(`<b class="tag">Advisor</b>Wages are low. Hungry commoners are the dry tinder; elite quarrels are the spark.`, "adv") : g.N / g.K > 0.6 && !PLAN.works ? note(`<b class="tag">Advisor</b>Population is closing in on what the land can feed. Every decade you wait, wages fall further.`, "adv") : "") : ""); };
+  ["tax", "off", "curb", "works", "relief"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  chart($("ch"), g.hist.length ? [{ name: "Stress index", vals: g.hist.map(h => +h.psi.toFixed(2)), color: "var(--bad)" }, { name: "Wages", vals: g.hist.map(h => +h.w.toFixed(2)), color: "var(--s1)" }, { name: "Elites per office", vals: g.hist.map(h => +h.EMP.toFixed(2)), color: "var(--okc)" }] : [], { xlabel: "decade", h: 160 });
+  $("go").onclick = () => act(read());
+  wireQuit();
+}
+
+// ===== four generations =====
+const GEN = ["the conqueror", "the conqueror's children", "the grandchildren", "the great-grandchildren", "the fifth generation", "the sixth generation", "the seventh generation", "the eighth generation"];
+function playFG() {
+  const g = G, l = g.hist[g.hist.length - 1], ex = fgExpert(g), rivalNow = (g.rival + g.rivalGrow * g.t) * 3, powerNow = g.A * 3 + g.merc * 0.9;
+  if (!PLAN) PLAN = l ? { ...l.a, merc: 0 } : { luxury: 1, campaign: false, merc: 0, taxes: 1 };
+  $("playBody").innerHTML = `<div class="card"><span class="act">The house</span><h2>Generation ${g.t + 1}: ${GEN[g.t]}</h2>
+      <p>${l ? (l.revolt ? "<b class=\"no\">The mercenaries, unpaid, mutinied.</b>" : `Twenty years pass. Cohesion is ${pct(g.A)} of what the founders had.`) : "Your clan rode in from the steppe edge and took the city. Its people would die for each other; that's why you won. Now come the palaces, the court and the comforts. Out on the frontier, another hardy group is gathering strength."}</p>
+      ${pace(g.t, FG.turns, `${g.t * FG.years} years of the dynasty`, `${FG.turns * FG.years} years is a full run`)}</div>
+    <div class="card"><b>Cohesion (asabiyya)</b>${meter(g.A, 1.2, "var(--acc)")}
+      ${tiles([["Treasury", g.wealth.toFixed(1)], ["Mercenary companies", g.merc], ["Your strength", powerNow.toFixed(2)], ["The frontier rival", rivalNow.toFixed(2)]])}
+      <p class="sub">Your strength is your people's cohesion plus the soldiers you pay. The rival grows every generation.</p></div>
+    <div class="card"><h2>How will this generation rule?</h2>
+      ${choice("lux", "Court and palaces", [[0, "Austere"], [1, "Comfortable"], [2, "Splendid"]], PLAN.luxury)}
+      ${choice("camp", "The frontier", [[0, "Stay home"], [1, "Campaign on the frontier"]], PLAN.campaign ? 1 : 0)}
+      ${choice("merc", "Hire mercenary companies", [[0, "None"], [1, "One"], [2, "Two"]], 0)}
+      ${choice("tax", "Taxes", [[0, "Light"], [1, "Normal"], [2, "Heavy"]], PLAN.taxes)}
+      <div id="pv"></div>
+      <button class="big" id="go">Let twenty years pass</button>
+      ${advHTML(`The expert: ${["austere", "comfortable", "splendid"][ex.luxury]} court, ${ex.campaign ? "campaign on the frontier" : "stay home"}, ${ex.merc ? "hire " + ex.merc + " compan" + (ex.merc > 1 ? "ies" : "y") : "no new mercenaries"}, ${["light", "normal", "heavy"][ex.taxes]} taxes. It looks two generations ahead: enough strength to stay ahead of the rival, enough money to pay every soldier, and as much prosperity as that allows.`, null)}</div>${quitHTML()}`;
+  wire();
+  const read = () => ({ luxury: +$("lux").value, campaign: +$("camp").value === 1, merc: +$("merc").value, taxes: +$("tax").value });
+  const upd = () => { PLAN = read(); const r = fgStep({ ...G, hist: [] }, PLAN, true);
+    $("pv").innerHTML = `<p class="sub">In twenty years: cohesion ${pct(r.A)}, treasury ${r.wealth.toFixed(1)}, your strength ${r.power.toFixed(2)} vs the rival's ${r.rival.toFixed(2)}${r.fall ? ' <b class="no">(the dynasty falls)</b>' : ""}.</p>` + (store.cur.adv !== "off" ? (r.wealth < 0.5 && (G.merc + PLAN.merc) > 0 ? note(`<b class="tag">Advisor</b>The treasury won't cover the mercenaries. Unpaid soldiers are more dangerous than enemies.`, "adv") : r.power < r.rival * 1.15 ? note(`<b class="tag">Advisor</b>The frontier rival will be nearly as strong as you. Ibn Khaldun's dynasties end exactly this way.`, "adv") : PLAN.luxury === 2 && G.A < 0.7 ? note(`<b class="tag">Advisor</b>Splendour is eating what's left of the founders' cohesion.`, "adv") : "") : ""); };
+  ["lux", "camp", "merc", "tax"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => act(read());
+  wireQuit();
+}
+
+
+// ===== the long line =====
+const FOC = { offices: ["Build offices", "Councils, law codes, trained officials. Government that works whoever sits on the throne."], marry_in: ["Marry within the family", "Keeps claims and lands in the house; legitimacy up. Each generation of it raises inbreeding."], marry_out: ["Marry a foreign house", "Fresh blood and an ally for the next war. Costs a little prestige."], cadet: ["Endow a cadet branch", "Give a younger son lands and a title: a spare line of heirs. Costs money."], educate: ["Educate the heirs", "Tutors and real responsibility for the ruler's sons."], glory: ["Rule in person, seek glory", "Campaigns and splendour. Great if the ruler is able; humiliating if not."] };
+const LAWD = { primo: "Predictable; the eldest son inherits, even as a child. If there's no son, the nearest kin.", senior: "The eldest adult man of the house. No child rulers, but princes wait their turn confined in the palace and arrive untrained (the Ottoman kafes).", designate: "The ruler picks: any son, any kinsman, or an adopted outsider (the Roman and Japanese way). The line can't run out, but a passed-over son may fight.", contest: "The ablest claimant takes it, usually by force. Able rulers, but every contest is a war and kills off a branch." };
+const kindName = (c, I) => c.kind === "son" ? (c.eldest ? "Eldest son" : "Younger son") : c.kind === "kin" ? "Kinsman (cadet branch)" : "Adopted outsider";
+const abWord = v => v == null ? "too young to judge" : v >= 0.75 ? "very able" : v >= 0.55 ? "able" : v >= 0.35 ? "middling" : v >= 0.18 ? "weak" : "hopeless";
+const fmtF = F => F.toFixed(3);
+function llNarr(l) { if (!l) return "Your founder has won a kingdom. The realm is young, the court is loyal for now, and there's one cousin with a claim. The question isn't this reign; it's every reign after it, for a thousand years."; return `Ruler ${l.n} reigned ${l.yrs} years${l.reg ? `, ${l.reg} of them under a regent` : ""}. ` + (l.events.length ? l.events.join(" ") : "A quiet reign."); }
+function playLL() {
+  const g = G, l = g.hist[g.hist.length - 1];
+  if (g.phase === "pick") return playLLPick();
+  const ex = llExpert(g), ru = g.ruler, minor = ru.age < 16;
+  if (!PLAN || !PLAN.focus) PLAN = { focus: l ? l.focus : "offices", law: g.law };
+  $("playBody").innerHTML = `<div class="card"><span class="act">The house</span><h2>Ruler ${ru.n} · year ${g.year}</h2>
+      <p>${esc(llNarr(l))}</p>
+      ${pace(g.year, LL.years, `${g.year} years of the line`, `${g.hist.length} reigns so far`)}</div>
+    <div class="card"><h2>${ru.kind === "founder" ? "The founder" : esc(kindName(ru)) + (ru.kind === "adopt" ? " (now your heir)" : "")}, age ${ru.age}</h2>
+      <p>${minor ? `<b class="no">A child.</b> A regent will govern for ${16 - ru.age} years. Regents are the classic usurpers, unless the throne's legitimacy and the institutions hold.` : `Ability: <b>${abWord(ru.ab)}</b>. ${ru.ab < 0.35 ? "A weak ruler. Institutions can carry him; without them, nobles may move." : ru.ab >= 0.6 ? "An able ruler. In-person rule could pay off." : ""}`}</p>
+      ${tiles([["Legitimacy", pct(g.L)], ["Institutions", pct(g.I)], ["Prosperity", pct(Math.min(1, g.P))], ["Spare lines (cadet branches)", g.pool], ["Inbreeding coefficient", fmtF(g.F)], ["Succession law", `<span style="font-size:1rem">${LL_LAW[g.law]}</span>`]])}
+      <div id="ch"></div></div>
+    <div class="card"><h2>This reign</h2>
+      ${choice("foc", "The reign's great work", LL.focuses.map(k => [k, FOC[k][0]]), PLAN.focus)}
+      <p class="sub" id="focD"></p>
+      ${choice("law", "Law of succession, for this ruler's death", LL.laws.map(k => [k, LL_LAW[k]]), PLAN.law)}
+      <p class="sub" id="lawD"></p>
+      <div id="pv"></div>
+      <button class="big" id="go">Live the reign</button>
+      ${advHTML(`The expert: <b>${FOC[ex.focus][0].toLowerCase()}</b>, succession law <b>${LL_LAW[ex.law].toLowerCase()}</b>. It clears inbreeding first, builds institutions until the state runs itself, uses glory only with an able ruler, and keeps adoption open so the line can't run dry.`, null)}</div>${quitHTML()}`;
+  wire();
+  const read = () => ({ focus: $("foc").value, law: $("law").value });
+  const upd = () => { PLAN = read(); $("focD").textContent = FOC[PLAN.focus][1]; $("lawD").textContent = LAWD[PLAN.law] + (PLAN.law !== g.law ? " Changing the law costs legitimacy." : "");
+    let n = "";
+    if (store.cur.adv !== "off") {
+      if (PLAN.focus === "marry_in" && g.F >= 0.06) n = `Inbreeding is already ${fmtF(g.F)}. The last Spanish Habsburg king's was about 0.25, and half the dynasty's children died before age one.`;
+      else if (g.pool === 0 && PLAN.law !== "designate" && PLAN.focus !== "cadet") n = "No spare lines left. If this ruler leaves no son, the house ends.";
+      else if (minor && g.I < 0.4 && g.L < 0.6) n = "A child on the throne, weak institutions, shaky legitimacy: regents have ended dynasties in exactly this spot.";
+      else if (PLAN.focus === "glory" && ru.ab < 0.5) n = "Glory needs an able ruler. This one is likely to be humiliated.";
+      else if (g.L < 0.45) n = "Legitimacy is low. If nobles move against a weak ruler now, they won't bother keeping the line as figureheads.";
+      else if (g.I < 0.3 && PLAN.focus !== "offices") n = "Almost everything depends on the ruler's own ability. One bad heir could undo a century.";
+    }
+    $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  ["foc", "law"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  chart($("ch"), g.hist.length > 1 ? [{ name: "Legitimacy", vals: g.hist.map(h => Math.round(h.L * 100)), color: "var(--acc)" }, { name: "Institutions", vals: g.hist.map(h => Math.round(h.I * 100)), color: "var(--s1)" }, { name: "Prosperity", vals: g.hist.map(h => Math.round(Math.min(1, h.P) * 100)), color: "var(--good)" }] : [], { xlabel: "reign", h: 150 });
+  $("go").onclick = () => { PLAN = read(); act(read()); };
+  wireQuit();
+}
+function playLLPick() {
+  const g = G, l = g.pend, ex = llPickExpert(g);
+  $("playBody").innerHTML = `<div class="card"><span class="act">The succession</span><h2>The ruler is dead · year ${g.year}</h2>
+      <p>${esc(llNarr(l))}</p><p>The law says the ruler chooses, and he named his heir before he died. Who was it? ${g.cands.every(c => c.kind === "adopt") ? "<b>No son or kinsman survives.</b> Under any other law the house would end here; adoption keeps it alive. " : ""} Legitimacy now ${pct(g.L)}, institutions ${pct(g.I)}.</p></div>
+    <div class="card"><h2>Candidates</h2>${g.cands.map((c, i) => `<button class="ghost cand" data-i="${i}" style="width:100%;text-align:left;margin-bottom:8px;display:block"><b>${esc(kindName(c))}</b>, age ${c.age}<br><span class="sub">Reputation: ${abWord(c.rep)}${c.age < 16 ? " · would need a regent" : ""} · legitimacy ${(() => { const x = llLegit(c, g.I, "designate"); return x <= 0.005 ? "no cost" : "−" + Math.round(x * 100) + " pts"; })()}</span></button>`).join("")}
+      <p class="sub">Reputation is what the court says. It's usually close to the truth, not always.</p>
+      ${advHTML(`The expert names the <b>${esc(kindName(g.cands[ex.i]).toLowerCase())}</b> (age ${g.cands[ex.i].age}). It weighs ability first, then what the choice costs in legitimacy, and avoids child heirs while institutions are weak.`, store.cur.adv !== "off" && g.cands.some(c => c.eldest && c.age >= 16) ? "Passing over a grown eldest son can start a rebellion unless institutions make the choice stick." : null)}</div>${quitHTML()}`;
+  document.querySelectorAll(".cand").forEach(b => b.onclick = () => act({ t: "pick", i: +b.dataset.i }));
+  wireQuit();
+}
+function debLL(g) {
+  const E = runLL(g.seed, "expert"), pf = Math.max(...g.hist.map(h => h.F)), kids = g.regencies, wars = g.wars;
+  const endTxt = { survived: "The line endured a thousand years", extinct: `The line died out after ${g.year} years`, deposed: `The line was overthrown after ${g.year} years`, conquered: `The realm was conquered after ${g.year} years` };
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Years the line lasted", v: g.year, good: E.year, ok: E.year * 0.7, hi: true, show: `${g.year} (expert ${E.year})`, dir: "Ideally a thousand.", why: "Score adds prosperity across every year the line holds the throne." },
+    { name: "Peak inbreeding", v: pf, good: 0.06, ok: 0.12, hi: false, show: fmtF(pf), dir: "Ideally low.", why: "First cousins' child is 0.0625. Spain's Charles II, the last of his line, was about 0.25." },
+    { name: "Child rulers", v: kids, good: E.regencies + 1, ok: E.regencies + 3, hi: false, show: `${kids} (expert ${E.regencies})`, dir: "Fewer is safer.", why: "Every regency is a chance for someone else's family to take over." },
+    { name: "Succession wars", v: wars, good: E.wars, ok: E.wars + 2, hi: false, show: `${wars} (expert ${E.wars})`, dir: "Fewer is better.", why: "Contested successions spend the realm's wealth on itself." }]);
+  $("dRevealH").textContent = endTxt[g.end] || "The line";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:680px"><tr><th>Ruler</th><th>Years</th><th>Who</th><th>Ability</th><th>Work</th><th>Events</th></tr>${g.hist.map(h => `<tr><td>${h.n}</td><td>${h.from}–${h.from + h.yrs}</td><td>${h.n === 1 ? "founder" : esc(kindName(h).toLowerCase())}, ${h.age}</td><td>${abWord(h.ab)}</td><td>${esc(FOC[h.focus][0].toLowerCase())}</td><td>${esc((h.reg ? "regency " + h.reg + "y. " : "") + h.events.join(" "))}</td></tr>`).join("")}</table></div><div id="c1"></div>`;
+  chart($("c1"), [{ name: "Your legitimacy", vals: g.hist.map(h => Math.round(h.L * 100)), color: "var(--acc)" }, { name: "Your institutions", vals: g.hist.map(h => Math.round(h.I * 100)), color: "var(--s1)" }, { name: "Expert's institutions", vals: E.hist.map(h => Math.round(h.I * 100)), color: "var(--s4)" }], { xlabel: "reign", h: 160 });
+  $("dLesson").innerHTML = `<p>No royal house produces a thousand years of able rulers. The lines that lasted made themselves survive bad ones. They had a rule of succession people accepted before anyone died, so every death didn't become a war. They kept a deep pool of eligible heirs (cadet branches, adoption) so a childless ruler didn't end the house. And they built offices that governed whoever sat on the throne.</p>
+    <p>The history behind the model:</p>
+    <ul>
+      <li><b>Japan:</b> its imperial house is the oldest continuous monarchy, documented from about the 6th century. For long stretches regents and shoguns held the real power while emperors reigned. The line was kept going by adopting heirs from designated cadet branches.</li>
+      <li><b>Spanish Habsburgs:</b> repeated uncle–niece and cousin marriages raised Charles II's inbreeding coefficient to about 0.25, against 0.025 for the founder. About half the dynasty's children died before age one, compared with roughly 80% surviving in Spanish villages of the time. The male line ended with him in 1700.</li>
+      <li><b>Ottomans:</b> open contests and royal fratricide produced capable sultans but kept the line dangerously thin. From 1617 the throne began passing to the eldest male of the house instead, while princes waited confined in the palace (the kafes). Successions became calmer, but the sultans who emerged had no experience of government.</li>
+      <li><b>Rome:</b> from Trajan to Marcus Aurelius, each emperor was adopted as heir. Gibbon called it the empire's happiest age. Then Marcus left the throne to his son Commodus, whose murder in 192 began a year with five emperors.</li>
+      <li><b>Venice:</b> the Republic lasted over a thousand years. From 1268 it chose its doge through ten alternating rounds of lot and ballot, built so that no great family could steer the result.</li>
+    </ul>
+    <p class="sub">The model is illustrative: the numbers are tuned to teach the pattern, not fitted to any one state.</p>
+    <p><b>Carry this out:</b> any organisation meant to outlast its founder needs the same three things: a succession process agreed before it's needed, a bench of ready candidates, and systems that work without a star at the top.</p>`;
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "sc") { you = scPoints(g); ex = scPoints(runSC(c.seed, "expert")); nv = scPoints(runSC(c.seed, "naive")); }
+  else if (c.m === "ll") { you = llPoints(g); ex = llPoints(runLL(c.seed, "expert")); nv = llPoints(runLL(c.seed, "naive")); }
+  else { you = fgPoints(g); ex = fgPoints(runFG(c.seed, "expert")); nv = fgPoints(runFG(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; PLAN = null; save(); go("debrief");
+}
+const NAIVE = { sc: "offices on demand, nothing else", fg: "splendid court, buy soldiers", ll: "eldest son, marry in the family" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} You and the expert faced the same dice.</p>`;
+  ({ sc: debSC, fg: debFG, ll: debLL })[L.m](g);
+}
+function debSC(g) {
+  const E = runSC(g.seed, "expert"), maxE = Math.max(...g.hist.map(h => h.EMP)), minW = Math.min(...g.hist.map(h => h.w)), maxD = Math.max(...g.hist.map(h => h.D));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Civil wars", v: g.wars, good: E.wars, ok: E.wars + 1, hi: false, show: `${g.wars} (expert ${E.wars})`, dir: "As few as possible.", why: "Each one cost about 30% of the population." },
+    { name: "Peak elites per office", v: maxE, good: 1.3, ok: 1.7, hi: false, show: maxE.toFixed(2), dir: "Ideally under 1.3.", why: "Elite overproduction: too many claimants for too few seats." },
+    { name: "Lowest wages", v: minW, good: 0.75, ok: 0.6, hi: true, show: minW.toFixed(2), dir: "Ideally above 0.75.", why: "Popular immiseration." },
+    { name: "Peak debt", v: maxD, good: 3, ok: 8, hi: false, show: maxD.toFixed(1), dir: "Low.", why: "State fiscal distress." }]);
+  $("dRevealH").textContent = "Two hundred years";
+  $("dReveal").innerHTML = `<div id="c1"></div><div id="c2"></div><p class="sub">${g.hist.filter(h => h.war).map(h => `Civil war in decade ${h.decade}.`).join(" ") || "No civil wars."}</p>`;
+  chart($("c1"), [{ name: "Your stress index", vals: g.hist.map(h => +h.psi.toFixed(2)), color: "var(--bad)" }, { name: "Expert's", vals: E.hist.map(h => +h.psi.toFixed(2)), color: "var(--s4)" }], { xlabel: "decade", h: 160 });
+  chart($("c2"), [{ name: "Your population (M)", vals: g.hist.map(h => +h.N.toFixed(2)), color: "var(--s1)" }, { name: "Expert's", vals: E.hist.map(h => +h.N.toFixed(2)), color: "var(--s4)" }], { xlabel: "decade", h: 150 });
+  $("dLesson").innerHTML = `<p>No single pressure starts a civil war; it's the product. Squeezed commoners alone mostly suffer. Elites competing for too few positions, with a broke treasury, turn that suffering into armies. The expert works all three: it invests early so the land keeps ahead of population, keeps offices roughly matched to the elite and curbs elite growth when it runs ahead, relieves bad decades, and keeps the books balanced. It doesn't stop the cycle; it flattens it.</p><p><b>Carry this out:</b> in any organisation, watch the ratio of ambitious people to real roles, the condition of the people doing the work, and the budget. When all three go bad together, small sparks start big fires.</p>`;
+}
+function debFG(g) {
+  const E = runFG(g.seed, "expert"), yrs = g.fallen ?? FG.turns * FG.years, eyrs = E.fallen ?? FG.turns * FG.years, camps = g.hist.filter(h => h.a.campaign).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Years the dynasty lasted", v: yrs, good: eyrs, ok: eyrs * 0.75, hi: true, show: `${yrs}${g.fallen ? "" : "+"} (expert ${eyrs}${E.fallen ? "" : "+"})`, dir: "Long.", why: "Ibn Khaldun's rule of thumb was about 120." },
+    { name: "Lowest cohesion", v: Math.min(...g.hist.map(h => h.A)), good: 0.5, ok: 0.3, hi: true, show: pct(Math.min(...g.hist.map(h => h.A))), dir: "Keep some.", why: "Once it's gone, only paid soldiers stand between you and the frontier." },
+    { name: "Frontier campaigns", v: camps, good: 2, ok: 1, hi: true, show: camps, dir: "Some.", why: "Shared hardship rebuilds cohesion." }]);
+  $("dRevealH").textContent = g.fallen ? `The dynasty fell after ${g.fallen} years` : "The dynasty endured";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table><tr><th>Gen.</th><th>Court</th><th>Frontier</th><th>Hired</th><th>Cohesion</th><th>You vs rival</th></tr>${g.hist.map(h => `<tr><td>${h.turn}</td><td>${["austere", "comfortable", "splendid"][h.a.luxury]}</td><td>${h.a.campaign ? "campaign" : "home"}</td><td>${h.a.merc}</td><td>${pct(h.A)}</td><td>${h.power.toFixed(1)} vs ${h.rival.toFixed(1)}${h.fall ? (h.revolt ? " · mutiny" : " · conquered") : ""}</td></tr>`).join("")}</table></div><div id="c1"></div>`;
+  chart($("c1"), [{ name: "Your cohesion", vals: g.hist.map(h => Math.round(h.A * 100)), color: "var(--acc)" }, { name: "Expert's", vals: E.hist.map(h => Math.round(h.A * 100)), color: "var(--s4)" }], { xlabel: "generation", h: 150 });
+  $("dLesson").innerHTML = `<p>Cohesion is the asset that won the throne, and settled life spends it every generation. Splendour spends it faster. Mercenaries can stand in for it, but only while they're paid. The expert keeps the court modest, renews cohesion with an occasional frontier campaign, hires soldiers only when the treasury can carry them, and watches the rival's growth rather than its current size.</p><p><b>Carry this out:</b> the trust and shared purpose that built a team or company is spent by success. Rebuild it deliberately, with real shared challenges, before you have to rent loyalty you can't afford.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("dy.t", "1"); localStorage.removeItem("dy.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Underground</title>
+<!-- BUILD: ARCD-20261023-1808Z | SHIPPED: 2026-10-23T18:08:42Z -->
+<meta name="build-id" content="ARCD-20261023-1808Z">
+<meta name="shipped-utc" content="2026-10-23T18:08:42Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#a16207;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#facc15;--acc-ink:#1a1405;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#facc15;--acc-ink:#1a1405;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+canvas.prof{width:100%;aspect-ratio:2/1;display:block;border-radius:10px;border:1px solid var(--line);background:var(--chip)}
+canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:var(--chip);touch-action:manipulation}
+.gauge2{height:22px;border-radius:11px;background:var(--chip);position:relative;overflow:hidden;margin:6px 0 2px}
+.gauge2 i{position:absolute;left:0;top:0;bottom:0;background:var(--s1);border-radius:11px}
+.gauge2 b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
+</style>
+</head>
+<body>
+<header><h1>Underground</h1><div class="meta" id="hdr">caves · ore · margins</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>What you leave in reserve decides everything</h2>
+    <p class="sub" style="margin:0">A cave diver's gas, a mine's ore, a geologist's drilling budget: each one is a question of how much to spend now and how much to keep for later. These missions are built on the rules that came out of real accident reports and real mine finances. Scores compare you to an expert on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">A teaching game. The cave mission is not dive training: cave diving requires formal training and certification.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What happened</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Cave diving: rules written from accidents</h2>
+    <details open><summary>A blueprint for survival</summary><p>In 1979 the cave diver Sheck Exley published <i>Basic Cave Diving: A Blueprint for Survival</i> through the National Speleological Society's Cave Diving Section. Each chapter grew out of the analysis of real fatal accidents: no continuous guideline to open water, poor air supply planning, going too deep, panic, too few lights, silt, and more. The rules it set out are still the core of cave diver training, and most cave-diving deaths since have involved breaking one of them.</p></details>
+    <details><summary>The rule of thirds</summary><p>Use one third of your gas going in, one third coming out, and keep one third in reserve for something going wrong, such as a buddy who runs out. It's a minimum, not a target. The reserve exists because exits are rarely as easy as entries: silt stirred up by your own fins can drop visibility to zero, and you follow the line out by touch, slowly, breathing harder.</p></details>
+    <details><summary>Spring or siphon</summary><p>In a spring, water flows out of the cave, so you swim in against it and come out with it: the exit is cheaper than the entry, and thirds has slack. In a siphon, water flows into the cave, so the easy swim in becomes a hard swim out. Cave divers treat siphons more conservatively than thirds, because a third that took ten easy minutes going in can take far more gas coming back. The expert in the game turns when either thirds or its worst-case exit says so.</p></details>
+    <details><summary>Gas and depth</summary><p>At depth you breathe denser gas: at 30 m (4 atmospheres) each breath takes four times as much gas from your tank as at the surface. Working against a current raises your breathing rate further, and so does stress. The game uses a typical resting surface rate of 18 litres a minute and twin 11-litre cylinders filled to 207 bar.</p></details>
+    <details><summary>Line and lights</summary><p>A continuous guideline from open water is the one thing that gets you out in zero visibility. Laying new line slows exploration, which is why skipping it is tempting, and why it shows up in so many accident reports. Cave divers carry three lights, because lights fail and a single backup can fail too.</p></details>
+  </div>
+  <div class="card"><h2>Mining: what counts as ore</h2>
+    <details open><summary>Cutoff grade</summary><p>Rock isn't "ore" or "waste" by nature; it's ore if processing it is worth more than not. The simple answer is the break-even grade: the grade at which a ton just pays for its milling. But when the mill is the bottleneck, every ton of lower-grade rock you process takes mill time away from richer rock, and pushes the rest of the mine's cash further into the future.</p></details>
+    <details><summary>Lane's insight</summary><p>Kenneth Lane worked this out in 1964 (and in his 1988 book <i>The Economic Definition of Ore</i>). The optimal cutoff adds an opportunity cost to break-even: the discount rate times the value of the rest of the mine, divided by mill capacity. Early in a mine's life, when there's a lot left, the cutoff is high; it falls as the mine ages. Published examples show large NPV gains over a constant break-even cutoff, mostly from bringing high-grade cash forward.</p></details>
+    <details><summary>Stockpiles</summary><p>Rock between the break-even grade and today's higher cutoff doesn't have to be thrown away. Many mines stockpile it and process it when the mill has spare capacity, often at the end of the mine's life.</p></details>
+    <details><summary>Grade control and the value of information</summary><p>Before a bench is blasted, geologists drill closely spaced holes to decide which blocks go to the mill and which to the waste dump. Sending waste to the mill (dilution) and dumping ore (ore loss) both cost money. Drilling costs money too, so the right density depends on how erratic the grades are: a smooth bench needs little drilling; a nuggety one needs a lot. Mining geologists study this with simulations of exactly the kind the expert runs here.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Exley, S. <i>Basic Cave Diving: A Blueprint for Survival</i> (NSS Cave Diving Section, 1979).</li>
+    <li>Lane, K. F. <i>The Economic Definition of Ore: Cut-off Grades in Theory and Practice</i> (1988).</li>
+    <li>Rendu, J.-M. <i>An Introduction to Cut-off Grade Estimation</i> (SME).</li>
+    <li>Rossi, M. E. &amp; Deutsch, C. V. <i>Mineral Resource Estimation</i> (2014), on grade control.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models; not dive training. Thirds: twin 11.1 L cylinders at 207 bar (about 4,600 L); breathing 18 L/min at the surface, ×1.25 against the flow, ×1.5 when stressed, × absolute pressure (1 + depth/10); swimming 12 m/min plus or minus the flow, at 60% speed while laying and surveying new line; a silt-out (or no working light) cuts exit speed to 40%; restrictions can cost 3 minutes. A silt-out in new passage without a line is fatal in the game. Events are fixed per segment, so each seed is a repeatable cave. Score: metres of new passage surveyed, reduced if your gas at the turn didn't cover a worst-case exit (every silty segment silting out, stressed the whole way), if you used more than a third going in, or if you laid no line; drowning scores 1. Cutoff: 120 Mt of rock with lognormal grades (mean 1 g/t); mine 14 Mt and mill 3 Mt a year; costs $3/t mined, $18/t milled, $25M a year fixed, $2/g refining, 90% recovery, $1/t to rehandle stockpile, 10% discount rate; price drifts around $60/g. Years with only stockpile left run automatically. Score: NPV + $300M. Grade control: 10 × 10 blocks of 20,000 t; the exploration model is a blurred, noisy guess; drill holes assay the true grade within ±12%; estimates between holes are inverse-distance weighted; holes cost $40,000; break-even 0.33 g/t at $60/g. Score: value captured minus drilling, as a share of the perfect-information value.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// UNDERGROUND — teaching models of cave-diving gas management and mine economics.
+// All caves, mines and prices are fictional. Simplified on purpose; not dive training.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sum = a => a.reduce((x, y) => x + y, 0);
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+function Phi(x) { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989423 * Math.exp(-x * x / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return x > 0 ? 1 - p : p; }
+
+// ---------- Mission 1: Thirds (cave diving) ----------
+const CV = { cyl: 2 * 11.1 * 207, perBar: 22.2, sac: 18, swim: 12, lineSlow: 0.6 };
+function caveNew(seed) {
+  const r = rng(seed * 13 + 1), siphon = r() < 0.5, flow = 2.5 + 2.5 * r();
+  const segs = []; let depth = 6 + 6 * r();
+  for (let i = 0; i < 16; i++) { depth = clamp(depth + (r() - 0.4) * 7, 5, 45); segs.push({ len: Math.round(30 + 40 * r()), depth: Math.round(depth), silty: r() < 0.4, tight: r() < 0.15, known: i < 3 }); }
+  // events, fixed per segment so a seed is a repeatable cave: silt-out on the way out, a light failure, stuck in a restriction
+  segs.forEach(s => { s.siltOut = s.silty && r() < 0.3; s.lightFail = r() < 0.07; s.stuck = s.tight && r() < 0.4; });
+  return { kind: "cave", m: "cave", seed, siphon, flow, segs, lights: 3, line: true, pos: 0, gas: CV.cyl, t: 0, phase: "pre", log: [], turnAt: null, turnGas: null, outcome: null, over: false, r };
+}
+// gas (litres at the surface) to swim a segment: SAC × absolute pressure × minutes
+function segCost(g, s, dir, opts) {
+  const withFlow = (dir === "in") === g.siphon;   // siphon: water flows in, so going in is with the flow
+  let speed = CV.swim + (withFlow ? g.flow : -g.flow); speed = Math.max(3, speed);
+  if (dir === "in" && !s.known && g.line) speed *= CV.lineSlow;    // laying and surveying new line is slow
+  let sac = CV.sac * (withFlow ? 1 : 1.25) * (opts && opts.stress ? 1.5 : 1), min = s.len / speed;
+  if (opts && opts.silt) { min /= 0.4; sac *= 1.1; }   // following the line by touch in zero visibility
+  if (opts && opts.stuck) min += 3;
+  return sac * (1 + s.depth / 10) * min;
+}
+// the worst plausible exit from position p: every silty segment silts out, and you're stressed the whole way
+function worstExit(g, p) { let gas = 0; for (let i = p - 1; i >= 0; i--) gas += segCost(g, g.segs[i], "out", { silt: g.segs[i].silty, stress: true }); return gas; }
+function plainExit(g, p) { let gas = 0; for (let i = p - 1; i >= 0; i--) gas += segCost(g, g.segs[i], "out", {}); return gas; }
+// actions: {setup:{lights, line}} then "go" (swim the next segment) or "turn"
+function caveStep(g, a) {
+  if (g.phase === "pre") { g.lights = clamp(a.lights | 0, 1, 3); g.line = !!a.line; g.phase = "in"; return; }
+  if (a === "go" && g.pos < g.segs.length) {
+    const s = g.segs[g.pos], c = segCost(g, s, "in", { stuck: s.stuck });
+    g.gas -= c; g.t += c / (CV.sac * (1 + s.depth / 10));
+    g.log.push([`Segment ${g.pos + 1}${s.known ? "" : " (new passage)"}: ${s.len} m at ${s.depth} m depth${s.stuck ? ", squeezed through a restriction and got stuck for a few minutes" : ""}. Used ${Math.round(c / CV.perBar)} bar.`]);
+    if (s.lightFail) { g.lights--; g.log.push([`A light failed. ${g.lights} left.`]); }
+    g.pos++;
+    if (g.gas <= 0) { g.outcome = "drowned"; g.over = true; return; }
+    if (g.pos >= g.segs.length) a = "turn"; else return;
+  }
+  if (a === "turn") {
+    g.turnAt = g.pos; g.turnGas = g.gas; g.margin = g.gas / Math.max(1, worstExit(g, g.pos)); g.phase = "out"; g.usedFrac = 1 - g.gas / CV.cyl;
+    let stress = false;
+    for (let i = g.pos - 1; i >= 0; i--) {
+      const s = g.segs[i], dark = g.lights <= 0, lost = (s.siltOut || dark) && !s.known && !g.line;
+      if (lost) { g.log.push([`Silt-out in new passage with no guideline. Without a line to follow, there's no way to find the exit by touch.`]); g.outcome = "lost"; g.over = true; return; }
+      const silt = s.siltOut || dark; if (silt) { stress = true; g.log.push([`Segment ${i + 1}: ${dark ? "no working lights" : "silt-out"}. Following the line by touch.`]); }
+      const c = segCost(g, s, "out", { silt, stress }); g.gas -= c;
+      if (g.gas <= 0) { g.log.push([`Out of gas in segment ${i + 1}.`]); g.outcome = "drowned"; g.over = true; return; }
+    }
+    g.outcome = "out"; g.over = true; g.log.push([`Surfaced with ${Math.round(g.gas / CV.perBar)} bar (${Math.round(100 * g.gas / CV.cyl)}%).`]);
+  }
+}
+function caveNewMeters(g) { let m = 0; for (let i = 0; i < (g.turnAt || 0); i++) if (!g.segs[i].known) m += g.segs[i].len; return m; }
+function cavePoints(g) {
+  if (g.outcome !== "out") return 1;
+  const m = caveNewMeters(g), safe = Math.min(1, g.margin), third = g.usedFrac <= 0.34 ? 1 : 0.7;
+  return Math.max(1, Math.round(100 + 2 * m * safe * safe * third * (g.line ? 1 : 0.7)));
+}
+// expert: three lights, always a line; continue only if the next segment keeps you within thirds AND leaves the worst-case exit covered with margin
+function caveExpert(g) {
+  if (g.phase === "pre") return { lights: 3, line: true };
+  if (g.pos >= g.segs.length) return "turn";
+  const s = g.segs[g.pos], after = g.gas - segCost(g, s, "in", {});
+  return CV.cyl - after <= CV.cyl / 3 && after >= 1.15 * worstExit(g, g.pos + 1) ? "go" : "turn";
+}
+// naive: one light, no line in new passage ("it's faster"), turns at half the gas
+function caveNaive(g) { if (g.phase === "pre") return { lights: 1, line: false }; return g.gas > CV.cyl / 2 && g.pos < g.segs.length ? "go" : "turn"; }
+function runCave(seed, bot) { const g = caveNew(seed), f = bot === "expert" ? caveExpert : caveNaive; while (!g.over) caveStep(g, f(g)); return g; }
+
+// ---------- Mission 2: Cutoff (open-pit economics) ----------
+const PIT = { tons: 120, mineCap: 14, millCap: 3, mu: Math.log(1.0) - 0.5 * 0.9 * 0.9, sigma: 0.9, mine: 3, mill: 18, fixed: 25, rec: 0.9, refine: 2, disc: 0.1, rehandle: 1, maxYears: 40 };
+// tonnage share above cutoff, and the average grade of that share (lognormal grades)
+function above(g) { if (g <= 0) return 1; return 1 - Phi((Math.log(g) - PIT.mu) / PIT.sigma); }
+function avgAbove(g) { const F = above(g); if (F < 1e-9) return g; return Math.exp(PIT.mu + PIT.sigma ** 2 / 2) * Phi((PIT.mu + PIT.sigma ** 2 - Math.log(Math.max(g, 1e-9))) / PIT.sigma) / F; }
+function between(a, b) { const t = above(a) - above(b); if (t <= 1e-9) return [0, 0]; const m = (above(a) * avgAbove(a) - above(b) * avgAbove(b)) / t; return [t, m]; }
+function pitNew(seed) {
+  const r = rng(seed * 17 + 2), prices = [];
+  let p = 55 + 15 * r(); for (let y = 0; y < PIT.maxYears + 5; y++) { prices.push(Math.round(p * 10) / 10); p = clamp(p * Math.exp(0.1 * gauss(r)) + 0.15 * (60 - p), 35, 95); }
+  return { kind: "pit", m: "pit", seed, prices, y: 0, left: PIT.tons, stock: { t: 0, g: 0 }, npv: 0, hist: [], over: false };
+}
+const beCut = P => (PIT.mill + PIT.fixed / PIT.millCap) / ((P - PIT.refine) * PIT.rec);   // mill-limited break-even, fixed costs included
+const marginalCut = P => PIT.mill / ((P - PIT.refine) * PIT.rec);                          // pays only its own milling
+// one year: a = { cut, stockpile }
+function pitYear(g, a, dry) {
+  const P = g.prices[g.y], cut = clamp(+a.cut || 0, 0, 10), mc = marginalCut(P);
+  let Qm = 0, Qc = 0, grade = 0, sp = { t: 0, g: 0 }, fromStock = 0, profit = 0;
+  if (g.left > 0) {
+    const F = above(cut); Qm = Math.min(g.left, PIT.mineCap, F > 0 ? PIT.millCap / F : PIT.mineCap); Qc = Qm * F; grade = avgAbove(cut);
+    if (a.stockpile && cut > mc) { const [t, m] = between(mc, cut); sp = { t: Qm * t, g: m }; }
+  }
+  // spare mill capacity takes stockpiled ore
+  let millGrade = Qc * grade;
+  const spare = PIT.millCap - Qc, stock = { ...g.stock };
+  if (spare > 0.01 && stock.t > 0 && (a.processStock !== false)) { fromStock = Math.min(spare, stock.t); millGrade += fromStock * stock.g; stock.t -= fromStock; }
+  const milled = Qc + fromStock, revenue = (P - PIT.refine) * PIT.rec * millGrade;   // $M: Mt × g/t × $/g
+  profit = revenue - PIT.mill * milled - PIT.mine * Qm - PIT.rehandle * fromStock - (milled > 0.01 || Qm > 0.01 ? PIT.fixed : 0);
+  if (sp.t > 0) { const tot = stock.t + sp.t; stock.g = (stock.t * stock.g + sp.t * sp.g) / tot; stock.t = tot; }
+  const rec = { year: g.y + 1, P, cut, Qm, Qc, grade, fromStock, sp: sp.t, profit, disc: profit / Math.pow(1 + PIT.disc, g.y + 1) };
+  if (dry) return rec;
+  g.left = Math.max(0, g.left - Qm); g.stock = stock; g.npv += rec.disc; g.hist.push(rec); g.y++;
+  // after the pit is done, the stockpile runs while it pays; stop when it doesn't
+  if (g.left <= 1e-6 && (g.stock.t <= 0.01 || (g.prices[g.y] - PIT.refine) * PIT.rec * g.stock.g - PIT.mill - PIT.rehandle - PIT.fixed / PIT.millCap <= 0)) g.over = true;
+  if (g.y >= PIT.maxYears) g.over = true;
+  return rec;
+}
+// Lane: the cutoff that pays for milling, fixed costs AND the cost of delaying everything else (d × NPV of the rest ÷ mill capacity)
+function laneCut(g) {
+  const P = g.prices[g.y]; let V = 0, cut = beCut(P);
+  for (let it = 0; it < 6; it++) {
+    const F = PIT.disc * Math.max(0, V) / PIT.millCap; cut = (PIT.mill + PIT.fixed / PIT.millCap + F) / ((P - PIT.refine) * PIT.rec);
+    // value of the rest at a constant price, re-solving the cutoff each simulated year
+    const sim = { ...g, prices: g.prices.map(() => P), hist: [], stock: { ...g.stock }, npv: 0, y: 0, over: false };
+    let v = 0, k = 0, cc = cut; while (!sim.over && k < 30) { const rr = pitYear(sim, { cut: cc, stockpile: true }); v += rr.profit / Math.pow(1 + PIT.disc, k + 1); k++; cc = Math.max(beCut(P), cc * 0.93); }
+    V = v;
+  }
+  return Math.round(cut * 100) / 100;
+}
+function pitExpert(g) { return { cut: laneCut(g), stockpile: true }; }
+function pitNaive(g) { return { cut: Math.round(marginalCut(g.prices[g.y]) * 100) / 100, stockpile: false }; }
+function pitPoints(g) { return Math.max(1, Math.round(g.npv + 300)); }   // NPV in $M, offset so a poor plan still scores above zero
+function runPit(seed, bot) { const g = pitNew(seed), f = bot === "expert" ? pitExpert : pitNaive; while (!g.over) pitYear(g, f(g)); return g; }
+
+// ---------- Mission 3: Grade control (value of information) ----------
+const GC = { N: 10, benches: 3, blockT: 0.02, price: 60, rec: 0.9, mill: 18, holeCost: 0.04, spacings: [0, 4, 2, 1], assayErr: 0.12 };
+function benchField(r, vari) {
+  const N = GC.N, bumps = Array.from({ length: 5 }, () => [r() * N, r() * N, 1.5 + 2.5 * r(), (r() - 0.35) * 2]);
+  const z = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let v = 0; for (const [bx, by, s, a] of bumps) v += a * Math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)); z.push(v + vari * gauss(r)); }
+  return z.map(v => Math.exp(-1.3 + 1.0 * v));   // g/t
+}
+// one bench: the true grades, the exploration model's blurred guess, and what a drill hole would assay
+function benchMake(r, vari) {
+  const truth = benchField(r, vari), N = GC.N;
+  const model = truth.map((v, i) => { const x = i % N, y = Math.floor(i / N); let s = 0, n = 0; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { const X = x + dx, Y = y + dy; if (X >= 0 && Y >= 0 && X < N && Y < N) { s += Math.log(truth[Y * N + X]); n++; } } return Math.exp(s / n + 0.45 * gauss(r)); });
+  const assay = truth.map(v => v * Math.exp(GC.assayErr * gauss(r)));
+  return { vari, truth, model, assay };
+}
+function gcNew(seed) {
+  const r = rng(seed * 29 + 4), benches = [];
+  for (let b = 0; b < GC.benches; b++) { const B = benchMake(r, [0.15, 0.45, 0.8][b]); B.label = ["a well-behaved bench", "a patchy bench", "a nuggety, erratic bench"][b]; benches.push(B); }
+  return { kind: "gc", m: "gc", seed, benches, t: 0, hist: [], over: false, phase: "drill" };
+}
+function gcEstimate(bench, spacing) {
+  const N = GC.N; if (!spacing) return { est: bench.model.slice(), holes: 0 };
+  const pts = []; for (let y = 0; y < N; y += spacing) for (let x = 0; x < N; x += spacing) pts.push([x, y, bench.assay[y * N + x]]);
+  const est = []; for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let s = 0, w = 0, exact = null; for (const [px, py, v] of pts) { const d2 = (x - px) ** 2 + (y - py) ** 2; if (d2 === 0) { exact = v; break; } const ww = 1 / (d2 * d2); s += ww * Math.log(v); w += ww; } est.push(exact != null ? exact : Math.exp(s / w)); }
+  return { est, holes: pts.length };
+}
+const gcBE = () => GC.mill / (GC.price * GC.rec);
+const blockValue = g => (GC.price * GC.rec * g - GC.mill) * GC.blockT;   // $M if milled; waste blocks cost nothing extra here
+// action: { spacing } then { ore: boolean[100] }
+function gcStep(g, a) {
+  const B = g.benches[g.t];
+  if (g.phase === "drill") { g.spacing = GC.spacings.includes(a.spacing) ? a.spacing : 0; const E = gcEstimate(B, g.spacing); g.est = E.est; g.holes = E.holes; g.phase = "classify"; return; }
+  const ore = a.ore, val = sum(B.truth.map((v, i) => ore[i] ? blockValue(v) : 0)), best = sum(B.truth.map(v => Math.max(0, blockValue(v)))), cost = g.holes * GC.holeCost;
+  const dilution = B.truth.filter((v, i) => ore[i] && blockValue(v) < 0).length, loss = B.truth.filter((v, i) => !ore[i] && blockValue(v) > 0).length;
+  g.hist.push({ bench: g.t + 1, spacing: g.spacing, holes: g.holes, val, best, cost, net: val - cost, dilution, loss, ore: ore.slice(), est: g.est.slice() });
+  g.t++; g.phase = "drill"; if (g.t >= GC.benches) g.over = true;
+}
+function gcPoints(g) { return Math.max(1, Math.round(1000 * sum(g.hist.map(h => h.net)) / Math.max(0.01, sum(g.hist.map(h => h.best))))); }
+// expert: chooses spacing by simulating benches like this one (same variability), then mines what the estimate says pays
+function gcBestSpacing(vari, seed) {
+  const r = rng(seed * 7 + Math.round(vari * 100)); let best = 0, bv = -1e9;
+  for (const sp of GC.spacings) { let tot = 0; const rs = rng(seed * 7 + Math.round(vari * 100)); for (let k = 0; k < 40; k++) { const B = benchMake(rs, vari), E = gcEstimate(B, sp);
+      tot += sum(B.truth.map((v, i) => E.est[i] >= gcBE() ? blockValue(v) : 0)) - E.holes * GC.holeCost; }
+    if (tot > bv) { bv = tot; best = sp; } }
+  return best;
+}
+function gcExpert(g) { if (g.phase === "drill") return { spacing: gcBestSpacing(g.benches[g.t].vari, g.seed) }; return { ore: g.est.map(v => v >= gcBE()) }; }
+function gcNaive(g) { if (g.phase === "drill") return { spacing: 0 }; return { ore: g.est.map(v => v >= gcBE()) }; }
+function runGC(seed, bot) { const g = gcNew(seed), f = bot === "expert" ? gcExpert : gcNaive; while (!g.over) gcStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-1808Z", STAMP = "2026-10-23T18:08:42Z", KEY = "underground.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const money = v => (v < 0 ? "−$" : "$") + Math.abs(Math.round(v)) + "M";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up at the classic mistakes: passing thirds, siphons, skipping the line, break-even cutoffs, drilling blind."], coach: ["Coach", "Shows the expert's choice and its reasoning. Saved as an assisted run."] };
+const MIS = {
+  cave: { icon: "🤿", name: "Thirds", tag: "Push a flooded cave further. Get out again." },
+  pit: { icon: "⛏️", name: "Cutoff", tag: "Which rock is ore? It depends on time." },
+  gc: { icon: "🧭", name: "Grade control", tag: "Pay for drilling, or guess which blocks are ore." }
+};
+const ORDER = ["cave", "pit", "gc"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "cave" ? (G.phase === "pre" ? "planning" : "segment " + (G.pos + 1)) : c.m === "pit" ? "year " + (G.y + 1) : "bench " + Math.min(GC.benches, G.t + 1) + " of " + GC.benches} · ${ADV[c.adv][0].toLowerCase()}` : "caves · ore · margins"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, ORE = null;
+function build(c) {
+  if (c.m === "cave") { const g = caveNew(c.seed); for (const a of c.actions) caveStep(g, a); return g; }
+  if (c.m === "pit") { const g = pitNew(c.seed); for (const a of c.actions) pitYear(g, a); autoTail(g); return g; }
+  const g = gcNew(c.seed); for (const a of c.actions) gcStep(g, a); return g;
+}
+function autoTail(g) { while (!g.over && g.left <= 1e-6) pitYear(g, { cut: 0, stockpile: false }); }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; ORE = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ cave: playCave, pit: playPit, gc: playGC })[store.cur.m]();
+  hdr();
+}
+function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "cave") caveStep(G, a); else if (m === "pit") { pitYear(G, a); autoTail(G); } else gcStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+
+// ===== Thirds =====
+const bar = L => Math.round(L / CV.perBar);
+function drawProfile(cv, g, upto, showAll) {
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
+  const segs = g.segs, total = sum(segs.slice(0, showAll ? segs.length : Math.min(segs.length, upto + 1)).map(s => s.len)), maxD = 50, X = d => 20 + d / Math.max(total, 400) * (W - 40), Y = z => 16 + z / maxD * (H - 32);
+  ctx.fillStyle = cssv("--s1"); ctx.globalAlpha = 0.15; ctx.fillRect(0, 0, W, 14); ctx.globalAlpha = 1; ctx.font = "12px system-ui"; ctx.fillStyle = cssv("--ink2"); ctx.fillText("open water", 8, 11);
+  let d = 0, z = 0; const n = showAll ? segs.length : Math.min(segs.length, upto + 1);
+  for (let i = 0; i < n; i++) { const s = segs[i], x0 = X(d), y0 = Y(z), x1 = X(d + s.len), y1 = Y(s.depth);
+    ctx.strokeStyle = s.silty ? cssv("--okc") : cssv("--s1"); ctx.lineWidth = s.tight ? 3 : 9; ctx.globalAlpha = i < upto ? 1 : 0.45; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+    if (!s.known) { ctx.setLineDash([3, 4]); ctx.strokeStyle = cssv("--ink"); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0, y0 - 8); ctx.lineTo(x1, y1 - 8); ctx.stroke(); ctx.setLineDash([]); }
+    if (i === 2) { ctx.globalAlpha = 1; ctx.fillStyle = cssv("--ink2"); ctx.fillText("end of the old line", x1 - 30, y1 + 22); }
+    d += s.len; z = s.depth; }
+  ctx.globalAlpha = 1;
+  // diver
+  const dd = sum(segs.slice(0, upto).map(s => s.len)), dz = upto ? segs[upto - 1].depth : 0; ctx.fillStyle = cssv("--acc"); ctx.beginPath(); ctx.arc(X(dd), Y(dz), 7, 0, 7); ctx.fill();
+  ctx.fillStyle = cssv("--ink2"); for (const m of [10, 20, 30, 40]) { ctx.fillText(m + " m", W - 34, Y(m) + 4); }
+}
+function playCave() {
+  const g = G;
+  if (g.phase === "pre") {
+    $("playBody").innerHTML = `<div class="card"><span class="act">Dive plan</span><h2>Thirds</h2>
+      <p>A flooded cave with an old guideline running about ${sum(g.segs.slice(0, 3).map(s => s.len))} m in. Your job: survey new passage beyond the end of the old line, and come back. This is a <b>${g.siphon ? "siphon" : "spring"}</b>: water flows <b>${g.siphon ? "into" : "out of"}</b> the cave at about ${g.flow.toFixed(1)} m a minute, so you'll swim in ${g.siphon ? "<i>with</i>" : "<i>against</i>"} it and out ${g.siphon ? "<i>against</i>" : "<i>with</i>"} it.</p>
+      ${tiles([["Gas", "twin 11 L at 207 bar"], ["Flow", `${g.siphon ? "siphon (in)" : "spring (out)"} · ${g.flow.toFixed(1)} m/min`]])}
+      ${choice("lights", "Lights", [[1, "1 light"], [2, "2 lights"], [3, "3 lights"]], 3)}
+      ${choice("line", "In new passage", [[1, "Lay and survey a guideline"], [0, "Skip the line: swim faster"]], 1)}
+      <button class="big" id="go">Descend</button>${advHTML("Three lights and a continuous line. Plan to turn at a third of your gas, and earlier in a siphon: the swim out will be against the flow.", g.siphon ? "This is a siphon. Thirds assumes the way out costs about what the way in did. Will it here?" : null)}</div>${quitHTML()}`;
+    wire(); $("go").onclick = () => act({ lights: +$("lights").value, line: +$("line").value === 1 }); wireQuit(); return;
+  }
+  const s = g.segs[g.pos], used = 1 - g.gas / CV.cyl, ex = caveExpert(g), we = worstExit(g, g.pos), pe = plainExit(g, g.pos);
+  const nextCost = s ? segCost(g, s, "in", {}) : 0, last = g.log.slice(-2);
+  const nudge = used > 0.34 ? `You've used ${pct(used)} of your gas. That's past thirds.` : s && !s.known && g.pos === 3 && !g.line ? "You're entering new passage with no line. If it silts out behind you, how will you find the way out?" : g.siphon && used > 0.25 ? `In this siphon the swim out is against the flow: a plain exit needs about ${bar(pe)} bar, a bad one ${bar(we)} bar. You have ${bar(g.gas)}.` : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">${g.siphon ? "Siphon" : "Spring"} · ${g.lights} light${g.lights === 1 ? "" : "s"} · ${g.line ? "laying line" : "no line"}</span><h2>Thirds</h2>
+      <canvas class="prof" id="pc" width="640" height="320" aria-label="Cave profile"></canvas>
+      <div class="legend"><span><i style="background:var(--s1)"></i>clear passage</span><span><i style="background:var(--okc)"></i>silty floor</span><span>thin = restriction</span><span>dashed = new passage</span></div>
+      <div style="margin-top:10px"><b>Gas: ${bar(g.gas)} bar</b> of 207 <span class="sub">(${pct(used)} used)</span><div class="gauge2"><i style="width:${(100 * g.gas / CV.cyl).toFixed(1)}%"></i><b style="left:${(100 * 2 / 3).toFixed(1)}%" title="thirds turn mark"></b></div><div class="sub">The mark is the thirds turn point (138 bar).</div></div>
+      ${tiles([["Depth", (g.pos ? g.segs[g.pos - 1].depth : 0) + " m"], ["New passage surveyed", caveNewMeters({ ...g, turnAt: g.pos }) + " m"], ["Plain exit from here", bar(pe) + " bar"], ["Bad exit (silt-out, stressed)", bar(we) + " bar"]])}
+      ${last.length ? `<ul class="log">${last.map(l => `<li>${esc(l[0])}</li>`).join("")}</ul>` : ""}</div>
+    <div class="card">${s ? `<p>Next: <b>${s.len} m</b> to about <b>${s.depth} m</b> depth${s.silty ? ", silty floor" : ""}${s.tight ? ", a restriction" : ""}${s.known ? "" : ", <b>unexplored</b>"}. It'll cost roughly <b>${bar(nextCost)} bar</b> going in.</p>` : "<p>This is as far as the passage goes.</p>"}
+      <div class="row">${s ? '<button class="big" id="on">Swim on</button>' : ""}<button class="big" id="turn" style="background:var(--s1)">Turn the dive</button></div>
+      ${advHTML(ex === "go" ? `Swim on: after the next segment you'll still be within thirds, and your gas will cover a worst-case exit with margin.` : `Turn now: ${CV.cyl - (g.gas - nextCost) > CV.cyl / 3 ? "the next segment would take you past thirds" : "a bad exit from beyond here wouldn't be covered"}.`, nudge)}</div>${quitHTML()}`;
+  drawProfile($("pc"), g, g.pos, false);
+  if ($("on")) $("on").onclick = () => act("go");
+  $("turn").onclick = () => act("turn");
+  wireQuit();
+}
+
+// ===== Cutoff =====
+let CUT = null, SP = true;
+function playPit() {
+  const g = G, P = g.prices[g.y], be = beCut(P), mc = marginalCut(P), l = g.hist[g.hist.length - 1], ex = pitExpert(g);
+  if (CUT == null) CUT = l ? l.cut : Math.round(be * 20) / 20;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Mine planning</span><h2>Cutoff</h2>
+      <p>${l ? `Year ${l.year}: cash ${money(l.profit)} at $${l.P}/g. ` : `An open-pit gold mine with ${PIT.tons} Mt of rock. The mill can only take ${PIT.millCap} Mt a year; the shovels can move ${PIT.mineCap} Mt. Each year you set the cutoff grade: rock above it goes to the mill, rock below it to the waste dump (or a low-grade stockpile). The goal is the highest net present value at a ${Math.round(PIT.disc * 100)}% discount rate. `}</p>
+      ${pace(PIT.tons - g.left, PIT.tons, `Year ${g.y + 1} · ${g.left.toFixed(0)} Mt left in the pit`, `NPV so far ${money(g.npv)}`)}</div>
+    <div class="card">${tiles([["Gold price", `$${P}/g`], ["Stockpile", `${g.stock.t.toFixed(1)} Mt at ${g.stock.g.toFixed(2)} g/t`], ["Pays its own milling", mc.toFixed(2) + " g/t"], ["Break-even incl. fixed costs", be.toFixed(2) + " g/t"]])}
+      ${stepper("cut", "Cutoff grade this year (g/t × 100)", Math.round(CUT * 100), 400, "", [["break-even", Math.round(be * 100)], ["0.75", 75], ["1.00", 100], ["1.50", 150]], 0)}
+      ${choice("sp", "Low-grade rock between break-even and the cutoff", [[1, "Stockpile it for later"], [0, "Dump it"]], SP ? 1 : 0)}
+      <div id="pv"></div>
+      <button class="big" id="go">Mine year ${g.y + 1}</button><div style="height:8px"></div><button class="ghost" id="rest" style="width:100%">Keep this cutoff until the pit is done</button>
+      ${advHTML(`Lane's cutoff this year: <b>${ex.cut.toFixed(2)} g/t</b>. It's above break-even because each ton milled now should also pay for pushing the rest of the mine's cash a year into the future: ${Math.round(PIT.disc * 100)}% of what's left, spread over the mill's capacity. It'll fall as the mine is used up. Stockpile the low grade.`, Math.abs(CUT - mc) < 0.08 ? "That cutoff pays for milling each ton, but the mill is the bottleneck: every low-grade ton takes mill time from richer rock and delays the rest of the cash." : !SP ? "Rock between break-even and your cutoff still pays if the mill ever has spare time. Why throw it away?" : null)}</div>
+    <div class="card"><h2>Cash by year</h2><div id="cc"></div></div>${quitHTML()}`;
+  wire({ cut: 5 });
+  const upd = () => { CUT = num("cut") / 100; SP = +$("sp").value === 1; const r = pitYear(G, { cut: CUT, stockpile: SP }, true);
+    $("pv").innerHTML = `<p class="sub">At ${CUT.toFixed(2)} g/t: ${pct(above(CUT))} of the rock is ore, averaging ${avgAbove(CUT).toFixed(2)} g/t. You'd mine ${r.Qm.toFixed(1)} Mt and mill ${(r.Qc + r.fromStock).toFixed(1)} Mt (${r.Qc >= PIT.millCap - 0.01 ? "the mill is full" : r.Qm >= PIT.mineCap - 0.01 ? "the shovels are the limit" : "the pit is nearly done"})${r.sp ? `, stockpiling ${r.sp.toFixed(1)} Mt` : ""}. This year's cash: <b>${money(r.profit)}</b>.</p>`; };
+  ["cut", "sp"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => act({ cut: CUT, stockpile: SP });
+  $("rest").onclick = () => { while (!G.over && G.left > 1e-6) { const a = { cut: CUT, stockpile: SP }; store.cur.actions.push(a); pitYear(G, a); } autoTail(G); save(); if (G.over) finish(); else renderPlay(); };
+  chart($("cc"), g.hist.length ? [{ name: "Cash ($M)", vals: g.hist.map(h => Math.round(h.profit)), color: "var(--s1)" }, { name: "Cutoff ×100", vals: g.hist.map(h => Math.round(h.cut * 100)), color: "var(--s4)" }] : [], { xlabel: "year", h: 170 });
+  wireQuit();
+}
+
+// ===== Grade control =====
+function drawBlocks(cv, vals, opt) {
+  const ctx = cv.getContext("2d"), W = cv.width, N = GC.N, s = W / N; ctx.clearRect(0, 0, W, W); const be = gcBE(), hot = cssv("--acc");
+  for (let i = 0; i < N * N; i++) { const x = (i % N) * s, y = Math.floor(i / N) * s, v = vals[i]; ctx.fillStyle = hot; ctx.globalAlpha = clamp(0.06 + 0.8 * Math.log(1 + v / be) / Math.log(1 + 4), 0.06, 0.9); ctx.fillRect(x + 1, y + 1, s - 2, s - 2); ctx.globalAlpha = 1;
+    if (opt.ore) { ctx.strokeStyle = opt.ore[i] ? cssv("--good") : cssv("--line"); ctx.lineWidth = opt.ore[i] ? 3 : 1; ctx.strokeRect(x + 3, y + 3, s - 6, s - 6); }
+    if (opt.wrong && opt.wrong[i]) { ctx.fillStyle = cssv("--bad"); ctx.font = `bold ${Math.round(s * 0.5)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText("✗", x + s / 2, y + s / 2); }
+    if (opt.holes && opt.holes[i]) { ctx.fillStyle = cssv("--ink"); ctx.beginPath(); ctx.arc(x + s / 2, y + s / 2, 3.5, 0, 7); ctx.fill(); } }
+}
+function playGC() {
+  const g = G, B = g.benches[g.t], l = g.hist[g.hist.length - 1], be = gcBE(), costOf = sp => sp ? Math.ceil(GC.N / sp) ** 2 * GC.holeCost : 0;
+  if (g.phase === "drill") {
+    const ex = gcExpert(g);
+    $("playBody").innerHTML = `<div class="card"><span class="act">Grade control</span><h2>Bench ${g.t + 1} of ${GC.benches}: ${esc(B.label)}</h2>
+        ${l ? `<p>Bench ${l.bench}: captured ${money(l.val)} of a possible ${money(l.best)}, drilling cost ${money(l.cost)}. ${l.dilution} waste block${l.dilution === 1 ? "" : "s"} went to the mill; ${l.loss} ore block${l.loss === 1 ? "" : "s"} went to the dump.</p>` : `<p>Each bench is 100 blocks of 20,000 t. A block pays if it averages more than ${be.toFixed(2)} g/t. The exploration model below is a blurred guess from widely spaced holes. Before blasting, you can drill grade-control holes to see better, at $40,000 a hole.</p>`}
+        ${pace(g.t, GC.benches, `Bench ${g.t + 1} of ${GC.benches}`, `net so far ${money(sum(g.hist.map(h => h.net)))}`)}</div>
+      <div class="card"><canvas class="grid" id="bc" width="560" height="560" aria-label="Exploration model"></canvas><div class="legend"><span><i style="background:var(--acc)"></i>model grade (darker = richer)</span></div>
+        ${choice("sp", "Drill spacing", GC.spacings.map(sp => [sp, sp === 0 ? "None (trust the model)" : sp === 1 ? `Every block (${money(costOf(1) * 10 / 10)})` : `Every ${sp === 2 ? "2nd" : "4th"} block (${costOf(sp) < 1 ? "$" + Math.round(costOf(sp) * 1000) + "k" : money(costOf(sp))})`]), 0)}
+        <button class="big" id="go">Drill</button>
+        ${advHTML(`The expert drills <b>${ex.spacing === 0 ? "nothing" : ex.spacing === 1 ? "every block" : "every " + (ex.spacing === 2 ? "2nd" : "4th") + " block"}</b> here. It decided by simulating many benches with this one's variability and comparing what each spacing gains in fewer mistakes against what it costs.`, g.t === 2 ? "This bench is erratic: grades jump from block to block. How much can a blurred model tell you here?" : g.t === 0 ? "A smooth bench changes gradually. Do you need a hole in every block to see it?" : null)}</div>${quitHTML()}`;
+    drawBlocks($("bc"), B.model, {}); wire();
+    $("go").onclick = () => { ORE = null; act({ spacing: +$("sp").value }); };
+    wireQuit(); return;
+  }
+  if (!ORE) ORE = g.est.map(v => v >= be);
+  const holes = new Array(100).fill(false); if (g.spacing) for (let y = 0; y < GC.N; y += g.spacing) for (let x = 0; x < GC.N; x += g.spacing) holes[y * GC.N + x] = true;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Grade control</span><h2>Bench ${g.t + 1}: mark the ore</h2>
+      <p>${g.holes ? `${g.holes} holes drilled (dots). Between holes, grades are interpolated.` : "No holes: this is the exploration model's guess."} Green outlines go to the mill. Blocks start marked by whether the estimate beats ${be.toFixed(2)} g/t; tap to change any.</p>
+      <canvas class="grid" id="bc" width="560" height="560" aria-label="Estimated grades"></canvas><div class="legend"><span><i style="background:var(--acc)"></i>estimated grade</span><span><i style="border:3px solid var(--good)"></i>to the mill</span><span>● drill hole</span></div>
+      <p class="sub" id="cnt"></p><button class="big" id="go">Blast and haul</button>
+      ${advHTML("The expert sends exactly the blocks whose estimate beats break-even. Near the edge of the ore, estimates are least reliable.", null)}</div>${quitHTML()}`;
+  const cv = $("bc"), draw = () => { drawBlocks(cv, g.est, { ore: ORE, holes }); $("cnt").textContent = `${ORE.filter(Boolean).length} blocks to the mill.`; };
+  draw();
+  cv.onclick = e => { const r = cv.getBoundingClientRect(), x = Math.floor((e.clientX - r.left) / r.width * GC.N), y = Math.floor((e.clientY - r.top) / r.height * GC.N); if (x < 0 || y < 0 || x >= GC.N || y >= GC.N) return; ORE[y * GC.N + x] = !ORE[y * GC.N + x]; draw(); };
+  $("go").onclick = () => { const o = ORE.slice(); ORE = null; act({ ore: o }); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "cave") { you = cavePoints(g); ex = cavePoints(runCave(c.seed, "expert")); nv = cavePoints(runCave(c.seed, "naive")); }
+  else if (c.m === "pit") { you = pitPoints(g); ex = pitPoints(runPit(c.seed, "expert")); nv = pitPoints(runPit(c.seed, "naive")); }
+  else { you = gcPoints(g); ex = gcPoints(runGC(c.seed, "expert")); nv = gcPoints(runGC(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; CUT = null; ORE = null; save(); go("debrief");
+}
+const NAIVE = { cave: "one light, no line, half the gas", pit: "pays-its-own-milling cutoff", gc: "trust the model" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  ({ cave: debCave, pit: debPit, gc: debGC })[L.m](g);
+}
+function debCave(g) {
+  const E = runCave(g.seed, "expert"), died = g.outcome !== "out";
+  $("dGauges").innerHTML = died ? gaugesHTML([{ name: "Outcome", v: 0, good: 1, ok: 1, hi: true, show: g.outcome === "lost" ? "<b class=\"no\">lost in a silt-out without a line</b>" : "<b class=\"no\">ran out of gas</b>", dir: "", why: "Every rule broken here appears in real accident reports." }]) : gaugesHTML([
+    { name: "New passage surveyed", v: caveNewMeters(g), good: caveNewMeters(E) * 0.9, ok: caveNewMeters(E) * 0.5, hi: true, show: `${caveNewMeters(g)} m (expert ${caveNewMeters(E)} m)`, dir: "More is better, if you got out with margin.", why: "That's the point of the dive." },
+    { name: "Gas used going in", v: g.usedFrac, good: 0.34, ok: 0.45, hi: false, show: pct(g.usedFrac), dir: "A third or less.", why: "The rule of thirds." },
+    { name: "Gas at the turn vs a bad exit", v: g.margin, good: 1.15, ok: 1, hi: true, show: `${g.margin.toFixed(2)}× what a silt-out exit needs`, dir: "Ideally 1.15× or more.", why: "Exits go wrong; that's what the reserve is for." },
+    { name: "Lights and line", v: (g.lights >= 1 ? 0 : 0) + (g.line ? 1 : 0) + (store.last.actions[0].lights >= 3 ? 1 : 0), good: 2, ok: 1, hi: true, show: `${store.last.actions[0].lights} light${store.last.actions[0].lights === 1 ? "" : "s"}, ${g.line ? "line laid" : "no line"}`, dir: "Three lights and a line.", why: "Straight out of the accident reports." }]);
+  $("dRevealH").textContent = "The whole cave, and the dive";
+  $("dReveal").innerHTML = `<canvas class="prof" id="pc" width="640" height="320"></canvas><ul class="log">${g.log.map(l => `<li>${esc(l[0])}</li>`).join("")}</ul><p class="sub">The expert turned after segment ${E.turnAt} with ${bar(E.turnGas)} bar and surfaced with ${bar(E.gas)} bar.</p>`;
+  drawProfile($("pc"), g, g.turnAt ?? g.pos, true);
+  $("dLesson").innerHTML = `<p>${died ? "<b>This dive ended the way the accident reports describe.</b> " : ""}The expert does three things before it ever thinks about distance: three lights, a continuous line, and a turn point. It turns at a third of its gas, or earlier if its gas wouldn't cover a bad exit: in a siphon the way out is against the flow, and a silt-out can more than double the time it takes. Exploration is what's left over after the reserve.</p><p><b>Carry this out:</b> set your turn point before you start, from the worst plausible way back, not the average one. Then keep it, especially when the next bit looks easy.</p>`;
+}
+function debPit(g) {
+  const E = runPit(g.seed, "expert"), N = runPit(g.seed, "naive"), pitYears = g.hist.filter(h => h.Qm > 0).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Net present value", v: g.npv, good: E.npv * 0.95, ok: E.npv * 0.8, hi: true, show: `${money(g.npv)} (expert ${money(E.npv)}, pays-its-own-milling ${money(N.npv)})`, dir: "Higher is better.", why: "Cash sooner is worth more than cash later." },
+    { name: "First-year cutoff vs break-even", v: g.hist[0].cut / beCut(g.prices[0]), good: 1.6, ok: 1.2, hi: true, show: `${g.hist[0].cut.toFixed(2)} vs ${beCut(g.prices[0]).toFixed(2)} g/t`, dir: "Well above break-even early on.", why: "The mill is the bottleneck: fill it with the best rock first." },
+    { name: "Cutoff trend", v: g.hist.length > 2 ? g.hist[0].cut - g.hist[Math.max(0, pitYears - 1)].cut : 0, good: 0.2, ok: 0, hi: true, show: `${g.hist[0].cut.toFixed(2)} → ${g.hist[Math.max(0, pitYears - 1)].cut.toFixed(2)} g/t`, dir: "Falling over the mine's life.", why: "As less is left, delaying it costs less." }]);
+  $("dRevealH").textContent = "Your mine and the expert's";
+  $("dReveal").innerHTML = `<div id="c1"></div><div id="c2"></div><p class="sub">Mine life: you ${g.hist.length} years (${pitYears} mining the pit), expert ${E.hist.length}, pays-its-own-milling ${N.hist.length}.</p>`;
+  const n = Math.max(g.hist.length, E.hist.length), pad = (a, f) => Array.from({ length: n }, (_, i) => a[i] ? f(a[i]) : 0);
+  chart($("c1"), [{ name: "Your cash ($M)", vals: pad(g.hist, h => Math.round(h.profit)), color: "var(--s1)" }, { name: "Expert", vals: pad(E.hist, h => Math.round(h.profit)), color: "var(--s4)" }], { xlabel: "year", h: 170 });
+  chart($("c2"), [{ name: "Your cutoff ×100", vals: pad(g.hist.filter(h => h.Qm > 0), h => Math.round(h.cut * 100)), color: "var(--s1)" }, { name: "Expert", vals: pad(E.hist.filter(h => h.Qm > 0), h => Math.round(h.cut * 100)), color: "var(--s4)" }], { xlabel: "year", h: 150 });
+  $("dLesson").innerHTML = `<p>Break-even asks whether a ton pays for itself. Lane asked a better question: whether it pays for itself <i>and</i> for the mill time it takes from richer rock, which pushes the rest of the mine's cash into the future. Early on, with most of the mine still ahead, that delay is expensive, so the expert's cutoff starts well above break-even and falls as the pit empties. The low-grade rock isn't wasted: it goes on a stockpile and through the mill at the end.</p><p><b>Carry this out:</b> when your bottleneck is fixed (a mill, a team, an hour of your day), price every use of it by what else it could be doing, not just by whether it covers its own cost.</p>`;
+}
+function debGC(g) {
+  const E = runGC(g.seed, "expert"), tot = h => sum(h.map(x => x.net));
+  $("dGauges").innerHTML = gaugesHTML(g.hist.map((h, i) => ({ name: `Bench ${i + 1} (${g.benches[i].label})`, v: h.net / Math.max(0.01, h.best), good: E.hist[i].net / Math.max(0.01, E.hist[i].best) * 0.97, ok: E.hist[i].net / Math.max(0.01, E.hist[i].best) * 0.85, hi: true, show: `${money(h.net)} of ${money(h.best)} possible; drilled ${h.spacing ? "every " + (h.spacing === 1 ? "block" : h.spacing === 2 ? "2nd" : "4th") : "nothing"} (expert: ${E.hist[i].spacing ? "every " + (E.hist[i].spacing === 1 ? "block" : E.hist[i].spacing === 2 ? "2nd" : "4th") : "nothing"})`, dir: `${h.dilution} waste milled, ${h.loss} ore dumped.`, why: "" })));
+  $("dRevealH").textContent = "The true grades, and your calls";
+  $("dReveal").innerHTML = g.hist.map((h, i) => `<p><b>Bench ${i + 1}</b> · ✗ marks a wrong call</p><canvas class="grid" id="rv${i}" width="420" height="420"></canvas>`).join("") + `<p class="sub">Net over three benches: you ${money(tot(g.hist))}, expert ${money(tot(E.hist))}.</p>`;
+  g.hist.forEach((h, i) => drawBlocks($("rv" + i), g.benches[i].truth, { ore: h.ore, wrong: g.benches[i].truth.map((v, k) => h.ore[k] !== (blockValue(v) > 0)) }));
+  $("dLesson").innerHTML = `<p>Information has a price and a value, and the value depends on how unpredictable the thing is. On the smooth bench, the model and a few holes were nearly as good as drilling everything. On the erratic bench, a blurred model sent waste to the mill and ore to the dump, and dense drilling paid for itself. The expert decided how much to drill by simulating benches like each one, before spending anything.</p><p><b>Carry this out:</b> before you pay for more data (a survey, a test, a pentest, a market study), ask how often it would change your decision, and what a wrong decision costs. Buy information where the uncertainty is expensive.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; CUT = null; ORE = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("ug.t", "1"); localStorage.removeItem("ug.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

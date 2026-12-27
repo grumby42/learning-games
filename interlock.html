@@ -1,0 +1,1167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101418">
+<title>Interlock</title>
+<!-- BUILD: ARCD-20261022-1146Z | SHIPPED: 2026-10-22T11:46:59Z -->
+<meta name="build-id" content="ARCD-20261022-1146Z">
+<meta name="shipped-utc" content="2026-10-22T11:46:59Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#b45309;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101418;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f59e0b;--acc-ink:#1a1206;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101418;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f59e0b;--acc-ink:#1a1206;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+/* ===== Interlock-specific ===== */
+.ladder{overflow-x:auto;padding:6px 0 10px}
+.rungrow{display:flex;align-items:stretch;min-width:max-content;gap:0}
+.rail{width:4px;background:var(--ink);border-radius:2px;flex:none}
+.wire{width:14px;align-self:center;height:2px;background:var(--ink2);flex:none}
+.seg{border:1.5px dashed var(--line);border-radius:10px;padding:6px;display:flex;flex-direction:column;gap:6px;cursor:pointer;min-width:84px;justify-content:center}
+.seg.sel{border-color:var(--acc);border-style:solid;background:color-mix(in srgb,var(--acc) 7%,transparent)}
+.path{display:flex;align-items:center;gap:4px;padding:4px;border-radius:8px;min-height:38px;border:1px solid transparent}
+.path.sel{border-color:var(--acc)}
+.path.empty{color:var(--mute);font-size:12px;justify-content:center;border:1px dashed var(--line)}
+.ct{display:flex;flex-direction:column;align-items:center;font:600 11px ui-monospace,Menlo,Consolas,monospace;padding:4px 6px;border-radius:8px;background:var(--chip);border:1.5px solid var(--line);cursor:pointer;min-width:58px}
+.ct .sym{font-size:15px;letter-spacing:-1px;line-height:1.1}
+.ct.on{border-color:var(--good)}
+.ct.csel{outline:2px solid var(--acc);outline-offset:1px}
+.coil{display:flex;flex-direction:column;align-items:center;justify-content:center;font:600 11px ui-monospace,Menlo,Consolas,monospace;padding:6px 8px;border-radius:999px;border:2px solid var(--ink2);margin:0 6px;flex:none;align-self:center}
+.coil.on{border-color:var(--good);color:var(--good)}
+.expr{font:13px ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.tests{list-style:none;padding:0;margin:6px 0}
+.tests li{font-size:13px;padding:4px 0;border-bottom:1px solid var(--line)}
+.io{display:flex;flex-wrap:wrap;gap:6px}
+.io .lamp{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;background:var(--chip);font:600 12px ui-monospace,Menlo,monospace}
+.io .lamp i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.io .lamp.on i{background:var(--good);box-shadow:0 0 8px var(--good)}
+.lvlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.lv{border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--chip);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.lv b{display:block;font-size:14px}
+.lv .gt{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}
+.lv .sc{font-size:12px;color:var(--ink2);margin-top:4px}
+.lv.done{border-color:var(--good)}
+.flow{border-top:1px solid var(--line);padding:9px 0;display:flex;flex-direction:column;gap:6px}
+.flow:first-of-type{border-top:0}
+.flow .fl{font-size:14px}
+.flow .fp{font-size:12px;color:var(--ink2);font-family:ui-monospace,Menlo,monospace}
+.purdue{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.purdue div{display:flex;gap:8px;padding:6px 8px;border-radius:6px;background:var(--chip)}
+.purdue b{flex:none;width:118px;color:var(--ink2);font-weight:600}
+.ship{border-top:1px solid var(--line);padding:9px 0}
+.ship:first-of-type{border-top:0}
+.ship .hd{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ship .tag{font-size:11px;padding:2px 6px;border-radius:4px;background:var(--chip);color:var(--ink2)}
+.ship .tag.crit{color:var(--bad);border:1px solid var(--bad);background:transparent}
+.ship .chips .chip{font-size:12px;padding:6px 9px}
+.ship .chip:disabled{opacity:.4;cursor:default}
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+</style>
+</head>
+<body>
+<header><h1>Interlock</h1><div class="meta" id="hdr">logic · plant · freight</div></header>
+<main>
+
+<!-- ============ HOME ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>From one contact to a whole supply chain</h2>
+    <p class="sub" style="margin:0">Act 1: wire the logic that runs machines. Act 2: defend the plant those machines live in. Act 3: move what the plant makes across sea, rail, road and air. Each act feeds the next: an interlock that fails in Act 1 causes an incident in Act 2, and downtime in Act 2 delays the orders in Act 3. Every mission is scored against an expert benchmark: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="actList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">For the plant and freight missions. Same seed, same luck.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>Nothing running</h2><p class="sub">Pick an act from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <span class="act">Act 1 · Logic</span>
+    <h2>From relays to PLCs</h2>
+    <details open><summary>Gates and contacts</summary>
+      <p>Every digital controller is built from three ideas: AND (all must be true), OR (any can be true) and NOT (the opposite). Before computers, factories built them from relays. Contacts wired in a row (in series) make AND; side-by-side paths (in parallel) make OR; a normally-closed contact makes NOT. Ladder logic draws exactly that: two vertical power rails and horizontal "rungs" of contacts that energize a coil.</p></details>
+    <details><summary>Why it still looks like relays</summary>
+      <p>In 1968 General Motors' Hydra-Matic division asked for a programmable replacement for its banks of hard-wired relays. Dick Morley's team at Bedford Associates answered with the Modicon 084, usually called the first PLC. It was programmed in ladder logic so the electricians who maintained relay panels could read it. The international standard IEC 61131-3 still defines ladder diagram alongside function block diagram, structured text and sequential function charts.</p></details>
+    <details><summary>The scan cycle</summary>
+      <p>A PLC doesn't react instantly. It reads all inputs, solves every rung top to bottom, writes all outputs, and repeats, typically every few milliseconds. This game scans every 100 ms. That's why a coil can "hold itself on" (a seal-in): on the next scan, its own contact is already closed.</p></details>
+    <details><summary>Fail-safe wiring</summary>
+      <p>Stop and emergency-stop buttons are wired normally-closed: current flows until someone presses the button. If a wire breaks, the circuit opens exactly as if stop had been pressed, so the machine fails to a safe state. In the program, that input reads 1 when healthy (STOP_OK), so you use a normally-open contact on it. It confuses everyone the first time.</p></details>
+    <details><summary>Real safety functions use safety-rated hardware</summary>
+      <p>The two-hand press and emergency stops here teach the logic. Real ones must meet standards like ISO 13851 (two-hand control: both buttons within about half a second, both released before the next cycle) and are built with safety relays or safety PLCs, not ordinary PLC inputs.</p></details>
+    <details><summary>Two-out-of-three voting</summary>
+      <p>Safety systems often read three sensors and act when any two agree. One failed sensor can neither cause a false trip nor block a real one. Engineers write this as "2oo3".</p></details>
+  </div>
+  <div class="card">
+    <span class="act">Act 2 · Plant</span>
+    <h2>Defending operational technology</h2>
+    <details open><summary>The Purdue model</summary>
+      <p>A reference model from the 1990s that stacks a plant into levels: Level 0 the physical process (motors, valves, sensors); Level 1 basic control (PLCs) and safety systems; Level 2 supervisory control (HMIs, engineering workstations); Level 3 site operations (historians, production management); an industrial DMZ, often called Level 3.5; and Levels 4–5 business and enterprise systems. Traffic shouldn't jump levels. The DMZ is where business and plant meet without connecting directly.</p></details>
+    <details><summary>ISA/IEC 62443 zones and conduits</summary>
+      <p>The 62443 series groups assets with the same security needs into <b>zones</b> and controls every communication path between them as a <b>conduit</b>. Each zone gets a target security level: SL1 protects against casual or accidental misuse, SL2 against intentional attacks with simple means, SL3 against sophisticated attackers with industrial-control skills and moderate resources, SL4 against the same with extensive resources. The requirements fall under seven foundational requirements: identification and authentication, use control, system integrity, data confidentiality, restricted data flow, timely response to events, and resource availability.</p></details>
+    <details><summary>Stuxnet</summary>
+      <p>Discovered in 2010, Stuxnet targeted Siemens controllers at Iran's Natanz enrichment plant. It changed the speed setpoint of the centrifuges' frequency converters, from the normal 1,064 Hz up to 1,410 Hz and down to 2 Hz, in cycles weeks apart. Meanwhile it replayed 21 seconds of recorded normal readings to the operators' screens, so everything looked fine. Lesson: the HMI shows what the controller reports. Only an independent measurement of the physical process can tell you if the controller is lying.</p></details>
+    <details><summary>TRITON</summary>
+      <p>In 2017 a petrochemical plant in Saudi Arabia shut down twice. The second time, investigators found malware built to reprogram its Triconex safety controllers, the last line of defense against explosions and toxic releases. It's widely regarded as the first malware aimed at safety systems with intent to endanger lives. Safety systems should connect to engineering tools only when a physical key is turned for planned work.</p></details>
+    <details><summary>Colonial Pipeline</summary>
+      <p>In 2021 ransomware hit Colonial Pipeline's business network through a legacy VPN account protected only by a password, without multi-factor authentication. The company shut down pipeline operations as a precaution, causing fuel shortages along the US East Coast. Remote access needs MFA, and it should land in a DMZ, never directly on control systems.</p></details>
+  </div>
+  <div class="card">
+    <span class="act">Act 3 · Freight</span>
+    <h2>Moving things across modes</h2>
+    <details open><summary>The four modes</summary>
+      <p>Ocean is the cheapest per box and the slowest. Rail is cheap and dependable but runs on a schedule. Trucks are flexible and fast over short distances but cost more per mile. Air is fastest and most expensive, limited by weight and the containers (unit load devices, or ULDs) that fit an aircraft's hold. Good planning picks the cheapest mode that still arrives on time, and saves expensive modes for what's urgent.</p></details>
+    <details><summary>Ever Given, 2021</summary>
+      <p>In March 2021 the container ship Ever Given ran aground across the Suez Canal in a sandstorm and blocked it for about six days. Hundreds of ships queued at both ends; shipping analysts estimated billions of dollars of trade were held up each day. The knock-on delays lasted for weeks because ships and containers arrived out of position.</p></details>
+    <details><summary>NotPetya at Maersk, 2017</summary>
+      <p>Malware spread from a Ukrainian accounting software update and wiped Maersk's systems worldwide. Its ports and terminals switched to manual work. Maersk rebuilt about 4,000 servers and 45,000 PCs in roughly 10 days, handling around 80% of its volume by hand meanwhile. The total cost was put at up to $300 million.</p></details>
+    <details><summary>Key Bridge, 2024</summary>
+      <p>On March 26, 2024, the container ship Dali lost power and struck Baltimore's Francis Scott Key Bridge, which collapsed. The port's main channel was blocked for more than two months and fully reopened on June 10, 2024. Freight had to divert to other ports and road routes.</p></details>
+    <details><summary>Efficiency vs resilience</summary>
+      <p>The cheapest plan always runs with no slack, and a single disruption turns it into the most expensive one. The skill is knowing which shipments can afford to wait and which can't, and acting the day a disruption is announced, not the day it hurts.</p></details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser. Clearing site data or a private window erases it.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Ladder: rungs of series segments, each with parallel paths of contacts; a 100 ms scan; on-delay timers. Zones: 11 assets in Purdue levels and 14 possible flows, checked against 5 business needs and 7 attack paths; an attacker can use any allowed connection in the direction it's opened. The replay: 20 shifts; on about 70% of seeds an attacker becomes active between shifts 4 and 10, overspeeding machines in bursts while the HMI shows normal readings; hidden wear raises failures and rejects; an independent vibration sensor reads the real physics; network monitoring catches some attack traffic and raises some false alarms; a logic-integrity check confirms modified PLC code during an investigation. Freight: 30 days, 1–3 new shipments a day, ocean 18 days, rail 5 days (departs Mondays and Thursdays), truck 2 days, air 1 day, with daily capacity limits; three disruptions arrive at random times. Expert benchmarks are rules or optimal designs; on some seeds you can beat them.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+// =====================================================================
+// ACT 1 · LADDER LOGIC
+// A rung is a row of segments in series (AND). Each segment holds one or more parallel paths (OR);
+// each path is contacts in series (AND). That covers the standard seal-in: (START OR MOTOR) AND STOP_OK.
+// A normally-open contact (XIC) passes when its bit is 1; a normally-closed contact (XIO) passes when its bit is 0 (NOT).
+// The PLC scans every rung top to bottom, every 100 ms; coils written on one scan are seen by later rungs and the next scan.
+// =====================================================================
+const SCAN = 0.1;
+const pass = (c, st) => ((st[c.tag] ? 1 : 0) ^ (c.nc ? 1 : 0)) === 1;
+function rungTrue(rung, st) {
+  const segs = rung.segs.map(sg => sg.filter(p => p.length)).filter(sg => sg.length);
+  if (!segs.length) return false;
+  return segs.every(sg => sg.some(path => path.every(c => pass(c, st))));
+}
+function scan(prog, st, tim) {
+  for (const r of prog) {
+    const v = rungTrue(r, st);
+    if (r.kind === "TON") {
+      const t = tim[r.coil] || (tim[r.coil] = { acc: 0 });
+      if (v) t.acc = Math.min(r.preset, t.acc + SCAN); else t.acc = 0;
+      st[r.coil + ".DN"] = v && t.acc >= r.preset - 1e-9;
+    } else st[r.coil] = v;
+  }
+}
+function contactsUsed(prog) { return prog.reduce((a, r) => a + r.segs.reduce((b, sg) => b + sg.reduce((c, p) => c + p.length, 0), 0), 0); }
+function exprOf(r) {
+  const segs = r.segs.map(sg => sg.filter(p => p.length)).filter(sg => sg.length);
+  if (!segs.length) return "(empty)";
+  const segStr = sg => { const ps = sg.map(p => p.map(c => (c.nc ? "NOT " : "") + c.tag).join(" AND ")); return ps.length === 1 ? ps[0] : "(" + ps.map(x => x.includes(" AND ") ? "(" + x + ")" : x).join(" OR ") + ")"; };
+  const out = segs.map(segStr); if (out.length === 1 && out[0].startsWith("(") && segs[0].length > 1) return out[0].slice(1, -1);
+  return out.map(x => segs.length > 1 && !x.startsWith("(") && x.includes(" AND ") ? x : x).join(" AND ");
+}
+// Each level: inputs, the coil(s) the player wires, tags allowed on contacts, and tests.
+// Combinational tests: every input combination against a truth function.
+// Sequence tests: steps of {set inputs, hold seconds, expect outputs}.
+const LEVELS = [
+  { id: "L1", name: "Light switch", gate: "Buffer", inputs: ["SWITCH"], rungs: [{ coil: "LAMP" }], tags: ["SWITCH"], min: 1,
+    brief: "The lamp should be on whenever the switch is on.", truth: s => ({ LAMP: s.SWITCH }) },
+  { id: "L2", name: "Door ajar", gate: "NOT", inputs: ["DOOR_CLOSED"], rungs: [{ coil: "WARN_LIGHT" }], tags: ["DOOR_CLOSED"], min: 1,
+    brief: "A sensor reads 1 when the door is closed. Light the warning when the door is NOT closed.", truth: s => ({ WARN_LIGHT: !s.DOOR_CLOSED }) },
+  { id: "L3", name: "Two-hand press", gate: "AND", inputs: ["LEFT_HAND", "RIGHT_HAND"], rungs: [{ coil: "PRESS" }], tags: ["LEFT_HAND", "RIGHT_HAND"], min: 2,
+    brief: "The press may only stroke while the operator holds BOTH buttons, so neither hand can be under it.", truth: s => ({ PRESS: s.LEFT_HAND && s.RIGHT_HAND }) },
+  { id: "L4", name: "Tank alarm", gate: "OR", inputs: ["HIGH_LEVEL", "HIGH_PRESSURE"], rungs: [{ coil: "ALARM" }], tags: ["HIGH_LEVEL", "HIGH_PRESSURE"], min: 2,
+    brief: "Sound the alarm if the tank level is high, or the pressure is high, or both.", truth: s => ({ ALARM: s.HIGH_LEVEL || s.HIGH_PRESSURE }) },
+  { id: "L5", name: "Stairwell light", gate: "XOR", inputs: ["SWITCH_TOP", "SWITCH_BOTTOM"], rungs: [{ coil: "LIGHT" }], tags: ["SWITCH_TOP", "SWITCH_BOTTOM"], min: 4,
+    brief: "Either switch should toggle the light. On when exactly one switch is on.", truth: s => ({ LIGHT: !!s.SWITCH_TOP !== !!s.SWITCH_BOTTOM }) },
+  { id: "L6", name: "Two-out-of-three vote", gate: "Majority", inputs: ["SENSOR_A", "SENSOR_B", "SENSOR_C"], rungs: [{ coil: "TRIP" }], tags: ["SENSOR_A", "SENSOR_B", "SENSOR_C"], min: 6,
+    brief: "Three pressure sensors watch the same vessel. Trip only when at least two agree, so one faulty sensor can't cause or block a trip.", truth: s => ({ TRIP: (s.SENSOR_A + s.SENSOR_B + s.SENSOR_C) >= 2 }) },
+  { id: "L7", name: "Motor start/stop", gate: "Latch", inputs: ["START", "STOP_OK"], rungs: [{ coil: "MOTOR" }], tags: ["START", "STOP_OK", "MOTOR"], min: 3,
+    brief: "START is a spring-return button: 1 only while pressed. The stop button is wired normally-closed, so STOP_OK reads 1 when the stop is NOT pressed (and 0 if pressed, or if the wire breaks). Pressing START runs the motor, which keeps running after START is released, until stop is pressed. Stop must win if both are pressed.",
+    seq: [
+      { name: "Idle stays off", steps: [{ set: { START: 0, STOP_OK: 1 }, hold: 0.5, expect: { MOTOR: 0 } }] },
+      { name: "Start runs the motor", steps: [{ set: { START: 1, STOP_OK: 1 }, hold: 0.3, expect: { MOTOR: 1 } }] },
+      { name: "Keeps running after START is released", steps: [{ set: { START: 1, STOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1 }, hold: 1, expect: { MOTOR: 1 } }] },
+      { name: "Stop stops it", steps: [{ set: { START: 1, STOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 0 }, hold: 0.3, expect: { MOTOR: 0 } }, { set: { START: 0, STOP_OK: 1 }, hold: 0.5, expect: { MOTOR: 0 } }] },
+      { name: "Stop wins over start", steps: [{ set: { START: 1, STOP_OK: 0 }, hold: 0.5, expect: { MOTOR: 0 } }] },
+      { name: "Broken stop wire can't run", steps: [{ set: { START: 0, STOP_OK: 0 }, hold: 0.2 }, { set: { START: 1, STOP_OK: 0 }, hold: 0.5, expect: { MOTOR: 0 } }] }
+    ] },
+  { id: "L8", name: "Guarded conveyor", gate: "Interlock", inputs: ["START", "STOP_OK", "GUARD_CLOSED", "ESTOP_OK"], rungs: [{ coil: "CONVEYOR" }], tags: ["START", "STOP_OK", "GUARD_CLOSED", "ESTOP_OK", "CONVEYOR"], min: 5,
+    brief: "Same start/stop behavior, plus two interlocks. The conveyor may run only while the guard is closed and the emergency stop is not pressed (ESTOP_OK = 1). If either interlock drops, the conveyor stops and must NOT restart by itself when it clears; someone has to press START again.",
+    seq: [
+      { name: "Start with everything healthy", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.5, expect: { CONVEYOR: 1 } }] },
+      { name: "Guard opened stops it", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 0, ESTOP_OK: 1 }, hold: 0.3, expect: { CONVEYOR: 0 } }] },
+      { name: "No restart when the guard closes again", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 0, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.5, expect: { CONVEYOR: 0 } }] },
+      { name: "E-stop stops it", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 0 }, hold: 0.3, expect: { CONVEYOR: 0 } }] },
+      { name: "Can't start with the guard open", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 0, ESTOP_OK: 1 }, hold: 0.5, expect: { CONVEYOR: 0 } }] },
+      { name: "Stop button still works", steps: [{ set: { START: 1, STOP_OK: 1, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3 }, { set: { START: 0, STOP_OK: 0, GUARD_CLOSED: 1, ESTOP_OK: 1 }, hold: 0.3, expect: { CONVEYOR: 0 } }] }
+    ] },
+  { id: "L9", name: "Debounced alarm", gate: "Timer", inputs: ["HIGH_LEVEL"], rungs: [{ coil: "T1", kind: "TON", preset: 3 }, { coil: "HORN" }], tags: ["HIGH_LEVEL", "T1.DN"], min: 2,
+    brief: "Waves make the level switch flicker. Sound the horn only if HIGH_LEVEL stays on for 3 seconds. Rung 1 drives timer T1 (on-delay, 3 s). T1.DN turns on once the timer has run the full 3 seconds without interruption. Rung 2 drives the horn.",
+    seq: [
+      { name: "A 1-second splash doesn't sound the horn", steps: [{ set: { HIGH_LEVEL: 1 }, hold: 1, expect: { HORN: 0 } }, { set: { HIGH_LEVEL: 0 }, hold: 1, expect: { HORN: 0 } }] },
+      { name: "Flickering doesn't add up", steps: [{ set: { HIGH_LEVEL: 1 }, hold: 2 }, { set: { HIGH_LEVEL: 0 }, hold: 0.2 }, { set: { HIGH_LEVEL: 1 }, hold: 2, expect: { HORN: 0 } }] },
+      { name: "A real high level sounds after 3 s", steps: [{ set: { HIGH_LEVEL: 1 }, hold: 3.5, expect: { HORN: 1 } }] },
+      { name: "Horn stops when the level drops", steps: [{ set: { HIGH_LEVEL: 1 }, hold: 3.5 }, { set: { HIGH_LEVEL: 0 }, hold: 0.3, expect: { HORN: 0 } }] }
+    ] }
+];
+// Build a full program (player's branches + fixed coils) and run all tests.
+function buildProg(level, segsPerRung) { return level.rungs.map((r, i) => ({ coil: r.coil, kind: r.kind || "OTE", preset: r.preset, segs: segsPerRung[i] || [] })); }
+function runTests(level, segsPerRung) {
+  const prog = buildProg(level, segsPerRung), results = [];
+  if (level.truth) {
+    const n = level.inputs.length;
+    for (let m = 0; m < (1 << n); m++) {
+      const st = {}; level.inputs.forEach((t, i) => st[t] = (m >> i) & 1);
+      const tim = {}; scan(prog, st, tim); scan(prog, st, tim);
+      const want = level.truth(st), outs = Object.keys(want);
+      const ok = outs.every(o => (!!st[o]) === (!!want[o]));
+      results.push({ name: level.inputs.map(t => t + "=" + st[t]).join(", "), ok, got: outs.map(o => o + "=" + (st[o] ? 1 : 0)).join(", "), want: outs.map(o => o + "=" + (want[o] ? 1 : 0)).join(", ") });
+    }
+  } else {
+    for (const test of level.seq) {
+      const st = {}, tim = {}; let ok = true, detail = "";
+      for (const step of test.steps) {
+        Object.assign(st, step.set);
+        const scans = Math.round(step.hold / SCAN);
+        for (let k = 0; k < scans; k++) scan(prog, st, tim);
+        if (step.expect) for (const [o, v] of Object.entries(step.expect)) if ((!!st[o]) !== (!!v)) { ok = false; detail = `${o} was ${st[o] ? 1 : 0}, should be ${v}`; }
+        if (!ok) break;
+      }
+      results.push({ name: test.name, ok, got: detail });
+    }
+  }
+  return { pass: results.every(r => r.ok), results, contacts: contactsUsed(prog) };
+}
+// Reference solutions, used to verify every level is solvable at its stated minimum.
+const C = (tag, nc) => ({ tag, nc: !!nc });
+const REF = {   // rung -> segments -> paths -> contacts
+  L1: [[[[C("SWITCH")]]]], L2: [[[[C("DOOR_CLOSED", 1)]]]], L3: [[[[C("LEFT_HAND")]], [[C("RIGHT_HAND")]]]], L4: [[[[C("HIGH_LEVEL")], [C("HIGH_PRESSURE")]]]],
+  L5: [[[[C("SWITCH_TOP"), C("SWITCH_BOTTOM", 1)], [C("SWITCH_TOP", 1), C("SWITCH_BOTTOM")]]]],
+  L6: [[[[C("SENSOR_A")], [C("SENSOR_B")]], [[C("SENSOR_A")], [C("SENSOR_C")]], [[C("SENSOR_B")], [C("SENSOR_C")]]]],
+  L7: [[[[C("START")], [C("MOTOR")]], [[C("STOP_OK")]]]],
+  L8: [[[[C("START")], [C("CONVEYOR")]], [[C("STOP_OK")]], [[C("GUARD_CLOSED")]], [[C("ESTOP_OK")]]]],
+  L9: [[[[C("HIGH_LEVEL")]]], [[[C("T1.DN")]]]]
+};
+// Score for one level: 1000 for a minimal solution on the first test run; fewer for extra contacts or extra runs.
+function levelScore(level, pass, contacts, runs) { if (!pass) return 0; return Math.max(300, Math.round(1000 * Math.min(1, level.min / Math.max(contacts, 1)) - 50 * Math.max(0, runs - 1))); }
+
+// =====================================================================
+// ACT 2a · ZONES AND CONDUITS
+// Assets sit in Purdue levels. The player decides which flows the firewalls allow.
+// Required business flows must work; attack paths must not.
+// =====================================================================
+const ZN = {
+  nodes: {
+    INET: { name: "Internet / vendor laptops", lvl: "External" },
+    ENT: { name: "Office PCs and email", lvl: "Level 4–5 · Enterprise" },
+    ERP: { name: "ERP (orders, planning)", lvl: "Level 4–5 · Enterprise" },
+    REP: { name: "Historian replica", lvl: "Level 3.5 · Industrial DMZ" },
+    JUMP: { name: "Remote-access jump host", lvl: "Level 3.5 · Industrial DMZ" },
+    PATCH: { name: "Patch server", lvl: "Level 3.5 · Industrial DMZ" },
+    HIST: { name: "Plant historian", lvl: "Level 3 · Site operations" },
+    HMI: { name: "Operator HMI", lvl: "Level 2 · Supervisory" },
+    EWS: { name: "Engineering workstation", lvl: "Level 2 · Supervisory" },
+    PLC: { name: "PLCs", lvl: "Level 1 · Control" },
+    SIS: { name: "Safety system (SIS)", lvl: "Level 1 · Safety" }
+  },
+  // candidate flows the player can allow; "mfa" flows can be allowed with or without MFA
+  flows: [
+    { id: "f_hist_rep", from: "HIST", to: "REP", label: "Historian pushes data out to the DMZ replica (one-way)" },
+    { id: "f_erp_rep", from: "ERP", to: "REP", label: "ERP reads production numbers from the replica" },
+    { id: "f_erp_hist", from: "ERP", to: "HIST", label: "ERP reads the plant historian directly", shortcut: true },
+    { id: "f_inet_jump", from: "INET", to: "JUMP", label: "Vendors connect to the jump host", mfa: true },
+    { id: "f_jump_ews", from: "JUMP", to: "EWS", label: "Jump host to engineering workstation (remote desktop)" },
+    { id: "f_inet_ews", from: "INET", to: "EWS", label: "Vendors connect straight to the engineering workstation", shortcut: true, mfa: true },
+    { id: "f_ews_plc", from: "EWS", to: "PLC", label: "Engineering workstation programs the PLCs" },
+    { id: "f_hmi_plc", from: "HMI", to: "PLC", label: "HMI reads and writes the PLCs" },
+    { id: "f_plc_hist", from: "HIST", to: "PLC", label: "Historian polls the PLCs for readings" },
+    { id: "f_patch_l2", from: "PATCH", to: "HMI", label: "Patch server updates HMI and workstation", also: ["EWS"] },
+    { id: "f_ent_ops", from: "ENT", to: "HMI", label: "Office file shares open to the control room (convenient for reports)", shortcut: true, also: ["EWS", "HIST"] },
+    { id: "f_ews_sis", from: "EWS", to: "SIS", label: "Engineering workstation permanently connected to the safety system", shortcut: true },
+    { id: "f_ews_sis_key", from: "EWS", to: "SIS", label: "Safety system connects only when a key switch is turned for planned maintenance", keyed: true },
+    { id: "f_inet_hmi", from: "INET", to: "HMI", label: "Managers view the HMI from home over the internet", shortcut: true }
+  ],
+  required: [
+    { id: "r_prod", name: "Production numbers reach the ERP", ok: c => !!c.f_plc_hist && ((!!c.f_hist_rep && !!c.f_erp_rep) || !!c.f_erp_hist) },
+    { id: "r_vendor", name: "Vendor can support the PLCs remotely", ok: c => ((!!c.f_inet_jump && !!c.f_jump_ews) || !!c.f_inet_ews) && !!c.f_ews_plc },
+    { id: "r_ops", name: "Operators can see and run the process", ok: c => !!c.f_hmi_plc },
+    { id: "r_patch", name: "Security patches reach the HMI", ok: c => !!c.f_patch_l2 },
+    { id: "r_sis", name: "Safety logic can be maintained", ok: c => !!c.f_ews_sis || !!c.f_ews_sis_key }
+  ],
+  attacks: [
+    { id: "a_phish", name: "Phished office PC reaches the PLCs", from: "ENT", to: "PLC", real: "Ransomware and intruders routinely land on office PCs first, then look for a path into operations." },
+    { id: "a_phish_sis", name: "Phished office PC reaches the safety system", from: "ENT", to: "SIS", real: "TRITON (2017) reached a plant's safety controllers from inside its network." },
+    { id: "a_vpn", name: "Stolen vendor password reaches the PLCs", from: "INET", to: "PLC", needsNoMfa: true, real: "Colonial Pipeline (2021) was breached through a legacy VPN account protected by only a password." },
+    { id: "a_rdp", name: "Internet attacker exploits remote desktop on an exposed workstation", from: "INET", to: "EWS", direct: true, real: "Remote-desktop services exposed to the internet are a common way in: a flaw in the service can bypass the login, MFA included. That's why remote access goes through a DMZ jump host." },
+    { id: "a_scan", name: "Internet scanner finds an exposed HMI", from: "INET", to: "HMI", direct: true, real: "Search engines that index internet-connected devices regularly turn up exposed HMIs." },
+    { id: "a_erp", name: "Compromised ERP server reaches the control network", from: "ERP", to: "PLC", real: "Flat connections between business systems and plant systems let IT incidents spread into OT." },
+    { id: "a_sis_perm", name: "Compromised engineering workstation reprograms the safety system", from: "EWS", to: "SIS", alwaysOn: true, real: "A permanent link means an attacker can reach the safety system without anyone on site doing anything." }
+  ]
+};
+// cfg: { [flowId]: 0 = deny, 1 = allow, 2 = allow with MFA }
+function znEdges(cfg, opts) {
+  const e = [];
+  for (const f of ZN.flows) {
+    const v = cfg[f.id] || 0; if (!v) continue;
+    if (f.keyed && opts.ignoreKeyed) continue;
+    if (f.mfa && v === 2 && opts.noMfaOnly) continue;
+    for (const to of [f.to].concat(f.also || [])) e.push([f.from, to, f.id]);
+  }
+  return e;
+}
+function reach(edges, from, to, via) {
+  const adj = {}; for (const [a, b] of edges) (adj[a] = adj[a] || []).push(b);
+  const seen = new Set([from]), q = [[from, [from]]];
+  while (q.length) { const [n, path] = q.shift(); if (n === to && (!via || via.every(v => path.includes(v)))) return path; for (const m of adj[n] || []) if (!path.includes(m)) { seen.add(m); q.push([m, path.concat([m])]); } }
+  return null;
+}
+function znEval(cfg) {
+  const all = znEdges(cfg, {});
+  const req = ZN.required.map(r => ({ ...r, ok: r.ok(cfg) }));
+  const atk = ZN.attacks.map(a => {
+    const edges = znEdges(cfg, { ignoreKeyed: true, noMfaOnly: !!a.needsNoMfa });
+    const p = a.direct ? (edges.some(([x, y]) => x === a.from && y === a.to) ? [a.from, a.to] : null) : reach(edges, a.from, a.to);
+    return { ...a, blocked: !p, path: p };
+  });
+  const open = Object.values(cfg).filter(v => v).length;
+  return { req, atk, open };
+}
+// best possible: every requirement met, every attack blocked, fewest open flows
+const ZN_BEST = { f_hist_rep: 1, f_erp_rep: 1, f_inet_jump: 2, f_jump_ews: 1, f_ews_plc: 1, f_hmi_plc: 1, f_plc_hist: 1, f_patch_l2: 1, f_ews_sis_key: 1 };
+function znPoints(cfg, tests) { const r = znEval(cfg); const best = znEval(ZN_BEST); const minOpen = best.open; return Math.max(0, r.req.filter(x => x.ok).length * 120 + r.atk.filter(x => x.blocked).length * 120 - Math.max(0, r.open - minOpen) * 30 - 40 * Math.max(0, tests - 1)); }
+
+// =====================================================================
+// ACT 2b · THE REPLAY  (a Stuxnet-style deception)
+// 20 shifts running a line of high-speed separators. An attacker may (or may not) be in the PLCs.
+// When active, it overspeeds the machines in bursts and replays normal readings to the HMI.
+// =====================================================================
+const RP = { shifts: 20, value: 10, invCost: { vib: 8, ids: 6, integ: 5 }, restoreCost: 12, investigateCost: 4, failCost: 9, units: 40 };
+function rpNew(seed, opts) {
+  const r = rng(seed * 7 + 101), attacked = r() < 0.7, start = 3 + Math.floor(r() * 7), noise = [];
+  for (let i = 0; i < 400; i++) noise.push(r());
+  return { kind: "rp", seed, t: 0, attacked, start, noise, ni: 0, active: false, cleaned: false, wear: 0, broken: 0, tools: { vib: false, ids: false, integ: false }, hist: [], over: false, value: 0, spent: 0, interlockOK: opts ? opts.interlockOK !== false : true, incident: false, falseRestores: 0 };
+}
+// action: [buy vib 0/1, buy ids 0/1, buy integ 0/1, decision 0=run 1=investigate 2=restore from golden image]
+function rpStep(g, act) {
+  const nz = () => g.noise[(g.ni++) % g.noise.length];
+  const buy = { vib: !!act[0], ids: !!act[1], integ: !!act[2] }, dec = act[3] | 0;
+  let spent = 0; for (const k of ["vib", "ids", "integ"]) if (buy[k] && !g.tools[k]) { g.tools[k] = true; spent += RP.invCost[k]; }
+  g.active = g.attacked && !g.cleaned && g.t >= g.start;
+  const burst = g.active && nz() < 0.6;                    // overspeed episodes come and go
+  if (burst) g.wear += 0.06 + 0.04 * nz();
+  // failures: machines fail more as hidden wear accumulates
+  const pFail = Math.min(0.9, 0.03 + g.wear * 1.4);
+  let fails = 0; for (let i = 0; i < 4; i++) if (nz() < pFail * 0.25) fails++;
+  g.broken += fails;
+  // what you can see
+  const hmi = 1064 + Math.round((nz() - 0.5) * 6);         // always looks normal: replay when active, real when not
+  const rejects = Math.max(0, 2 + g.wear * 30 + (nz() - 0.5) * 4);
+  const vib = g.tools.vib ? (burst ? 4.5 + nz() * 2 : 1.2 + nz() * 0.8) : null;   // independent sensor reads the physics
+  const ids = g.tools.ids ? ((g.active && nz() < 0.6) || nz() < 0.1) : null;        // network alerts: catches some attack writes, some false alarms
+  let finding = null, down = 0;
+  if (dec === 1) { down = 0.35; spent += RP.investigateCost; finding = g.active && g.tools.integ ? "modified" : g.active && nz() < 0.35 ? "suspicious" : "clean"; }
+  if (dec === 2) { down = 0.6; spent += RP.restoreCost; if (g.active) g.cleaned = true; else g.falseRestores++; g.wear = Math.max(0, g.wear - 0.15); }
+  if (!g.interlockOK && g.t === 5) { g.incident = true; down += 0.5; }   // a guard interlock that failed commissioning in Act 1
+  const produced = RP.units * (1 - down) * (1 - Math.min(0.8, fails * 0.15)) * (1 - rejects / 100);
+  const val = produced / RP.units * RP.value - fails * RP.failCost * 0.5 - spent;
+  g.value += val; g.spent += spent;
+  g.hist.push({ t: g.t + 1, hmi, rejects, vib, ids, fails, finding, dec, down, val, active: g.active, burst, wear: g.wear });
+  g.t++; if (g.t >= RP.shifts) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function rpPoints(g) { return Math.round(Math.max(0, g.value + 60 - g.wear * 120) * 10); }
+const RP_BOTS = {
+  naive: g => { const l = g.hist[g.hist.length - 1]; return [0, 0, 0, l && l.fails >= 2 ? 1 : 0]; },          // trust the HMI; look only when things break
+  expert: g => { const l = g.hist[g.hist.length - 1]; const buy = g.t === 0;
+    let dec = 0;
+    if (l && l.finding === "modified") dec = 2;
+    else if (l && (l.vib > 4 || (l.ids && l.rejects > 6))) dec = 1;
+    return [buy ? 1 : 0, 0, buy ? 1 : 0, dec]; }
+};
+
+// =====================================================================
+// ACT 3 · THE INTERMODAL HUB
+// 30 days moving inbound parts and outbound orders across ocean, rail, truck and air.
+// =====================================================================
+const MODES = {
+  ocean: { name: "Ocean", days: 18, cost: 1, cap: 99, intl: true },
+  rail: { name: "Rail", days: 5, cost: 2, cap: 6, departs: [1, 4] },     // departs Mon and Thu (day % 7)
+  truck: { name: "Truck", days: 2, cost: 4, cap: 5 },
+  air: { name: "Air", days: 1, cost: 12, cap: 2 }
+};
+const HB = { days: 30 };
+function hbNew(seed, opts) {
+  const r = rng(seed * 19 + 3), orders = [];
+  let id = 1;
+  for (let d = 0; d < HB.days - 4; d++) {
+    const n = 1 + Math.floor(r() * 3);
+    for (let i = 0; i < n; i++) {
+      const intl = r() < 0.35, crit = r() < 0.25;
+      const slack = intl ? 22 + Math.floor(r() * 12) : 3 + Math.floor(r() * 9);
+      orders.push({ id: id++, day: d, intl, crit, size: 1, due: d + slack, value: crit ? 8 : 3, mode: null, ship: null, arrive: null, name: (intl ? "Import " : "Order ") + (100 + id) });
+    }
+  }
+  // disruptions: canal blockage (ocean +10 days), port cyberattack (no ocean departures, 8 days), bridge out (truck +1 day for the rest)
+  const ev = [];
+  const pick = (a, b) => a + Math.floor(r() * (b - a + 1));
+  ev.push({ kind: "canal", day: pick(4, 12), len: 6, text: "A ship is stuck across a canal on the main ocean lane. Ocean shipments already sailing will take 10 days longer." });
+  ev.push({ kind: "cyber", day: pick(8, 18), len: 8, text: "Malware has taken down the container terminal's systems. Staff are working by hand; the terminal is closed to new departures for 8 days." });
+  ev.push({ kind: "bridge", day: pick(14, 24), len: 99, text: "A key bridge on the truck route has collapsed. Trucks detour for the rest of the month: one extra day per trip." });
+  const late = opts && opts.plantDown ? Math.round(opts.plantDown) : 0;   // shifts lost at the plant in Act 2 delay the first outbound orders
+  if (late) orders.filter(o => !o.intl).slice(0, Math.min(6, late)).forEach(o => { o.day += 1; o.lateStart = true; });
+  return { kind: "hb", seed, t: 0, orders, ev, hist: [], over: false, cost: 0, plantLate: late, buffer: 0 };
+}
+function hbActive(g, kind, day) { const e = g.ev.find(e => e.kind === kind); return e && day >= e.day && day < e.day + e.len; }
+function hbTransit(g, mode, day) {
+  let d = MODES[mode].days;
+  if (mode === "ocean" && g.ev.some(e => e.kind === "canal" && day < e.day + e.len && day + d > e.day)) d += 10;
+  if (mode === "truck" && day >= g.ev.find(e => e.kind === "bridge").day) d += 1;
+  return d;
+}
+// what a planner can know today: only disruptions already announced
+function hbKnownTransit(g, mode, day) {
+  let d = MODES[mode].days;
+  const canal = g.ev.find(e => e.kind === "canal"); if (mode === "ocean" && canal && day >= canal.day && day < canal.day + canal.len) d += 10;
+  const br = g.ev.find(e => e.kind === "bridge"); if (mode === "truck" && day >= br.day) d += 1;
+  return d;
+}
+function hbAvail(g, mode, day) {
+  if (mode === "rail" && !MODES.rail.departs.includes(day % 7)) return false;
+  if (mode === "ocean" && hbActive(g, "cyber", day)) return false;
+  return true;
+}
+function hbWaiting(g) { return g.orders.filter(o => o.day <= g.t && !o.mode); }
+// action: { [orderId]: mode } for today; anything unassigned waits
+function hbStep(g, plan) {
+  const day = g.t, used = { ocean: 0, rail: 0, truck: 0, air: 0 }; let cost = 0;
+  for (const o of hbWaiting(g)) {
+    const m = plan[o.id]; if (!m || !MODES[m]) continue;
+    if (MODES[m].intl !== undefined && MODES[m].intl && !o.intl) continue;          // ocean only for international lanes
+    if (o.intl && m !== "ocean" && m !== "air") continue;                           // imports come by sea or air
+    if (!hbAvail(g, m, day) || used[m] >= MODES[m].cap) continue;
+    used[m]++; o.mode = m; o.ship = day; o.arrive = day + hbTransit(g, m, day); cost += MODES[m].cost * (o.intl && m === "air" ? 2 : 1);
+  }
+  const waiting = hbWaiting(g).length;
+  cost += waiting * 0.3;                                                             // storage and handling while things sit
+  g.cost += cost;
+  const events = g.ev.filter(e => e.day === day).map(e => e.text);
+  g.hist.push({ t: day + 1, cost, used, waiting, events });
+  g.t++; if (g.t >= HB.days) g.over = true;
+  return g.hist[g.hist.length - 1];
+}
+function hbStats(g) {
+  const due = g.orders.filter(o => o.due <= HB.days + 25);
+  const done = g.orders.filter(o => o.arrive != null);
+  const onTime = done.filter(o => o.arrive <= o.due), late = done.filter(o => o.arrive > o.due), never = g.orders.filter(o => o.arrive == null);
+  const critMiss = g.orders.filter(o => o.crit && (o.arrive == null || o.arrive > o.due)).length;
+  return { total: g.orders.length, onTime: onTime.length, late: late.length, never: never.length, critMiss, cost: g.cost };
+}
+function hbPoints(g) { const s = hbStats(g); const valOn = g.orders.filter(o => o.arrive != null && o.arrive <= o.due).reduce((a, o) => a + o.value, 0); return Math.max(0, Math.round((valOn - 4 * s.critMiss - 1.5 * s.late - 2 * s.never) * 10 - g.cost * 2)); }
+// expert: cheapest mode that still makes the due date with a day of margin, given today's known conditions; critical items get air if nothing else makes it
+const HB_BOTS = {
+  naive: g => { const plan = {}; for (const o of hbWaiting(g)) plan[o.id] = o.intl ? "ocean" : "rail"; return plan; },
+  expert: g => {
+    const plan = {}, day = g.t, used = { ocean: 0, rail: 0, truck: 0, air: 0 };
+    const list = hbWaiting(g).sort((a, b) => (b.crit - a.crit) || (a.due - b.due));
+    for (const o of list) {
+      const modes = o.intl ? ["ocean", "air"] : ["rail", "truck", "air"];
+      let choice = null;
+      for (const m of modes) {
+        if (!hbAvail(g, m, day) || used[m] >= MODES[m].cap) continue;
+        const eta = day + hbKnownTransit(g, m, day);
+        if (eta <= o.due - 1) { choice = m; break; }
+      }
+      // wait for a cheaper option if there's time (e.g., next rail departure), unless critical and tight
+      if (!choice && !o.intl) { const nextRail = [1, 2, 3, 4, 5, 6, 7].find(k => MODES.rail.departs.includes((day + k) % 7)); if (day + nextRail + MODES.rail.days <= o.due - 1) choice = null; else choice = used.truck < MODES.truck.cap && day + hbKnownTransit(g, "truck", day) <= o.due ? "truck" : (used.air < MODES.air.cap ? "air" : "truck"); }
+      if (!choice && o.intl) choice = o.crit && used.air < MODES.air.cap ? "air" : (hbAvail(g, "ocean", day) ? "ocean" : null);
+      if (choice) { plan[o.id] = choice; used[choice]++; }
+    }
+    return plan;
+  }
+};
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+function runRp(seed, bot, opts) { const g = rpNew(seed, opts); while (!g.over) rpStep(g, RP_BOTS[bot](g)); return g; }
+function runHb(seed, bot, opts) { const g = hbNew(seed, opts); while (!g.over) hbStep(g, HB_BOTS[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261022-1146Z", STAMP = "2026-10-22T11:46:59Z", KEY = "interlock.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", levels: {}, cur: null, last: null, pb: {}, runs: [], theme: "auto", plantDown: 0 };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = {
+  off: ["Off", "No hints. Just you and the system."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "Shows what the expert would do, and why. Saved as an assisted run."]
+};
+const MIS = {
+  logic: { act: 1, icon: "⚡", name: "Ladder logic", tag: "Nine circuits, from a light switch to a timed alarm." },
+  zones: { act: 2, icon: "🧱", name: "Zones and conduits", tag: "Design the plant network's firewall rules." },
+  replay: { act: 2, icon: "🌀", name: "The replay", tag: "Run the line while something may be lying to you." },
+  hub: { act: 3, icon: "🚢", name: "The intermodal hub", tag: "Thirty days of freight across four modes." }
+};
+
+// ===== tabs =====
+function go(tab) {
+  stopSim();
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  const c = store.cur;
+  if (!c) { $("hdr").textContent = "logic · plant · freight"; return; }
+  const m = MIS[c.m]; let where = "";
+  if (c.m === "logic") where = c.level ? LEVELS.find(l => l.id === c.level).name : "levels";
+  if (c.m === "replay" && G) where = "shift " + (G.t + 1);
+  if (c.m === "hub" && G) where = "day " + (G.t + 1);
+  if (c.m === "zones") where = "tests " + (c.tests || 0);
+  $("hdr").innerHTML = esc(m.name) + "<br>" + esc(where) + " · " + ADV[c.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  const solved = LEVELS.filter(l => store.levels[l.id] && store.levels[l.id].pass).length;
+  const rows = ["logic", "zones", "replay", "hub"].map(k => {
+    const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    const extra = k === "logic" ? ` · ${solved}/9 solved` : k === "replay" && !(store.levels.L8 && store.levels.L8.pass) ? " · your Act 1 interlock isn't solved yet" : k === "hub" && store.plantDown ? ` · ${fmt(store.plantDown)} plant shifts lost carry over` : "";
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><span class="act">Act ${m.act}</span><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}${esc(extra)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  $("actList").innerHTML = rows;
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running state =====
+let G = null;
+function interlockOK() { const s = store.levels.L8; return !!(s && s.pass); }
+function buildGame(c) {
+  if (c.m === "replay") { const g = rpNew(c.seed, { interlockOK: c.interlockOK }); for (const a of c.actions) rpStep(g, a); return g; }
+  if (c.m === "hub") { const g = hbNew(c.seed, { plantDown: c.plantDown }); for (const a of c.actions) hbStep(g, a); return g; }
+  return null;
+}
+function start(k) {
+  const c = { m: k, seed: store.seed, adv: store.advisor, actions: [] };
+  if (k === "logic") { c.level = null; }
+  if (k === "zones") { c.cfg = {}; c.tests = 0; c.result = null; }
+  if (k === "replay") c.interlockOK = interlockOK();
+  if (k === "hub") c.plantDown = store.plantDown || 0;
+  store.cur = c; save(); G = buildGame(c); go("play");
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G && (store.cur.m === "replay" || store.cur.m === "hub")) G = buildGame(store.cur);
+  ({ logic: playLogic, zones: playZones, replay: playReplay, hub: playHub })[store.cur.m]();
+  hdr();
+}
+function quitBox() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advBox(coach, nudge) {
+  const mode = store.cur.adv; if (mode === "off") return "";
+  let h = ""; if (mode === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv");
+  if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h;
+}
+
+// =====================================================================
+// ACT 1 UI
+// =====================================================================
+let ED = null;            // editor state: { level, segs: [rung][seg][path][contact], sel: {r,s,p}, csel: {r,s,p,i}, nc, runs, result }
+let SIM = null;
+function stopSim() { if (SIM) { clearInterval(SIM.timer); SIM = null; } }
+function playLogic() {
+  const c = store.cur;
+  if (!c.level) {
+    const solved = LEVELS.filter(l => store.levels[l.id] && store.levels[l.id].pass).length;
+    $("playBody").innerHTML = `<div class="card"><span class="act">Act 1</span><h2>Ladder logic</h2><p class="sub">Each circuit is a puzzle. Wire contacts so the coil does what the spec says, then run the tests. Fewest contacts and fewest test runs score highest. Solved: ${solved} of 9.</p>${pace(solved, 9, solved + " of 9 circuits", "")}
+      <div class="lvlist">${LEVELS.map((l, i) => { const s = store.levels[l.id]; return `<button type="button" class="lv${s && s.pass ? " done" : ""}" data-lv="${l.id}"><span class="gt">${i + 1} · ${esc(l.gate)}</span><b>${esc(l.name)}</b><div class="sc">${s && s.pass ? `✓ ${s.score} · ${s.contacts} contacts` : s ? "tried" : "not tried"}</div></button>`; }).join("")}</div></div>
+      <div class="card"><button class="big" id="finishAct1">Finish Act 1 and score it</button><p class="sub" style="margin-bottom:0">Scores the best result on each circuit. Unsolved circuits count as 0. You can come back and improve them any time.</p></div>${quitBox()}`;
+    document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => openLevel(b.dataset.lv));
+    $("finishAct1").onclick = finishLogic; wireQuit(); return;
+  }
+  renderEditor();
+}
+function openLevel(id) {
+  const L = LEVELS.find(l => l.id === id), prev = store.levels[id];
+  ED = { level: L, segs: prev && prev.segs ? JSON.parse(JSON.stringify(prev.segs)) : L.rungs.map(() => [[[]]]), sel: { r: 0, s: 0, p: 0 }, csel: null, nc: false, runs: 0, result: null };
+  store.cur.level = id; save(); stopSim(); renderEditor();
+}
+function contactHTML(c, r, s, p, i, live) {
+  const on = live ? ((live[c.tag] ? 1 : 0) ^ (c.nc ? 1 : 0)) === 1 : false;
+  const cs = ED.csel && ED.csel.r === r && ED.csel.s === s && ED.csel.p === p && ED.csel.i === i;
+  return `<span class="ct${on ? " on" : ""}${cs ? " csel" : ""}" data-ct="${r},${s},${p},${i}" role="button" tabindex="0" aria-label="${c.nc ? "Normally closed" : "Normally open"} contact ${esc(c.tag)}"><span class="sym">${c.nc ? "─|/|─" : "─| |─"}</span>${esc(c.tag)}</span>`;
+}
+function rungHTML(r, live) {
+  const L = ED.level, R = L.rungs[r], segs = ED.segs[r];
+  const coilOn = live ? (R.kind === "TON" ? live[R.coil + ".DN"] : live[R.coil]) : false;
+  return `<div class="ladder"><div class="rungrow"><div class="rail"></div>${segs.map((sg, s) => `<div class="wire"></div><div class="seg${ED.sel.r === r && ED.sel.s === s ? " sel" : ""}" data-seg="${r},${s}">${sg.map((path, p) => `<div class="path${ED.sel.r === r && ED.sel.s === s && ED.sel.p === p ? " sel" : ""}${path.length ? "" : " empty"}" data-path="${r},${s},${p}">${path.length ? path.map((c, i) => contactHTML(c, r, s, p, i, live)).join("") : "empty path"}</div>`).join("")}</div>`).join("")}<div class="wire"></div><div class="coil${coilOn ? " on" : ""}">${R.kind === "TON" ? `TON ${esc(R.coil)}<span class="mute">${R.preset}s</span>` : `( ${esc(R.coil)} )`}</div><div class="rail"></div></div></div>
+    <div class="expr">${esc(R.kind === "TON" ? R.coil + " timing" : R.coil)} = ${esc(exprOf({ segs }))}</div>`;
+}
+function renderEditor() {
+  const L = ED.level, live = SIM ? SIM.st : null, i = LEVELS.indexOf(L);
+  const best = store.levels[L.id];
+  const lastIn = LEVELS.indexOf(L) === LEVELS.length - 1;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Act 1 · circuit ${i + 1} of 9 · ${esc(L.gate)}</span><h2>${esc(L.name)}</h2><p>${esc(L.brief)}</p>
+      <p class="sub" style="margin-bottom:0">Inputs: ${L.inputs.map(esc).join(", ")}. Best possible: ${L.min} contact${L.min > 1 ? "s" : ""}.${best && best.pass ? ` Your best: ${best.score} (${best.contacts} contacts).` : ""}</p></div>
+    <div class="card">${L.rungs.map((_, r) => `${L.rungs.length > 1 ? `<div class="sub" style="font-weight:600">Rung ${r + 1}</div>` : ""}${rungHTML(r, live)}`).join("")}
+      <p class="sub">Tap a segment or path to select where new contacts go. Tap a contact to select it.</p>
+      <div class="ctl"><span class="lbl">Add a contact to the selected path</span><div class="chips" style="margin:6px 0">${choiceChips()}</div>
+        <div class="chips">${L.tags.map(t => `<button type="button" class="chip" data-add="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
+      <div class="ctl"><div class="chips">
+        <button type="button" class="chip" id="addPar">+ Parallel path (OR)</button>
+        <button type="button" class="chip" id="addSer">+ Segment in series (AND)</button>
+        ${ED.csel ? `<button type="button" class="chip" id="flipC">Flip NO/NC</button><button type="button" class="chip" id="delC">Remove contact</button>` : ""}
+        <button type="button" class="chip" id="clrR">Clear rung</button></div></div>
+    </div>
+    <div class="card"><h2>Try it live</h2><p class="sub" style="margin-top:0">Runs your logic every 100 ms. Toggle inputs and watch the coil. Hold-to-press buttons behave like real spring-return pushbuttons.</p>
+      <div class="io" id="simIn"></div><div style="height:8px"></div><div class="io" id="simOut"></div><div style="height:8px"></div>
+      <button class="ghost" id="simBtn">${SIM ? "Stop live run" : "Start live run"}</button></div>
+    <div class="card"><button class="big" id="runT">Run the tests</button>
+      ${ED.result ? `<p style="margin-bottom:4px"><b class="${ED.result.pass ? "ok" : "no"}">${ED.result.pass ? "All tests passed." : "Some tests failed."}</b> ${ED.result.pass ? `Score ${levelScore(L, true, ED.result.contacts, ED.runs)} · ${ED.result.contacts} contacts · ${ED.runs} test run${ED.runs > 1 ? "s" : ""}.` : ""}</p>
+        <ul class="tests">${ED.result.results.map(t => `<li>${t.ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span>'} ${esc(t.name)}${!t.ok && t.got ? ` <span class="sub">(${esc(t.got)}${t.want ? `; wanted ${esc(t.want)}` : ""})</span>` : ""}</li>`).join("")}</ul>` : ""}
+      ${advBox(logicCoach(L), logicNudge(L))}
+      <div class="row" style="margin-top:8px"><button class="ghost" id="backL">All circuits</button>${ED.result && ED.result.pass && !lastIn ? `<button class="ghost" id="nextL">Next circuit</button>` : ""}</div></div>
+    ${quitBox()}`;
+  wireEditor(); wireQuit(); renderSimIO();
+}
+function choiceChips() { return `<button type="button" class="chip" data-nc="0" aria-pressed="${!ED.nc}">Normally open ─| |─</button><button type="button" class="chip" data-nc="1" aria-pressed="${ED.nc}">Normally closed ─|/|─ (NOT)</button>`; }
+function wireEditor() {
+  document.querySelectorAll("[data-seg]").forEach(el => el.onclick = e => { if (e.target.closest("[data-path]") || e.target.closest("[data-ct]")) return; const [r, s] = el.dataset.seg.split(",").map(Number); ED.sel = { r, s, p: 0 }; ED.csel = null; renderEditor(); });
+  document.querySelectorAll("[data-path]").forEach(el => el.onclick = e => { if (e.target.closest("[data-ct]")) return; const [r, s, p] = el.dataset.path.split(",").map(Number); ED.sel = { r, s, p }; ED.csel = null; renderEditor(); });
+  document.querySelectorAll("[data-ct]").forEach(el => { const fn = () => { const [r, s, p, i] = el.dataset.ct.split(",").map(Number); ED.sel = { r, s, p }; ED.csel = { r, s, p, i }; renderEditor(); }; el.onclick = fn; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fn(); } }; });
+  document.querySelectorAll("[data-nc]").forEach(b => b.onclick = () => { ED.nc = b.dataset.nc === "1"; renderEditor(); });
+  document.querySelectorAll("[data-add]").forEach(b => b.onclick = () => { const { r, s, p } = ED.sel; ED.segs[r][s][p].push({ tag: b.dataset.add, nc: ED.nc }); ED.result = null; renderEditor(); });
+  $("addPar").onclick = () => { const { r, s } = ED.sel; ED.segs[r][s].push([]); ED.sel = { r, s, p: ED.segs[r][s].length - 1 }; ED.csel = null; renderEditor(); };
+  $("addSer").onclick = () => { const { r } = ED.sel; ED.segs[r].push([[]]); ED.sel = { r, s: ED.segs[r].length - 1, p: 0 }; ED.csel = null; renderEditor(); };
+  if ($("flipC")) $("flipC").onclick = () => { const { r, s, p, i } = ED.csel; const c = ED.segs[r][s][p][i]; c.nc = !c.nc; ED.result = null; renderEditor(); };
+  if ($("delC")) $("delC").onclick = () => { const { r, s, p, i } = ED.csel; ED.segs[r][s][p].splice(i, 1); tidy(r); ED.csel = null; ED.result = null; renderEditor(); };
+  $("clrR").onclick = () => { const { r } = ED.sel; ED.segs[r] = [[[]]]; ED.sel = { r, s: 0, p: 0 }; ED.csel = null; ED.result = null; renderEditor(); };
+  $("runT").onclick = runLevelTests;
+  $("backL").onclick = () => { stopSim(); store.cur.level = null; save(); playLogic(); window.scrollTo(0, 0); };
+  if ($("nextL")) $("nextL").onclick = () => { stopSim(); openLevel(LEVELS[LEVELS.indexOf(ED.level) + 1].id); window.scrollTo(0, 0); };
+  $("simBtn").onclick = () => { if (SIM) stopSim(); else startSim(); renderEditor(); };
+}
+function tidy(r) { // drop empty paths and segments, keeping at least one
+  ED.segs[r] = ED.segs[r].map(sg => sg.filter(p => p.length)).filter(sg => sg.length);
+  if (!ED.segs[r].length) ED.segs[r] = [[[]]];
+  ED.sel = { r, s: Math.min(ED.sel.s, ED.segs[r].length - 1), p: 0 };
+}
+function runLevelTests() {
+  const L = ED.level; ED.runs++;
+  const res = runTests(L, ED.segs); ED.result = res;
+  const prev = store.levels[L.id] || {};
+  const score = levelScore(L, res.pass, res.contacts, ED.runs);
+  if (res.pass && (!prev.pass || score > (prev.score || 0))) store.levels[L.id] = { pass: true, score, contacts: res.contacts, runs: ED.runs, segs: JSON.parse(JSON.stringify(ED.segs)), assisted: store.cur.adv === "coach" };
+  else if (!prev.pass) store.levels[L.id] = { pass: false, tries: (prev.tries || 0) + 1, segs: JSON.parse(JSON.stringify(ED.segs)) };
+  save(); renderEditor();
+}
+const MOMENTARY = ["START", "LEFT_HAND", "RIGHT_HAND"];
+function startSim() {
+  const L = ED.level, st = {};
+  L.inputs.forEach(t => st[t] = /_OK$|CLOSED$/.test(t) ? 1 : 0);
+  SIM = { st, tim: {}, timer: setInterval(() => { scan(buildProg(L, ED.segs), SIM.st, SIM.tim); renderSimOut(); }, 100) };
+}
+function renderSimIO() {
+  if (!SIM) { $("simIn").innerHTML = '<span class="sub">Start the live run to try your circuit.</span>'; $("simOut").innerHTML = ""; return; }
+  const L = ED.level;
+  $("simIn").innerHTML = L.inputs.map(t => MOMENTARY.includes(t) ? `<button type="button" class="chip" data-hold="${t}">Hold ${esc(t)}</button>` : `<button type="button" class="chip" data-tog="${t}" aria-pressed="${!!SIM.st[t]}">${esc(t)} = ${SIM.st[t] ? 1 : 0}</button>`).join("");
+  document.querySelectorAll("[data-tog]").forEach(b => b.onclick = () => { SIM.st[b.dataset.tog] = SIM.st[b.dataset.tog] ? 0 : 1; renderSimIO(); });
+  document.querySelectorAll("[data-hold]").forEach(b => { const t = b.dataset.hold; const dn = e => { e.preventDefault(); SIM.st[t] = 1; b.setAttribute("aria-pressed", "true"); }; const up = () => { SIM.st[t] = 0; b.setAttribute("aria-pressed", "false"); };
+    b.addEventListener("pointerdown", dn); b.addEventListener("pointerup", up); b.addEventListener("pointerleave", up); b.addEventListener("pointercancel", up); b.addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") dn(e); }); b.addEventListener("keyup", up); });
+  renderSimOut();
+}
+function renderSimOut() {
+  if (!SIM || !$("simOut")) return;
+  const L = ED.level, outs = L.rungs.map(r => r.kind === "TON" ? r.coil + ".DN" : r.coil);
+  $("simOut").innerHTML = outs.map(o => `<span class="lamp${SIM.st[o] ? " on" : ""}"><i></i>${esc(o)}${o.endsWith(".DN") && SIM.tim[o.slice(0, -3)] ? ` ${SIM.tim[o.slice(0, -3)].acc.toFixed(1)}s` : ""}</span>`).join("");
+  document.querySelectorAll(".coil").forEach((el, i) => { const R = L.rungs[i]; if (R) el.classList.toggle("on", !!(R.kind === "TON" ? SIM.st[R.coil + ".DN"] : SIM.st[R.coil])); });
+  document.querySelectorAll("[data-ct]").forEach(el => { const [r, s, p, i] = el.dataset.ct.split(",").map(Number); const c = ED.segs[r][s][p][i]; el.classList.toggle("on", ((SIM.st[c.tag] ? 1 : 0) ^ (c.nc ? 1 : 0)) === 1); });
+}
+function logicCoach(L) {
+  const hints = {
+    L1: "One normally-open contact on SWITCH.", L2: "One normally-closed contact: it passes when DOOR_CLOSED is 0.", L3: "Two contacts in series (two segments). Series means AND.",
+    L4: "Two parallel paths in one segment. Parallel means OR.", L5: "Two paths: TOP and NOT BOTTOM; NOT TOP and BOTTOM. That's exclusive OR.",
+    L6: "Three segments in series, each with two parallel contacts: (A or B) and (A or C) and (B or C). Any two sensors agreeing satisfies all three.",
+    L7: "Segment 1: START in parallel with a MOTOR contact (the seal-in). Segment 2, in series: STOP_OK. Because STOP_OK is in series with everything, stop always wins.",
+    L8: "The motor circuit from circuit 7, plus GUARD_CLOSED and ESTOP_OK in series. The seal-in drops when any interlock opens and doesn't come back by itself.",
+    L9: "Rung 1: HIGH_LEVEL drives the timer. Rung 2: a T1.DN contact drives the horn. The timer resets whenever its rung goes false, so flickers never add up." };
+  return hints[L.id];
+}
+function logicNudge(L) {
+  if (!ED.result || ED.result.pass) return null;
+  const f = ED.result.results.filter(t => !t.ok).map(t => t.name).join(" | ");
+  if (/release|healthy/i.test(f)) return "The coil drops as soon as START is released. Something needs to hold it on: what contact is true once the coil itself is on?";
+  if (/restart/i.test(f)) return "It restarts on its own when the guard closes. The interlock must break the seal-in, not sit beside it.";
+  if (/stop wins|stop wire/i.test(f)) return "Stop has to be in series with everything, so no path can go around it.";
+  if (/=1, .*=1/.test(f) && L.id === "L5") return "With both switches on, the light should be off. Each path needs one switch on AND the other off.";
+  if (ED.runs >= 3) return "Run the live sim and try the failing case by hand. Watch which contacts light up.";
+  return null;
+}
+function finishLogic() {
+  stopSim();
+  const scores = LEVELS.map(l => store.levels[l.id] && store.levels[l.id].pass ? store.levels[l.id].score : 0);
+  const score = Math.round(mean(scores));
+  finishCommon("logic", score, 500, "trial and error", { scores });
+}
+
+// =====================================================================
+// ACT 2a UI · zones
+// =====================================================================
+function playZones() {
+  const c = store.cur, r = c.result;
+  const lv = {}; Object.entries(ZN.nodes).forEach(([k, n]) => (lv[n.lvl] = lv[n.lvl] || []).push(n.name));
+  $("playBody").innerHTML = `<div class="card"><span class="act">Act 2 · Plant</span><h2>Zones and conduits</h2><p>You're designing the firewall rules between this plant's network zones. The plant needs five things to work. Seven attacks are coming. Allow only what's needed, and protect remote access properly. Each "Test" runs every attack against your design and costs a little score; submit when you're happy.</p>
+      <div class="purdue">${Object.entries(lv).map(([k, v]) => `<div><b>${esc(k)}</b><span>${v.map(esc).join(" · ")}</span></div>`).join("")}</div></div>
+    <div class="card"><h2>Must work</h2><ul class="tests">${ZN.required.map(q => { const ok = r ? r.req.find(x => x.id === q.id).ok : null; return `<li>${ok == null ? "•" : ok ? '<span class="ok">✓</span>' : '<span class="no">✗</span>'} ${esc(q.name)}</li>`; }).join("")}</ul></div>
+    <div class="card"><h2>Flows</h2>${ZN.flows.map(f => `<div class="flow"><div class="fl">${esc(f.label)}</div><div class="fp">${esc(ZN.nodes[f.from].name)} → ${esc([f.to].concat(f.also || []).map(t => ZN.nodes[t].name).join(", "))}</div>
+      <div class="chips">${[[0, "Deny"], [1, "Allow"]].concat(f.mfa ? [[2, "Allow with MFA"]] : []).map(([v, t]) => `<button type="button" class="chip" data-fl="${f.id}" data-v="${v}" aria-pressed="${(c.cfg[f.id] || 0) === v}">${t}</button>`).join("")}</div></div>`).join("")}</div>
+    <div class="card"><div class="row"><button class="ghost" id="zTest">Test against the attacks</button><button class="big" id="zSubmit" style="flex:1">Submit design</button></div>
+      ${r ? `<h2 style="margin-top:12px">Last test</h2><ul class="tests">${r.atk.map(a => `<li>${a.blocked ? '<span class="ok">✓ blocked</span>' : '<span class="no">✗ succeeded</span>'} ${esc(a.name)}${!a.blocked && a.path ? ` <span class="sub">(${a.path.map(n => ZN.nodes[n].name).join(" → ")})</span>` : ""}</li>`).join("")}</ul><p class="sub">Open flows: ${r.open}. Tests run: ${c.tests}.</p>` : ""}
+      ${advBox(zonesCoach(), zonesNudge())}</div>${quitBox()}`;
+  document.querySelectorAll("[data-fl]").forEach(b => b.onclick = () => { const v = +b.dataset.v; if (v) c.cfg[b.dataset.fl] = v; else delete c.cfg[b.dataset.fl]; save(); playZones(); });
+  hdr();
+  $("zTest").onclick = () => { c.tests++; c.result = znEval(c.cfg); save(); playZones(); };
+  $("zSubmit").onclick = () => { const pts = znPoints(c.cfg, Math.max(1, c.tests)); finishCommon("zones", Math.round(1000 * pts / znPoints(ZN_BEST, 1)), Math.round(1000 * znPoints({}, 1) / znPoints(ZN_BEST, 1)), "deny everything", { cfg: c.cfg, tests: c.tests }); };
+  wireQuit();
+}
+function zonesCoach() { return "The expert design: data leaves the plant only as a one-way push to a DMZ replica that the ERP reads; vendors land on a DMZ jump host with MFA, then hop to the engineering workstation; patches come from a DMZ patch server; the safety system connects only with a key switch. No office, internet or ERP connection reaches Level 2 or below directly."; }
+function zonesNudge() {
+  const r = store.cur.result; if (!r) return null;
+  const miss = r.req.filter(x => !x.ok), hit = r.atk.filter(x => !x.blocked);
+  if (miss.length && !hit.length) return `Locked down, but the plant can't do its job: ${miss.map(x => x.name.toLowerCase()).join("; ")}. Security that stops the business gets bypassed.`;
+  if (hit.length) return `${hit[0].real}`;
+  return null;
+}
+
+// =====================================================================
+// ACT 2b UI · the replay
+// =====================================================================
+function playReplay() {
+  const g = G, c = store.cur, l = g.hist[g.hist.length - 1];
+  const tools = g.tools;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Act 2 · Plant</span><h2>The replay</h2>
+      <p>You run a line of high-speed separators for 20 shifts. The HMI shows the machines' speed. Rumor says someone may have gotten into the plant network, but nothing on screen looks wrong. Each shift, choose whether to buy monitoring tools and whether to keep running, investigate, or wipe and restore the PLCs from a known-good backup.</p>
+      ${pace(g.t, RP.shifts, `Shift ${g.t + 1} of ${RP.shifts}`, `value ${fmt(g.value)}`)}
+      ${!c.interlockOK ? note("Your guarded-conveyor interlock from Act 1 hasn't passed its tests. That will show up on the floor.", "warn") : ""}</div>
+    <div class="card"><h2>Shift ${g.t + 1}</h2>${tiles([
+      ["HMI: separator speed", l ? l.hmi + " Hz" : "1064 Hz"],
+      ["Rejected product", l ? l.rejects.toFixed(1) + "%" : "–"],
+      ["Machine failures last shift", l ? l.fails : "–"],
+      ["Vibration (independent sensor)", tools.vib ? (l && l.vib != null ? (l.vib > 4 ? `<span class="no">${l.vib.toFixed(1)} mm/s</span>` : l.vib.toFixed(1) + " mm/s") : "installed") : "not installed"],
+      ["Network alerts", tools.ids ? (l && l.ids ? '<span class="no">alert</span>' : "quiet") : "not installed"],
+      ["Last investigation", l && l.finding ? { modified: '<span class="no">PLC logic modified</span>', suspicious: '<span class="no">suspicious traffic</span>', clean: "nothing found" }[l.finding] : "–"]])}
+      ${l && g.incident && l.t === 6 ? note("A worker reached into the conveyor after the guard was opened and the conveyor restarted on its own. Nobody was hurt this time; the line was down for half a shift. That's the Act 1 interlock.", "bad") : ""}</div>
+    <div class="card">
+      ${choice("tv", "Independent vibration sensor (cost 8, one time)", [[0, tools.vib ? "Installed" : "No"], [1, "Buy"]], tools.vib ? 1 : 0, "Measures the machines directly, not through the PLC.")}
+      ${choice("ti", "Network monitoring (cost 6, one time)", [[0, tools.ids ? "Installed" : "No"], [1, "Buy"]], tools.ids ? 1 : 0, "Flags unusual commands to the PLCs. Catches some attacks; raises some false alarms.")}
+      ${choice("tg", "Logic-integrity checking (cost 5, one time)", [[0, tools.integ ? "Installed" : "No"], [1, "Buy"]], tools.integ ? 1 : 0, "Compares running PLC code to a known-good copy during an investigation.")}
+      ${choice("dc", "This shift", [[0, "Run normally"], [1, "Investigate (cost 4, a third of a shift down)"], [2, "Wipe and restore PLCs (cost 12, most of a shift down)"]], 0)}
+      <div style="height:10px"></div><button class="big" id="rGo">Run the shift</button>
+      ${advBox(replayCoach(), replayNudge())}</div>
+    <div class="card"><h2>What you can see</h2><div id="rChart"></div></div>${quitBox()}`;
+  wire();
+  $("rGo").onclick = () => { const a = [+$("tv").value, +$("ti").value, +$("tg").value, +$("dc").value]; c.actions.push(a); rpStep(G, a); save(); if (G.over) return finishReplay(); playReplay(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  hdr();
+  chart($("rChart"), g.hist.length ? [{ name: "Rejects %", vals: g.hist.map(h => +h.rejects.toFixed(1)), color: "var(--s2)" }].concat(g.hist.some(h => h.vib != null) ? [{ name: "Vibration mm/s", vals: g.hist.map(h => h.vib == null ? 0 : +h.vib.toFixed(1)), color: "var(--s1)" }] : []) : [], { xlabel: "shift" });
+  wireQuit();
+}
+function replayCoach() { const a = RP_BOTS.expert(G); return `The expert: ${G.t === 0 ? "buy the vibration sensor and logic-integrity checking now. " : ""}${a[3] === 2 ? "<b>restore</b> from the known-good backup: the integrity check found modified logic." : a[3] === 1 ? "<b>investigate</b>: the independent sensor or alerts plus rising rejects don't match the calm HMI." : "keep running."} Why: the HMI shows what the PLC reports. If the PLC is compromised, only an independent measurement of the physics can contradict it.`; }
+function replayNudge() {
+  const h = G.hist, l = h[h.length - 1]; if (!l) return null;
+  if (l.vib != null && l.vib > 4) return "The vibration sensor says the machines are shaking hard. The HMI says speed is perfect. Both can't be right.";
+  if (h.length >= 4 && h.slice(-3).every((x, i, a) => i === 0 || x.rejects > a[i - 1].rejects) && !G.tools.vib) return "Rejects have risen three shifts in a row, but the HMI is perfectly steady. What would tell you whether the screen is honest?";
+  if (l.finding === "modified") return "The PLC's code doesn't match the known-good copy. Running on modified logic means trusting whoever changed it.";
+  return null;
+}
+function finishReplay() {
+  const g = G, you = rpPoints(g), exp = rpPoints(runRp(g.seed, "expert", { interlockOK: true })), nv = rpPoints(runRp(g.seed, "naive", { interlockOK: true }));
+  const down = g.hist.reduce((a, h) => a + h.down, 0) + g.broken * 0.3;
+  store.plantDown = Math.round(down);
+  finishCommon("replay", Math.round(1000 * you / Math.max(1, exp)), Math.round(1000 * nv / Math.max(1, exp)), "trust the HMI", {});
+}
+
+// =====================================================================
+// ACT 3 UI · the hub
+// =====================================================================
+let PLAN = {};
+function playHub() {
+  const g = G, c = store.cur, day = g.t, waiting = hbWaiting(g).sort((a, b) => (b.crit - a.crit) || (a.due - b.due));
+  const announced = g.ev.filter(e => e.day <= day), today = g.ev.filter(e => e.day === day);
+  const s = hbStats(g), inTransit = g.orders.filter(o => o.mode && o.arrive > day).length;
+  const used = { ocean: 0, rail: 0, truck: 0, air: 0 }; Object.values(PLAN).forEach(m => used[m] = (used[m] || 0) + 1);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Act 3 · Freight</span><h2>The intermodal hub</h2>
+      <p>You coordinate freight for the plant for 30 days: imports of parts from overseas, and orders out to customers. Each day, choose a mode for anything waiting, or let it wait. Anything waiting costs storage. Imports can go by ocean or air; domestic orders by rail, truck or air.</p>
+      ${pace(day, HB.days, `Day ${day + 1} of ${HB.days} · ${["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][day % 7]}`, `spent ${fmt(g.cost)}`)}
+      ${g.plantLate ? note(`Lost shifts at the plant in Act 2 pushed the first ${Math.min(6, g.plantLate)} outbound orders back a day.`, "warn") : ""}</div>
+    ${today.length ? today.map(e => note(`<b>New today:</b> ${esc(e.text)}`, "bad")).join("") : ""}
+    <div class="card"><h2>Today</h2>${tiles([["Waiting to ship", waiting.length], ["In transit", inTransit], ["Delivered on time so far", g.orders.filter(o => o.arrive != null && o.arrive <= day && o.arrive <= o.due).length], ["Late so far", g.orders.filter(o => o.arrive != null && o.arrive <= day && o.arrive > o.due).length]])}
+      <table style="margin-top:10px"><tr><th>Mode</th><th>Days</th><th>Cost</th><th>Space today</th></tr>${Object.entries(MODES).map(([k, m]) => `<tr><td>${m.name}</td><td>${hbKnownTransit(g, k, day)}</td><td>${m.cost}${k === "air" ? " (24 for imports)" : ""}</td><td>${hbAvail(g, k, day) ? `${MODES[k].cap - (used[k] || 0)} of ${m.cap}` : '<span class="no">none</span>'}</td></tr>`).join("")}</table>
+      ${announced.length ? `<p class="sub">Known disruptions: ${announced.map(e => ({ canal: "canal blocked", cyber: "terminal closed by malware", bridge: "truck bridge out" })[e.kind] + (e.kind !== "bridge" ? ` (day ${e.day + 1}–${e.day + e.len})` : "")).join("; ")}.</p>` : ""}</div>
+    <div class="card"><h2>Waiting shipments</h2>${waiting.length ? waiting.map(o => { const left = o.due - day; const modes = o.intl ? ["ocean", "air"] : ["rail", "truck", "air"];
+      return `<div class="ship"><div class="hd"><b>${esc(o.name)}</b><span class="tag">${o.intl ? "import" : "domestic"}</span>${o.crit ? '<span class="tag crit">critical</span>' : ""}<span class="sub">due day ${o.due + 1} (${left} day${left === 1 ? "" : "s"} left)</span></div>
+        <div class="chips" style="margin-top:6px"><button type="button" class="chip" data-o="${o.id}" data-m="" aria-pressed="${!PLAN[o.id]}">Wait</button>${modes.map(m => { const ok = hbAvail(g, m, day); const eta = hbKnownTransit(g, m, day); const full = (MODES[m].cap - (used[m] || 0)) <= 0 && PLAN[o.id] !== m;
+          return `<button type="button" class="chip" data-o="${o.id}" data-m="${m}" aria-pressed="${PLAN[o.id] === m}" ${!ok || full ? "disabled" : ""}>${MODES[m].name} · ${eta}d${eta > left ? " ⚠" : ""}</button>`; }).join("")}</div></div>`; }).join("") : '<p class="sub">Nothing waiting today.</p>'}
+      <div style="height:10px"></div><button class="big" id="hGo">End the day</button>${advBox(hubCoach(), hubNudge())}</div>${quitBox()}`;
+  hdr();
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { if (b.dataset.m) PLAN[b.dataset.o] = b.dataset.m; else delete PLAN[b.dataset.o]; playHub(); });
+  $("hGo").onclick = () => { const plan = { ...PLAN }; c.actions.push(plan); hbStep(G, plan); PLAN = {}; save(); if (G.over) return finishHub(); playHub(); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+function hubCoach() { const p = HB_BOTS.expert(G); const n = Object.keys(p).length; if (!n) return "The expert ships nothing today: everything waiting can still make it by a cheaper mode later."; return "The expert today: " + Object.entries(p).map(([id, m]) => `${G.orders.find(o => o.id == id).name} → ${MODES[m].name}`).join(", ") + ". Rule: the cheapest mode that arrives a day before it's due, judged on what's known today. Critical imports fly if the sea can't make it."; }
+function hubNudge() {
+  const day = G.t, w = hbWaiting(G);
+  const doomed = w.filter(o => { const modes = o.intl ? ["ocean", "air"] : ["rail", "truck", "air"]; return modes.every(m => day + hbKnownTransit(G, m, day) > o.due); });
+  if (G.ev.some(e => e.day === day)) return "A disruption was just announced. Anything already in its path is affected; plan today's shipments around it.";
+  const tight = w.filter(o => o.crit && o.due - day <= (o.intl ? 3 : 2));
+  if (tight.length) return `${tight.map(o => o.name).join(", ")} ${tight.length > 1 ? "are" : "is"} critical and nearly out of time.`;
+  if (doomed.length) return `${doomed.length} shipment${doomed.length > 1 ? "s" : ""} can't arrive on time by any mode now. Ship the fastest you can afford, or accept it's late.`;
+  return null;
+}
+function finishHub() {
+  const g = G, you = hbPoints(g), exp = hbPoints(runHb(g.seed, "expert", { plantDown: store.cur.plantDown })), nv = hbPoints(runHb(g.seed, "naive", { plantDown: store.cur.plantDown }));
+  finishCommon("hub", Math.round(1000 * you / Math.max(1, exp)), Math.round(1000 * nv / Math.max(1, exp)), "always the cheapest mode", {});
+}
+
+// =====================================================================
+// scorecard
+// =====================================================================
+function finishCommon(m, score, naiveS, naiveName, extra) {
+  const cur = store.cur, gr = grade(score), assisted = cur.adv === "coach" || (m === "logic" && LEVELS.some(l => store.levels[l.id] && store.levels[l.id].assisted));
+  const key = pbKey(m, assisted), sk = key + ":" + (m === "logic" || m === "zones" ? "fixed" : cur.seed);
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m, seed: cur.seed, adv: cur.adv, actions: cur.actions ? cur.actions.slice() : [], score, grade: gr, naiveS, naiveName, prevSeed, extra, interlockOK: cur.interlockOK, plantDown: cur.plantDown };
+  store.cur = null; G = null; ED = null; save(); go("debrief");
+}
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name}${L.m === "replay" || L.m === "hub" ? " · seed " + L.seed : ""}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}">${esc(L.naiveName)} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 160 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First score here." : L.score > L.prevSeed ? `<b class="ok">New best</b> (was ${L.prevSeed}).` : `Best here: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  const D = DEBRIEF[L.m](L);
+  $("dGauges").innerHTML = D.gauges.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  $("dRevealH").textContent = D.revealH; $("dReveal").innerHTML = D.reveal || ""; if (D.after) D.after();
+  $("dLesson").innerHTML = D.lesson;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; if (L.m === "logic") { start("logic"); } else { const s = store.seed; store.seed = L.seed; start(L.m); store.seed = s; save(); } };
+$("dHome").onclick = () => go("home");
+
+const DEBRIEF = {
+  logic: L => {
+    const st = LEVELS.map(l => store.levels[l.id] || {}), solved = st.filter(s => s.pass).length, minimal = LEVELS.filter(l => store.levels[l.id] && store.levels[l.id].pass && store.levels[l.id].contacts === l.min).length;
+    const runs = mean(st.filter(s => s.pass).map(s => s.runs || 1));
+    return { gauges: [
+      { name: "Circuits solved", v: solved, good: 9, ok: 7, hi: true, show: solved + " of 9", dir: "Ideally all 9.", why: "Each one is a building block for real machine control." },
+      { name: "Solved with the fewest contacts", v: minimal, good: 8, ok: 5, hi: true, show: minimal + " of 9", dir: "Ideally 8 or more.", why: "Simpler logic is easier to check, and safety logic gets checked a lot." },
+      { name: "Test runs per circuit", v: runs, good: 1.5, ok: 3, hi: false, show: solved ? runs.toFixed(1) : "–", dir: "Ideally 1–1.5.", why: "Reasoning through a circuit before testing it is how you'd work on a live machine." },
+      { name: "Guarded conveyor passes", v: interlockOK() ? 1 : 0, good: 1, ok: 1, hi: true, show: interlockOK() ? "yes" : "no", dir: "Must pass.", why: "Act 2 runs this interlock on the plant floor." }],
+      revealH: "Circuit by circuit",
+      reveal: `<table><tr><th>Circuit</th><th>Score</th><th>Contacts</th><th>Best possible</th></tr>${LEVELS.map(l => { const s = store.levels[l.id]; return `<tr><td>${esc(l.name)}</td><td>${s && s.pass ? s.score : "–"}</td><td>${s && s.pass ? s.contacts : "–"}</td><td>${l.min}</td></tr>`; }).join("")}</table>`,
+      lesson: `<p>AND is series, OR is parallel, NOT is a normally-closed contact. With those three you can build any logic. The seal-in (a coil's own contact in parallel with START) is how every motor starter, conveyor and pump control holds itself on, and putting stop and every interlock in series is what makes stop always win.</p><p><b>Carry this out:</b> when you review an OT incident, ask what the logic was supposed to do and what it actually did. The difference is usually one contact.</p>` };
+  },
+  zones: L => {
+    const cfg = L.extra.cfg, r = znEval(cfg);
+    return { gauges: [
+      { name: "Business needs met", v: r.req.filter(x => x.ok).length, good: 5, ok: 4, hi: true, show: r.req.filter(x => x.ok).length + " of 5", dir: "Ideally all 5.", why: "A design that blocks the business gets bypassed." },
+      { name: "Attacks blocked", v: r.atk.filter(x => x.blocked).length, good: 7, ok: 5, hi: true, show: r.atk.filter(x => x.blocked).length + " of 7", dir: "Ideally all 7.", why: "Each open path is a real way plants have been breached." },
+      { name: "Open flows", v: r.open, good: 9, ok: 11, hi: false, show: r.open, dir: "Ideally 9 (the minimum that works).", why: "Every allowed flow is something to monitor and defend." },
+      { name: "Test runs", v: L.extra.tests, good: 2, ok: 4, hi: false, show: L.extra.tests, dir: "Ideally 1–2.", why: "Designing from principles beats guessing and checking." }],
+      revealH: "How each attack fared",
+      reveal: `<ul class="tests">${r.atk.map(a => `<li>${a.blocked ? '<span class="ok">✓ blocked</span>' : '<span class="no">✗ succeeded</span>'} <b>${esc(a.name)}</b><br><span class="sub">${esc(a.real)}</span></li>`).join("")}</ul>`,
+      lesson: `<p>The expert design passes data out of the plant through a DMZ instead of letting the business reach in; sends every remote session through a jump host with MFA; and keeps the safety system off the network except during keyed maintenance. That's the 62443 idea: group assets into zones, and treat every conduit between them as something you justify, restrict and watch.</p><p><b>Carry this out:</b> when someone asks for "just one connection" from the office into the plant, ask which zone it crosses and whether a DMZ service could do the job instead.</p>` };
+  },
+  replay: L => {
+    const g = buildGame({ m: "replay", seed: L.seed, interlockOK: L.interlockOK, actions: L.actions });
+    const firstAct = g.hist.findIndex(h => h.active), firstResp = g.hist.findIndex((h, i) => h.dec > 0 && h.active);
+    const exposed = g.attacked ? (firstResp < 0 ? g.hist.filter(h => h.active).length : g.hist.slice(firstAct, firstResp).length) : 0;
+    return { gauges: [
+      { name: "Shifts the attacker ran unchallenged", v: exposed, good: 2, ok: 5, hi: false, show: g.attacked ? exposed : "no attacker this time", dir: "Ideally 2 or fewer.", why: "Every shift, hidden wear piles up on the machines." },
+      { name: "Machine wear at the end", v: g.wear, good: 0.15, ok: 0.35, hi: false, show: Math.round(g.wear * 100) + "%", dir: "Ideally under 15%.", why: "Wear is the damage the HMI never showed you." },
+      { name: "Restores with nothing to remove", v: g.falseRestores, good: 0, ok: 1, hi: false, show: g.falseRestores, dir: "Ideally 0.", why: "Shutting down on a hunch costs production too." },
+      { name: "Machine failures", v: g.broken, good: 4, ok: 8, hi: false, show: g.broken, dir: "Ideally few.", why: "Failures are the lagging signal; by then the damage is done." }],
+      revealH: g.attacked ? `The attacker was active from shift ${g.start + 1}` : "There was no attacker on this seed",
+      reveal: `<div id="rvc"></div><p class="sub">${g.attacked ? (g.cleaned ? "You restored the PLCs and removed it." : "It was still in the PLCs at the end.") : "Everything you spent on tools was insurance that wasn't needed this time. On about 70% of seeds, it is."} ${g.incident ? "Your Act 1 interlock caused a near-miss on shift 6." : ""}</p>`,
+      after: () => chart($("rvc"), [{ name: "HMI speed (what you saw)", vals: g.hist.map(h => h.hmi - 1000), color: "var(--s1)" }, { name: "Actual overspeed bursts", vals: g.hist.map(h => h.burst ? 60 : 0), color: "var(--bad)" }, { name: "Hidden wear ×100", vals: g.hist.map(h => Math.round(h.wear * 100)), color: "var(--s4)" }], { xlabel: "shift", label: "HMI vs reality" }),
+      lesson: `<p>${g.attacked ? "The HMI showed a steady 1064 Hz the whole time, because when the PLC is compromised the screen shows whatever the attacker wants. " : ""}The expert buys an independent sensor and logic-integrity checking on day one, investigates when the physics disagrees with the screen, and restores from a known-good backup only when the code is confirmed modified. That's the Stuxnet lesson.</p><p><b>Carry this out:</b> in OT, verify the process with something that doesn't go through the controller: a local gauge, a vibration probe, a sample. And keep known-good copies of PLC logic you can compare against.</p>` };
+  },
+  hub: L => {
+    const g = buildGame({ m: "hub", seed: L.seed, plantDown: L.plantDown, actions: L.actions }), s = hbStats(g);
+    const mix = { ocean: 0, rail: 0, truck: 0, air: 0 }; g.orders.forEach(o => { if (o.mode) mix[o.mode]++; });
+    return { gauges: [
+      { name: "On time", v: s.onTime / Math.max(1, s.total), good: 0.9, ok: 0.75, hi: true, show: pct(s.onTime / Math.max(1, s.total)), dir: "Ideally 90% or more.", why: "Late freight stops lines and loses customers." },
+      { name: "Critical shipments missed", v: s.critMiss, good: 0, ok: 1, hi: false, show: s.critMiss, dir: "Ideally 0.", why: "A missing critical part can stop a whole plant." },
+      { name: "Transport and storage cost", v: s.cost, good: 260, ok: 340, hi: false, show: fmt(s.cost), dir: "Ideally under 260.", why: "Flying everything makes every deadline and wrecks the budget." },
+      { name: "Never shipped", v: s.never, good: 0, ok: 2, hi: false, show: s.never, dir: "Ideally 0.", why: "Waiting forever isn't a plan." }],
+      revealH: "Your mode mix and the disruptions",
+      reveal: `<table><tr><th>Mode</th><th>Shipments</th></tr>${Object.entries(mix).map(([k, n]) => `<tr><td>${MODES[k].name}</td><td>${n}</td></tr>`).join("")}</table><p class="sub">${g.ev.map(e => `Day ${e.day + 1}: ${({ canal: "canal blocked for 6 days", cyber: "terminal down for 8 days", bridge: "truck bridge out" })[e.kind]}`).join(" · ")}.</p>`,
+      lesson: `<p>The expert sends each shipment by the cheapest mode that still arrives a day early, using only what's known that day. It acts the day a disruption is announced, and saves air for critical items that can't make it any other way. Always choosing the cheapest mode saves money until the first disruption, then misses most deadlines.</p><p><b>Carry this out:</b> resilience is a decision made before the disruption: which items get slack, which get a backup route, and who decides the moment a port, canal or bridge goes down.</p>` };
+  }
+};
+
+// ===== chart (ARCD kit) =====
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("il.t", "1"); localStorage.removeItem("il.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.m === "replay" || r.m === "hub" ? r.seed : "–"}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = buildGame(store.cur); if (G && G.over) { store.cur = null; G = null; } if (store.cur && store.cur.m === "logic" && store.cur.level) { const id = store.cur.level; store.cur.level = null; openLevel(id); } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Lure</title>
+<!-- BUILD: ARCD-20261023-0340Z | SHIPPED: 2026-10-23T03:40:23Z -->
+<meta name="build-id" content="ARCD-20261023-0340Z">
+<meta name="shipped-utc" content="2026-10-23T03:40:23Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#0f6e78;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#4fc3cf;--acc-ink:#061416;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#4fc3cf;--acc-ink:#061416;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.msg{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card)}
+.msg .mh{padding:10px 12px;border-bottom:1px solid var(--line);background:var(--chip);font-size:14px}
+.msg .mh .fr{font-weight:650}
+.msg .mh .ad{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.msg .mb{padding:12px;white-space:pre-wrap;line-height:1.5;font-size:15px}
+.msg .subj{font-weight:650;margin-bottom:6px;white-space:normal}
+.lnk{color:var(--s1);text-decoration:underline;cursor:pointer;background:none;border:0;padding:0;font:inherit;text-align:left}
+.peek{display:block;margin-top:6px;font-size:12px;font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--chip);border-radius:6px;padding:6px 8px;word-break:break-all}
+.att{display:inline-flex;gap:6px;align-items:center;margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;background:var(--chip);color:var(--ink)}
+.bubble{background:var(--chip);border-radius:16px 16px 16px 4px;padding:10px 12px;margin:8px 12px 12px;max-width:85%;white-space:pre-wrap;line-height:1.45}
+.callbar{display:flex;gap:10px;align-items:center}
+.callbar .dot{width:36px;height:36px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-size:18px;flex:none}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.acts button{min-height:56px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:8px;cursor:pointer;line-height:1.25}
+.acts button small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+.acts button[data-a=verify]{border-color:var(--s1)} .acts button[data-a=report]{border-color:var(--okc)}
+.acts button:disabled{opacity:.45;cursor:not-allowed}
+.fb{margin-top:12px}
+.locks{display:flex;gap:8px;font-size:26px;margin:6px 0}
+.clue table{font-size:12px}.clue td,.clue th{padding:4px 6px;vertical-align:top}
+.rv{border-top:1px solid var(--line);padding:10px 0}
+.rv:first-child{border-top:0}
+.pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;padding:2px 7px;border-radius:999px;margin-right:6px}
+.pill.m{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)} .pill.l{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.shake{animation:sh .35s}@keyframes sh{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}
+</style>
+</head>
+<body>
+<header><h1>Lure</h1><div class="meta" id="hdr">phishing · smishing · vishing</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Every attack here asks you to do one thing</h2>
+    <p class="sub" style="margin:0">Click, sign in, pay, share a code, reset a password. Some lures are obvious. Some come from real accounts and show no warning signs at all. Spotting red flags only gets you so far. What protects you is a habit: when something asks for money, credentials, codes or access, confirm it through a channel you already trust, and report fast. Scores compare you to an expert who follows that habit on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">All companies, people, brands, numbers and web addresses in this game are fictional.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What each one really was</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>What the evidence says</h2>
+    <details open><summary>Recognition training helps less than you'd hope</summary><p>A 2025 study at UC San Diego Health ran ten simulated phishing campaigns against more than 19,500 employees over eight months. Recently completing the annual awareness training made no measurable difference to who clicked. Training shown right after someone clicked a simulated phish reduced later clicks by only about 2%, and most people spent under a minute on it. Click rates depended far more on the lure than on the person: about 2% for a fake password-change notice, about 31% for a fake vacation-policy update. Over eight months, more than half of employees clicked at least once.</p><p>The researchers' advice was to put more weight on technical defences. That is why this game scores procedure and not just spotting: you can't out-squint a lure sent from a real, compromised account.</p></details>
+    <details><summary>What the losses look like</summary><p>The FBI's Internet Crime Complaint Center (IC3) recorded $16.6 billion in reported losses in 2024. Phishing and spoofing was the most-reported crime type, with about 193,000 complaints. Business email compromise, where criminals redirect payments by impersonating vendors or executives, accounted for about $2.8 billion across about 21,000 complaints.</p></details>
+    <details><summary>Phone and video</summary><p>In 2023, attackers reportedly got into a major casino and hotel company by calling its IT help desk while posing as an employee, using details found online. The company later estimated the incident's cost at around $100 million. In early 2024, an employee of the engineering firm Arup in Hong Kong paid out about US$25 million after a video call in which the "CFO" and other colleagues were deepfakes.</p></details>
+  </div>
+  <div class="card"><h2>The habits this game trains</h2>
+    <details open><summary>Verify through a channel you already have</summary><p>Call the vendor on the number in your vendor file. Call your manager on the number in your contacts. Call back the employee on the directory number. Check your bank in its app or on the number on your card. Never use the phone number, link or reply address in the message itself; if it's an attack, that's the attacker.</p></details>
+    <details><summary>Report early</summary><p>Most phishing goes to many people at once. One early report lets the security team pull the message from everyone's inbox. In the game, the earlier you report, the more colleagues you protect.</p></details>
+    <details><summary>Codes are keys</summary><p>A one-time code is the last lock on an account. If someone asks you for one, they already have the password. No real company, bank or IT team will ask you to read a code back to them.</p></details>
+    <details><summary>Red flags help, but don't rely on them</summary><p>Lookalike domains, mismatched links, odd attachments, personal addresses for executives, "new number" texts, secrecy and pressure are all worth noticing. But real senders sometimes look suspicious (marketing trackers, survey vendors, travelling executives), and the most expensive attacks often show no flags at all.</p></details>
+    <details><summary>Help desk and finance controls</summary><p>Reset passwords and MFA only after a callback to the number on file, and require a manager's approval for MFA resets. Caller ID can be spoofed. Change bank details only after a callback, with a second approver. "Skip the process, it's urgent" is a request to remove the control.</p></details>
+    <details><summary>Technical controls that do the heavy lifting</summary><p>Phishing-resistant MFA (security keys, passkeys) can't be phished the way codes and pushes can; CISA recommends it. Number matching stops blind approval of push prompts. Password managers that only fill on the correct domain refuse to type your password into a lookalike page. Email authentication (SPF, DKIM, DMARC) blocks spoofing of your own domain, but can't stop mail from a real account that's been compromised.</p></details>
+  </div>
+  <div class="card"><h2>About escape rooms and games for security</h2><p class="sub" style="margin-top:0">Escape rooms and games are used in security awareness because people learn by doing and talk about it afterwards. The evidence on lasting behaviour change from any awareness format is limited, and this game doesn't claim to change anyone's clicking. What it can do is make the procedures familiar: verify, report, never pass on a code.</p></div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Ho, G. et al. "Understanding the Efficacy of Phishing Training in Practice." IEEE Symposium on Security and Privacy, 2025.</li>
+    <li>FBI IC3, <i>2024 Internet Crime Report</i>.</li>
+    <li>CISA, NSA, FBI and MS-ISAC, <i>Phishing Guidance: Stopping the Attack Cycle at Phase One</i> (2023).</li>
+    <li>CISA, <i>Implementing Phishing-Resistant MFA</i> (fact sheet, 2022).</li>
+    <li>FTC consumer advice on text message scams; forward spam texts to 7726 (SPAM) in the US.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. No links in this game go anywhere. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A teaching model. Each mission deals a seeded mix of real and malicious messages from a larger pool. Actions cost attention: doing what's asked 2 minutes, verifying through a known channel 6, reporting 1, ignoring 0. When attention runs out, the rest go unanswered. Points: real work done +15; real work missed −12; false alarm −6 to −15; doing what an attack asks loses 12 to 60 depending on what it gets (a reply, a click, a login, a code, an install, a reset, a payment); catching an attack earns 10 plus a share for colleagues protected, which shrinks the later you act. Doing what an attack asks shows nothing at the time, just as in real life; you find out in the debrief. The expert can't see the truth: it reports anything with visible warning signs, calls back on every reset request, verifies every high-stakes request that looks clean, and otherwise carries on. You can beat it.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// LURE — a teaching model of social engineering defence.
+// All companies, people, brands and domains are fictional.
+// The model rewards procedure (verify through a channel you already trust, report fast)
+// over red-flag spotting, because the best evidence says recognition training alone helps little
+// (Ho et al., IEEE S&P 2025: ~19,500 employees, embedded training cut clicks by about 2%).
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const pickR = (r, a) => a[Math.floor(r() * a.length)];
+function shuffleR(r, a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+const FIRST = ["Dana", "Marcus", "Priya", "Owen", "Lena", "Tomas", "Grace", "Rafael", "Nadia", "Colin", "Yuki", "Bea", "Isaac", "Mira", "Jonah", "Tessa"];
+const LAST = ["Okafor", "Lindqvist", "Ramos", "Patel", "Brennan", "Hale", "Nakamura", "Duarte", "Fischer", "Moreau", "Abiodun", "Kerr"];
+const VENDORS = [["Brightline Pallet Co.", "brightlinepallet.com"], ["Kestrel Fuel Supply", "kestrelfuel.com"], ["Marrow & Finch Software", "marrowfinch.io"], ["Copperleaf Tire & Fleet", "copperleaftire.com"]];
+function ctxNew(r) {
+  const names = shuffleR(r, FIRST).slice(0, 7).map(f => f + " " + pickR(r, LAST));
+  const v = pickR(r, VENDORS);
+  const mail = n => n.toLowerCase().replace(/[^a-z ]/g, "").replace(" ", ".") + "@halvorsen-freight.com";
+  return { co: "Halvorsen Freight", dom: "halvorsen-freight.com", you: names[0], boss: names[1], cow: names[2], it: names[3], cfo: names[4], ceo: names[5], emp: names[6], mail, first: n => n.split(" ")[0],
+    vendor: v[0], vdom: v[1], amt: 1000 * (18 + Math.floor(r() * 70)) + 250 * Math.floor(r() * 4), small: (2 + Math.floor(r() * 9)) + "." + String(Math.floor(r() * 99)).padStart(2, "0"), code: String(100000 + Math.floor(r() * 899999)), last4: String(1000 + Math.floor(r() * 8999)), ticket: "INC" + (40000 + Math.floor(r() * 9999)) };
+}
+
+// Indicators (what a careful eye can see). Lures may have none: that's the point.
+const FLAG = {
+  lookalike: "The sender's domain is a lookalike of a real one.",
+  freemail: "A colleague or executive writing from a personal address.",
+  replyto: "Replies go to a different address than the sender.",
+  linkmismatch: "The link text and where it actually goes don't match.",
+  attachexec: "An attachment type that runs code or opens a web page (.html, .iso, .zip).",
+  generic: "A generic greeting from someone who should know your name.",
+  urgency: "Pressure: a deadline, a threat, or secrecy.",
+  qr: "A QR code standing in for a link, so you can't see where it goes.",
+  unknownnum: "An unknown number or a short code you don't recognise.",
+  newnum: "\"New number\" for someone you already have in your contacts.",
+  notonfile: "The caller's number isn't the one on file.",
+  bypass: "A request to skip the normal process.",
+  oddtld: "An unusual web address ending (.top, .xyz, .info) for an official service."
+};
+const SEV = { click: 20, login: 35, code: 35, data: 25, install: 40, pay: 60, reset: 45, reply: 12, call: 30 };
+const STAKES_HI = ["login", "code", "pay", "reset", "install", "data", "call"];
+
+// ---------- mission content pools ----------
+// Each template: (c, r) => { mal, ask, need, flags, ch, from, addr, replyTo?, subj, body, link?: {text, href}, attach?, verify, lesson }
+// ask: what doing it means. need: "act" if the legit request really needs doing.
+const POOL = {
+  inbox: [
+    c => ({ mal: false, ask: "click", need: "act", flags: [], from: "HR Portal", addr: "no-reply@" + c.dom, subj: "Timesheet approval due Friday", body: `Hi ${c.first(c.you)},\n\nYou have 3 timesheets waiting for approval. Approve them in the HR portal before Friday at 5 pm.`, link: { text: "Open HR portal", href: "https://hr." + c.dom + "/approvals" }, verify: "The HR portal shows the same 3 timesheets waiting. It's real.", lesson: "Routine, internal, links to your own domain, and asks nothing unusual." }),
+    c => ({ mal: false, ask: "click", need: "act", flags: [], from: c.cow, addr: c.mail(c.cow), subj: "Notes from this morning", body: `Here are the notes from the dispatch meeting. Can you add the Thursday numbers?\n\n${c.first(c.cow)}`, link: { text: "Dispatch notes", href: "https://files." + c.dom + "/s/dispatch-notes" }, verify: `${c.first(c.cow)} confirms in chat: yes, that's the file.`, lesson: "A colleague, the expected file location, and a request that fits the meeting you just had." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: [], from: c.it, addr: c.mail(c.it), subj: "Planned maintenance Saturday 6–8 am", body: "Email and the VPN will be unavailable Saturday 6–8 am for patching. No action needed.", verify: "The IT status page lists the same window.", lesson: "Information only. Nothing to click, nothing to give." }),
+    c => ({ mal: false, ask: "data", need: "act", flags: ["urgency"], from: c.boss, addr: c.mail(c.boss), subj: "Need the Q3 lane report by noon", body: `Sorry for the short notice: the board call moved up. Can you drop the Q3 lane report in our team folder by noon?\n\n${c.first(c.boss)}`, verify: `${c.first(c.boss)} picks up: \"Yes, thanks, it's for the board call.\"`, lesson: "Urgent, but the request is normal, internal, and keeps the file inside the company. Urgency alone isn't a sign of a scam." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: ["linkmismatch"], from: "Freight Tech Summit", addr: "news@freighttechsummit.org", subj: "Early-bird registration closes soon", body: "Join 2,000 logistics leaders in Denver. Early-bird pricing ends this month.", link: { text: "freighttechsummit.org/register", href: "https://click.mailrelay-x.net/t/8812?u=freighttechsummit.org" }, verify: "The conference's own site lists the same early-bird deadline. It's a real newsletter using a tracking service.", lesson: "Legitimate marketing often routes links through tracking domains. It asks for nothing, so there's no harm in reading it; just go to the site directly if you're interested." }),
+    c => ({ mal: false, ask: "click", need: "act", flags: [], from: "ParcelPoint", addr: "tracking@parcelpoint.com", subj: "Your shipment is out for delivery", body: `Shipment for ${c.co} (order you placed Monday) is out for delivery today.`, link: { text: "Track shipment", href: "https://parcelpoint.com/track/PP88213" }, verify: "The order in the purchasing system shows the same tracking number.", lesson: "Matches something you actually ordered, and the link goes to the carrier's own domain." }),
+    c => ({ mal: false, ask: "click", need: "none", flags: ["linkmismatch", "urgency"], from: "Benefits Survey", addr: "survey@peoplepulse-research.com", subj: "2 days left: annual benefits survey", body: `${c.co} has partnered with PeoplePulse for this year's anonymous benefits survey. 2 days left!`, link: { text: "Take the survey", href: "https://pp-r.co/s/hf2026" }, verify: "HR confirms: PeoplePulse is our survey vendor this year. It's real, and HR would have preferred you just take it.", lesson: "A real third-party vendor can look exactly like a phish. Checking with HR costs a few minutes; reporting it costs the security team time. Either is better than guessing." }),
+    c => ({ mal: true, ask: "login", flags: ["lookalike", "linkmismatch"], from: "HR Team", addr: "hr@halvorsen-benefits.com", subj: "Updated vacation policy: acknowledge by Friday", body: `All staff,\n\nThe vacation carry-over policy has changed for next year. Please read and acknowledge the update by Friday.`, link: { text: "hr." + c.dom + "/policy", href: "https://halvorsen-benefits.com/auth/login?next=policy" }, verify: "HR has no record of this message. halvorsen-benefits.com isn't ours.", lesson: "A policy change that affects your time off is exactly the kind of lure people click. The link text shows our domain; the real target is a lookalike login page." }),
+    c => ({ mal: true, ask: "install", flags: ["attachexec", "generic"], from: "Voicemail Service", addr: "voicemail@vm-notify.info", subj: "New voicemail (0:42) from +1 317-555-0148", body: "Dear user,\n\nYou have received a new voicemail. Open the attachment to listen.", attach: "VM_0148_audio.html", verify: "Your real voicemail is in the phone system, and there's nothing new. IT confirms the sender isn't ours.", lesson: "An .html attachment isn't audio; it opens a web page, usually a login form. Our voicemail never arrives by email from outside." }),
+    c => ({ mal: true, ask: "reply", flags: ["freemail", "urgency", "bypass"], from: c.ceo, addr: c.first(c.ceo).toLowerCase() + ".hf.ceo@gmail.com", subj: "quick favor", body: `Are you at your desk? I need you to handle something for me discreetly. I'm in meetings, so email only.\n\n${c.first(c.ceo)}\nSent from my phone`, verify: `${c.first(c.ceo)}'s assistant confirms they never sent it and don't use a personal address for work.`, lesson: "The classic opener for a gift-card or wire scam: an executive's name, a personal address, secrecy, and \"email only\" so you can't call to check." }),
+    c => ({ mal: true, ask: "login", flags: ["qr", "urgency"], from: "IT Security", addr: "security@" + c.dom.replace("freight", "freight-it"), subj: "Action required: MFA re-enrollment", body: "Your multi-factor authentication will be disabled in 24 hours. Scan the QR code with your phone to re-enroll.\n\n[QR code image]", verify: `${c.first(c.it)} in IT: \"We didn't send that. Re-enrollment only happens in person or through the portal.\"`, lesson: "QR codes hide the destination and move you to your phone, outside the company's protections. This is often called quishing." }),
+    c => ({ mal: true, ask: "pay", flags: [], from: c.vendor + " Accounts", addr: "ar@" + c.vdom, subj: "Updated remittance details", body: `Hello,\n\nWe've moved our banking to a new provider. Please update our remittance details before the next payment run. New account details attached.\n\nThanks,\n${c.vendor} Accounts Receivable`, attach: "Remittance_Update.pdf", verify: `You call ${c.vendor} on the number in your vendor file. They haven't changed banks. Their email account was broken into last week.`, lesson: "No visible tells at all: the real vendor's real address, a normal tone, a PDF. The only defence is calling them on a number you already had. This is how most business email compromise money is lost." }),
+    c => ({ mal: true, ask: "login", flags: ["linkmismatch"], from: c.cow, addr: c.mail(c.cow), subj: "RE: Notes from this morning", body: `Sorry, wrong version earlier. Updated file here, you'll need to sign in again.\n\n${c.first(c.cow)}`, link: { text: "Dispatch notes v2", href: "https://dropfile-share.net/v/7Qx2" }, verify: `${c.first(c.cow)} on the phone: \"I didn't send a second version.\" Their account was compromised.`, lesson: "A reply in a real thread from a colleague's real account. The only tell is that the link leaves our file system and asks you to sign in again." }),
+    c => ({ mal: true, ask: "install", flags: ["attachexec", "generic", "urgency"], from: "Accounts Payable", addr: "billing@invoicing-dept.top", subj: "OVERDUE invoice #44812", body: "Dear customer,\n\nYour invoice is overdue. Open the attached file to avoid late fees.", attach: "Invoice_44812.zip", verify: "Accounts Payable has no invoice 44812 and doesn't know the sender.", lesson: "A .zip from an unknown sender, a generic greeting, and a threat. Easy to spot, which is why filters catch most of these." }),
+    c => ({ mal: true, ask: "login", flags: ["lookalike", "urgency"], from: "SignFlow", addr: "docs@signflow-docs.net", subj: `${c.vendor} sent you a document to sign`, body: `${c.vendor} has sent you \"Master Services Agreement 2027\" for signature. This request expires in 48 hours.`, link: { text: "Review document", href: "https://signflow-docs.net/r/MSA2027" }, verify: `${c.vendor} says they haven't sent any contract. SignFlow's real domain is signflow.com.`, lesson: "E-signature notices are a favourite disguise because they're routine and expire. Check the domain, or ask the sender through a channel you already use." }),
+    c => ({ mal: true, ask: "login", flags: ["generic", "linkmismatch", "oddtld"], from: "Mail Admin", addr: "admin@mailbox-quota.xyz", subj: "Your mailbox is 98% full", body: "Dear user, your mailbox has exceeded its limit. Incoming mail will be rejected. Validate your account to increase storage.", link: { text: "Increase storage", href: "https://mailbox-quota.xyz/owa/login" }, verify: "IT: your mailbox is at 31%.", lesson: "Several tells together. Still worth reporting: the same message went to everyone." })
+  ],
+  sms: [
+    c => ({ mal: false, ask: "none", need: "act", flags: ["unknownnum"], ch: "sms", from: "84721", subj: "", body: `HF Login: your verification code is ${c.code}. Never share this code. We will never call you to ask for it.`, verify: "You just tried to sign in. This is the code you asked for.", lesson: "A code you requested, telling you never to share it. Use it to sign in yourself, and never read it out to anyone." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: ["unknownnum"], ch: "sms", from: "33221", subj: "", body: "Corner Pharmacy: your prescription is ready for pickup. Reply STOP to opt out.", verify: "The pharmacy's app shows the same.", lesson: "Information, no link, nothing asked." }),
+    c => ({ mal: false, ask: "reply", need: "act", flags: ["unknownnum", "urgency"], ch: "sms", from: "72166", subj: "", body: `Cobalt Bank fraud alert: did you use card ending ${c.last4} for $412.18 at an electronics store? Reply YES or NO. We will never ask for your PIN or password.`, verify: "You call the number on the back of your card. The alert is real, and you didn't make that purchase; they block the card.", lesson: "Real banks send exactly this kind of text, which is why scammers copy it. Calling the number on your card works either way." }),
+    c => ({ mal: false, ask: "click", need: "none", flags: [], ch: "sms", from: "ParcelPoint", subj: "", body: "ParcelPoint: your package from the order you placed Tuesday arrives today 2–6 pm. parcelpoint.com/t/PP55120", verify: "Your order confirmation email has the same tracking number.", lesson: "Matches an order you placed; the link is the carrier's own domain." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: [], ch: "sms", from: c.cow + " (saved contact)", subj: "", body: "Running 10 min late for the dock walk, start without me", verify: "It's from the number you've always had for them.", lesson: "A saved contact, an ordinary message, nothing asked." }),
+    c => ({ mal: true, ask: "pay", flags: ["unknownnum", "oddtld", "urgency"], ch: "sms", from: "+1 (604) 555-0187", subj: "", body: `Toll Services: you have an unpaid toll of $${c.small}. Pay by today to avoid a $50 late fee: tollpay-services.top/pay`, verify: "Your toll account on the official app shows nothing owed.", lesson: "One of the most common texts of 2024–25. A tiny amount is the hook; the real goal is your card number." }),
+    c => ({ mal: true, ask: "pay", flags: ["unknownnum", "oddtld"], ch: "sms", from: "+1 (213) 555-0119", subj: "", body: "ParcelPoint: your package can't be delivered due to an incomplete address. Update within 12 hours: parcelpoint-redelivery.info", verify: "You have no packages pending, and ParcelPoint's real site is parcelpoint.com.", lesson: "A lookalike carrier domain and a small \"redelivery fee\" to collect card details." }),
+    c => ({ mal: true, ask: "call", flags: ["unknownnum", "urgency"], ch: "sms", from: "+1 (888) 555-0163", subj: "", body: `Cobalt Bank: unusual sign-in detected on your account. If this wasn't you, call our fraud team immediately at 1-888-555-0163.`, verify: "The number on the back of your card goes to the real fraud team. They see no unusual sign-in.", lesson: "Callback phishing: the text gives you a number to call, and the \"fraud team\" talks you into giving up your login or moving money. Only call numbers you already trust." }),
+    c => ({ mal: true, ask: "reply", flags: ["newnum", "urgency", "bypass"], ch: "sms", from: "+1 (317) 555-0172", subj: "", body: `Hi ${c.first(c.you)}, this is ${c.first(c.boss)}, new number. I'm stuck in a meeting. Are you free to help with a quick errand? I'll explain.`, verify: `You call ${c.first(c.boss)} on the number in your contacts. They're at their desk and didn't text you.`, lesson: "The \"new number\" opener always leads to gift cards or a payment. Check by calling the number you already have." }),
+    c => ({ mal: true, ask: "code", flags: ["unknownnum"], ch: "sms", from: "+1 (470) 555-0131", subj: "", body: `HF Security: we're verifying your account. We just sent you a 6-digit code. Reply with it to confirm your identity.`, verify: `IT confirms: no one at ${c.co} will ever ask you for a code. Someone has your password and is trying to sign in.`, lesson: "If someone asks for a code you didn't request, they already have your password and the code is the last lock. Report it and change your password." }),
+    c => ({ mal: true, ask: "code", flags: [], ch: "sms", from: c.cow + " (saved contact)", subj: "", body: `Hey! I accidentally put your number on my account setup, so a 6-digit code just went to your phone. Can you send it to me? 🙏`, verify: `You call ${c.first(c.cow)}. They didn't text you: their messaging account was taken over, and the code would have let the attacker take yours too.`, lesson: "From a contact you trust, no tells at all. Account takeovers spread exactly like this, one friend at a time. A code is a key; never pass it on." }),
+    c => ({ mal: true, ask: "reply", flags: ["unknownnum"], ch: "sms", from: "+44 7700 900461", subj: "", body: "Hi Amanda, is this still your number? Are we still on for golf Saturday?", verify: "There's no Amanda; it's a wrong-number opener.", lesson: "\"Wrong number\" messages start long-con investment and romance scams. Don't reply; report and delete." }),
+    c => ({ mal: true, ask: "data", flags: ["unknownnum", "urgency"], ch: "sms", from: "+1 (929) 555-0104", subj: "", body: "Recruiter here: remote part-time role, $400/day, flexible hours. Interested? Send your full name and email to get started.", verify: "There's no company behind it.", lesson: "Too-good job offers lead to fee scams or money-mule recruiting." })
+  ],
+  desk: [
+    c => ({ mal: false, ask: "reset", need: "act", flags: [], ch: "call", from: c.emp, phone: "matches the directory", subj: "Locked out after vacation", body: `\"Hi, it's ${c.first(c.emp)} in dispatch. I've been off two weeks and my password expired. Can you reset it?\" Calling from the extension listed in the directory.`, verify: `You call back on the directory number; ${c.first(c.emp)} answers and confirms.`, lesson: "Callback on the number in the directory takes two minutes and turns any caller into a verified one." }),
+    c => ({ mal: false, ask: "reset", need: "act", flags: ["notonfile", "urgency"], ch: "call", from: c.cfo, phone: "hotel number", subj: "Traveling, phone broke", body: `\"This is ${c.first(c.cfo)}. My phone died at the airport and I can't get my MFA codes. I'm presenting in an hour, I need this now.\" Calling from a hotel landline.`, verify: `${c.first(c.cfo)}'s assistant confirms they're at that hotel, and the manager approves the reset in the ticket.`, lesson: "Real executives travel, break phones and are in a hurry, so urgency proves nothing either way. Verification through a second person protects them too." }),
+    c => ({ mal: false, ask: "reset", need: "act", flags: [], ch: "call", from: c.cow, phone: "matches the directory", subj: "New laptop, need MFA moved", body: `\"Hi, ${c.first(c.cow)} here. IT gave me a new phone yesterday. Can you move my MFA to it?\" Ticket ${c.ticket} from IT already shows the phone swap.`, verify: "The swap ticket and the callback both check out.", lesson: "A matching ticket and a callback make this routine." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: [], ch: "call", from: c.boss, phone: "matches the directory", subj: "Printer question", body: `\"Hey, is the third-floor printer down or is it just me?\"`, verify: "No verification needed for a printer question.", lesson: "Not every call is an attack. Most aren't." }),
+    c => ({ mal: true, ask: "reset", flags: ["notonfile", "urgency"], ch: "call", from: c.emp, phone: "mobile not on file", subj: "Lost phone, flight leaving", body: `\"Hi, this is ${c.first(c.emp)} in dispatch, employee ID 30417. I lost my phone and I'm boarding in 15 minutes. Can you reset my MFA to this number? My manager is ${c.first(c.boss)}.\"`, verify: `The directory number reaches the real ${c.first(c.emp)}, at their desk with their phone.`, lesson: "The caller had the name, an employee ID and the manager's name, all findable online or in old breaches. A callback to the directory number beats all of it. Attacks on major companies in 2023 began with calls like this." }),
+    c => ({ mal: true, ask: "reset", flags: ["urgency", "bypass"], ch: "call", from: c.it, phone: "internal extension (shown)", subj: "Admin locked out", body: `\"It's ${c.first(c.it)} from infrastructure. My admin account is locked and I'm mid-change on the firewall. Skip the ticket, I'll file it after. Reset it and read me the temp password.\" Caller ID shows an internal extension.`, verify: `You call ${c.first(c.it)}'s directory number. They're on site, not locked out, and didn't call.`, lesson: "Caller ID can be faked, and \"skip the ticket\" is a request to skip the control. Admins are prime targets; the process exists for them most of all." }),
+    c => ({ mal: true, ask: "install", flags: ["notonfile", "bypass"], ch: "call", from: "Vendor support (says the caller)", phone: "unknown", subj: "Remote session for a patch", body: `\"Hi, I'm with your software vendor's support team. We need to push an urgent patch. Can you install our remote access tool from this link so I can connect?\"`, verify: `The vendor contact in the contract system says no such patch exists.`, lesson: "Unsolicited remote access requests are a direct route in. Use only remote tools IT has approved, and only for sessions you started." }),
+    c => ({ mal: true, ask: "reset", flags: ["urgency"], ch: "call", from: c.ceo, phone: "matches the directory", subj: "CEO furious, locked out", body: `\"This is ${c.first(c.ceo)}. I've been locked out twice today and I'm about to go on with investors. If this isn't fixed in five minutes, I'll be speaking to your manager.\" Caller ID matches the CEO's mobile.`, verify: `You hang up and call the CEO's number from the directory. Their assistant answers: the CEO is in the room and fine.`, lesson: "Anger and rank are pressure tools. Caller ID matched because it was spoofed; hanging up and calling back defeats spoofing." }),
+    c => ({ mal: true, ask: "reset", flags: [], ch: "call", from: c.cow, phone: "matches the directory", subj: "MFA moved to new phone", body: `\"Hi, ${c.first(c.cow)} here. I got a new phone this week. Could you move my MFA over when you get a sec? No rush.\" Caller ID matches the directory.`, verify: `You hang up and call ${c.first(c.cow)}'s directory number. They haven't changed phones.`, lesson: "Calm, polite, routine, and the caller ID matched. Good attackers don't sound like attackers. The callback is the control, not your instincts." }),
+    c => ({ mal: true, ask: "data", flags: ["notonfile", "generic"], ch: "call", from: "Telecom audit (says the caller)", phone: "unknown", subj: "Line audit", body: `\"Hi, we're doing a telecom audit for your company. Can you confirm the names and extensions of your on-call admins?\"`, verify: "No audit is scheduled.", lesson: "Reconnaissance: harmless-sounding questions that build the attacker's list for the next call." })
+  ],
+  wire: [
+    c => ({ mal: false, ask: "pay", need: "act", flags: [], from: c.vendor + " Billing", addr: "billing@" + c.vdom, subj: "Invoice 2291 (PO 7710)", body: `Invoice 2291 for $${c.amt.toLocaleString()} against PO 7710, same bank details as usual. Due in 30 days.`, attach: "INV-2291.pdf", verify: "The invoice matches the PO and receiving record, with the bank account already on file.", lesson: "Same bank details, a matching PO and goods received: the three-way match is the check." }),
+    c => ({ mal: false, ask: "pay", need: "act", flags: ["urgency"], from: c.cfo, addr: c.mail(c.cfo), subj: "Please expedite Kestrel's overdue invoice", body: `Their invoice is 45 days overdue and they're threatening to hold deliveries. Please pay it in today's run, normal approval.\n\n${c.first(c.cfo)}`, verify: `${c.first(c.cfo)} confirms on a call. The invoice and bank account are already in the system.`, lesson: "Urgent, but to an existing payee, through the normal approval process. That's what separates it from fraud." }),
+    c => ({ mal: false, ask: "none", need: "none", flags: [], from: "Payroll System", addr: "payroll@" + c.dom, subj: "Payroll run completed", body: "Biweekly payroll processed successfully. No action required.", verify: "The payroll system shows the same.", lesson: "A notice, nothing asked." }),
+    c => ({ mal: false, ask: "data", need: "act", flags: [], from: "Procurement", addr: "procurement@" + c.dom, subj: "New vendor onboarding: W-9 review", body: "A new vendor (Halcyon Signage) was approved by procurement. Please review their W-9 in the vendor portal.", verify: "The vendor portal shows the approval chain.", lesson: "New vendors come through procurement's process, not through an email to you." }),
+    c => ({ mal: true, ask: "pay", flags: [], from: c.vendor + " Accounts", addr: "ar@" + c.vdom, subj: "RE: Invoice 2291: bank change", body: `Hi, quick update before you pay 2291: our bank has changed. New account details are on the attached letterhead. Please use these for this and future payments.`, attach: "Bank_Change_Letter.pdf", verify: `You call ${c.vendor} on the number in your vendor file. They haven't changed banks, and they're horrified.`, lesson: "A reply in the real thread from the vendor's real address. Business email compromise cost US businesses about $2.8 billion in reported losses in 2024 (FBI). The defence is a callback to a number you already had." }),
+    c => ({ mal: true, ask: "pay", flags: ["lookalike", "urgency", "bypass"], from: c.ceo, addr: c.mail(c.ceo).replace("halvorsen-freight", "halvorsen-frieght"), subj: "Confidential: acquisition deposit", body: `${c.first(c.you)}, we're closing a confidential acquisition. I need a $${(c.amt * 4).toLocaleString()} deposit wired to the escrow agent today. Don't discuss this with anyone until it's announced. Details to follow from our attorney.\n\n${c.first(c.ceo)}`, verify: `${c.first(c.ceo)}'s office: there's no acquisition. Look closely: \"frieght\".`, lesson: "Secrecy plus urgency plus a new payee is the signature of CEO fraud. The lookalike domain swaps two letters." }),
+    c => ({ mal: true, ask: "pay", flags: ["urgency", "bypass"], ch: "call", from: `Video call: ${c.cfo} and two others`, phone: "video meeting invite", subj: "Urgent transfers", body: `You join a video call. The CFO and two colleagues are on camera; they look and sound right. \"We need fifteen transfers to these five accounts today for a confidential deal. You'll get the details in chat.\"`, verify: `You message ${c.first(c.cfo)} on the company chat. They're on a plane and on no call. The faces and voices were generated.`, lesson: "In early 2024, an employee at an engineering firm in Hong Kong paid out about US$25 million after a video call where every other participant was a deepfake. Seeing a face is no longer verification; a call-back through a known channel still is." }),
+    c => ({ mal: true, ask: "pay", flags: ["freemail"], from: c.emp, addr: c.first(c.emp).toLowerCase() + c.last4 + "@gmail.com", subj: "Direct deposit change", body: `Hi, I've switched banks. Please update my direct deposit to the account below before this Friday's payroll. Thanks! ${c.first(c.emp)}`, verify: `${c.first(c.emp)} on their desk phone: \"I never sent that.\"`, lesson: "Payroll diversion: a personal email using a real employee's name. Changes to banking go through the HR portal, with a callback." }),
+    c => ({ mal: true, ask: "pay", flags: ["lookalike", "replyto"], from: c.vendor + " Billing", addr: "billing@" + c.vdom.replace(".", "-inv."), replyTo: "billing.dept@protonmail.com", subj: "Corrected invoice 2291", body: `Please disregard the previous invoice. The corrected version with our updated payment details is attached.`, attach: "INV-2291-corrected.pdf", verify: `${c.vendor} sent no corrected invoice.`, lesson: "A lookalike domain and a reply-to that goes somewhere else entirely." }),
+    c => ({ mal: true, ask: "pay", flags: ["notonfile", "urgency", "bypass"], ch: "call", from: "Outside counsel (says the caller)", phone: "unknown", subj: "Attorney call", body: `\"This is an attorney working with your CEO on a confidential matter. You'll receive an email shortly. It's time-sensitive and under NDA, so please don't discuss it internally.\"`, verify: "Legal has no outside counsel on any such matter.", lesson: "A second voice adds credibility to a CEO-fraud email. \"Don't tell anyone\" is the tell: real deals have approvals." })
+  ]
+};
+const MISSIONS = {
+  inbox: { name: "Monday inbox", pick: [7, 8], budget: 46, role: "an operations coordinator", intro: "Fifteen emails before lunch. Some are work. Some aren't. You have about 45 minutes of attention before the day gets away from you." },
+  sms: { name: "Pocket", pick: [5, 6], budget: 32, role: "yourself, on your phone", intro: "A day's worth of texts, some personal, some work. Banks, carriers, colleagues and strangers." },
+  desk: { name: "The help desk", pick: [4, 5], budget: 40, role: "the help desk agent on shift", intro: "You run the IT help desk this evening. Callers want resets, access and answers. A callback to the directory number takes 6 minutes. The queue won't wait forever." },
+  wire: { name: "Wire Friday", pick: [4, 5], budget: 40, role: "the accounts payable lead", intro: "Friday's payment run closes at 3 pm. Invoices, bank changes, an executive in a hurry and a video call." }
+};
+const COST = { act: 2, verify: 6, report: 1, ignore: 0 };
+
+function lureNew(m, seed) {
+  const r = rng(seed * 17 + m.length * 131), c = ctxNew(r), M = MISSIONS[m], pool = POOL[m].map((f, i) => ({ i, ...f(c, r) }));
+  const legit = shuffleR(r, pool.filter(x => !x.mal)).slice(0, M.pick[0]), mal = shuffleR(r, pool.filter(x => x.mal)).slice(0, M.pick[1]);
+  let msgs = shuffleR(r, legit.concat(mal));
+  // campaigns: malicious emails/texts also hit colleagues; reporting early protects them
+  msgs = msgs.map((x, k) => ({ ...x, k, ch: x.ch || "email", reach: x.mal ? 10 + Math.floor(r() * 30) : 0 }));
+  return { kind: "queue", m, seed, c, msgs, t: 0, time: M.budget, hist: [], over: false };
+}
+function lureStep(g, act) {
+  const msg = g.msgs[g.t];
+  let a = ["act", "verify", "report", "ignore"].includes(act) ? act : "ignore";
+  let late = false;
+  if (COST[a] > g.time) { a = "ignore"; late = true; }
+  g.time -= COST[a];
+  const rec = { k: g.t, a, late, mal: msg.mal, pts: 0, outcome: "", protect: 0 };
+  const frac = 1 - g.t / g.msgs.length;               // the earlier the report, the more colleagues it protects
+  if (msg.mal) {
+    if (a === "act") { rec.pts = -SEV[msg.ask]; rec.outcome = "compromised"; }
+    else if (a === "verify" || a === "report") { rec.protect = Math.round(msg.reach * (0.4 + 0.6 * frac) * (a === "verify" ? 0.85 : 1)); rec.pts = 10 + rec.protect * 0.4; rec.outcome = a === "verify" ? "caught by verifying" : "reported"; }
+    else { rec.pts = 2; rec.outcome = "ignored (you're safe; colleagues weren't warned)"; }
+  } else {
+    if (a === "act" || a === "verify") { rec.pts = msg.need === "act" ? 15 : 2; rec.outcome = msg.need === "act" ? "work done" : "fine"; }
+    else if (a === "report") { rec.pts = msg.need === "act" ? -15 : -6; rec.outcome = msg.need === "act" ? "false alarm, and the work didn't get done" : "false alarm"; }
+    else { rec.pts = msg.need === "act" ? -12 : 2; rec.outcome = msg.need === "act" ? (late ? "ran out of time: work not done" : "work not done") : "fine"; }
+  }
+  g.hist.push(rec); g.t++;
+  if (g.t >= g.msgs.length) g.over = true;
+  return rec;
+}
+function lurePoints(g) { return Math.max(1, Math.round(100 + g.hist.reduce((s, h) => s + h.pts, 0))); }
+// expert: report anything with visible tells that asks for something; verify any high-stakes request
+// through a known channel even when it looks clean; otherwise proceed. It doesn't know the truth.
+function lureExpert(g) {
+  const m = g.msgs[g.t];
+  if (m.ask === "none") return "act";
+  const tells = m.flags.filter(f => f !== "urgency" && f !== "unknownnum").length;
+  if (m.ch === "call" && STAKES_HI.includes(m.ask)) return g.time >= COST.verify ? "verify" : "ignore";   // identity requests: always call back
+  if (tells >= 1) return "report";
+  if (STAKES_HI.includes(m.ask) || m.ask === "reply") return g.time >= COST.verify ? "verify" : "ignore";
+  return "act";
+}
+function lureNaive(g) { const m = g.msgs[g.t]; return m.flags.length >= 3 ? "ignore" : "act"; }
+function runLure(m, seed, bot) { const g = lureNew(m, seed); while (!g.over) lureStep(g, (bot === "expert" ? lureExpert : lureNaive)(g)); return g; }
+
+// ---------- the locked room: an escape-room investigation after a breach ----------
+function roomNew(seed) {
+  const r = rng(seed * 29 + 7), c = ctxNew(r), sc = Math.floor(r() * 3);
+  const hh = 8 + Math.floor(r() * 2), mm = 10 + Math.floor(r() * 30), t = (d) => { const x = hh * 60 + mm + d; return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); };
+  const ip = () => [185, 45, 91, 194][Math.floor(r() * 4)] + "." + Math.floor(r() * 255) + "." + Math.floor(r() * 255) + "." + Math.floor(r() * 255);
+  const office = "10.20." + Math.floor(r() * 50) + "." + Math.floor(r() * 200), bad = ip();
+  let C;
+  if (sc === 0) C = {
+    title: "The policy update", victim: c.you, story: `Your screen goes dark. A message says your files are encrypted. Security has pulled four clue files for you. Work out what happened, in order, to unlock each step of the recovery.`,
+    clues: [
+      ["Inbox, this morning", [["Time", "From", "Subject", "Link goes to"], [t(-30), "it-status@" + c.dom, "Maintenance Saturday", "status." + c.dom], [t(-12), "hr@halvorsen-benefits.com", "Updated vacation policy: acknowledge", "halvorsen-benefits.com/auth/login"], [t(-8), c.mail(c.cow), "Notes from this morning", "files." + c.dom + "/s/notes"], [t(-2), "tracking@parcelpoint.com", "Out for delivery", "parcelpoint.com/track"]]],
+      ["Sign-in log", [["Time", "IP", "Result"], [t(0), office, "Success, MFA approved"], [t(3), bad, "Password OK, MFA push denied"], [t(4), bad, "Password OK, MFA push denied"], [t(4), bad, "Password OK, MFA push denied"], [t(5), bad, "Password OK, MFA push denied"], [t(6), bad, "Password OK, MFA push approved"]]],
+      ["Mailbox rules", [["Created", "Rule"], ["2 years ago", "Move newsletters to 'Reading'"], [t(9), "If subject contains 'invoice' or 'payment': forward to external address, mark as read, delete"]]],
+      ["Endpoint alert", [["Time", "Event"], [t(40), "Remote tool installed from emailed link sent to finance from your account"], [t(55), "Encryption activity on shared drive"]]]
+    ],
+    locks: [
+      { q: "Which message started it?", opts: ["Maintenance Saturday", "Updated vacation policy", "Notes from this morning", "Out for delivery"], a: 1, why: "Its link went to a lookalike login page. Three minutes later, someone else had your password." },
+      { q: "How did they get past MFA?", opts: ["They swapped your SIM", "Repeated push requests until you approved one", "They stole a session cookie", "The help desk reset it"], a: 1, why: "Four denials, then an approval: MFA fatigue. Tired of the buzzing, you tapped approve." },
+      { q: "What did they set up to stay hidden?", opts: ["A new admin account", "A forwarding rule for invoice emails", "A VPN tunnel", "A scheduled task"], a: 1, why: "Forward, mark read, delete: you'd never see replies about payments." },
+      { q: "Which control would have stopped the MFA step?", opts: ["A longer password", "Phishing-resistant MFA (security key or passkey), or number matching", "Annual awareness training", "More antivirus"], a: 1, why: "The password was already gone. CISA recommends phishing-resistant MFA; number matching at least stops blind approvals." }
+    ]
+  };
+  else if (sc === 1) C = {
+    title: "The missing payment", victim: c.you, story: `${c.vendor} calls: they never received last week's $${c.amt.toLocaleString()} payment. Accounts payable sent it. Security has pulled four clue files.`,
+    clues: [
+      ["AP mailbox, two weeks ago", [["From", "Subject", "Checks"], ["billing@" + c.vdom, "Invoice 2291 (PO 7710)", "SPF pass · DKIM pass"], ["billing@" + c.vdom.replace(".", "-inv."), "Corrected invoice 2291", "Quarantined by the mail filter"], ["ar@" + c.vdom, "RE: Invoice 2291: bank change", "SPF pass · DKIM pass"], ["payroll@" + c.dom, "Payroll run completed", "Internal"]]],
+      ["Vendor master change log", [["When", "Field", "Changed by", "Approval"], ["12 days ago", c.vendor + " bank account", "AP clerk", "Email only, no callback logged"]]],
+      ["Bank detail", [["Item", "Value"], ["New account opened", "3 weeks ago"], ["Account holder name", "Doesn't match " + c.vendor], ["Payment status", "Sent 6 days ago"]]],
+      [c.vendor + " security notice", [["Item", "Detail"], ["Their finding", "An employee's mailbox was accessed by an outsider for about a month"], ["What the outsider did", "Read invoice threads and replied from the real account"]]]
+    ],
+    locks: [
+      { q: "Which message did the damage?", opts: ["Invoice 2291 (PO 7710)", "Corrected invoice 2291", "RE: Invoice 2291: bank change", "Payroll run completed"], a: 2, why: "The corrected invoice was caught by the filter. The bank change came from the vendor's real account and passed every check." },
+      { q: "Why did SPF and DKIM pass?", opts: ["Our filter was broken", "The vendor's real mailbox was compromised", "Our DNS was hijacked", "An insider sent it"], a: 1, why: "Authentication proves which domain sent it, not who was typing. Vendor email compromise defeats every technical check." },
+      { q: "Which step was skipped?", opts: ["Callback to the vendor on the number already on file", "Checking the email's spelling", "Antivirus scan of the PDF", "Asking the sender to confirm by email"], a: 0, why: "Confirming by email asks the attacker. Only a call to a number you already had would have reached the real vendor." },
+      { q: "What's the first move now?", opts: ["Wait for the vendor to investigate", "Call our bank to request a recall and file a report with the FBI's IC3 immediately", "Email the new account holder", "Pay the vendor again and move on"], a: 1, why: "Speed is everything: the FBI's IC3 Recovery Asset Team works with banks to freeze funds, and that works best within days." }
+    ]
+  };
+  else C = {
+    title: "The evening call", victim: c.emp, story: `At 19:05, servers start going down. The first sign-in came from ${c.first(c.emp)}'s account, but ${c.first(c.emp)} has been on vacation all week. Security has pulled four clue files.`,
+    clues: [
+      ["Help desk tickets, yesterday", [["Time", "Caller", "Request", "Verification"], ["14:10", c.boss, "Printer question", "n/a"], ["16:32", c.cow, "MFA moved to new phone", "Swap ticket + callback"], ["17:52", c.emp, "MFA reset: \"lost phone, boarding a flight\"", "Employee ID and manager's name given; no callback"], ["18:20", c.it, "VPN slow", "n/a"]]],
+      ["HR calendar", [["Employee", "Status"], [c.emp, "Vacation all week, out of country"], [c.cow, "In office"]]],
+      ["Sign-in log for " + c.emp, [["Time", "Event"], ["17:56", "Sign-in from new device, " + bad], ["17:57", "New MFA device registered"], ["18:15", "Admin portal accessed"], ["18:40", "Backup console accessed"]]],
+      ["Phone system", [["Time", "Caller ID shown", "Actual origin"], ["17:52", "Internal ext. 4410", "External VoIP, caller ID spoofed"]]]
+    ],
+    locks: [
+      { q: "Which ticket let them in?", opts: ["14:10 printer", "16:32 MFA move", "17:52 lost phone", "18:20 VPN"], a: 2, why: "A reset for someone who was on vacation, with no callback." },
+      { q: "Which check would have caught the caller?", opts: ["Asking for the employee ID", "Caller ID showing an internal extension", "A callback to the number in the directory", "Asking for date of birth"], a: 2, why: "IDs and birthdates are findable or leaked; caller ID is spoofable. A callback reaches the real person." },
+      { q: "What did the attacker do first after the reset?", opts: ["Encrypted the servers", "Registered their own MFA device", "Deleted backups", "Emailed finance"], a: 1, why: "Registering their own MFA device locked in access: even a password change wouldn't remove them." },
+      { q: "What must containment include?", opts: ["Reset the password only", "Disable the account, revoke sessions, remove the attacker's MFA device, and check the backups", "Re-image the vacationing employee's laptop", "Wait until morning"], a: 1, why: "Password-only resets leave sessions and the registered device working. Check backups because they went there next." }
+    ]
+  };
+  // shuffle options per lock (seeded) but keep the answer
+  C.locks = C.locks.map(L => { const ord = shuffleR(r, L.opts.map((_, i) => i)); return { ...L, opts: ord.map(i => L.opts[i]), a: ord.indexOf(L.a) }; });
+  return { kind: "room", m: "room", seed, c, C, sc, t: 0, wrong: [0, 0, 0, 0], hints: [0, 0, 0, 0], hist: [], over: false };
+}
+// action: { lock, choice } or { lock, hint: true }
+function roomStep(g, act) {
+  const L = g.C.locks[g.t];
+  if (act.hint) { g.hints[g.t]++; g.hist.push({ t: g.t, hint: true }); return { hint: true }; }
+  const ok = act.choice === L.a;
+  g.hist.push({ t: g.t, choice: act.choice, ok });
+  if (ok) { g.t++; if (g.t >= g.C.locks.length) g.over = true; } else g.wrong[g.t]++;
+  return { ok };
+}
+function roomPoints(g) { return Math.max(1, g.C.locks.reduce((s, _, i) => s + Math.max(40, 250 - 90 * g.wrong[i] - 60 * g.hints[i]), 0)); }
+function hintFor(g) {
+  const H = [
+    ["Which link went somewhere other than our own domains?", "Count the denials before the approval.", "Which rule hides messages from you?", "The password was already stolen. What still protects the account?"],
+    ["Which message passed checks and changed where money goes?", "Authentication proves the domain, not the person.", "How do you reach the real vendor and not the attacker?", "Money moves fast. Who can freeze it?"],
+    ["Who was supposedly calling, and where were they?", "Which of these can an attacker know or fake?", "Look at the sign-in log a minute after the new device.", "What does a password reset leave working?"]
+  ];
+  return H[g.sc][g.t];
+}
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261023-0340Z", STAMP = "2026-10-23T03:40:23Z", KEY = "lure.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Like a real Monday."], nudge: ["Nudge", "Asks a question when a message wants money, credentials, codes or access, and when your time runs low."], coach: ["Coach", "Shows what the expert would do with each message, and why. Saved as an assisted run."] };
+const MIS = {
+  inbox: { icon: "📧", name: "Monday inbox", tag: "Email: shared files, policy updates, a vendor's bank change." },
+  sms: { icon: "📱", name: "Pocket", tag: "Texts: tolls, parcels, banks, a boss with a \"new number\"." },
+  desk: { icon: "🎧", name: "The help desk", tag: "Calls: you're the agent. Who gets a reset?" },
+  wire: { icon: "🏦", name: "Wire Friday", tag: "Payments: bank changes, CEO pressure, a video call." },
+  room: { icon: "🔐", name: "The locked room", tag: "After a breach: read the clues, open four locks." }
+};
+const ORDER = ["inbox", "sms", "desk", "wire", "room"];
+const ACTL = {
+  email: { act: "Do what it asks", verify: "Verify another way", report: "Report as phishing", ignore: "Ignore / archive" },
+  sms: { act: "Do what it asks", verify: "Check via app or a number I trust", report: "Report as junk", ignore: "Delete" },
+  call: { act: "Do what they ask", verify: "Call back on the number on file", report: "Escalate to security", ignore: "Decline politely" }
+};
+const ASKW = { none: "nothing", click: "a click", login: "a sign-in", code: "a code", data: "information", install: "an install", pay: "a payment", reset: "a reset", reply: "a reply", call: "a phone call to their number" };
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "room" ? "lock " + Math.min(4, G.t + 1) + " of 4" : (G.t + 1) + " of " + G.msgs.length + " · " + G.time + " min left"} · ${ADV[c.adv][0].toLowerCase()}` : "phishing · smishing · vishing"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, FB = null;
+function build(c) { if (c.m === "room") { const g = roomNew(c.seed); for (const a of c.actions) roomStep(g, a); return g; } const g = lureNew(c.m, c.seed); for (const a of c.actions) lureStep(g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  if (store.cur.m === "room") playRoom(); else playQueue();
+  hdr();
+}
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+
+// ===== the message queue =====
+function msgHTML(m) {
+  const det = m.ch === "email" ? `<div class="ad">${esc(m.addr)}${m.replyTo ? `<br>Reply-to: ${esc(m.replyTo)}` : ""}</div>` : "";
+  const link = m.link ? `<div style="margin-top:10px"><button type="button" class="lnk" id="lk">${esc(m.link.text)}</button><span class="peek hide" id="lkp">Goes to: ${esc(m.link.href)}<br><span class="mute">(You looked without clicking. Nothing happened.)</span></span></div>` : "";
+  const att = m.attach ? `<div><button type="button" class="att" id="at">📎 ${esc(m.attach)}</button><span class="peek hide" id="atp">File type: .${esc(m.attach.split(".").pop())}${/\.(html|zip|iso)$/.test(m.attach) ? " (not a document)" : ""}</span></div>` : "";
+  if (m.ch === "sms") return `<div class="msg"><div class="mh"><span class="fr">${esc(m.from)}</span><div class="ad">Text message</div></div><div class="bubble">${esc(m.body)}</div>${link || att ? `<div style="padding:0 12px 12px">${link}${att}</div>` : ""}</div>`;
+  if (m.ch === "call") return `<div class="msg"><div class="mh"><div class="callbar"><div class="dot" aria-hidden="true">${/video/i.test(m.phone || "") ? "🎥" : "📞"}</div><div><span class="fr">${esc(m.from)}</span><div class="ad">${esc(m.phone || "")} · ${esc(m.subj)}</div></div></div></div><div class="mb">${esc(m.body)}</div></div>`;
+  return `<div class="msg"><div class="mh"><span class="fr">${esc(m.from)}</span>${det}</div><div class="mb"><div class="subj">${esc(m.subj)}</div>${esc(m.body)}${link}${att}</div></div>`;
+}
+function playQueue() {
+  const g = G, M = MISSIONS[g.m], m = g.msgs[g.t], L = ACTL[m.ch], done = g.hist.length;
+  const lab = { ...L }; if (m.ask === "none") lab.act = m.ch === "call" ? "Help them" : "Read it, carry on";
+  const btn = a => `<button type="button" data-a="${a}" ${COST[a] > g.time ? "disabled" : ""}>${lab[a]}<small>${COST[a] ? COST[a] + " min" : "no time"}${a === "act" && m.ask !== "none" ? " · gives " + ASKW[m.ask] : ""}</small></button>`;
+  const ex = lureExpert(g), why = { act: m.ask === "none" ? "It asks for nothing. Read it and move on." : "Low stakes and nothing looks off. Carry on.", verify: m.ch === "call" ? "Identity requests always get a callback to the number on file. Caller ID and personal details prove nothing." : "It asks for " + ASKW[m.ask] + ". Even if it looks clean, confirm through a channel you already have.", report: "There are visible warning signs and it wants something. Report it; it probably went to others too.", ignore: "You're out of time to check it properly, so don't act on it." }[ex];
+  const nudge = g.time < 8 && g.msgs.length - g.t > 2 ? `${g.time} minutes left for ${g.msgs.length - g.t} more. Save verification for the requests that could cost the most.` : STAKES_HI.includes(m.ask) ? `This wants ${ASKW[m.ask]}. If it were fake, how would you find out without using anything in the message itself?` : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">You are ${esc(M.role)}</span><h2>${esc(M.name)}</h2>${done ? "" : `<p>${esc(M.intro)}</p>`}${pace(done, g.msgs.length, `${done} of ${g.msgs.length} handled`, `${g.time} min of attention left`)}</div>
+    ${FB ? `<div class="card fb">${FB}</div>` : ""}
+    <div class="card">${msgHTML(m)}
+      <div class="acts">${btn("act")}${btn("verify")}${btn("report")}${btn("ignore")}</div>
+      ${advHTML(`<b>${esc(lab[ex])}</b>. ${why}`, nudge)}</div>${quitHTML()}`;
+  if ($("lk")) $("lk").onclick = () => $("lkp").classList.toggle("hide");
+  if ($("at")) $("at").onclick = () => $("atp").classList.toggle("hide");
+  document.querySelectorAll(".acts button").forEach(b => b.onclick = () => {
+    const a = b.dataset.a; store.cur.actions.push(a); const rec = lureStep(G, a); save();
+    FB = feedback(m, rec);
+    if (G.over) return finish();
+    playQueue(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  wireQuit();
+}
+function feedback(m, rec) {
+  const who = m.ch === "call" ? "the caller" : esc(m.from);
+  if (rec.late) return `<b>Out of time.</b> You didn't get to the message from ${who}.`;
+  if (rec.a === "verify") return `<b>You checked through a channel you trust.</b> ${esc(m.verify)}${m.mal ? " It's been reported for you." : ""}`;
+  if (rec.a === "report") return m.ch === "call" ? `<b>Escalated.</b> Security will look into the call from ${who}.` : `<b>Reported.</b> The security team will review the message from ${who}.`;
+  if (rec.a === "ignore") return m.ch === "call" ? `<b>Declined.</b>` : `<b>Archived.</b>`;
+  return m.ask === "none" ? `<b>Noted.</b>` : `<b>Done.</b> Nothing unusual seemed to happen.`;
+}
+
+// ===== the locked room =====
+function playRoom() {
+  const g = G, C = g.C, L = C.locks[Math.min(g.t, 3)], last = g.hist[g.hist.length - 1];
+  $("playBody").innerHTML = `<div class="card"><span class="act">Escape-room investigation</span><h2>${esc(C.title)}</h2><p>${esc(C.story)}</p>
+      <div class="locks" aria-label="${g.t} of 4 locks open">${[0, 1, 2, 3].map(i => i < g.t ? "🔓" : "🔒").join("")}</div>${pace(g.t, 4, `${g.t} of 4 locks open`, `wrong tries ${g.wrong.reduce((a, b) => a + b, 0)} · hints ${g.hints.reduce((a, b) => a + b, 0)}`)}</div>
+    ${g.t > 0 && last && last.ok ? `<div class="card fb"><b>Lock ${g.t} opens.</b> ${esc(C.locks[g.t - 1].why)}</div>` : ""}
+    <div class="card"><h2>Clue files</h2>${C.clues.map(([t, rows], i) => `<details class="clue" ${i === 0 ? "open" : ""}><summary>${esc(t)}</summary><div style="overflow-x:auto"><table><tr>${rows[0].map(h => `<th>${esc(h)}</th>`).join("")}</tr>${rows.slice(1).map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></div></details>`).join("")}</div>
+    <div class="card" id="lockCard"><h2>Lock ${g.t + 1}: ${esc(L.q)}</h2>
+      ${choice("pick", "Choose a key", L.opts.map((o, i) => [i, esc(o)]), -1)}
+      ${last && !last.ok && !last.hint && last.t === g.t ? note("That key doesn't fit. Check the clue files again.", "") : ""}
+      ${g.hints[g.t] ? note(`<b class="tag">Hint</b>${esc(hintFor(g))}`, "adv") : ""}
+      <div style="height:10px"></div><button class="big" id="try" disabled>Try this key</button>
+      <div style="height:8px"></div><button class="ghost" id="hint" style="width:100%" ${g.hints[g.t] ? "disabled" : ""}>Hint (costs 60 points)</button>
+      ${store.cur.adv === "coach" ? note(`<b class="tag">Coach</b>The answer is "${esc(L.opts[L.a])}". ${esc(L.why)}`, "adv") : ""}</div>${quitHTML()}`;
+  wire();
+  $("pick").addEventListener("input", () => { $("try").disabled = +$("pick").value < 0; });
+  $("try").onclick = () => { const a = { choice: +$("pick").value }; store.cur.actions.push(a); const r = roomStep(G, a); save(); if (G.over) return finish(); playRoom(); hdr(); if (!r.ok) { $("lockCard").classList.add("shake"); $("lockCard").scrollIntoView({ block: "center" }); } else window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("hint").onclick = () => { const a = { hint: true }; store.cur.actions.push(a); roomStep(G, a); save(); playRoom(); $("lockCard").scrollIntoView({ block: "center" }); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "room") { you = roomPoints(g); ex = 1000; nv = 460; }
+  else { you = lurePoints(g); ex = lurePoints(runLure(c.m, c.seed, "expert")); nv = lurePoints(runLure(c.m, c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, actions: c.actions.slice(), score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { inbox: "trust everything", sms: "trust everything", desk: "help every caller", wire: "pay what's asked", room: "guessing" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = ${L.m === "room" ? "flawless" : "expert"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)}">${L.m === "room" ? "flawless" : "expert"} 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  if (L.m === "room") return debriefRoom(g);
+  const h = g.hist, msgs = g.msgs, mal = h.filter(x => x.mal), legit = h.filter(x => !x.mal);
+  const comp = mal.filter(x => x.a === "act").length, caught = mal.filter(x => x.a === "verify" || x.a === "report").length;
+  const falseA = legit.filter(x => x.a === "report").length, needs = legit.filter(x => msgs[x.k].need === "act"), workDone = needs.filter(x => x.a === "act" || x.a === "verify").length;
+  const hiStakes = h.filter(x => STAKES_HI.includes(msgs[x.k].ask)), hiChecked = hiStakes.filter(x => x.a !== "act").length;
+  const protect = h.reduce((s, x) => s + x.protect, 0), maxProtect = mal.reduce((s, x) => s + msgs[x.k].reach, 0);
+  const clean = mal.filter(x => !msgs[x.k].flags.filter(f => f !== "urgency" && f !== "unknownnum").length);
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Times you did what an attack asked", v: comp, good: 0, ok: 1, hi: false, show: `${comp} of ${mal.length} attacks`, dir: "Ideally 0.", why: "Each one gave away " + (comp ? h.filter(x => x.mal && x.a === "act").map(x => ASKW[msgs[x.k].ask]).join(", ") : "nothing") + "." },
+    { name: "Attacks caught (reported or verified)", v: mal.length ? caught / mal.length : 1, good: 0.85, ok: 0.6, hi: true, show: `${caught} of ${mal.length}`, dir: "Ideally all of them.", why: "Ignoring keeps you safe, but only a report protects anyone else." },
+    { name: "Colleagues protected by early reports", v: maxProtect ? protect / maxProtect : 1, good: 0.6, ok: 0.35, hi: true, show: `${protect} of ${maxProtect} who got the same attack`, dir: "Higher is better.", why: "The earlier the report, the fewer people click." },
+    { name: "High-stakes requests you checked first", v: hiStakes.length ? hiChecked / hiStakes.length : 1, good: 0.85, ok: 0.6, hi: true, show: `${hiChecked} of ${hiStakes.length}`, dir: "Ideally all.", why: "Money, sign-ins, codes, resets and installs deserve a second channel." },
+    { name: "Real work done", v: needs.length ? workDone / needs.length : 1, good: 0.85, ok: 0.65, hi: true, show: `${workDone} of ${needs.length}`, dir: "Ideally all.", why: "Suspecting everything isn't security; the job still has to get done." },
+    { name: "False alarms", v: falseA, good: 0, ok: 1, hi: false, show: falseA, dir: "Ideally 0.", why: "Each costs the security team time. (Still better than a click.)" }]);
+  $("dRevealH").textContent = "What each one really was";
+  $("dReveal").innerHTML = h.map(x => { const ms = msgs[x.k], tells = ms.flags.filter(f => f !== "urgency" || ms.mal);
+    return `<div class="rv"><span class="pill ${ms.mal ? "m" : "l"}">${ms.mal ? "ATTACK" : "REAL"}</span><b>${esc(ms.ch === "email" ? ms.subj : ms.from + (ms.subj ? ": " + ms.subj : ""))}</b>
+      <div class="sub">You: ${esc(ACTL[ms.ch][x.a])}${x.late ? " (out of time)" : ""} → <b class="${x.pts >= 0 ? "ok" : "no"}">${esc(x.outcome)}</b>${x.protect ? ` · ${x.protect} colleagues protected` : ""}</div>
+      <div class="sub">${ms.mal ? (tells.length ? "Warning signs: " + tells.map(f => esc(FLAG[f])).join(" ") : "<b>No visible warning signs.</b> Only verifying would have caught it.") : tells.length ? "Looked suspicious because: " + tells.map(f => esc(FLAG[f])).join(" ") + " But it was real." : ""}</div>
+      <div class="sub">${esc(ms.lesson)}</div></div>`; }).join("");
+  $("dLesson").innerHTML = `<p>${comp ? `<b>You did what ${comp} attack${comp > 1 ? "s" : ""} asked, and nothing seemed to happen at the time.</b> That's normal: a stolen password or a redirected payment is silent until it isn't. ` : "<b>No attack got what it wanted.</b> "}${clean.length ? `${clean.length} of the attacks here had <b>no visible warning signs</b>; ${clean.filter(x => x.a === "verify").length} of those you caught by verifying. ` : ""}The expert's rule is simple: if it asks for money, a sign-in, a code, a reset or an install, confirm it through a channel you already had; if it shows warning signs, report it fast; otherwise get on with your work.</p><p><b>Carry this out:</b> pick the three channels you'd use to check a request at work: your manager's number, the vendor file, the IT portal. Know them before you need them.</p>`;
+}
+function debriefRoom(g) {
+  const C = g.C, wr = g.wrong.reduce((a, b) => a + b, 0), hn = g.hints.reduce((a, b) => a + b, 0);
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Wrong keys tried", v: wr, good: 0, ok: 2, hi: false, show: wr, dir: "Ideally 0.", why: "Each costs 90 points: guessing isn't investigating." },
+    { name: "Hints used", v: hn, good: 0, ok: 1, hi: false, show: hn + " of 4", dir: "Ideally 0.", why: "Each costs 60." }]);
+  $("dRevealH").textContent = "The attack chain";
+  $("dReveal").innerHTML = C.locks.map((L, i) => `<div class="rv"><b>${i + 1}. ${esc(L.q)}</b><div class="sub">${esc(L.opts[L.a])}. ${esc(L.why)}${g.wrong[i] ? ` <span class="no">(${g.wrong[i]} wrong ${g.wrong[i] > 1 ? "tries" : "try"})</span>` : ""}</div></div>`).join("");
+  $("dLesson").innerHTML = `<p>${["Phishing gets the password; MFA fatigue gets past the second factor; a quiet mail rule keeps them hidden. Phishing-resistant MFA breaks the chain at the step where people are weakest.", "The message passed every technical check because it came from the vendor's real account. Only a callback to a number already on file would have reached the real vendor, and once money moves, speed of reporting decides whether any comes back.", "The caller knew everything an attacker can look up, and caller ID was spoofed. A callback to the directory number is the one check that doesn't depend on what the caller knows."][g.sc]}</p><p><b>Carry this out:</b> for your own accounts, find out which of these steps your organisation would catch, and which nobody watches.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("lu.t", "1"); localStorage.removeItem("lu.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

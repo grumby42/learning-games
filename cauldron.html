@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Cauldron</title>
+<!-- BUILD: ARCD-20261027-1729Z | SHIPPED: 2026-10-27T17:29:13Z -->
+<meta name="build-id" content="ARCD-20261027-1729Z">
+<meta name="shipped-utc" content="2026-10-27T17:29:13Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#0f766e;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#2dd4bf;--acc-ink:#04201d;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#2dd4bf;--acc-ink:#04201d;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.pot{display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card);width:100%;text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+.pot[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 2px var(--acc)}
+.pot .nm{flex:1;min-width:0}
+.ci{position:relative;height:14px;background:var(--chip);border-radius:7px;margin-top:4px}
+.ci i{position:absolute;top:2px;height:10px;border-radius:5px}
+.ci b{position:absolute;top:0;width:2px;height:14px;background:var(--ink)}
+.ci .z{position:absolute;top:-2px;width:1px;height:18px;background:var(--mute)}
+.jar{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0}.jar i{width:10px;height:10px;border-radius:50%;background:var(--chip)}.jar i.y{background:var(--good)}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Cauldron</h1><div class="meta" id="hdr">spells · trials · evidence</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>The realm is full of cures. Most don't work.</h2>
+    <p class="sub" style="margin:0">Witches, wizards and wise-women bring the court their remedies, charms and potions. You're the court's examiner. Design fair tests, read the results honestly, and decide what the realm adopts. Some cures are real, and the realm needs them. 1000 means you matched an examiner who designs and judges perfectly, on the same patients.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">A made-up realm and made-up remedies. The methods, and the history in Learn, are real.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No examination in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Four ways a test fools you</h2>
+    <details open><summary>People get better anyway</summary><p>Warts vanish, coughs clear and headaches lift on their own. Give any remedy to sick people and many will recover. Without a comparison group of similar people who didn't get it, you can't tell the remedy from the passing of time. Worse, people seek cures when they feel worst, so they often improve afterwards regardless: regression to the mean.</p></details>
+    <details><summary>Believing makes you better (or say you are)</summary><p>Patients who know they're being treated often feel and report improvement, and examiners who expect improvement tend to see it. This matters most when the outcome is a judgement, like pain, sleep or mood, and least for things you can measure, like a wound that has closed. The remedy is a dummy treatment that looks the same, with patients (and ideally the people judging them) not knowing who got which: blinding.</p></details>
+    <details><summary>The healer picks the patients</summary><p>Let a healer choose who gets the remedy, and they'll pick, often without meaning to, the patients most likely to recover. Drawing lots makes the groups alike in every way you can and can't see. That's randomisation.</p></details>
+    <details><summary>Too few patients</summary><p>With ten patients a group, chance alone can make a useless remedy look good or a real one look useless. Bigger trials cost more but blur less.</p></details>
+    <details><summary>Most claims are false</summary><p>If only about 3 in 10 claims are real, a single encouraging result shouldn't convince you. Ask how likely that result would be if the remedy did nothing. Then weigh it against how rare real remedies are. That's Bayes' rule, and it's how this game scores your verdicts.</p></details>
+  </div>
+  <div class="card"><h2>The winner's curse</h2>
+    <details open><summary>Why the best result is usually too good</summary><p>Test sixteen potions in small trials and the one that looks best is partly the best potion and partly the luckiest trial. Pick the top result and you've selected for luck as well as for quality, so its true effect is almost always smaller than it looked. A second, independent trial (a replication) shows how much was luck. Without one, the honest move is to shrink every first result back toward what's typical before ranking them.</p></details>
+  </div>
+  <div class="card"><h2>Stopping early</h2>
+    <details open><summary>Every look is another roll of the dice</summary><p>A p-value under 0.05 means a useless remedy would look at least this good about 1 time in 20, but that promise holds for one look at a trial of a size fixed in advance. Check after every batch and stop the first time you cross the line, and a useless remedy gets a fresh chance at each look. Statisticians worked this out for real trials in the late 1960s and 1970s: one analysis (McPherson, 1974) found that ten unadjusted looks push the real false-alarm rate from 5% to nearly 20%. In this game's trials (simulated), checking for p under 0.05 at all twelve looks lets a useless remedy through about 11% of the time, against under 3% for one look at the end (counting only results in the remedy's favour). And when the peeker adopts a remedy that really works, the gap it saw overstates the true effect by about 15 points on average.</p></details>
+    <details><summary>Stopping on a high overstates the effect</summary><p>A trial that stops because the gap looked big has, by construction, stopped on a good run. A 2010 review in <i>JAMA</i> (Bassler and colleagues) compared 91 trials stopped early for benefit with 424 similar trials that ran their course. The early-stopped trials reported effects that were, on average, noticeably larger than the full-length ones, and the overstatement was worst in small trials with fewer than 500 events.</p></details>
+    <details><summary>Looking is fine; the bar must match</summary><p>Real trials are watched while they run, because it would be wrong to keep giving patients a dummy once a remedy has clearly worked, or to keep giving a remedy that's clearly useless or harmful. The answer is a stopping rule set in advance. A simple one, from Haybittle (1971) and Peto and colleagues (1976), stops early only if p is under 0.001 and keeps the usual 0.05 for the final analysis. Others, like Pocock's and O'Brien and Fleming's, spread the bar across the looks. The perfect examiner in this game uses Bayes' rule at every look, which behaves in a similar way: it needs much stronger evidence to stop for "it works" after a few patients than after many, and it stops for "this isn't going anywhere" as readily as for success.</p></details>
+  </div>
+  <div class="card"><h2>History</h2>
+    <details open><summary>Lind and the scurvy trial, 1747</summary><p>James Lind, a naval surgeon, took twelve sailors with scurvy who were in similar condition and gave pairs of them six different treatments, including cider, vinegar, sea water and citrus fruit. The two given oranges and lemons recovered far faster than the others. It's often called the first controlled clinical trial. Even so, citrus didn't become standard Royal Navy issue until decades later.</p></details>
+    <details><summary>The commission that tested magic, 1784</summary><p>Franz Mesmer claimed to heal with "animal magnetism", an invisible fluid. The French king appointed a commission that included Benjamin Franklin and Antoine Lavoisier. Its members tested the claim with blindfolds: patients reacted when they believed they were being magnetised and didn't when they weren't told. The commission concluded the effects came from imagination. It's among the first uses of blinding in a test.</p></details>
+    <details><summary>Wald and the weapons tests, 1943</summary><p>During the Second World War, a Statistical Research Group at Columbia University advised the US military on, among other things, how to test weapons and supplies without using more samples than needed. Abraham Wald worked out the sequential probability ratio test: after each test, either accept, reject, or test one more, with bars set so the overall error rates stay where you want them. It first appeared in 1943 in a restricted wartime report. Wald published it openly in 1945, and his book followed in 1947. The same idea now underlies the rules for when medical trials may stop early.</p></details>
+    <details><summary>Foxglove, 1785</summary><p>The physician William Withering heard of a country woman's herbal remedy for dropsy, the swelling that comes with failing hearts. Of its many herbs he picked out foxglove. He spent about ten years trying it in different preparations and doses, recording his failures as well as his successes. In 1785 he published accounts of 163 of his own cases. Digitalis drugs from foxglove are still used. Folk remedies sometimes hold real medicine; testing is how you find out which.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>The James Lind Library (jameslindlibrary.org): the history of fair tests of treatments.</li>
+    <li>Evans, I., Thornton, H., Chalmers, I. &amp; Glasziou, P. <i>Testing Treatments</i> (2nd ed., 2011).</li>
+    <li>Goldacre, B. <i>Bad Science</i> (2008).</li>
+    <li>Wald, A. <i>Sequential Analysis</i> (1947): the founding book on deciding as the data arrive.</li>
+    <li>Pocock, S. J. <i>Clinical Trials: A Practical Approach</i> (1983).</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The trial: 3 in 10 claims are real. A real remedy raises the recovery rate by 15–27 points. The natural recovery rate is only roughly known (up to 25 points either side of the stated figure). Unblinded patients and judges add up to 30 points of apparent improvement for judged outcomes and up to 5 for measured ones. When the healer picks patients, they add up to 20 points. Results are drawn patient by patient from the seed, so the same patients appear whatever design you choose. Your verdict is scored by the probability, given your data, that it's right (Bayes' rule, averaging over the unknowns). Your design is scored by the accuracy it buys on average, above simply rejecting everything, minus its cost (0.15 per patient, 3 for dummy remedies). Each point of verdict accuracy is worth 2. The winner's curse: true potion effects average −2 points with a spread of 6; first trials are noisy (spread 14), replications are tighter (spread 4) and cost 2 each. Each adopted potion is valued at what both its trials together say about it, ×4 per point, so luck matters little. The expert replicates the five most promising by optimistic estimate, then adopts up to three whose shrunken estimate is positive. Stopping early: 3 in 10 remedies are real; a real one raises recovery by 15–27 points; the natural recovery rate is only roughly known (up to 12 points either side of the stated figure). Trials are fair (lots, blind, measured), so the only question is when to stop. Each batch adds 5 patients a group and costs 1.5 points; there are at most 12 batches. Adopting a real remedy is worth +300, adopting a useless one −300, rejecting 0. The perfect examiner works backwards through every possible result at every look (Bayes' rule plus dynamic programming). Each of your choices is scored by how much expected value it gave up compared with the best choice at that moment, so luck doesn't move the score. The apprentice's p-value is a standard two-sided test comparing two proportions. Real trials are far larger and their stopping rules are fixed before they start; batch size, costs and stakes are this game's simplification.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// CAULDRON — testing the claims of witches and wizards: experiment design and judging evidence.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const LOGF = (() => { const a = [0]; for (let i = 1; i <= 100; i++) a[i] = a[i - 1] + Math.log(i); return a; })();
+const binom = (k, n, p) => { p = clamp(p, 1e-6, 1 - 1e-6); return Math.exp(LOGF[n] - LOGF[k] - LOGF[n - k] + k * Math.log(p) + (n - k) * Math.log(1 - p)); };
+
+// ---------- Mission 1: the trial ----------
+const TR = { claims: 8, prior: 0.3, sizes: [10, 20, 40], perPatient: 0.15, blindCost: 3, selMax: 0.2, bSpread: 0.25, stake: 200 };
+const TR_POOL = [
+  { name: "Moonwort salve", who: "a hedge-witch", ail: "warts", out: "the warts are gone after a month", subj: false, b0: 0.35 },
+  { name: "The hummed charm", who: "a travelling wizard", ail: "headaches", out: "the patient says the headache eased", subj: true, b0: 0.5 },
+  { name: "Willowbark tea", who: "a village wise-woman", ail: "fever aches", out: "the patient reports less aching", subj: true, b0: 0.4 },
+  { name: "Lodestone bath", who: "a court magician", ail: "joint pains", out: "the patient says the pain is better", subj: true, b0: 0.3 },
+  { name: "Tincture of purple bells", who: "an old herbwife", ail: "swelling of the legs", out: "the swelling measurably goes down", subj: false, b0: 0.2 },
+  { name: "Sea-lemon cordial", who: "a ship's cook", ail: "the sailors' bleeding gums", out: "the gums heal by inspection", subj: false, b0: 0.15 },
+  { name: "Weapon salve", who: "an alchemist", ail: "sword cuts (rubbed on the blade, not the wound)", out: "the wound closes cleanly", subj: false, b0: 0.6 },
+  { name: "Starlight water", who: "an astrologer", ail: "poor sleep", out: "the patient says they slept well", subj: true, b0: 0.45 },
+  { name: "Raven-feather amulet", who: "a witch of the fens", ail: "coughs", out: "the cough is gone within a week", subj: false, b0: 0.55 },
+  { name: "Bitter-root draught", who: "the apothecary's apprentice", ail: "stomach cramps", out: "the patient says the cramps stopped", subj: true, b0: 0.5 },
+  { name: "Silver-thread binding", who: "a wandering enchantress", ail: "sprained ankles", out: "the patient walks without a limp in a week", subj: false, b0: 0.45 },
+  { name: "Ember-smoke inhalation", who: "a fire-mage", ail: "melancholy", out: "the patient says their spirits lifted", subj: true, b0: 0.3 }];
+const TR_CTRL = ["skip", "none", "open", "blind"];
+function trNew(seed) {
+  const r = rng(seed * 73 + 19), idx = TR_POOL.map((_, i) => i);
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const claims = idx.slice(0, TR.claims).map(i => { const c = TR_POOL[i], pmax = c.subj ? 0.3 : 0.05;
+    return { ...c, real: r() < TR.prior, delta: 0.15 + 0.12 * r(), b: clamp(c.b0 + (r() * 2 - 1) * TR.bSpread, 0.03, 0.9), p: r() * pmax, pmax, s: r() * TR.selMax, u1: Array.from({ length: 40 }, () => r()), u0: Array.from({ length: 40 }, () => r()) }; });
+  return { kind: "tr", m: "tr", seed, claims, t: 0, phase: "design", design: null, data: null, rec: [], over: false };
+}
+function trRates(c, d, b, p, s, real) { const sel = d.assign === "healer" ? s : 0, plac = p; const t = b + (real ? c.delta : 0) + plac + sel, cc = d.ctrl === "blind" ? b + plac : b; return [clamp(t, 0.01, 0.99), clamp(cc, 0.01, 0.99)]; }
+const trCost = d => d.ctrl === "skip" ? 0 : (d.ctrl === "none" ? d.n : 2 * d.n) * TR.perPatient + (d.ctrl === "blind" ? TR.blindCost : 0);
+function trGrid(c, d) { const G = [], bs = [-1, -0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1].map(x => clamp(c.b0 + x * TR.bSpread, 0.03, 0.9)), ps = [0, 0.25, 0.5, 0.75, 1].map(x => x * c.pmax), ss = d.assign === "healer" ? [0, 0.25, 0.5, 0.75, 1].map(x => x * TR.selMax) : [0];
+  for (const b of bs) for (const p of ps) for (const s of ss) G.push([b, p, s]); return G; }
+// likelihood of data under "real" and "not real", averaging over what you don't know (natural recovery, placebo, selection)
+function trLik(c, d, k1, k0) { const G = trGrid(c, d); let L1 = 0, L0 = 0;
+  for (const [b, p, s] of G) { const [t1, c1] = trRates(c, d, b, p, s, true), [t0, c0] = trRates(c, d, b, p, s, false);
+    L1 += binom(k1, d.n, t1) * (d.ctrl === "none" ? 1 : binom(k0, d.n, c1)); L0 += binom(k1, d.n, t0) * (d.ctrl === "none" ? 1 : binom(k0, d.n, c0)); }
+  return [L1 / G.length, L0 / G.length]; }
+function trPost(c, d, k1, k0) { const [L1, L0] = trLik(c, d, k1, k0); return TR.prior * L1 / (TR.prior * L1 + (1 - TR.prior) * L0); }
+const TR_BASE = TR.stake * Math.max(TR.prior, 1 - TR.prior);
+// expected % of correct verdicts this design buys (above simply rejecting everything), minus its cost
+function trDesignEV(c, d) {
+  if (d.ctrl === "skip") return 0;
+  let acc = 0; const K0 = d.ctrl === "none" ? [0] : Array.from({ length: d.n + 1 }, (_, i) => i);
+  const G = trGrid(c, d), pre = G.map(([b, p, s]) => [trRates(c, d, b, p, s, true), trRates(c, d, b, p, s, false)]);
+  for (let k1 = 0; k1 <= d.n; k1++) for (const k0 of K0) { let L1 = 0, L0 = 0;
+    for (const [[t1, c1], [t0, c0]] of pre) { L1 += binom(k1, d.n, t1) * (d.ctrl === "none" ? 1 : binom(k0, d.n, c1)); L0 += binom(k1, d.n, t0) * (d.ctrl === "none" ? 1 : binom(k0, d.n, c0)); }
+    acc += Math.max(TR.prior * L1, (1 - TR.prior) * L0) / G.length; }
+  return TR.stake * acc - TR_BASE - trCost(d);
+}
+const TR_DESIGNS = [{ ctrl: "skip", assign: "lots", n: 10 }]; for (const ctrl of ["none", "open", "blind"]) for (const assign of ["healer", "lots"]) for (const n of TR.sizes) TR_DESIGNS.push({ ctrl, assign, n });
+const trEVcache = new Map();
+function trEVs(g, i) { const k = g.seed + ":" + i; if (!trEVcache.has(k)) trEVcache.set(k, TR_DESIGNS.map(d => trDesignEV(g.claims[i], d))); return trEVcache.get(k); }
+const trDIdx = d => TR_DESIGNS.findIndex(x => x.ctrl === d.ctrl && (d.ctrl === "skip" || (x.assign === d.assign && x.n === d.n)));
+function trRun(c, d) { const [t, cc] = trRates(c, d, c.b, c.p, c.s, c.real); const k1 = c.u1.slice(0, d.n).filter(u => u < t).length, k0 = d.ctrl === "none" ? 0 : c.u0.slice(0, d.n).filter(u => u < cc).length; return { k1, k0 }; }
+// actions: { t: "design", ctrl, assign, n } then { t: "verdict", v: true|false }
+function trStep(g, a) {
+  if (g.over) return; const c = g.claims[g.t];
+  if (g.phase === "design" && a.t === "design") {
+    const d = { ctrl: TR_CTRL.includes(a.ctrl) ? a.ctrl : "open", assign: a.assign === "healer" ? "healer" : "lots", n: TR.sizes.includes(+a.n) ? +a.n : 20 };
+    const evs = trEVs(g, g.t), ev = evs[trDIdx(d)], best = Math.max(...evs);
+    if (d.ctrl === "skip") { g.rec.push({ i: g.t, d, ev, best, bestD: TR_DESIGNS[evs.indexOf(best)], post: TR.prior, verdict: false, vq: 0, real: c.real, cost: 0 }); g.t++; if (g.t >= g.claims.length) g.over = true; return; }
+    g.design = d; g.data = trRun(c, d); g.data.post = trPost(c, d, g.data.k1, g.data.k0); g.phase = "verdict"; g.pendEV = ev; g.pendBest = best; return;
+  }
+  if (g.phase === "verdict" && a.t === "verdict") {
+    const post = g.data.post, v = !!a.v, vq = TR.stake * ((v ? post : 1 - post) - Math.max(post, 1 - post));
+    g.rec.push({ i: g.t, d: g.design, ev: g.pendEV, best: g.pendBest, bestD: TR_DESIGNS[trEVs(g, g.t).indexOf(g.pendBest)], k1: g.data.k1, k0: g.data.k0, post, verdict: v, vq, real: c.real, cost: trCost(g.design) });
+    g.t++; g.phase = "design"; g.design = null; g.data = null; if (g.t >= g.claims.length) g.over = true;
+  }
+}
+const trYou = g => g.rec.reduce((s, r) => s + r.ev + r.vq, 0), trBest = g => g.rec.reduce((s, r) => s + r.best, 0);
+function trExpert(g) { if (g.phase === "verdict") return { t: "verdict", v: g.data.post > 0.5 }; const evs = trEVs(g, g.t), d = TR_DESIGNS[evs.indexOf(Math.max(...evs))]; return { t: "design", ...d }; }
+function trNaive(g) { if (g.phase === "verdict") return { t: "verdict", v: g.data.k1 / g.design.n > 0.5 || (g.design.ctrl !== "none" && g.data.k1 > g.data.k0) }; return { t: "design", ctrl: "none", assign: "healer", n: 10 }; }   // try it on a few people the healer picks; believe it if most get better
+function runTR(seed, bot) { const g = trNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? trExpert : trNaive; let k = 0; while (!g.over && k++ < 50) trStep(g, f(g)); return g; }
+
+// ---------- Mission 2: the winner's curse ----------
+const WC = { rounds: 4, potions: 16, reps: 5, adopt: 3, mu: -0.02, tau: 0.06, s1: 0.14, s2: 0.04, repCost: 2, value: 400 };
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const WC_NAMES = ["Nettle", "Hemlock-free", "Briar", "Toadstone", "Mandrake", "Thistle", "Ashroot", "Mugwort", "Rue", "Henbit", "Elder", "Yarrow", "Comfrey", "Tansy", "Sorrel", "Wormwood", "Fennel", "Vervain", "Betony", "Burdock"];
+function wcNew(seed) {
+  const r = rng(seed * 79 + 23), rounds = [];
+  for (let k = 0; k < WC.rounds; k++) { const nm = [...WC_NAMES]; for (let i = nm.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [nm[i], nm[j]] = [nm[j], nm[i]]; }
+    rounds.push(Array.from({ length: WC.potions }, (_, i) => { const th = WC.mu + WC.tau * gauss(r); return { name: nm[i] + " " + ["draught", "philtre", "brew", "elixir"][Math.floor(r() * 4)], th, y1: th + WC.s1 * gauss(r), y2: th + WC.s2 * gauss(r) }; })); }
+  return { kind: "wc", m: "wc", seed, rounds, k: 0, phase: "rep", reps: [], rec: [], over: false };
+}
+// shrinkage: what the evidence says the true effect probably is
+function wcPost(p, replicated) { let w = 1 / WC.tau ** 2, m = WC.mu * w; w += 1 / WC.s1 ** 2; m += p.y1 / WC.s1 ** 2; if (replicated) { w += 1 / WC.s2 ** 2; m += p.y2 / WC.s2 ** 2; } return { m: m / w, sd: Math.sqrt(1 / w) }; }
+function wcStep(g, a) {
+  if (g.over) return; const R = g.rounds[g.k];
+  if (g.phase === "rep" && a.t === "rep") { g.reps = [...new Set((a.ids || []).map(x => x | 0).filter(x => x >= 0 && x < WC.potions))].slice(0, WC.reps); g.phase = "adopt"; return; }
+  if (g.phase === "adopt" && a.t === "adopt") {
+    const ids = [...new Set((a.ids || []).map(x => x | 0).filter(x => x >= 0 && x < WC.potions))].slice(0, WC.adopt);
+    const gain = ids.reduce((s, i) => s + wcPost(R[i], true).m, 0) * WC.value,   // valued by everything the realm eventually learns about each potion (both trials), which keeps luck small
+      cost = g.reps.length * WC.repCost;
+    g.rec.push({ k: g.k, reps: g.reps, ids, gain, cost, pts: gain - cost }); g.k++; g.reps = []; g.phase = "rep"; if (g.k >= WC.rounds) g.over = true;
+  }
+}
+const wcPoints = g => g.rec.reduce((s, r) => s + r.pts, 0);
+function wcExpert(g) {
+  const R = g.rounds[g.k];
+  if (g.phase === "rep") { const ord = R.map((p, i) => [i, wcPost(p, false)]).sort((a, b) => (b[1].m + b[1].sd) - (a[1].m + a[1].sd)); return { t: "rep", ids: ord.slice(0, WC.reps).map(x => x[0]) }; }
+  const ord = R.map((p, i) => [i, wcPost(p, g.reps.includes(i)).m]).filter(x => x[1] > 0.004).sort((a, b) => b[1] - a[1]); return { t: "adopt", ids: ord.slice(0, WC.adopt).map(x => x[0]) };
+}
+function wcNaive(g) { const R = g.rounds[g.k]; if (g.phase === "rep") return { t: "rep", ids: [] }; return { t: "adopt", ids: R.map((p, i) => [i, p.y1]).sort((a, b) => b[1] - a[1]).slice(0, WC.adopt).map(x => x[0]) }; }   // back the three best first results
+function runWC(seed, bot) { const g = wcNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? wcExpert : wcNaive; let k = 0; while (!g.over && k++ < 20) wcStep(g, f(g)); return g; }
+
+// ---------- Mission 3: stopping early ----------
+// A fair trial (lots drawn, blind, measured outcome) that grows in batches. You may look after every batch and stop.
+// Every look at a p-value is another chance for luck to cross the line, so "stop at the first p < 0.05" adopts too many duds.
+const SE = { claims: 6, prior: 0.3, batch: 5, looks: 12, cost: 1.5, stake: 300, dLo: 0.15, dHi: 0.27, bSpread: 0.12 };
+const SE_POOL = [
+  { name: "Feverfew posset", who: "a cottage witch", ail: "childbed fever", out: "the fever has broken by the third day", b0: 0.35 },
+  { name: "Cobweb poultice", who: "a battlefield hedge-wizard", ail: "festering cuts", out: "the wound is clean in a week", b0: 0.4 },
+  { name: "Bog-myrtle steam", who: "a marsh-witch", ail: "the croup", out: "the child breathes clear by morning", b0: 0.45 },
+  { name: "Hawthorn syrup", who: "a royal apothecary", ail: "racing hearts", out: "the pulse is steady at the next count", b0: 0.3 },
+  { name: "Wolfsbane-free tonic", who: "a reformed poisoner", ail: "the shaking ague", out: "the fits have stopped in a fortnight", b0: 0.25 },
+  { name: "Salt-and-honey wash", who: "a ship's surgeon", ail: "sore eyes", out: "the redness has gone in five days", b0: 0.5 },
+  { name: "Dragon's-blood resin", who: "a desert alchemist", ail: "bleeding gums", out: "the gums no longer bleed when pressed", b0: 0.2 },
+  { name: "Seven-herb bread", who: "a baker-mage", ail: "the wasting sickness", out: "the patient has gained weight in a month", b0: 0.3 },
+  { name: "Cold-iron tincture", who: "a smith-sorcerer", ail: "pale weakness", out: "the patient climbs the tower stair unaided", b0: 0.35 },
+  { name: "Chamomile smoke", who: "a hill-shaman", ail: "colic", out: "the infant sleeps the night through", b0: 0.4 }];
+function seNew(seed) {
+  const r = rng(seed * 83 + 29), idx = SE_POOL.map((_, i) => i), N = SE.batch * SE.looks;
+  for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  const claims = idx.slice(0, SE.claims).map(i => { const c = SE_POOL[i];
+    return { ...c, real: r() < SE.prior, delta: SE.dLo + (SE.dHi - SE.dLo) * r(), b: clamp(c.b0 + (r() * 2 - 1) * SE.bSpread, 0.05, 0.8), u1: Array.from({ length: N }, () => r()), u0: Array.from({ length: N }, () => r()) }; });
+  return { kind: "se", m: "se", seed, claims, t: 0, j: 0, k1: 0, k0: 0, rec: [], log: [], over: false };
+}
+// what the examiner doesn't know: the natural recovery rate (roughly) and, if real, the size of the effect
+function seHyps(c) { const H = [], bs = [-1, -0.5, 0, 0.5, 1].map(x => clamp(c.b0 + x * SE.bSpread, 0.05, 0.8)), ds = [0, 0.5, 1].map(x => SE.dLo + x * (SE.dHi - SE.dLo));
+  for (const b of bs) { H.push({ real: false, t: b, c: b, w: (1 - SE.prior) / bs.length }); for (const d of ds) H.push({ real: true, t: clamp(b + d, 0.01, 0.99), c: b, w: SE.prior / bs.length / ds.length }); } return H; }
+const lpow = (k, n, p) => k * Math.log(p) + (n - k) * Math.log(1 - p);
+function seWeights(H, n, k1, k0) { const l = H.map(h => Math.log(h.w) + lpow(k1, n, h.t) + lpow(k0, n, h.c)), mx = Math.max(...l), w = l.map(x => Math.exp(x - mx)), s = w.reduce((a, b) => a + b, 0); return w.map(x => x / s); }
+function sePost(c, n, k1, k0) { const H = seHyps(c), w = seWeights(H, n, k1, k0); return H.reduce((s, h, i) => s + (h.real ? w[i] : 0), 0); }
+// the perfect examiner: exact backward induction over every possible result at every look
+const seDPcache = new Map();
+function seDP(g, i) {
+  const key = g.seed + ":" + i; if (seDPcache.has(key)) return seDPcache.get(key); if (seDPcache.size >= SE.claims) seDPcache.clear();
+  const c = g.claims[i], H = seHyps(c), B = SE.batch, J = SE.looks, V = [], Q = [];
+  const pmf = H.map(h => [Array.from({ length: B + 1 }, (_, x) => binom(x, B, h.t)), Array.from({ length: B + 1 }, (_, x) => binom(x, B, h.c))]);
+  for (let j = J; j >= 0; j--) { const n = j * B, W = n + 1; V[j] = new Float64Array(W * W); Q[j] = new Array(W * W);
+    for (let k1 = 0; k1 <= n; k1++) for (let k0 = 0; k0 <= n; k0++) {
+      const w = seWeights(H, n, k1, k0), post = H.reduce((s, h, q) => s + (h.real ? w[q] : 0), 0), qa = SE.stake * (2 * post - 1);
+      let qg = -Infinity;
+      if (j < J) { const P1 = new Float64Array((B + 1) * (B + 1)); for (let q = 0; q < H.length; q++) { if (w[q] < 1e-12) continue; const [a, b] = pmf[q]; for (let x = 0; x <= B; x++) { const ax = a[x] * w[q]; for (let y = 0; y <= B; y++) P1[x * (B + 1) + y] += ax * b[y]; } }
+        const Wn = n + B + 1; qg = -SE.cost; for (let x = 0; x <= B; x++) for (let y = 0; y <= B; y++) qg += P1[x * (B + 1) + y] * V[j + 1][(k1 + x) * Wn + k0 + y]; }
+      const q3 = { go: qg, adopt: qa, reject: 0 }; Q[j][k1 * W + k0] = { ...q3, post }; V[j][k1 * W + k0] = Math.max(qg, qa, 0); } }
+  const res = { V, Q }; seDPcache.set(key, res); return res;
+}
+function seQ(g) { const D = seDP(g, g.t), W = g.j * SE.batch + 1; return D.Q[g.j][g.k1 * W + g.k0]; }
+const seBestAct = q => q.go >= q.adopt && q.go >= q.reject ? "go" : q.adopt > q.reject ? "adopt" : "reject";
+// two-sided two-proportion z test, the apprentice's "p-value"
+function seP(n, k1, k0) { if (!n) return 1; const p = (k1 + k0) / (2 * n), se = Math.sqrt(2 * p * (1 - p) / n); if (se === 0) return 1; const z = Math.abs(k1 - k0) / n / se; return 2 * (1 - Phi(z)); }
+function Phi(z) { const t = 1 / (1 + 0.2316419 * z), d = 0.3989422804 * Math.exp(-z * z / 2); return 1 - d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); }
+// actions: { t: "go" } runs the next batch; { t: "adopt" } / { t: "reject" } stops and decides
+function seStep(g, a) {
+  if (g.over) return; const c = g.claims[g.t], q = seQ(g), best = Math.max(q.go, q.adopt, q.reject);
+  let t = ["go", "adopt", "reject"].includes(a.t) ? a.t : "reject"; if (t === "go" && g.j >= SE.looks) t = "reject";
+  g.log.push({ i: g.t, j: g.j, t, reg: best - q[t], bestT: seBestAct(q) });
+  if (t === "go") { const n0 = g.j * SE.batch, n1 = n0 + SE.batch, tr = c.real ? clamp(c.b + c.delta, 0.01, 0.99) : c.b;
+    g.k1 += c.u1.slice(n0, n1).filter(u => u < tr).length; g.k0 += c.u0.slice(n0, n1).filter(u => u < c.b).length; g.j++; return; }
+  const n = g.j * SE.batch, D = seDP(g, g.t);
+  g.rec.push({ i: g.t, j: g.j, n, k1: g.k1, k0: g.k0, p: seP(n, g.k1, g.k0), post: q.post, verdict: t === "adopt", real: c.real, delta: c.real ? c.delta : 0, cost: g.j * SE.cost, v0: D.V[0][0], reg: g.log.filter(l => l.i === g.t).reduce((s, l) => s + l.reg, 0) });
+  g.t++; g.j = 0; g.k1 = 0; g.k0 = 0; if (g.t >= g.claims.length) g.over = true;
+}
+const seBest = g => g.claims.reduce((s, _, i) => s + seDP(g, i).V[0][0], 0), seYou = g => seBest(g) - g.log.reduce((s, l) => s + l.reg, 0);
+function seExpert(g) { return { t: seBestAct(seQ(g)) }; }
+function seNaive(g) { const n = g.j * SE.batch; if (n && g.k1 > g.k0 && seP(n, g.k1, g.k0) < 0.05) return { t: "adopt" }; return { t: g.j < SE.looks ? "go" : "reject" }; }   // look after every batch; adopt the moment p dips under 0.05
+function runSE(seed, bot) { const g = seNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? seExpert : seNaive; let k = 0; while (!g.over && k++ < SE.claims * (SE.looks + 2)) seStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-1729Z", STAMP = "2026-10-27T17:29:13Z", KEY = "cauldron.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Judge alone."], nudge: ["Nudge", "Warns when a design has a classic flaw, or a verdict runs against the evidence."], coach: ["Coach", "Shows the perfect examiner's design and what the evidence says. Saved as an assisted run."] };
+const MIS = {
+  tr: { icon: "⚗️", name: "The trial", tag: "Eight claims. Design each test, then judge it." },
+  wc: { icon: "🧪", name: "The winner's curse", tag: "Sixteen potions a season, five replications. Back the real ones." },
+  se: { icon: "⏳", name: "Stopping early", tag: "Six fair trials that grow batch by batch. Peek as often as you like; know when to stop." }
+};
+const ORDER = ["tr", "wc", "se"];
+const NEWF = { tr: s => trNew(s), wc: s => wcNew(s), se: s => seNew(s) }, STEPF = { tr: (g, a) => trStep(g, a), wc: (g, a) => wcStep(g, a), se: (g, a) => seStep(g, a) };
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "tr" ? "claim " + Math.min(G.t + 1, TR.claims) + " of " + TR.claims : c.m === "se" ? "remedy " + Math.min(G.t + 1, SE.claims) + " of " + SE.claims + " · look " + G.j + " of " + SE.looks : "season " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "spells · trials · evidence"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = NEWF[c.m](c.seed); for (const a of c.actions) STEPF[c.m](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ tr: playTR, wc: playWC, se: playSE })[store.cur.m](); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); STEPF[c.m](G, a); save(); if (G.over) return finish(); renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== the trial =====
+const CTRL_TXT = { skip: "Don't test it: reject it", none: "No comparison: just treat patients", open: "Compare with an untreated group", blind: "Compare with a dummy remedy, nobody told which (blind)" };
+let TPLAN = { ctrl: "open", assign: "lots", n: 20 };
+const dTxt = d => d.ctrl === "skip" ? "not tested" : `${{ none: "no comparison", open: "untreated comparison", blind: "blind dummy comparison" }[d.ctrl]}, ${d.assign === "lots" ? "lots drawn" : "healer picked"}, ${d.n}${d.ctrl === "none" ? "" : " per group"}`;
+const jar = (k, n) => `<div class="jar" aria-label="${k} of ${n} recovered">${Array.from({ length: n }, (_, i) => `<i class="${i < k ? "y" : ""}"></i>`).join("")}</div>`;
+function playTR() {
+  const g = G, c = g.claims[g.t], last = g.rec[g.rec.length - 1], lc = last ? g.claims[last.i] : null;
+  const fb = last && adv() !== "off" ? `<div class="card"><span class="act">The last claim: ${esc(lc.name)}</span><p style="margin:6px 0">${last.d.ctrl === "skip" ? "You rejected it untested." : `The evidence said <b>${pct(last.post)}</b> likely real; you ${last.verdict ? "adopted" : "rejected"} it.`} In truth it <b>${last.real ? "worked" : "did nothing"}</b>.${last.d.ctrl !== "skip" && last.verdict !== last.real && last.verdict === (last.post > 0.5) ? " The evidence pointed the wrong way that time; that's chance, and a sound judgement can still be wrong." : last.d.ctrl !== "skip" && last.verdict === last.real && last.verdict !== (last.post > 0.5) ? " You went against the evidence and happened to be right. That was luck, and the score doesn't reward it." : ""}</p></div>` : "";
+  const head = `<div class="card"><span class="act">Claim ${g.t + 1} of ${TR.claims}</span><h2 style="margin-top:4px">${esc(c.name)}</h2>
+    <p>${esc(c.who[0].toUpperCase() + c.who.slice(1))} swears it cures <b>${esc(c.ail)}</b>. You'll count a patient as recovered if <i>${esc(c.out)}</i>.</p>
+    <p class="sub">Roughly ${pct(c.b0)} of patients recover on their own, but nobody's counted carefully. This outcome is ${c.subj ? "<b>a judgement</b> (patients and examiners can talk themselves into it)" : "<b>measured</b> (hard to fool yourself about)"}. In your experience about 3 claims in 10 hold up.</p></div>`;
+  if (g.phase === "design") {
+    const evs = trEVs(g, g.t), bi = evs.indexOf(Math.max(...evs)), bd = TR_DESIGNS[bi];
+    $("playBody").innerHTML = fb + head + `<div class="card"><h2>Design the test</h2>
+      ${choice("ctrl", "Comparison", Object.entries(CTRL_TXT).map(([k, v]) => [k, v]), TPLAN.ctrl)}
+      ${choice("assign", "Who gets the remedy", [["lots", "Draw lots"], ["healer", "Let the healer choose"]], TPLAN.assign)}
+      ${choice("n", "Patients per group", TR.sizes.map(n => [n, String(n)]), TPLAN.n)}
+      <div id="pv"></div>
+      <button class="big" id="go">Run the trial</button>
+      ${coachNote(`The perfect examiner: <b>${esc(dTxt(bd))}</b>. ${bd.ctrl === "blind" ? "A judged outcome needs blinding." : bd.ctrl === "open" ? "A measured outcome doesn't need the expense of blinding, but it does need a comparison and lots." : ""}`)}
+      ${pace(g.t, TR.claims, `${g.t} judged`, "")}</div>${quitHTML()}`;
+    wire();
+    const read = () => ({ ctrl: $("ctrl").value, assign: $("assign").value, n: +$("n").value });
+    const upd = () => { TPLAN = read(); const d = TPLAN; let w = "";
+      if (adv() !== "off") { if (d.ctrl === "none") w = "With no comparison group, you can't tell the remedy from people getting better on their own."; else if (d.assign === "healer" && d.ctrl !== "skip") w = "If the healer picks who gets it, they'll tend to pick the patients most likely to recover anyway."; else if (d.ctrl === "open" && c.subj) w = "This outcome is a judgement. People who know they got the remedy tend to report feeling better."; else if (d.ctrl !== "skip" && d.n === 10) w = "Ten a group is small: chance alone can swing the result by 20 points or more."; }
+      $("pv").innerHTML = `<p class="sub">Cost: ${trCost(d).toFixed(1)} points (${d.ctrl === "skip" ? 0 : d.ctrl === "none" ? d.n : 2 * d.n} patients${d.ctrl === "blind" ? ", plus dummy remedies" : ""}).</p>` + (w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""); };
+    ["ctrl", "assign", "n"].forEach(id => $(id).addEventListener("input", upd)); upd();
+    $("go").onclick = () => { act({ t: "design", ...read() }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  } else {
+    const d = g.design, D = g.data, post = D.post;
+    $("playBody").innerHTML = head + `<div class="card"><h2>Results</h2><p class="sub">${esc(dTxt(d))}</p>
+      <p style="margin:6px 0 2px">Given the remedy: <b>${D.k1} of ${d.n}</b> recovered (${pct(D.k1 / d.n)})</p>${jar(D.k1, d.n)}
+      ${d.ctrl === "none" ? "" : `<p style="margin:10px 0 2px">${d.ctrl === "blind" ? "Given the dummy" : "Untreated"}: <b>${D.k0} of ${d.n}</b> recovered (${pct(D.k0 / d.n)})</p>${jar(D.k0, d.n)}`}
+      <h2 style="margin-top:14px">Your verdict</h2>
+      <div class="row"><button class="big" id="vY">It works: adopt it</button><button class="big" id="vN" style="background:var(--chip);color:var(--ink)">It doesn't: reject it</button></div>
+      ${coachNote(`Weighing this result against how often claims are real, and against everything this design can't rule out, the chance it's real is <b>${pct(post)}</b>.`)}
+      ${adv() === "nudge" ? note(`<b class="tag">Advisor</b>Before deciding, ask: how likely is this result if the remedy does nothing? ${d.ctrl === "none" ? "Here, with no comparison, quite likely." : d.ctrl === "open" && c.subj ? "Here, with patients knowing who's treated, a gap could just be belief." : d.assign === "healer" ? "Here the healer's choice of patients could explain a gap." : "And remember only about 3 claims in 10 are real."}`, "adv") : ""}</div>${quitHTML()}`;
+    $("vY").onclick = () => { act({ t: "verdict", v: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+    $("vN").onclick = () => { act({ t: "verdict", v: false }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  }
+  wireQuit();
+}
+
+// ===== the winner's curse =====
+let SEL = [];
+const eff = x => (x >= 0 ? "+" : "") + Math.round(x * 100);
+function ciBar(m, sd, col) { const lo = -0.3, hi = 0.35, X = v => clamp((v - lo) / (hi - lo) * 100, 0, 100); return `<div class="ci"><span class="z" style="left:${X(0)}%"></span><i style="left:${X(m - 1.6 * sd)}%;width:${X(m + 1.6 * sd) - X(m - 1.6 * sd)}%;background:${col};opacity:.45"></i><b style="left:${X(m)}%"></b></div>`; }
+function playWC() {
+  const g = G, R = g.rounds[g.k], rep = g.phase === "rep", lim = rep ? WC.reps : WC.adopt, ex = wcExpert(g);
+  if (!SEL.__k || SEL.__k !== g.k + g.phase) { SEL = []; SEL.__k = g.k + g.phase; }
+  const last = g.rec[g.rec.length - 1];
+  $("playBody").innerHTML = (last && adv() !== "off" && rep ? `<div class="card"><span class="act">Last season</span><p style="margin:6px 0">You adopted ${last.ids.length ? last.ids.map(i => esc(g.rounds[last.k][i].name)).join(", ") : "nothing"}. Everything the realm learned says they're worth <b>${eff(last.ids.reduce((s, i) => s + wcPost(g.rounds[last.k][i], true).m, 0))}</b> points of recovery together.</p></div>` : "")
+    + `<div class="card"><span class="act">Season ${g.k + 1} of ${WC.rounds}</span><h2 style="margin-top:4px">${rep ? "Choose up to 5 potions to test again" : "Choose up to 3 potions to adopt"}</h2>
+      <p class="sub">${rep ? "Each apprentice ran one small trial. Numbers are extra recoveries per 100 patients compared with no potion; the bar shows the plausible range. A second, larger trial costs 2 points." : "Adopted potions are given across the realm. A potion that does nothing wastes the effort; one that harms does harm."}</p>
+      <div id="pl">${R.map((p, i) => { const r2 = g.reps.includes(i), po = wcPost(p, r2); return `<button class="pot" data-i="${i}" aria-pressed="${SEL.includes(i)}"><div class="nm"><b>${esc(p.name)}</b> <span class="sub">first trial ${eff(p.y1)}${r2 ? ` · <b>second ${eff(p.y2)}</b>` : ""}</span>${ciBar(r2 ? (p.y1 / 0.0196 + p.y2 / 0.0016) / (1 / 0.0196 + 1 / 0.0016) : p.y1, r2 ? Math.sqrt(1 / (1 / 0.0196 + 1 / 0.0016)) : WC.s1, r2 ? "var(--s3)" : "var(--s1)")}${adv() === "coach" ? `<span class="sub">best estimate ${eff(po.m)}</span>` : ""}</div></button>`; }).join("")}</div>
+      <p class="sub" id="cnt"></p><div id="pv"></div>
+      <button class="big" id="go">${rep ? "Run the second trials" : "Adopt and end the season"}</button>
+      ${coachNote(rep ? `The expert retests: ${ex.ids.map(i => esc(R[i].name)).join(", ")}. It retests where a second look could change the decision: the potions that might be good, not only the top one.` : `The expert adopts: ${ex.ids.length ? ex.ids.map(i => esc(R[i].name)).join(", ") : "nothing"}. It shrinks every result toward the typical potion (slightly worse than nothing), trusting second trials far more than first ones.`)}
+      ${pace(g.k, WC.rounds, `${g.k} season${g.k === 1 ? "" : "s"} done`, `${Math.round(wcPoints(g))} points so far`)}</div>${quitHTML()}`;
+  const upd = () => { $("cnt").textContent = `${SEL.length} of ${lim} chosen` + (rep ? ` · cost ${SEL.length * WC.repCost} points` : "");
+    let w = ""; if (adv() !== "off") { if (!rep) { const unrep = SEL.filter(i => !g.reps.includes(i) && R[i].y1 > 0.1); if (unrep.length) w = "A big result from one small trial is mostly luck until it's repeated. The top first results are where luck piles up."; else if (SEL.some(i => g.reps.includes(i) && R[i].y2 < 0)) w = "One of your picks did worse than nothing in its second trial. Trust the bigger trial."; } else if (!SEL.length) w = "Testing nothing again means betting the realm on small, noisy trials."; }
+    $("pv").innerHTML = w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""; };
+  document.querySelectorAll(".pot").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (SEL.includes(i)) SEL.splice(SEL.indexOf(i), 1); else if (SEL.length < lim) SEL.push(i); b.setAttribute("aria-pressed", SEL.includes(i)); upd(); });
+  upd();
+  $("go").onclick = () => { const ids = [...SEL]; SEL = []; act({ t: rep ? "rep" : "adopt", ids }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== stopping early =====
+const pFmt = p => p < 0.001 ? "under 0.001" : p.toFixed(3);
+const ACT_TXT = { go: "run another batch", adopt: "stop and adopt it", reject: "stop and reject it" };
+function playSE() {
+  const g = G, c = g.claims[g.t], n = g.j * SE.batch, q = seQ(g), bestT = seBestAct(q), p = seP(n, g.k1, g.k0), last = g.rec[g.rec.length - 1], fin = g.j >= SE.looks;
+  const fb = last && g.j === 0 && adv() !== "off" ? `<div class="card"><span class="act">The last remedy: ${esc(g.claims[last.i].name)}</span><p style="margin:6px 0">You stopped after ${last.n} patients a group and ${last.verdict ? "adopted" : "rejected"} it; the evidence then said <b>${pct(last.post)}</b> likely real. In truth it <b>${last.real ? "worked (+" + Math.round(last.delta * 100) + " points)" : "did nothing"}</b>.${last.verdict && last.real && last.n ? ` Your trial showed a gap of ${eff((last.k1 - last.k0) / last.n)}; the true effect was +${Math.round(last.delta * 100)}.` : ""}</p></div>` : "";
+  let w = "";
+  if (adv() === "nudge") { if (!n) w = "Looking at results as they come in is allowed. What matters is how high the bar is each time you look.";
+    else if (fin) w = "This is the last look. A single look at the end is what the 0.05 line was made for.";
+    else if (p < 0.05 && g.k1 > g.k0) w = `The apprentice says "proven". But this is look ${g.j} of ${SE.looks}, and every look is another chance for luck to dip under 0.05. Real trial boards want something like p under 0.001 before stopping early.`;
+    else if (g.j >= 4 && p > 0.5) w = "No sign of a difference after several batches. More patients cost more; ask whether they could still change your mind."; }
+  $("playBody").innerHTML = fb + `<div class="card"><span class="act">Remedy ${g.t + 1} of ${SE.claims}</span><h2 style="margin-top:4px">${esc(c.name)}</h2>
+    <p>${esc(c.who[0].toUpperCase() + c.who.slice(1))} swears it cures <b>${esc(c.ail)}</b>. A patient counts as recovered if <i>${esc(c.out)}</i>.</p>
+    <p class="sub">This trial is fair: lots drawn, a dummy remedy, nobody told who got which, and the outcome is measured. Roughly ${pct(c.b0)} recover on their own. About 3 claims in 10 hold up. Each batch adds ${SE.batch} patients to each group and costs ${SE.cost} points; you may stop after any batch, up to ${SE.looks}.</p></div>
+    <div class="card"><h2>The trial so far</h2>
+      <div class="bar16" aria-label="${g.j} of ${SE.looks} batches run">${Array.from({ length: SE.looks }, (_, i) => `<i style="${i < g.j ? "background:var(--acc)" : ""}"></i>`).join("")}</div>
+      ${n ? `<p style="margin:8px 0 2px">Given the remedy: <b>${g.k1} of ${n}</b> recovered (${pct(g.k1 / n)})</p>${jar(g.k1, n)}
+      <p style="margin:10px 0 2px">Given the dummy: <b>${g.k0} of ${n}</b> recovered (${pct(g.k0 / n)})</p>${jar(g.k0, n)}
+      <p style="margin:10px 0 0">Gap: <b>${eff((g.k1 - g.k0) / n)} points</b> · the apprentice's p-value: <b>${pFmt(p)}</b> <span class="sub">(the apprentice calls anything under 0.05 proof)</span></p>` : `<p class="sub">No patients yet.</p>`}
+      <p class="sub">Spent on this trial: ${(g.j * SE.cost).toFixed(1)} points.</p>
+      ${fin ? "" : `<button class="big" id="b_go">${n ? "Run another batch" : "Run the first batch"} (${SE.batch} more each, −${SE.cost})</button><div style="height:8px"></div>`}
+      <div class="row"><button class="big" id="b_adopt">Stop: adopt it</button><button class="big" id="b_reject" style="background:var(--chip);color:var(--ink)">Stop: reject it</button></div>
+      ${coachNote(`Weighing everything so far against how rare real remedies are, the chance it's real is <b>${pct(q.post)}</b>. The perfect examiner would <b>${ACT_TXT[bestT]}</b>${bestT === "go" ? ": another batch could still change the decision, and that's worth its cost" : ""}.`)}
+      ${w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""}
+      ${pace(g.t, SE.claims, `${g.t} decided`, "")}</div>${quitHTML()}`;
+  for (const t of ["go", "adopt", "reject"]) { const b = $("b_" + t); if (b) b.onclick = () => { act({ t }); window.scrollTo({ top: 0, behavior: "smooth" }); }; }
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "tr") { const E = runTR(c.seed, "expert"); ex = Math.max(1, trBest(E)); you = trYou(g); nv = trYou(runTR(c.seed, "naive")); }
+  else if (c.m === "se") { ex = Math.max(1, seBest(g)); you = seYou(g); nv = seYou(runSE(c.seed, "naive")); }
+  else { ex = Math.max(40, wcPoints(runWC(c.seed, "expert"))); you = wcPoints(g); nv = wcPoints(runWC(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { tr: "try it on ten, believe it if most get better", wc: "back the three best first results", se: "peek every batch, adopt at the first p < 0.05" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = perfect examiner</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same patients and potions as the expert.${L.naiveS === 0 ? " (The naive examiner scored at or below zero.)" : ""}</p>`;
+  ({ tr: debTR, wc: debWC, se: debSE })[L.m](g);
+}
+function debTR(g) {
+  const E = runTR(g.seed, "expert"), dq = mean(g.rec.map(r => r.best - r.ev)), vbad = g.rec.filter(r => r.vq < -1).length, flaws = g.rec.filter(r => r.d.ctrl === "none" || (r.d.ctrl !== "skip" && r.d.assign === "healer")).length, right = g.rec.filter(r => r.verdict === r.real).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Design shortfall", v: dq, good: 2, ok: 6, hi: false, show: dq.toFixed(1) + " per claim", dir: "Ideally near 0.", why: "How much less your designs were worth, on average, than the best design." },
+    { name: "Flawed designs", v: flaws, good: 0, ok: 2, hi: false, show: `${flaws} of ${TR.claims}`, dir: "None.", why: "Trials with no comparison group, or where the healer picked the patients." },
+    { name: "Verdicts against the evidence", v: vbad, good: 0, ok: 1, hi: false, show: vbad, dir: "None.", why: "Times you decided the opposite of what your own data said." },
+    { name: "Verdicts that turned out right", v: right, good: E.rec.filter(r => r.verdict === r.real).length, ok: 5, hi: true, show: `${right} of ${TR.claims} (expert ${E.rec.filter(r => r.verdict === r.real).length})`, dir: "For interest:", why: "Part skill, part chance. The score uses the evidence, not this." }]);
+  $("dRevealH").textContent = "The claims";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:640px"><tr><th>Claim</th><th>Your test</th><th>Result</th><th>Evidence said</th><th>You</th><th>Truth</th></tr>${g.rec.map(r => { const c = g.claims[r.i]; return `<tr><td>${esc(c.name)}</td><td>${esc(dTxt(r.d))}<br><span class="sub">best: ${esc(dTxt(r.bestD))}</span></td><td>${r.d.ctrl === "skip" ? "–" : `${r.k1}/${r.d.n}${r.d.ctrl === "none" ? "" : " vs " + r.k0 + "/" + r.d.n}`}</td><td>${pct(r.post)} real</td><td>${r.verdict ? "adopt" : "reject"}</td><td>${r.real ? "works" : "useless"}</td></tr>`; }).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>A fair test is designed to answer one question: would these patients have done just as well without it? A comparison group answers "they'd have got better anyway". Drawing lots answers "the healer picked the easy cases". A dummy remedy, with nobody told who got which, answers "they believed themselves better", and it matters most when the outcome is a judgement rather than a measurement.</p><p>Then judge the result against how rare real cures are. When only 3 claims in 10 are real, a modest gap in a small trial isn't enough. That's why the expert sometimes rejects a remedy that "looked good".</p><p><b>Carry this out:</b> for any claim, from a supplement to a new process at work, ask what the comparison was, who chose who got it, whether anyone knew, and how many cases there were. Then ask how often claims like it turn out true.</p>`;
+}
+function debWC(g) {
+  const E = runWC(g.seed, "expert"), reps = mean(g.rec.map(r => r.reps.length)), ad = g.rec.flatMap(r => r.ids.map(i => g.rounds[r.k][i])), unrep = g.rec.reduce((s, r) => s + r.ids.filter(i => !r.reps.includes(i)).length, 0), harm = ad.filter(p => wcPost(p, true).m < 0).length;
+  const tops = g.rounds.map(R => { const t = R.reduce((a, p) => p.y1 > a.y1 ? p : a); return { y1: t.y1, est: wcPost(t, true).m }; });
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Value adopted", v: wcPoints(g), good: wcPoints(E) * 0.9, ok: wcPoints(E) * 0.6, hi: true, show: `${Math.round(wcPoints(g))} (expert ${Math.round(wcPoints(E))})`, dir: "High.", why: "Net of the cost of second trials." },
+    { name: "Adopted on one trial alone", v: unrep, good: 1, ok: 3, hi: false, show: unrep, dir: "Few.", why: "Potions adopted without a second look." },
+    { name: "Adopted potions that likely harm", v: harm, good: 0, ok: 1, hi: false, show: harm, dir: "None.", why: "By everything both trials say." },
+    { name: "Second trials per season", v: reps, good: 4, ok: 2, hi: true, show: reps.toFixed(1), dir: "Use them.", why: "Replication is cheap next to adopting a dud." }]);
+  $("dRevealH").textContent = "Each season's best first result, revisited";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:360px"><tr><th>Season</th><th>Top first result</th><th>Best estimate after both trials</th></tr>${tops.map((t, i) => `<tr><td>${i + 1}</td><td>${eff(t.y1)}</td><td>${eff(t.est)}</td></tr>`).join("")}</table></div><p class="sub">The headline winner almost always shrinks. That's the winner's curse.</p>`;
+  $("dLesson").innerHTML = `<p>When you pick the best of many noisy results, you pick the luckiest as well as the best. The first-trial champion is nearly always weaker than it looked, sometimes useless or even harmful. The cure is to replicate before committing, and when you can't, to shrink every result toward what's typical before you rank them.</p><p><b>Carry this out:</b> the star hire from one great interview, the A/B test that won by a mile, the fund with the best year: test again before you bet on it. The more options you compared, the more the winner's lead is luck.</p>`;
+}
+function debSE(g) {
+  const E = runSE(g.seed, "expert"), reg = mean(g.rec.map(r => r.reg)), streak = g.rec.filter(r => r.verdict && r.post < 0.5).length,
+    pat = mean(g.rec.map(r => r.n)), epat = mean(E.rec.map(r => r.n)), duds = g.rec.filter(r => r.verdict && !r.real).length, eduds = E.rec.filter(r => r.verdict && !r.real).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Decision shortfall", v: reg, good: 4, ok: 15, hi: false, show: reg.toFixed(1) + " per remedy", dir: "Ideally near 0.", why: "How much less your stopping choices were worth, on average, than the perfect examiner's at the same moments." },
+    { name: "Adopted on a lucky streak", v: streak, good: 0, ok: 1, hi: false, show: streak, dir: "None.", why: "Times you adopted while the evidence still said it was more likely useless than real." },
+    { name: "Patients per remedy", v: pat, good: epat * 1.25, ok: epat * 1.7, hi: false, show: `${pat.toFixed(0)} a group (expert ${epat.toFixed(0)})`, dir: "Enough, not more.", why: "Stopping early saves patients when the answer is already clear either way." },
+    { name: "Useless remedies adopted", v: duds, good: eduds, ok: eduds + 1, hi: false, show: `${duds} (expert ${eduds})`, dir: "For interest:", why: "Part skill, part chance. The score uses the evidence, not this." }]);
+  $("dRevealH").textContent = "The trials";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:640px"><tr><th>Remedy</th><th>You stopped at</th><th>Result</th><th>p</th><th>Evidence said</th><th>You</th><th>Truth</th><th>Expert</th></tr>${g.rec.map((r, i) => { const c = g.claims[r.i], e = E.rec[i]; return `<tr><td>${esc(c.name)}</td><td>${r.n} a group</td><td>${r.n ? `${r.k1}/${r.n} vs ${r.k0}/${r.n}<br><span class="sub">gap ${eff((r.k1 - r.k0) / r.n)}</span>` : "–"}</td><td>${r.n ? pFmt(r.p) : "–"}</td><td>${pct(r.post)} real</td><td>${r.verdict ? "adopt" : "reject"}</td><td>${r.real ? "works +" + Math.round(r.delta * 100) : "useless"}</td><td>${e.verdict ? "adopt" : "reject"} at ${e.n}</td></tr>`; }).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>A p-value of 0.05 means "a useless remedy would look this good about 1 time in 20", but only if you look once. Look after every batch and stop at the first dip under the line, and a useless remedy gets many chances to fluke its way through. The more often you peek, the more duds you adopt. And because you stop at a high point, the gap you report is usually bigger than the truth.</p><p>The fix isn't to never look. It's to set the bar high for early stops and lower it only as the evidence piles up, the way real trial monitoring boards do, and to stop early for "this isn't working" as readily as for "this works".</p><p><b>Carry this out:</b> when a test was stopped early because it "won", ask how many times it was checked before that, and whether the bar was raised to match. A/B tests watched daily, studies halted at the first good news and sales trials ended on a strong week all carry this bias.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("ca.t", "1"); localStorage.removeItem("ca.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

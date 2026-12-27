@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Timeline</title>
+<!-- BUILD: ARCD-20261027-1729Z | SHIPPED: 2026-10-27T17:29:13Z -->
+<meta name="build-id" content="ARCD-20261027-1729Z">
+<meta name="shipped-utc" content="2026-10-27T17:29:13Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#4338ca;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a5b4fc;--acc-ink:#0b0d24;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a5b4fc;--acc-ink:#0b0d24;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Timeline</h1><div class="meta" id="hdr">compounding · chaos · progress</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>If you could reach back in time, what would actually work?</h2>
+    <p class="sub" style="margin:0">Time-travel stories love two ideas: plant a small sum in the past and come back rich, and change one tiny thing and transform the future. Both are real mathematics: compounding and chaos. Both have catches the stories leave out. And there's a third story: the slow ship overtaken by faster ones launched after it, which is the mathematics of when to start. 1000 means your choices matched an expert's on the same seed.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">The returns are illustrative, not historical data. The weather is the real Lorenz equations. The wait calculation uses published doubling times.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No journey in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Compounding</h2>
+    <details open><summary>Franklin's bequest</summary><p>Benjamin Franklin's will left £1,000 each to Boston and Philadelphia, to be lent at 5% to young tradesmen who had served apprenticeships, and left to grow for two hundred years, with part of it released for public works after the first hundred. When the trusts were wound up around 1990, Boston's was worth about $5 million and Philadelphia's about $2 million. That's real compounding, but at roughly 3–3.6% a year, well short of 5%: borrowers defaulted, rules changed, and money was spent along the way.</p></details>
+    <details><summary>The rule of 72</summary><p>Divide 72 by the yearly growth rate to get the years it takes to double. At 3.6% that's 20 years, so ten doublings in two centuries, about a thousandfold. At 7% it's about 10 years, and two hundred years means twenty doublings, nearly a millionfold. Small differences in rate become enormous differences in result.</p></details>
+    <details><summary>Volatility drag</summary><p>An investment that gains 50% one year and loses 50% the next has averaged 0% but left you with 75% of your money. What matters over many years is the growth rate of the typical path, roughly the average return minus half the variance. A very volatile asset can have a high average return and still shrink most fortunes. Mixing it with steadier assets can make it useful.</p></details>
+    <details><summary>Fees compound too</summary><p>A 1.2% yearly fee sounds small. Over two hundred years it costs about nine-tenths of the final fortune, because every pound taken is a pound that never compounds again.</p></details>
+  </div>
+  <div class="card"><h2>Chaos</h2>
+    <details open><summary>Lorenz's rounding</summary><p>In the early 1960s the meteorologist Edward Lorenz restarted a simple weather simulation partway through, typing in a value rounded to three digits (.506) instead of the six the computer held (.506127). The new run soon bore no resemblance to the old one. His 1963 paper "Deterministic Nonperiodic Flow" showed that even a simple deterministic system can be unpredictable in the long run. A 1972 talk gave the idea its name: "Predictability: Does the Flap of a Butterfly's Wings in Brazil Set Off a Tornado in Texas?"</p></details>
+    <details><summary>Leverage and ignorance grow together</summary><p>In a chaotic system a tiny nudge grows exponentially, and so does any error in what you know. Go back far enough and your nudge could change everything, but you can no longer tell what it will change. Too close and the nudge can't grow enough to matter. There's a sweet spot in between, and finding it is the butterfly mission.</p></details>
+    <details><summary>The limits of forecasting</summary><p>That's why weather forecasts are good for days, not months. Lorenz estimated that the limit for detailed weather was a few weeks. Modern forecasters run ensembles of slightly different starting states and report how often each outcome comes up, exactly as this game does.</p></details>
+  </div>
+  <div class="card"><h2>Waiting for better tools</h2>
+    <details open><summary>The slow ship</summary><p>Science fiction has long told of a crew who spend centuries crawling to a nearby star, only to find it already settled by people who left long after them on faster ships. A. E. van Vogt's 1944 story "Far Centaurus" is the classic. Whenever the tools improve exponentially, an early start on a long job can be overtaken by a later start on a better tool.</p></details>
+    <details><summary>The 1.44 rule</summary><p>If speed doubles every D, a job that takes J at today's speed, started after waiting w, finishes at w + J ÷ 2<sup>w/D</sup>. The total is smallest when the job, on the machine you start with, lasts D ÷ ln 2, about 1.44 doubling times. Shorter than that today: start now. Longer: wait until it has shrunk to that size. In 1999 a group of astronomers at the University of Arizona worked this out for computing, with speed doubling every 18 months: any calculation longer than about 26 months should wait for a faster machine.</p></details>
+    <details><summary>The incentive trap</summary><p>In 2006 Andrew Kennedy applied the same sum to starships. If world energy use grows about 1.4% a year, so ship speeds grow about half as fast, and a ship today could reach Barnard's Star, six light years away, at a twenty-thousandth of light speed, his worked example puts the earliest arrival after a wait of nearly a thousand years and a trip of about 145 years (his summary gives a shorter wait, about 635 years). He called the temptation to keep waiting for a better ship the incentive trap: there is always a faster ship coming, but past the best moment, waiting only makes you later.</p></details>
+    <details><summary>When the rule breaks</summary><p>The rule assumes improvement keeps its pace, that you can't move a job to a new machine once it's started, and that nothing is gained by starting. Real progress slows and speeds up (Moore's own forecast changed from doubling every year to every two), work can often be checkpointed and moved, and starting early teaches you things. Use the rule to ask the question, not to excuse waiting forever.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Gleick, J. <i>Chaos: Making a New Science</i> (1987).</li>
+    <li>Lorenz, E. <i>The Essence of Chaos</i> (1993).</li>
+    <li>Poundstone, W. <i>Fortune's Formula</i> (2005), on growth-optimal investing.</li>
+    <li>Gottbrath, C. and others. "The Effects of Moore's Law and Slacking on Large Computations" (1999).</li>
+    <li>Kennedy, A. "Interstellar Travel: The Wait Calculation and the Incentive Trap of Progress", <i>Journal of the British Interplanetary Society</i> (2006).</li>
+    <li>van Vogt, A. E. "Far Centaurus" (1944), the slow-ship story.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The long bequest: ten 20-year eras. Each era gives each of four assets an average yearly return and a yearly swing, independent of each other. Your mix is scored by its expected typical-path growth rate: the log of one plus the average return, minus half the variance, minus any fee. That's luck-free, so you and the expert are compared on choices alone. The fortune shown follows actual yearly draws fixed by the seed, so you can see luck at work. The expert picks the growth-maximising mix (in 5% steps) every era: the Kelly mix. The butterfly: the Lorenz-63 equations (σ 10, ρ 28, β 8/3), with one time unit called two days. The storm hits the harbour if the system is on the positive-x side on storm day. You measure the state with error 0.05 in each variable and can nudge one variable by 0.3 (the wind and air labels on the nudges are flavour for the three Lorenz variables). Each option is scored by the share of 96 ensemble members, consistent with your measurements, that it keeps safe. The expert chooses the jump time and nudge with the best ensemble chance. The wait calculation: six jobs whose tools get faster at a fixed doubling time (18 or 24 months for computers, 50 or 99 years for ships). A job's length at today's speed is drawn by the seed; one computing job each game is short enough that starting now is best. You choose a wait from a fixed list of multiples of the doubling time; the job then runs at the speed of the day it starts and can't switch machines. Each job is scored as the fastest finish on the list divided by yours, using the forecast doubling time; the expert picks the fastest. The actual doubling time differs from the forecast by a seeded random amount (about ±20%), which is shown as luck and not scored. The doubling times come from Gottbrath and colleagues, Moore and Kennedy; the job sizes, the ship speeds, and the smooth, never-slowing growth are the game's simplifications.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// TIMELINE — what a time traveller would have to understand: compounding, volatility drag, chaos, and when to wait for better tools.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+
+// ---------- Mission 1: the long bequest ----------
+const LB = { eras: 10, years: 20, start: 1000, fee: 0.012 };
+const LB_ASSETS = [
+  { k: "lend", name: "Loans to young tradesmen", mu: 0.04, sd: 0.04, note: "Franklin's own plan: steady interest, some borrowers default." },
+  { k: "bond", name: "City and state bonds", mu: 0.045, sd: 0.07, note: "Safe-ish, but inflation and defaults happen." },
+  { k: "shares", name: "Company shares", mu: 0.085, sd: 0.2, note: "Higher returns, real crashes." },
+  { k: "spec", name: "Speculative ventures", mu: 0.12, sd: 0.6, note: "Canals, mines, voyages. Huge wins, frequent ruin." }];
+const LB_ERAS = ["1790s–1800s: a new republic", "1810s–1820s: war and canals", "1830s–1840s: panics and railways", "1850s–1860s: civil war", "1870s–1880s: the gilded age", "1890s–1900s: trusts and panics", "1910s–1920s: war and boom", "1930s–1940s: depression and war", "1950s–1960s: the long boom", "1970s–1980s: inflation and recovery"];
+function lbNew(seed) {
+  const r = rng(seed * 59 + 29), eras = LB_ERAS.map((name, i) => ({ name, a: LB_ASSETS.map(x => ({ mu: x.mu + (r() - 0.5) * 0.02, sd: x.sd * (0.75 + 0.6 * r()) })) }));
+  const draws = eras.map(() => Array.from({ length: LB.years }, () => Array.from({ length: 4 }, () => gauss(r))));
+  return { kind: "lb", m: "lb", seed, eras, draws, t: 0, W: LB.start, logW: Math.log(LB.start), med: Math.log(LB.start), hist: [], over: false };
+}
+// expected yearly log growth of a mix (independent assets, log-normal approximation): sum w·mu − ½·sum (w·sd)² − fee
+function lbG(era, w, fee) { let m = 0, v = 0; w.forEach((x, i) => { m += x * era.a[i].mu; v += (x * era.a[i].sd) ** 2; }); return Math.log(1 + m) - v / (2 * (1 + m) ** 2) - (fee ? LB.fee : 0); }
+const lbNorm = w => { w = w.map(x => Math.max(0, +x || 0)); const s = w.reduce((a, b) => a + b, 0); return s > 0 ? w.map(x => x / s) : [1, 0, 0, 0]; };
+function lbStep(g, a) {
+  if (g.over) return; const era = g.eras[g.t], w = lbNorm(a.w), fee = !!a.fee, G = lbG(era, w, fee), best = lbBest(era).g;
+  let W = g.W; for (const z of g.draws[g.t]) { let rr = 0; w.forEach((x, i) => { rr += x * (era.a[i].mu + era.a[i].sd * z[i]); }); W *= Math.max(0.05, 1 + rr - (fee ? LB.fee : 0)); }
+  g.hist.push({ t: g.t, w, fee, G, best, W0: g.W, W, med: Math.exp(g.med + G * LB.years) });
+  g.W = W; g.med += G * LB.years; g.t++; if (g.t >= LB.eras) g.over = true;
+}
+const lbBestCache = new Map();
+function lbBest(era) { const k = JSON.stringify(era.a); if (lbBestCache.has(k)) return lbBestCache.get(k); let b = { g: -1e9, w: null };
+  for (let a = 0; a <= 20; a++) for (let c = 0; c <= 20 - a; c++) for (let d = 0; d <= 20 - a - c; d++) { const w = [a / 20, c / 20, d / 20, (20 - a - c - d) / 20], gg = lbG(era, w, false); if (gg > b.g) b = { g: gg, w }; }
+  lbBestCache.set(k, b); return b; }
+const lbYou = g => g.hist.reduce((s, h) => s + h.G, 0), lbExp = g => g.hist.reduce((s, h) => s + h.best, 0);
+function lbExpert(g) { return { w: lbBest(g.eras[g.t]).w, fee: false }; }
+function lbNaive(g) { return { w: [0, 0, 0, 1], fee: false }; }   // chase the highest average return
+function runLB(seed, bot) { const g = lbNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? lbExpert : lbNaive; while (!g.over) lbStep(g, f(g)); return g; }
+
+// ---------- Mission 2: the butterfly (Lorenz 1963) ----------
+const BF = { rounds: 6, D: 8, back: [7, 5.5, 4, 2.5, 1], obs: 0.05, nudge: 0.3, N: 96, dt: 0.01, unitDays: 2 };
+const LZ = (s, o) => { const [x, y, z] = s; o[0] = 10 * (y - x); o[1] = x * (28 - z) - y; o[2] = x * y - (8 / 3) * z; };
+function lzRun(s0, T, keep) { let s = s0.slice(); const k1 = [0, 0, 0], k2 = [0, 0, 0], k3 = [0, 0, 0], k4 = [0, 0, 0], tmp = [0, 0, 0], h = BF.dt, n = Math.round(T / h), path = keep ? [s[0]] : null, every = keep ? Math.max(1, Math.round(n / keep)) : 0;
+  for (let i = 0; i < n; i++) { LZ(s, k1); for (let j = 0; j < 3; j++) tmp[j] = s[j] + 0.5 * h * k1[j]; LZ(tmp, k2); for (let j = 0; j < 3; j++) tmp[j] = s[j] + 0.5 * h * k2[j]; LZ(tmp, k3); for (let j = 0; j < 3; j++) tmp[j] = s[j] + h * k3[j]; LZ(tmp, k4);
+    for (let j = 0; j < 3; j++) s[j] += h / 6 * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]); if (keep && (i + 1) % every === 0) path.push(s[0]); }
+  return keep ? { s, path } : s; }
+const BF_NUDGES = [[0, 0, 0], [1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]];
+const BF_NNAME = ["Do nothing", "Warm the east wind (+x)", "Cool the east wind (−x)", "Stir the updraft (+y)", "Calm the updraft (−y)", "Lift the moist air (+z)", "Sink the moist air (−z)"];
+function bfNew(seed) {
+  const r = rng(seed * 61 + 37), rounds = [];
+  for (let k = 0; k < BF.rounds; k++) {
+    let s = lzRun([1 + r(), 1 + r(), 20 + r()], 15 + 10 * r());   // settle onto the attractor
+    const start = s.slice(), truth = {};   // true state at each jump time
+    for (const b of BF.back) truth[b] = lzRun(start, BF.D - b);
+    const noise = {}; for (const b of BF.back) noise[b] = Array.from({ length: BF.N }, () => [gauss(r), gauss(r), gauss(r)]);
+    rounds.push({ start, truth, noise });
+  }
+  return { kind: "bf", m: "bf", seed, rounds, k: 0, phase: "when", back: null, rec: [], over: false };
+}
+// what you can know if you jump `b` units before the storm date: an ensemble consistent with your measurements
+const bfCache = new Map();
+function bfOptions(g, k, b) {
+  const key = g.seed + ":" + k + ":" + b; if (bfCache.has(key)) return bfCache.get(key);
+  const R = g.rounds[k], T = R.truth[b], ens = R.noise[b].map(z => [T[0] + BF.obs * z[0], T[1] + BF.obs * z[1], T[2] + BF.obs * z[2]]);
+  const opts = BF_NUDGES.map(n => { let safe = 0; for (const m of ens) { const s = lzRun([m[0] + BF.nudge * n[0], m[1] + BF.nudge * n[1], m[2] + BF.nudge * n[2]], b); if (s[0] < 0) safe++; } return safe / ens.length; });
+  const truthOut = BF_NUDGES.map(n => lzRun([T[0] + BF.nudge * n[0], T[1] + BF.nudge * n[1], T[2] + BF.nudge * n[2]], b)[0] < 0);
+  const spag = ens.slice(0, 16).map(m => lzRun(m, b, 40).path);
+  const res = { opts, truthOut, spag }; bfCache.set(key, res); return res;
+}
+function bfBest(g, k) { let best = { p: -1 }; for (const b of BF.back) { const o = bfOptions(g, k, b).opts; o.forEach((p, i) => { if (p > best.p + 1e-9) best = { p, b, i }; }); } return best; }
+function bfStep(g, a) {
+  if (g.over) return;
+  if (g.phase === "when" && a.t === "when") { g.back = BF.back.includes(+a.b) ? +a.b : BF.back[2]; g.phase = "nudge"; return; }
+  if (g.phase === "nudge" && a.t === "nudge") {
+    const i = clamp(a.i | 0, 0, BF_NUDGES.length - 1), O = bfOptions(g, g.k, g.back), best = bfBest(g, g.k), base = O.opts[0];
+    g.rec.push({ k: g.k, b: g.back, i, p: O.opts[i], best: best.p, bestB: best.b, bestI: best.i, base, safe: O.truthOut[i] });
+    g.k++; g.phase = "when"; g.back = null; if (g.k >= BF.rounds) g.over = true;
+  }
+}
+const bfYou = g => g.rec.reduce((s, r) => s + r.p, 0), bfExp = g => g.rec.reduce((s, r) => s + r.best, 0);
+function bfExpert(g) { const b = bfBest(g, g.k); return g.phase === "when" ? { t: "when", b: b.b } : { t: "nudge", i: (() => { const o = bfOptions(g, g.k, g.back).opts; return o.indexOf(Math.max(...o)); })() }; }
+function bfNaive(g) { if (g.phase === "when") return { t: "when", b: BF.back[0] }; const o = bfOptions(g, g.k, g.back).opts; return { t: "nudge", i: o.indexOf(Math.max(...o)) }; }   // go back as far as possible for the most leverage
+function runBF(seed, bot) { const g = bfNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? bfExpert : bfNaive; let n = 0; while (!g.over && n++ < 40) bfStep(g, f(g)); return g; }
+
+// ---------- Mission 3: the wait calculation (Gottbrath et al. 1999; Kennedy 2006) ----------
+// Tools get faster exponentially (speed doubles every D). A job that takes J at today's speed, started after waiting w,
+// finishes at T(w) = w + J / 2^(w/D). The minimum is at 2^(w/D) = J·ln2/D: start now if J < D/ln2, otherwise wait until
+// the job will take exactly D/ln2 (about 1.44 doubling times) on the tool you start with.
+const WC = { rounds: 6, mult: [0, 0.5, 1, 1.5, 2, 3, 4, 6, 8, 10, 12], sdD: 0.2 };
+const WC_JOBS = [
+  { k: "comp", name: "Simulate two galaxies colliding", unit: "mo", D: 18, what: "on the observatory's computer", src: "Computer speed doubling every 18 months, the figure used by Gottbrath and colleagues in 1999." },
+  { k: "comp", name: "Brute-force a captured cipher", unit: "mo", D: 24, what: "on the code-breakers' machines", src: "Chip capacity doubling every two years, Moore's revised 1975 figure." },
+  { k: "voy", name: "Send a probe to Alpha Centauri", unit: "yr", D: 50, dist: 4.37, what: "with today's best engines", src: "Ship speed doubling every 50 years, one of the cases Kennedy tested in 2006." },
+  { k: "comp", name: "Run a thousand-year climate ensemble", unit: "mo", D: 18, what: "on the weather centre's computer", src: "Computer speed doubling every 18 months." },
+  { k: "comp", name: "Sequence every species in a rainforest", unit: "mo", D: 24, what: "with today's sequencers", src: "Speed doubling every two years (the game's simplification; real sequencing costs have fallen faster at times and slower at others)." },
+  { k: "voy", name: "Send a colony ship to Barnard's Star", unit: "yr", D: 99, dist: 5.96, what: "with today's best engines", src: "Ship speed growing about 0.7% a year (doubling every 99 years): Kennedy's 2006 main case, which ties speed to 1.4% yearly growth in energy use." }];
+const wcT = (J, D, w) => w + J / Math.pow(2, w / D);
+function wcNew(seed) {
+  const r = rng(seed * 67 + 41), comps = WC_JOBS.map((j, i) => j.k === "comp" ? i : -1).filter(i => i >= 0), small = comps[Math.floor(r() * comps.length)];
+  const rounds = WC_JOBS.map((j, i) => {
+    let J, v = null;
+    if (j.k === "comp") { const f = i === small ? 0.3 + 0.6 * r() : Math.exp(Math.log(1.5) + r() * (Math.log(40) - Math.log(1.5))); J = Math.max(2, Math.round(f * j.D / Math.LN2)); }
+    else { v = j.dist > 5 ? 10000 + Math.round(r() * 10) * 1000 : 1000 + Math.round(r() * 20) * 100; J = Math.round(j.dist * v); }   // speed c/v
+    return { ...j, J, v, Dreal: j.D * Math.exp(WC.sdD * gauss(r)) };
+  });
+  return { kind: "wc", m: "wc", seed, rounds, k: 0, rec: [], over: false };
+}
+const wcOpts = R => WC.mult.map(m => m * R.D);
+function wcBest(R) { const o = wcOpts(R).map(w => wcT(R.J, R.D, w)); const i = o.indexOf(Math.min(...o)); return { i, w: wcOpts(R)[i], T: o[i] }; }
+const wcIdeal = R => R.J * Math.LN2 / R.D <= 1 ? 0 : R.D * Math.log2(R.J * Math.LN2 / R.D);
+function wcStep(g, a) {
+  if (g.over || a.t !== "wait") return;
+  const R = g.rounds[g.k], i = clamp(a.i | 0, 0, WC.mult.length - 1), w = wcOpts(R)[i], T = wcT(R.J, R.D, w), b = wcBest(R);
+  g.rec.push({ k: g.k, i, w, T, run: T - w, bestI: b.i, bestW: b.w, bestT: b.T, eff: b.T / T, Treal: wcT(R.J, R.Dreal, w), nowT: R.J });
+  g.k++; if (g.k >= WC.rounds) g.over = true;
+}
+const wcYou = g => g.rec.reduce((s, r) => s + r.eff, 0), wcExp = g => g.rec.length;
+function wcExpert(g) { return { t: "wait", i: wcBest(g.rounds[g.k]).i }; }
+function wcNaive(g) { return { t: "wait", i: 0 }; }   // start now: every day you wait is a day lost
+function runWC(seed, bot) { const g = wcNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? wcExpert : wcNaive; let n = 0; while (!g.over && n++ < 40) wcStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-1729Z", STAMP = "2026-10-27T17:29:13Z", KEY = "timeline.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Warns about volatility drag, fees, the edges of predictability, and starting too early or too late."], coach: ["Coach", "Shows the expert's choice. Saved as an assisted run."] };
+const MIS = {
+  lb: { icon: "⏳", name: "The long bequest", tag: "Leave £1,000 to grow for two hundred years. Pick the mix, era by era." },
+  bf: { icon: "🦋", name: "The butterfly", tag: "Six storms. Go back in time and nudge the weather. But how far back?" },
+  wc: { icon: "🚀", name: "The wait calculation", tag: "Six huge jobs, and the machines keep getting faster. Start now, or wait for a better one?" }
+};
+const ORDER = ["lb", "bf", "wc"];
+const STEP = { lb: (g, a) => lbStep(g, a), bf: (g, a) => bfStep(g, a), wc: (g, a) => wcStep(g, a) };
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "lb" ? "era " + Math.min(G.t + 1, LB.eras) + " of " + LB.eras : c.m === "bf" ? "storm " + Math.min(G.k + 1, BF.rounds) + " of " + BF.rounds : "job " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "compounding · chaos · progress"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = ({ lb: lbNew, bf: bfNew, wc: wcNew })[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ lb: playLB, bf: playBF, wc: playWC })[store.cur.m](); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); STEP[c.m](G, a); save(); if (G.over) return finish(); renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== the long bequest =====
+let WPLAN = null;
+const pc1 = x => (x * 100).toFixed(1) + "%";
+const money = x => x < 1 ? "under £1" : x >= 1e9 ? "£" + (x / 1e9).toFixed(1) + " billion" : x >= 1e6 ? "£" + (x / 1e6).toFixed(1) + " million" : x >= 1e4 ? "£" + Math.round(x / 1000) + ",000" : "£" + Math.round(x).toLocaleString();
+function playLB() {
+  const g = G, era = g.eras[g.t], l = g.hist[g.hist.length - 1], ex = lbExpert(g);
+  if (!WPLAN || WPLAN.t !== g.t) WPLAN = { t: g.t, w: l ? l.w.map(x => Math.round(x * 20)) : [10, 6, 4, 0], fee: l ? l.fee : false };
+  $("playBody").innerHTML = `<div class="card"><span class="act">Era ${g.t + 1} of ${LB.eras}</span><h2 style="margin-top:4px">${esc(LB_ERAS_NAME(g.t))}</h2>
+      <p>${l ? `The last twenty years took the fund from ${money(l.W0)} to <b>${money(l.W)}</b>. ${l.W > l.med * 1.5 ? "Luck was kind." : l.W < l.med / 1.5 ? "Luck was cruel." : "About what you'd expect."} A typical path for your choices so far would be at ${money(l.med)}.` : "Franklin-style: £1,000 placed in trust, untouchable for two hundred years. Every twenty years you set how the fund is invested."}</p>
+      ${tiles([["Fund now", money(g.W)], ["Typical path so far", money(Math.exp(g.med))], ["Years to go", (LB.eras - g.t) * LB.years]])}</div>
+    <div class="card"><h2>The mix for the next twenty years</h2><p class="sub">Shares are in twentieths (each step = 5%).</p>
+      ${LB_ASSETS.map((A, i) => `<div class="asset"><b>${esc(A.name)}</b><div class="sub">average ${pc1(era.a[i].mu)} a year · swings about ±${Math.round(era.a[i].sd * 100)}% a year. ${esc(A.note)}</div>${stepper("w" + i, "", WPLAN.w[i], 20, "", null, 0)}</div>`).join("")}
+      ${choice("fee", "Management", [[0, "Run it yourself"], [1, "Hire an agent (1.2% a year; promises to beat the market)"]], WPLAN.fee ? 1 : 0)}
+      <div id="pv"></div>
+      <button class="big" id="go">Let twenty years pass</button>
+      ${coachNote(`The expert's mix: ${LB_ASSETS.map((A, i) => `${Math.round(ex.w[i] * 100)}% ${A.name.toLowerCase()}`).join(", ")}; no agent. It maximises the growth of the typical path, not the average return.`)}
+      ${pace(g.t, LB.eras, `year ${g.t * LB.years}`, "year 200")}</div><div class="card"><div id="ch"></div></div>${quitHTML()}`;
+  wire();
+  const read = () => ({ w: [0, 1, 2, 3].map(i => num("w" + i)), fee: +$("fee").value === 1 });
+  const upd = () => { const a = read(); WPLAN = { t: g.t, ...a }; const tot = a.w.reduce((x, y) => x + y, 0), w = lbNorm(a.w), G = lbG(era, w, a.fee), avg = w.reduce((s, x, i) => s + x * era.a[i].mu, 0) - (a.fee ? LB.fee : 0);
+    let n = ""; if (adv() !== "off") { if (w[3] > 0.6) n = "Most of the fund in ventures: the average looks great, but the typical path shrinks. Huge swings eat growth."; else if (a.fee) n = "The agent's fee comes off every year, forever. Over the remaining years it compounds into most of the fortune."; else if (w[0] + w[1] > 0.8) n = "Very safe, but a percent or two of extra growth, compounded over this long, is worth a lot."; }
+    $("pv").innerHTML = `<p class="sub">${tot === 20 ? "" : `Shares add to ${tot}/20; they'll be scaled to 100%. `}Average return <b>${pc1(avg)}</b>; growth of the typical path <b>${pc1(G)}</b> a year (doubles every ${G > 0.001 ? Math.round(Math.log(2) / G) + " years" : "never"}).</p>` + (n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""); };
+  ["w0", "w1", "w2", "w3", "fee"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  if (g.hist.length) chart($("ch"), [{ name: "Fund (digits)", vals: g.hist.map(h => +Math.log10(h.W).toFixed(2)), color: "var(--s1)" }, { name: "Typical path (digits)", vals: g.hist.map(h => +Math.log10(h.med).toFixed(2)), color: "var(--s4)" }], { xlabel: "era", h: 150 }); else $("ch").innerHTML = '<p class="sub" style="margin:0">The fund\'s growth will chart here, measured in digits: 3 = thousands, 6 = millions, 9 = billions.</p>';
+  $("go").onclick = () => { act(read()); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+const LB_ERAS_NAME = t => ["1790s–1800s: a new republic", "1810s–1820s: war and canals", "1830s–1840s: panics and railways", "1850s–1860s: civil war", "1870s–1880s: the gilded age", "1890s–1900s: trusts and panics", "1910s–1920s: war and boom", "1930s–1940s: depression and war", "1950s–1960s: the long boom", "1970s–1980s: inflation and recovery"][t];
+
+// ===== the butterfly =====
+function spagSVG(O, b) {
+  const W = 320, H = 150, n = O.spag[0].length, X = i => 8 + i / (n - 1) * (W - 16), Y = v => H / 2 - v / 22 * (H / 2 - 8);
+  return `<svg class="spag" viewBox="0 0 ${W} ${H}" role="img" aria-label="Ensemble forecast"><line x1="0" x2="${W}" y1="${H / 2}" y2="${H / 2}" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="${W - 6}" y="14" text-anchor="end" font-size="10" fill="var(--bad)">storm side</text><text x="${W - 6}" y="${H - 6}" text-anchor="end" font-size="10" fill="var(--good)">safe side</text>
+    ${O.spag.map(p => `<polyline fill="none" stroke="${p[p.length - 1] < 0 ? "var(--good)" : "var(--bad)"}" stroke-opacity=".55" stroke-width="1.3" points="${p.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ")}"/>`).join("")}
+    <text x="8" y="${H - 6}" font-size="10" fill="var(--mute)">now (${b * BF.unitDays} days out)</text></svg>`;
+}
+function playBF() {
+  const g = G, last = g.rec[g.rec.length - 1], ex = bfBest(g, g.k);
+  const fb = last ? `<div class="card"><span class="act">Storm ${last.k + 1}</span><p style="margin:6px 0">You went back ${last.b * BF.unitDays} days and chose “${esc(BF_NNAME[last.i])}”: the ensemble gave it <b>${pct(last.p)}</b> safe. The harbour was <b>${last.safe ? "spared" : "hit"}</b>.${adv() !== "off" && last.best - last.p > 0.1 ? ` The best option was ${last.bestB * BF.unitDays} days back (${pct(last.best)} safe).` : ""}</p></div>` : "";
+  if (g.phase === "when") {
+    $("playBody").innerHTML = fb + `<div class="card"><span class="act">Storm ${g.k + 1} of ${BF.rounds}</span><h2 style="margin-top:4px">A storm is due in ${BF.D * BF.unitDays} days</h2>
+      <p>You can jump back to any of these points, measure the air as well as your instruments allow, and make one small nudge. Your measurements are very good: errors of 0.05 against a nudge of 0.3. Both your nudge and your measurement errors grow as time runs on.</p>
+      ${choice("bk", "How far before the storm do you arrive?", BF.back.map(b => [b, b * BF.unitDays + " days"]), 4)}
+      <button class="big" id="go">Jump</button>
+      ${coachNote(`The expert arrives <b>${ex.b * BF.unitDays} days</b> before the storm. Too early and nobody can say what a nudge will do; too late and the nudge can't grow big enough to matter.`)}
+      ${adv() === "nudge" ? note(`<b class="tag">Advisor</b>In this weather, small differences grow about 2.5-fold every two days. Count how many times your 0.05 error doubles before it's as big as the weather itself (about 10).`, "adv") : ""}
+      ${pace(g.k, BF.rounds, `${g.k} storms`, `${g.rec.filter(r => r.safe).length} spared`)}</div>${quitHTML()}`;
+    wire(); $("go").onclick = () => { act({ t: "when", b: +$("bk").value }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  } else {
+    const O = bfOptions(g, g.k, g.back), bi = O.opts.indexOf(Math.max(...O.opts));
+    $("playBody").innerHTML = `<div class="card"><span class="act">Storm ${g.k + 1} · ${g.back * BF.unitDays} days out</span><h2 style="margin-top:4px">The forecast from here</h2>
+      <p class="sub">Sixteen runs of the weather from states that fit your measurements. Lines ending above the dashed line bring the storm to the harbour.</p>${spagSVG(O, g.back)}
+      <h2 style="margin-top:12px">Your nudge</h2><p class="sub">For each nudge, the share of 96 runs that end safe:</p>
+      ${O.opts.map((p, i) => `<button class="ghost opt" data-i="${i}"><span>${esc(BF_NNAME[i])}</span><b>${pct(p)} safe</b></button>`).join("")}
+      ${coachNote(`Best from here: “${esc(BF_NNAME[bi])}”.`)}
+      ${adv() === "nudge" && Math.max(...O.opts) - Math.min(...O.opts) < 0.15 ? note(`<b class="tag">Advisor</b>Every option looks about the same: from here, nobody can tell what a nudge will do${g.back >= 5.5 ? ", because you came back too early" : ", because there isn't time for it to grow"}.`, "adv") : ""}</div>${quitHTML()}`;
+    document.querySelectorAll(".opt").forEach(b => b.onclick = () => { act({ t: "nudge", i: +b.dataset.i }); window.scrollTo({ top: 0, behavior: "smooth" }); });
+  }
+  wireQuit();
+}
+
+// ===== the wait calculation =====
+const wcDur = (x, u) => u === "mo" ? (x < 24 ? (x < 10 ? x.toFixed(1).replace(/\.0$/, "") : Math.round(x)) + " months" : (x / 12).toFixed(x < 120 ? 1 : 0) + " years") : (x < 10 ? x.toFixed(1) : Math.round(x).toLocaleString()) + " years";
+const wcWaitLbl = (R, i) => i === 0 ? "Start now" : "Wait " + wcDur(wcOpts(R)[i], R.unit);
+function wcJobText(R) { return R.k === "voy" ? `${R.dist} light years away. Assume a ship that cruises at 1/${R.v.toLocaleString()} of light speed (the game's choice; Voyager 1, the fastest probe leaving the solar system, manages about 1/17,600), so the trip takes <b>${wcDur(R.J, "yr")}</b>. Any ship launched later overtakes a slower one already on its way.` : `At today's speed the job takes <b>${wcDur(R.J, R.unit)}</b> ${esc(R.what)}. Once a run starts it's stuck on that machine; a newer machine would have to start over.`; }
+let WCSEL = null;
+function playWC() {
+  const g = G, R = g.rounds[g.k], last = g.rec[g.rec.length - 1], ex = wcBest(R), tc = R.D / Math.LN2;
+  if (!WCSEL || WCSEL.k !== g.k) WCSEL = { k: g.k, i: 0 };
+  const LR = last ? g.rounds[last.k] : null;
+  const fb = last ? `<div class="card"><span class="act">Job ${last.k + 1}</span><p style="margin:6px 0">${last.i === 0 ? "You started at once" : `You waited ${wcDur(last.w, LR.unit)}`} and the job took ${wcDur(last.run, LR.unit)}: done <b>${wcDur(last.T, LR.unit)}</b> from the start${last.eff > 0.995 ? ", as fast as it could be." : `. The best plan would have finished in ${wcDur(last.bestT, LR.unit)}.`} In fact progress ran ${LR.Dreal < LR.D ? "faster" : "slower"} than forecast (doubling every ${wcDur(LR.Dreal, LR.unit)}), which only changes what a later start would have bought. That part is luck and isn't scored.</p></div>` : "";
+  $("playBody").innerHTML = fb + `<div class="card"><span class="act">Job ${g.k + 1} of ${WC.rounds}</span><h2 style="margin-top:4px">${esc(R.name)}</h2>
+      <p>${wcJobText(R)}</p>
+      ${tiles([["At today's speed", wcDur(R.J, R.unit)], ["Speed doubles every", wcDur(R.D, R.unit)], ["Doublings the job lasts", (R.J / R.D).toFixed(R.J / R.D < 10 ? 1 : 0)]])}
+      <p class="sub">${esc(R.src)}</p>
+      ${choice("wt", "When do you start?", WC.mult.map((m, i) => [i, wcWaitLbl(R, i)]), WCSEL.i)}
+      <div id="pv"></div>
+      <button class="big" id="go">Commit</button>
+      ${coachNote(`The expert: <b>${wcWaitLbl(R, ex.i).toLowerCase()}</b>, done in ${wcDur(ex.T, R.unit)}. The ideal start leaves a job that runs for about 1.44 doubling times (${wcDur(tc, R.unit)}) on the machine you begin with.`)}
+      ${pace(g.k, WC.rounds, `${g.k} jobs`, `${WC.rounds} jobs`)}</div>${quitHTML()}`;
+  wire();
+  const upd = () => { const i = +$("wt").value; WCSEL = { k: g.k, i }; const w = wcOpts(R)[i], run = R.J / Math.pow(2, w / R.D), T = w + run;
+    let n = ""; if (adv() === "nudge") { if (run > 1.6 * tc) n = `Once started, this run would last ${wcDur(run, R.unit)}, more than one and a half doubling times. A machine bought partway through would finish first. Waiting longer pays.`; else if (i > 0 && run < tc / 1.6) n = `By the time you start, the job only lasts ${wcDur(run, R.unit)}: you waited for speed you barely use. Every extra month of waiting now just adds to the total.`; }
+    $("pv").innerHTML = `<p class="sub">${i === 0 ? "Start now" : "Start in " + wcDur(w, R.unit)}; the run then takes ${wcDur(run, R.unit)}. <b>Done ${wcDur(T, R.unit)} from now.</b></p>` + (n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""); };
+  $("wt").addEventListener("input", upd); upd();
+  $("go").onclick = () => { act({ t: "wait", i: +$("wt").value }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+function debWC(g) {
+  const early = g.rec.filter(r => r.i < r.bestI).length, late = g.rec.filter(r => r.i > r.bestI).length, N = runWC(g.seed, "naive");
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Average efficiency", v: wcYou(g) / WC.rounds * 100, good: 95, ok: 80, hi: true, show: `${pct(wcYou(g) / WC.rounds)} (start-now ${pct(wcYou(N) / WC.rounds)})`, dir: "High.", why: "Fastest possible finish divided by yours, averaged over the six jobs." },
+    { name: "Started too soon", v: early, good: 0, ok: 1, hi: false, show: early, dir: "None.", why: "A machine bought later would have overtaken you." },
+    { name: "Waited too long", v: late, good: 0, ok: 1, hi: false, show: late, dir: "None.", why: "Past the best moment, every month of waiting is a month lost." },
+    { name: "Run time once started", v: mean(g.rec.map(r => r.run / g.rounds[r.k].D)), good: 2.3, ok: 4.3, hi: false, show: `${mean(g.rec.map(r => r.run / g.rounds[r.k].D)).toFixed(1)} doublings on average`, dir: "About 1.44 or less.", why: "The ideal run lasts 1/ln 2 ≈ 1.44 doubling times, whatever the job." }]);
+  $("dRevealH").textContent = "Your six starts";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:440px"><tr><th>Job</th><th>Today</th><th>You</th><th>Done in</th><th>Best</th></tr>${g.rec.map(r => { const R = g.rounds[r.k]; return `<tr><td>${esc(R.name)}</td><td>${wcDur(R.J, R.unit)}</td><td>${r.i === 0 ? "start now" : "wait " + wcDur(r.w, R.unit)}</td><td>${wcDur(r.T, R.unit)}</td><td>${r.bestI === 0 ? "start now" : "wait " + wcDur(r.bestW, R.unit)}: ${wcDur(r.bestT, R.unit)}</td></tr>`; }).join("")}</table></div><div id="c1"></div>`;
+  chart($("c1"), [{ name: "Your efficiency (%)", vals: g.rec.map(r => Math.round(r.eff * 100)), color: "var(--s1)" }, { name: "Always start now (%)", vals: N.rec.map(r => Math.round(r.eff * 100)), color: "var(--s2)" }], { xlabel: "job", h: 160 });
+  $("dLesson").innerHTML = `<p>When your tools improve exponentially, a long job started today can be overtaken by the same job started later on a faster machine. The total time, waiting plus running, has a minimum: start at once if the job is shorter than about 1.44 doubling times; otherwise wait until it will take about that long on the machine you start with. Astronomers worked this out for computers in 1999; Andrew Kennedy did the same for starships in 2006 and called the urge to keep waiting the incentive trap, because past the best moment, waiting only makes you later.</p><p><b>Carry this out:</b> before a long project on fast-moving technology, ask how quickly the tools are improving. If the job outlasts one or two doubling times, prepare now and start later, or build it so it can move to new tools mid-way. If it's shorter, stop waiting for the next version and begin.</p>`;
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "lb") { ex = lbExp(runLB(c.seed, "expert")); you = lbYou(g); nv = lbYou(runLB(c.seed, "naive")); }
+  else if (c.m === "bf") { ex = bfExp(g); you = bfYou(g); nv = bfYou(runBF(c.seed, "naive")); }
+  else { ex = wcExp(g); you = wcYou(g); nv = wcYou(runWC(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { lb: "all in on the highest average return", bf: "go back as far as possible", wc: "always start now" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same seed as the expert; luck isn't scored.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  ({ lb: debLB, bf: debBF, wc: debWC })[L.m](g);
+}
+function debLB(g) {
+  const E = runLB(g.seed, "expert"), feeEras = g.hist.filter(h => h.fee).length, spec = mean(g.hist.map(h => h.w[3])), gy = lbYou(g) / LB.eras, ge = lbExp(E) / LB.eras;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Typical growth rate", v: gy * 100, good: ge * 100 - 0.3, ok: ge * 100 - 1.5, hi: true, show: `${pc1(gy)} a year (expert ${pc1(ge)})`, dir: "High.", why: "The growth of the typical path, which is what compounds." },
+    { name: "Typical final fortune", v: Math.log10(Math.exp(g.med)), good: Math.log10(Math.exp(E.med)) - 0.5, ok: Math.log10(Math.exp(E.med)) - 2, hi: true, show: `${money(Math.exp(g.med))} (expert ${money(Math.exp(E.med))})`, dir: "Big.", why: "From £1,000. Franklin's real trusts reached a few million dollars." },
+    { name: "Eras paying an agent", v: feeEras, good: 0, ok: 2, hi: false, show: feeEras, dir: "None.", why: "Fees compound against you." },
+    { name: "Average in ventures", v: spec * 100, good: 35, ok: 55, hi: false, show: pct(spec), dir: "A modest slice.", why: "Some helps; a lot shrinks the typical path." }]);
+  $("dRevealH").textContent = "Luck versus choices";
+  $("dReveal").innerHTML = `<p>Your fund actually reached <b>${money(g.W)}</b>. The typical path for your choices was ${money(Math.exp(g.med))}. The difference is luck, and the score ignores it.</p><div id="c1"></div>`;
+  chart($("c1"), [{ name: "Your typical path (digits)", vals: g.hist.map(h => +Math.log10(h.med).toFixed(2)), color: "var(--s1)" }, { name: "Expert's", vals: E.hist.map(h => +Math.log10(h.med).toFixed(2)), color: "var(--s4)" }, { name: "Your actual fund", vals: g.hist.map(h => +Math.log10(h.W).toFixed(2)), color: "var(--s3)" }], { xlabel: "era (20 years)", h: 170 });
+  $("dLesson").innerHTML = `<p>Two hundred years turns small differences in growth rate into differences of thousands of times. But the rate that compounds isn't the average return; it's roughly the average minus half the variance. That's why "all in on the highest average" usually ends small, while a mix of a solid core and a modest slice of something wild grows fastest. Fees compound too, against you, every year.</p><p><b>Carry this out:</b> for anything you'll hold for decades, compare options by growth rate after fees and after volatility, not by headline average returns, and start early: time is the multiplier you can't buy back.</p>`;
+}
+function debBF(g) {
+  const E = runBF(g.seed, "expert"), early = g.rec.filter(r => r.b >= 5.5).length, late = g.rec.filter(r => r.b <= 1).length, spared = g.rec.filter(r => r.safe).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Average chance of safety", v: bfYou(g) / BF.rounds * 100, good: bfExp(g) / BF.rounds * 100 - 5, ok: bfExp(g) / BF.rounds * 100 - 20, hi: true, show: `${pct(bfYou(g) / BF.rounds)} (expert ${pct(bfExp(g) / BF.rounds)})`, dir: "High.", why: "From the ensemble forecast at the time you chose." },
+    { name: "Jumps too far back", v: early, good: E.rec.filter(r => r.b >= 5.5).length, ok: E.rec.filter(r => r.b >= 5.5).length + 2, hi: false, show: early, dir: "Few.", why: "11 or 14 days out: the forecast had mostly forgotten the present." },
+    { name: "Last-minute jumps", v: late, good: 0, ok: 1, hi: false, show: late, dir: "Few.", why: "2 days out: too little time for a nudge to grow." },
+    { name: "Storms that missed", v: spared, good: E.rec.filter(r => r.safe).length, ok: 2, hi: true, show: `${spared} of ${BF.rounds} (expert ${E.rec.filter(r => r.safe).length})`, dir: "For interest:", why: "The real weather had the last word; that part is luck." }]);
+  $("dRevealH").textContent = "Your jumps";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:420px"><tr><th>Storm</th><th>You went back</th><th>Chance safe</th><th>Best</th><th>Harbour</th></tr>${g.rec.map(r => `<tr><td>${r.k + 1}</td><td>${r.b * BF.unitDays} days</td><td>${pct(r.p)}</td><td>${pct(r.best)} at ${r.bestB * BF.unitDays} days</td><td>${r.safe ? "spared" : "hit"}</td></tr>`).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>In a chaotic system, influence and ignorance grow at the same exponential pace. Arrive too early and your nudge certainly changes the future, but nobody, including you, can say how. Arrive too late and you know exactly what will happen, and can't change it. The useful window is where your nudge has had time to grow but the forecast hasn't yet lost the thread.</p><p><b>Carry this out:</b> the same window exists in projects, markets and careers. Very early interventions are powerful but unpredictable; very late ones are predictable but weak. Act when you can still see where your push will go, and keep re-forecasting as you get closer.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("tl.t", "1"); localStorage.removeItem("tl.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

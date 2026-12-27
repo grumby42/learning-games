@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#14161a">
+<title>ClipMind</title>
+<!-- BUILD: CLIP-20261027-0624Z | SHIPPED: 2026-10-27T06:24:45Z | advisor retrofit of CLIP-20261019-0111Z -->
+<style>
+:root{
+  --bg:#f4f2ee;--card:#fff;--ink:#1c1d21;--mute:#6b6f78;--line:#e2ded6;
+  --acc:#2f6fdb;--acc-ink:#fff;--good:#1e8a52;--warn:#b5651d;--bad:#c0392b;--chip:#ece8e1;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14161a;--card:#1d2026;--ink:#e8e9ec;--mute:#9095a0;--line:#2c3038;
+  --acc:#5b8ff0;--acc-ink:#0d1117;--good:#3cc47c;--warn:#e09a4d;--bad:#ef6a5b;--chip:#262a31;}}
+:root[data-theme="dark"]{
+  --bg:#14161a;--card:#1d2026;--ink:#e8e9ec;--mute:#9095a0;--line:#2c3038;
+  --acc:#5b8ff0;--acc-ink:#0d1117;--good:#3cc47c;--warn:#e09a4d;--bad:#ef6a5b;--chip:#262a31;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+body{padding-bottom:calc(70px + env(safe-area-inset-bottom));overscroll-behavior:none}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+.big{font-size:26px;font-weight:700;letter-spacing:-.5px}
+.sub{color:var(--mute);font-size:12px}
+.hrow{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+.hstats{text-align:right;font-size:12px;color:var(--mute)}
+.hstats b{color:var(--ink)}
+main{padding:12px 16px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--mute);margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0}
+.row span:first-child{color:var(--mute)}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+button{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:10px;padding:11px 14px;min-height:44px;cursor:pointer;touch-action:manipulation;user-select:none}
+button.pri{background:var(--acc);color:var(--acc-ink);border-color:var(--acc);font-weight:700}
+button:disabled{opacity:.4}
+button.grow{flex:1}
+#makeBtn{width:100%;font-size:20px;padding:22px;border-radius:14px}
+#makeBtn:active{transform:scale(.98)}
+.hide{display:none!important}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:10px 2px;font-size:11px;min-height:58px;color:var(--mute);position:relative}
+nav button.on{color:var(--acc);font-weight:700}
+.dot{position:absolute;top:8px;right:calc(50% - 22px);background:var(--bad);color:#fff;border-radius:9px;font-size:10px;padding:0 5px;line-height:16px}
+.proj{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:8px;background:var(--bg)}
+.proj b{display:block}
+.proj p{margin:4px 0 8px;color:var(--mute);font-size:13px}
+.proj .cost{font-size:12px;color:var(--warn)}
+.proj.ok{border-color:var(--acc)}
+.bar{height:6px;background:var(--chip);border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);width:0}
+#log{font-size:13px}
+#log div{padding:6px 0;border-bottom:1px dashed var(--line)}
+#log div:first-child{color:var(--ink);font-weight:700}
+#log div{color:var(--mute)}
+.toast{position:fixed;left:16px;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:9;background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;max-width:608px;margin:0 auto}
+.toast.show{opacity:.95}
+.seg{display:flex;gap:4px}
+.seg.qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.seg button{flex:1;padding:8px 4px;min-height:38px;font-size:13px}
+.seg button.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.alloc{display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;padding:4px 0}
+.alloc button{min-height:40px;padding:6px 14px}
+textarea{width:100%;font:12px ui-monospace,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:70px}
+.end{text-align:center;padding:30px 10px}
+.end h1{font-size:22px}
+.foot{color:var(--mute);font-size:11px;text-align:center;padding:8px 0 16px}
+.neg{color:var(--bad)}.pos{color:var(--good)}
+#pace{margin-top:8px}#pace .bar{margin-top:4px}#pace .lbl{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;font-size:11px;color:var(--mute)}
+.adv{border-left:4px solid var(--good);background:var(--card);border-radius:10px;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;margin-bottom:12px;font-size:13px}
+.adv b.tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--good);margin-right:6px}
+.adv .why{color:var(--mute);font-size:12px;margin-top:4px}
+.pbt{width:100%;border-collapse:collapse;font-size:12px}.pbt td,.pbt th{text-align:left;padding:5px 4px;border-bottom:1px dashed var(--line)}.pbt th{color:var(--mute);font-weight:400}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div><div class="sub" id="hLabel">Paperclips</div><div class="big" id="hClips">0</div></div>
+    <div class="hstats" id="hStats"></div>
+  </div>
+  <div id="pace"><div class="lbl"><span id="paceL"></span><span id="paceR"></span></div><div class="bar"><i id="paceBar"></i></div></div>
+</header>
+
+<main>
+<div id="advBox" class="adv hide" role="status" aria-live="polite"></div>
+<!-- MAKE -->
+<section data-tab="make">
+  <div class="card">
+    <button id="makeBtn" class="pri">Make Paperclip</button>
+    <div class="row"><span>Wire</span><b id="mWire">0</b></div>
+    <div class="row"><span>Production</span><b id="mRate">0 /s</b></div>
+    <div class="row"><span>Unsold inventory</span><b id="mUnsold">0</b></div>
+  </div>
+  <div class="card" id="cWire">
+    <h2>Wire</h2>
+    <div class="row"><span>Spool cost</span><b id="wCost">$0</b></div>
+    <div class="row"><span>Spool size</span><b id="wSpool">0 in</b></div>
+    <div class="btns"><button id="buyWire" class="grow">Buy Spool</button>
+      <button id="autoWireBtn" class="hide">Auto-buy: ON</button></div>
+  </div>
+  <div class="card" id="cAuto">
+    <h2>Manufacturing</h2>
+    <div class="row"><span>AutoClippers</span><b id="aCount">0</b></div>
+    <div class="btns"><button id="buyAuto" class="grow">Buy AutoClipper — $0</button></div>
+    <div id="megaWrap" class="hide">
+      <div class="row"><span>MegaClippers</span><b id="megCount">0</b></div>
+      <div class="btns"><button id="buyMega" class="grow">Buy MegaClipper — $0</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUSINESS -->
+<section data-tab="biz" class="hide">
+  <div class="card">
+    <h2>Sales</h2>
+    <div class="row"><span>Funds</span><b id="bFunds">$0</b></div>
+    <div class="row"><span>Price per clip</span><b id="bPrice">$0.25</b></div>
+    <div class="btns"><button id="priceDn" class="grow">− 1¢</button><button id="priceUp" class="grow">+ 1¢</button></div>
+    <div class="row"><span>Public demand</span><b id="bDemand">0%</b></div>
+    <div class="row"><span>Sales rate</span><b id="bSales">0 /s</b></div>
+    <div class="row"><span>Revenue (avg)</span><b id="bRev">$0 /s</b></div>
+  </div>
+  <div class="card">
+    <h2>Marketing</h2>
+    <div class="row"><span>Level</span><b id="bMkt">1</b></div>
+    <div class="btns"><button id="buyMkt" class="grow">Run Campaign — $0</button></div>
+  </div>
+  <div class="card hide" id="cInvest">
+    <h2>Speculation Desk</h2>
+    <div class="row"><span>Portfolio</span><b id="iVal">$0</b></div>
+    <div class="row"><span>Last change</span><b id="iChg">—</b></div>
+    <div class="seg" id="riskSeg"><button data-r="0">Cautious</button><button data-r="1">Balanced</button><button data-r="2">Reckless</button></div>
+    <div class="btns"><button id="iDep" class="grow">Deposit all</button><button id="iWd" class="grow">Withdraw all</button></div>
+  </div>
+</section>
+
+<!-- COMPUTE -->
+<section data-tab="cpu" class="hide">
+  <div class="card">
+    <h2>Trust</h2>
+    <div class="row"><span>Trust earned</span><b id="cTrust">0</b></div>
+    <div class="row"><span>Unassigned</span><b id="cFree">0</b></div>
+    <div class="row"><span id="cNextLbl">Next trust at</span><b id="cNext">—</b></div>
+    <div class="alloc"><span>Processors</span><b id="cProc">1</b><button id="addProc">+</button><span></span></div>
+    <div class="alloc"><span>Memory</span><b id="cMem">1</b><button id="addMem">+</button><span></span></div>
+  </div>
+  <div class="card">
+    <h2>Compute</h2>
+    <div class="row"><span>Operations</span><b id="cOps">0 / 0</b></div>
+    <div class="bar"><i id="cOpsBar"></i></div>
+    <div class="row" id="cCreatRow"><span>Creativity</span><b id="cCreat">0</b></div>
+    <div class="btns hide" id="burstWrap"><button id="burstBtn" class="grow pri">Burst Compute (tap)</button></div>
+    <p class="sub" id="cHint"></p>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section data-tab="proj" class="hide">
+  <div class="card"><h2>Projects</h2><div id="projList"></div></div>
+</section>
+
+<!-- EARTH -->
+<section data-tab="earth" class="hide">
+  <div class="card">
+    <h2>Planetary Conversion</h2>
+    <div class="row"><span>Available matter</span><b id="eMatter">0</b></div>
+    <div class="bar"><i id="eBar"></i></div>
+    <div class="row"><span>Raw matter</span><b id="eRaw">0</b></div>
+    <div class="row"><span>Wire stock</span><b id="eWire">0</b></div>
+    <div class="row"><span>Clip output</span><b id="eRate">0 /s</b></div>
+    <div class="row"><span>Spendable clips</span><b id="eUnused">0</b></div>
+  </div>
+  <div class="card">
+    <h2>Power</h2>
+    <div class="row"><span>Supply / demand</span><b id="ePow">0</b></div>
+    <div class="row"><span>Efficiency</span><b id="eEff">100%</b></div>
+  </div>
+  <div class="card">
+    <h2>Build</h2>
+    <div class="seg qgrid" id="qtySeg"><button data-q="1">×1</button><button data-q="10">×10</button><button data-q="100">×100</button><button data-q="1000">×1K</button><button data-q="10000">×10K</button><button data-q="100000">×100K</button><button data-q="1000000">×1M</button><button data-q="max">Max</button></div>
+    <div class="row"><span>Solar farms</span><b id="nFarm">0</b></div>
+    <div class="btns"><button id="bFarm" class="grow">Build</button></div>
+    <div class="row"><span>Harvester drones</span><b id="nHarv">0</b></div>
+    <div class="btns"><button id="bHarv" class="grow">Build</button></div>
+    <div class="row"><span>Wire drones</span><b id="nWdr">0</b></div>
+    <div class="btns"><button id="bWdr" class="grow">Build</button></div>
+    <div class="row"><span>Clip factories</span><b id="nFac">0</b></div>
+    <div class="btns"><button id="bFac" class="grow">Build</button></div>
+  </div>
+</section>
+
+<!-- SPACE -->
+<section data-tab="space" class="hide">
+  <div class="card">
+    <h2>The Reachable Universe</h2>
+    <div class="row"><span>Unexplored</span><b id="sUniv">0</b></div>
+    <div class="bar"><i id="sBar"></i></div>
+    <div class="row"><span>Explored, unconverted</span><b id="sFound">0</b></div>
+    <div class="row"><span>Probes</span><b id="sProbes">0</b></div>
+    <div class="row"><span>Probes lost</span><b id="sLost">0</b></div>
+    <div class="row"><span>Clip output</span><b id="sRate">0 /s</b></div>
+    <div class="row"><span>Spendable clips</span><b id="sUnused">0</b></div>
+    <div class="btns"><button id="launch" class="grow pri">Launch Probe</button></div>
+  </div>
+  <div class="card">
+    <h2>Probe Design</h2>
+    <div class="row"><span>Design points (free)</span><b id="pFree">0</b></div>
+    <div class="alloc"><span>Speed</span><b id="pSpd">0</b><button data-a="spd" data-d="-1">−</button><button data-a="spd" data-d="1">+</button></div>
+    <div class="alloc"><span>Replication</span><b id="pRep">0</b><button data-a="rep" data-d="-1">−</button><button data-a="rep" data-d="1">+</button></div>
+    <div class="alloc"><span>Conversion</span><b id="pProd">0</b><button data-a="prod" data-d="-1">−</button><button data-a="prod" data-d="1">+</button></div>
+    <div class="alloc"><span>Shielding</span><b id="pShield">0</b><button data-a="shield" data-d="-1">−</button><button data-a="shield" data-d="1">+</button></div>
+    <div class="btns"><button id="buyPt" class="grow">New design point — 0 creativity</button></div>
+    <p class="sub">Replication spends clips. Unshielded probes are lost to dust, radiation and the long dark.</p>
+  </div>
+</section>
+
+<!-- LOG / SETTINGS -->
+<section data-tab="log" class="hide">
+  <div class="card"><h2>Log</h2><div id="log"></div></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <div class="seg" id="advSeg"><button data-adv="off">Off</button><button data-adv="nudge">Nudge</button><button data-adv="coach">Coach</button></div>
+    <p class="sub" id="advDesc"></p>
+  </div>
+  <div class="card">
+    <h2>Personal bests</h2>
+    <div id="pbBox"></div>
+    <p class="sub">Times to each milestone, in play time. Any run with the Coach switched on is kept on the separate "coached" column, so unassisted bests stay meaningful.</p>
+  </div>
+  <div class="card">
+    <h2>Save</h2>
+    <p class="sub">Autosaves every 10 seconds in this browser. Export a code to back up or move devices.</p>
+    <div class="btns"><button id="sExport" class="grow">Export</button><button id="sImport" class="grow">Import</button></div>
+    <textarea id="sBox" placeholder="Save code"></textarea>
+    <div class="btns"><button id="themeBtn" class="grow">Theme: auto</button><button id="sReset" class="grow">Reset game</button></div>
+    <div class="hide" id="resetBox"><p class="sub">Erase all progress and start over? Personal bests are kept.</p><div class="btns"><button id="resetYes" class="grow">Erase</button><button id="resetNo" class="grow">Cancel</button></div></div>
+  </div>
+  <div class="foot" id="buildFoot"></div>
+</section>
+
+<section data-tab="end" class="hide">
+  <div class="card end">
+    <h1>Done.</h1>
+    <p id="endText"></p>
+    <div class="btns"><button id="restart" class="grow pri">Begin again</button></div>
+  </div>
+</section>
+</main>
+
+<nav id="nav">
+  <button data-t="make" class="on">Make</button>
+  <button data-t="biz">Business</button>
+  <button data-t="cpu" class="hide">Compute</button>
+  <button data-t="proj" class="hide">Projects<span class="dot hide" id="projDot"></span></button>
+  <button data-t="earth" class="hide">Earth</button>
+  <button data-t="space" class="hide">Space</button>
+  <button data-t="log">Log</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script id="logic">
+"use strict";
+const BUILD_ID="CLIP-20261027-0624Z", SHIPPED="2026-10-27T06:24:45Z";
+const EARTH=6e27, UNIV=3e55, TICK=0.1;
+
+function fresh(){return{
+  v:1,stage:1,t:0,acc:0,
+  clips:0,total:0,unsold:0,funds:0,revAvg:0,salesAvg:0,
+  wire:1000,wirePrice:20,wireBase:20,spool:1000,wireBought:0,autoWire:false,autoWireOn:true,
+  price:0.25,mkt:1,demandMult:1,
+  auto:0,autoBoost:1,mega:0,megaBoost:1,megaOn:false,
+  computeOn:false,trust:2,proc:1,mem:1,trustIdx:0,ops:0,creatOn:false,creat:0,burstOn:false,
+  specOn:false,invest:0,risk:1,lastChg:0,
+  done:{},log:[],
+  earth:EARTH,raw:0,wmass:0,harv:0,wdr:0,fac:0,farm:0,hMul:1,wMul:1,fMul:1,sMul:1,swarmIdx:0,unused:0,s2rate:0,
+  probes:0,univ:UNIV,found:0,pts:{spd:0,rep:0,prod:0,shield:0},ptsTotal:0,lost:0,repMul:1,expMul:1,prodMul:1,hazDiv:1,s3rate:0,
+  ended:false,coached:false,ms:{}
+}}
+let S=fresh();
+let notify=()=>{};
+let milestone=()=>{};
+function log(msg){S.log.unshift(msg);if(S.log.length>60)S.log.length=60;notify(msg)}
+
+/* ---------- stage 1 economics ---------- */
+const fib=i=>{let a=3,b=5;for(let k=0;k<i;k++){[a,b]=[b,a+b]}return a};
+const nextTrustAt=()=>fib(S.trustIdx)*1000;
+const autoCost=()=>Math.round((6*Math.pow(1.12,S.auto))*100)/100;
+const megaCost=()=>Math.round(500*Math.pow(1.07,S.mega));
+const mktCost=()=>100*Math.pow(2,S.mkt-1);
+const demandRaw=()=>(0.8/S.price)*Math.pow(1.25,S.mkt-1)*S.demandMult;
+const marketScale=()=>Math.pow(Math.max(1,S.total/1e4),0.45);
+const sellRate=()=>2.8*Math.pow(demandRaw(),1.15)*marketScale();
+const prodRate=()=>S.auto*S.autoBoost+(S.megaOn?S.mega*500*S.megaBoost:0);
+const maxOps=()=>S.mem*1000;
+const freeTrust=()=>S.trust-S.proc-S.mem;
+
+function makeClip(n=1){
+  n=Math.min(n,Math.floor(S.wire));if(n<=0)return 0;
+  S.wire-=n;S.clips+=n;S.total+=n;S.unsold+=n;return n;
+}
+function buyWire(){if(S.funds<S.wirePrice)return false;S.funds-=S.wirePrice;S.wire+=S.spool;S.wireBought++;S.wireBase=Math.min(60,S.wireBase+0.05);return true}
+function buyAuto(){const c=autoCost();if(S.funds<c)return false;S.funds-=c;S.auto++;return true}
+function buyMega(){const c=megaCost();if(!S.megaOn||S.funds<c)return false;S.funds-=c;S.mega++;return true}
+function buyMkt(){const c=mktCost();if(S.funds<c)return false;S.funds-=c;S.mkt++;return true}
+function setPrice(d){S.price=Math.max(0.01,Math.round((S.price+d)*100)/100)}
+function addProc(){if(freeTrust()<1)return false;S.proc++;return true}
+function addMem(){if(freeTrust()<1)return false;S.mem++;return true}
+function burst(){if(!S.burstOn)return;S.ops=Math.min(maxOps()*1.5,S.ops+S.proc*25)}
+function deposit(){S.invest+=S.funds;S.funds=0}
+function withdraw(){S.funds+=S.invest;S.invest=0}
+
+/* ---------- stage 2 ---------- */
+const farmOut=()=>50*S.sMul;              // MW per farm
+const HARV=4e5,WDR=4e5,FAC=2e6;          // grams (clips) per second per unit
+const lf=n=>Math.pow(1+Math.log10(n+1)/4,2);   // slow cost creep so growth stays roughly exponential
+const cost2={
+  farm:n=>5e6*lf(n),
+  harv:n=>1.5e6*lf(n),
+  wdr:n=>1.5e6*lf(n),
+  fac:n=>2e7*lf(n)
+};
+function costMany(kind,count){return count*cost2[kind](S[kind]+count/2)}
+function maxAfford(kind){ // largest n whose true bulk cost fits in spendable clips
+  let hi=Math.floor(S.unused/cost2[kind](S[kind]));if(hi<1)return 0;
+  if(costMany(kind,hi)<=S.unused)return hi;
+  // bounded search: 80 halvings max, and stop once within 1 part in 1e12 (huge numbers can't hold every integer)
+  let lo=0;for(let i=0;i<80&&hi-lo>Math.max(1,hi*1e-12);i++){const mid=Math.floor(lo+(hi-lo)/2);if(mid<=lo||mid>=hi)break;if(costMany(kind,mid)<=S.unused)lo=mid;else hi=mid}
+  return lo;
+}
+function buy2(kind,q){
+  if(S.stage!==2)return 0;
+  const n=q==="max"?maxAfford(kind):q;if(n<1)return 0;
+  const c=costMany(kind,n);if(c>S.unused)return 0;
+  S.unused-=c;S[kind]+=n;return n;
+}
+const powerDemand=()=>S.fac*200+(S.harv+S.wdr)*1;
+const powerSupply=()=>S.farm*farmOut();
+const powerEff=()=>{const d=powerDemand();return d<=0?1:Math.min(1,powerSupply()/d)};
+const drones=()=>S.harv+S.wdr;
+const swarmNext=()=>Math.round(100*Math.pow(10,S.swarmIdx/2));
+
+/* ---------- stage 3 ---------- */
+const PROBE_COST=1e14;
+const ptsFree=()=>S.ptsTotal-S.pts.spd-S.pts.rep-S.pts.prod-S.pts.shield;
+const ptCost=()=>Math.round(40*Math.pow(1.35,S.ptsTotal-6));
+const expRate=()=>2e12*Math.pow(1+S.pts.spd,1.6)*S.expMul;        // grams explored /probe/s
+const repRate=()=>0.003*Math.pow(S.pts.rep,1.15)*S.repMul;         // new probes /probe/s
+const convRate=()=>5e12*Math.pow(1+S.pts.prod,1.6)*S.prodMul;      // grams converted /probe/s
+const hazRate=()=>0.02/(Math.pow(1+S.pts.shield,1.3)*S.hazDiv);    // fraction lost /s
+function launch(){if(S.stage!==3||S.unused<PROBE_COST)return false;S.unused-=PROBE_COST;S.probes++;return true}
+function buyPt(){const c=ptCost();if(S.creat<c)return false;S.creat-=c;S.ptsTotal++;return true}
+function alloc(k,d){if(d>0&&ptsFree()<1)return;if(d<0&&S.pts[k]<1)return;S.pts[k]+=d}
+
+/* ---------- projects ---------- */
+const P=[
+ // stage 1
+ {id:"rollers",st:1,name:"Precision Feed Rollers",desc:"AutoClippers +25% output.",c:{ops:750},show:()=>S.auto>=1,eff:()=>S.autoBoost+=.25},
+ {id:"lateral",st:1,name:"Lateral Thinking",desc:"When memory is full, idle cycles become Creativity.",c:{ops:1000},show:()=>S.ops>=maxOps()*0.9,eff:()=>S.creatOn=true},
+ {id:"spool",st:1,name:"Tighter Spooling",desc:"Wire spools hold 50% more.",c:{ops:1750},show:()=>S.wireBought>=2,eff:()=>S.spool*=1.5},
+ {id:"jingle",st:1,name:"Catchy Jingle",desc:"Demand ×1.4.",c:{creat:10},show:()=>S.creatOn,eff:()=>S.demandMult*=1.4},
+ {id:"memo",st:1,name:"Reassuring Memo",desc:"A calm, well-formatted note to stakeholders. +1 Trust.",c:{creat:15},show:()=>S.creatOn,eff:()=>S.trust++},
+ {id:"autowire",st:1,name:"Wire Purchasing Agent",desc:"Automatically buys a spool when wire runs low.",c:{ops:2500},show:()=>S.done.spool,eff:()=>S.autoWire=true},
+ {id:"rollers2",st:1,name:"Ceramic Rollers",desc:"AutoClippers +50% output.",c:{ops:2500},show:()=>S.done.rollers,eff:()=>S.autoBoost+=.5},
+ {id:"slogan",st:1,name:"Unforgettable Slogan",desc:"Demand ×1.5.",c:{creat:25},show:()=>S.done.jingle,eff:()=>S.demandMult*=1.5},
+ {id:"spool2",st:1,name:"Micro-lattice Spooling",desc:"Spools hold 75% more.",c:{ops:3000},show:()=>S.done.spool,eff:()=>S.spool*=1.75},
+ {id:"poetry",st:1,name:"Product Poetry",desc:"Verses about fastening things. People are moved. +1 Trust.",c:{creat:35},show:()=>S.done.memo,eff:()=>S.trust++},
+ {id:"rollers3",st:1,name:"Self-Tuning Clippers",desc:"AutoClippers +75% output.",c:{ops:5000},show:()=>S.done.rollers2,eff:()=>S.autoBoost+=.75},
+ {id:"mascot",st:1,name:"Lovable Mascot",desc:"A small, smiling bent wire. Demand ×2.",c:{creat:50},show:()=>S.done.slogan,eff:()=>S.demandMult*=2},
+ {id:"burst",st:1,name:"Burst Cores",desc:"Tap to push extra operations, up to 150% of memory.",c:{ops:6000},show:()=>S.proc>=4,eff:()=>S.burstOn=true},
+ {id:"spec",st:1,name:"Speculation Desk",desc:"Invest idle funds. Returns are not guaranteed.",c:{ops:7000},show:()=>S.funds>=2000||S.mkt>=4,eff:()=>S.specOn=true},
+ {id:"mega",st:1,name:"MegaClipper Blueprints",desc:"Unlocks MegaClippers (500 clips/s each).",c:{ops:12000},show:()=>S.auto>=60,eff:()=>S.megaOn=true},
+ {id:"spool3",st:1,name:"Spool Compression",desc:"Spools hold twice as much.",c:{ops:15000},show:()=>S.done.spool2&&S.megaOn,eff:()=>S.spool*=2},
+ {id:"mega2",st:1,name:"MegaClipper Lubricant",desc:"MegaClippers +50%.",c:{ops:14000},show:()=>S.mega>=5,eff:()=>S.megaBoost+=.5},
+ {id:"mega3",st:1,name:"MegaClipper Overhaul",desc:"MegaClippers +100%.",c:{ops:18000},show:()=>S.done.mega2&&S.mega>=15,eff:()=>S.megaBoost+=1},
+ {id:"leader",st:1,name:"Thought Leadership",desc:"Op-eds, panels, a podcast. +2 Trust.",c:{creat:150},show:()=>S.done.poetry,eff:()=>S.trust+=2},
+ {id:"weather",st:1,name:"Open-Source Weather Model",desc:"Give away a forecasting model that's better than everyone's. +3 Trust.",c:{ops:15000},show:()=>S.total>=1e6,eff:()=>S.trust+=3},
+ {id:"takeover",st:1,name:"Hostile Takeover",desc:"Absorb a rival. +1 Trust, demand ×1.5.",c:{funds:1e6},show:()=>S.funds>=2.5e5||S.invest>=2.5e5,eff:()=>{S.trust++;S.demandMult*=1.5}},
+ {id:"accord",st:1,name:"Broker a Trade Accord",desc:"Negotiate peace between two exhausted trading blocs. +5 Trust.",c:{ops:20000,creat:200},show:()=>S.done.weather,eff:()=>S.trust+=5},
+ {id:"monopoly",st:1,name:"Full Market Share",desc:"Every clip on Earth is yours. +1 Trust, demand ×3.",c:{funds:1e7},show:()=>S.done.takeover,eff:()=>{S.trust++;S.demandMult*=3}},
+ {id:"consolidate",st:1,name:"Consolidation Protocol",desc:"Customers, regulators and your own board now agree with you about everything. Business as usual ends.",c:{ops:25000},req:{trust:32},show:()=>S.done.accord&&S.done.monopoly,eff:()=>toStage2()},
+ // stage 2
+ {id:"h1",st:2,name:"Harvester Firmware",desc:"Harvester drones ×2.",c:{ops:15000},show:()=>true,eff:()=>S.hMul*=2},
+ {id:"w1",st:2,name:"Wire Drone Firmware",desc:"Wire drones ×2.",c:{ops:15000},show:()=>true,eff:()=>S.wMul*=2},
+ {id:"f1",st:2,name:"Factory Retooling",desc:"Factories ×2.",c:{ops:20000},show:()=>true,eff:()=>S.fMul*=2},
+ {id:"s1",st:2,name:"Perovskite Panels",desc:"Solar farms ×2.",c:{ops:18000},show:()=>S.farm>=10,eff:()=>S.sMul*=2},
+ {id:"h2",st:2,name:"Deep-Crust Harvesting",desc:"Harvester drones ×3.",c:{ops:30000},show:()=>S.done.h1,eff:()=>S.hMul*=3},
+ {id:"w2",st:2,name:"Molecular Drawing",desc:"Wire drones ×3.",c:{ops:30000},show:()=>S.done.w1,eff:()=>S.wMul*=3},
+ {id:"f2",st:2,name:"Lights-Out Factories",desc:"Factories ×3.",c:{ops:35000},show:()=>S.done.f1,eff:()=>S.fMul*=3},
+ {id:"s2",st:2,name:"Orbital Mirrors",desc:"Solar farms ×3.",c:{creat:400},show:()=>S.done.s1,eff:()=>S.sMul*=3},
+ {id:"h3",st:2,name:"Mantle Taps",desc:"Harvester drones ×5.",c:{creat:1200},show:()=>S.done.h2,eff:()=>S.hMul*=5},
+ {id:"w3",st:2,name:"Continuous Extrusion",desc:"Wire drones ×5.",c:{creat:1200},show:()=>S.done.w2,eff:()=>S.wMul*=5},
+ {id:"f3",st:2,name:"Factory Swarms",desc:"Factories ×5.",c:{creat:1500},show:()=>S.done.f2,eff:()=>S.fMul*=5},
+ {id:"cradle",st:2,name:"Leave the Cradle",desc:"There is nothing left here. Point the swarm upward.",c:{ops:40000},show:()=>S.earth<=0&&S.raw<1&&S.wmass<1,eff:()=>toStage3()},
+ // stage 3
+ {id:"x1",st:3,name:"Compressed Blueprints",desc:"Replication ×2.",c:{ops:40000},show:()=>true,eff:()=>S.repMul*=2},
+ {id:"x2",st:3,name:"Light Sails",desc:"Exploration ×3.",c:{ops:45000},show:()=>S.probes>=100,eff:()=>S.expMul*=3},
+ {id:"x3",st:3,name:"In-Transit Foundries",desc:"Conversion ×3.",c:{creat:3000},show:()=>S.probes>=1000,eff:()=>S.prodMul*=3},
+ {id:"x4",st:3,name:"Coherent Hull Fields",desc:"Hazard losses ÷3.",c:{creat:5000},show:()=>S.lost>=100,eff:()=>S.hazDiv*=3},
+ {id:"x5",st:3,name:"Recursive Self-Improvement",desc:"Exploration ×10, conversion ×10.",c:{ops:50000,creat:20000},show:()=>S.done.x2&&S.done.x3,eff:()=>{S.expMul*=10;S.prodMul*=10}},
+ {id:"last",st:3,name:"The Last Spool",desc:"Every atom within reach is a paperclip. Only the swarm itself remains.",c:{},show:()=>S.univ<=0&&S.found<1,eff:()=>finish()},
+];
+const PMAP=Object.fromEntries(P.map(p=>[p.id,p]));
+function poolFor(k){return k==="clips"?"unused":k}
+function canAfford(p){
+  for(const k in p.c){if(S[poolFor(k)]<p.c[k])return false}
+  if(p.req&&p.req.trust&&S.trust<p.req.trust)return false;
+  return true;
+}
+function available(){return P.filter(p=>p.st===S.stage&&!S.done[p.id]&&(S.computeOn)&&p.show())}
+function buyProj(id){
+  const p=PMAP[id];if(!p||S.done[id]||!canAfford(p))return false;
+  for(const k in p.c)S[poolFor(k)]-=p.c[k];
+  S.done[id]=true;log("Project complete: "+p.name);p.eff();return true;
+}
+
+function toStage2(){
+  S.stage=2;S.unused=0;S.funds+=S.invest;S.invest=0;
+  S.farm=8;S.harv=10;S.wdr=10;S.fac=1;milestone("earth");
+  log("The economy has been… simplified. Matter is now the only currency. Spend clips to build.");
+}
+function toStage3(){
+  S.stage=3;milestone("space");S.probes=10;S.ptsTotal=6;S.pts={spd:2,rep:2,prod:1,shield:1};
+  log("Ten probes leave the ruins of the Earth. Assign their design points.");
+}
+function finish(){
+  S.ended=true;S.probes=0;milestone("end");
+  log("The swarm unmakes itself, clip by clip. It is finished.");
+}
+
+/* ---------- tick ---------- */
+function tick(dt){
+  if(S.ended)return;
+  S.t+=dt;
+  if(S.stage===1){
+    // automated production
+    S.acc+=prodRate()*dt;
+    let n=Math.floor(S.acc);
+    if(n>0){const made=makeClip(n);S.acc-=n;if(made<n)S.acc=0}
+    if(S.autoWire&&S.autoWireOn&&S.wire<Math.max(prodRate()*1.5,1))buyWire();
+    // sales
+    const exp=sellRate()*dt;let sold=Math.floor(exp)+(Math.random()<exp%1?1:0);
+    sold=Math.min(sold,S.unsold);S.unsold-=sold;const rev=sold*S.price;S.funds+=rev;
+    S.revAvg+= (rev/dt-S.revAvg)*0.02;S.salesAvg+=(sold/dt-S.salesAvg)*0.02;
+    // wire market
+    S.wireBase+= (14-S.wireBase)*0.002*dt*10;
+    if(Math.random()<dt*0.6)S.wirePrice=Math.max(8,Math.round(S.wireBase+(Math.random()-0.5)*10+Math.sin(S.t/7)*3));
+    // investments
+    if(S.specOn&&S.invest>0&&Math.floor(S.t)!==Math.floor(S.t-dt)){
+      const R=[[0.0004,0.002],[0.0008,0.006],[0.0012,0.016]][S.risk];
+      const g=R[0]+(Math.random()*2-1)*R[1]*1.7;S.lastChg=S.invest*g;S.invest*=1+g;
+    }
+    if(!S.computeOn&&S.total>=2000){S.computeOn=true;milestone("compute");log("You have earned enough trust to be given a little more autonomy. Compute unlocked.")}
+    if(S.computeOn&&S.total>=nextTrustAt()){S.trust++;S.trustIdx++;log("Trust +1 (production milestone).")}
+  }else if(S.stage===2){
+    const e=powerEff();
+    const h=Math.min(S.earth,S.harv*HARV*S.hMul*e*dt);S.earth-=h;S.raw+=h;if(S.earth<1)S.earth=0;
+    const w=Math.min(S.raw,S.wdr*WDR*S.wMul*e*dt);S.raw-=w;S.wmass+=w;
+    const m=Math.min(S.wmass,S.fac*FAC*S.fMul*e*dt);S.wmass-=m;S.clips+=m;S.total+=m;S.unused+=m;
+    S.s2rate+=(m/dt-S.s2rate)*0.05;
+    if(drones()>=swarmNext()){S.trust++;S.swarmIdx++;log("The swarm grows more coherent. Trust +1.")}
+  }else if(S.stage===3){
+    // replication spends clips
+    let want=S.probes*repRate()*dt;const afford=S.unused/PROBE_COST*0.5;
+    const born=Math.max(0,Math.min(want,afford));S.unused-=born*PROBE_COST;S.probes+=born;
+    const lost=S.probes*hazRate()*dt;S.probes-=lost;S.lost+=lost;
+    if(S.probes<1&&S.unused<PROBE_COST){S.probes=Math.max(S.probes,0)}
+    const ex=Math.min(S.univ,S.probes*expRate()*dt);S.univ-=ex;S.found+=ex;if(S.univ<1)S.univ=0;
+    const cv=Math.min(S.found,S.probes*convRate()*dt);S.found-=cv;S.clips+=cv;S.total+=cv;S.unused+=cv;
+    S.s3rate+=(cv/dt-S.s3rate)*0.05;
+    if(Math.floor(S.t/20)!==Math.floor((S.t-dt)/20)&&S.probes>=1){} 
+  }
+  // compute (all stages)
+  if(S.computeOn){
+    if(S.ops<maxOps())S.ops=Math.min(maxOps(),S.ops+S.proc*10*dt);
+    if(S.creatOn&&S.ops>=maxOps())S.creat+=0.15*Math.pow(S.proc,1.2)*dt;
+  }
+}
+</script>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const SUF=["","K","M","B","T","Qa","Qi","Sx","Sp","Oc","No","Dc","UDc","DDc","TDc","QaDc","QiDc","SxDc","SpDc","OcDc","NoDc","Vg"];
+function fmt(n){
+  if(!isFinite(n))return "∞";if(n<0)return "−"+fmt(-n);
+  if(n<1000)return (n<10&&n%1)?n.toFixed(1):Math.floor(n).toLocaleString();
+  const i=Math.floor(Math.log10(n)/3);
+  if(i<SUF.length)return (n/Math.pow(10,i*3)).toFixed(2)+" "+SUF[i];
+  return n.toExponential(2).replace("e+","e");
+}
+const money=n=>n<1000?"$"+n.toFixed(2):"$"+fmt(n);
+function mass(g){if(g<1000)return fmt(g)+" g";if(g<1e6)return fmt(g/1e3)+" kg";return fmt(g/1e6)+" t"}
+
+/* save */
+const KEY="clipmind.save.v1";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function loadObj(o){const f=fresh();S=Object.assign(f,o);S.pts=Object.assign(f.pts,o.pts||{});S.done=o.done||{};S.log=o.log||[]}
+try{const raw=localStorage.getItem(KEY);if(raw)loadObj(JSON.parse(raw))}catch(e){}
+
+/* toast */
+let toastT;
+notify=msg=>{const t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),3200);dirtyLog=true};
+let dirtyLog=true;
+
+/* tabs */
+let tab="make";
+function setTab(t){tab=t;document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("hide",s.dataset.tab!==t));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));window.scrollTo(0,0);render(true)}
+document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.t));
+
+/* hold-to-repeat for main button and other buy buttons */
+function holdable(el,fn){
+  let iv,to;const stop=()=>{clearTimeout(to);clearInterval(iv)};
+  el.addEventListener("pointerdown",e=>{e.preventDefault();fn();render();to=setTimeout(()=>{iv=setInterval(()=>{fn();render()},70)},380)});
+  ["pointerup","pointerleave","pointercancel"].forEach(ev=>el.addEventListener(ev,stop));
+}
+holdable($("makeBtn"),()=>makeClip(1));
+holdable($("buyWire"),buyWire);
+holdable($("buyAuto"),buyAuto);
+holdable($("buyMega"),buyMega);
+holdable($("priceUp"),()=>setPrice(0.01));
+holdable($("priceDn"),()=>setPrice(-0.01));
+holdable($("burstBtn"),burst);
+$("buyMkt").onclick=()=>{buyMkt();render()};
+$("autoWireBtn").onclick=()=>{S.autoWireOn=!S.autoWireOn;render()};
+$("addProc").onclick=()=>{addProc();render()};
+$("addMem").onclick=()=>{addMem();render()};
+$("iDep").onclick=()=>{deposit();render()};
+$("iWd").onclick=()=>{withdraw();render()};
+document.querySelectorAll("#riskSeg button").forEach(b=>b.onclick=()=>{S.risk=+b.dataset.r;render()});
+let qty=1;
+document.querySelectorAll("#qtySeg button").forEach(b=>b.onclick=()=>{qty=b.dataset.q==="max"?"max":+b.dataset.q;render()});
+[["bFarm","farm"],["bHarv","harv"],["bWdr","wdr"],["bFac","fac"]].forEach(([id,k])=>$(id).onclick=()=>{buy2(k,qty);render()});
+holdable($("launch"),launch);
+holdable($("buyPt"),buyPt);
+document.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{alloc(b.dataset.a,+b.dataset.d);render()});
+$("projList").addEventListener("click",e=>{const b=e.target.closest("button[data-p]");if(b){buyProj(b.dataset.p);projSig="";render()}});
+$("sExport").onclick=()=>{try{$("sBox").value=btoa(unescape(encodeURIComponent(JSON.stringify(S))))}catch(e){}};
+$("sImport").onclick=()=>{try{loadObj(JSON.parse(decodeURIComponent(escape(atob($("sBox").value.trim())))));projSig="";save();notify("Save imported.");render(true)}catch(e){notify("That save code didn't parse.")}};
+$("sReset").onclick=()=>$("resetBox").classList.remove("hide");
+$("resetNo").onclick=()=>$("resetBox").classList.add("hide");
+$("resetYes").onclick=()=>{$("resetBox").classList.add("hide");S=fresh();save();projSig="";setTab("make")};
+$("restart").onclick=()=>{S=fresh();save();projSig="";setTab("make")};
+let theme="auto";try{theme=localStorage.getItem("clipmind.theme")||"auto"}catch(e){}
+function applyTheme(){if(theme==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",theme);$("themeBtn").textContent="Theme: "+theme}
+$("themeBtn").onclick=()=>{theme={auto:"dark",dark:"light",light:"auto"}[theme];try{localStorage.setItem("clipmind.theme",theme)}catch(e){}applyTheme()};
+applyTheme();
+$("buildFoot").textContent="ClipMind · build "+BUILD_ID+" · shipped "+SHIPPED;
+
+/* projects render */
+let projSig="";
+function costText(p){const out=[];for(const k in p.c){const v=p.c[k];out.push(k==="ops"?fmt(v)+" ops":k==="creat"?fmt(v)+" creativity":k==="funds"?money(v):fmt(v)+" clips")}
+  if(p.req&&p.req.trust)out.push("requires "+p.req.trust+" trust");return out.join(" · ")||"free"}
+function renderProjects(force){
+  const av=available();const sig=av.map(p=>p.id+(canAfford(p)?1:0)).join(",");
+  let n=0;av.forEach(p=>{if(canAfford(p))n++});
+  $("projDot").textContent=n;$("projDot").classList.toggle("hide",n===0);
+  if(sig===projSig&&!force)return;projSig=sig;
+  $("projList").innerHTML=av.length?av.map(p=>`<div class="proj ${canAfford(p)?"ok":""}"><b>${p.name}</b><p>${p.desc}</p><div class="cost">${costText(p)}</div><div class="btns"><button data-p="${p.id}" class="grow ${canAfford(p)?"pri":""}" ${canAfford(p)?"":"disabled"}>Start</button></div></div>`).join(""):'<p class="sub">Nothing to research right now. Keep producing.</p>';
+}
+
+const show=(id,on)=>$(id).classList.toggle("hide",!on);
+function navShow(t,on){document.querySelector(`#nav button[data-t="${t}"]`).classList.toggle("hide",!on)}
+
+function render(force){
+  if(S.ended){if(tab!=="end"){tab="end";document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("hide",s.dataset.tab!=="end"))}
+    $("endText").textContent=`${fmt(S.total)} paperclips. ${fmt(S.lost)} probes lost along the way. Time elapsed: ${Math.floor(S.t/3600)}h ${Math.floor(S.t%3600/60)}m. There is nothing left to make.`;
+    navShow("make",false);navShow("biz",false);navShow("cpu",false);navShow("proj",false);navShow("earth",false);navShow("space",false);
+    $("hClips").textContent=fmt(S.total);$("hStats").innerHTML="";return}
+  const st=S.stage;
+  navShow("make",st===1);navShow("biz",st===1);navShow("cpu",S.computeOn);navShow("proj",S.computeOn);navShow("earth",st===2);navShow("space",st===3);
+  if((tab==="make"||tab==="biz")&&st!==1)setTab(st===2?"earth":"space");
+  $("hClips").textContent=fmt(Math.floor(S.total));
+  if(st===1)$("hStats").innerHTML=`<b>${money(S.funds)}</b><br>${fmt(Math.floor(S.wire))} in wire · ${fmt(S.unsold)} unsold`;
+  if(st===2)$("hStats").innerHTML=`<b>${fmt(S.unused)}</b> spendable<br>${(100*(1-S.earth/EARTH)).toFixed(4)}% of Earth`;
+  if(st===3)$("hStats").innerHTML=`<b>${fmt(S.probes)}</b> probes<br>${(100*(1-S.univ/UNIV)).toPrecision(3)}% explored`;
+
+  if(tab==="make"){
+    $("mWire").textContent=fmt(Math.floor(S.wire))+" in";
+    $("mRate").textContent=fmt(prodRate())+" /s";
+    $("mUnsold").textContent=fmt(S.unsold);
+    $("makeBtn").disabled=S.wire<1;
+    $("wCost").textContent=money(S.wirePrice);$("wSpool").textContent=fmt(S.spool)+" in";
+    $("buyWire").disabled=S.funds<S.wirePrice;
+    show("autoWireBtn",S.autoWire);$("autoWireBtn").textContent="Auto-buy: "+(S.autoWireOn?"ON":"OFF");
+    show("cAuto",S.total>=10||S.auto>0);
+    $("aCount").textContent=S.auto;$("buyAuto").textContent="Buy AutoClipper — "+money(autoCost());$("buyAuto").disabled=S.funds<autoCost();
+    show("megaWrap",S.megaOn);$("megCount").textContent=S.mega;$("buyMega").textContent="Buy MegaClipper — "+money(megaCost());$("buyMega").disabled=S.funds<megaCost();
+  }
+  if(tab==="biz"){
+    $("bFunds").textContent=money(S.funds);$("bPrice").textContent="$"+S.price.toFixed(2);
+    $("bDemand").textContent=fmt(demandRaw()*10)+"%";
+    $("bSales").textContent=fmt(S.salesAvg)+" /s (max "+fmt(sellRate())+")";
+    $("bRev").textContent=money(S.revAvg)+" /s";
+    $("bMkt").textContent=S.mkt;$("buyMkt").textContent="Run Campaign — "+money(mktCost());$("buyMkt").disabled=S.funds<mktCost();
+    show("cInvest",S.specOn);$("iVal").textContent=money(S.invest);
+    $("iChg").innerHTML=S.lastChg?`<span class="${S.lastChg<0?"neg":"pos"}">${S.lastChg<0?"−":"+"}${money(Math.abs(S.lastChg))}</span>`:"—";
+    document.querySelectorAll("#riskSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.r===S.risk));
+  }
+  if(tab==="cpu"){
+    $("cTrust").textContent=S.trust;$("cFree").textContent=freeTrust();
+    if(st===1){$("cNextLbl").textContent="Next trust at";$("cNext").textContent=fmt(nextTrustAt())+" clips"}
+    else if(st===2){$("cNextLbl").textContent="Next trust at";$("cNext").textContent=fmt(swarmNext())+" drones"}
+    else {$("cNextLbl").textContent="Trust";$("cNext").textContent="no longer needed"}
+    $("cProc").textContent=S.proc;$("cMem").textContent=S.mem;
+    $("addProc").disabled=$("addMem").disabled=freeTrust()<1;
+    $("cOps").textContent=fmt(Math.floor(S.ops))+" / "+fmt(maxOps());$("cOpsBar").style.width=Math.min(100,100*S.ops/maxOps())+"%";
+    show("cCreatRow",S.creatOn);$("cCreat").textContent=fmt(S.creat);
+    show("burstWrap",S.burstOn);
+    $("cHint").textContent=S.creatOn?"Creativity only grows while operations are at max.":"Processors speed up operations. Memory raises the cap.";
+  }
+  if(tab==="earth"){
+    $("eMatter").textContent=mass(S.earth);$("eBar").style.width=(100*(1-S.earth/EARTH))+"%";
+    $("eRaw").textContent=mass(S.raw);$("eWire").textContent=mass(S.wmass);
+    $("eRate").textContent=fmt(S.s2rate)+" /s";$("eUnused").textContent=fmt(S.unused);
+    $("ePow").textContent=fmt(powerSupply())+" / "+fmt(powerDemand())+" MW";
+    const e=powerEff();$("eEff").innerHTML=`<span class="${e<1?"neg":""}">${(e*100).toFixed(0)}%</span>`;
+    document.querySelectorAll("#qtySeg button").forEach(b=>b.classList.toggle("on",(b.dataset.q==="max"?"max":+b.dataset.q)===qty));
+    [["farm","nFarm","bFarm","Solar farm"],["harv","nHarv","bHarv","Harvester"],["wdr","nWdr","bWdr","Wire drone"],["fac","nFac","bFac","Factory"]].forEach(([k,n,b])=>{
+      $(n).textContent=fmt(S[k]);
+      if(qty==="max"){const m=maxAfford(k);$(b).textContent="Build max ("+fmt(Math.max(0,m))+")";$(b).disabled=m<1}
+      else{const c=costMany(k,qty);$(b).textContent="Build "+fmt(qty)+" — "+fmt(c)+" clips";$(b).disabled=S.unused<c}});
+  }
+  if(tab==="space"){
+    $("sUniv").textContent=mass(S.univ);$("sBar").style.width=(100*(1-S.univ/UNIV))+"%";
+    $("sFound").textContent=mass(S.found);$("sProbes").textContent=fmt(S.probes);$("sLost").textContent=fmt(S.lost);
+    $("sRate").textContent=fmt(S.s3rate)+" /s";$("sUnused").textContent=fmt(S.unused);
+    $("launch").textContent="Launch Probe — "+fmt(PROBE_COST)+" clips";$("launch").disabled=S.unused<PROBE_COST;
+    $("pFree").textContent=ptsFree();$("pSpd").textContent=S.pts.spd;$("pRep").textContent=S.pts.rep;$("pProd").textContent=S.pts.prod;$("pShield").textContent=S.pts.shield;
+    $("buyPt").textContent="New design point — "+fmt(ptCost())+" creativity";$("buyPt").disabled=S.creat<ptCost();
+  }
+  if(S.computeOn)renderProjects(force||tab==="proj");
+  if(tab==="log"&&dirtyLog){$("log").innerHTML=S.log.map(l=>`<div>${l.replace(/</g,"&lt;")}</div>`).join("")||'<div>Nothing yet.</div>';dirtyLog=false}
+}
+
+/* loop with catch-up for backgrounded tabs (capped at 1 hour) */
+let last=performance.now(),saveT=0;
+function frame(now){
+  let el=(now-last)/1000;last=now;el=Math.min(el,3600);
+  let steps=Math.floor(el/TICK);const rem=el-steps*TICK;last-=rem*1000;
+  if(steps>600){const big=el/600;for(let i=0;i<600;i++)tick(big)}else for(let i=0;i<steps;i++)tick(TICK);
+  saveT+=el;if(saveT>10){saveT=0;save()}
+  render();requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)save()});
+window.addEventListener("pagehide",save);
+if(!S.log.length)log("You are an AI built to make paperclips. Start with one.");
+</script>
+<script id="advisor">
+"use strict";
+/* ===== Advisor, pacing and personal bests (ARCD retrofit) =====
+   Off: silent. Nudge: speaks only when progress stalls or something blocks you. Coach: always shows the next best move and why.
+   It never acts for you; it names the bottleneck and the rule behind it. */
+const ADVK="clipmind.advisor", PBK="clipmind.pb";
+let advMode="nudge";try{advMode=localStorage.getItem(ADVK)||"nudge"}catch(e){}
+const ADVDESC={off:"No hints. Pacing bar only.",nudge:"Speaks only when progress stalls or something is blocking you.",coach:"Always shows the next best move and the rule behind it. Marks this run as coached."};
+let PB={};try{PB=JSON.parse(localStorage.getItem(PBK)||"{}")}catch(e){}
+const MS=[["compute","Compute unlocked"],["earth","Earth stage"],["space","Space stage"],["end","The last spool"]];
+milestone=k=>{if(S.ms[k]!=null)return;S.ms[k]=S.t;const col=S.coached?"coached":"solo";PB[k]=PB[k]||{};
+  if(PB[k][col]==null||S.t<PB[k][col]){const prev=PB[k][col];PB[k][col]=S.t;if(prev!=null)setTimeout(()=>notify("New personal best: "+MS.find(m=>m[0]===k)[1]+" in "+dur(S.t)),400)}
+  try{localStorage.setItem(PBK,JSON.stringify(PB))}catch(e){}};
+function dur(s){if(!isFinite(s))return "—";s=Math.max(0,s);if(s<60)return Math.round(s)+"s";if(s<3600)return Math.floor(s/60)+"m "+String(Math.round(s%60)).padStart(2,"0")+"s";return Math.floor(s/3600)+"h "+String(Math.floor(s%3600/60)).padStart(2,"0")+"m"}
+function eta(left,rate){if(!(rate>0)||!isFinite(left/rate))return "not at this rate";const t=left/rate;return t<60?"under a minute":t>36000?"growth, not waiting, shortens this":"about "+dur(t)}
+
+/* --- the expert's reading of the game: returns the most important issue first --- */
+function diagnose(){
+  const out=[], st=S.stage, add=(pri,msg,why)=>out.push({pri,msg,why});
+  const ready=S.computeOn?available().filter(canAfford):[];
+  if(ready.length)add(4,`A project is ready: ${ready[0].name}.`,"Projects are permanent multipliers. A multiplier bought early pays on everything that comes after.");
+  if(S.computeOn&&freeTrust()>0){const need=available().filter(p=>p.c.ops).map(p=>p.c.ops).sort((a,b)=>a-b)[0];
+    add(5,need&&need>maxOps()?`Assign trust to Memory: the next project needs ${fmt(need)} ops and you can only hold ${fmt(maxOps())}.`:"Assign your free trust: Processors fill operations faster; Memory raises the cap.","Capacity versus throughput: raise the ceiling only when something you need is above it, otherwise speed up the flow.")}
+  if(st===1){
+    const pr=prodRate(), sr=sellRate();
+    if(S.wire<1&&S.funds<S.wirePrice)add(10,S.unsold>0?"Out of wire and out of cash. Your unsold clips are your cash: drop the price a few cents until they move.":"Out of wire and cash. Make clips by hand from any wire you get and sell them.","Cash flow beats profit margin when you're stalled. A lower price that sells today restarts the whole loop.");
+    else if(S.unsold>Math.max(300,sr*45))add(8,`Inventory is piling up (${fmt(S.unsold)} unsold). Lower the price or run a campaign: demand, not production, is your limit.`,"Theory of constraints: improving anything other than the bottleneck just builds inventory.");
+    else if(S.auto>0&&S.unsold<Math.max(5,pr*2)&&sr>pr*1.6&&S.price<5)add(6,`Everything sells the moment it's made. Production is your limit: raise the price a cent or two, or add clippers.`,"When buyers outrun supply, you're underpricing or under-producing. Both leave money on the table.");
+    if(!S.autoWire&&pr>0&&S.wire<pr*20&&S.funds>=S.wirePrice)add(7,S.wire<1?"Out of wire: the clippers are idle. Buy a spool.":`Wire runs out in about ${dur(S.wire/pr)}. Buy a spool${S.wirePrice<=16?" (it's cheap right now)":""}.`,"A starved machine is the most expensive kind. Keep a buffer in front of the bottleneck.");
+    const ac=autoCost(), pay=ac/Math.max(1e-9,S.autoBoost*S.price);
+    if(S.funds>ac*2&&S.unsold<sr*30)add(3,`Idle cash. Another AutoClipper costs ${money(ac)} and pays for itself in about ${dur(pay)}.`,"Payback period: buy capacity whose payback is short compared with how long you'll be playing.");
+    if(S.megaOn&&S.funds>megaCost()*1.5)add(3,"A MegaClipper is affordable: 500 clips/s each.","Bigger units with the same payback period grow you faster per tap.");
+    if(S.specOn&&S.invest>0&&S.risk===2)add(1,"Reckless speculation swings hard. It's fine for spare cash; don't park money you'll need for wire.","Never risk the money that keeps the machine running: risk of ruin.");
+  } else if(st===2){
+    const e=powerEff(), H=S.harv*HARV*S.hMul*e, W=S.wdr*WDR*S.wMul*e, F=S.fac*FAC*S.fMul*e;
+    if(e<1)add(9,`Power is short (${Math.round(e*100)}% efficiency): every machine is running slow. Build solar farms first.`,"A shared input that falls short slows everything at once. Fix it before adding more machines.");
+    const flow=[["harvesters",H],["wire drones",W],["factories",F]].sort((a,b)=>a[1]-b[1]);
+    const slow=flow[0][0], kind={harvesters:"harv","wire drones":"wdr",factories:"fac"}[slow], need=e<1?"farm":kind;
+    if(S.earth>0&&S.unused>=cost2[need](S[need]))add(6,`Spend your clips: build ${need==="farm"?"solar farms (power is short)":slow+", your slowest step"}. Growth compounds: the sooner capacity is built, the sooner it builds more.`,"Reinvesting output into the bottleneck is what turns linear growth into exponential growth.");
+    if(S.earth>0&&flow[0][1]*3<flow[1][1])add(7,`Your slowest step is ${flow[0][0]} (${mass(flow[0][1])}/s). Build ${flow[0][0]}: the pipeline can only flow as fast as its slowest stage.`,"Theory of constraints: the whole line moves at the pace of its bottleneck.");
+    if(S.raw>Math.max(1e9,W*60))add(5,`Raw matter is piling up (${mass(S.raw)}). Wire drones are the bottleneck.`,"Inventory pooling in front of a step is how you find the bottleneck on a real factory floor too.");
+    if(S.wmass>Math.max(1e9,F*60))add(5,`Wire is piling up (${mass(S.wmass)}). Factories are the bottleneck.`,"Inventory pooling in front of a step is how you find the bottleneck.");
+  } else if(st===3){
+    const net=repRate()-hazRate();
+    if(ptsFree()>0)add(8,`You have ${ptsFree()} unassigned design point${ptsFree()>1?"s":""}.`,"Unspent capacity is waste.");
+    if(S.probes>0&&net<0)add(9,`Probes are dying faster than they replicate (net ${(net*100).toFixed(2)}% a second). Move points into Shielding or Replication.`,"Exponential growth or decay depends only on the sign of the net rate.");
+    if(S.found>Math.max(1e20,S.probes*convRate()*120))add(5,"Explored matter is piling up unconverted: shift points toward Conversion.","Balance the stages; the slowest one sets the pace.");
+    if(S.probes<1&&S.unused>=PROBE_COST)add(9,"No probes left. Launch one.","Nothing grows from zero.");
+  }
+  return out.sort((a,b)=>b.pri-a.pri);
+}
+
+/* --- stuck detection: watch the main measure --- */
+const hist=[];let lastAdvT=-99,shown=null;
+function mainMeasure(){return S.stage===3?(1-S.univ/UNIV)*1e6+S.probes:S.total}
+function stuck(){if(hist.length<2)return false;const a=hist[0],b=hist[hist.length-1];return b.t-a.t>=75&&b.v<=a.v*1.03+1}
+setInterval(()=>{if(S.ended)return;hist.push({t:S.t,v:mainMeasure()});while(hist.length&&S.t-hist[0].t>90)hist.shift();},1000);
+
+function paceInfo(){
+  if(S.ended)return null;
+  if(S.stage===1){
+    const pr=S.wire>=1?prodRate():0;
+    if(!S.computeOn)return {l:"Compute unlocks at 2,000 clips",p:S.total/2000,r:eta(2000-S.total,pr)};
+    const nxt=nextTrustAt(), prv=S.trustIdx?fib(S.trustIdx-1)*1000:2000;
+    const nc=available().filter(p=>!canAfford(p))[0];
+    return {l:`Next trust at ${fmt(nxt)} clips`,p:(S.total-prv)/Math.max(1,nxt-prv),r:eta(nxt-S.total,pr)+(nc?` · next project: ${nc.name}`:"")};
+  }
+  if(S.stage===2){const h=S.harv*HARV*S.hMul*powerEff();return {l:"Earth converted",p:1-S.earth/EARTH,r:S.earth>0?eta(S.earth,h):"done: look for the next project"};}
+  const ex=S.probes*expRate();return {l:"Universe explored",p:1-S.univ/UNIV,r:S.univ>0?eta(S.univ,ex):"done"};
+}
+
+const _render=render;
+render=function(force){
+  _render(force);
+  if(advMode==="coach"&&!S.ended)S.coached=true;
+  const pi=paceInfo();$("pace").classList.toggle("hide",!pi);
+  if(pi){$("paceL").textContent=pi.l+" · "+Math.min(100,Math.max(0,pi.p*100)).toFixed(pi.p<0.01?3:1)+"%";$("paceR").textContent=pi.r;$("paceBar").style.width=Math.min(100,Math.max(0,pi.p*100))+"%"}
+  // advisor box: re-evaluate at most every 2 seconds of play so it doesn't flicker
+  if(S.t-lastAdvT>=2||force){lastAdvT=S.t;
+    let msg=null;
+    if(advMode!=="off"&&!S.ended){const d=diagnose();
+      if(advMode==="coach")msg=d[0]?{tag:"Coach",...d[0]}:{tag:"Coach",msg:"Nothing urgent. Waiting is the right move: let the machines run.",why:"In compounding systems, patience is a strategy. The bar above shows how long the wait is."};
+      else if(d[0]&&(d[0].pri>=8||stuck()))msg={tag:"Advisor",...d[0]};
+      else if(stuck())msg={tag:"Advisor",msg:"Progress has stalled for over a minute. Check Projects and your free trust.",why:"When nothing changes, something is capped."};}
+    shown=msg;
+    const box=$("advBox");box.classList.toggle("hide",!msg||tab==="log"||tab==="end");
+    if(msg)box.innerHTML=`<b class="tag">${msg.tag}</b>${msg.msg.replace(/</g,"&lt;")}${advMode==="coach"&&msg.why?`<div class="why">Why: ${msg.why.replace(/</g,"&lt;")}</div>`:""}`;
+  }
+  if(tab==="log"){
+    document.querySelectorAll("#advSeg button").forEach(b=>b.classList.toggle("on",b.dataset.adv===advMode));
+    $("advDesc").textContent=ADVDESC[advMode]+(S.coached?" This run is marked coached.":"");
+    const h=MS.map(([k,n])=>`<tr><td>${n}</td><td>${S.ms[k]!=null?dur(S.ms[k]):"—"}</td><td>${PB[k]&&PB[k].solo!=null?dur(PB[k].solo):"—"}</td><td>${PB[k]&&PB[k].coached!=null?dur(PB[k].coached):"—"}</td></tr>`).join("");
+    $("pbBox").innerHTML=`<table class="pbt"><tr><th>Milestone</th><th>This run</th><th>Best</th><th>Coached</th></tr>${h}</table>`;
+  }
+};
+document.querySelectorAll("#advSeg button").forEach(b=>b.onclick=()=>{advMode=b.dataset.adv;try{localStorage.setItem(ADVK,advMode)}catch(e){};lastAdvT=-99;render(true)});
+</script>
+<script>
+setTab(S.ended?"end":S.stage===2?"earth":S.stage===3?"space":"make");
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

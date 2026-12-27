@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Horizon</title>
+<!-- BUILD: ARCD-20261027-1729Z | SHIPPED: 2026-10-27T17:29:13Z -->
+<meta name="build-id" content="ARCD-20261027-1729Z">
+<meta name="shipped-utc" content="2026-10-27T17:29:13Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#b45309;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fbbf24;--acc-ink:#1a1204;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fbbf24;--acc-ink:#1a1204;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border:1px solid var(--line);background:var(--chip)}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.flow div{border:1.5px solid var(--line);border-radius:10px;padding:6px;text-align:center;font-size:12px}
+.flow div b{display:block;font-size:15px}
+.flow div.neck{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--card))}
+.bar2{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px}
+.bar2 i{display:block;height:100%;background:var(--acc)}
+.seasons{display:grid;grid-template-columns:4fr 4fr 4fr;gap:4px;font-size:12px;text-align:center;margin:6px 0}
+.seasons div{border-radius:8px;padding:6px 4px;background:var(--chip)}
+.landbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--chip);margin:4px 0 2px}
+.landbar i{display:block;height:100%}
+.seasons div.on{background:color-mix(in srgb,var(--s1) 22%,var(--chip))}
+</style>
+</head>
+<body>
+<header><h1>Horizon</h1><div class="meta" id="hdr">stone · river · grain</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>The biggest project management job of the ancient world</h2>
+    <p class="sub" style="margin:0">The Great Pyramid of Khufu (in Egyptian, <i>Akhet Khufu</i>, "Horizon of Khufu") holds about 2.3 million blocks and was built in roughly twenty years. That's a block set roughly every two to three minutes of daylight, for two decades. Making it work wasn't magic; it was flow, timing and food. Scores compare you to an expert planner on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">How the pyramids were built is still debated, especially the ramps. The game's numbers are illustrations sized to the real monument, not archaeology.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">Year by year</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>What we actually know</h2>
+    <details open><summary>The numbers</summary><p>Khufu's pyramid originally stood about 146 m (280 royal cubits) high on a base about 230 m square, and contains an estimated 2.3 million blocks, most around a tonne or two. The commonly accepted building time is about 20 years. Scholarly estimates of the workforce vary widely, but most modern ones are in the tens of thousands rather than the hundred thousand Herodotus reported.</p></details>
+    <details><summary>Not slaves: a fed, organised workforce</summary><p>Excavations at Giza by Mark Lehner and Zahi Hawass uncovered a town for the builders, with bakeries, breweries, and a cemetery for workers buried near the king's monument. Crews were organised into named gangs and divisions, rotated in and out, and paid in bread, beer and other rations. Feeding them was as big a logistics problem as the stone.</p></details>
+    <details><summary>The Diary of Merer</summary><p>In 2013, Pierre Tallet and Gregory Marouard's team found papyri at Wadi al-Jarf, an ancient harbour on the Red Sea. Among them is the logbook of an inspector named Merer, whose crew of about 200 men shipped fine limestone from the Tura quarries across the Nile to Giza for the pyramid's outer casing. The trip upriver took two days and back one, two or three round trips every ten days, and only while the Nile flood made the canals navigable. Dated to around the 27th year of Khufu's reign, they're the oldest inscribed papyri known.</p></details>
+    <details><summary>A river at the doorstep</summary><p>A 2022 study of ancient pollen in cores from the Giza floodplain found that a now-vanished branch of the Nile, the "Khufu branch", stood at a high level during the Fourth Dynasty. With canals and basins, it formed a harbour at the foot of the plateau. Without that water, moving the heavy stone would have been far harder.</p></details>
+  </div>
+  <div class="card"><h2>The project lessons</h2>
+    <details open><summary>Half the stone is in the bottom fifth</summary><p>A pyramid's volume shrinks with the cube of the remaining height. Half of all the stone lies below about 30 m, roughly a fifth of the height. So the early years set the most blocks, close to the ground; the later years set fewer blocks but haul them much higher. The work changes character as the project goes.</p></details>
+    <details><summary>The bottleneck moves</summary><p>A production line is only as fast as its slowest stage, and stone piles up in front of it. Early on, quarrying and setting limit you. Later, every block has to be dragged up a longer ramp, so hauling becomes the constraint. Good managers move people to wherever the pile isn't. Eliyahu Goldratt made this famous as the Theory of Constraints, but every big building site has always run on it.</p></details>
+    <details><summary>The ramp debate</summary><p>Nobody knows exactly how the blocks went up. A single straight ramp is fast to haul up but grows enormous near the top; ramps wrapping the faces are much smaller but slower to climb. Archaeologists still argue over the mix (including internal ramps and levering). The game models the trade-off, not a verdict.</p></details>
+    <details><summary>Paid once, or paid forever</summary><p>Every Old Kingdom pyramid came with endowed estates whose produce fed the dead king's priests and offerings, in principle forever, and kings granted land and exemptions to temples and officials too. A decree of Pepi I found at Dahshur, about three centuries after Sneferu, still protects the people of Sneferu's pyramid towns from taxes and forced labour. The pyramids themselves shrank after Khafre: Menkaure's has about a tenth of the Great Pyramid's volume, and most Fifth and Sixth Dynasty pyramids only a few per cent. Whether the endowments really drained the crown is debated (Juan Carlos Moreno García argues exemptions were often temporary and revocable), but the general rule is not: a one-off cost ends, a recurring one keeps coming out of every future budget.</p></details>
+    <details><summary>The dry centuries</summary><p>Around 2200–2150 BCE, the end of the Old Kingdom coincided with a run of low Nile floods, part of a wider drought often called the 4.2-kiloyear event. Barbara Bell argued in 1971 that failed floods helped bring the state down. Others, such as Nadine Moeller, doubt a direct link, and power drifting to hereditary provincial governors and the long reign of Pepi II are also blamed. The game borrows the shape of the story, not a verdict: fixed commitments sized for good decades meet the bad ones.</p></details>
+    <details><summary>The flood was the schedule</summary><p>Egypt's year had three seasons: Akhet (the flood), Peret (growing) and Shemu (harvest). During the flood, fields were underwater and farmers were free, and the high water carried boats to the building site. The rest of the year, the same people were needed in the fields, and the size of the flood decided how much grain there would be. A big draft in a low-flood year could empty the granaries.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Lehner, M. <i>The Complete Pyramids</i> (1997), and Lehner &amp; Hawass, <i>Giza and the Pyramids</i> (2017).</li>
+    <li>Tallet, P. <i>Les papyrus de la mer Rouge I: le journal de Merer</i> (2017).</li>
+    <li>Sheisha, H. et al. "Nile waterscapes facilitated the construction of the Giza pyramids during the 3rd millennium BCE." <i>PNAS</i> (2022).</li>
+    <li>Goldratt, E. <i>The Goal</i> (1984).</li>
+    <li>Kemp, B. <i>Ancient Egypt: Anatomy of a Civilization</i> (3rd ed., 2018).</li>
+    <li>Moreno García, J. C. "Estates (Old Kingdom)." <i>UCLA Encyclopedia of Egyptology</i> (2008).</li>
+    <li>Bell, B. "The Dark Ages in Ancient History I: The First Dark Age in Egypt." <i>American Journal of Archaeology</i> (1971).</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models with illustrative rates. The bottleneck: a 146 m pyramid of 2.3 million blocks; a workforce of 15,000–22,000 (seeded); 300 working days a year; per worker-day, quarrying 0.058 blocks, setting 0.062 blocks, ramp building 0.35 m³; hauling teams of 24 walk the ramp at 260 m an hour on a 1-in-10 grade (wrapping ramps 38% slower); a straight ramp 15 m wide needs 150 m³ per metre of rise for every 1 m of height already reached, a wrapping ramp about 1,300 m³ plus 6 m³ per metre; no stone can be set above the top of the ramp; the king's reign is 19–26 years (seeded, unknown to you). Score: share of the stone placed when the reign ends, plus a bonus for each year to spare. The flood: 120,000 able workers; a 15% tax on the harvest fills the state granary, which feeds everyone you draft; drafting in the growing season shrinks the harvest more than in proportion; each drafted worker-year sets 6 core blocks; casing comes from Tura only by boat during the flood, 30 blocks a trip, two or three trips every ten days of navigable water; floods are low (harvest ×0.62, 45 navigable days), good, high, or destructive (harvest ×0.82); the Nilometer forecast is right about three times in four. Score: core and casing progress against targets, minus 300 for every famine year. The estates: seven reigns of one dynasty (a game simplification; real reigns varied widely); a reign's harvest tax is 1,000 measures with all land taxed and a normal flood (one measure feeds a thousand people for a year), scaled by the share of land still taxed and the flood (normal reigns 0.86–1.12; the river may fail from the fourth reign, seeded and unknown, and then stays at 0.50–0.65 for the rest of the dynasty); the court, officials and army cost 400 measures a reign; a pyramid the size of Khufu's costs 600 more; each pyramid's estate removes 3% of the land per full Khufu from the tax rolls for good; charters remove 1–10% a reign and give 3 prestige per 1%; a pyramid gives 1 prestige per 1% of Khufu's volume; the granary starts with 150 measures and unspent grain carries over; if the granary can't cover the works, they stop where the grain runs out and the reign counts as a famine (−200), and a second famine ends the dynasty. Real volumes for the presets: Khufu about 2.58 million m³, the Red Pyramid 1.69 million (66%), Menkaure 0.24 million (9%), Userkaf 0.09 million (3%). Score: prestige minus famine penalties.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// HORIZON — a teaching model of a megaproject: building a great pyramid.
+// Numbers are rounded from the Great Pyramid of Khufu (about 146 m tall, about 2.3 million blocks,
+// about 20 years) and the Diary of Merer; the rates are illustrative, not archaeology.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const sum = a => a.reduce((x, y) => x + y, 0);
+const mean = a => a.length ? sum(a) / a.length : 0;
+
+// ---------- geometry ----------
+const PY = { H: 146, base: 230, N: 2.3e6, blockM3: 1.12, days: 300, W: 20000 };
+const doneFrac = h => 1 - Math.pow(1 - clamp(h, 0, PY.H) / PY.H, 3);              // share of the volume below height h
+const heightOf = b => PY.H * (1 - Math.cbrt(1 - clamp(b / PY.N, 0, 1)));
+const halfHeight = PY.H * (1 - Math.cbrt(0.5));                                     // about 30 m: half the stone is below here
+
+// ---------- Mission 1: the bottleneck ----------
+// rates per worker per working day
+const RT = { quarry: 0.058, set: 0.062, ramp: 0.35, grade: 0.1, teamPerBlock: 24, hours: 10, walk: 260 };
+const RAMPS = {
+  straight: { name: "One long straight ramp", speed: 1, vol: h => 15 * h / RT.grade, why: "fast hauling, but each metre of height needs a longer, wider ramp" },
+  spiral: { name: "Ramps wrapping the faces", speed: 0.62, vol: h => 1300 + 6 * h, why: "far less ramp to build, but hauling is slower around corners and on narrow ledges" }
+};
+function tripHours(h, ramp) { return (0.8 + (h / RT.grade) / RT.walk) / RAMPS[ramp].speed; }
+function haulRate(h, ramp) { return RT.hours / (RT.teamPerBlock * tripHours(h, ramp)); }   // blocks per worker per day
+function bnNew(seed) { const r = rng(seed * 53 + 1); return { kind: "bn", m: "bn", seed, W: Math.round((15000 + 7000 * r()) / 500) * 500, reign: 19 + Math.floor(r() * 8), y: 0, ramp: null, b: 0, h: 0, rampH: 2, quarried: 0, hauled: 0, hist: [], over: false, finishedAt: null }; }
+// action: { ramp } in year 0, then { q, haul, set, rampW } as shares of the workforce
+function bnYear(g, a, dry) {
+  const s = { ...g };
+  if (s.ramp == null) s.ramp = RAMPS[a.ramp] ? a.ramp : "spiral";
+  const tot = Math.max(1e-9, (a.q || 0) + (a.haul || 0) + (a.set || 0) + (a.rampW || 0)), W = s.W || PY.W;
+  const wq = W * (a.q || 0) / tot, wh = W * (a.haul || 0) / tot, ws = W * (a.set || 0) / tot, wr = W * (a.rampW || 0) / tot;
+  let quarried = s.quarried, hauled = s.hauled, b = s.b, rampH = s.rampH, h = s.h;
+  const steps = 10, D = PY.days / steps; let qd = 0, hd = 0, sd = 0;
+  for (let k = 0; k < steps; k++) {   // ten slices a year so the ramp and height move together
+    const q = wq * RT.quarry * D; quarried += q; qd += q;
+    const hh = Math.min(quarried, wh * haulRate(h, s.ramp) * D); quarried -= hh; hauled += hh; hd += hh;
+    rampH = Math.min(PY.H, h + 10, Math.max(rampH, rampH + wr * RT.ramp * D / RAMPS[s.ramp].vol(rampH)));   // a ramp only needs to lead the stone; crews beyond that wait
+    const cap = Math.max(0, PY.N * doneFrac(Math.min(PY.H, rampH + 2)) - b);         // can't set stone above the top of the ramp
+    const st = Math.min(hauled, ws * RT.set * D, cap); hauled -= st; b += st; sd += st; h = heightOf(b);
+  }
+  const rec = { year: s.y + 1, ramp: s.ramp, alloc: [wq, wh, ws, wr].map(Math.round), quarriedY: qd, hauledY: hd, setY: sd, pileQ: quarried, pileH: hauled, h, rampH, frac: b / PY.N,
+    limits: { quarry: wq * RT.quarry * PY.days, haul: wh * haulRate(h, s.ramp) * PY.days, set: ws * RT.set * PY.days } };
+  if (dry) return rec;
+  g.ramp = s.ramp; g.quarried = quarried; g.hauled = hauled; g.b = b; g.rampH = rampH; g.h = h; g.hist.push(rec); g.y++;
+  if (b >= PY.N * 0.999 && g.finishedAt == null) { g.finishedAt = g.y; g.over = true; }
+  if (g.y >= g.reign) g.over = true;
+  return rec;
+}
+// expert: staff each stage for the same flow at the current height, counting the ramp the next metres need; drain piles before adding to them
+function bnPlan(g, ramp) {
+  const h = g.h, rmp = ramp || g.ramp || "spiral", dhdb = PY.H / (3 * PY.N * Math.pow(Math.max(0.02, 1 - h / PY.H), 2)), rampPerBlock = RAMPS[rmp].vol(Math.max(h, g.rampH)) * dhdb;
+  const need = { q: 1 / RT.quarry, haul: 1 / haulRate(h + 3, rmp), set: 1 / RT.set, rampW: rampPerBlock / RT.ramp * 1.15 };
+  const tot = sum(Object.values(need)), a = {}; for (const k in need) a[k] = need[k] / tot;
+  if (g.quarried > 30000) a.q *= 0.6; if (g.hauled > 30000) a.haul *= 0.6;
+  return a;
+}
+function bnExpert(g) {
+  if (g.ramp == null) { let best = "spiral", by = 1e9; for (const r of Object.keys(RAMPS)) { const t = bnNew(g.seed); t.reign = 60; bnYear(t, { ramp: r, ...bnPlan(t, r) }); while (!t.over) bnYear(t, bnPlan(t)); const yrs = t.finishedAt || 99; if (yrs < by) { by = yrs; best = r; } } return { ramp: best, ...bnPlan(g, best) }; }
+  return bnPlan(g);
+}
+function bnNaive(g) { return { ramp: "straight", q: 0.25, haul: 0.25, set: 0.25, rampW: 0.25 }; }
+function bnPoints(g) { return Math.max(1, Math.round(1000 * Math.min(1, g.b / PY.N) + (g.finishedAt ? 25 * (g.reign - g.finishedAt) : 0))); }
+function runBN(seed, bot) { const g = bnNew(seed), f = bot === "expert" ? bnExpert : bnNaive; while (!g.over) bnYear(g, f(g)); return g; }
+
+// ---------- Mission 2: the flood ----------
+// population 120,000 able workers; the flood season (Akhet, about 4 months) frees farmers; the rest of the year they're needed in the fields
+const FL = { years: 8, pop: 120000, coreTarget: 450000, casingTarget: 80000, coreRate: 6, tax: 0.15, harvestPer: 1.45, boatCrew: 200, blocksPerTrip: 30, granary0: 15000 };
+const FLOODS = [["low", 0.62, 45], ["good", 1.0, 85], ["high", 1.12, 100], ["destructive", 0.82, 95]];   // name, harvest factor, navigable days at the harbour
+function flNew(seed) {
+  const r = rng(seed * 59 + 2), floods = [], fc = [];
+  for (let y = 0; y < FL.years; y++) { const u = r(), f = u < 0.2 ? 0 : u < 0.7 ? 1 : u < 0.9 ? 2 : 3; floods.push(f); const v = r(); fc.push(v < 0.75 ? f : clamp(f + (v < 0.87 ? -1 : 1), 0, 3)); }
+  return { kind: "fl", m: "fl", seed, floods, fc, y: 0, core: 0, casing: 0, granary: FL.granary0, famine: 0, hist: [], over: false };
+}
+// action: { akhet: workers drafted in the flood season, field: drafted the rest of the year, boats: crews of 200 (from the akhet draft) }
+function flYear(g, a, dry) {
+  const f = FLOODS[g.floods[g.y]], ak = clamp(a.akhet | 0, 0, 60000), fd = clamp(a.field | 0, 0, 30000), bt = clamp(a.boats | 0, 0, Math.floor(ak / FL.boatCrew));
+  const farmers = FL.pop - fd, harvest = FL.pop * FL.harvestPer * f[1] * Math.pow(farmers / FL.pop, 1.6) * (g.famine && g.hist.length && g.hist[g.hist.length - 1].starve ? 0.85 : 1);
+  const intake = harvest * FL.tax, eat = ak * (4 / 12) + fd * (8 / 12);   // drafted workers are fed from the state granary
+  const coreWorkers = (ak - bt * FL.boatCrew) * (4 / 12) + fd * (8 / 12), core = coreWorkers * FL.coreRate;
+  const trips = Math.floor(f[2] / 10 * 2.5), casing = bt * trips * FL.blocksPerTrip;      // Merer's crew: two or three round trips every ten days
+  const granary = g.granary + intake - eat, starve = granary < 0;
+  const rec = { year: g.y + 1, flood: f[0], fc: FLOODS[g.fc[g.y]][0], ak, fd, bt, harvest, intake, eat, core, casing, granary: Math.max(0, granary), starve };
+  if (dry) return rec;
+  g.core += core; g.casing += casing; g.granary = Math.max(0, granary); if (starve) g.famine++; g.hist.push(rec); g.y++; if (g.y >= FL.years) g.over = true;
+  return rec;
+}
+function flPoints(g) { return Math.max(1, Math.round(600 * Math.min(1, g.core / FL.coreTarget) + 400 * Math.min(1, g.casing / FL.casingTarget) - 300 * g.famine)); }
+// expert: draft hard in the flood season, lightly in the growing season; keep a year's buffer in the granary; plan for the forecast but not to the last ration
+function flExpert(g) {
+  const fc = FLOODS[g.fc[g.y]], expectIntake = FL.pop * FL.harvestPer * fc[1] * FL.tax * (fc[0] === "low" ? 0.85 : 1);
+  let best = null, bv = -1e18;
+  for (let ak = 0; ak <= 60000; ak += 5000) for (let fd = 0; fd <= 20000; fd += 2500) for (let bt = 0; bt <= 60; bt += 10) {
+    if (bt * FL.boatCrew > ak) continue;
+    const eat = ak / 3 + fd * 2 / 3, farmers = FL.pop - fd, intake = expectIntake * Math.pow(farmers / FL.pop, 1.6);
+    const left = g.granary + intake - eat, reserve = 0.6 * (FL.pop * FL.harvestPer * 0.62 * FL.tax);   // enough to ride out a low flood
+    if (left < Math.min(reserve, g.granary)) continue;
+    const coreG = ((ak - bt * FL.boatCrew) / 3 + fd * 2 / 3) * FL.coreRate / FL.coreTarget, casG = bt * Math.floor(fc[2] / 10 * 2.5) * FL.blocksPerTrip / FL.casingTarget;
+    const needC = Math.max(0, 1 - g.core / FL.coreTarget), needK = Math.max(0, 1 - g.casing / FL.casingTarget);
+    const v = 600 * Math.min(coreG, needC) + 400 * Math.min(casG, needK) + 0.0005 * left;
+    if (v > bv) { bv = v; best = { akhet: ak, field: fd, boats: bt }; } }
+  return best || { akhet: 0, field: 0, boats: 0 };
+}
+function flNaive(g) { return { akhet: 30000, field: 20000, boats: 20 }; }   // the same big draft every year, flood or not
+function runFL(seed, bot) { const g = flNew(seed), f = bot === "expert" ? flExpert : flNaive; while (!g.over) flYear(g, f(g)); return g; }
+
+// ---------- Mission 3: the estates ----------
+// Seven reigns of one dynasty. The crown lives on a harvest tax from the land it still taxes. Every pyramid gets a
+// tax-exempt estate to feed its priests forever, and charters of land to temples and nobles buy support but leave
+// the tax rolls for good. Floods vary; sometime in the dynasty's second half they may fail for the rest of it.
+// Units: one "measure" feeds a thousand people for a year. All rates are the game's simplification.
+const ES = { reigns: 7, yieldFull: 1000, court: 400, pyrCost: 600, pyrEstate: 3, grantPrestige: 3, faminePen: 200, granary0: 150, dryLo: 0.5, dryHi: 0.65 };
+function esNew(seed) {
+  const r = rng(seed * 61 + 3), floods = [], dryFrom = 3 + Math.floor(r() * 4);   // drought can start in reign 4..7 (index 3..6)
+  for (let i = 0; i < ES.reigns; i++) { const u = r(); floods.push(i >= dryFrom ? ES.dryLo + (ES.dryHi - ES.dryLo) * u : 0.86 + 0.26 * u); }
+  return { kind: "es", m: "es", seed, floods, dryFrom, y: 0, land: 100, granary: ES.granary0, prestige: 0, famine: 0, fell: false, hist: [], over: false };
+}
+// action: { size: % of Khufu's volume, grant: % of all land chartered away this reign }
+function esYear(g, a, dry) {
+  const size = clamp(Math.round(a.size || 0), 0, 100), grant = clamp(Math.round(a.grant || 0), 0, 10), f = g.floods[g.y];
+  const intake = ES.yieldFull * (g.land / 100) * f, have = g.granary + intake - ES.court, want = ES.pyrCost * size / 100;
+  const built = have >= want ? size : Math.max(0, have) / ES.pyrCost * 100, famine = have < want;
+  const granary = Math.max(0, have - want), estate = ES.pyrEstate * built / 100, land = Math.max(0, g.land - estate - grant);
+  const pts = built + ES.grantPrestige * grant;
+  const rec = { year: g.y + 1, flood: f, dry: g.y >= g.dryFrom, size, built, grant, intake, spent: ES.court + want, granary, landBefore: g.land, land, pts, famine };
+  if (dry) return rec;
+  g.granary = granary; g.land = land; g.prestige += pts; if (famine) g.famine++; g.hist.push(rec); g.y++;
+  if (g.famine >= 2) { g.fell = true; g.over = true; }
+  if (g.y >= ES.reigns) g.over = true;
+  return rec;
+}
+function esPoints(g) { return Math.max(1, Math.round(g.prestige - ES.faminePen * g.famine)); }
+function floodWord(f) { return f < 0.75 ? "failing" : f < 0.95 ? "low" : f < 1.05 ? "good" : "high"; }
+// expert: one-off spending (stone) while the river is reliable, perpetual spending (charters) only near the end,
+// and before each reign it keeps back enough grain to pay the court and a modest monument for every reign left if the river failed from now on
+const ES_EXPERT = { K: 3, G: 10, m: 40, res: 1 };
+function esPlan(g, P) {
+  P = P || ES_EXPERT; const r = ES.reigns - g.y, risky = g.y >= 3 || g.hist.some(h => h.dry), fNow = risky ? ES.dryLo : 0.86;
+  const grant = r <= P.K ? Math.min(P.G, Math.max(0, Math.floor(g.land - 40))) : 0;
+  const started = g.hist.some(h => h.dry);
+  let best = 0;
+  for (let s = 100; s >= 0; s--) {
+    const landAfter = g.land - grant - ES.pyrEstate * s / 100, left = g.granary + ES.yieldFull * g.land / 100 * fNow - ES.court - ES.pyrCost * s / 100;
+    let reserve = 0;   // walk the remaining reigns backwards: grain each must carry in if the river fails in every reign where it still can
+    for (let j = ES.reigns - 1; j > g.y; j--) { const f = started || j >= 3 ? ES.dryLo : 0.86; reserve = Math.max(0, reserve + (ES.court + ES.pyrCost * P.m / 100 - ES.yieldFull * landAfter / 100 * f) * (f < 0.75 ? P.res : 1)); }
+    if (left >= reserve) { best = s; break; }
+  }
+  return { size: best, grant };
+}
+function esExpert(g) { return esPlan(g); }
+function esNaive(g) { return { size: 60, grant: 4 }; }   // every king a Red-Pyramid-sized monument and a few charters to keep the nobles happy
+function runES(seed, bot) { const g = esNew(seed), f = bot === "expert" ? esExpert : esNaive; while (!g.over) esYear(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-1729Z", STAMP = "2026-10-27T17:29:13Z", KEY = "horizon.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const k = v => Math.round(v / 1000).toLocaleString() + "k";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Points at growing stone piles, a ramp falling behind, risky drafts before a low flood, and land given away for good."], coach: ["Coach", "Shows the expert's plan for the year and why. Saved as an assisted run."] };
+const MIS = {
+  bn: { icon: "🔺", name: "The bottleneck", tag: "Quarry, haul, set, ramp. Finish before the king dies." },
+  fl: { icon: "🌊", name: "The flood", tag: "Labour, boats and grain, season by season." },
+  es: { icon: "🌾", name: "The estates", tag: "Seven kings, one tax base. Every gift of land is forever." }
+};
+const ORDER = ["bn", "fl", "es"];
+
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "es" ? "reign" : "year"} ${G.y + 1} · ${ADV[c.adv][0].toLowerCase()}` : "stone · river · grain"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(kk => { const m = MIS[kk], pb = store.pb[pbKey(kk, false)], pa = store.pb[pbKey(kk, true)];
+    return `<div class="mission" data-m="${kk}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([kk, [n]]) => `<button type="button" class="chip" data-adv="${kk}" aria-pressed="${store.advisor === kk}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+let G = null, PLAN = null;
+const STEP = { bn: bnYear, fl: flYear, es: esYear }, NEW = { bn: bnNew, fl: flNew, es: esNew };
+function build(c) { const g = NEW[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function start(kk) { store.cur = { m: kk, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ bn: playBN, fl: playFL, es: playES })[store.cur.m](); hdr();
+}
+function act(a, times) { for (let i = 0; i < (times || 1) && !G.over; i++) { store.cur.actions.push(a); STEP[store.cur.m](G, a); } save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
+function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+
+// ===== The bottleneck =====
+function drawPyr(cv, g) {
+  const ctx = cv.getContext("2d"), W = cv.width, H = cv.height; ctx.clearRect(0, 0, W, H);
+  const gy = H - 24, sc = (H - 50) / PY.H, cx = W * 0.58, half = PY.base / 2 * sc;
+  ctx.fillStyle = cssv("--okc"); ctx.globalAlpha = 0.25; ctx.fillRect(0, gy, W, H - gy); ctx.globalAlpha = 1;
+  // outline of the finished pyramid
+  ctx.strokeStyle = cssv("--line"); ctx.setLineDash([5, 5]); ctx.beginPath(); ctx.moveTo(cx - half, gy); ctx.lineTo(cx, gy - PY.H * sc); ctx.lineTo(cx + half, gy); ctx.stroke(); ctx.setLineDash([]);
+  // built part (a trapezoid)
+  const h = g.h, w = half * (1 - h / PY.H); ctx.fillStyle = cssv("--acc"); ctx.beginPath(); ctx.moveTo(cx - half, gy); ctx.lineTo(cx - w, gy - h * sc); ctx.lineTo(cx + w, gy - h * sc); ctx.lineTo(cx + half, gy); ctx.closePath(); ctx.fill();
+  // ramp
+  const rh = Math.min(PY.H, g.rampH || 0); ctx.strokeStyle = cssv("--ink2"); ctx.fillStyle = cssv("--ink2"); ctx.globalAlpha = 0.55;
+  if ((g.ramp || "straight") === "straight") { const len = Math.min(cx - half * (1 - rh / PY.H) - 4, rh / RT.grade * sc * 0.35); ctx.beginPath(); ctx.moveTo(cx - half * (1 - rh / PY.H) - len, gy); ctx.lineTo(cx - half * (1 - rh / PY.H), gy - rh * sc); ctx.lineTo(cx - half * (1 - rh / PY.H), gy); ctx.closePath(); ctx.fill(); }
+  else { ctx.lineWidth = 3; ctx.beginPath(); let y = 0, left = true; ctx.moveTo(cx - half, gy); while (y < rh) { const y2 = Math.min(rh, y + 18); const x2 = left ? cx + half * (1 - y2 / PY.H) : cx - half * (1 - y2 / PY.H); ctx.lineTo(x2, gy - y2 * sc); y = y2; left = !left; } ctx.stroke(); }
+  ctx.globalAlpha = 1;
+  // piles
+  const pile = (x, n, label) => { const r = Math.min(40, 4 + Math.sqrt(n) / 6); ctx.fillStyle = cssv("--s4"); ctx.beginPath(); ctx.arc(x, gy, r, Math.PI, 0); ctx.fill(); ctx.fillStyle = cssv("--ink2"); ctx.font = "12px system-ui"; ctx.textAlign = "center"; ctx.fillText(label, x, gy + 16); };
+  pile(40, g.quarried, `quarried ${k(g.quarried)}`); pile(W - 40, g.hauled, `at the face ${k(g.hauled)}`);
+  // half-volume line
+  ctx.strokeStyle = cssv("--s1"); ctx.setLineDash([2, 4]); ctx.beginPath(); ctx.moveTo(cx - half, gy - halfHeight * sc); ctx.lineTo(cx + half, gy - halfHeight * sc); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle = cssv("--s1"); ctx.font = "11px system-ui"; ctx.textAlign = "left"; ctx.fillText("half the stone is below this line", cx + half * 0.25, gy - halfHeight * sc - 4);
+}
+function playBN() {
+  const g = G, first = g.ramp == null, l = g.hist[g.hist.length - 1], ex = bnExpert(g);
+  if (!PLAN) PLAN = l ? { q: l.alloc[0], haul: l.alloc[1], set: l.alloc[2], rampW: l.alloc[3] } : { q: Math.round(g.W * 0.3 / 100) * 100, haul: Math.round(g.W * 0.25 / 100) * 100, set: Math.round(g.W * 0.3 / 100) * 100, rampW: Math.round(g.W * 0.15 / 100) * 100 };
+  
+  $("playBody").innerHTML = `<div class="card"><span class="act">Royal works</span><h2>The bottleneck</h2>
+      <p>${first ? `You command ${g.W.toLocaleString()} workers. Every block must be quarried, hauled up a ramp, and set, and the ramp has to rise ahead of the stone. The king is young, but reigns in this dynasty have run anywhere from about twenty to thirty years. Nobody knows how long you have.` : `Year ${l.year}: set ${k(l.setY)} blocks; the pyramid is ${l.h.toFixed(0)} m high (${pct(l.frac)} of the stone). The king enters year ${g.y + 1} of his reign.`}</p>
+      <canvas class="side" id="pc" width="640" height="360" aria-label="The pyramid from the side"></canvas>
+      ${pace(g.b, PY.N, `${pct(g.b / PY.N)} of the stone placed`, `${g.h.toFixed(0)} of 146 m`)}</div>
+    <div class="card">${first ? choice("ramp", "Ramp design (for the whole project)", [["straight", "One straight ramp"], ["spiral", "Ramps wrapping the faces"]], "spiral") + `<p class="sub" id="rampWhy"></p>` : ""}
+      <h2>This year's crews (${g.W.toLocaleString()} workers)</h2>
+      ${stepper("q", "Quarry", PLAN.q, g.W, "", null)}${stepper("haul", "Haul", PLAN.haul, g.W, "", null)}${stepper("set", "Set stone", PLAN.set, g.W, "", null)}${stepper("rampW", "Build ramp", PLAN.rampW, g.W, "", null)}<p class="sub" id="tot"></p>
+      
+      <div id="pv"></div>
+      <div class="row"><button class="big" id="go">Work the year</button><button class="ghost" id="go3">Three years with this plan</button></div>
+      ${advHTML(`The expert's crews: quarry <b>${Math.round(ex.q * g.W).toLocaleString()}</b>, haul <b>${Math.round(ex.haul * g.W).toLocaleString()}</b>, set <b>${Math.round(ex.set * g.W).toLocaleString()}</b>, ramp <b>${Math.round(ex.rampW * g.W).toLocaleString()}</b>${first ? `, with ${RAMPS[ex.ramp].name.toLowerCase()} (it simulated both before choosing)` : ""}. It staffs each stage for the same flow at the current height, counting the ramp the next few metres will need, and cuts any stage whose pile is already large.`, null)}</div>${quitHTML()}`;
+  drawPyr($("pc"), g);
+  wire({ q: 100, haul: 100, set: 100, rampW: 100 });
+  const upd = () => {
+    PLAN = { q: num("q"), haul: num("haul"), set: num("set"), rampW: num("rampW") }; const T = PLAN.q + PLAN.haul + PLAN.set + PLAN.rampW;
+    $("tot").innerHTML = T === g.W ? `All ${g.W.toLocaleString()} assigned.` : `Assigned ${T.toLocaleString()} of ${g.W.toLocaleString()}: crews will be scaled ${T > g.W ? "down" : "up"} to fit.`;
+    const ramp = first ? $("ramp").value : g.ramp; if (first) $("rampWhy").textContent = RAMPS[ramp].name + ": " + RAMPS[ramp].why + ".";
+    const r = bnYear({ ...g, ramp: first ? null : g.ramp }, { ramp, ...PLAN }, true), lim = r.limits, neck = Object.entries(lim).sort((a, b) => a[1] - b[1])[0][0], rampShort = r.rampH < r.h + 3 && r.h < PY.H - 2;
+    $("pv").innerHTML = `<div class="flow">${[["Quarry", lim.quarry, "quarry"], ["Haul", lim.haul, "haul"], ["Set", lim.set, "set"], ["Ramp top", null, "ramp"]].map(([n, v, kk]) => `<div class="${kk === neck || (kk === "ramp" && rampShort) ? "neck" : ""}"><b>${v == null ? r.rampH.toFixed(0) + " m" : k(v)}</b>${n}${v == null ? "" : " / yr"}</div>`).join("")}</div>
+      <p class="sub">Projected: ${k(r.setY)} blocks set, pyramid to ${r.h.toFixed(0)} m. Red marks the constraint${rampShort ? ": the ramp isn't keeping ahead of the stone" : ""}.</p>`
+      + (store.cur.adv !== "off" ? (r.pileQ > 60000 ? note(`<b class="tag">Advisor</b>Quarried stone is piling up (${k(r.pileQ)} blocks). Piles form in front of a bottleneck; who's idle while it grows?`, "adv") : r.pileH > 60000 ? note(`<b class="tag">Advisor</b>${k(r.pileH)} blocks are waiting at the face. The setters, or the ramp, can't keep up.`, "adv") : rampShort ? note(`<b class="tag">Advisor</b>The ramp is barely ahead of the stone. Nothing can be set above the top of the ramp.`, "adv") : g.h > halfHeight && g.h < halfHeight + 6 ? note(`<b class="tag">Advisor</b>Half the stone is already below you. From here, each block travels further: watch the haul crews.`, "adv") : "") : "");
+  };
+  ["q", "haul", "set", "rampW"].forEach(id => $(id).addEventListener("input", upd)); if (first) $("ramp").addEventListener("input", upd); upd();
+  const a = () => ({ ...(first ? { ramp: $("ramp").value } : {}), ...PLAN });
+  $("go").onclick = () => act(a()); $("go3").onclick = () => act(a(), 3);
+  wireQuit();
+}
+
+// ===== The flood =====
+function playFL() {
+  const g = G, l = g.hist[g.hist.length - 1], fc = FLOODS[g.fc[g.y]], ex = flExpert(g);
+  if (!PLAN) PLAN = l ? { akhet: l.ak, field: l.fd, boats: l.bt } : { akhet: 25000, field: 5000, boats: 15 };
+  $("playBody").innerHTML = `<div class="card"><span class="act">The king's granaries</span><h2>The flood</h2>
+      <p>${l ? `Year ${l.year}: the flood was <b>${l.flood}</b> (forecast ${l.fc}). The harvest brought ${k(l.intake)} rations into the granary; your crews ate ${k(l.eat)}. ${l.starve ? "<b class=\"no\">The granary ran dry: famine.</b>" : ""}` : `You organise labour for the king's works from a population of 120,000 able workers. During the flood (Akhet) the fields are underwater and farmers are free, and the high water carries Tura limestone by boat to the harbour at the foot of the plateau. The rest of the year, people drafted from the fields mean a smaller harvest. Everyone you draft eats from the state granary, filled by a tax on the harvest.`}</p>
+      ${pace(g.y, FL.years, `Year ${g.y + 1} of ${FL.years}`, `granary ${k(g.granary)} rations`)}
+      <b>Core blocks</b> ${k(g.core)} of ${k(FL.coreTarget)}<div class="bar2"><i style="width:${Math.min(100, 100 * g.core / FL.coreTarget).toFixed(1)}%"></i></div>
+      <b>Tura casing blocks</b> ${k(g.casing)} of ${k(FL.casingTarget)}<div class="bar2"><i style="width:${Math.min(100, 100 * g.casing / FL.casingTarget).toFixed(1)}%"></i></div></div>
+    <div class="card"><h2>The Nilometer says: a <b>${fc[0]}</b> flood is coming</h2><p class="sub" style="margin-top:0">Forecasts are right about three times in four. Low floods mean a poor harvest and a short boating season; destructive floods damage fields.</p>
+      <div class="seasons"><div class="on"><b>Akhet</b><br>flood · 4 months</div><div><b>Peret</b><br>growing</div><div><b>Shemu</b><br>harvest</div></div>
+      ${stepper("ak", "Workers drafted for the flood season", PLAN.akhet, 60000, "", [["10k", 10000], ["25k", 25000], ["40k", 40000]], 0)}
+      ${stepper("bt", "of them crewing Tura boats (crews of 200)", PLAN.boats, 300, "", [["0", 0], ["10", 10], ["25", 25], ["40", 40]], 0)}
+      ${stepper("fd", "Workers kept on through growing and harvest", PLAN.field, 30000, "Taken from the fields.", [["0", 0], ["5k", 5000], ["15k", 15000]], 0)}
+      <div id="pv"></div>
+      <button class="big" id="go">Run the year</button>
+      ${advHTML(`The expert drafts <b>${k(ex.akhet)}</b> for the flood with <b>${ex.boats}</b> boat crews, and keeps <b>${k(ex.field)}</b> through the growing season. It plans on the forecast, keeps enough grain to ride out a low flood next year, and uses the flood season hardest because farmers cost nothing then.`, null)}</div>${quitHTML()}`;
+  wire({ ak: 2500, bt: 5, fd: 2500 });
+  const upd = () => { PLAN = { akhet: num("ak"), field: num("fd"), boats: Math.min(num("bt"), Math.floor(num("ak") / FL.boatCrew)) };
+    const sim = { ...g, floods: g.floods.slice() }; sim.floods[g.y] = g.fc[g.y]; const r = flYear(sim, PLAN, true);
+    $("pv").innerHTML = `<p class="sub">If the forecast is right: harvest tax ${k(r.intake)} rations in, your crews eat ${k(r.eat)}; granary ends near <b>${k(r.granary)}</b>${r.starve ? ' <b class="no">(famine)</b>' : ""}. This year: ${k(r.core)} core blocks, ${k(r.casing)} casing blocks.</p>`
+      + (store.cur.adv !== "off" ? (r.starve ? note(`<b class="tag">Advisor</b>On the forecast alone, the granary runs dry. And forecasts miss one year in four.`, "adv") : r.granary < 8000 ? note(`<b class="tag">Advisor</b>That leaves very little grain. What happens if next year's flood is low?`, "adv") : PLAN.field > 10000 ? note(`<b class="tag">Advisor</b>Every worker kept on through the growing season is a farmer missing from the fields. The flood season is the cheap labour.`, "adv") : "") : ""); };
+  ["ak", "bt", "fd"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => act({ ...PLAN });
+  wireQuit();
+}
+
+// ===== The estates =====
+function landBar(g) {
+  const cult = sum(g.hist.map(h => ES.pyrEstate * h.built / 100)), grants = sum(g.hist.map(h => h.grant));
+  return `<div class="landbar" role="img" aria-label="Land: ${g.land.toFixed(0)}% taxed, ${cult.toFixed(0)}% pyramid estates, ${grants}% chartered"><i style="width:${g.land}%;background:var(--acc)"></i><i style="width:${cult}%;background:var(--s4)"></i><i style="width:${grants}%;background:var(--s1)"></i></div>
+    <p class="sub" style="margin-top:2px"><b style="color:var(--acc)">■</b> taxed ${g.land.toFixed(0)}% · <b style="color:var(--s4)">■</b> pyramid estates ${cult.toFixed(0)}% · <b style="color:var(--s1)">■</b> chartered ${grants}%</p>`;
+}
+function playES() {
+  const g = G, l = g.hist[g.hist.length - 1], ex = esExpert(g), left = ES.reigns - g.y, started = g.hist.some(h => h.dry);
+  if (!PLAN) PLAN = l ? { size: l.size, grant: l.grant } : { size: 50, grant: 2 };
+  $("playBody").innerHTML = `<div class="card"><span class="act">The house of eternity</span><h2>The estates</h2>
+      <p>${l ? `Reign ${l.year} is over. The flood was <b>${floodWord(l.flood)}</b> for most of it; the tax brought in ${Math.round(l.intake)} measures. ${l.famine ? `<b class="no">The granary ran dry before the works were done: famine.</b> ` : ""}His pyramid stands at ${Math.round(l.built)}% of Khufu's size${l.grant ? `, and he chartered away ${l.grant}% of the land` : ""}.` : `You are the vizier who serves a whole dynasty: seven kings. The crown lives on a harvest tax from the land it still taxes. A whole reign of court, officials and army costs ${ES.court} measures; a pyramid the size of Khufu's costs ${ES.pyrCost} more to feed its builders. Every pyramid also gets an estate to feed its priests forever, tax-free. Charters of land to temples and nobles win support, and that land leaves the tax rolls for good. In this game, the royal flood records warn that from the fourth reign on, the floods may fail and stay low for the rest of the dynasty.`}</p>
+      ${pace(g.y, ES.reigns, `Reign ${g.y + 1} of ${ES.reigns}`, `granary ${Math.round(g.granary)} measures`)}
+      ${tiles([["Taxed land", g.land.toFixed(0) + "%"], ["Tax in a good reign", Math.round(ES.yieldFull * g.land / 100)], ["Granary", Math.round(g.granary)], ["Prestige", Math.round(g.prestige) + (g.famine ? ` (${g.famine} famine)` : "")]])}
+      ${landBar(g)}</div>
+    <div class="card"><h2>Reign ${g.y + 1}: the king's orders</h2><p class="sub" style="margin-top:0">${started ? `<b class="no">The river is failing.</b> Recent floods have been far below normal, and the records say it won't recover in this dynasty.` : g.y >= 3 ? "The river has held so far, but this is the stretch the records warn about." : "The river is reliable for now: floods will be at worst a little low this reign."} One measure feeds a thousand people for a year.</p>
+      ${stepper("sz", "Pyramid size (% of Khufu's volume)", PLAN.size, 100, "Built once. Its estate takes 3% of the land per full Khufu.", [["None", 0], ["Userkaf 3%", 3], ["Menkaure 9%", 9], ["Red 66%", 66], ["Khufu 100%", 100]], 0)}
+      ${stepper("gr", "Land chartered to temples and nobles (%)", PLAN.grant, 10, `Each 1% gives ${ES.grantPrestige} prestige now and cuts the tax by ${ES.yieldFull / 100} measures in every reign after.`, [["0", 0], ["2%", 2], ["5%", 5], ["10%", 10]], 0)}
+      <div id="pv"></div>
+      <button class="big" id="go">Run the reign</button>
+      ${advHTML(`The expert would build <b>${ex.size}%</b> of Khufu and charter <b>${ex.grant}%</b>. It keeps back enough grain to pay the court and a modest pyramid in every reign that could still be dry, spends the rest on stone, which is paid for once, and charters land only in the last ${ES_EXPERT.K} reigns, when there are few successors left to pay for it.`, null)}</div>${quitHTML()}`;
+  wire({ sz: 5, gr: 1 });
+  const upd = () => { PLAN = { size: num("sz"), grant: num("gr") };
+    const run = f => { const sim = { ...g, floods: g.floods.slice() }; sim.floods[g.y] = f; return esYear(sim, PLAN, true); };
+    const good = run(started ? (ES.dryLo + ES.dryHi) / 2 : 1), bad = run(started || g.y >= 3 ? ES.dryLo : 0.86), forever = PLAN.grant * ES.yieldFull / 100 * (left - 1);
+    $("pv").innerHTML = `<p class="sub">${started ? "In a typical failing reign" : "With a normal flood"}: granary ends near <b>${Math.round(good.granary)}</b>${good.famine ? ' <b class="no">(famine)</b>' : ""}. In the worst flood you can expect now: <b>${Math.round(bad.granary)}</b>${bad.famine ? ' <b class="no">(famine)</b>' : ""}. Prestige this reign: ${Math.round(good.pts)}. Taxed land after: ${good.land.toFixed(1)}%.</p>`
+      + (PLAN.grant ? `<p class="sub">These charters will cost your successors about <b>${Math.round(forever)}</b> measures of tax over the ${left - 1} reign${left - 1 === 1 ? "" : "s"} left${left - 1 ? "" : " (none: this is the last reign)"}.</p>` : "")
+      + (store.cur.adv !== "off" ? (bad.famine && !good.famine ? note(`<b class="tag">Advisor</b>Fine if the river behaves. If it doesn't, the granary runs dry this reign.`, "adv") : good.famine ? note(`<b class="tag">Advisor</b>Even on a normal flood, the grain doesn't stretch to this.`, "adv") : PLAN.grant >= 4 && left > ES_EXPERT.K + 1 ? note(`<b class="tag">Advisor</b>A charter is paid for in every reign after this one. ${left - 1} more kings will collect less tax because of it.`, "adv") : !started && g.y < 3 && bad.granary > 900 ? note(`<b class="tag">Advisor</b>Grain in the granary does nothing on its own. A reliable river is the cheap time to build.`, "adv") : g.y >= 2 && !started && bad.granary < 300 && left > 1 ? note(`<b class="tag">Advisor</b>Very little would be left going into the reigns the records warn about.`, "adv") : "") : ""); };
+  ["sz", "gr"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => act({ ...PLAN });
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "bn") { you = bnPoints(g); ex = bnPoints(runBN(c.seed, "expert")); nv = bnPoints(runBN(c.seed, "naive")); }
+  else if (c.m === "fl") { you = flPoints(g); ex = flPoints(runFL(c.seed, "expert")); nv = flPoints(runFL(c.seed, "naive")); }
+  else { you = esPoints(g); ex = esPoints(runES(c.seed, "expert")); nv = esPoints(runES(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; PLAN = null; save(); go("debrief");
+}
+const NAIVE = { bn: "equal crews, straight ramp", fl: "same big draft every year", es: "same pyramid and charters every reign" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120, crowd = Math.abs(L.naiveS - 1000) < 250;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:${crowd ? 48 : 30}px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:${crowd ? 52 : 34}px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  ({ bn: debBN, fl: debFL, es: debES })[L.m](g);
+}
+function debBN(g) {
+  const E = runBN(g.seed, "expert"), idle = mean(g.hist.map(h => (h.pileQ + h.pileH))), eIdle = mean(E.hist.map(h => h.pileQ + h.pileH));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Stone placed when the reign ended", v: g.b / PY.N, good: 0.999, ok: 0.9, hi: true, show: g.finishedAt ? `all of it, in year ${g.finishedAt} of ${g.reign}` : `${pct(g.b / PY.N)} (${g.h.toFixed(0)} m) when the king died in year ${g.reign}`, dir: "All of it, with years to spare.", why: "The deadline was real, and unknown." },
+    { name: "Average stone sitting in piles", v: idle, good: eIdle * 1.5 + 5000, ok: eIdle * 3 + 20000, hi: false, show: `${k(idle)} blocks (expert ${k(eIdle)})`, dir: "Low.", why: "Piles are work done too early, by people who should have been elsewhere." },
+    { name: "Ramp design", v: g.ramp === E.ramp ? 1 : 0, good: 1, ok: 0, hi: true, show: `${RAMPS[g.ramp].name} (expert: ${RAMPS[E.ramp].name.toLowerCase()})`, dir: "Either can work.", why: "It's a trade-off between ramp volume and hauling speed." }]);
+  $("dRevealH").textContent = "Height over the years";
+  $("dReveal").innerHTML = `<div id="c1"></div><div id="c2"></div>`;
+  const n = Math.max(g.hist.length, E.hist.length), pad = (a, f) => Array.from({ length: n }, (_, i) => a[i] ? f(a[i]) : (a.length ? f(a[a.length - 1]) : 0));
+  chart($("c1"), [{ name: "You (m)", vals: pad(g.hist, h => Math.round(h.h)), color: "var(--s1)" }, { name: "Expert (m)", vals: pad(E.hist, h => Math.round(h.h)), color: "var(--s4)" }, { name: "Half the stone", vals: Array(n).fill(Math.round(halfHeight)), color: "var(--mute)", dash: true, w: 1 }], { xlabel: "year", h: 170 });
+  chart($("c2"), [{ name: "Your haul crews (k)", vals: pad(g.hist, h => Math.round(h.alloc[1] / 100) / 10), color: "var(--s1)" }, { name: "Expert's haul crews (k)", vals: pad(E.hist, h => Math.round(h.alloc[1] / 100) / 10), color: "var(--s4)" }], { xlabel: "year", h: 150 });
+  $("dLesson").innerHTML = `<p>The height line curves upward: the first 30 m hold half the stone, so the early years look slow and the end races. But each late block has much further to travel, so the expert keeps moving people from quarrying and setting into hauling and ramp-building as the pyramid rises. It reads the piles: stone stacking up in front of a stage means that stage is the bottleneck, and the people feeding it are working too early.</p><p><b>Carry this out:</b> on any long project, find where work is piling up, put people there, and expect the bottleneck to move as the project changes shape.</p>`;
+}
+function debFL(g) {
+  const E = runFL(g.seed, "expert"), minG = Math.min(...g.hist.map(h => h.granary));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Famine years", v: g.famine, good: 0, ok: 0, hi: false, show: `${g.famine} (expert ${E.famine})`, dir: "Zero.", why: "Each one costs 300 points and, in reality, lives." },
+    { name: "Core blocks", v: g.core / FL.coreTarget, good: 1, ok: 0.85, hi: true, show: `${k(g.core)} of ${k(FL.coreTarget)}`, dir: "Meet the target.", why: "" },
+    { name: "Tura casing", v: g.casing / FL.casingTarget, good: 1, ok: 0.85, hi: true, show: `${k(g.casing)} of ${k(FL.casingTarget)}`, dir: "Meet the target.", why: "Only boats in the flood season can bring it." },
+    { name: "Lowest granary", v: minG, good: 10000, ok: 3000, hi: true, show: `${k(minG)} rations`, dir: "Keep a buffer.", why: "Floods are unpredictable; granaries are how you survive a bad one." }]);
+  $("dRevealH").textContent = "Floods, drafts and grain";
+  $("dReveal").innerHTML = `<table><tr><th>Year</th><th>Flood (forecast)</th><th>Drafted</th><th>Boats</th><th>Granary</th></tr>${g.hist.map(h => `<tr><td>${h.year}</td><td>${h.flood} (${h.fc})</td><td>${k(h.ak)} + ${k(h.fd)}</td><td>${h.bt}</td><td>${h.starve ? '<b class="no">famine</b>' : k(h.granary)}</td></tr>`).join("")}</table><div id="c1"></div>`;
+  chart($("c1"), [{ name: "Your granary (k)", vals: g.hist.map(h => Math.round(h.granary / 1000)), color: "var(--s1)" }, { name: "Expert's (k)", vals: E.hist.map(h => Math.round(h.granary / 1000)), color: "var(--s4)" }], { xlabel: "year", h: 160 });
+  $("dLesson").innerHTML = `<p>The river set the schedule. The expert drafts hardest in the flood season, when farmers are idle and boats can reach the site, and lightly the rest of the year, when every drafted worker shrinks the harvest. It plans on the forecast but keeps enough grain to ride out a low flood, because forecasts miss. A steady big draft looks productive right up to the year the river is low.</p><p><b>Carry this out:</b> schedule heavy work for the seasons when capacity is cheap, and size your reserves for the bad year, not the average one.</p>`;
+}
+const landAt = g => { const i = Math.min(g.dryFrom, g.hist.length); return i > 0 ? g.hist[i - 1].land : 100; };   // taxed land at the start of the first failing reign (or of the last reign played)
+function debES(g) {
+  const E = runES(g.seed, "expert"), gr = sum(g.hist.map(h => h.grant)), late = sum(g.hist.filter(h => h.year > ES.reigns - ES_EXPERT.K).map(h => h.grant)), minG = Math.min(...g.hist.map(h => h.granary));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Famine reigns", v: g.famine, good: 0, ok: 0, hi: false, show: `${g.famine}${g.fell ? " (the dynasty fell)" : ""} (expert ${E.famine})`, dir: "Zero.", why: `Each costs ${ES.faminePen} prestige; two bring the dynasty down.` },
+    { name: "Charters given in the last three reigns", v: gr ? late / gr : null, good: 0.99, ok: 0.6, hi: true, show: gr ? `${late}% of ${gr}%` : "none given", dir: "Late, if at all.", why: "Land given early is lost tax in every reign after." },
+    { name: "Taxed land going into the dry years", v: landAt(g), good: landAt(E) - 4, ok: landAt(E) - 12, hi: true, show: `${landAt(g).toFixed(0)}% (expert ${landAt(E).toFixed(0)}%)`, dir: "Keep the base.", why: "The tax base is what pays the court when the river fails." },
+    { name: "Lowest granary", v: minG, good: 50, ok: 1, hi: true, show: `${Math.round(minG)} measures`, dir: "Keep a buffer into the dry years.", why: "Reserves are sized for the bad decades, not the average ones." }]);
+  $("dRevealH").textContent = "Reign by reign";
+  $("dReveal").innerHTML = `<table><tr><th>Reign</th><th>Flood</th><th>Pyramid</th><th>Charter</th><th>Taxed</th><th>Granary</th></tr>${g.hist.map(h => `<tr><td>${h.year}</td><td>${floodWord(h.flood)}</td><td>${Math.round(h.built)}%</td><td>${h.grant}%</td><td>${h.land.toFixed(0)}%</td><td>${h.famine ? '<b class="no">famine</b>' : Math.round(h.granary)}</td></tr>`).join("")}</table><div id="c1"></div><div id="c2"></div>`;
+  const n = ES.reigns, pad = (a, f) => Array.from({ length: n }, (_, i) => a[i] ? f(a[i]) : (a.length ? f(a[a.length - 1]) : 0));
+  chart($("c1"), [{ name: "Your taxed land (%)", vals: pad(g.hist, h => Math.round(h.land)), color: "var(--s1)" }, { name: "Expert's (%)", vals: pad(E.hist, h => Math.round(h.land)), color: "var(--s4)" }], { xlabel: "reign", h: 160 });
+  chart($("c2"), [{ name: "Your granary", vals: pad(g.hist, h => Math.round(h.granary)), color: "var(--s1)" }, { name: "Expert's", vals: pad(E.hist, h => Math.round(h.granary)), color: "var(--s4)" }], { xlabel: "reign", h: 150 });
+  $("dLesson").innerHTML = `<p>A pyramid is paid for once. A charter of land is paid for in every reign after it, by kings who never agreed to it, and the bill arrives whether the river rises or not. The expert builds while the river is reliable, banks grain before the reigns the records warn about, and saves its charters for the end, when few successors are left to pay. A steady "same as last time" policy looks affordable in good decades because the fixed costs are hidden in a shrinking tax base, then breaks when income falls and the obligations don't.</p><p><b>Carry this out:</b> before taking on a recurring commitment, multiply it by every year it will run, and test your budget against the bad years, not the average.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("hz.t", "1"); localStorage.removeItem("hz.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

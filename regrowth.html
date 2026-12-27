@@ -1,0 +1,718 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Regrowth</title>
+<!-- BUILD: ARCD-20261027-1729Z | SHIPPED: 2026-10-27T17:29:13Z -->
+<meta name="build-id" content="ARCD-20261027-1729Z">
+<meta name="shipped-utc" content="2026-10-27T17:29:13Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#15803d;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#86efac;--acc-ink:#052e16;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#86efac;--acc-ink:#052e16;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.fm{background:color-mix(in srgb,var(--good) 22%,var(--chip));font-size:16px}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.map{width:100%;max-width:440px;display:block;margin:6px auto;background:var(--chip);border-radius:12px;touch-action:manipulation}
+.map circle.p{cursor:pointer}
+.plan{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.plan span{background:var(--chip);border-radius:999px;padding:4px 10px;font-size:13px}
+.plan button{min-height:auto;padding:2px 8px;margin-left:4px}
+.do{width:100%;text-align:left;margin-bottom:8px;display:block !important;padding:10px 12px}
+.do[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.sp{display:inline-block;margin-right:8px;font-size:14px}
+.fmap{width:100%;max-width:420px;display:block;margin:6px auto;border-radius:8px;image-rendering:pixelated}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Regrowth</h1><div class="meta" id="hdr">patches · corridors · people</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Are people the problem, or the cure?</h2>
+    <p class="sub" style="margin:0">Both. Changing how land and sea are used is the biggest driver of nature's decline, and people who live on the land are also the ones who can bring it back. Here you get a budget, a scattered landscape of wild patches, an island, or a district of dry fields, and the people who live there. Bring species back, and don't lose the people while you do it. Calm, turn-based, a year at a time. 1000 means you matched an expert restorer on the same landscape and the same luck.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">An imagined landscape, island and farming district. The ecology and the real-world cases in Learn are real; the numbers are illustrations.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>Nothing in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The years</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>The state of things</h2>
+    <details open><summary>What's driving the losses</summary><p>The 2019 global assessment by IPBES (the intergovernmental science body for biodiversity) estimated that around a million animal and plant species are now threatened with extinction. It ranked the direct drivers: changes in land and sea use first, then direct exploitation of organisms, climate change, pollution, and invasive alien species. WWF and ZSL's 2024 Living Planet Report found a 73% average decline in the size of monitored wildlife populations since 1970. That figure is an average across tracked populations, not the number of animals lost, and it's debated how to read it. The direction isn't in doubt.</p></details>
+    <details><summary>People as part of the answer</summary><p>The same IPBES assessment found that nature on land managed by Indigenous peoples and local communities is generally declining less rapidly than elsewhere, though still declining. It concluded that through "transformative change" nature can still be conserved, restored and used sustainably. Restoration that ignores the people who live there tends to fail. Restoration that pays them, involves them, or is led by them tends to last.</p></details>
+  </div>
+  <div class="card"><h2>The ecology behind the game</h2>
+    <details open><summary>Patches and metapopulations</summary><p>Wildlife in a farmed landscape lives in scattered patches. Small patches lose their populations more often, and empty patches are refilled from occupied ones nearby. Whether a species survives depends on the whole network: enough big patches, close enough together, joined by hedgerows and streams the animals will actually use. Ecologists call this a metapopulation (Richard Levins, 1969; Ilkka Hanski's work on butterflies in the Åland Islands).</p></details>
+    <details><summary>Ecosystem engineers</summary><p>Some species build habitat for others. Beavers dam streams into wetlands that hold back floods and shelter frogs, insects and fish. They also flood fields, which is why their return is welcomed by some neighbours and resisted by others.</p></details>
+    <details><summary>The forest underground</summary><p>In dry farmland, the "bare" fields often hide living tree stumps and root systems that sprout every rainy season and are cut back at ploughing. Farmer-managed natural regeneration (FMNR) means choosing a few strong shoots on each stump, usually about five, pruning away the rest, and harvesting stems a few at a time so younger ones replace them. The roots already reach deep water, so the trees grow back far faster and survive droughts far better than nursery seedlings. Trees such as <i>Faidherbia albida</i> fix nitrogen and drop their leaves in the rainy season, so crops grow well beneath them.</p></details>
+    <details><summary>Who owns the tree</summary><p>People look after what they can benefit from. Where forestry law makes every tree state property, a farmer who protects one risks a fine for cutting it and gains little; where farmers own their trees, they can prune, use and sell the wood, and it pays to grow them. Practices like FMNR spread mostly farmer to farmer, by people seeing a neighbour's better harvest, and they can be undone in a hungry year, when families cut trees to sell as firewood.</p></details>
+    <details><summary>Islands: order matters</summary><p>On islands, introduced predators such as rats are often the main reason native birds vanished. The usual sequence is biosecurity first, so rats can't come back; then eradication across the whole island, because a partial job rebounds; then replanting; and only then bringing birds home.</p></details>
+  </div>
+  <div class="card"><h2>Real cases</h2>
+    <details open><summary>Tiritiri Matangi, New Zealand</summary><p>Once scrubby farmland, the island became a reserve in 1982. Volunteers replanted it; Pacific rats (kiore) were eradicated in 1993; rare birds such as the tīeke (saddleback) and kōkako now live there. Birds from the island have since been moved to start new populations on the mainland and other islands. Tens of thousands of people visit each year.</p></details>
+    <details><summary>Knepp, England</summary><p>A 3,500-acre farm in West Sussex that stopped intensive farming around 2001 and let free-roaming grazing animals and natural processes take over. Thorny scrub returned, and with it nightingales, from none in 2002 to 32 singing males in 2012, along with purple emperor butterflies.</p></details>
+    <details><summary>Niger: the regreening of the Sahel</summary><p>After the droughts of the 1970s, large tree-planting programmes in Niger mostly failed: of an estimated 60 million trees planted, reports put survival at well under half, by some accounts under a fifth. In 1983 the agronomist Tony Rinaudo, working with the mission group SIM in the Maradi region, began trying a different idea with about ten farmers: protect and prune the stumps already in the fields. During the 1984 famine a food-for-work programme brought tens of thousands of people into contact with the practice, and it spread farmer to farmer through exchange visits and training days. From the mid-1980s the forestry service eased enforcement, and the 1993 Rural Code and a 2004 forestry law moved toward recognising farmers' rights to the trees on their land. By the mid-2000s satellite and field studies (Reij, Tappan and Smale) estimated about 5 million hectares under farmer-managed regeneration, later revised to around 7 million, with roughly 200 million more trees, all regrown rather than planted. When the food-for-work programme ended, farmers cut down more than two thirds of the roughly half a million trees it had protected; the practice is not self-protecting.</p></details>
+    <details><summary>Costa Rica</summary><p>Forest cover fell to about a quarter of the country by the mid-1990s. A 1996 forestry law banned clearing established forest and created payments to private landowners for protecting and restoring it, funded mainly by a fuel tax and run from 1997 by the national forestry fund, FONAFIFO. By 2005 forest covered about half the country; how much of that was due to the payments is still debated.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>IPBES (2019). <i>Global Assessment Report on Biodiversity and Ecosystem Services</i>: summary for policymakers.</li>
+    <li>Tree, I. <i>Wilding</i> (2018), on Knepp.</li>
+    <li>Hanski, I. <i>Metapopulation Ecology</i> (1999).</li>
+    <li>Reij, C., Tappan, G. and Smale, M. (2009). <i>Agroenvironmental Transformation in the Sahel: Another Kind of "Green Revolution"</i>. IFPRI.</li>
+    <li>Rinaudo, T. <i>The Forest Underground</i> (2021), on farmer-managed natural regeneration.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The patchwork: eight habitat patches on a 10 km square of farmland, twenty years. Each species in each patch can die out each year, with a chance that falls with the patch's effective area (area × quality); an empty patch is recolonised with a chance that grows with nearby occupied patches, weighted by distance relative to how far the species disperses. A grown hedgerow makes two patches effectively four times closer. The marten also needs at least 45 ha of connected habitat. Frogs need wetland; they hang on poorly in ditches. Unprotected, unpaid patches may be cleared each year, with a chance that falls steeply as community goodwill rises. Buying land costs goodwill; payments to farmers cost money every year and raise goodwill; planting days raise goodwill. Every random draw is fixed by the seed, so you and the expert face the same luck. Score: each year, up to six occupied patches per species, plus community goodwill. The island: sixteen years. Eradication succeeds 90% of the time with biosecurity in place and 65% without; without biosecurity rats can return. Birds released while rats remain, or before the forest they need, usually fail. Volunteers grow with visitors and with each bird that settles. Score: established birds, forest cover and a rat-free island, each year. The living stumps: twenty years, forty fields, a budget of 6 a year. The share of farmers protecting stumps grows like an idea spreading through a community: training adds a few directly, and each year more copy their neighbours, faster once farmers own their trees (twice as fast, after three seasons of lobbying) and in a year with an exchange visit. Without tree rights about 7% give up each year. Regrown stems follow the farmers who protect them, closing about 30% of the gap each year; without a village committee some are stolen for firewood. Roughly one year in five is a drought (the second year almost always is); in a drought, unless food-for-work carries families through, many cut and sell their trees. Planted seedlings lose 38% a year for their first three years, 75% in a drought year, which leaves about a fifth alive in an average run; surviving woodlots add a little cover. Harvest rises with trees in the fields and falls less in droughts where there are trees. Score: fields with trees plus harvest, each year. All these rates are the game's illustrations, chosen to match the direction of the real story, not measured values.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// REGROWTH — restoring habitat with people, not against them. Illustrative models: a metapopulation of patches
+// (Levins/Hanski-style extinction and recolonisation) with a community whose goodwill decides whether land is cleared.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+// ---------- Mission 1: the patchwork ----------
+const PW = { years: 20, budget: 10, n: 8 };
+const PW_SP = [
+  { k: "beetle", name: "Stag beetle", icon: "🪲", disp: 1.6, e: 0.12, c: 0.9, wet: false, minA: 0 },
+  { k: "frog", name: "Tree frog", icon: "🐸", disp: 1.6, e: 0.22, c: 1.0, wet: true, minA: 0 },
+  { k: "bird", name: "Nightingale", icon: "🐦", disp: 4.5, e: 0.2, c: 0.8, wet: false, minA: 4 },
+  { k: "marten", name: "Pine marten", icon: "🦦", disp: 4, e: 0.15, c: 0.7, wet: false, minA: 0, cluster: 45 }];
+const PW_ACT = {
+  protect: { cost: 4, name: "Buy or covenant a patch", what: "It can never be cleared. Neighbours worry about being fenced out." },
+  pay: { cost: 2, name: "Pay a farm to steward a patch", what: "Yearly payment: the farmer keeps the land and is paid to keep it wild. Goodwill rises." },
+  hedge: { cost: 3, name: "Plant a hedgerow corridor", what: "Links two patches. Takes 3 years to grow before animals use it." },
+  weed: { cost: 2, name: "Clear invasive scrub from a patch", what: "Raises habitat quality." },
+  beaver: { cost: 4, name: "Release beavers on a stream patch", what: "They build wetland for free over the years. Some farmers fear flooding." },
+  day: { cost: 1, name: "Community planting day", what: "Volunteers and schools. Goodwill rises; next hedgerow costs less." } };
+function pwNew(seed) {
+  const r = rng(seed * 53 + 11), P = [];
+  for (let i = 0; i < PW.n; i++) { let x, y, ok; do { x = 0.5 + 9 * r(); y = 0.5 + 9 * r(); ok = P.every(p => Math.hypot(p.x - x, p.y - y) > 1.4); } while (!ok);
+    P.push({ i, x: +x.toFixed(2), y: +y.toFixed(2), A: Math.round(i < 2 ? 25 + 25 * r() : 2 + 14 * r()), q: +(0.45 + 0.4 * r()).toFixed(2), stream: r() < 0.45, wet: false, wetY: 0, prot: false, pay: false, gone: false }); }
+  const occ = PW_SP.map(s => P.map((p, i) => (s.wet ? false : i < 2 || r() < 0.3)));
+  P.forEach((p, i) => { if (p.stream) occ[1][i] = true; });   // a few frogs cling on in the ditches
+  const draws = Array.from({ length: PW.years }, () => ({ e: PW_SP.map(() => P.map(() => r())), c: PW_SP.map(() => P.map(() => r())), clear: P.map(() => r()) }));
+  return { kind: "pw", m: "pw", seed, P, occ, links: [], t: 0, G: 0.45, cheap: false, draws, hist: [], score: 0, over: false, lost: 0 };
+}
+const pwDist = (g, i, j) => { const a = g.P[i], b = g.P[j]; let d = Math.hypot(a.x - b.x, a.y - b.y); if (g.links.some(l => l.done && ((l.a === i && l.b === j) || (l.a === j && l.b === i)))) d *= 0.25; return d; };
+const pwArea = p => p.gone ? 0 : p.A * p.q;
+function pwCluster(g, i, s) {   // connected habitat area reachable from patch i for a species
+  const seen = new Set([i]), q = [i]; let A = 0;
+  while (q.length) { const k = q.pop(); A += pwArea(g.P[k]); g.P.forEach((p, j) => { if (!seen.has(j) && !p.gone && pwDist(g, k, j) <= s.disp * 0.6) { seen.add(j); q.push(j); } }); }
+  return A; }
+// a = { acts: [{k, i, j}] } — spend up to the budget this year
+function pwStep(g, a, dry) {
+  if (g.over) return; let spent = 0; const log = [];
+  for (const x of (a.acts || [])) { const A = PW_ACT[x.k]; if (!A) continue; let cost = A.cost; if (x.k === "hedge" && g.cheap) cost -= 1; if (spent + cost > PW.budget) continue; const p = g.P[x.i];
+    if (x.k !== "day" && (!p || p.gone)) continue;
+    if (x.k === "protect" && !p.prot) { p.prot = true; g.G -= p.pay ? 0.01 : 0.05; }
+    else if (x.k === "pay" && !p.pay) { p.pay = true; g.G += 0.06; }
+    else if (x.k === "hedge") { const q = g.P[x.j]; if (!q || q.gone || x.j === x.i || g.links.some(l => (l.a === x.i && l.b === x.j) || (l.a === x.j && l.b === x.i))) continue; g.links.push({ a: x.i, b: x.j, t0: g.t, done: false }); g.cheap = false; }
+    else if (x.k === "weed") p.q = Math.min(1, p.q + 0.2);
+    else if (x.k === "beaver" && p.stream && !p.wetY) { p.wetY = g.t + 1; g.G -= 0.06; }
+    else if (x.k === "day") { g.G += 0.05; g.cheap = true; }
+    else continue;
+    spent += cost; log.push(x); }
+  // ongoing payments cost money every year; the budget already reflects it
+  const D = g.draws[g.t];
+  g.links.forEach(l => { if (!l.done && g.t - l.t0 >= 3) l.done = true; });
+  g.P.forEach(p => { if (p.wetY && g.t >= p.wetY + 1) { p.wet = true; p.q = Math.min(1, p.q + 0.03); } });
+  if (g.P.some(p => p.wet) && g.t % 4 === 3) g.G += 0.03;   // wetlands start soaking up floods; neighbours notice
+  g.G = clamp(g.G + (g.P.filter(p => p.pay).length * 0.01) - 0.01, 0, 1);
+  // clearing: the people who live here need income; low goodwill and no payments mean patches go under the plough
+  let cleared = null;
+  g.P.forEach((p, i) => { if (p.gone || p.prot || p.pay) return; if (D.clear[i] < 0.11 * (1 - g.G) ** 1.5) { p.gone = true; cleared = i; g.lost++; } });
+  // the metapopulation: local extinctions and recolonisations
+  const occ2 = PW_SP.map((s, si) => g.P.map((p, i) => {
+    if (p.gone || (s.wet && !p.wet && !p.stream)) return false;
+    const A = pwArea(p); if (A < s.minA) return false;
+    if (g.occ[si][i]) { let e = s.e / Math.sqrt(Math.max(0.5, A) / 4) * (s.wet && !p.wet ? 2.2 : 1); if (s.cluster && pwCluster(g, i, s) < s.cluster) e = Math.max(e, 0.5); return D.e[si][i] >= clamp(e, 0.01, 0.95); }
+    let S = 0; g.P.forEach((q, j) => { if (j !== i && g.occ[si][j] && !q.gone) S += Math.exp(-pwDist(g, i, j) / s.disp) * Math.sqrt(pwArea(q)); });
+    return D.c[si][i] < 1 - Math.exp(-s.c * 0.25 * S); }));
+  g.occ = occ2;
+  const pres = PW_SP.map((s, si) => occ2[si].filter(Boolean).length), G = g.G;
+  const val = pres.reduce((t, n) => t + Math.min(6, n) * 4, 0) + 12 * G;   // each species counts up to 6 occupied patches   // each species counts up to 3 occupied patches; plus the community's wellbeing
+  g.hist.push({ t: g.t, pres, G, cleared, acts: log, val }); g.score += val; g.t++; if (g.t >= PW.years) g.over = true;
+}
+const pwPayCost = g => g.P.filter(p => p.pay && !p.gone).length * PW_ACT.pay.cost;
+const pwBudget = g => Math.max(0, PW.budget - (g.t > 0 ? pwPayCost(g) : 0));
+// expert: protect what's biggest and most threatened with payments rather than fences, connect large remnants, wetland on a stream, keep goodwill up
+function pwExpert(g) {
+  const acts = [], P = g.P, alive = P.filter(p => !p.gone); let b = pwBudget(g);
+  const push = (k, i, j) => { const c = PW_ACT[k].cost - (k === "hedge" && (g.cheap || acts.some(x => x.k === "day")) ? 1 : 0); if (c <= b) { acts.push({ k, i, j }); b -= c; return true; } return false; };
+  if (g.G < 0.6 && g.t % 3 === 0) push("day", 0);
+  const big = alive.filter(p => !p.prot && !p.pay).sort((a, c) => c.A * c.q - a.A * a.q);
+  if (big.length && g.t < 8) push(P.filter(p => p.pay && !p.gone).length < 3 ? "pay" : "protect", big[0].i);
+  const st = alive.find(p => p.stream && !p.wetY); if (st && g.t >= 1 && !P.some(p => p.wetY)) push("beaver", st.i);
+  const pairs = []; alive.forEach(p => alive.forEach(q => { if (p.i < q.i && !g.links.some(l => (l.a === p.i && l.b === q.i) || (l.a === q.i && l.b === p.i))) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 4) pairs.push([p.i, q.i, (pwArea(p) + pwArea(q)) / d]); } }));
+  pairs.sort((a, c) => c[2] - a[2]); if (pairs.length && g.t < 14) push("hedge", pairs[0][0], pairs[0][1]);
+  const weedy = alive.filter(p => p.q < 0.7).sort((a, c) => c.A - a.A)[0]; if (weedy) push("weed", weedy.i);
+  return { acts };
+}
+function pwNaive(g) { const big = g.P.filter(p => !p.gone && !p.prot).sort((a, c) => c.A - a.A); return { acts: big.slice(0, 2).map(p => ({ k: "protect", i: p.i })) }; }   // fence off the best land, keep people out
+function runPW(seed, bot) { const g = pwNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? pwExpert : pwNaive; while (!g.over) { const a = f(g); a.acts = a.acts.slice(); pwStepB(g, a); } return g; }
+function pwStepB(g, a) { const save = PW.budget; PW.budget = pwBudget(g); pwStep(g, a); PW.budget = save; }
+
+// ---------- Mission 2: the island ----------
+const IS = { years: 16, budget: 8 };
+const IS_BIRD = [{ k: "saddle", name: "Saddleback", forest: 0.35, needRats: false }, { k: "robin", name: "Island robin", forest: 0.25, needRats: false }, { k: "kokako", name: "Blue-wattled crow", forest: 0.6, needRats: false }, { k: "rail", name: "Flightless rail", forest: 0, needRats: false }];
+const IS_ACT = { bio: { cost: 2, name: "Biosecurity: check every boat, traps at the landing", once: true }, bait: { cost: 6, name: "Island-wide rat eradication", once: false }, plant: { cost: 2, name: "Volunteer planting season", once: false }, release: { cost: 3, name: "Translocate a bird species", once: false }, guide: { cost: 1, name: "Open the island to visitors and guides", once: true } };
+function isNew(seed) { const r = rng(seed * 59 + 17); return { kind: "is", m: "is", seed, rats: 1, bio: false, forest: 0.08 + 0.05 * r(), vols: 1, guide: false, birds: {}, t: 0, draws: Array.from({ length: IS.years }, () => ({ erad: r(), inv: r(), b: IS_BIRD.map(() => r()) })), hist: [], score: 0, over: false, wasted: 0 }; }
+function isStep(g, a) {
+  if (g.over) return; let b = IS.budget + (g.guide ? 2 : 0), log = [], D = g.draws[g.t];
+  for (const x of (a.acts || [])) { const A = IS_ACT[x.k]; if (!A || A.cost > b) continue;
+    if (x.k === "bio") { if (g.bio) continue; g.bio = true; }
+    else if (x.k === "bait") { if (!g.rats) continue; if (D.erad < (g.bio ? 0.9 : 0.65)) g.rats = 0; else g.rats = 0.3; }
+    else if (x.k === "plant") g.forest = Math.min(1, g.forest + 0.025 * g.vols);
+    else if (x.k === "release") { const B = IS_BIRD.find(q => q.k === x.b); if (!B || g.birds[B.k]) continue; g.birds[B.k] = { t: g.t, ok: null }; }
+    else if (x.k === "guide") { if (g.guide) continue; g.guide = true; }
+    b -= A.cost; log.push(x); }
+  // nature's own year
+  g.forest = Math.min(1, g.forest + 0.006 + (g.forest > 0.3 ? 0.01 : 0));   // once a canopy forms, succession speeds up
+  if (g.rats === 0 && !g.bio && D.inv < 0.25) g.rats = 0.2;   // rats swim or stow away back
+  if (g.rats > 0) g.rats = Math.min(1, g.rats + 0.3);
+  g.vols = Math.min(2.5, g.vols + (g.guide ? 0.15 : 0.03) + Object.values(g.birds).filter(x => x.ok).length * 0.1);
+  IS_BIRD.forEach((B, i) => { const r = g.birds[B.k]; if (!r || r.ok === false) return;
+    if (g.rats > 0) { if (D.b[i] < 0.6 + g.rats * 0.4) { r.ok = false; g.wasted++; } return; }
+    if (g.forest < B.forest) { if (D.b[i] < 0.5) { r.ok = false; g.wasted++; } return; }
+    r.ok = true; });
+  const est = Object.values(g.birds).filter(x => x.ok).length, val = est * 10 + g.forest * 20 + (g.rats ? 0 : 6);
+  g.hist.push({ t: g.t, rats: g.rats, forest: g.forest, est, acts: log, val }); g.score += val; g.t++; if (g.t >= IS.years) g.over = true;
+}
+function isExpert(g) { const acts = []; let b = IS.budget + (g.guide ? 2 : 0); const push = x => { if (IS_ACT[x.k].cost <= b) { acts.push(x); b -= IS_ACT[x.k].cost; } };
+  if (!g.bio) push({ k: "bio" }); if (g.rats) push({ k: "bait" }); if (!g.guide && !g.rats) push({ k: "guide" });
+  if (!g.rats) for (const B of IS_BIRD) if (!g.birds[B.k] && g.forest >= B.forest + 0.03) push({ k: "release", b: B.k });
+  while (b >= 2) push({ k: "plant" });
+  return { acts }; }
+function isNaive(g) { const acts = [{ k: "release", b: IS_BIRD.find(B => !g.birds[B.k])?.k || "rail" }, { k: "plant" }, { k: "plant" }]; return { acts }; }   // bring the birds home straight away
+function runIS(seed, bot) { const g = isNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? isExpert : isNaive; while (!g.over) isStep(g, f(g)); return g; }
+
+// ---------- Mission 3: the living stumps ----------
+// Farmer-managed natural regeneration (FMNR) in a dry farming district. Planted seedlings mostly die; the stumps already
+// in the fields are alive and regrow fast if farmers protect and prune them. Farmers do that when the trees are theirs,
+// when they see a neighbour's crops improve, and when a drought doesn't force them to cut and sell the wood.
+const SH = { years: 20, budget: 6, fields: 40, rights: 3 };
+const SH_ACT = {
+  plant: { cost: 3, name: "Plant a nursery woodlot", what: "Seedlings raised in a nursery and planted out. They take three years to count as trees, and dry years kill most of them." },
+  train: { cost: 2, name: "Train farmers to protect and prune stumps", what: "Show a few more farmers how to pick five strong shoots from each living stump and prune the rest." },
+  visit: { cost: 1, name: "Farmer exchange visit", what: "Bus farmers to see a neighbour's regrown fields. Ideas spread faster when people see them working." },
+  rights: { cost: 2, name: "Press for farmers' rights to their trees", what: "Lobby the forestry service. Today trees belong to the state, so a farmer gains nothing by growing one. Takes three seasons.", once: true },
+  guard: { cost: 1, name: "Set up a village tree committee", what: "Village rules and night watch against people cutting others' young trees for firewood.", once: true },
+  food: { cost: 3, name: "Food-for-work in the drought", what: "Only in a drought year. Grain for families who protect stumps instead of cutting them to sell." } };
+function shNew(seed) {
+  const r = rng(seed * 61 + 23), order = Array.from({ length: SH.fields }, (_, i) => i);
+  for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  const draws = Array.from({ length: SH.years }, (_, t) => ({ dry: r() < (t === 1 ? 0.9 : 0.22) }));   // the second year is almost always a bad one
+  return { kind: "sh", m: "sh", seed, a: 0.02, C: 0.03, rightsP: 0, tenure: false, guard: false, woods: [], planted: 0, survived: 0, order, t: 0, draws, hist: [], score: 0, over: false };
+}
+const shWoodCover = g => g.woods.reduce((t, w) => t + (g.t - w.t0 >= 3 ? w.n * 0.03 : 0), 0);
+function shStep(g, a) {
+  if (g.over) return; const D = g.draws[g.t]; let b = SH.budget; const log = []; let fed = false, visit = false, train = 0;
+  for (const x of (a.acts || [])) { const A = SH_ACT[x.k]; if (!A || A.cost > b) continue;
+    if (x.k === "plant") { g.woods.push({ t0: g.t, n: 1 }); g.planted++; }
+    else if (x.k === "train") train++;
+    else if (x.k === "visit") { if (visit) continue; visit = true; }
+    else if (x.k === "rights") { if (g.tenure || log.some(y => y.k === "rights")) continue; g.rightsP++; if (g.rightsP >= SH.rights) g.tenure = true; }
+    else if (x.k === "guard") { if (g.guard) continue; g.guard = true; }
+    else if (x.k === "food") { if (!D.dry || fed) continue; fed = true; }
+    else continue;
+    b -= A.cost; log.push(x); }
+  // planted seedlings: most die young, and drought years are brutal
+  g.woods.forEach(w => { const age = g.t - w.t0; if (age < 3) w.n *= D.dry ? 0.25 : 0.62; else if (D.dry && !fed) w.n *= 0.9; });
+  // adoption spreads farmer to farmer (a Bass-style diffusion): training seeds it, seeing a neighbour's better crop spreads it
+  let A = g.a;
+  A += train * 0.05 * (1 - A);
+  if (fed) A += 0.08 * (1 - A);   // in 1984 a food-for-work programme brought tens of thousands of people into contact with the practice
+  A += 0.14 * (g.tenure ? 2 : 1) * (visit ? 1.6 : 1) * (0.5 + g.C) * A * (1 - A);
+  A -= A * (g.tenure ? 0.01 : 0.07);   // without rights, the trees can be taken or the farmer fined; many give up
+  if (D.dry && !fed) A -= A * (g.tenure ? 0.06 : 0.22);   // hungry years: families cut the trees to sell as firewood
+  g.a = clamp(A, 0, 1);
+  // stems on protected stumps grow fast: the roots are already there
+  g.C += 0.3 * (g.a - g.C);
+  if (!g.guard) g.C *= g.tenure ? 0.97 : 0.92;   // young stems stolen at night for firewood
+  if (D.dry && !fed) g.C *= g.tenure ? 0.95 : 0.82;
+  g.C = clamp(g.C, 0, 1);
+  const cover = clamp(g.C + shWoodCover(g), 0, 1);
+  const food = clamp(0.45 + 0.7 * cover - (D.dry ? 0.4 * (1 - 0.7 * cover) : 0) + (fed ? 0.15 : 0), 0.05, 1.3);
+  const val = 30 * cover + 20 * food;
+  g.hist.push({ t: g.t, a: g.a, cover, wood: shWoodCover(g), food, dry: D.dry, fed, acts: log, val }); g.score += val; g.t++;
+  if (g.t >= SH.years) { g.over = true; g.survived = g.woods.reduce((t, w) => t + w.n, 0); }
+}
+// expert: get the trees into farmers' hands, protect the young stems, carry people through droughts, then let neighbours teach neighbours
+function shExpert(g) { const acts = [], D = g.draws[g.t]; let b = SH.budget; const push = k => { if (SH_ACT[k].cost <= b) { acts.push({ k }); b -= SH_ACT[k].cost; return true; } return false; };
+  if (D.dry) push("food");
+  if (!g.tenure) push("rights");
+  if (!g.guard) push("guard");
+  if (g.a < 0.9) { if (g.a > 0.03 && b >= 1 && (b % 2 === 1 || g.a > 0.15)) push("visit"); while (b >= 2 && g.a < 0.85) push("train"); }
+  if (b >= 1 && !acts.some(x => x.k === "visit")) push("visit");
+  return { acts }; }
+function shNaive(g) { return { acts: [{ k: "plant" }, { k: "plant" }] }; }   // plant trees, lots of them
+function runSH(seed, bot) { const g = shNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? shExpert : shNaive; while (!g.over) shStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-1729Z", STAMP = "2026-10-27T17:29:13Z", KEY = "regrowth.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up when goodwill is slipping, a species is down to its last patch, or the order is wrong."], coach: ["Coach", "Shows what the expert restorer would do this year, and why. Saved as an assisted run."] };
+const MIS = {
+  pw: { icon: "🌳", name: "The patchwork", tag: "Twenty years, eight wild patches, the farms around them." },
+  is: { icon: "🏝️", name: "The island", tag: "Rats, bare hills and a boatload of volunteers. In what order?" },
+  sh: { icon: "🌱", name: "The living stumps", tag: "Dry fields, dying seedlings, and roots still alive underground. Plant, or let them grow?" }
+};
+const ORDER = ["pw", "is", "sh"];
+const YRS = m => m === "pw" ? PW.years : m === "is" ? IS.years : SH.years;
+const STEP = { pw: (g, a) => pwStepB(g, a), is: (g, a) => isStep(g, a), sh: (g, a) => shStep(g, a) };
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${"year " + Math.min(G.t + 1, YRS(c.m)) + " of " + YRS(c.m)} · ${ADV[c.adv][0].toLowerCase()}` : "patches · corridors · people"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = c.m === "pw" ? pwNew(c.seed) : c.m === "is" ? isNew(c.seed) : shNew(c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ pw: playPW, is: playIS, sh: playSH })[store.cur.m](); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); STEP[c.m](G, a); PLAN = []; save(); if (G.over) return finish(); renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== the patchwork =====
+let PLAN = [], MODE = null, PICK1 = null;
+const SPC = ["#8a5a2b", "#1f9d55", "#2a78d6", "#b5179e"];
+function mapSVG(g, sel) {
+  const W = 320, S = W / 10, P = g.P;
+  const lines = g.links.map(l => { const a = P[l.a], b = P[l.b]; return `<line x1="${a.x * S}" y1="${a.y * S}" x2="${b.x * S}" y2="${b.y * S}" stroke="var(--good)" stroke-width="${l.done ? 5 : 3}" ${l.done ? "" : 'stroke-dasharray="6 5"'} opacity=".8"/>`; }).join("")
+    + PLAN.filter(x => x.k === "hedge").map(x => { const a = P[x.i], b = P[x.j]; return `<line x1="${a.x * S}" y1="${a.y * S}" x2="${b.x * S}" y2="${b.y * S}" stroke="var(--acc)" stroke-width="3" stroke-dasharray="2 4"/>`; }).join("");
+  const circ = P.map((p, i) => { const r = 6 + Math.sqrt(p.A) * 2.2, fill = p.gone ? "var(--line)" : p.wet ? "#5aa9e6" : `rgba(31,122,58,${0.25 + 0.6 * p.q})`, stroke = sel === i || PICK1 === i ? "var(--acc)" : p.prot ? "var(--ink)" : p.pay ? "#b07800" : "transparent";
+    const dots = PW_SP.map((s, si) => g.occ[si][i] ? `<circle cx="${p.x * S - 9 + si * 6}" cy="${p.y * S + r + 6}" r="2.6" fill="${SPC[si]}"/>` : "").join("");
+    return `<g><circle class="p" data-i="${i}" cx="${p.x * S}" cy="${p.y * S}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="3"/>${p.stream ? `<text x="${p.x * S}" y="${p.y * S + 4}" text-anchor="middle" font-size="11" pointer-events="none">${p.wet ? "🦫" : "〰"}</text>` : ""}<text x="${p.x * S + r + 2}" y="${p.y * S - r + 6}" font-size="10" fill="var(--ink2)" pointer-events="none">${p.gone ? "cleared" : String.fromCharCode(65 + i)}</text>${dots}</g>`; }).join("");
+  return `<svg class="map" viewBox="-24 -24 ${W + 48} ${W + 62}" role="img" aria-label="Map of habitat patches">${lines}${circ}</svg>`;
+}
+const planCost = g => PLAN.reduce((t, x) => t + PW_ACT[x.k].cost - (x.k === "hedge" && (g.cheap || PLAN.some(y => y.k === "day")) ? 1 : 0), 0);
+function playPW() {
+  const g = G, l = g.hist[g.hist.length - 1], bud = pwBudget(g), left = bud - planCost(g), ex = pwExpert(g);
+  const pres = PW_SP.map((s, si) => g.occ[si].filter(Boolean).length);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Year ${g.t + 1} of ${PW.years}</span>
+      <p style="margin:6px 0">${l ? (l.cleared != null ? `<b class="no">Patch ${String.fromCharCode(65 + l.cleared)} was cleared</b> by a farmer who needed the income. ` : "") + `Community goodwill ${pct(g.G)}.` : "Eight scraps of wild land in a working farm landscape. Two are big old woods; the rest are small. Tap a patch to act on it."}</p>
+      ${mapSVG(g, null)}
+      <div>${PW_SP.map((s, si) => `<span class="sp" style="color:${SPC[si]}">● ${s.icon} ${s.name}: ${pres[si]}</span>`).join("")}</div>
+      ${tiles([["Budget this year", bud + (g.t > 0 && pwPayCost(g) ? ` (after ${pwPayCost(g)} in payments)` : "")], ["Goodwill", pct(g.G)], ["Patches lost", g.lost]])}</div>
+    <div class="card"><h2>This year's plan · ${left} left</h2>
+      <div class="plan">${PLAN.map((x, n) => `<span>${PW_ACT[x.k].name.split(" ").slice(0, 3).join(" ")}${x.k === "day" ? "" : " · " + String.fromCharCode(65 + x.i) + (x.k === "hedge" ? "–" + String.fromCharCode(65 + x.j) : "")}<button class="ghost" data-rm="${n}">✕</button></span>`).join("") || '<span class="sub">Nothing planned yet.</span>'}</div>
+      ${Object.entries(PW_ACT).map(([k, A]) => `<button class="ghost do" data-a="${k}" aria-pressed="${MODE === k}" ${A.cost - (k === "hedge" && (g.cheap || PLAN.some(y => y.k === "day")) ? 1 : 0) > left ? "disabled" : ""}><b>${A.name}</b> · ${A.cost - (k === "hedge" && (g.cheap || PLAN.some(y => y.k === "day")) ? 1 : 0)}<br><span class="sub">${A.what}</span></button>`).join("")}
+      <p class="sub" id="hint">${MODE ? (MODE === "hedge" ? (PICK1 == null ? "Tap the first patch for the hedgerow." : "Now tap the second patch.") : MODE === "day" ? "" : "Tap a patch on the map.") : "Choose an action, then a patch."}</p>
+      <div id="pv"></div>
+      <button class="big" id="go">End the year</button>
+      ${coachNote(`The expert this year: ${ex.acts.map(x => PW_ACT[x.k].name.toLowerCase() + (x.k === "day" ? "" : " (" + String.fromCharCode(65 + x.i) + (x.k === "hedge" ? "–" + String.fromCharCode(65 + x.j) : "") + ")")).join("; ") || "nothing new"}. It protects the biggest patches with payments rather than fences, joins the large remnants first, and keeps goodwill up.`)}
+      ${pace(g.t, PW.years, `year ${g.t}`, `year ${PW.years}`)}</div>${quitHTML()}`;
+  let n = ""; if (adv() !== "off") { const last = PW_SP.findIndex((s, si) => pres[si] === 1); if (g.G < 0.35) n = "Goodwill is low. Neighbours who feel shut out clear land; patches you don't own are at risk."; else if (last >= 0) n = `${PW_SP[last].name}s are down to one patch. One bad year and they're gone from the landscape.`; else if (PLAN.filter(x => x.k === "protect").length >= 2 && !g.P.some(p => p.pay)) n = "Fencing off land without paying anyone costs goodwill. Payments keep farmers on side."; }
+  $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : "";
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { const k = b.dataset.a; if (k === "day") { PLAN.push({ k: "day", i: 0 }); MODE = null; } else { MODE = MODE === k ? null : k; PICK1 = null; } playPW(); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { PLAN.splice(+b.dataset.rm, 1); playPW(); });
+  document.querySelectorAll("circle.p").forEach(c => c.onclick = () => { const i = +c.dataset.i; if (!MODE || g.P[i].gone) return;
+    if (MODE === "hedge") { if (PICK1 == null) { PICK1 = i; } else if (PICK1 !== i) { PLAN.push({ k: "hedge", i: PICK1, j: i }); PICK1 = null; MODE = null; } }
+    else { if ((MODE === "beaver" && !g.P[i].stream)) { $("hint").textContent = "Beavers need a stream patch (〰)."; return; } PLAN.push({ k: MODE, i }); MODE = null; }
+    playPW(); });
+  $("go").onclick = () => { const a = { acts: PLAN.slice() }; MODE = null; PICK1 = null; act(a); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== the island =====
+function playIS() {
+  const g = G, l = g.hist[g.hist.length - 1], bud = IS.budget + (g.guide ? 2 : 0), used = PLAN.reduce((t, x) => t + IS_ACT[x.k].cost, 0), left = bud - used, ex = isExpert(g);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Year ${g.t + 1} of ${IS.years}</span>
+      <p style="margin:6px 0">${l ? `${l.rats ? "<b class='no'>Rats are still on the island.</b> " : "The island is rat-free. "}Forest covers ${pct(l.forest)}. ${l.est} bird species settled.` : "An island stripped by a century of grazing: bracken, bare hills, a few gullies of bush. Rats everywhere. The mainland birds that once lived here are long gone."}</p>
+      ${tiles([["Forest cover", pct(g.forest)], ["Rats", g.rats ? "present" : "gone"], ["Biosecurity", g.bio ? "in place" : "none"], ["Volunteers", g.vols.toFixed(1) + "×"]])}
+      <div>${IS_BIRD.map(B => { const r = g.birds[B.k]; return `<span class="sp">${r ? (r.ok ? "✓" : r.ok === false ? "✗" : "…") : "·"} ${B.name}${B.forest ? ` (needs ${pct(B.forest)} forest)` : ""}</span>`; }).join("<br>")}</div></div>
+    <div class="card"><h2>This year · ${left} of ${bud} left</h2>
+      <div class="plan">${PLAN.map((x, n) => `<span>${IS_ACT[x.k].name.split(":")[0]}${x.b ? " · " + IS_BIRD.find(B => B.k === x.b).name : ""}<button class="ghost" data-rm="${n}">✕</button></span>`).join("") || '<span class="sub">Nothing planned yet.</span>'}</div>
+      ${Object.entries(IS_ACT).filter(([k]) => !(k === "bio" && g.bio) && !(k === "guide" && g.guide) && !(k === "bait" && !g.rats)).map(([k, A]) => k === "release" ? IS_BIRD.filter(B => !g.birds[B.k] && !PLAN.some(x => x.b === B.k)).map(B => `<button class="ghost do" data-a="release" data-b="${B.k}" ${A.cost > left ? "disabled" : ""}><b>Translocate the ${B.name.toLowerCase()}</b> · ${A.cost}</button>`).join("") : `<button class="ghost do" data-a="${k}" ${A.cost > left || (A.once && PLAN.some(x => x.k === k)) || (k === "bait" && PLAN.some(x => x.k === "bait")) ? "disabled" : ""}><b>${A.name}</b> · ${A.cost}</button>`).join("")}
+      <div id="pv"></div>
+      <button class="big" id="go">End the year</button>
+      ${coachNote(`The expert: ${ex.acts.map(x => x.k === "release" ? "translocate the " + IS_BIRD.find(B => B.k === x.b).name.toLowerCase() : IS_ACT[x.k].name.split(":")[0].toLowerCase()).join("; ")}. Biosecurity first, then the whole-island eradication, then planting, and birds only once there's no rat and enough forest for them.`)}
+      ${pace(g.t, IS.years, `year ${g.t}`, `year ${IS.years}`)}</div>${quitHTML()}`;
+  let n = ""; if (adv() !== "off") { if (PLAN.some(x => x.k === "release") && g.rats) n = "Birds released onto a rat island rarely survive."; else if (PLAN.some(x => x.k === "bait") && !g.bio && !PLAN.some(x => x.k === "bio")) n = "Without biosecurity, rats can stow away back after you've cleared them."; else if (PLAN.some(x => x.k === "release" && IS_BIRD.find(B => B.k === x.b).forest > g.forest)) n = "That bird needs more forest than the island has yet."; }
+  $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : "";
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { PLAN.push(b.dataset.b ? { k: "release", b: b.dataset.b } : { k: b.dataset.a }); playIS(); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { PLAN.splice(+b.dataset.rm, 1); playIS(); });
+  $("go").onclick = () => { act({ acts: PLAN.slice() }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== the living stumps =====
+function fieldsHTML(g, C, a) {
+  const nT = Math.round(C * SH.fields), nA = Math.round(a * SH.fields);
+  return `<div class="ur" role="img" aria-label="${nT} of ${SH.fields} fields with regrown trees">${g.order.map(r => `<div class="${r < nA ? "fm" : ""}">${r < nT ? "🌳" : r < nA ? "🌱" : ""}</div>`).join("")}</div>
+    <div class="lg"><span>🌳 regrown trees</span><span>🌱 farmer protecting stumps</span><span><i style="background:var(--chip)"></i>bare field</span></div>`;
+}
+function playSH() {
+  const g = G, l = g.hist[g.hist.length - 1], D = g.draws[g.t], used = PLAN.reduce((t, x) => t + SH_ACT[x.k].cost, 0), left = SH.budget - used, ex = shExpert(g);
+  const avail = Object.entries(SH_ACT).filter(([k]) => !(k === "rights" && g.tenure) && !(k === "guard" && g.guard) && !(k === "food" && !D.dry));
+  $("playBody").innerHTML = `<div class="card"><span class="act">Year ${g.t + 1} of ${SH.years}</span>
+      <p style="margin:6px 0">${D.dry ? "<b class='no'>The rains have failed this year.</b> " : ""}${l ? `Last year: ${pct(l.cover)} of fields had trees, the harvest was ${pct(l.food)} of a full one${l.dry ? (l.fed ? ", and food-for-work carried families through the drought" : ", and hungry families cut trees to sell") : ""}.` : "A dry farming district. The fields look bare, but most of them hide living tree stumps and roots that sprout every rainy season, only to be hacked back at ploughing. The trees legally belong to the state. Ten farmers have agreed to try something."}</p>
+      ${fieldsHTML(g, l ? l.cover : g.C, g.a)}
+      ${tiles([["Fields with trees", pct(l ? l.cover : g.C)], ["Farmers protecting stumps", pct(g.a)], ["Tree rights", g.tenure ? "farmers own their trees" : `state owns them (${g.rightsP}/${SH.rights})`], ["Woodlot seedlings alive", g.planted ? pct(g.woods.reduce((t, w) => t + w.n, 0) / g.planted) : "none planted"]])}</div>
+    <div class="card"><h2>This year · ${left} of ${SH.budget} left</h2>
+      <div class="plan">${PLAN.map((x, n) => `<span>${SH_ACT[x.k].name.split(" ").slice(0, 4).join(" ")}<button class="ghost" data-rm="${n}">✕</button></span>`).join("") || '<span class="sub">Nothing planned yet.</span>'}</div>
+      ${avail.map(([k, A]) => `<button class="ghost do" data-a="${k}" ${A.cost > left || ((A.once || k === "visit" || k === "food") && PLAN.some(x => x.k === k)) ? "disabled" : ""}><b>${A.name}</b> · ${A.cost}<br><span class="sub">${A.what}</span></button>`).join("")}
+      <div id="pv"></div>
+      <button class="big" id="go">End the year</button>
+      ${coachNote(`The expert: ${ex.acts.map(x => SH_ACT[x.k].name.toLowerCase()).join("; ") || "nothing new"}. Get the trees into farmers' hands, stop the night-time cutting, carry families through droughts so they don't sell the trees, and let farmers who've seen it working teach the rest. It never plants a seedling.`)}
+      ${pace(g.t, SH.years, `year ${g.t}`, `year ${SH.years}`)}</div>${quitHTML()}`;
+  let n = ""; if (adv() !== "off") { if (PLAN.filter(x => x.k === "plant").length >= 1 && g.t < 4) n = "In dry country most planted seedlings die in their first years. The stumps already in the fields have deep roots."; else if (D.dry && !PLAN.some(x => x.k === "food")) n = "In a drought, hungry families cut trees and sell them as firewood. Carry them through and the trees survive."; else if (!g.tenure && g.t >= 2 && !PLAN.some(x => x.k === "rights")) n = "While the trees belong to the state, farmers gain little from protecting them and many give up."; else if (!g.guard && g.t >= 1 && !PLAN.some(x => x.k === "guard")) n = "Young stems are being stolen at night for firewood. A village committee could stop it."; }
+  $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : "";
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { PLAN.push({ k: b.dataset.a }); playSH(); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { PLAN.splice(+b.dataset.rm, 1); playSH(); });
+  $("go").onclick = () => { act({ acts: PLAN.slice() }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "pw") { ex = runPW(c.seed, "expert").score; you = g.score; nv = runPW(c.seed, "naive").score; }
+  else if (c.m === "is") { ex = runIS(c.seed, "expert").score; you = g.score; nv = runIS(c.seed, "naive").score; }
+  else { ex = runSH(c.seed, "expert").score; you = g.score; nv = runSH(c.seed, "naive").score; }
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { pw: "fence off the best land", is: "bring the birds home now", sh: "plant lots of seedlings" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same landscape and the same luck as the expert.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  ({ pw: debPW, is: debIS, sh: debSH })[L.m](g);
+}
+function debPW(g) {
+  const E = runPW(g.seed, "expert"), last = g.hist[g.hist.length - 1], el = E.hist[E.hist.length - 1], sp = last.pres.filter(n => n > 0).length, esp = el.pres.filter(n => n > 0).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Species still present", v: sp, good: esp, ok: esp - 1, hi: true, show: `${sp} of 4 (expert ${esp})`, dir: "All four.", why: "Each counts if it holds at least one patch at the end." },
+    { name: "Patches lost to clearing", v: g.lost, good: E.lost, ok: E.lost + 1, hi: false, show: `${g.lost} (expert ${E.lost})`, dir: "None.", why: "Cleared because the people farming around them needed the income." },
+    { name: "Community goodwill at the end", v: g.G * 100, good: 60, ok: 40, hi: true, show: pct(g.G), dir: "High.", why: "Restoration that people support is restoration that lasts." },
+    { name: "Hedgerows grown", v: g.links.filter(l => l.done).length, good: 3, ok: 1, hi: true, show: g.links.filter(l => l.done).length, dir: "Several.", why: "Corridors turn scattered patches into one network." }]);
+  $("dRevealH").textContent = "Where things ended";
+  $("dReveal").innerHTML = mapSVG(g, null) + `<div id="c1"></div>`;
+  chart($("c1"), PW_SP.map((s, si) => ({ name: s.name, vals: g.hist.map(h => h.pres[si]), color: SPC[si] })), { xlabel: "year", h: 160 });
+  $("dLesson").innerHTML = `<p>Species don't live in a patch; they live in a network of patches. Small isolated patches keep losing their populations, and nothing comes back to refill them. Big remnants, joined by corridors, with wetlands where water wants to be, hold on. But every patch you don't own depends on the people around it. Fence them out and land goes under the plough; pay them and involve them, and they become the network's guardians.</p><p><b>Carry this out:</b> in any system, the parts depend on connections, and the connections depend on the people who maintain them.</p>`;
+}
+function debIS(g) {
+  const E = runIS(g.seed, "expert"), last = g.hist[g.hist.length - 1], el = E.hist[E.hist.length - 1];
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Bird species settled", v: last.est, good: el.est, ok: el.est - 1, hi: true, show: `${last.est} of ${IS_BIRD.length} (expert ${el.est})`, dir: "All of them.", why: "Each a whole population brought home." },
+    { name: "Translocations wasted", v: g.wasted, good: 0, ok: 1, hi: false, show: g.wasted, dir: "None.", why: "Birds released onto an island that wasn't ready." },
+    { name: "Forest cover", v: last.forest * 100, good: el.forest * 100 - 5, ok: el.forest * 100 - 20, hi: true, show: pct(last.forest), dir: "High.", why: "Planting starts it; succession speeds up once there's a canopy." }]);
+  $("dRevealH").textContent = "The years";
+  $("dReveal").innerHTML = `<div id="c1"></div>`;
+  chart($("c1"), [{ name: "Forest %", vals: g.hist.map(h => Math.round(h.forest * 100)), color: "var(--good)" }, { name: "Birds ×10", vals: g.hist.map(h => h.est * 10), color: "var(--s1)" }, { name: "Expert forest %", vals: E.hist.map(h => Math.round(h.forest * 100)), color: "var(--s4)" }], { xlabel: "year", h: 160 });
+  $("dLesson").innerHTML = `<p>Restoration has an order. Shut the door (biosecurity), remove the cause (rats, completely), rebuild the habitat (planting, then letting succession run), and only then bring the wildlife home. Done in the wrong order, the same effort is wasted. Visitors and volunteers aren't a distraction from the work: on islands like Tiritiri Matangi they are how the work gets done.</p><p><b>Carry this out:</b> before investing in the visible result, check that the cause is gone and can't come back.</p>`;
+}
+function debSH(g) {
+  const E = runSH(g.seed, "expert"), last = g.hist[g.hist.length - 1], el = E.hist[E.hist.length - 1], dry = g.hist.filter(h => h.dry), dryF = dry.length ? mean(dry.map(h => h.food)) : null, eDry = dry.length ? mean(E.hist.filter(h => h.dry).map(h => h.food)) : null;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Fields with trees at the end", v: last.cover * 100, good: el.cover * 100 - 5, ok: el.cover * 100 - 25, hi: true, show: `${pct(last.cover)} (expert ${pct(el.cover)})`, dir: "Most of them.", why: "Trees in the fields shade, feed and shelter the crops." },
+    { name: "Farmers protecting stumps", v: last.a * 100, good: el.a * 100 - 5, ok: el.a * 100 - 25, hi: true, show: `${pct(last.a)} (expert ${pct(el.a)})`, dir: "Most of them.", why: "The practice spreads farmer to farmer, if they're allowed to own what they grow." },
+    { name: "Harvest in drought years", v: dryF == null ? null : dryF * 100, good: eDry * 100 - 5, ok: eDry * 100 - 20, hi: true, show: dryF == null ? "no droughts" : `${pct(dryF)} of a full harvest (expert ${pct(eDry)})`, dir: "Holds up.", why: "Fields with trees lose less in a dry year." },
+    { name: "Planted seedlings that survived", v: g.planted ? g.survived / g.planted * 100 : null, good: 50, ok: 25, hi: true, show: g.planted ? `${pct(g.survived / g.planted)} of ${g.planted} woodlots` : "none planted", dir: "Don't count on them.", why: "In Niger in the 1970s, most planted trees died." }]);
+  $("dRevealH").textContent = "The years";
+  $("dReveal").innerHTML = fieldsHTML(g, last.cover, last.a) + `<div id="c1"></div>`;
+  chart($("c1"), [{ name: "Fields with trees %", vals: g.hist.map(h => Math.round(h.cover * 100)), color: "var(--good)" }, { name: "Farmers protecting %", vals: g.hist.map(h => Math.round(h.a * 100)), color: "var(--s1)" }, { name: "Expert fields with trees %", vals: E.hist.map(h => Math.round(h.cover * 100)), color: "var(--s4)" }], { xlabel: "year", h: 160 });
+  $("dLesson").innerHTML = `<p>The forest was already there, underground. In dry country, planted seedlings mostly die; the stumps and roots in the fields survive droughts and regrow fast if someone protects and prunes them. Whether someone does depends on people, not trees: farmers protect trees they own, they copy a neighbour whose millet grew better, and they cut every tree they have when their family is hungry. Secure the rights, stop the theft, carry people through bad years, and the regrowth spreads by itself.</p><p><b>Carry this out:</b> before building something new, look for what's still alive and ask who would gain from looking after it.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("rg.t", "1"); localStorage.removeItem("rg.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

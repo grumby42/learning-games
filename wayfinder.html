@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Wayfinder</title>
+<!-- BUILD: ARCD-20261027-0711Z | SHIPPED: 2026-10-27T07:11:01Z -->
+<meta name="build-id" content="ARCD-20261027-0711Z">
+<meta name="shipped-utc" content="2026-10-27T07:11:01Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#1e40af;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fcd34d;--acc-ink:#1c1300;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fcd34d;--acc-ink:#1c1300;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.sky{width:100%;max-width:440px;display:block;margin:6px auto;border-radius:12px;background:linear-gradient(#0b1530,#1d2b55)}
+.do{width:100%;text-align:left;margin-bottom:8px;display:block !important;padding:10px 12px}
+.do[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--acc)}
+.compass{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fmap{width:100%;max-width:420px;display:block;margin:6px auto;border-radius:8px;image-rendering:pixelated}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Wayfinder</h1><div class="meta" id="hdr">stars · swells · clocks</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>No GPS. Just the sky.</h2>
+    <p class="sub" style="margin:0">For thousands of years people crossed oceans and deserts using the stars, the Sun, the swells and the birds. Three voyages, three traditions: latitude by the pole star, a canoe steered by stars rising and setting on the horizon, and longitude by a good clock. The star positions are real; the seas are simplified. 1000 means you navigated as well as an expert facing the same currents and the same clouds.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No voyage in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished voyage yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">Where you really were</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Latitude from the pole star</h2>
+    <details open><summary>Why it works</summary><p>The north pole of the sky sits almost exactly above Earth's North Pole, and Polaris sits less than a degree from it. Seen from the equator it's on the horizon; from the pole it's straight overhead. In between, its height above the horizon in degrees roughly equals your latitude. The Sun at noon gives the same information by day, once you correct for the season.</p></details>
+    <details><summary>The kamal</summary><p>Arab navigators used the kamal from about the 9th century: a small wooden card on a knotted cord, with the cord held in the teeth. You slide the card until its bottom edge sits on the horizon and its top edge on Polaris, and count the knots. Each knot marked an <i>isba</i>, a finger's width at arm's length, a little over 1.5°. The kamal spread across the Indian Ocean and was adopted by Indian and later Chinese navigators.</p></details>
+    <details><summary>Latitude sailing and aiming off</summary><p>Without longitude you can't know how far east you've gone, only how far north. So you sail to the destination's latitude <i>before</i> you reach it, deliberately to one side, then turn and run along that latitude until it appears. Aiming off on purpose means that when you reach the latitude, you know which way to turn.</p></details>
+  </div>
+  <div class="card"><h2>The star compass</h2>
+    <details open><summary>Stars rise in the same place every night</summary><p>Each star rises at a fixed point on the eastern horizon and sets at its mirror point in the west. Where depends on the star's declination and your latitude: cos(bearing) = sin(declination) ÷ cos(latitude). A navigator who knows those points has a compass made of the whole sky. As one star climbs too high to steer by, the next star rising in the same place takes over.</p></details>
+    <details><summary>The Hawaiian star compass</summary><p>The Hawaiian star compass taught by the Polynesian Voyaging Society divides the horizon into 32 houses of 11.25° each. Stars rise and set in named houses; swells cross the compass from one house to the house opposite; and seabirds that fish at sea and return to land at dusk point the way to islands beyond the horizon. The Society lists ranges of about 40 miles for the noio (tern) and 30–50 for the booby.</p></details>
+    <details><summary>Hōkūleʻa, 1976</summary><p>In 1976 the voyaging canoe Hōkūleʻa sailed from Hawaiʻi to Tahiti, roughly 2,300 nautical miles, in about a month, navigated without instruments by Mau Piailug of Satawal in Micronesia. He read stars, the Sun, swells, wind, clouds, fish and birds. A flight of terns signalled land; the atoll of Mataiva appeared the next day. The voyage showed that deliberate long-distance navigation was possible with traditional methods, against theories that the Pacific was settled by accidental drift.</p></details>
+  </div>
+  <div class="card"><h2>Longitude by the clock</h2>
+    <details open><summary>Time is longitude</summary><p>Earth turns 15° an hour. If your clock still keeps the time of your home port, local noon arriving four hours late means you're 60° west. Every four seconds of clock error is one minute of arc, about a nautical mile at the equator. A clock that drifts half a minute a day is out by more than a hundred miles after a month at sea.</p></details>
+    <details><summary>Harrison's H4</summary><p>Britain's Longitude Act of 1714 offered £20,000 for a method accurate to half a degree on a voyage to the West Indies. On its trial voyage to Jamaica in 1761–62, John Harrison's sea watch H4 was about five seconds slow after more than nine weeks, an error of about 1.25 minutes of arc. Harrison was eventually rewarded, after a long dispute with the Board of Longitude. The rival method, lunar distances (measuring the Moon against the stars), needed no clock but hours of calculation, and the Moon had to be well placed.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Lewis, D. <i>We, the Navigators</i> (1972).</li>
+    <li>Sobel, D. <i>Longitude</i> (1995).</li>
+    <li>Gooley, T. <i>The Natural Navigator</i> (2010).</li>
+    <li>Polynesian Voyaging Society, Hōkūleʻa archive: the star compass.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A flat chart: latitude in degrees, east–west distance in nautical miles. Latitude sailing: 100 nautical miles a day; an unknown current sets the dhow north–south and east–west; the island is seen within 15 miles, and seabirds point to it from 40 miles at dusk; the kamal reads Polaris to about ±0.35° (one standard deviation); Polaris's small offset from the pole is ignored. Star compass: real J2000 declinations for 18 bright stars; rising bearing from cos(A) = sin(δ)/cos(φ) at your current latitude; twelve nights at 110 miles; a westward-setting current; a quarter of nights cloudy, when only the swell (or worse, the wind) is available; landfall within 60 miles of the target, the reach of the island chain and its birds. Longitude: 150 miles a day; a pocket watch drifts about 30 seconds a day, a chronometer about 2; lunar distances give longitude to about ±0.4° on nights when the Moon is usable. Arrival within 30 miles; running more than 1.5° past the island's longitude near its latitude puts you on the reefs beyond. Every random draw is fixed by the seed.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// WAYFINDER — finding your way by the sky. Real star positions (J2000 declinations), simplified seas.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+function gauss(r) { let u = 0; while (u === 0) u = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * r()); }
+const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+const HEAD = [["N", 0], ["NNE", 22.5], ["NE", 45], ["ENE", 67.5], ["E", 90], ["ESE", 112.5], ["SE", 135], ["SSE", 157.5], ["S", 180], ["SSW", 202.5], ["SW", 225], ["WSW", 247.5], ["W", 270], ["WNW", 292.5], ["NW", 315], ["NNW", 337.5]];
+// move on a flat chart: lat in degrees, x = nautical miles east of the start
+function sail(p, hdg, nm) { return { lat: p.lat + nm * Math.cos(hdg * RAD) / 60, x: p.x + nm * Math.sin(hdg * RAD) }; }
+
+// ---------- Mission 1: latitude sailing by the pole star ----------
+const LS = { days: 22, speed: 100, sight: 15, birds: 40, isba: 1.6 };
+const LS_TOOLS = { hand: { name: "Fingers at arm's length", sd: 1.2 }, kamal: { name: "Kamal (knotted cord)", sd: 0.35 } };
+function lsNew(seed) {
+  const r = rng(seed * 61 + 3), dest = { lat: +(17 + 6 * r()).toFixed(1), x: Math.round(650 + 300 * r()) };
+  return { kind: "ls", m: "ls", seed, dest, pos: { lat: 11 + r(), x: 0 }, dr: 0, day: 0, cur: { n: (r() - 0.5) * 24, e: (r() - 0.5) * 16 }, noise: Array.from({ length: LS.days + 2 }, () => [gauss(r), gauss(r), gauss(r)]), tool: "kamal", obs: [], birds: null, found: false, over: false, track: [{ lat: 11, x: 0 }], end: null };
+}
+function lsObserve(g) { const n = g.noise[g.day]; const sd = LS_TOOLS[g.tool].sd; return +(g.pos.lat + 0.7 * 0 + sd * n[0]).toFixed(1); }
+function lsStep(g, a) {
+  if (g.over) return; const h = HEAD.find(x => x[0] === a.h) || HEAD[4], n = g.noise[g.day];
+  let p = sail(g.pos, h[1], LS.speed); p.lat += (g.cur.n + 6 * n[1]) / 60; p.x += g.cur.e + 6 * n[2]; g.dr += LS.speed * Math.sin(h[1] * RAD);
+  // did we pass within sight during the day?
+  const steps = 10; let hit = false, close = 99999;
+  for (let i = 1; i <= steps; i++) { const q = { lat: g.pos.lat + (p.lat - g.pos.lat) * i / steps, x: g.pos.x + (p.x - g.pos.x) * i / steps }, d = Math.hypot((q.lat - g.dest.lat) * 60, q.x - g.dest.x); close = Math.min(close, d); if (d <= LS.sight) hit = true; }
+  g.pos = p; g.track.push({ lat: p.lat, x: p.x }); g.day++;
+  const lat = lsObserve(g); g.obs.push({ day: g.day, lat, h: h[0], dr: Math.round(g.dr) });
+  const d = Math.hypot((p.lat - g.dest.lat) * 60, p.x - g.dest.x);
+  g.birds = !hit && d <= LS.birds ? Math.round((Math.atan2(g.dest.x - p.x, (g.dest.lat - p.lat) * 60) * DEG + 360) % 360) : null;
+  if (hit) { g.found = true; g.over = true; g.end = "landfall"; }
+  else if (g.day >= LS.days) { g.over = true; g.end = "lost"; }
+}
+const lsPoints = g => g.found ? Math.max(100, 1000 - 30 * g.day) : 60;
+// expert: climb to the island's latitude while still well short of it (aim off), then run along the latitude; follow birds
+function lsExpert(g) {
+  const o = g.obs[g.obs.length - 1], lat = o ? o.lat : g.pos.lat, togo = g.dest.x - g.dr, dl = g.dest.lat - lat;
+  if (g.birds != null) return { h: HEAD.reduce((b, x) => Math.abs(((x[1] - g.birds + 540) % 360) - 180) < Math.abs(((b[1] - g.birds + 540) % 360) - 180) ? x : b)[0] };
+  if (togo > 220) return { h: dl > 1.2 ? "NE" : dl > 0.5 ? "ENE" : dl < -0.5 ? "ESE" : "E" };
+  if (togo < -150) return { h: dl > 0.3 ? "WNW" : dl < -0.3 ? "WSW" : "W" };
+  return { h: dl > 0.3 ? "ENE" : dl < -0.3 ? "ESE" : "E" };
+}
+function lsNaive(g) { const b = Math.atan2(g.dest.x - g.dr, (g.dest.lat - (g.obs.length ? g.obs[g.obs.length - 1].lat : g.pos.lat)) * 60) * DEG; const hh = (b + 360) % 360; return { h: HEAD.reduce((best, x) => Math.abs(((x[1] - hh + 540) % 360) - 180) < Math.abs(((best[1] - hh + 540) % 360) - 180) ? x : best)[0] }; }   // aim straight at it
+function runLS(seed, bot) { const g = lsNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? lsExpert : lsNaive; while (!g.over) lsStep(g, f(g)); return g; }
+
+// ---------- Mission 2: the star compass ----------
+const STARS = [["Polaris", 89.3], ["Capella", 46.0], ["Vega", 38.8], ["Pollux", 28.0], ["Arcturus", 19.2], ["Aldebaran", 16.5], ["Regulus", 12.0], ["Altair", 8.9], ["Betelgeuse", 7.4], ["Procyon", 5.2], ["Rigel", -8.2], ["Spica", -11.2], ["Sirius", -16.7], ["Antares", -26.4], ["Fomalhaut", -29.6], ["Canopus", -52.7], ["Achernar", -57.2], ["Hadar", -60.4], ["Acrux", -63.1]];
+// where a star rises (east) or sets (west) on the horizon, in degrees true: cos(A) = sin(dec) / cos(lat)
+function riseAz(dec, lat) { const c = Math.sin(dec * RAD) / Math.cos(lat * RAD); if (c > 1 || c < -1) return null; return Math.acos(c) * DEG; }
+const SC = { nights: 12, speed: 110, landfall: 60 };   // landfall: within sight of the island chain, or of birds that lead to it
+function scNew(seed) {
+  const r = rng(seed * 67 + 5), legs = [], course = 165 + Math.round(10 * r());   // roughly SSE, like Hawai'i to Tahiti
+  for (let k = 0; k < SC.nights; k++) legs.push({ cloud: r() < 0.25, swellErr: (r() - 0.5) * 16, cur: -(4 + 10 * r()), pick: Array.from({ length: 5 }, () => r()) });
+  const D = SC.nights * SC.speed; return { kind: "sc", m: "sc", seed, course, pos: { lat: 20, x: 0 }, aim: null, legs, night: 0, log: [], over: false, end: null, dest: { lat: 20 + D * Math.cos(course * RAD) / 60, x: D * Math.sin(course * RAD) } };
+}
+// the options a navigator might pick tonight: stars low on the horizon in various houses, plus the swell if it's cloudy
+function scOptions(g) {
+  const L = g.legs[g.night], lat = g.pos.lat, opts = [];
+  for (const [name, dec] of STARS) { if (name === "Polaris") continue; const a = riseAz(dec, lat); if (a == null) continue;
+    opts.push({ k: name + ":rise", name, edge: "rising", az: a }); opts.push({ k: name + ":set", name, edge: "setting", az: 360 - a }); }
+  // keep a mix: the useful ones near the course or its opposite, and some distractors
+  const want = g.course, opp = (g.course + 180) % 360, near = o => Math.min(Math.abs(((o.az - want + 540) % 360) - 180), Math.abs(((o.az - opp + 540) % 360) - 180));
+  opts.sort((a, b) => near(a) - near(b)); const pick = opts.slice(0, 3).concat(opts.slice(8).filter((_, i) => L.pick[i % 5] < 0.5).slice(0, 2));
+  if (L.cloud) return [{ k: "swell", name: "the trade-wind swell", edge: "swell", az: null }, { k: "wind", name: "the feel of the wind", edge: "wind", az: null }];
+  return pick.sort((a, b) => a.az - b.az);
+}
+// steering by a star on the horizon toward its bearing (bow), or keeping it astern (opposite course)
+function scStep(g, a) {
+  if (g.over) return; const L = g.legs[g.night];
+  if (g.aim == null) { g.aim = clamp(+a.aim || 0, -10, 10); return; }   // first decision: how far east of the direct line to aim (degrees)
+  const O = scOptions(g).find(o => o.k === a.k) || scOptions(g)[0]; let hdg;
+  if (O.edge === "swell") hdg = g.course - g.aim + L.swellErr; else if (O.edge === "wind") hdg = g.course - g.aim + L.swellErr * 3 + 12;
+  else { const astern = a.stern; hdg = (astern ? (O.az + 180) % 360 : O.az) + (+a.off || 0); }   // off: hold the star one house (11.25°) to either side of the bow
+  const err = Math.abs(((hdg - (g.course - g.aim) + 540) % 360) - 180);
+  const p = sail(g.pos, hdg, SC.speed); p.x += L.cur; g.pos = p; g.log.push({ night: g.night + 1, star: O.name, edge: O.edge, stern: !!a.stern, off: +a.off || 0, hdg: Math.round((hdg + 360) % 360), err: Math.round(err) });
+  g.night++;
+  if (g.night >= SC.nights) { g.over = true; const dx = g.pos.x - g.dest.x, dy = (g.pos.lat - g.dest.lat) * 60, cr = g.course * RAD, cross = dx * Math.cos(cr) - dy * Math.sin(cr), miss = Math.abs(cross); g.miss = Math.round(miss); g.downwind = cross < 0; g.end = miss <= SC.landfall ? "landfall" : "missed"; }
+}
+function scPoints(g) { if (g.end === "landfall") return 1000 - Math.round(g.miss * 3); return Math.max(20, 500 - Math.round((g.miss - SC.landfall) * 4) - (g.downwind ? 150 : 0)); }
+// expert: aim upwind of the current, steer by the star whose bearing best matches, using it astern when the course is opposite
+// aiming east (up-current) of the line means a smaller bearing on this southward course
+function scBest(g) { const target = (g.course - g.aim + 360) % 360; let best = null, be = 999; for (const o of scOptions(g)) { if (o.az == null) continue; for (const st of [false, true]) for (const off of [-11.25, 0, 11.25]) { const h = (st ? (o.az + 180) % 360 : o.az) + off, e = Math.abs(((h - target + 540) % 360) - 180) + (off ? 0.5 : 0); if (e < be) { be = e; best = { k: o.k, stern: st, off }; } } } return best || { k: "swell" }; }
+function scExpert(g) { if (g.aim == null) return { aim: 4 }; return scBest(g); }
+function scNaive(g) { if (g.aim == null) return { aim: 0 }; const O = scOptions(g); return { k: O[0].k, stern: false }; }   // steer at the first bright star you see
+function runSC(seed, bot) { const g = scNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? scExpert : scNaive; while (!g.over) scStep(g, f(g)); return g; }
+
+// ---------- Mission 3: longitude by the clock ----------
+const LG = { days: 40, speed: 150 };
+const LG_CLOCK = { watch: { name: "A good pocket watch", drift: 30, sd: 20 }, chrono: { name: "A marine chronometer", drift: 2, sd: 1.5 }, lunar: { name: "Lunar distances (no clock needed)", fixSd: 0.4 } };
+function lgNew(seed) { const r = rng(seed * 71 + 9); return { kind: "lg", m: "lg", seed, lat: 49.5, lon: -6, dest: { lat: 18 + 2 * r(), lon: -76.5 - 2 * r() }, method: null, clockErr: 0, rate: 0, day: 0, cur: (r() - 0.5) * 30, n: Array.from({ length: LG.days + 2 }, () => [gauss(r), gauss(r)]), fixes: [], over: false, end: null, reefLon: null }; }
+function lgFix(g) { const n = g.n[g.day]; if (g.method === "lunar") { if (Math.abs(n[1]) > 0.85) return null; return +(g.lon + LG_CLOCK.lunar.fixSd * n[0]).toFixed(1); } return +(g.lon - g.clockErr / 240).toFixed(1); }   // lunars: the Moon must be up and well placed. Clock: 4 s of error = 1 arc-minute of longitude   // 4 seconds of clock error = 1 arc-minute; 240 s = 1 degree
+function lgStep(g, a) {
+  if (g.over) return;
+  if (!g.method) { g.method = LG_CLOCK[a.method] ? a.method : "watch"; const C = LG_CLOCK[g.method]; g.rate = C.drift != null ? C.drift * (0.5 + Math.abs(g.n[0][1])) * (g.n[0][0] < 0 ? -1 : 1) : 0; return; }
+  const h = HEAD.find(x => x[0] === a.h) || HEAD[10], n = g.n[g.day], nm = LG.speed;
+  let arrived = false; for (let i = 0; i < 6; i++) { g.lat += nm / 6 * Math.cos(h[1] * RAD) / 60; g.lon += (nm / 6 * Math.sin(h[1] * RAD) + (g.cur + 8 * n[1]) / 6) / (60 * Math.cos(g.lat * RAD)); if (Math.hypot((g.lat - g.dest.lat) * 60, (g.lon - g.dest.lon) * 60 * Math.cos(g.lat * RAD)) < 30) { arrived = true; break; } }
+  if (g.method !== "lunar") g.clockErr += g.rate + (LG_CLOCK[g.method].sd || 0) * n[0] * 0.3;
+  g.day++; let fl = lgFix(g); if (fl == null) { const pv = g.fixes[g.fixes.length - 1]; fl = pv ? +(pv.lon + (LG.speed * Math.sin(h[1] * RAD)) / (60 * Math.cos(g.lat * RAD))).toFixed(1) : +g.lon.toFixed(1); } g.fixes.push({ day: g.day, lat: +g.lat.toFixed(1), lon: fl, h: h[0] });
+  const dist = Math.hypot((g.lat - g.dest.lat) * 60, (g.lon - g.dest.lon) * 60 * Math.cos(g.lat * RAD));
+  if (arrived || dist < 30) { g.over = true; g.end = "landfall"; }
+  else if (g.lon < g.dest.lon - 1.5 && Math.abs(g.lat - g.dest.lat) < 1.5) { g.over = true; g.end = "reef"; }   // ran past the island onto the reefs beyond
+  else if (g.day >= LG.days) { g.over = true; g.end = "lost"; }
+}
+const lgPoints = g => g.end === "landfall" ? Math.max(100, 1000 - 15 * g.day) : g.end === "reef" ? 0 : 80;
+function lgExpert(g) {
+  if (!g.method) return { method: "chrono" };
+  const f = g.fixes[g.fixes.length - 1], lat = f ? f.lat : g.lat, lon = f ? f.lon : g.lon, dLat = g.dest.lat - lat, dLon = (g.dest.lon - lon) * Math.cos(lat * RAD);
+  const brg = (Math.atan2(dLon, dLat) * DEG + 360) % 360; return { h: HEAD.reduce((b, x) => Math.abs(((x[1] - brg + 540) % 360) - 180) < Math.abs(((b[1] - brg + 540) % 360) - 180) ? x : b)[0] };
+}
+function lgNaive(g) { if (!g.method) return { method: "watch" }; return lgExpert(g); }   // same seamanship, cheaper clock
+function runLG(seed, bot) { const g = lgNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? lgExpert : lgNaive; while (!g.over) lgStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-0711Z", STAMP = "2026-10-27T07:11:01Z", KEY = "wayfinder.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Just you and the sky."], nudge: ["Nudge", "Speaks up when you're steering by a star in the wrong place, or about to run past your mark."], coach: ["Coach", "Shows the expert navigator's choice and the reasoning. Saved as an assisted run."] };
+const MIS = {
+  ls: { icon: "⭐", name: "The pole star", tag: "A dhow, a kamal and an island on a known latitude." },
+  sc: { icon: "🛶", name: "The star compass", tag: "Twelve nights by canoe, steering by stars on the horizon." },
+  lg: { icon: "⏱️", name: "Longitude", tag: "Across the ocean. Which clock do you trust?" }
+};
+const ORDER = ["ls", "sc", "lg"];
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "sc" ? "night " + Math.min(G.night + 1, SC.nights) : "day " + (G.day + 1)} · ${ADV[c.adv][0].toLowerCase()}` : "stars · swells · clocks"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+const WF = { ls: [lsNew, lsStep, lsPoints, runLS], sc: [scNew, scStep, scPoints, runSC], lg: [lgNew, lgStep, lgPoints, runLG] };
+function build(c) { const F = WF[c.m], g = F[0](c.seed); for (const a of c.actions) F[1](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ ls: playLS, sc: playSC, lg: playLG })[store.cur.m](); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); WF[c.m][1](G, a); save(); if (G.over) return finish(); renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== shared =====
+const nearestHead = deg => HEAD.reduce((b, x) => Math.abs(((x[1] - deg + 540) % 360) - 180) < Math.abs(((b[1] - deg + 540) % 360) - 180) ? x : b)[0];
+const compass = (sel) => `<div class="compass">${HEAD.filter((_, i) => i % 2 === 0).map(([k, d]) => `<button class="ghost hd" data-h="${k}" aria-pressed="${sel === k}">${k}<br><span class="sub">${d}°</span></button>`).join("")}</div><div class="compass" style="margin-top:6px">${HEAD.filter((_, i) => i % 2 === 1).map(([k, d]) => `<button class="ghost hd" data-h="${k}" aria-pressed="${sel === k}">${k}<br><span class="sub">${d}°</span></button>`).join("")}</div>`;
+function skyPolaris(alt) { const W = 320, H = 150, y = H - 20 - alt * 4.2; return `<svg class="sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="Polaris above the horizon"><rect x="0" y="${H - 20}" width="${W}" height="20" fill="#0a1222"/><line x1="0" x2="${W}" y1="${H - 20}" y2="${H - 20}" stroke="#7c8db5"/>${Array.from({ length: 18 }, (_, i) => `<line x1="${W / 2 - 40}" x2="${W / 2 - 30}" y1="${H - 20 - i * LS.isba * 4.2}" y2="${H - 20 - i * LS.isba * 4.2}" stroke="#cbd5f5" opacity=".6"/>`).join("")}<circle cx="${W / 2}" cy="${y}" r="4" fill="#fff"/><text x="${W / 2 + 10}" y="${y + 4}" fill="#fff" font-size="12">Polaris</text><text x="${W / 2 - 46}" y="${H - 26}" fill="#cbd5f5" font-size="10" text-anchor="end">kamal knots</text></svg>`; }
+
+// ===== the pole star =====
+let HSEL = null;
+function playLS() {
+  const g = G, o = g.obs[g.obs.length - 1], lat = o ? o.lat : null, ex = lsExpert(g);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Day ${g.day + 1} of at most ${LS.days}</span>
+      <p style="margin:6px 0">${g.day ? `Last night the kamal put Polaris at <b>${(lat / LS.isba).toFixed(1)} isba</b>, so you're near <b>${lat.toFixed(1)}°N</b>. Your log says you've run <b>${o.dr} miles</b> east.` : `You sail a dhow from the coast at about 11–12°N. The island you want lies at <b>${g.dest.lat}°N</b> (Polaris ${(g.dest.lat / LS.isba).toFixed(1)} isba up), about <b>${g.dest.x} miles</b> to the east. You can't measure how far east you are, only estimate it from your speed. There's a current; you don't know which way.`}</p>
+      ${g.day ? skyPolaris(lat) : skyPolaris(11.5)}
+      ${g.birds != null ? note(`<b class="tag">Birds!</b>At dusk, seabirds flew off toward the ${nearestHead(g.birds)}. They roost on land.`, "adv") : ""}
+      ${tiles([["Target latitude", g.dest.lat + "°N"], ["Your latitude", lat != null ? lat.toFixed(1) + "°N" : "≈11.5°N"], ["Logged run east", (o ? o.dr : 0) + " / ~" + g.dest.x + " mi"]])}</div>
+    <div class="card"><h2>Steer for the day (100 miles)</h2>${compass(HSEL)}
+      <div id="pv"></div><button class="big" id="go" ${HSEL ? "" : "disabled"}>Sail</button>
+      ${coachNote(`The expert steers <b>${ex.h}</b>. ${g.birds != null ? "Follow the birds." : g.dest.x - (o ? o.dr : 0) > 220 ? "Climb to the island's latitude while still well west of it, so you'll know which way to turn." : "On the latitude now: run along it, correcting north or south as the kamal says."}`)}
+      ${pace(g.day, LS.days, `day ${g.day}`, `food and water for ${LS.days} days`)}</div>${quitHTML()}`;
+  wireH(() => { let n = ""; if (adv() !== "off" && HSEL) { const dl = g.dest.lat - (lat ?? 11.5), togo = g.dest.x - (o ? o.dr : 0); if (togo < 200 && Math.abs(dl) > 1) n = "You're nearly at the island's distance but not its latitude. If you miss, which way will you search?"; else if (togo < -120) n = "By your log you've passed it. Turn back along the latitude."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; });
+  $("go").onclick = () => { const h = HSEL; act({ h }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+function wireH(upd) { document.querySelectorAll(".hd").forEach(b => b.onclick = () => { HSEL = b.dataset.h; document.querySelectorAll(".hd").forEach(x => x.setAttribute("aria-pressed", x === b)); $("go").disabled = false; upd(); }); upd(); }
+
+// ===== the star compass =====
+let SSEL = null, STERN = false, OFF = 0;
+function horizonSVG(opts, course) {
+  const W = 320, H = 120, X = az => 10 + az / 360 * (W - 20);
+  return `<svg class="sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="Stars on the horizon"><line x1="0" x2="${W}" y1="${H - 30}" y2="${H - 30}" stroke="#7c8db5"/>${[0, 90, 180, 270, 360].map(a => `<text x="${X(a)}" y="${H - 12}" fill="#cbd5f5" font-size="10" text-anchor="middle">${["N", "E", "S", "W", "N"][a / 90]}</text>`).join("")}<line x1="${X(course)}" x2="${X(course)}" y1="10" y2="${H - 30}" stroke="#f5c542" stroke-dasharray="3 3"/><text x="${X(course) + 3}" y="20" fill="#f5c542" font-size="10">course</text>${opts.filter(o => o.az != null).map((o, i) => `<circle cx="${X(o.az)}" cy="${H - 38 - (i % 3) * 14}" r="3.5" fill="#fff"/><text x="${X(o.az)}" y="${H - 46 - (i % 3) * 14}" fill="#fff" font-size="9" text-anchor="middle">${o.name}</text>`).join("")}</svg>`;
+}
+function playSC() {
+  const g = G;
+  if (g.aim == null) {
+    $("playBody").innerHTML = `<div class="card"><span class="act">Before you sail</span><p>Your destination lies about <b>${g.course}°</b> from here, some 1,300 miles away: a chain of low atolls, then the high island beyond. The old navigators knew the trade-wind current sets canoes to the west on this passage.</p>
+      ${choice("aim", "Aim off: how far east of the direct line will you steer?", [[0, "Straight at it"], [4, "4° east"], [8, "8° east"]], 0)}
+      <button class="big" id="go">Set out</button>${coachNote("The expert aims about 4° east: enough to cancel the current, so any drift carries you onto the islands rather than past them.")}</div>${quitHTML()}`;
+    wire(); $("go").onclick = () => act({ aim: +$("aim").value }); wireQuit(); return;
+  }
+  const O = scOptions(g), cloudy = g.legs[g.night].cloud, best = scBest(g), last = g.log[g.log.length - 1], target = (g.course - g.aim + 360) % 360;
+  if (!O.some(o => o.k === SSEL)) { SSEL = null; STERN = false; OFF = 0; }
+  $("playBody").innerHTML = `<div class="card"><span class="act">Night ${g.night + 1} of ${SC.nights}</span>
+      <p style="margin:6px 0">${last ? `Last night you steered ${last.hdg}° by ${esc(last.star)}${last.err > 6 ? `, <b class="no">${last.err}° off your intended heading</b>` : ""}.` : "The first night. Pick a star low on the horizon near your heading, and steer by it while it's low."} Steer for <b>${Math.round(target)}°</b>.</p>
+      ${cloudy ? '<p><b>Cloud has covered the sky.</b> No stars tonight.</p>' : horizonSVG(O, target)}</div>
+    <div class="card"><h2>${cloudy ? "Hold the course by…" : "Steer by…"}</h2>
+      ${O.map(o => `<button class="ghost do st" data-k="${esc(o.k)}" aria-pressed="${SSEL === o.k}"><b>${esc(o.name)}</b>${o.az != null ? `, ${o.edge} at ${Math.round(o.az)}°` : ""}</button>`).join("")}
+      ${cloudy ? "" : `${choice("stern", "Keep it", [[0, "Ahead, on the bow"], [1, "Astern, behind you"]], STERN ? 1 : 0)}${choice("off", "Hold it", [[-11.25, "one house to port"], [0, "dead ahead"], [11.25, "one house to starboard"]], OFF)}`}
+      <div id="pv"></div><button class="big" id="go" ${SSEL ? "" : "disabled"}>Sail through the night</button>
+      ${coachNote(best.k === "swell" ? "No stars: hold the angle of the trade-wind swell under the hull. The wind shifts too much to trust." : `The expert steers by <b>${esc(best.k.split(":")[0])}</b> ${best.k.endsWith("rise") ? "rising" : "setting"}, ${best.stern ? "kept astern" : "on the bow"}${best.off ? ", held one house to " + (best.off < 0 ? "port" : "starboard") : ""}.`)}
+      ${pace(g.night, SC.nights, `night ${g.night}`, `${SC.nights} nights`)}</div>${quitHTML()}`;
+  wire();
+  const upd = () => { if (!cloudy) { STERN = +$("stern").value === 1; OFF = +$("off").value; } let n = ""; const o = O.find(x => x.k === SSEL);
+    if (adv() !== "off" && o && o.az != null) { const h = (STERN ? (o.az + 180) % 360 : o.az) + OFF, e = Math.abs(((h - target + 540) % 360) - 180); if (e > 12) n = `That heading is about ${Math.round((h + 360) % 360)}°, ${Math.round(e)}° off the course you want.`; }
+    if (adv() !== "off" && SSEL === "wind") n = "The wind shifts through the night. The swell is steadier."; $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  document.querySelectorAll(".st").forEach(b => b.onclick = () => { SSEL = b.dataset.k; document.querySelectorAll(".st").forEach(x => x.setAttribute("aria-pressed", x === b)); $("go").disabled = false; upd(); });
+  if (!cloudy) ["stern", "off"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => { const a = { k: SSEL, stern: STERN, off: OFF }; SSEL = null; STERN = false; OFF = 0; act(a); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== longitude =====
+function playLG() {
+  const g = G;
+  if (!g.method) {
+    $("playBody").innerHTML = `<div class="card"><span class="act">Before you sail</span><p>From the mouth of the Channel, about 49.5°N 6°W, to an island at about <b>${g.dest.lat.toFixed(1)}°N, ${(-g.dest.lon).toFixed(1)}°W</b>. Latitude is easy: the noon Sun gives it every clear day. Longitude needs the time back home, or the Moon.</p>
+      ${Object.entries(LG_CLOCK).map(([k, C]) => `<button class="ghost do mt" data-m="${k}"><b>${C.name}</b><br><span class="sub">${k === "watch" ? "Gains or loses tens of seconds a day." : k === "chrono" ? "Gains or loses a couple of seconds a day." : "No clock needed, but hours of arithmetic, and only when the Moon is usable."}</span></button>`).join("")}
+      ${coachNote("The expert takes the chronometer. Lunar distances also work, if you can spare the hours and the Moon is up.")}</div>${quitHTML()}`;
+    document.querySelectorAll(".mt").forEach(b => b.onclick = () => act({ method: b.dataset.m })); wireQuit(); return;
+  }
+  const f = g.fixes[g.fixes.length - 1], lat = f ? f.lat : 49.5, lon = f ? f.lon : -6, ex = lgExpert(g), dLat = g.dest.lat - lat, dLon = (g.dest.lon - lon) * Math.cos(lat * Math.PI / 180) * 60, dist = Math.hypot(dLat * 60, dLon);
+  $("playBody").innerHTML = `<div class="card"><span class="act">Day ${g.day + 1}</span>
+      <p style="margin:6px 0">${f ? `Noon sight: <b>${lat.toFixed(1)}°N</b>. ${g.method === "lunar" ? "Your lunar" : "Your " + LG_CLOCK[g.method].name.toLowerCase().replace("a ", "")} puts you at <b>${(-lon).toFixed(1)}°W</b>.` : "You clear the Channel."} By your reckoning the island is about <b>${Math.round(dist)} miles</b> away, bearing ${nearestHead((Math.atan2(dLon, dLat * 60) * 180 / Math.PI + 360) % 360)}.</p>
+      ${tiles([["Your position", `${lat.toFixed(1)}°N ${(-lon).toFixed(1)}°W`], ["The island", `${g.dest.lat.toFixed(1)}°N ${(-g.dest.lon).toFixed(1)}°W`], ["Method", LG_CLOCK[g.method].name]])}</div>
+    <div class="card"><h2>Steer for the day (150 miles)</h2>${compass(HSEL)}
+      <div id="pv"></div><button class="big" id="go" ${HSEL ? "" : "disabled"}>Sail</button>
+      ${coachNote(`The expert steers <b>${ex.h}</b>, straight for where its fix says the island is.`)}
+      ${pace(g.day, LG.days, `day ${g.day}`, `${LG.days} days of stores`)}</div>${quitHTML()}`;
+  wireH(() => { $("pv").innerHTML = adv() !== "off" && g.method === "watch" && g.day > 10 ? note(`<b class="tag">Advisor</b>Your watch has been drifting for ${g.day} days. Every 4 seconds of error is a mile. Approach with care.`, "adv") : ""; });
+  $("go").onclick = () => { const h = HSEL; act({ h }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  const F = WF[c.m]; ex = Math.max(1, F[2](F[3](c.seed, "expert"))); you = F[2](g); nv = F[2](F[3](c.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { ls: "aim straight at it", sc: "steer at the first bright star", lg: "a good pocket watch" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same currents and the same skies as the expert.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  ({ ls: debLS, sc: debSC, lg: debLG })[L.m](g);
+}
+function trackSVG(pts, dest, scaleLat) { const xs = pts.map(p => p.x).concat([dest.x]), ys = pts.map(p => p.y).concat([dest.y]), x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20, y0 = Math.min(...ys) - 20, y1 = Math.max(...ys) + 20, W = 320, H = 220, sx = W / (x1 - x0 || 1), sy = H / (y1 - y0 || 1), s = Math.min(sx, sy), X = x => (x - x0) * s, Y = y => H - (y - y0) * s;
+  return `<svg class="sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your true track"><polyline fill="none" stroke="#f5c542" stroke-width="2" points="${pts.map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1)).join(" ")}"/><circle cx="${X(dest.x)}" cy="${Y(dest.y)}" r="6" fill="#4ade80"/><circle cx="${X(pts[0].x)}" cy="${Y(pts[0].y)}" r="4" fill="#fff"/></svg>`; }
+function debLS(g) { const E = runLS(g.seed, "expert");
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Landfall", v: g.found ? 1 : 0, good: 1, ok: 1, hi: true, show: g.found ? `day ${g.day}` : "never found it", dir: "Found.", why: E.found ? `The expert arrived on day ${E.day}.` : "The expert didn't find it either on this seed." },
+    { name: "Days at sea", v: g.day, good: E.day, ok: E.day + 3, hi: false, show: `${g.day} (expert ${E.day})`, dir: "Few.", why: "Every day costs water and food." }]);
+  $("dReveal").innerHTML = trackSVG(g.track.map(p => ({ x: p.x, y: p.lat * 60 })), { x: g.dest.x, y: g.dest.lat * 60 }) + `<p class="sub">Yellow: where you really sailed, current and all. Green: the island. The current was setting ${g.cur.n > 0 ? "north" : "south"} ${Math.abs(g.cur.n).toFixed(0)} and ${g.cur.e > 0 ? "east" : "west"} ${Math.abs(g.cur.e).toFixed(0)} miles a day.</p>`;
+  $("dLesson").innerHTML = `<p>You can measure latitude but not longitude, so turn the problem into a search along one line. Climb to the island's latitude early, deliberately to one side of it, then run down the latitude until it appears, correcting each night by the pole star. Aiming straight at an island you can't see leaves you at the right distance on the wrong latitude, with no idea which way to turn.</p><p><b>Carry this out:</b> when one dimension of a problem is measurable and the other isn't, get the measurable one right first and turn the rest into a search with a known direction.</p>`; }
+function debSC(g) { const E = runSC(g.seed, "expert"), bad = g.log.filter(l => l.err > 10).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Landfall", v: g.end === "landfall" ? 1 : 0, good: 1, ok: 1, hi: true, show: g.end === "landfall" ? `${g.miss} miles off the line` : `missed by ${g.miss} miles, ${g.downwind ? "downwind" : "upwind"}`, dir: "Found.", why: g.downwind && g.end !== "landfall" ? "Missing downwind is the dangerous side: you can't beat back against the trades." : `The expert ended ${E.miss} miles off.` },
+    { name: "Nights badly off course", v: bad, good: E.log.filter(l => l.err > 10).length, ok: 3, hi: false, show: bad, dir: "Few.", why: "More than 10° from your intended heading." }]);
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:380px"><tr><th>Night</th><th>Steered by</th><th>Heading</th><th>Off by</th></tr>${g.log.map(l => `<tr><td>${l.night}</td><td>${esc(l.star)} ${l.edge === "rising" || l.edge === "setting" ? l.edge + (l.stern ? ", astern" : "") + (l.off ? ", a house " + (l.off < 0 ? "to port" : "to starboard") : "") : ""}</td><td>${l.hdg}°</td><td>${l.err}°</td></tr>`).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>The horizon is a compass if you know where each star rises and sets. Steer by a star while it's low and pick up the next one rising in the same house as it climbs. Use stars astern and stars held a house off the bow so you're never short of a mark. When cloud comes, the swell holds the course; the wind lies. Aim off up-current, so drift carries you onto the islands rather than past them.</p><p><b>Carry this out:</b> a good navigator doesn't need one perfect reference, just enough imperfect ones, and knows which to trust tonight.</p>`; }
+function debLG(g) { const E = runLG(g.seed, "expert"), last = g.fixes[g.fixes.length - 1], err = last ? Math.abs(last.lon - g.lon) : 0;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Outcome", v: g.end === "landfall" ? 1 : 0, good: 1, ok: 1, hi: true, show: { landfall: `landfall, day ${g.day}`, reef: "wrecked on the reefs beyond", lost: "never found it" }[g.end], dir: "Landfall.", why: E.end === "landfall" ? `The expert arrived on day ${E.day}.` : "" },
+    { name: "Longitude error at the end", v: err, good: 0.3, ok: 1, hi: false, show: err.toFixed(1) + "°", dir: "Small.", why: `About ${Math.round(err * 60 * Math.cos(g.lat * Math.PI / 180))} miles at this latitude.` }]);
+  $("dReveal").innerHTML = `<p>Your ${g.method === "lunar" ? "lunar fixes" : "clock"} ${g.method === "lunar" ? "were scattered by about ±0.4°" : `drifted to ${Math.round(Math.abs(g.clockErr))} seconds ${g.clockErr > 0 ? "fast" : "slow"}, which is ${(Math.abs(g.clockErr) / 240).toFixed(1)}° of longitude`}.</p>`;
+  $("dLesson").innerHTML = `<p>Longitude is a measurement of time. Every four seconds your clock is wrong puts you a mile out, and the errors pile up day after day. The chronometer won the problem for practical navigation; lunars were the clever alternative when a clock couldn't be trusted. Either way, you approach a coast with an honest sense of how wrong you might be.</p><p><b>Carry this out:</b> know the drift rate of your instruments, not just their readings. Small daily errors become large ones by the end of a long passage.</p>`; }
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("wf.t", "1"); localStorage.removeItem("wf.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

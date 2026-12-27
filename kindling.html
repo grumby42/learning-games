@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Kindling</title>
+<!-- BUILD: ARCD-20261027-1729Z | SHIPPED: 2026-10-27T17:29:13Z -->
+<meta name="build-id" content="ARCD-20261027-1729Z">
+<meta name="shipped-utc" content="2026-10-27T17:29:13Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#c2410c;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb923c;--acc-ink:#1c0a02;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#fb923c;--acc-ink:#1c0a02;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.fmap{width:100%;max-width:420px;display:block;margin:6px auto;border-radius:8px;image-rendering:pixelated}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Kindling</h1><div class="meta" id="hdr">growth · rigidity · release · renewal</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>Worlds grow, stiffen, break and begin again</h2>
+    <p class="sub" style="margin:0">Forests, farms, firms and civilisations seem to run through the same loop. There's a burst of growth, then a long stretch of efficiency where everything gets more connected and more brittle, then a sudden release, then reorganisation. The ecologist C. S. Holling called it the adaptive cycle. You can't stop the cycle, but you can choose whether the release comes small and often or large and all at once. 1000 means you matched an expert on the same seed.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">An imagined forest, country and fishing bank. The history in Learn is real; the numbers are illustrations.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>Nothing in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>The adaptive cycle</h2>
+    <details open><summary>Four phases</summary><p>C. S. Holling's 1973 paper "Resilience and Stability of Ecological Systems" separated two ideas often confused: stability (how steadily a system holds its course) and resilience (how much disturbance it can absorb and still be the same kind of system). He and Lance Gunderson later described the adaptive cycle in <i>Panarchy</i> (2002). It runs through rapid growth (r), a long conservation phase (K) in which resources pile up and connections tighten, a sudden release (Ω), and reorganisation (α), when new combinations get their chance.</p></details>
+    <details><summary>Efficiency against resilience</summary><p>In the conservation phase a system becomes efficient: few dominant species, tight links, little slack. That's what makes it productive, and also what makes it brittle. The longer release is postponed, the more there is to release.</p></details>
+    <details><summary>A lens, not a law</summary><p>The adaptive cycle is a framework for thinking, not a predictive theory. Plenty of systems don't follow it neatly. Use it to ask "what's accumulating here, and how will it be released?"</p></details>
+  </div>
+  <div class="card"><h2>Fire</h2>
+    <details open><summary>The suppression era</summary><p>After disastrous fire seasons, the US Forest Service adopted the "10 a.m. policy" in 1935: every fire was to be controlled by ten the next morning. Over the following decades, in many dry pine forests that had once burned lightly every few years, fuel piled up. When fires did escape, they were often far more severe. Land managers now use prescribed burns and, where it's safe, let some natural fires burn.</p></details>
+    <details><summary>Yellowstone, 1988</summary><p>Yellowstone's fires burned about a third of the park, and roughly 1.2 million acres across the greater Yellowstone area, in the driest summer on record. They cost more than $120 million to fight, with about 9,500 firefighters at the peak. The park had allowed some lightning fires to burn since the 1970s, and the fires set off a fierce political argument. Scientists mostly put the scale down to extreme drought and wind, and noted that Yellowstone's lodgepole pine forests naturally see huge fires every few centuries. The forest regrew vigorously; some lodgepole cones open only in fire's heat. The lesson isn't that suppression caused 1988. It's that different systems have different natural releases, and you have to know which you're managing.</p></details>
+  </div>
+  <div class="card"><h2>The potato</h2>
+    <details open><summary>Ireland, 1845–1852</summary><p>By the 1840s about a third of Ireland's people depended on the potato for almost all their food, and largely on one high-yielding variety, the Lumper. Potatoes grow from cuttings, so a field of Lumpers is a field of genetic copies. When the blight organism <i>Phytophthora infestans</i> arrived from the Americas, it destroyed between a third and a half of the crop in 1845 and about three-quarters in 1846. Roughly a million people died and about two million emigrated within a decade. The population didn't recover to its pre-famine level for more than 150 years.</p></details>
+    <details><summary>Not only biology</summary><p>Historians stress that the famine's scale was also political: food continued to be exported, and relief was slow, limited and often harsh. A monoculture made the country vulnerable; policy decided how many died. This game models only the first part.</p></details>
+  </div>
+  <div class="card"><h2>The cod</h2>
+    <details open><summary>Newfoundland, 1992</summary><p>Northern cod off Newfoundland and Labrador were fished for nearly five centuries. Factory trawlers pushed the catch to a peak of about 810,000 tonnes in 1968. By one estimate the spawning stock fell from about 1.6 million tonnes in 1962 to somewhere between 72,000 and 110,000 tonnes by 1992. In July 1992 Canada closed the fishery. Roughly 30,000 to 40,000 fishers and plant workers in hundreds of outport communities lost their work.</p></details>
+    <details><summary>The number that lied</summary><p>Assessments in the 1980s leaned heavily on commercial catch rates. But fish crowd together as a stock shrinks, and better sonar and trawlers kept finding them, so catch per trip held up while the stock collapsed. Fisheries scientists call this hyperstability. By 1989–90, reassessments and an independent review found the stock had been seriously overestimated and fishing pressure underestimated. Inshore fishers who reported fewer, smaller fish were largely ignored. Research surveys pointed the right way, but too late and with too much noise to win the argument.</p></details>
+    <details><summary>Why it didn't come back</summary><p>The moratorium meant to last two years became indefinite. The ecosystem had shifted: with cod scarce, capelin, shrimp and crab boomed, and some of the small fish that adult cod once ate fed on young cod instead. Carl Walters and James Kitchell called this "cultivation/depensation". It's a cousin of the predator-pit idea that grew out of Holling's work on predation, where a population held low by predation can stay low even after the original pressure stops. Cold water in the early 1990s and fishing-driven changes in the fish themselves (maturing younger and smaller) probably also played a part. Canada reopened a small commercial fishery in 2024 with a quota of 18,000 tonnes, under a fortieth of the 1968 peak, and raised it to 38,000 tonnes in 2025.</p></details>
+    <details><summary>The precautionary approach</summary><p>Canada's 2009 fishery decision-making framework divides a stock's status into healthy, cautious and critical zones. In the healthy zone, the harvest rate shouldn't exceed a set maximum. In the cautious zone it should drop steadily as the stock falls. In the critical zone, fishing is kept to an absolute minimum and a rebuilding plan is required. The expert in this game uses the same shape of rule, but its thresholds are tuned to this game's imagined bank, not taken from any real stock.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Holling, C. S. "Resilience and Stability of Ecological Systems", <i>Annual Review of Ecology and Systematics</i> (1973).</li>
+    <li>Gunderson, L. &amp; Holling, C. S. (eds.) <i>Panarchy</i> (2002).</li>
+    <li>Pyne, S. <i>Fire in America</i> (1982).</li>
+    <li>Ó Gráda, C. <i>Black '47 and Beyond</i> (1999).</li>
+    <li>Hutchings, J. A. &amp; Myers, R. A. "What can be learned from the collapse of a renewable resource? Atlantic cod, <i>Gadus morhua</i>, of Newfoundland and Labrador", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (1994).</li>
+    <li>Walters, C. &amp; Kitchell, J. F. "Cultivation/depensation effects on juvenile survival and recruitment", <i>Canadian Journal of Fisheries and Aquatic Sciences</i> (2001).</li>
+    <li>Fisheries and Oceans Canada. "A fishery decision-making framework incorporating the precautionary approach" (2009).</li>
+    <li>Kurlansky, M. <i>Cod</i> (1997).</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Fire season: a 24×24 forest with a village. Fuel builds every year. Four lightning strikes a year. Mostly ordinary years, with one in ten severe drought. Suppression catches most fires while small, but fails more often when it's dry and fuel is heavy. Fire spreads cell to cell with a chance that rises with fuel and drought. Heavy fuel in a dry year means a crown fire that kills the stand; otherwise the fire clears the fuel and the trees survive. Prescribed burns are done in mild weather and clear fuel without killing trees. Thinning caps fuel around the village. Every year scores the standing mature forest, minus the cost of burns and thinning, minus heavy losses when the village burns. The lightning, weather and every spread roll are fixed by the seed, so you and the expert face identical conditions. The expert is the best fixed policy found by searching the options. The one potato: eight decades. Each decade you set a planting mix; the expected welfare of that mix over the next ten years is estimated from 64 simulated decades with the same blight risk. Welfare is the log of food per person, with a heavy penalty for famine deaths. Plenty makes the population grow. You're scored on the share of the welfare at stake each decade that your mix kept: the best mix keeps all of it, the worst none.</p><p class="sub">The cod banks: thirty years in three-year steps. The stock grows by a simple surplus-production curve with a "predator pit": predation that bites hardest on a small stock, so below about 600 thousand tonnes the stock shrinks even with no fishing. Left alone it settles near 2,300 thousand tonnes. Its sizes and rates are the game's own simplification, not Newfoundland's real numbers. Each year's growth varies a little at random, and one six-year cold spell cuts growth by 40%. The boats land the quota unless that would take more than half the stock in a year. The research survey reads the true stock with about 12% random error. The fleet's catch per trip falls only with the fifth root of the stock, a stylised hyperstability. The score is everything landed plus twenty years of the sustainable yield of the stock you leave, so stripping the bank in the last years doesn't pay. The expert is the precautionary rule that scored best in a search over rules: 8% of the surveyed stock a year above 1,800 thousand tonnes, falling in a straight line to zero at 900. The naive strategy reads the stock off the catch rates and takes a tenth of it.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// KINDLING — growth, rigidity, collapse and renewal (Holling's adaptive cycle) in a forest and a food system.
+// Illustrative models; the numbers are tuned to teach the pattern.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+// ---------- Mission 1: fire season ----------
+const FS = { n: 24, decades: 10, grow: 0.07, strikes: 4, townLoss: 150, burnCost: 0.04, thinCost: 8 };
+const FS_SUP = ["all", "town", "none"];
+function fsNew(seed) {
+  const r = rng(seed * 67 + 41), N = FS.n, cells = N * N, fuel = new Float32Array(cells), age = new Float32Array(cells);
+  for (let i = 0; i < cells; i++) { fuel[i] = 0.2 + 0.25 * r(); age[i] = 40 + 60 * r(); }
+  const tx = 4 + Math.floor(r() * 4), ty = 4 + Math.floor(r() * 4), town = new Uint8Array(cells), near = new Uint8Array(cells);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const d = Math.max(Math.abs(x - tx), Math.abs(y - ty)); if (d <= 1) town[y * N + x] = 1; if (d <= 4) near[y * N + x] = 1; }
+  const years = Array.from({ length: FS.decades * 10 }, (_, k) => { const dr = r(), drought = dr > 0.9 ? 0.85 + 0.15 * r() : dr * 0.7; return { drought, strikes: Array.from({ length: FS.strikes }, () => Math.floor(r() * cells)), u: Float32Array.from({ length: cells }, () => r()), s: Float32Array.from({ length: cells }, () => r()), rx: Float32Array.from({ length: cells }, () => r()) }; });
+  return { kind: "fs", m: "fs", seed, fuel, age, town, near, years, t: 0, y: 0, hist: [], value: 0, lost: 0, costs: 0, over: false, scar: new Uint8Array(cells) };
+}
+// one year under a policy: a = { sup: all|town|none, rx: share of area burned on purpose each year (0..0.2), zone: near|all, thin: bool }
+function fsYear(g, a) {
+  const N = FS.n, Y = g.years[g.y], cells = N * N, F = g.fuel, A = g.age; let burned = 0, severe = 0, townHit = 0, cost = 0;
+  g.scar.fill(0);
+  for (let i = 0; i < cells; i++) { F[i] = g.town[i] ? 0.3 : Math.min(1, F[i] + FS.grow * (1 - F[i] * 0.6)); A[i] += 1; }
+  if (a.thin) for (let i = 0; i < cells; i++) if (g.near[i] && !g.town[i] && F[i] > 0.35) F[i] = 0.35;
+  // prescribed burns, in mild conditions: clear the fuel, spare the trees
+  const rx = clamp(+a.rx || 0, 0, 0.2); if (rx > 0) for (let i = 0; i < cells; i++) if (!g.town[i] && (a.zone === "all" || g.near[i]) && Y.rx[i] < rx * (a.zone === "all" ? 1 : 2.2)) { F[i] = 0.1; cost += FS.burnCost; g.scar[i] = 1; }
+  // lightning
+  const fire = new Uint8Array(cells), q = [];
+  for (const s of Y.strikes) { if (F[s] < 0.15) continue; const sup = a.sup === "all" || (a.sup === "town" && g.near[s]);
+    if (sup && Y.s[s] < 0.97 - 0.75 * Y.drought * F[s]) continue;   // caught while small: unless it's dry and the fuel is heavy
+    fire[s] = 1; q.push(s); }
+  while (q.length) { const c = q.pop(), x = c % N, y = (c - x) / N;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const nx = x + dx, ny = y + dy; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const j = ny * N + nx; if (fire[j]) continue;
+      const p = clamp(Math.pow(F[j], 1.4) * (0.3 + 0.75 * Y.drought) * 1.15, 0, 0.97); if (Y.u[j] < p) { fire[j] = 1; q.push(j); } } }
+  for (let i = 0; i < cells; i++) if (fire[i]) { burned++;
+    if (F[i] > 0.6 && Y.drought > 0.35) { severe++; A[i] = 0; g.scar[i] = 3; } else g.scar[i] = Math.max(g.scar[i], 2);   // heavy fuel in a dry year: crown fire kills the stand
+    if (g.town[i]) townHit++; F[i] = 0.08; }
+  if (a.thin) cost += FS.thinCost / 10;
+  let standing = 0; for (let i = 0; i < cells; i++) if (!g.town[i]) standing += Math.min(1, A[i] / 60);
+  const val = standing / (cells - 9) * 10 - townHit * FS.townLoss / 9 - cost;
+  g.y++; return { burned, severe, townHit, cost, val, drought: Y.drought };
+}
+function fsStep(g, a) {
+  if (g.over) return; const pol = { sup: FS_SUP.includes(a.sup) ? a.sup : "all", rx: clamp(+a.rx || 0, 0, 0.2), zone: a.zone === "all" ? "all" : "near", thin: !!a.thin };
+  const yrs = [], dmap = new Uint8Array(FS.n * FS.n); for (let k = 0; k < 10; k++) { yrs.push(fsYear(g, pol)); for (let i = 0; i < dmap.length; i++) if (g.scar[i] > dmap[i]) dmap[i] = g.scar[i]; } g.dmap = dmap;
+  const fuelAvg = mean(Array.from(g.fuel)), rec = { t: g.t, pol, val: yrs.reduce((s, y) => s + y.val, 0), burned: yrs.reduce((s, y) => s + y.burned, 0), severe: yrs.reduce((s, y) => s + y.severe, 0), townHit: yrs.reduce((s, y) => s + y.townHit, 0), maxDrought: Math.max(...yrs.map(y => y.drought)), fuelAvg, years: yrs };
+  g.hist.push(rec); g.value += rec.val; g.t++; if (g.t >= FS.decades) g.over = true; return rec;
+}
+const fsPoints = g => g.value;
+function fsExpert(g) { return { sup: "all", rx: 0.1, zone: "all", thin: false }; }   // the best fixed policy found by search: burn a tenth of the forest on purpose each year, in mild weather
+function fsNaive(g) { return { sup: "all", rx: 0, zone: "near", thin: false }; }   // put out every fire, as fast as possible
+function runFS(seed, bot) { const g = fsNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? fsExpert : fsNaive; while (!g.over) fsStep(g, f(g)); return g; }
+
+// ---------- Mission 2: the one potato ----------
+const OP = { decades: 8, crops: [{ k: "lumper", name: "One high-yield potato", y: 3.2 }, { k: "mixed", name: "Many potato varieties", y: 2.5 }, { k: "grain", name: "Oats and barley", y: 1.7 }, { k: "kitchen", name: "Kitchen gardens and livestock", y: 1.3 }], need: 1, sims: 64 };
+// blight: before the pathogen arrives, small local outbreaks; after, a single-variety crop can be wiped out in a season
+function opNew(seed) { const r = rng(seed * 71 + 43), arrive = 3 + Math.floor(r() * 3); const risk = Array.from({ length: OP.decades }, (_, d) => d < arrive - 1 ? 0.03 + 0.02 * r() : d === arrive - 1 ? 0.1 + 0.06 * r() : 0.3 + 0.2 * r());   // a decade of rumours, then the blight arrives
+  const sims = Array.from({ length: OP.sims }, () => Array.from({ length: 10 }, () => [r(), r()])), truth = Array.from({ length: OP.decades }, () => Array.from({ length: 10 }, () => [r(), r()]));
+  return { kind: "op", m: "op", seed, risk, arrive, sims, truth, t: 0, N: 1, hist: [], over: false, deaths: 0 }; }
+const opNorm = w => { w = w.map(x => Math.max(0, +x || 0)); const s = w.reduce((a, b) => a + b, 0); return s > 0 ? w.map(x => x / s) : [0, 0, 1, 0]; };
+// ten years from population N with mix w under blight risk p and draws D; returns utility and the end state
+function opDecade(N, w, p, D) {
+  let U = 0, deaths = 0;
+  for (const [u1, u2] of D) { const blight = u1 < p, sev = 0.6 + 0.35 * u2;
+    const food = (w[0] * OP.crops[0].y * (blight ? 1 - sev : 1) + w[1] * OP.crops[1].y * (blight ? 1 - 0.3 * sev : 1) + w[2] * OP.crops[2].y + w[3] * OP.crops[3].y) * 1;
+    const fpp = food / N;
+    if (fpp < 0.8) { const d = Math.min(0.5, (0.8 - fpp) * 0.6); deaths += d * N; N *= 1 - d; U -= 25 * d; }
+    U += Math.log(Math.min(fpp, 2.5));
+    N *= 1 + 0.025 * clamp(fpp - 1, -1, 1); }   // plenty feeds growth: more mouths come to depend on the harvest
+  return { U, N, deaths };
+}
+function opEU(g, w) { const p = g.risk[g.t]; return mean(g.sims.map(D => opDecade(g.N, w, p, D).U)); }
+const OP_GRID = []; for (let a = 0; a <= 10; a++) for (let b = 0; b <= 10 - a; b++) for (let c = 0; c <= 10 - a - b; c++) OP_GRID.push([a / 10, b / 10, c / 10, (10 - a - b - c) / 10]);
+const opCache = new Map();
+function opRange(g) { const k = g.seed + ":" + g.t + ":" + g.N.toFixed(6); if (opCache.has(k)) return opCache.get(k); let best = -1e9, worst = 1e9, bw = null; for (const w of OP_GRID) { const e = opEU(g, w); if (e > best) { best = e; bw = w; } if (e < worst) worst = e; } const res = { best, worst, bw }; opCache.set(k, res); return res; }
+function opStep(g, a) {
+  if (g.over) return; const w = opNorm(a.w), R = opRange(g), eu = opEU(g, w), out = opDecade(g.N, w, g.risk[g.t], g.truth[g.t]);
+  const blights = g.truth[g.t].filter(([u]) => u < g.risk[g.t]).length;
+  g.hist.push({ t: g.t, w, eu, best: R.best, worst: R.worst, bw: R.bw, N0: g.N, N: out.N, deaths: out.deaths, blights, risk: g.risk[g.t] });
+  g.N = out.N; g.deaths += out.deaths; g.t++; if (g.t >= OP.decades) g.over = true;
+}
+const opAcc = g => { const at = g.hist.reduce((s, h) => s + h.best - h.worst, 0); return at > 1e-9 ? g.hist.reduce((s, h) => s + h.eu - h.worst, 0) / at : 1; };
+const opPoints = g => Math.max(1, Math.round(1000 * opAcc(g)));
+function opExpert(g) { return { w: opRange(g).bw }; }
+function opNaive(g) { return { w: [1, 0, 0, 0] }; }   // plant the crop that feeds the most people per acre
+function runOP(seed, bot) { const g = opNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? opExpert : opNaive; while (!g.over) opStep(g, f(g)); return g; }
+
+// ---------- Mission 3: the cod banks ----------
+// surplus production with a "predator pit" (Holling's type III predation): below a threshold the stock shrinks even with no fishing
+const CB = { blocks: 10, yrs: 3, K: 3000, r: 0.65, p: 0.12, q: 0.08, sd: 0.15, cold: 0.6, cap: 0.5, cpueExp: 0.2, quotas: [0, 25, 50, 75, 100, 125, 150, 200, 250, 300] };
+const cbSurplus = (x, r) => r * x * (1 - x) - CB.p * x * x / (CB.q * CB.q + x * x);
+function cbNew(seed) {
+  const r = rng(seed * 73 + 47), nz = () => { const u = Math.max(1e-9, r()), v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const x0 = 0.52 + 0.08 * r(), coldAt = 3 + Math.floor(r() * 4), years = Array.from({ length: CB.blocks * CB.yrs }, () => nz()), survey = Array.from({ length: CB.blocks + 1 }, () => nz());
+  const g = { kind: "cb", m: "cb", seed, x: x0, x0, coldAt, years, survey, t: 0, hist: [], catch: 0, over: false, closedYrs: 0 };
+  g.est = cbSurvey(g); g.cpue = 1; return g;
+}
+const cbSurvey = g => Math.round(g.x * CB.K * Math.exp(0.12 * g.survey[g.t]) / 10) * 10;   // the independent research survey: unbiased but noisy
+const cbCpue = g => Math.pow(g.x / g.x0, CB.cpueExp);   // fleet catch per trip: boats find the shrinking schools anyway, so it barely falls
+function cbStep(g, a) {
+  if (g.over) return; const quota = CB.quotas.includes(+a.quota) ? +a.quota : 0, cold = g.t === g.coldAt || g.t === g.coldAt + 1, x0 = g.x, yrs = [];
+  for (let k = 0; k < CB.yrs; k++) { const z = g.years[g.t * CB.yrs + k], rr = CB.r * Math.exp(CB.sd * z - CB.sd * CB.sd / 2) * (cold ? CB.cold : 1);
+    const c = Math.min(quota / CB.K, CB.cap * g.x), grow = cbSurplus(g.x, rr); g.x = clamp(g.x + grow - c, 0.003, 1); yrs.push({ c: c * CB.K, x: g.x }); }
+  const caught = yrs.reduce((s, y) => s + y.c, 0); g.catch += caught; if (!quota) g.closedYrs += CB.yrs;
+  g.hist.push({ t: g.t, quota, caught, x0, x: g.x, est: g.est, cpue: g.cpue, cold, short: caught < quota * CB.yrs - 1 });
+  g.t++; g.est = cbSurvey(g); g.cpue = cbCpue(g); if (g.t >= CB.blocks) g.over = true; return g.hist[g.hist.length - 1];
+}
+const cbFuture = g => Math.max(0, cbSurplus(g.x, CB.r)) * CB.K * 20;   // what the stock left behind can sustainably yield over the next twenty years
+const cbPoints = g => g.catch + cbFuture(g);
+const cbFloor = v => CB.quotas.reduce((b, q) => q <= v ? q : b, 0);
+const CBX = { h: 0.08, lrp: 900, usr: 1800 };   // precautionary rule found by search: take 8% of the surveyed stock when healthy, ramp down to zero at the limit
+function cbExpert(g) { const e = g.est, f = clamp((e - CBX.lrp) / (CBX.usr - CBX.lrp), 0, 1); return { quota: cbFloor(CBX.h * e * f) }; }
+function cbNaive(g) { return { quota: cbFloor(0.1 * g.x0 * CB.K * g.cpue) }; }   // read the stock off the fleet's catch rates and take a tenth of it
+function runCB(seed, bot) { const g = cbNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? cbExpert : cbNaive; while (!g.over) cbStep(g, f(g)); return g; }
+
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-1729Z", STAMP = "2026-10-27T17:29:13Z", KEY = "kindling.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Warns when something is quietly accumulating: fuel, dependence, risk."], coach: ["Coach", "Shows the expert's choice. Saved as an assisted run."] };
+const MIS = {
+  fs: { icon: "🔥", name: "Fire season", tag: "A century of forest and one village. Put out every fire?" },
+  op: { icon: "🥔", name: "The one potato", tag: "Eight decades feeding a country. Efficiency or resilience?" },
+  cb: { icon: "🐟", name: "The cod banks", tag: "Thirty years setting a fishing quota. Trust the catch?" }
+};
+const ORDER = ["fs", "op", "cb"];
+const NEW = { fs: fsNew, op: opNew, cb: cbNew }, STEP = { fs: fsStep, op: opStep, cb: cbStep };
+const stepLbl = (m, t) => m === "cb" ? `years ${Math.min(t, CB.blocks - 1) * CB.yrs + 1}–${Math.min(t + 1, CB.blocks) * CB.yrs} of ${CB.blocks * CB.yrs}` : `decade ${Math.min(t + 1, m === "fs" ? FS.decades : OP.decades)} of ${m === "fs" ? FS.decades : OP.decades}`;
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${stepLbl(c.m, G.t)} · ${ADV[c.adv][0].toLowerCase()}` : "growth · rigidity · release · renewal"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = NEW[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  ({ fs: playFS, op: playOP, cb: playCB })[store.cur.m](); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); STEP[c.m](G, a); save(); if (G.over) return finish(); renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== fire season =====
+let FPLAN = { sup: "all", rx: 0, zone: "all", thin: 0 };
+function mapDraw(cv, g, showBurn) {
+  const N = FS.n, sc = 12, ctx = cv.getContext("2d"), css = getComputedStyle(document.documentElement), col = v => css.getPropertyValue(v).trim();
+  cv.width = N * sc; cv.height = N * sc;
+  for (let i = 0; i < N * N; i++) { const x = i % N, y = (i - x) / N, f = g.fuel[i], b = showBurn && g.dmap ? g.dmap[i] : 0;
+    let c; if (g.town[i]) c = "#8b5cf6"; else if (b === 3) c = "#1f1b18"; else if (b === 2) c = "#e8590c"; else if (b === 1) c = "#f2c94c";
+    else { const a = Math.min(1, g.age[i] / 60); c = `rgb(${Math.round(140 + 60 * f - 70 * a)},${Math.round(170 - 40 * f + 10 * a)},${Math.round(80 - 40 * f)})`; }
+    ctx.fillStyle = c; ctx.fillRect(x * sc, y * sc, sc, sc); }
+}
+const supTxt = { all: "Put out every fire", town: "Protect the village zone; let backcountry fires burn", none: "Let every fire burn" };
+function playFS() {
+  const g = G, l = g.hist[g.hist.length - 1], fuel = mean(Array.from(g.fuel)), ex = fsExpert(g);
+  if (l) FPLAN = { ...l.pol, thin: l.pol.thin ? 1 : 0 };
+  $("playBody").innerHTML = `<div class="card"><span class="act">Decade ${g.t + 1} of ${FS.decades}</span>
+      <p style="margin:6px 0">${l ? `Last decade: ${l.burned} forest cells burned, <b>${l.severe}</b> of them as stand-killing crown fires${l.townHit ? `, and <b class="no">fire reached the village</b>` : ""}. The driest year rated ${Math.round(l.maxDrought * 100)}/100.` : "A dry pine forest that used to burn lightly every few years, and a village in the middle of it. Fuel builds up every year. Lightning comes every summer."}</p>
+      <canvas class="fmap" id="map" aria-label="Forest map"></canvas>
+      <div class="lg"><span><i style="background:rgb(100,175,60)"></i>mature, light fuel</span><span><i style="background:rgb(130,140,40)"></i>heavy fuel</span><span><i style="background:#f2c94c"></i>prescribed burn</span><span><i style="background:#e8590c"></i>wildfire, trees survived</span><span><i style="background:#1f1b18"></i>crown fire</span><span><i style="background:#8b5cf6"></i>village</span></div>
+      ${tiles([["Average fuel", pct(fuel)], ["Forest value so far", Math.round(g.value)]])}</div>
+    <div class="card"><h2>Policy for the next ten years</h2>
+      ${choice("sup", "When lightning starts a fire", Object.entries(supTxt).map(([k, v]) => [k, v]), FPLAN.sup)}
+      ${choice("rx", "Prescribed burns each year, in mild weather", [[0, "None"], [0.03, "3% of the forest"], [0.06, "6%"], [0.1, "10%"], [0.15, "15%"], [0.2, "20%"]], FPLAN.rx)}
+      ${choice("zone", "Where to burn", [["all", "Across the whole forest"], ["near", "Only around the village"]], FPLAN.zone)}
+      ${choice("thin", "Thin the trees around the village", [[0, "No"], [1, "Yes (costs 8 a decade)"]], FPLAN.thin)}
+      <div id="pv"></div>
+      <button class="big" id="go">Let ten years pass</button>
+      ${coachNote(`The expert: <b>${supTxt[ex.sup].toLowerCase()}</b>, and burn <b>${Math.round(ex.rx * 100)}%</b> of the whole forest each year on purpose. The fuel will burn one way or another; better in a mild spring on your schedule than in a drought on nature's.`)}
+      ${pace(g.t, FS.decades, `year ${g.t * 10}`, "year 100")}</div><div class="card"><div id="ch"></div></div>${quitHTML()}`;
+  mapDraw($("map"), g, true); wire();
+  const read = () => ({ sup: $("sup").value, rx: +$("rx").value, zone: $("zone").value, thin: +$("thin").value === 1 });
+  const upd = () => { const a = read(); FPLAN = { ...a, thin: a.thin ? 1 : 0 }; let n = "";
+    if (adv() !== "off") { if (a.sup === "all" && !a.rx && fuel > 0.45) n = `Fuel is at ${pct(fuel)}. Every fire you put out leaves its fuel behind, and one dry year will eventually beat your crews.`; else if (a.sup === "none" && !a.thin) n = "Letting every fire burn includes the ones heading for the village in a drought year."; else if (a.rx >= 0.15 && a.zone === "all") n = "That's a lot of burning. It costs money every year; check it's buying you less fuel than you need."; }
+    $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  ["sup", "rx", "zone", "thin"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  if (g.hist.length) chart($("ch"), [{ name: "Average fuel %", vals: g.hist.map(h => Math.round(h.fuelAvg * 100)), color: "var(--s2)" }, { name: "Crown-fire cells ÷10", vals: g.hist.map(h => Math.round(h.severe / 10)), color: "var(--bad)" }], { xlabel: "decade", h: 140 }); else $("ch").innerHTML = '<p class="sub" style="margin:0">Fuel and crown fires will chart here.</p>';
+  $("go").onclick = () => { act(read()); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== the one potato =====
+let PPLAN = null;
+function playOP() {
+  const g = G, l = g.hist[g.hist.length - 1], p = g.risk[g.t], ex = opExpert(g);
+  if (!PPLAN || PPLAN.t !== g.t) PPLAN = { t: g.t, w: l ? l.w.map(x => Math.round(x * 10)) : [4, 2, 3, 1] };
+  const rumour = g.t === g.arrive - 1, after = g.t >= g.arrive;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Decade ${g.t + 1} of ${OP.decades}</span>
+      <p style="margin:6px 0">${l ? `Last decade the population went from ${l.N0.toFixed(2)} to <b>${l.N.toFixed(2)}</b> million.${l.blights ? ` Blight struck in <b>${l.blights}</b> year${l.blights > 1 ? "s" : ""}.` : " No blight."}${l.deaths > 0.001 ? ` <b class="no">Famine: about ${Math.round(l.deaths * 1000)} thousand died.</b>` : ""}` : "A small, poor country. One potato variety feeds more people per acre than anything else. As food grows, so do families."}</p>
+      ${tiles([["Population", g.N.toFixed(2) + " million"], ["Blight risk", `${pct(p)} a year`], ["Famine deaths so far", Math.round(g.deaths * 1000) + " thousand"]])}
+      <p class="sub">${after ? "<b>The blight has arrived.</b> A field of one variety is a field of genetic copies; when it gets in, it takes most of the crop." : rumour ? "<b>Rumours:</b> a new potato disease is ruining harvests across the sea." : "Only small local outbreaks so far."}</p></div>
+    <div class="card"><h2>What to plant this decade</h2><p class="sub">Shares of the land, in tenths. “Feeds” is millions of people fed if all the land grew that crop.</p>
+      ${OP.crops.map((c, i) => `<div class="asset"><b>${esc(c.name)}</b><div class="sub">feeds ${c.y} million · ${["wiped out by blight", "blight takes about a quarter", "no blight", "no blight"][i]}</div>${stepper("w" + i, "", PPLAN.w[i], 10, "", null, 0)}</div>`).join("")}
+      <div id="pv"></div>
+      <button class="big" id="go">Let ten years pass</button>
+      ${coachNote(`The expert plants ${OP.crops.map((c, i) => `${Math.round(ex.w[i] * 100)}% ${c.name.toLowerCase()}`).join(", ")}. It maximises expected welfare given the risk, and famine counts far more than plenty.`)}
+      ${pace(g.t, OP.decades, `year ${g.t * 10}`, "year 80")}</div>${quitHTML()}`;
+  wire();
+  const read = () => ({ w: [0, 1, 2, 3].map(i => num("w" + i)) });
+  const upd = () => { const a = read(), w = opNorm(a.w), tot = a.w.reduce((x, y) => x + y, 0), normal = w.reduce((s, x, i) => s + x * OP.crops[i].y, 0), bad = w[0] * OP.crops[0].y * 0.2 + w[1] * OP.crops[1].y * 0.76 + w[2] * OP.crops[2].y + w[3] * OP.crops[3].y;
+    let n = ""; if (adv() !== "off") { if (bad / g.N < 0.8 && p > 0.08) n = `In a blight year this mix feeds only ${pct(bad / g.N)} of the people. At ${pct(p)} a year, that year is coming.`; else if (w[0] > 0.7) n = "Almost everything rides on one variety. Fine while nothing attacks it; a disaster when something does."; }
+    $("pv").innerHTML = `<p class="sub">${tot === 10 ? "" : `Shares add to ${tot}/10; they'll be scaled. `}Normal year: food for <b>${pct(normal / g.N)}</b> of the people. Blight year: about <b>${pct(bad / g.N)}</b>.</p>` + (n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""); };
+  ["w0", "w1", "w2", "w3"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  $("go").onclick = () => { act(read()); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== the cod banks =====
+let CPLAN = null;
+const kt = v => Math.round(v).toLocaleString("en-US") + " kt";
+const cbUnfished = (() => { let lo = 0.5, hi = 1; for (let i = 0; i < 40; i++) { const m = (lo + hi) / 2; if (cbSurplus(m, CB.r) > 0) lo = m; else hi = m; } return Math.round(lo * CB.K / 50) * 50; })();
+const cbImplied = g => g.x0 * CB.K * g.cpue;   // the stock the fleet's catch rates suggest, if catch per trip tracked abundance
+function playCB() {
+  const g = G, l = g.hist[g.hist.length - 1], ex = cbExpert(g), y0 = g.t * CB.yrs + 1;
+  if (!CPLAN || CPLAN.t !== g.t) CPLAN = { t: g.t, quota: l ? l.quota : 150 };
+  $("playBody").innerHTML = `<div class="card"><span class="act">Years ${y0}–${y0 + CB.yrs - 1} of ${CB.blocks * CB.yrs}</span>
+      <p style="margin:6px 0">${l ? `Last three years the quota was ${kt(l.quota)} a year and the boats landed <b>${kt(l.caught)}</b> in all.${l.short ? ` <b class="no">They couldn't fill the quota.</b>` : ""}${l.cold ? " The water ran cold; few young fish survived." : ""}` : `A cold-water cod bank and the outport towns that live off it. Left alone, it would hold roughly ${kt(cbUnfished)} of fish; decades of heavy fishing have taken it well below that. Plants and boats are sized for about 150 kt a year. Every three years you set the quota.`}</p>
+      ${tiles([["Research survey", kt(g.est)], ["Fleet catch per trip", pct(g.cpue) + " of year 1"], ["Landed so far", kt(g.catch)]])}
+      <p class="sub">The survey is a research ship fishing the same stations every year: noisy, but it counts fish where they aren't. The fleet's catch per trip comes from skippers who go where the fish are.</p></div>
+    <div class="card"><h2>Quota for the next three years</h2>
+      ${choice("quota", "Thousand tonnes a year", CB.quotas.map(q => [q, q ? String(q) : "Close it"]), CPLAN.quota)}
+      <div id="pv"></div>
+      <button class="big" id="go">Let three years pass</button>
+      ${coachNote(`The expert sets <b>${ex.quota ? kt(ex.quota) + " a year" : "no fishing at all"}</b>. Its rule: take ${Math.round(CBX.h * 100)}% of what the survey finds, cut that share steadily once the survey drops below ${kt(CBX.usr)}, and close the fishery below ${kt(CBX.lrp)}. It never uses the fleet's catch rates.`)}
+      ${pace(g.t, CB.blocks, `year ${g.t * CB.yrs}`, `year ${CB.blocks * CB.yrs}`)}</div><div class="card"><div id="ch"></div></div>${quitHTML()}`;
+  wire();
+  const read = () => ({ quota: +$("quota").value });
+  const upd = () => { const a = read(); CPLAN = { t: g.t, quota: a.quota }; let n = "";
+    if (adv() !== "off") { const share = a.quota / Math.max(1, g.est), imp = cbImplied(g);
+      if (a.quota && g.est < CBX.lrp + 100) n = `The survey finds only ${kt(g.est)}. Small cod stocks can stop rebounding: the fish that used to be cod's prey start eating young cod. Fishing now risks a trap that closing later won't fix.`;
+      else if (imp > g.est * 1.4 && a.quota > 0.08 * g.est) n = `The catch rates suggest about ${kt(imp)}; the survey finds ${kt(g.est)}. Fish crowd together as they decline, and boats find the crowds, so catch per trip is the last number to fall.`;
+      else if (share > 0.12) n = `That's ${pct(share)} of the surveyed stock each year, more than it can usually replace. A cold run of years would push it toward the edge.`; }
+    $("pv").innerHTML = `<p class="sub">${a.quota ? `That's about ${pct(a.quota / Math.max(1, g.est))} of the surveyed stock each year.` : "No commercial fishing for three years. Boats stay tied up and plants close."}</p>` + (n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""); };
+  $("quota").addEventListener("input", upd); upd();
+  const sv = [...g.hist.map(h => h.est), g.est], im = [...g.hist.map(h => g.x0 * CB.K * h.cpue), cbImplied(g)];
+  if (g.hist.length) chart($("ch"), [{ name: "Survey estimate, kt", vals: sv.map(Math.round), color: "var(--s1)" }, { name: "Stock the catch rates imply, kt", vals: im.map(Math.round), color: "var(--s2)" }], { xlabel: "3-yr step", h: 150 }); else $("ch").innerHTML = '<p class="sub" style="margin:0">The survey and the catch rates will chart here.</p>';
+  $("go").onclick = () => { act(read()); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  wireQuit();
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  if (c.m === "fs") { ex = Math.max(50, fsPoints(runFS(c.seed, "expert"))); you = fsPoints(g); nv = fsPoints(runFS(c.seed, "naive")); }
+  else if (c.m === "cb") { ex = Math.max(50, cbPoints(runCB(c.seed, "expert"))); you = cbPoints(g); nv = cbPoints(runCB(c.seed, "naive")); }
+  else { ex = 1000; you = opPoints(g); nv = opPoints(runOP(c.seed, "naive")); }
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; FB = null; save(); go("debrief");
+}
+const NAIVE = { fs: "put out every fire", op: "plant the highest-yield crop", cb: "trust the fleet's catch rates" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS) || (L.naiveS < 1000 && L.naiveS > 600 ? "transform:translateX(-100%);margin-left:-8px;" : "")}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} ${L.m === "fs" ? "Same lightning, weather and fire spread as the expert." : L.m === "cb" ? "Same sea, same cold years and same survey readings as the expert." : "Scored on expected welfare, so the luck of blight years isn't scored."}${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  ({ fs: debFS, op: debOP, cb: debCB })[L.m](g);
+}
+function debFS(g) {
+  const E = runFS(g.seed, "expert"), sev = g.hist.reduce((s, h) => s + h.severe, 0), es = E.hist.reduce((s, h) => s + h.severe, 0), th = g.hist.reduce((s, h) => s + h.townHit, 0), eth = E.hist.reduce((s, h) => s + h.townHit, 0), pf = Math.max(...g.hist.map(h => h.fuelAvg));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Forest value", v: g.value, good: E.value * 0.9, ok: E.value * 0.6, hi: true, show: `${Math.round(g.value)} (expert ${Math.round(E.value)})`, dir: "High.", why: "Standing mature forest, minus costs and village losses." },
+    { name: "Crown-fire cells", v: sev, good: es * 1.2, ok: es * 2, hi: false, show: `${sev} (expert ${es})`, dir: "Few.", why: "Fires that killed the stand instead of clearing the floor." },
+    { name: "Village cells burned", v: th, good: eth, ok: eth + 9, hi: false, show: `${th} (expert ${eth})`, dir: "None.", why: "The thing the policy was meant to protect." },
+    { name: "Peak average fuel", v: pf * 100, good: 45, ok: 60, hi: false, show: pct(pf), dir: "Kept low.", why: "Fuel is stored-up fire." }]);
+  $("dRevealH").textContent = "A century, decade by decade";
+  $("dReveal").innerHTML = `<canvas class="fmap" id="map2" aria-label="Final forest map"></canvas><div id="c1"></div>`;
+  mapDraw($("map2"), g, false);
+  chart($("c1"), [{ name: "Your crown-fire cells", vals: g.hist.map(h => h.severe), color: "var(--bad)" }, { name: "Expert's", vals: E.hist.map(h => h.severe), color: "var(--s4)" }], { xlabel: "decade", h: 160 });
+  $("dLesson").innerHTML = `<p>In a forest built to burn lightly and often, putting out every fire doesn't remove fire, it postpones it. The fuel each fire would have cleared stays and builds, the forest becomes more uniform and connected, and when a fire finally escapes in a drought year it's the kind that kills everything. That's the adaptive cycle's conservation trap: the more efficiently you prevent small releases, the bigger the release you're storing up. The expert still fights wildfires, but it removes fuel on purpose, in mild weather, every year.</p><p><b>Carry this out:</b> in any system, ask what your fixes are letting accumulate: deferred maintenance, untested backups, unexamined risks, unspoken conflict. Small planned releases beat large unplanned ones.</p>`;
+}
+function debOP(g) {
+  const E = runOP(g.seed, "expert"), acc = opAcc(g), peak = Math.max(...g.hist.map(h => h.w[0])), afterArr = g.hist.filter(h => h.t >= g.arrive), lumpAfter = afterArr.length ? mean(afterArr.map(h => h.w[0])) : 0;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Welfare kept", v: acc * 100, good: 90, ok: 70, hi: true, show: pct(acc), dir: "Ideally 100%.", why: "Share of the welfare at stake each decade that your mix kept." },
+    { name: "Famine deaths", v: g.deaths * 1000, good: E.deaths * 1000 + 20, ok: E.deaths * 1000 + 150, hi: false, show: `${Math.round(g.deaths * 1000)} thousand (expert ${Math.round(E.deaths * 1000)} thousand)`, dir: "As few as possible.", why: "Partly the luck of which years blight struck." },
+    { name: "One variety after the blight came", v: lumpAfter * 100, good: 10, ok: 30, hi: false, show: pct(lumpAfter), dir: "Little.", why: "Once a pathogen is loose, a uniform crop is a single target." }]);
+  $("dRevealH").textContent = "The decades";
+  $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:520px"><tr><th>Decade</th><th>Risk</th><th>One variety</th><th>Expert's</th><th>Blight years</th><th>Population</th></tr>${g.hist.map(h => `<tr><td>${h.t + 1}</td><td>${pct(h.risk)}</td><td>${pct(h.w[0])}</td><td>${pct(h.bw[0])}</td><td>${h.blights}</td><td>${h.N.toFixed(2)}M</td></tr>`).join("")}</table></div>`;
+  $("dLesson").innerHTML = `<p>The single high-yield variety really is the efficient choice while nothing attacks it. That's why it spreads, and why the population grows to depend on it. Efficiency removes slack, and the slack was the resilience. When the threat changes, the system that grew around the efficient choice has the furthest to fall. The expert takes the efficiency while the risk is low and pays for diversity as soon as the warning signs appear, because a famine year counts far more than a year of plenty.</p><p><b>Carry this out:</b> single suppliers, single platforms, single customers and single points of failure are efficient until they aren't. Watch for the rumours, and diversify while it's still cheap.</p>`;
+}
+function debCB(g) {
+  const E = runCB(g.seed, "expert"), ev = cbPoints(E), you = cbPoints(g), left = g.x * CB.K, eleft = E.x * CB.K, closed = g.closedYrs;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Fishery value", v: you, good: ev * 0.9, ok: ev * 0.6, hi: true, show: `${Math.round(you).toLocaleString("en-US")} (expert ${Math.round(ev).toLocaleString("en-US")})`, dir: "High.", why: "Everything landed in 30 years, plus what the stock you left can yield over the next 20." },
+    { name: "Stock left at the end", v: left, good: Math.min(eleft, 1500) * 0.9, ok: CBX.lrp, hi: true, show: `${kt(left)} (expert ${kt(eleft)})`, dir: "Above the trap.", why: "Below about 600 kt the stock shrinks even with no fishing." },
+    { name: "Landed in 30 years", v: g.catch, good: E.catch * 0.9, ok: E.catch * 0.6, hi: true, show: `${kt(g.catch)} (expert ${kt(E.catch)})`, dir: "High, but not at any price.", why: "Fish caught now are fish not breeding later." },
+    { name: "Years closed", v: closed, good: E.closedYrs + 3, ok: E.closedYrs + 9, hi: false, show: `${closed} (expert ${E.closedYrs})`, dir: "A few, early, beat many, late.", why: "Short closures before a collapse are cheaper than a long one after." }]);
+  $("dRevealH").textContent = "What was really in the water";
+  const tr = h => Math.round(h.x * CB.K);
+  $("dReveal").innerHTML = `<div id="c1"></div><div style="overflow-x:auto;max-width:100%;margin-top:10px"><table style="min-width:520px"><tr><th>Years</th><th>Survey</th><th>Catch rates implied</th><th>Real stock after</th><th>Your quota</th><th>Expert's</th></tr>${g.hist.map((h, i) => `<tr><td>${h.t * CB.yrs + 1}–${h.t * CB.yrs + CB.yrs}${h.cold ? " ❄" : ""}</td><td>${kt(h.est)}</td><td>${kt(g.x0 * CB.K * h.cpue)}</td><td>${kt(tr(h))}</td><td>${h.quota}</td><td>${E.hist[i].quota}</td></tr>`).join("")}</table></div><p class="sub">❄ cold years: few young fish survived. They came at the same time for you and the expert.</p>`;
+  chart($("c1"), [{ name: "Your real stock, kt", vals: [Math.round(g.x0 * CB.K), ...g.hist.map(tr)], color: "var(--s1)" }, { name: "Expert's, kt", vals: [Math.round(E.x0 * CB.K), ...E.hist.map(tr)], color: "var(--s4)" }, { name: "Trap edge", vals: Array(g.hist.length + 1).fill(600), color: "var(--bad)" }], { xlabel: "3-yr step", h: 170, x0: 0 });
+  $("dLesson").innerHTML = `<p>A fish stock isn't a bank account that refills at a steady rate. Above a certain size it bounces back from almost anything; below it, the rebound stops, because the small fish that adult cod used to eat now eat young cod, and cold water, and perhaps seals, take their share. Crossing that line takes a few bad years. Coming back can take decades: on the real Grand Banks, even a small fishery took more than thirty years to reopen. The warning came from the research survey; the catch rates looked fine almost to the end, because boats always find the last crowded schools. The expert's rule is dull on purpose: fish a modest share of the surveyed stock, cut early and steadily as it falls, and close before the edge, not after.</p><p><b>Carry this out:</b> a system that has bounced back before may not have to bounce back again. Watch an independent measure rather than the one the people under pressure produce, and set your "cut back" trigger in advance, while cutting back is still cheap.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("kd.t", "1"); localStorage.removeItem("kd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; } } catch (e) { store.cur = null; G = null; } save(); }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

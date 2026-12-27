@@ -1,0 +1,725 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Reset</title>
+<!-- BUILD: ARCD-20261027-0641Z | SHIPPED: 2026-10-27T06:41:58Z -->
+<meta name="build-id" content="ARCD-20261027-0641Z">
+<meta name="shipped-utc" content="2026-10-27T06:41:58Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#1d4ed8;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#93c5fd;--acc-ink:#06122b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#93c5fd;--acc-ink:#06122b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.meter{height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin:4px 0 8px;position:relative}
+.meter i{display:block;height:100%;border-radius:7px}
+.ur{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin:10px 0}
+.ur div{aspect-ratio:1;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--mute);position:relative}
+.ur div.gap{background:transparent}
+.ur div.ros{background:color-mix(in srgb,var(--acc) 22%,var(--chip))}
+.ur div.ros::after{content:"✿";position:absolute;font-size:18px;opacity:.35;color:var(--acc)}
+.ur div.tgt{outline:3px solid var(--s3);outline-offset:-3px}
+.pc{width:68%;height:68%;border-radius:50%;z-index:1;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.pc.me{background:var(--s1)}.pc.op{background:var(--s2)}
+.dice{display:flex;gap:8px;align-items:center;margin:6px 0}
+.die{width:30px;height:30px;border-radius:6px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:700}
+.die.on{background:var(--ink);color:var(--bg)}
+.ow{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0}
+.pit{aspect-ratio:1;border-radius:50%;background:var(--chip);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:18px;font-weight:700;border:2px solid transparent;padding:0;color:var(--ink)}
+button.pit{cursor:pointer;border-color:var(--line)}
+button.pit:disabled{opacity:.45;cursor:default}
+.pit small{font-size:10px;font-weight:500;color:var(--mute)}
+.pit.best{border-color:var(--s3)}
+.pit.last{box-shadow:0 0 0 3px var(--s2)}
+.bar16{display:flex;gap:2px;height:22px;margin:6px 0}.bar16 i{flex:1;border-radius:3px;background:var(--chip)}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.asset{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}
+.asset .stepper{margin-top:4px}
+.panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin:8px 0;transition:filter .25s}
+.ins{background:var(--chip);border-radius:10px;padding:8px 10px;min-width:0}.ins .k{font-size:11px;color:var(--ink2);text-transform:uppercase;letter-spacing:.06em}.ins .v{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}.ins.bad .v{color:var(--bad)}
+.startled .panel{filter:blur(5px) saturate(.4);pointer-events:none}
+.alarm{font-size:22px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--bad);border-radius:10px;padding:12px;text-align:center;margin:6px 0}
+@media (prefers-reduced-motion:no-preference){.startled .alarm{animation:flash .5s steps(2) infinite}.shake{animation:shake .35s 2}}
+@keyframes flash{50%{background:#7a1010}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.do{width:100%;text-align:left;margin-bottom:8px;display:block !important;padding:12px}
+.cat{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-right:6px;background:var(--chip);color:var(--ink2)}
+.cat.aviate{background:#1f7a3a;color:#fff}.cat.navigate{background:#2a78d6;color:#fff}.cat.communicate{background:#8a5cf6;color:#fff}.cat.checklist{background:#b07800;color:#fff}.cat.reflex{background:var(--bad);color:#fff}.cat.reset{background:var(--ink);color:var(--bg)}
+.do.best{box-shadow:inset 0 0 0 2px var(--good)}
+.clock{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13px}
+.calm{text-align:center;padding:24px 8px;color:var(--ink2)}
+.fmap{width:100%;max-width:420px;display:block;margin:6px auto;border-radius:8px;image-rendering:pixelated}
+.lg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2)}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:middle;margin-right:4px}
+.spag{width:100%;height:auto;display:block;background:var(--chip);border-radius:10px}
+.opt{width:100%;text-align:left;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+</style>
+</head>
+<body>
+<header><h1>Reset</h1><div class="meta" id="hdr">startle · reset · fly the airplane</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>The moment it goes wrong</h2>
+    <p class="sub" style="margin:0">Every emergency starts with a jolt: a horn, a silence, a needle falling, a shout. For a few seconds your body takes over. Your heart races, your view narrows, and your hands want to do the first thing that comes to mind. This game trains what comes next: get the airplane flying if it needs you this second, reset your head, then work the problem the expected way, staying ahead of the aircraft. Each mission is one emergency, three times, on different days. 1000 means you matched a calm, well-trained pilot facing the same situations.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard. Nobody coaches you during the startle itself.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
+  <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+  <p class="sub" style="text-align:center">Training game, not a flight manual. The aircraft are generic and the numbers are simplified game values. Always fly your POH/AFM and your instructor's procedures.</p>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No flight in progress</h2><p class="sub">Pick a mission from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">Flight by flight</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Startle and surprise</h2>
+    <details open><summary>Two different things</summary><p>The FAA's stall-training advisory circular (AC 120-109A) separates them. <b>Startle</b> is an uncontrollable, automatic reflex: a muscle jerk, a jump in heart rate and blood pressure, set off by something sudden and intense. <b>Surprise</b> is an unexpected event that violates what you expected to happen. Startle passes in moments. Surprise can derail your thinking for much longer, because you have to rebuild your picture of what's going on.</p></details>
+    <details><summary>Why it's dangerous</summary><p>Under startle, attention narrows onto the loudest cue and the hands reach for the most practised or most instinctive action. Sometimes that's right. Often it isn't: pulling back when the stall warning sounds near the ground, or chasing a failed airspeed indicator. Accident reports return to this pattern again and again.</p></details>
+  </div>
+  <div class="card"><h2>Resetting</h2>
+    <details open><summary>Fly first, then reset</summary><p>Researchers at TU Delft and TNO tested a short startle-management procedure, COOL: <b>Calm down</b> (breathe, relax your shoulders, notice what your hands are doing), <b>Observe</b> (scan the key flight parameters before fixating on the problem), <b>Outline</b> (what doesn't make sense, what could be happening), <b>Lead</b> (make a plan and act on it). In a 2020 simulator study with 24 airline pilots, those trained in COOL made better decisions after startling events. But their immediate flying was worse, partly because some of them went to "Observe" before regaining control of the aircraft. The lesson this game builds on: if the airplane needs you this second, give it the memory-item response first, then reset.</p></details>
+    <details><summary>Aviate, navigate, communicate</summary><p>The old priority order still holds. Keep the aircraft flying, point it somewhere survivable, then tell people. A mayday call made while the airspeed decays is a mayday from a stalling airplane.</p></details>
+    <details><summary>Staying ahead of the aircraft</summary><p>Decide before you need to: the landing field while you still have the height to reach it, the plan for the wires while you can still climb or descend. Each mission rewards decisions made early and penalises flip-flopping.</p></details>
+  </div>
+  <div class="card"><h2>The four emergencies</h2>
+    <details><summary>Engine failure after takeoff</summary><p>In a climb attitude the airspeed decays quickly once the engine stops, so the first action is to lower the nose to the glide attitude. At low altitude, land more or less straight ahead, choosing among fields within a modest turn. A turn back to the runway (the "impossible turn") costs far more height than it seems, and a common personal minimum is about 1,000 ft above the ground before even considering it. Only troubleshoot if there's height to spare; then mayday, then secure the airplane for landing.</p></details>
+    <details><summary>Stall warning near the ground</summary><p>AC 120-109A: "Reducing angle of attack (AOA) is the most important pilot action in recovering from an impending or full stall." The instinct to pull away from the ground does the opposite. Nose down to break the stall warning, wings level, power, then climb away and go around. Flaps come up in stages once you're climbing.</p></details>
+    <details><summary>Unreliable airspeed</summary><p>If the airplane was flying fine a moment ago, it almost certainly still is; the instrument is what failed. Hold the pitch and power you know, then cross-check attitude, altimeter, vertical speed, GPS groundspeed and RPM. Turn on pitot heat and get out of the icing. In the Air France 447 accident (2009), the crew lost reliable airspeed when the pitot probes iced at cruise altitude. They didn't apply the unreliable-airspeed procedure, made sustained nose-up inputs, and never identified the stall, though the stall warning sounded for nearly a minute.</p></details>
+    <details><summary>Hot-air balloon: wires ahead</summary><p>Avoiding power lines is the best protection. If contact looks possible, decide early: climb over only if you're certain to clear, or vent and land short. Contact below the envelope's equator is the most dangerous. Secure the fuel and put the pilot lights out before ground or wire contact. Burner heat takes a few seconds to turn into lift, so a late burn may not arrive in time. (Guidance from an FAA-published article on balloon power-line safety; your flight manual and instructor take precedence.)</p></details>
+  </div>
+  <div class="card"><h2>Sources</h2><ul class="sub">
+    <li>FAA, AC 120-109A, <i>Stall Prevention and Recovery Training</i>: definitions of startle and surprise; the stall recovery template.</li>
+    <li>Landman, A. et al. (2020). The effectiveness of a mnemonic-type startle and surprise management procedure for pilots. <i>International Journal of Aerospace Psychology</i>.</li>
+    <li>BEA final report on Air France flight 447 (2012), as summarised by AVweb.</li>
+    <li>SKYbrary, "Degraded flight instrument display: guidance for flight crews".</li>
+    <li>FAA-published article "Power lines and thunderstorms" (balloon safety).</li>
+    <li>Trescott, M. "Engine failure after takeoff: turn back or land straight ahead?"</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Time moves in beats (4 seconds in the airplane missions except 2 seconds for the stall warning, and 3 seconds in the balloon). Each choice takes one beat, and the aircraft keeps flying while you think, including during a Reset. Each emergency begins with up to three startled beats, with a blurred panel and reflex options only, until you Reset or it passes. Engine failure: climb-attitude airspeed falls about 10 kt a beat after the engine stops, and below 52 kt the wing stalls; the glide is 68 kt at about 700 ft/min, with a glide ratio of about 9:1; turning costs height; a quick fuel-selector check restarts the engine on about three days in ten. Stall warning: the stall speed rises with bank angle (47 kt wings level); nose-down recovery gains speed and costs height; flaps raised before a positive climb cost height. Unreliable airspeed: the indicator falls to zero while the airplane is fine; changing pitch changes real speed and altitude; overspeed above 163 kt or stall below 52 kt ends the flight; pitot heat clears the probe after three beats. Balloon: descending at about 400 ft/min; a burn turns into lift over the following beats, building to about 600 ft/min up; venting brings the descent to at most about 1,500 ft/min. Each flight scores the outcome (up to about 600) plus procedure (up to 300). The expert follows the priority rules in Learn; in the balloon it looks ahead to choose between climbing and landing short.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+// =====================================================================
+// RESET — startle, then the expected response. Simplified training models (not flight-manual data):
+// the numbers are game values chosen to make the time pressure realistic in shape. Fly your POH/AFM.
+// =====================================================================
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const STARTLE_BEATS = 3;   // the narrowed, reflex-only window ends with a reset, or by itself after this many beats
+
+// ---------- 1. Engine failure after takeoff (light single) ----------
+const EF = {
+  dt: 4, glide: 68, vs: 52, ratio: 9,
+  make(r) { const alt = Math.round(450 + 350 * r()); const q = [["a smooth hayfield", 600], ["a short pasture with a fence", 470], ["a two-lane road with wires", 300]];
+    const fields = [
+      { id: "A", name: q[0][0], q: q[0][1], brg: Math.round((r() < 0.5 ? -1 : 1) * (15 + 25 * r())), d: +(0.3 + 0.35 * r()).toFixed(2) },
+      { id: "B", name: q[1][0], q: q[1][1], brg: Math.round((r() < 0.5 ? -1 : 1) * (40 + 40 * r())), d: +(0.25 + 0.35 * r()).toFixed(2) },
+      { id: "C", name: q[2][0], q: q[2][1], brg: 0, d: +(0.15 + 0.15 * r()).toFixed(2) }];
+    return { alt, fields, restartable: r() < 0.3, rwyBack: +(0.45 + alt / 1000 * 0.5).toFixed(2) }; },
+  need(f) { return f.d * 6076 / this.ratio + Math.abs(f.brg) / 30 * 45; },
+  init(v) { return { alt: v.alt, ias: 74, mode: "climb", field: null, reach: false, secured: false, mayday: false, tried: false, restarted: false, turn: 0, end: null, beat: 0, firstAct: null, maydayEarly: false, fieldAlt: 0 }; },
+  startleActs: [["climb", "Keep the climb attitude and work the engine"], ["turnback", "Turn back to the runway"], ["nose", "Lower the nose to glide attitude"]],
+  acts(s, v) { if (s.restarted || s.end) return [];
+    const L = [];
+    if (s.mode === "climb" || s.mode === "stretch") L.push(["nose", "Lower the nose to glide attitude (68 kt)", "aviate"]);
+    if (s.mode === "glide") L.push(["hold", "Hold 68 kt and keep gliding", "aviate"]);
+    if (!s.field && s.mode !== "turn") { v.fields.forEach(f => L.push(["field:" + f.id, `Pick ${f.name}, ${f.brg === 0 ? "straight ahead" : Math.abs(f.brg) + "° " + (f.brg < 0 ? "left" : "right")}, ${f.d} nm`, "navigate"]));
+      L.push(["turnback", "Turn back to the runway", "navigate"]); }
+    if (!s.tried) L.push(["trouble", "Quick restart check: fuel selector, mixture, mags", "checklist"]);
+    if (!s.mayday) L.push(["mayday", "Mayday call: position and intentions", "communicate"]);
+    if (!s.secured) L.push(["secure", "Secure for landing: fuel off, mixture cut-off, mags off, master off after flaps, door unlatched", "checklist"]);
+    if (s.field && s.mode === "glide") L.push(["stretch", "Raise the nose to stretch the glide", "aviate"]);
+    return L; },
+  step(s, v, k) {
+    s.beat++; if (s.firstAct == null) s.firstAct = k;
+    if (k === "nose") s.mode = "glide";
+    else if (k === "climb") s.mode = "climb";
+    else if (k === "stretch") s.mode = "stretch";
+    else if (k === "turnback") { s.mode = "turn"; s.turn = 3; s.field = "runway"; s.fieldAlt = s.alt; }
+    else if (k.startsWith("field:")) { const f = v.fields.find(x => x.id === k.slice(6)); s.field = f.id; s.fieldAlt = s.alt; s.reach = s.alt >= this.need(f); s.alt -= Math.abs(f.brg) / 30 * 45 * 0.5; if (s.mode !== "glide") {} }
+    else if (k === "trouble") { s.tried = true; if (v.restartable && s.alt > 200) s.restarted = true; }
+    else if (k === "mayday") { s.mayday = true; if (!s.field && s.mode !== "glide") s.maydayEarly = true; }
+    else if (k === "secure") { s.secured = true; if (s.restarted) {} }
+    if (s.restarted) { s.end = "restart"; return; }
+    // a beat of flight
+    if (s.mode === "climb") { s.ias -= 10; }
+    else if (s.mode === "stretch") { s.ias -= 5; s.alt -= 36; }
+    else if (s.mode === "turn") { s.ias += clamp(this.glide - s.ias, -4, 4); s.alt -= 95; s.turn--; if (s.turn <= 0) { s.mode = "glide"; s.reach = s.alt >= v.rwyBack * 6076 / this.ratio; } }
+    else { s.ias += clamp(this.glide - s.ias, -4, 5); s.alt -= 47; }
+    if (s.ias < this.vs) { s.end = "stall"; s.alt = 0; return; }
+    if (s.alt <= 0) { s.alt = 0; s.end = s.field ? (s.reach ? "field" : "short") : "nofield"; }
+  },
+  outcome(s, v) {
+    let out = 0, why;
+    if (s.end === "restart") { out = 650; why = "The engine caught on the fuel-selector check. You climbed away and came back to land."; }
+    else if (s.end === "stall") { out = 0; why = "The airspeed bled away with the nose up, and the wing stalled at low altitude."; }
+    else if (s.field === "runway") { out = s.reach ? 450 : 60; why = s.reach ? "The turn back made it, barely." : "The turn back used up the altitude; you came down short, among houses."; }
+    else if (s.end === "field") { const f = v.fields.find(x => x.id === s.field); out = f.q - (s.mode === "stretch" ? 120 : 0); why = `You landed in ${f.name}${s.mode === "stretch" ? ", slow and hard after stretching the glide" : ""}.`; }
+    else if (s.end === "short") { out = 120; const f = v.fields.find(x => x.id === s.field); why = `${f.name[0].toUpperCase() + f.name.slice(1)} was out of reach from where you picked it; you came down short.`; }
+    else { out = 200; why = "You never picked a field and landed on whatever was ahead."; }
+    let proc = 0; const notes = [];
+    if (s.firstAct === "nose") { proc += 120; notes.push(["Nose down first", true]); } else notes.push(["Nose down first", false]);
+    if (s.field && s.field !== "runway" && s.fieldAlt >= 300) { proc += 60; notes.push(["Field chosen with height to spare", true]); } else notes.push(["Field chosen with height to spare", false]);
+    if (s.secured || s.end === "restart") { proc += 70; notes.push(["Airplane secured before touchdown", true]); } else notes.push(["Airplane secured before touchdown", false]);
+    if (s.mayday && !s.maydayEarly) { proc += 50; notes.push(["Mayday after the airplane was flying", true]); } else notes.push(["Mayday after the airplane was flying", false]);
+    return { out, proc, why, notes };
+  },
+  expert(s, v) {
+    if (s.mode !== "glide" && s.mode !== "turn") return "nose";
+    if (!s.field) { let best = null, bv = -1; for (const f of v.fields) { const val = s.alt - 47 * 0 >= this.need(f) ? f.q : 100; if (val > bv) { bv = val; best = f; } } return "field:" + best.id; }
+    if (!s.tried && s.alt > 380) return "trouble";
+    if (!s.mayday) return "mayday";
+    if (!s.secured) return "secure";
+    return "hold";
+  }
+};
+
+// ---------- 2. Stall warning in the turn to final ----------
+const SH = {
+  dt: 2, vs0: 47,
+  make(r) { return { alt: Math.round(350 + 250 * r()), ias: Math.round(54 + 4 * r()), bank: 30 }; },
+  init(v) { return { alt: v.alt, ias: v.ias, bank: v.bank, power: false, stalled: false, cleared: false, climbing: false, flaps: false, flapsEarly: false, announced: false, beat: 0, firstAct: null, lowest: v.alt, end: null, stallBeats: 0 }; },
+  vs(s) { return this.vs0 / Math.sqrt(Math.cos(s.bank * Math.PI / 180)); },
+  startleActs: [["pull", "Pull up, away from the ground"], ["poweronly", "Full power, hold the nose where it is"], ["recover", "Nose down, wings level, full power"]],
+  acts(s) { if (s.end) return []; const L = [];
+    if (!s.cleared) { L.push(["recover", "Nose down, wings level, full power (carb heat off)", "aviate"]); L.push(["pull", "Pull up, away from the ground", "aviate"]); L.push(["poweronly", "Full power, hold the nose", "aviate"]); }
+    else { if (!s.climbing) L.push(["climb", "Pitch for best rate of climb (Vy)", "aviate"]); else L.push(["holdclimb", "Hold Vy, climbing straight ahead", "aviate"]);
+      if (!s.flaps) L.push(["flaps", "Retract flaps in stages", "checklist"]);
+      if (!s.announced) L.push(["announce", "Announce the go-around on the radio", "communicate"]); }
+    return L; },
+  step(s, v, k) {
+    s.beat++; if (s.firstAct == null) s.firstAct = k;
+    if (k === "recover") { s.bank = 0; s.power = true; s.ias += 6; s.alt -= 25; if (s.stalled) { s.stallBeats++; s.alt -= 90; if (s.stallBeats >= 2) s.stalled = false; } }
+    else if (k === "pull") { s.ias -= 6; s.alt += 5; }
+    else if (k === "poweronly") { s.power = true; s.ias += 2; s.alt -= 5; }
+    else if (k === "climb") { s.climbing = true; s.alt += 20; s.ias += clamp(64 - s.ias, -3, 3); }
+    else if (k === "holdclimb") { s.alt += 25; s.ias += clamp(64 - s.ias, -3, 3); }
+    else if (k === "flaps") { s.flaps = true; if (!s.climbing) { s.flapsEarly = true; s.alt -= 40; } else s.alt += 15; }
+    else if (k === "announce") { s.announced = true; s.alt += s.climbing ? 20 : -10; }
+    else { s.ias -= 2; s.alt -= 15; }   // reset or nothing: the turn keeps bleeding speed
+    if (k !== "recover" && k !== "climb" && k !== "holdclimb" && s.stalled) { s.alt -= 150; }
+    if (!s.stalled && s.ias < this.vs(s)) { s.stalled = true; s.stallBeats = 0; s.alt -= 120; }
+    if (!s.cleared && !s.stalled && s.power && s.ias >= this.vs(s) + 6) s.cleared = true;
+    s.lowest = Math.min(s.lowest, s.alt);
+    if (s.alt <= 0) { s.alt = 0; s.end = "crash"; }
+    else if (s.cleared && s.climbing && s.flaps && s.announced && s.beat >= 4) s.end = "done";
+    else if (s.beat >= 16) s.end = "done";
+  },
+  outcome(s, v) {
+    const loss = v.alt - s.lowest; let out, why;
+    if (s.end === "crash") { out = 0; why = "The wing stalled and dropped in the turn, too low to recover."; }
+    else { out = Math.round(clamp(620 - loss * 0.9, 150, 600)); why = `Recovered and went around. Lowest point: ${Math.round(s.lowest)} ft, ${Math.round(loss)} ft below where the warning began.`; }
+    let proc = 0; const notes = [];
+    const ok1 = s.firstAct === "recover"; proc += ok1 ? 120 : 0; notes.push(["Angle of attack reduced first", ok1]);
+    const ok2 = s.flaps && !s.flapsEarly; proc += ok2 ? 70 : 0; notes.push(["Flaps up only after a positive climb", ok2]);
+    proc += s.announced ? 50 : 0; notes.push(["Go-around announced", s.announced]);
+    const ok4 = s.end !== "crash" && s.climbing; proc += ok4 ? 60 : 0; notes.push(["Stable climb at Vy", ok4]);
+    return { out, proc, why, notes };
+  },
+  expert(s) { if (!s.cleared) return "recover"; if (!s.climbing) return "climb"; if (!s.flaps) return "flaps"; if (!s.announced) return "announce"; return "holdclimb"; }
+};
+
+// ---------- 3. Unreliable airspeed in cloud ----------
+const NA = {
+  dt: 4, vne: 163, vs: 52,
+  make(r) { return { alt: 5000 + 1000 * Math.round(2 * r()), tas: 108 + Math.round(6 * r()), wind: Math.round(-12 + 24 * r()) }; },
+  init(v) { return { alt: v.alt, tas: v.tas, pitch: 0, full: false, ind: 70, heat: false, heatBeats: 0, cross: false, atc: false, exit: false, beat: 0, firstAct: null, maxDev: 0, end: null, acts: [] }; },
+  startleActs: [["dive", "Nose down! Get the airspeed back"], ["pull", "Pull up and hold altitude"], ["hold", "Hold the attitude and power you had"]],
+  acts(s) { if (s.end) return []; const L = [["hold", "Hold level attitude and cruise power (2,300 rpm)", "aviate"], ["dive", "Lower the nose to gain airspeed", "aviate"], ["pull", "Raise the nose", "aviate"], ["power", "Full power", "aviate"]];
+    if (!s.cross) L.push(["cross", "Cross-check: attitude, altimeter, VSI, GPS groundspeed, RPM", "checklist"]);
+    if (!s.heat) L.push(["heat", "Pitot heat ON", "checklist"]);
+    if (!s.atc) L.push(["atc", "Tell ATC: unreliable airspeed, in icing", "communicate"]);
+    if (s.atc && !s.exit) L.push(["exit", "Request a lower altitude, out of the icing", "navigate"]);
+    return L; },
+  step(s, v, k) {
+    s.beat++; if (s.firstAct == null) s.firstAct = k; s.acts.push(k);
+    if (k === "hold") { s.pitch = 0; s.full = false; }
+    else if (k === "dive") s.pitch -= 6;
+    else if (k === "pull") s.pitch += 6;
+    else if (k === "power") s.full = true;
+    else if (k === "cross") s.cross = true;
+    else if (k === "heat") { s.heat = true; s.heatBeats = 3; }
+    else if (k === "atc") s.atc = true;
+    else if (k === "exit") s.exit = true;
+    const eq = 110 - s.pitch * 6 + (s.full ? 15 : 0); s.tas += 0.45 * (eq - s.tas); s.alt += s.pitch * 95 + (s.exit ? -120 : 0);
+    if (s.heat && s.heatBeats > 0 && --s.heatBeats === 0) s.ind = null;   // the probe clears
+    if (s.ind != null) s.ind = Math.max(0, s.ind - 35);
+    s.maxDev = Math.max(s.maxDev, Math.abs(s.alt - v.alt) - (s.exit ? 400 : 0));
+    if (s.tas > this.vne) s.end = "overspeed"; else if (s.tas < this.vs) s.end = "stall";
+    else if (s.beat >= 9) s.end = "done";
+  },
+  shown(s) { return s.ind == null ? Math.round(s.tas) : Math.round(s.ind); },
+  outcome(s, v) {
+    let out, why;
+    if (s.end === "overspeed") { out = 30; why = "Chasing the dead airspeed, the nose went down and the real speed went past the redline in cloud."; }
+    else if (s.end === "stall") { out = 30; why = "The nose came up, the real airspeed fell away, and the airplane stalled in cloud."; }
+    else { out = Math.round(clamp(600 - s.maxDev * 0.6, 200, 600)); why = `Kept the airplane under control. Largest unplanned altitude change: ${Math.round(s.maxDev)} ft.`; }
+    let proc = 0; const notes = [];
+    const fc = s.acts.findIndex(x => x === "dive" || x === "pull" || x === "power"), fx = s.acts.indexOf("cross"); const ok1 = fc < 0 || (fx >= 0 && fx < fc); proc += ok1 ? 110 : 0; notes.push(["Held pitch and power until the instruments were cross-checked", ok1]);
+    proc += s.cross ? 60 : 0; notes.push(["Cross-checked the other instruments", s.cross]);
+    proc += s.heat ? 60 : 0; notes.push(["Pitot heat on", s.heat]);
+    const atcLate = s.atc && s.acts.indexOf("atc") > s.acts.indexOf("hold") && s.acts.indexOf("hold") >= 0; proc += atcLate ? 35 : 0; notes.push(["Told ATC once the airplane was under control", atcLate]);
+    proc += s.exit ? 35 : 0; notes.push(["Got out of the icing", s.exit]);
+    return { out, proc, why, notes };
+  },
+  expert(s) { if (s.beat === 0 || s.pitch !== 0 || s.full) return "hold"; if (!s.cross) return "cross"; if (!s.heat) return "heat"; if (!s.atc) return "atc"; if (!s.exit) return "exit"; return "hold"; }
+};
+
+// ---------- 4. Hot-air balloon: wires ahead ----------
+const WR = {
+  dt: 3, wireH: 40, equator: 40,
+  make(r) { return { alt: Math.round(60 + 50 * r()), gs: +(10 + 5 * r()).toFixed(1), dist: Math.round(60 + 130 * r()) }; },
+  init(v) { return { alt: v.alt, vz: -6.7, x: 0, burns: [], ripped: false, secured: false, briefed: false, beat: 0, firstAct: null, decidedAt: null, flip: false, end: null, contact: null, landVz: 0, minClear: 99 }; },
+  startleActs: [["shout", "Shout to everyone: hold on!"], ["burn", "Burn! Climb over them"], ["rip", "Pull the vent: get down before the wires"]],
+  acts(s) { if (s.end) return []; const L = [];
+    if (!s.ripped) L.push(["burn", "Burn (a long blast) to climb over the wires", "aviate"]);
+    if (!s.ripped) L.push(["rip", "Vent hard and land before the wires", "aviate"]);
+    if (s.ripped) L.push(["holdvent", "Keep venting; ride it down", "aviate"]);
+    if (!s.ripped && s.burns.length) L.push(["coast", "Stop burning; let it fly", "aviate"]);
+    if (!s.secured) L.push(["secure", "Fuel off at the tanks, vent the lines, pilot lights out", "checklist"]);
+    if (!s.briefed) L.push(["brief", "Brief the passengers: landing position, hold on", "communicate"]);
+    return L; },
+  sim(s, v, k) {   // one beat of flight; also used by the expert to look ahead
+    if (k === "burn") { if (s.ripped) s.flip = true; s.burns.push(s.beat); if (s.decidedAt == null) s.decidedAt = s.beat; }
+    else if (k === "rip") { if (s.burns.length) s.flip = true; s.ripped = true; if (s.decidedAt == null) s.decidedAt = s.beat; }
+    else if (k === "secure") s.secured = true; else if (k === "brief") s.briefed = true; else if (k === "shout") { if (s.decidedAt == null) s.shouted = true; }
+    // heat reaches the envelope a few seconds after the burn: lift builds one beat later, toward about 600 ft/min up
+    const lift = s.burns.filter(b => b === s.beat - 1).length * 3 + s.burns.filter(b => b === s.beat - 2).length * 5 + s.burns.filter(b => b === s.beat - 3).length * 4;
+    if (s.ripped) s.vz += clamp(-25 - s.vz, -10, 10); else s.vz += clamp(-6.7 - s.vz, -1.5, 1.5) + lift;
+    s.vz = clamp(s.vz, -25, 10);
+    const x0 = s.x; s.x += v.gs * this.dt; s.alt += s.vz * this.dt; s.beat++;
+    if (s.alt <= 0 && s.x <= v.dist + 5) { s.alt = 0; s.end = "landed"; s.landVz = s.vz; return; }
+    if (x0 < v.dist && s.x >= v.dist) { const f = (v.dist - x0) / (s.x - x0), a = s.alt - s.vz * this.dt * (1 - f); s.minClear = a - this.wireH;
+      if (a >= this.wireH + 5) { s.end = "cleared"; return; }
+      s.contact = this.wireH - a < this.equator ? "below" : "above"; s.end = "contact"; return; }
+    if (s.alt <= 0) { s.alt = 0; s.end = "landed"; s.landVz = s.vz; }
+    if (s.beat > 20) s.end = "cleared";
+  },
+  step(s, v, k) { if (s.firstAct == null) s.firstAct = k; this.sim(s, v, k); },
+  outcome(s, v) {
+    let out, why;
+    if (s.end === "cleared") { out = s.minClear < 15 ? 480 : 600; why = s.minClear < 15 ? `Cleared the wires by about ${Math.max(0, Math.round(s.minClear))} ft. Too close.` : "Climbed clear of the wires with room to spare."; }
+    else if (s.end === "landed") { const hard = -s.landVz; out = hard > 24 ? 470 : 560; why = `Landed short of the wires${hard > 15 ? ", a hard but survivable arrival" : ""}.`; if (!s.secured) { out -= 120; why += " The fuel was still on at touchdown."; } }
+    else { out = s.contact === "above" ? (s.secured ? 260 : 140) : (s.secured ? 70 : 0); why = `The ${s.contact === "above" ? "upper" : "lower"} part of the envelope hit the wires${s.contact === "below" ? ": the worst place, near the flying wires and burner" : ""}.${s.secured ? " Fuel was secured." : " Fuel was still on."}`; }
+    let proc = 0; const notes = [];
+    const quick = s.decidedAt != null && s.decidedAt <= 1; proc += quick ? 80 : 0; notes.push(["Committed to a plan within a few seconds", quick]);
+    const sec = s.secured || s.end === "cleared"; proc += sec ? 110 : 0; notes.push([s.end === "cleared" ? "Fuel left on: correct, you were climbing clear" : "Fuel secured before contact or touchdown", sec]);
+    proc += s.briefed ? 60 : 0; notes.push(["Passengers briefed", s.briefed]);
+    proc += !s.flip ? 50 : 0; notes.push(["One plan, no flip-flopping", !s.flip]);
+    return { out, proc, why, notes };
+  },
+  plan(s, v) { const tryK = k => { const c = JSON.parse(JSON.stringify(s)); let n = 0; this.sim(c, v, k); while (!c.end && n++ < 25) this.sim(c, v, k === "burn" && c.beat <= s.beat + 2 ? "burn" : k === "rip" ? "holdvent" : "coast"); return this.outcome(c, v).out + (c.end === "cleared" && c.minClear < 15 ? -200 : 0); };
+    return tryK("burn") >= tryK("rip") ? "burn" : "rip"; },
+  expert(s, v) { if (s.decidedAt == null) return this.plan(s, v); if (!s.ripped && s.burns.length && s.beat - s.burns[s.burns.length - 1] < 2 && s.burns.length < 3 && (s.alt < this.wireH + 60)) return "burn"; if (!s.secured && (s.ripped || s.alt < 60)) return "secure"; if (!s.briefed) return "brief"; if (!s.secured) return "secure"; return s.ripped ? "holdvent" : "coast"; }
+};
+
+const SCN = { ef: EF, sh: SH, na: NA, wr: WR };
+// reflexes that make things worse in each emergency
+const WRONG = { ef: ["climb", "turnback"], sh: ["pull", "poweronly"], na: ["dive", "pull", "power"], wr: ["shout"] };
+const RS = { per: 3 };
+// a mission = three seeded variants of one emergency. Each starts startled: narrowed view, reflex options, until you Reset.
+function rsNew(m, seed) { const r = rng(seed * 101 + { ef: 1, sh: 2, na: 3, wr: 4 }[m]), S = SCN[m]; const vars = Array.from({ length: RS.per }, () => S.make(r)); const g = { kind: "rs", m, seed, vars, k: 0, rec: [], over: false }; rsStart(g); return g; }
+function rsStart(g) { const S = SCN[g.m]; g.st = S.init(g.vars[g.k]); g.startle = STARTLE_BEATS; g.resetAt = null; g.trace = []; }
+function rsActs(g) { const S = SCN[g.m], v = g.vars[g.k];
+  if (g.startle > 0) { const L = S.startleActs.map(([k, l]) => [k, l, "reflex"]), r = rng(g.seed * 13 + g.k * 7 + 5);   // order shuffled per flight, so position is no clue
+    for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L.concat([["reset", "Reset: breathe, look, name the problem", "reset"]]); }
+  const L = S.acts(g.st, v); if (g.m === "ef" && g.st.mode === "glide" && g.st.field && g.st.secured) L.push(["glideout", "Hold 68 kt all the way to touchdown", "aviate"]); return L; }
+function rsStep(g, a) {
+  if (g.over) return; const S = SCN[g.m], v = g.vars[g.k], k = a.k;
+  g.trace.push({ k, startled: g.startle > 0, alt: g.st.alt });
+  if (k === "reset") { g.resetAt = g.st.beat || 0; g.startle = 0; S.step(g.st, v, "reset"); }
+  else if (k === "glideout") { let n = 0; while (!g.st.end && n++ < 40) S.step(g.st, v, "hold"); }
+  else { S.step(g.st, v, k); if (g.startle > 0) g.startle--; }
+  if (g.st.end) { const o = S.outcome(g.st, v); g.rec.push({ k: g.k, ...o, trace: g.trace, reset: g.resetAt, total: o.out + o.proc }); g.k++; if (g.k >= RS.per) g.over = true; else rsStart(g); }
+}
+// the trained pilot: gives the aircraft its one immediate action if it needs it, then resets, then works the problem
+function rsExpert(g) { const S = SCN[g.m]; let k = S.expert(g.st, g.vars[g.k]); if (k === "hold" && g.m === "ef" && rsActs(g).some(a => a[0] === "glideout")) k = "glideout"; if (g.startle > 0) return { k: rsActs(g).some(a => a[0] === k && a[2] === "reflex") && !(g.m === "sh" && g.st.cleared) ? k : "reset" }; return { k }; }
+// the reflex: grab the first, loudest option during the startle, then muddle through
+function rsNaive(g) { const S = SCN[g.m]; if (g.startle > 0) return { k: S.startleActs[0][0] }; const L = S.acts(g.st, g.vars[g.k]); return { k: (L.find(x => x[2] === "communicate") || L[0])[0] }; }
+const rsPoints = g => g.rec.reduce((s, r) => s + r.total, 0);
+function runRS(m, seed, bot) { const g = rsNew(m, seed), f = typeof bot === "function" ? bot : bot === "expert" ? rsExpert : rsNaive; let n = 0; while (!g.over && n++ < 200) rsStep(g, f(g)); return g; }
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261027-0641Z", STAMP = "2026-10-27T06:41:58Z", KEY = "reset.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+
+
+const ADV = { off: ["Off", "No hints. Just you and the airplane."], nudge: ["Nudge", "After the startle, flags choices that break the priority order: aviate, navigate, communicate."], coach: ["Coach", "After the startle, highlights the trained pilot's next action and why. Saved as an assisted run."] };
+const MIS = {
+  ef: { icon: "🛩️", name: "Dead air", tag: "The engine quits on the climb-out, a few hundred feet up." },
+  sh: { icon: "📢", name: "The horn", tag: "Stall warning in the turn to final." },
+  na: { icon: "🌫️", name: "The needle drops", tag: "In cloud, the airspeed falls to zero." },
+  wr: { icon: "🎈", name: "Wires!", tag: "A hot-air balloon, low and descending, with power lines ahead." }
+};
+const ORDER = ["ef", "sh", "na", "wr"];
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${"flight " + Math.min(G.k + 1, RS.per) + " of " + RS.per} · ${ADV[c.adv][0].toLowerCase()}` : "startle · reset · fly the airplane"; }
+function pbKey(m, a) { return m + (a ? "+coach" : ""); }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+let G = null, FB = null;
+function build(c) { const g = rsNew(c.m, c.seed); for (const a of c.actions) rsStep(g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; KPREV = -1; SHOWOUT = false; save(); G = build(store.cur); go("play"); }
+function renderPlay() {
+  const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
+  if (!G) G = build(store.cur);
+  playRS(); hdr();
+}
+function act(a) { const c = store.cur; c.actions.push(a); rsStep(G, a); save(); if (G.k !== KPREV || G.over) { SHOWOUT = true; } renderPlay(); }
+function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+const adv = () => store.cur.adv;
+const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
+const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
+
+// ===== the flights =====
+let PRE = true, KPREV = -1, SHOWOUT = false, TRIG = null, TOUCHED = false;
+document.addEventListener("pointerdown", () => { TOUCHED = true; }, { once: true });
+const ALARM = { ef: "ENGINE QUIT", sh: "STALL WARNING", na: "AIRSPEED 0", wr: "WIRES!" };
+const CALM = {
+  ef: v => `Full power, climbing out at 74 kt. The runway is behind you. Passing ${v.alt - 150} feet…`,
+  sh: v => `Turning base to final, ${v.alt} ft, a little slow. The runway slides into view…`,
+  na: v => `In cloud at ${v.alt.toLocaleString()} ft, autopilot off, light rime on the wings. Cruise power, level. All quiet…`,
+  wr: v => `A lovely morning flight, descending toward a landing field at ${v.alt} ft, drifting at ${Math.round(v.gs / 1.69)} kt. A passenger points at the scenery…` };
+function panel(g) {
+  const s = g.st, v = g.vars[g.k], m = g.m, I = (k, val, bad) => `<div class="ins${bad ? " bad" : ""}"><div class="k">${k}</div><div class="v">${val}</div></div>`;
+  if (m === "ef") return I("Altitude", Math.round(s.alt) + " ft", s.alt < 200) + I("Airspeed", Math.round(s.ias) + " kt", s.ias < 60) + I("Engine", "0 rpm", true) + I("Attitude", { climb: "climb", glide: "glide", turn: "turning", stretch: "nose high" }[s.mode], s.mode !== "glide");
+  if (m === "sh") { const vs = SH.vs(s); return I("Altitude", Math.round(s.alt) + " ft", s.alt < 300) + I("Airspeed", Math.round(s.ias) + " kt", s.ias < vs + 4) + I("Bank", s.bank + "°", s.bank > 0) + I("Stalls at", Math.round(vs) + " kt") + I("Power", s.power ? "full" : "idle"); }
+  if (m === "na") return I("Airspeed", NA.shown(s) + " kt", s.ind != null) + I("Attitude", (s.pitch > 0 ? "+" : "") + s.pitch + "° pitch", s.pitch !== 0) + I("Altitude", Math.round(s.alt).toLocaleString() + " ft", Math.abs(s.alt - v.alt) > 300) + I("GPS groundspeed", Math.round(s.tas + v.wind) + " kt") + I("Power", s.full ? "full" : "2,300 rpm");
+  const t = (v.dist - s.x) / v.gs; return I("Basket height", Math.round(s.alt) + " ft", s.alt < 45) + I("Vertical speed", Math.round(s.vz * 60) + " ft/min", s.vz < -3) + I("Wires ahead", Math.max(0, Math.round(v.dist - s.x)) + " ft") + I("Time to wires", t > 0 ? Math.round(t) + " s" : "—", t < 8) + I("Wire height", "40 ft");
+}
+function extra(g) {   // the known quantities a reset brings into view
+  const s = g.st, v = g.vars[g.k];
+  if (g.m === "ef" && !s.field) return `<p class="sub">Height needed to glide to each: ${v.fields.map(f => `${f.name}: about ${Math.round(EF.need(f))} ft`).join(" · ")} · runway behind you: about ${Math.round(v.rwyBack * 6076 / EF.ratio + 300)} ft including the turn.</p>`;
+  if (g.m === "wr" && s.decidedAt == null) return `<p class="sub">A burn takes several seconds to turn into lift. You have about ${Math.max(0, Math.round((v.dist - s.x) / v.gs))} seconds before the wires.</p>`;
+  return "";
+}
+function playRS() {
+  const g = G;
+  if (SHOWOUT && g.rec.length) return playOutcome();
+  if (g.over) return finish();
+  if (KPREV !== g.k) { KPREV = g.k; PRE = g.trace.length === 0; }
+  const v = g.vars[g.k], m = g.m;
+  if (PRE) {
+    $("playBody").innerHTML = `<div class="card"><span class="act">Flight ${g.k + 1} of ${RS.per}</span><div class="calm"><p style="font-size:17px">${esc(CALM[m](v))}</p><p class="sub">Keep your eyes on the screen.</p></div></div>`;
+    clearTimeout(TRIG); TRIG = setTimeout(() => { PRE = false; renderPlay(); const b = document.querySelector("#playBody .card"); if (b) b.classList.add("shake"); try { if (TOUCHED && navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {} }, window.__FAST ? 50 : 1600 + 2600 * Math.random());
+    return;
+  }
+  const startled = g.startle > 0, L = rsActs(g), sec = g.st.beat * SCN[m].dt, ex = !startled ? rsExpert(g).k : null;
+  const last = g.trace[g.trace.length - 1], lastLbl = last ? (last.k === "reset" ? "You reset." : "") : "";
+  let nudge = "";
+  if (adv() === "nudge" && !startled && last && !last.startled) { const cats = g.trace.filter(t => !t.startled).map(t => t.k); const lk = last.k;
+    if ((lk === "mayday" || lk === "announce" || lk === "atc" || lk === "brief") && ((m === "ef" && G.st.mode !== "glide") || (m === "sh" && !G.st.cleared) || (m === "na" && G.st.pitch !== 0))) nudge = "You talked before the aircraft was under control. Aviate first.";
+    else if (m === "ef" && G.st.mode === "climb") nudge = "The nose is still up and the airspeed is falling. Without an engine, that ends in a stall.";
+    else if (m === "na" && (lk === "dive" || lk === "pull")) nudge = "The airplane was flying fine. The instrument failed, not the airplane.";
+    else if (m === "sh" && lk === "pull") nudge = "Pulling raises the angle of attack. The stall warning wants the opposite."; }
+  $("playBody").innerHTML = `<div class="card ${startled ? "startled" : ""}"><span class="act">Flight ${g.k + 1} of ${RS.per}</span> <span class="clock">· ${sec} s</span>
+      <div class="alarm" role="alert">${ALARM[m]}</div>
+      <div class="panel">${panel(g)}</div>
+      ${startled ? `<p class="sub" style="margin:4px 0 0">Your heart is pounding and the panel is a blur.</p>` : `<p class="sub" style="margin:4px 0 0">${esc(lastLbl)} The panel is clear.</p>${extra(g)}`}</div>
+    <div class="card">${L.map(([k, l, c]) => `<button class="ghost do${adv() === "coach" && k === ex ? " best" : ""}" data-k="${esc(k)}"><span class="cat ${c}">${c}</span>${esc(l)}</button>`).join("")}
+      ${nudge ? note(`<b class="tag">Advisor</b>${esc(nudge)}`, "adv") : ""}
+      ${!startled ? coachNote(coachWhy(g, ex)) : ""}
+      ${pace(g.k, RS.per, `flight ${g.k + 1} of ${RS.per}`, `${g.rec.length} done`)}</div>${quitHTML()}`;
+  document.querySelectorAll(".do").forEach(b => b.onclick = () => { act({ k: b.dataset.k }); window.scrollTo({ top: 0 }); });
+  wireQuit();
+}
+function coachWhy(g, k) {
+  const m = g.m, s = g.st;
+  const W = { nose: "Without the engine, the climb attitude bleeds airspeed fast. Glide attitude first, everything else second.", hold: m === "na" ? "Hold what was working. The airplane hasn't changed; only the indicator has." : "Keep flying the airplane while you work the problem.", trouble: "There's height for one quick check. Fuel selector, mixture, mags.", mayday: "The airplane is flying and a field is chosen. Now tell someone.", secure: "Before touchdown: fuel and ignition off, master off after the flaps, door unlatched.", recover: "Reduce the angle of attack: nose down, wings level, power. That's the most important action in any stall.", climb: "The warning is gone. Pitch for best rate and climb away.", flaps: "Positive climb established. Now the flaps can come up in stages.", announce: "Climbing and stable. Tell the traffic you're going around.", holdclimb: "Keep climbing straight ahead.", cross: "Prove which instrument is lying: attitude, altimeter, VSI, GPS groundspeed and RPM all agree that the airplane is fine.", heat: "Pitot heat clears the ice that caused this.", atc: "Under control. Now tell ATC what's happening.", exit: "Get out of the icing conditions.", burn: "There's time for heat to turn into lift and clear the wires with margin.", rip: "There isn't time for a burn to lift you clear. Get down before the wires.", holdvent: "Committed. Keep venting.", glideout: "Field chosen, call made, airplane secured. Fly the airplane all the way to the ground.", coast: "Climbing clear. Let the burn work.", brief: "Passengers need to know how to brace." };
+  if (k && k.startsWith("field:")) { const f = g.vars[g.k].fields.find(x => x.id === k.slice(6)); return `Pick ${f.name}: reachable from here, and the best surface you can make. Decide now, while there's still height to turn.`; }
+  return W[k] || "";
+}
+function playOutcome() {
+  const g = G, r = g.rec[g.rec.length - 1];
+  $("playBody").innerHTML = `<div class="card"><span class="act">Flight ${r.k + 1} of ${RS.per}: debrief</span><h2 style="margin-top:4px">${r.out >= 450 ? "Safe" : r.out >= 200 ? "Survived, with damage" : "Lost"}</h2><p>${esc(r.why)}</p>
+    <ul class="sub">${r.notes.map(([t, ok]) => `<li>${ok ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>
+    <p class="sub">${r.reset != null ? `You reset after ${r.reset * SCN[g.m].dt} s.` : "You never reset."} Actions while startled: ${r.trace.filter(t => t.startled && t.k !== "reset").map(t => esc(t.k) + (WRONG[g.m].includes(t.k) ? " ✗" : "")).join(", ") || "none"}.</p>
+    <button class="big" id="nx">${g.over ? "See the debrief" : "Next flight"}</button></div>`;
+  $("nx").onclick = () => { SHOWOUT = false; if (g.over) finish(); else renderPlay(); window.scrollTo({ top: 0 }); };
+}
+
+// ===== finish & debrief =====
+function finish() {
+  const c = store.cur, g = G;
+  let you, ex, nv;
+  ex = rsPoints(runRS(c.m, c.seed, "expert")); you = rsPoints(g); nv = rsPoints(runRS(c.m, c.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
+  const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, score, grade: gr, naiveS, prev };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { ef: "first instinct", sh: "first instinct", na: "first instinct", wr: "first instinct" };
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
+  const g = build(L), m = MIS[L.m];
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same three flights as the trained pilot.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+  debRS(g);
+}
+function debRS(g) {
+  const E = runRS(g.m, g.seed, "expert"), reflex = g.rec.reduce((n, r) => n + r.trace.filter(t => t.startled && WRONG[g.m].includes(t.k)).length, 0), procP = g.rec.reduce((s, r) => s + r.proc, 0) / (RS.per * 300), outS = g.rec.reduce((s, r) => s + r.out, 0), outE = E.rec.reduce((s, r) => s + r.out, 0), resets = g.rec.filter(r => r.reset != null).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Outcomes", v: outS, good: outE * 0.9, ok: outE * 0.6, hi: true, show: `${outS} (trained pilot ${outE})`, dir: "High.", why: "How each flight ended." },
+    { name: "Procedure", v: procP * 100, good: 85, ok: 60, hi: true, show: pct(procP), dir: "Ideally 100%.", why: "Priority order, memory items and checklists done in the expected way." },
+    { name: "Wrong reflexes", v: reflex, good: 0, ok: 1, hi: false, show: reflex, dir: "None.", why: "Startled actions that made things worse: pulling up near a stall, chasing a dead instrument, turning back, talking instead of flying." },
+    { name: "Flights where you reset", v: resets, good: RS.per, ok: 1, hi: true, show: `${resets} of ${RS.per}`, dir: "Every time.", why: "A deliberate reset turns the startle off and the thinking back on." }]);
+  $("dRevealH").textContent = "Flight by flight";
+  $("dReveal").innerHTML = g.rec.map((r, i) => `<p><b>Flight ${i + 1}</b>: ${esc(r.why)} <span class="sub">(${r.out} + ${r.proc}; trained pilot ${E.rec[i].total})</span><br><span class="sub">You: ${r.trace.map(t => (t.startled ? "⚡" : "") + esc(t.k.replace("field:", "field "))).join(" → ")}</span><br><span class="sub">Trained pilot: ${E.rec[i].trace.map(t => (t.startled ? "⚡" : "") + esc(t.k.replace("field:", "field "))).join(" → ")}</span></p>`).join("") + '<p class="sub">⚡ = chosen while startled.</p>';
+  const L = { ef: "When the engine quits in a climb, the airplane gives you a second or two before the airspeed is gone. That second belongs to the nose: glide attitude first, then reset and choose a field while you still have the height to turn to it. The turn back is the tempting reflex, and at these heights it doesn't work.", sh: "The stall warning near the ground triggers the strongest wrong instinct in flying: pull away from the ground. The angle of attack is the problem, so the fix is the opposite: nose down, wings level, power. Then climb, flaps up in stages, and tell people.", na: "When an instrument fails, the airplane is usually fine. This is the emergency where the reset is nearly free and the reflex is deadly. Sit on your hands, hold the pitch and power that were working, prove which instrument is lying, then fix the cause.", wr: "In a balloon, heat takes seconds to become lift, so the decision has to come early. Reset fast, read the two numbers that matter (height and time to the wires), commit to climbing over or landing short, and secure the fuel before anything touches anything." };
+  $("dLesson").innerHTML = `<p>${L[g.m]}</p><p>Across all four: <b>fly first, then reset, then lead</b>. If the aircraft needs one trained action this second, give it that action; then calm down, observe, outline the problem, and lead with a plan, staying ahead of the aircraft. Talk to people once the aircraft is under control.</p><p class="sub">Simplified training model with generic aircraft. Fly your POH/AFM and your instructor's procedures.</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; KPREV = -1; SHOWOUT = false; save(); G = build(store.cur); go("play"); };
+$("dHome").onclick = () => go("home");
+
+// ===== ARCD kit: charts =====
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+
+
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("rs.t", "1"); localStorage.removeItem("rs.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+let FIN = false;
+if (store.cur) { try { G = build(store.cur); if (G.over) FIN = true; } catch (e) { store.cur = null; G = null; } save(); }
+if (FIN) finish(); else go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
