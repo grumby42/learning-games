@@ -1,6 +1,7 @@
 """Rebuild index.html and README.md from games.json.
 
-To add a game: put its HTML file here, add an entry to games.json, run `python3 build_index.py`.
+To add a game: put its HTML file here, two 400 x 300 gameplay pictures in thumbs/ (NAME_light.webp and
+NAME_dark.webp), add an entry to games.json, run `python3 build_index.py`.
 Stops with an error if a listed file is missing, or a game file isn't listed.
 """
 import datetime
@@ -42,11 +43,22 @@ data = [
 # menu.js is written into the page, so the menu stays a single file
 script = f'const BUILD = "{build}", GAMES = {json.dumps(data, ensure_ascii=False)};\n'.replace("</", "<\\/") + (here / "menu.js").read_text()
 cards, rows = [], []
+
+
+def thumb(g):
+    """A small gameplay picture, one for light screens and one for dark."""
+    name = pathlib.Path(g["file"]).stem if "file" in g else g["name"].lower()
+    for mode in ("light", "dark"):
+        if not (here / "thumbs" / f"{name}_{mode}.webp").exists():
+            raise SystemExit(f"No picture thumbs/{name}_{mode}.webp")
+    return f'<picture><source srcset="thumbs/{name}_dark.webp" media="(prefers-color-scheme:dark)"><img src="thumbs/{name}_light.webp" alt="" width="400" height="300" loading="lazy" decoding="async"></picture>'
+
+
 for gr in groups:
     cards.append(f"<h2>{html.escape(gr['name'])}</h2>\n<ul>")
     for g in gr["games"]:
         link, tag = g.get("file") or g["url"], game_build(g["file"]) if "file" in g else "online"
-        cards.append(f'<li><a href="{html.escape(link)}"{' data-f="' + html.escape(g["file"]) + '"' if "file" in g else ""}><b>{html.escape(g["name"])}</b><span>{html.escape(g["about"])}</span><em class="pr"></em><small>{tag}</small></a></li>')
+        cards.append(f'<li><a href="{html.escape(link)}"{' data-f="' + html.escape(g["file"]) + '"' if "file" in g else ""}>{thumb(g)}<b>{html.escape(g["name"])}</b><span>{html.escape(g["about"])}</span><em class="pr"></em><small>{tag}</small></a></li>')
         rows.append(f"| [{g['name']}]({link}) | {g['about']} | {tag} |")
     cards.append("</ul>")
 
@@ -69,8 +81,13 @@ main{{max-width:960px;margin:0 auto;padding:24px 16px 40px}}
 h1{{font-size:28px;margin:0 0 6px}}
 h2{{font-size:17px;margin:28px 0 10px}}
 p{{color:var(--ink2);margin:0}}
-ul{{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+ul{{list-style:none;margin:0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}}
 a{{display:flex;flex-direction:column;gap:4px;height:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none}}
+li a{{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto auto auto 1fr;gap:3px 12px;padding:12px}}
+li picture{{grid-row:1/5}}
+li img{{display:block;width:120px;height:90px;object-fit:cover;border:1px solid var(--line);border-radius:8px;background:var(--bg)}}
+li b,li span,li em,li small{{grid-column:2;min-width:0}}
+li small{{align-self:end}}
 a:hover,a:focus-visible{{border-color:var(--acc);outline:none}}
 b{{color:var(--acc)}}
 span{{font-size:14px}}
@@ -125,9 +142,9 @@ footer{{margin-top:32px;color:var(--ink2);font:11px ui-monospace,monospace}}
 
 Generated (UTC): {stamp}
 
-Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
+Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
-To add a game, put its file here, add it to `games.json` with its missions and skills, and run `python3 build_index.py`.
+To add a game, put its file here and two gameplay pictures in `thumbs/`, add it to `games.json` with its missions and skills, and run `python3 build_index.py`.
 
 | Game | About | Build |
 |---|---|---|

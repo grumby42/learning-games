@@ -1,10 +1,10 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T22:57:22Z
+Generated (UTC): 2026-12-27T23:03:56Z
 
-Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
+Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
-To add a game, put its file here, add it to `games.json` with its missions and skills, and run `python3 build_index.py`.
+To add a game, put its file here and two gameplay pictures in `thumbs/`, add it to `games.json` with its missions and skills, and run `python3 build_index.py`.
 
 | Game | About | Build |
 |---|---|---|
