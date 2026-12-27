@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Underground</title>
-<!-- BUILD: ARCD-20261023-1808Z | SHIPPED: 2026-10-23T18:08:42Z -->
-<meta name="build-id" content="ARCD-20261023-1808Z">
-<meta name="shipped-utc" content="2026-10-23T18:08:42Z">
+<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<meta name="build-id" content="ARCD-20261227-1957Z">
+<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -120,6 +120,7 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
 .gauge2 b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
+/* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
 <body>
@@ -380,7 +381,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261023-1808Z", STAMP = "2026-10-23T18:08:42Z", KEY = "underground.v1";
+const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "underground.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";

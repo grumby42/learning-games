@@ -1,47 +1,46 @@
-{
- "groups": [
-  {"name": "Cyber and critical systems", "games": [
-   {"file": "clean-exit.html", "name": "Clean Exit", "about": "Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss."},
-   {"file": "first-foothold.html", "name": "First Foothold", "about": "Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted."},
-   {"file": "short-border.html", "name": "Short Border", "about": "Take and hold territory on a tangled network, with the odds shown before every attack."},
-   {"file": "hemmed-in.html", "name": "Hemmed In", "about": "Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time."},
-   {"file": "paid-passage.html", "name": "Paid Passage", "about": "Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's."},
-   {"file": "last-good-copy.html", "name": "Last Good Copy", "about": "Race three updates to release. Rivals can send you back, but only as far as your last good copy."},
-   {"file": "years-on-call.html", "name": "Years on Call", "about": "Live a whole security career, three years at a time. Split your time between work, learning, people and health."},
-   {"file": "set-and-sprung.html", "name": "Set and Sprung", "about": "Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails."},
-   {"file": "then-they-move.html", "name": "Then They Move", "about": "Guard a vault, then try to break into it, on a small board where the other side always gets a reply."},
-   {"file": "narrowband.html", "name": "Narrowband", "about": "Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers."},
-   {"file": "far-water.html", "name": "Far Water", "about": "Explore unknown routes, turn for home in time, and stake your money without going broke."},
-   {"file": "slow-country.html", "name": "The Slow Country", "about": "Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one."},
-   {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
-   {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},
+{"groups": [
+ {"name": "Cyber and critical systems", "games": [
+   {"file": "clean-exit.html", "name": "Clean Exit", "about": "Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss.", "skills": ["security", "plan"], "missions": {"l0": "Level 1: The loud one", "l1": "Level 2: The quiet one", "l2": "Level 3: No name on the door", "c0": "Case 1: The pipeline (2021)", "c1": "Case 2: The shipping line (2017)", "c2": "Case 3: The health service (2021)", "c3": "Case 4: The library (2023)", "c4": "Case 5: The trusted update (2020)", "c5": "Final boss: No malware at all (2023)"}},
+   {"file": "first-foothold.html", "name": "First Foothold", "about": "Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted.", "skills": ["evidence", "security"], "missions": {"jt": "The joint investigation", "fl": "The false flag"}},
+   {"file": "short-border.html", "name": "Short Border", "about": "Take and hold territory on a tangled network, with the odds shown before every attack.", "skills": ["opponent", "risk"], "missions": {"s0": "Three-way split", "s1": "The last zone"}},
+   {"file": "hemmed-in.html", "name": "Hemmed In", "about": "Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time.", "skills": ["opponent"], "missions": {"t0": "Box them in", "t1": "Two at large", "t2": "The one who looks ahead"}},
+   {"file": "paid-passage.html", "name": "Paid Passage", "about": "Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's.", "skills": ["risk", "plan"], "missions": {"g0": "First fees", "g1": "Easy money", "g2": "Held to ransom"}},
+   {"file": "last-good-copy.html", "name": "Last Good Copy", "about": "Race three updates to release. Rivals can send you back, but only as far as your last good copy.", "skills": ["risk", "opponent"], "missions": {"b0": "Three to release", "b1": "Flaky tests", "b2": "The crews that plan"}},
+   {"file": "years-on-call.html", "name": "Years on Call", "about": "Live a whole security career, three years at a time. Split your time between work, learning, people and health.", "skills": ["plan", "people"], "missions": {"y0": "First job to last", "y1": "Starting over at 40", "y2": "Always on call"}},
+   {"file": "set-and-sprung.html", "name": "Set and Sprung", "about": "Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails.", "skills": ["security", "systems"], "missions": {"s0": "One thing sets off another", "s1": "Crying wolf", "s2": "The one who studies you"}},
+   {"file": "then-they-move.html", "name": "Then They Move", "about": "Guard a vault, then try to break into it, on a small board where the other side always gets a reply.", "skills": ["opponent"], "missions": {"c0": "Hold the vault", "c1": "Think like them", "c2": "Both sides of the board"}},
+   {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong.", "skills": ["security", "evidence"], "missions": {"inbox": "Monday inbox", "sms": "Pocket", "desk": "The help desk", "wire": "Wire Friday", "room": "The locked room"}},
+   {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes.", "skills": ["security", "systems"], "missions": {"logic": "Ladder logic", "zones": "Zones and conduits", "replay": "The replay", "hub": "The intermodal hub"}},
    {"url": "https://grumby42.github.io/uptime/", "name": "Uptime", "about": "A security-analyst RPG in several editions. It has its own repo, so this link needs a connection."}]},
-  {"name": "Markets and strategy", "games": [
-   {"file": "bullwhip.html", "name": "Bullwhip", "about": "Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage."},
-   {"file": "casebook.html", "name": "Casebook", "about": "Real business decisions and security breaches, with only what the people in the room knew."},
-   {"file": "creative-destruction.html", "name": "Creative Destruction", "about": "Price wars, launches, disruption and the marketplace nobody wants to join first."},
-   {"file": "loadfactor.html", "name": "Load Factor", "about": "Fares, overbooking and routes for a product that spoils when the door closes."},
-   {"file": "clipmind.html", "name": "ClipMind", "about": "One long game about a machine that makes paperclips and doesn't stop."},
-   {"file": "square-law.html", "name": "Square Law", "about": "Build, scout and fight in a strategy game against hidden opponents."}]},
-  {"name": "Emergencies and command", "games": [
-   {"file": "command.html", "name": "Command", "about": "Plan, give clear intent, and build an organization while the emergency grows."},
-   {"file": "reset.html", "name": "Reset", "about": "The first seconds after a shock, and how to get your judgment back."}]},
-  {"name": "Air, sea and underground", "games": [
-   {"file": "ballast.html", "name": "Ballast", "about": "Sixteen real balloon journeys, flown again from the records."},
-   {"file": "envelope.html", "name": "Envelope", "about": "Fly a hot-air balloon by burning early and picking the right wind."},
-   {"file": "wayfinder.html", "name": "Wayfinder", "about": "Cross oceans by the pole star, a star compass and the longitude problem."},
-   {"file": "datum.html", "name": "Datum", "about": "Search for something lost, and learn from the places it wasn't."},
-   {"file": "underground.html", "name": "Underground", "about": "A cave diver's gas and a mine's ore: how much to spend and how much to keep."}]},
-  {"name": "Living systems", "games": [
-   {"file": "red-queen.html", "name": "Red Queen", "about": "Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution."},
-   {"file": "keystone.html", "name": "Keystone", "about": "Fisheries, kelp, invasions, returning wolves and food webs."},
-   {"file": "regrowth.html", "name": "Regrowth", "about": "Restore a scattered landscape on a budget, with the people who live there."},
-   {"file": "kindling.html", "name": "Kindling", "about": "Growth, brittleness and release in forests, farms and fisheries."}]},
-  {"name": "History, time and chance", "games": [
-   {"file": "cauldron.html", "name": "Cauldron", "about": "Design fair tests for a court full of potions."},
-   {"file": "dynasty.html", "name": "Dynasty", "about": "Why ruling houses rise and fall, by two rival theories."},
-   {"file": "horizon.html", "name": "Horizon", "about": "Build a pyramid: bottlenecks, floods and estates."},
-   {"file": "timeline.html", "name": "Timeline", "about": "Compounding and chaos, with a time machine."},
-   {"file": "rosette.html", "name": "Rosette", "about": "Ancient dice and race games as a lesson in odds."}]}
+ {"name": "Markets and strategy", "games": [
+   {"file": "bullwhip.html", "name": "Bullwhip", "about": "Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage.", "skills": ["systems", "plan"], "missions": {"*": "The supply chain"}},
+   {"file": "casebook.html", "name": "Casebook", "about": "Real business decisions and security breaches, with only what the people in the room knew.", "skills": ["evidence", "risk"], "missions": {"cb": "The casebook", "cy": "The breach room"}},
+   {"file": "creative-destruction.html", "name": "Creative Destruction", "about": "Price wars, launches, disruption and the marketplace nobody wants to join first.", "skills": ["systems", "plan"], "missions": {"lc": "The learning curve", "la": "The launch", "ds": "The disruptor", "pf": "The tipping point"}},
+   {"file": "loadfactor.html", "name": "Load Factor", "about": "Fares, overbooking and routes for a product that spoils when the door closes.", "skills": ["risk", "plan"], "missions": {"fb": "Fare buckets", "ob": "Overbooking", "nw": "The network"}},
+   {"file": "clipmind.html", "name": "ClipMind", "about": "One long game about a machine that makes paperclips and doesn't stop.", "skills": ["systems"], "missions": {"*": "The long game"}},
+   {"file": "square-law.html", "name": "Square Law", "about": "Build, scout and fight in a strategy game against hidden opponents.", "skills": ["opponent", "plan"], "missions": {"*": "The campaign"}}]},
+ {"name": "Emergencies and command", "games": [
+   {"file": "command.html", "name": "Command", "about": "Plan, give clear intent, and build an organization while the emergency grows.", "skills": ["people", "plan"], "missions": {"tp": "Time to plan", "mil2": "Radios down", "ics1": "First on scene", "ics2": "It keeps growing"}},
+   {"file": "reset.html", "name": "Reset", "about": "The first seconds after a shock, and how to get your judgment back.", "skills": ["people"], "missions": {"ef": "Dead air", "sh": "The horn", "na": "The needle drops", "wr": "Wires!"}}]},
+ {"name": "Air, sea and underground", "games": [
+   {"file": "ballast.html", "name": "Ballast", "about": "Sixteen real balloon journeys, flown again from the records.", "skills": ["plan", "evidence"], "missions": {"mg": "The paper-makers", "ch": "First lift", "tl": "Two firsts", "sb": "The night aeronaut", "gl": "The cold ascent", "lo": "Eyes in the sky", "pa": "Balloon post", "my": "Carlotta", "an": "The Eagle", "jp": "Into the stratosphere", "kx": "Excelsior", "vg": "Clouds of Venus", "de": "Across the Atlantic", "or": "Around the world", "fs": "Solo", "ln": "Station-keeping"}},
+   {"file": "envelope.html", "name": "Envelope", "about": "Fly a hot-air balloon by burning early and picking the right wind.", "skills": ["plan", "risk"], "missions": {"level": "Level off", "layers": "Steer by layers", "box": "The box", "morning": "Morning call"}},
+   {"file": "wayfinder.html", "name": "Wayfinder", "about": "Cross oceans by the pole star, a star compass and the longitude problem.", "skills": ["evidence", "plan"], "missions": {"ls": "The pole star", "sc": "The star compass", "lg": "Longitude"}},
+   {"file": "datum.html", "name": "Datum", "about": "Search for something lost, and learn from the places it wasn't.", "skills": ["evidence"], "missions": {"wreck": "The wreck", "boat": "The quiet boat", "cry": "Is anything out there?"}},
+   {"file": "underground.html", "name": "Underground", "about": "A cave diver's gas and a mine's ore: how much to spend and how much to keep.", "skills": ["risk", "plan"], "missions": {"cave": "Thirds", "pit": "Cutoff", "gc": "Grade control"}}]},
+ {"name": "Living systems", "games": [
+   {"file": "slow-country.html", "name": "The Slow Country", "about": "Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one.", "skills": ["systems", "plan"], "missions": {"*": "Chapter one"}},
+   {"file": "red-queen.html", "name": "Red Queen", "about": "Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution.", "skills": ["systems", "opponent"], "missions": {"br": "The breeder", "sb": "Superbug", "lt": "The last thirty", "hd": "Hawks and doves", "wh": "The moving rust"}},
+   {"file": "keystone.html", "name": "Keystone", "about": "Fisheries, kelp, invasions, returning wolves and food webs.", "skills": ["systems", "evidence"], "missions": {"fish": "The fishery", "kelp": "The kelp coast", "inv": "The invasion", "wolf": "The wolves return", "puz": "Food web puzzle"}},
+   {"file": "regrowth.html", "name": "Regrowth", "about": "Restore a scattered landscape on a budget, with the people who live there.", "skills": ["systems", "people"], "missions": {"pw": "The patchwork", "is": "The island", "sh": "The living stumps"}},
+   {"file": "kindling.html", "name": "Kindling", "about": "Growth, brittleness and release in forests, farms and fisheries.", "skills": ["systems", "risk"], "missions": {"fs": "Fire season", "op": "The one potato", "cb": "The cod banks"}}]},
+ {"name": "History, time and chance", "games": [
+   {"file": "far-water.html", "name": "Far Water", "about": "Explore unknown routes, turn for home in time, and stake your money without going broke.", "skills": ["risk"], "missions": {"c0": "Which way pays?", "c1": "Turn for home", "c2": "Never bet the ship"}},
+   {"file": "narrowband.html", "name": "Narrowband", "about": "Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers.", "skills": ["evidence"], "missions": {"c0": "Is anyone there?", "c1": "Find the picture", "c2": "Learn to count"}},
+   {"file": "cauldron.html", "name": "Cauldron", "about": "Design fair tests for a court full of potions.", "skills": ["evidence"], "missions": {"tr": "The trial", "wc": "The winner's curse", "se": "Stopping early"}},
+   {"file": "dynasty.html", "name": "Dynasty", "about": "Why ruling houses rise and fall, by two rival theories.", "skills": ["systems", "people"], "missions": {"sc": "The secular cycle", "fg": "Four generations", "ll": "The long line"}},
+   {"file": "horizon.html", "name": "Horizon", "about": "Build a pyramid: bottlenecks, floods and estates.", "skills": ["plan", "systems"], "missions": {"bn": "The bottleneck", "fl": "The flood", "es": "The estates"}},
+   {"file": "timeline.html", "name": "Timeline", "about": "Compounding and chaos, with a time machine.", "skills": ["risk", "systems"], "missions": {"lb": "The long bequest", "bf": "The butterfly", "wc": "The wait calculation"}},
+   {"file": "rosette.html", "name": "Rosette", "about": "Ancient dice and race games as a lesson in odds.", "skills": ["risk", "opponent"], "missions": {"qd": "The four dice", "ur": "The Royal Game of Ur", "ow": "Oware"}}]}
  ]
 }

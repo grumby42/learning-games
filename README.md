@@ -1,47 +1,47 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T19:47:38Z
+Generated (UTC): 2026-12-27T19:59:34Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
-To add a game, put its file here, add it to `games.json`, and run `python3 build_index.py`.
+To add a game, put its file here, add it to `games.json` with its missions and skills, and run `python3 build_index.py`.
 
 | Game | About | Build |
 |---|---|---|
-| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-1807Z |
-| [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1807Z |
-| [Short Border](short-border.html) | Take and hold territory on a tangled network, with the odds shown before every attack. | ARCD-20261227-1807Z |
-| [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. | ARCD-20261227-1807Z |
-| [Paid Passage](paid-passage.html) | Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. | ARCD-20261227-1811Z |
-| [Last Good Copy](last-good-copy.html) | Race three updates to release. Rivals can send you back, but only as far as your last good copy. | ARCD-20261227-1816Z |
-| [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. | ARCD-20261227-1821Z |
-| [Set and Sprung](set-and-sprung.html) | Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails. | ARCD-20261227-1826Z |
-| [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. | ARCD-20261227-1830Z |
-| [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers. | ARCD-20261227-1851Z |
-| [Far Water](far-water.html) | Explore unknown routes, turn for home in time, and stake your money without going broke. | ARCD-20261227-1935Z |
-| [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
-| [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
-| [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
+| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-1957Z |
+| [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1957Z |
+| [Short Border](short-border.html) | Take and hold territory on a tangled network, with the odds shown before every attack. | ARCD-20261227-1957Z |
+| [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. | ARCD-20261227-1957Z |
+| [Paid Passage](paid-passage.html) | Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. | ARCD-20261227-1957Z |
+| [Last Good Copy](last-good-copy.html) | Race three updates to release. Rivals can send you back, but only as far as your last good copy. | ARCD-20261227-1957Z |
+| [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. | ARCD-20261227-1957Z |
+| [Set and Sprung](set-and-sprung.html) | Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails. | ARCD-20261227-1957Z |
+| [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. | ARCD-20261227-1957Z |
+| [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-1957Z |
+| [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261227-1957Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
-| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage. | ARCD-20261227-1807Z |
-| [Casebook](casebook.html) | Real business decisions and security breaches, with only what the people in the room knew. | ARCD-20261227-1844Z |
-| [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1807Z |
-| [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261023-1819Z |
+| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage. | ARCD-20261227-1957Z |
+| [Casebook](casebook.html) | Real business decisions and security breaches, with only what the people in the room knew. | ARCD-20261227-1957Z |
+| [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1957Z |
+| [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261227-1957Z |
 | [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
-| [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261022-1645Z |
-| [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261023-0324Z |
-| [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back. | ARCD-20261027-0641Z |
+| [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261227-1957Z |
+| [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261227-1957Z |
+| [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back. | ARCD-20261227-1957Z |
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
-| [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261023-1732Z |
-| [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261027-0711Z |
-| [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261023-1747Z |
-| [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261023-1808Z |
-| [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261227-1839Z |
-| [Keystone](keystone.html) | Fisheries, kelp, invasions, returning wolves and food webs. | ARCD-20261227-1839Z |
-| [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261027-1729Z |
-| [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261027-1729Z |
-| [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261027-1729Z |
-| [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261025-1555Z |
-| [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261027-1729Z |
-| [Timeline](timeline.html) | Compounding and chaos, with a time machine. | ARCD-20261027-1729Z |
-| [Rosette](rosette.html) | Ancient dice and race games as a lesson in odds. | ARCD-20261026-1709Z |
+| [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261227-1957Z |
+| [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261227-1957Z |
+| [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261227-1957Z |
+| [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261227-1957Z |
+| [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
+| [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261227-1957Z |
+| [Keystone](keystone.html) | Fisheries, kelp, invasions, returning wolves and food webs. | ARCD-20261227-1957Z |
+| [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261227-1957Z |
+| [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261227-1957Z |
+| [Far Water](far-water.html) | Explore unknown routes, turn for home in time, and stake your money without going broke. | ARCD-20261227-1957Z |
+| [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers. | ARCD-20261227-1957Z |
+| [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261227-1957Z |
+| [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261227-1957Z |
+| [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261227-1957Z |
+| [Timeline](timeline.html) | Compounding and chaos, with a time machine. | ARCD-20261227-1957Z |
+| [Rosette](rosette.html) | Ancient dice and race games as a lesson in odds. | ARCD-20261227-1957Z |

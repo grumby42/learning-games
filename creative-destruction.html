@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Creative Destruction</title>
-<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
-<meta name="build-id" content="ARCD-20261227-1807Z">
-<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
+<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<meta name="build-id" content="ARCD-20261227-1957Z">
+<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -110,6 +110,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay{width:auto;margin:6px 0}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
 <body>
@@ -424,7 +425,7 @@ const MKT = {
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "destruction.v1";
+const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "destruction.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -782,7 +783,13 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
-let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+// redraw the play screen without losing numbers or choices the player has entered but not yet sent
+function redrawPlay() {
+  const kept = [...document.querySelectorAll("#pCtl input")].map(i => [i.id, i.value]);
+  renderPlay();
+  kept.forEach(([id, v]) => { const i = id && $(id); if (!i || i.disabled || i.value === v) return; const c = document.querySelector(`[data-ch="${id}"][data-v="${v}"]`); if (c) c.click(); else { i.value = v; i.dispatchEvent(new Event("input")); } });
+}
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") redrawPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
 
 // ===== boot =====
 load(); applyTheme();

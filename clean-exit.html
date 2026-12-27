@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Clean Exit</title>
-<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
-<meta name="build-id" content="ARCD-20261227-1807Z">
-<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
+<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<meta name="build-id" content="ARCD-20261227-1957Z">
+<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -113,6 +113,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .fork:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .fork small{flex:none;color:var(--ink2);font-size:13px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
 <body>
@@ -488,7 +489,7 @@ const MKT = { l0: LV(0), l1: LV(1), l2: LV(2), c0: CL(0), c1: CL(1), c2: CL(2), 
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "cleanexit.v1";
+const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "cleanexit.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

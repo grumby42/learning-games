@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121315">
 <title>Keystone</title>
-<!-- BUILD: ARCD-20261227-1839Z | SHIPPED: 2026-12-27T18:39:41Z -->
-<meta name="build-id" content="ARCD-20261227-1839Z">
-<meta name="shipped-utc" content="2026-12-27T18:39:41Z">
+<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<meta name="build-id" content="ARCD-20261227-1957Z">
+<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -112,6 +112,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .feedlog{font-size:13px;margin:6px 0;padding-left:18px}
 .feedlog li{margin:3px 0}
 .ok{color:var(--good)} .no{color:var(--bad)}
+/* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
 <body>
@@ -507,7 +508,7 @@ function runBot(kind, seed, bot) {
 }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1839Z", STAMP = "2026-12-27T18:39:41Z", KEY = "keystone.v1";
+const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "keystone.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();

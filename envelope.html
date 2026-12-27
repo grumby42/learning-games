@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Envelope</title>
-<!-- BUILD: ARCD-20261023-1732Z | SHIPPED: 2026-10-23T17:32:25Z -->
-<meta name="build-id" content="ARCD-20261023-1732Z">
-<meta name="shipped-utc" content="2026-10-23T17:32:25Z">
+<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
+<meta name="build-id" content="ARCD-20261227-1957Z">
+<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -133,6 +133,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 #revealMap{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:1px solid var(--line)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:4px}
+/* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
 <body>
@@ -567,7 +568,7 @@ function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if 
 /*ENGINE-END*/
 
 const FUEL0 = B.tankGal * B.tanks;
-const BUILD = "ARCD-20261023-1732Z", STAMP = "2026-10-23T17:32:25Z", KEY = "envelope.v1";
+const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "envelope.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
