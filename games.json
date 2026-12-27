@@ -1,7 +1,7 @@
 {
  "groups": [
   {"name": "Cyber and critical systems", "games": [
-   {"file": "clean-exit.html", "name": "Clean Exit", "about": "A maze where every fork is a breach-response decision, and the shortcuts lead back to the alarm."},
+   {"file": "clean-exit.html", "name": "Clean Exit", "about": "Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss."},
    {"file": "first-foothold.html", "name": "First Foothold", "about": "Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted."},
    {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
    {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},

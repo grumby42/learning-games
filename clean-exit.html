@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Clean Exit</title>
-<!-- BUILD: ARCD-20261227-1731Z | SHIPPED: 2026-12-27T17:31:31Z -->
-<meta name="build-id" content="ARCD-20261227-1731Z">
-<meta name="shipped-utc" content="2026-12-27T17:31:31Z">
+<!-- BUILD: ARCD-20261227-1743Z | SHIPPED: 2026-12-27T17:43:08Z -->
+<meta name="build-id" content="ARCD-20261227-1743Z">
+<meta name="shipped-utc" content="2026-12-27T17:43:08Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -123,7 +123,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>Find your way out of a breach</h2>
-    <p class="sub" style="margin:0">Three mazes where every fork is a response decision. Some corridors circle back, depending on who the attacker is and what you've missed. The way out is a network that's clean, closed and restored. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Every fork is a response decision. Three training levels, then six mazes built from published breach reports, from two floors deep to five, ending with a boss. Some corridors circle back, depending on who the attacker is and what you've missed. The way out is a network that's clean, closed and restored. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -188,10 +188,32 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>Both say an incident ends when agreed criteria are met, not when things look normal. Then comes the after-action report.</p></details>
   </div>
   <div class="card">
+    <h2>The six real cases</h2>
+    <p>The forks marked with a diamond come from published accounts. The floors, footholds, hours and points are a simplified model, and the choices aren't a verdict on people who had to decide at the time with less than we know now.</p>
+    <details><summary>Colonial Pipeline, 2021</summary>
+      <p>DarkSide got in through an old VPN profile that wasn't meant to be in use and had only a password on it. A ransom note was found just before 5 a.m. on May 7. The company stopped about 5,500 miles of pipeline to keep the malware away from its control network, and had all lines back on May 12.</p></details>
+    <details><summary>Maersk, 2017</summary>
+      <p>NotPetya arrived in an automatic update to a Ukrainian tax program and looked like ransomware, but unlocking was never practical. Company leaders later said about 55,000 devices were hit in seven minutes. The company put the total cost at roughly $350 million.</p></details>
+    <details><summary>Ireland's health service, 2021</summary>
+      <p>One person opened a spreadsheet attached to a phishing email on March 18. The Conti crew reached the health service's servers on May 7, then seven hospitals over the next days, and set off the ransomware on May 14. Offline backups were only made now and then, and the independent review said that without the attackers' key a lot of data would have been lost.</p></details>
+    <details><summary>The British Library, 2023</summary>
+      <p>The Library published its own review so others could learn from it. The first signs were on a remote access server that wasn't covered by multi-factor login. About 600GB of files were copied, and much of the server estate was encrypted or destroyed.</p></details>
+    <details><summary>SolarWinds, 2020</summary>
+      <p>Signed updates to a network monitoring product carried a back door from spring 2020. It could wait up to two weeks before doing anything, and it disguised its traffic as the product's own. The login used to move to each machine was always different from the one used to get in. The intruders were later identified as APT29.</p></details>
+    <details><summary>Volt Typhoon, 2023 and 2024</summary>
+      <p>The US and allied agencies describe a Chinese state-sponsored group that gets in through routers, VPNs and firewalls, relies on real logins, and clears selected logs. They found it mainly in communications, energy, transportation and water. The advice for a compromised network starts with assuming every account is lost. The boss maze combines that advisory with the account of one small utility.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>CISA, <i>I've Been Hit By Ransomware!</i> Response checklist, cisa.gov/stopransomware.</li>
       <li>NIST SP 800-61 Revision 3 (April 2025) <i>Incident Response Recommendations and Considerations for Cybersecurity Risk Management</i>.</li>
+      <li>J. Blount, testimony to the US Senate Homeland Security Committee (June 8, 2021), and the hearing record.</li>
+      <li>CSO (October 9, 2019) Rebuilding after NotPetya: how Maersk moved forward. PC and server counts: World Economic Forum remarks reported in January 2018.</li>
+      <li>PwC for the HSE Board (December 2021) <i>Conti cyber attack on the HSE: independent post incident review</i>; Ireland's Comptroller and Auditor General (2022), chapter 12.</li>
+      <li>British Library (March 8, 2024) <i>Learning Lessons from the Cyber-Attack</i>.</li>
+      <li>FireEye (December 13, 2020) on the SUNBURST back door; CISA Analysis Report AR21-134A on evicting the intruders.</li>
+      <li>CISA and partners (February 7, 2024) advisory AA24-038A on Volt Typhoon; ITPro on Dragos's Littleton case study.</li>
     </ul>
     <p class="sub">This is a teaching game, not a response plan. In a real incident, follow your organization's plan and get qualified help.</p>
   </div>
@@ -213,7 +235,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching model, simplified on purpose; every number is invented. You start from 1,000 points and lose 4 an hour, plus damage for each hour the attacker stays connected (7 an hour for the extortion crew, 3 for the spy, 4 for the insider), 180 if files are encrypted, 250 each time you're sent back to the alarm, 200 for leaving without restoring, 200 for running out of time, and 350 or more if something is still open at the end. A hunt finds each hidden foothold 60% of the time, 80% with evidence copied, 45% if the evidence was wiped. Tracing works 65%, 90% or 35% of the time. A guess at the way in is right 30% of the time. Backups are tampered with in 35% of cases, 60% for the spy. Declaring it over with something left behind sends you back 80% of the time, three times at most; watching first catches it 85% of the time. The expert is a fixed rule for each kind of attacker, using only what you can see; on level 3 it goes by the most common sign. If the expert does badly on a seed, scores are measured against a minimum of 350 points.</p>
+    <p class="sub" style="margin-top:0">Teaching model, simplified on purpose; every number is invented. You start from 1,000 points and lose 4 an hour, plus damage for each hour the attacker stays connected (7 an hour for the extortion crew, 3 for the spy, 4 for the insider), 180 if files are encrypted, 250 each time you're sent back to the alarm, 200 for leaving without restoring, 200 for running out of time, and 350 or more if something is still open at the end. A hunt finds each hidden foothold 60% of the time, 80% with evidence copied, 45% if the evidence was wiped. Tracing works 65%, 90% or 35% of the time. A guess at the way in is right 30% of the time. Backups are tampered with in 35% of cases, 60% for the spy. Declaring it over with something left behind sends you back 80% of the time, three times at most; watching first catches it 85% of the time. The expert is a fixed rule for each kind of attacker, using only what you can see; on level 3 it goes by the most common sign. If the expert does badly on a seed, scores are measured against a minimum of 350 points. Real cases: you start from 1,000 to 2,000 points depending on depth and lose 3 an hour, plus damage for each infected floor left open and a smaller amount for each sealed or wrecked floor not yet rebuilt. Leaving something behind costs 35% of the starting points plus 40 a foothold, and being sent back in costs 25%. A search finds each foothold 50% to 75% of the time depending on the case, 20 points better with evidence copied. Watching at the exit catches a leftover 92% of the time. The expert is one fixed rule per case.</p>
   </div>
 </section>
 
@@ -307,16 +329,166 @@ function ceRule(g, P) {
 }
 const ceWho = g => g.lvl < 2 ? g.lvl : g.signs.indexOf(Math.max(...g.signs));
 const ceBots = { expert: g => ceRule(g, g.lvl < 2 || !g.path.length ? CE_X[g.lvl] : CE_X[ceWho(g)]), naive: g => ({ 0: "wipe", 1: "shut", 2: g.offer.includes("purge") ? "purge" : "start", 3: "fast", 4: "done" })[g.z] };
+// Each case follows a published account. rush = the option the "quickest way out" bot takes, real = what the account says happened (null when the choice is ours).
+const CASES = [
+  { base: 1000, act: 0, hit: 0, fuse: [9, 20], climb: 0.05, find: 0.6, more: 0.5, bad: 0.25, reach: 0,
+    floors: [{ name: "Office", val: 5, route: "an old remote-access profile nobody was supposed to be using", holds: ["a stolen login on the old remote-access profile", "a tool copying files out", "the locking program, waiting to run"] },
+      { name: "Pipeline control", val: 9, route: "a link between the office and the control network", holds: ["a scan coming from an office machine", "an office login reused on a control workstation"] }],
+    forks: [{ at: "start", q: "Just before five in the morning, a ransom note appears on a control-room screen. Fuel is still flowing.", rush: 1, real: 0, fact: "A supervisor stopped the pipeline that morning to keep the malware away from the control systems. All lines were back in service on the evening of May 12, 2021.",
+        opts: [{ n: "Stop the pipeline to protect the controls", h: 1, say: "The pipeline is stopping. Its controls are cut off from the office, and fuel customers will feel it.", fx: g => { g.fl[1].sealed = 1; } }, { n: "Keep fuel moving while you look", h: 0, say: "Fuel keeps moving. So can the attackers.", fx: g => { if (g.r() < 0.6) cvPlant(g, 1, 1); } }] },
+      { at: "start", q: "The attackers offer a key that unlocks everything, for a payment.", rush: 0, real: 0, fact: "The chief executive decided to pay, about $4.4 million. He later told the Senate that the key worked to some degree but was not a perfect tool. The FBI recovered roughly $2.3 million.",
+        opts: [{ n: "Pay for the key", h: 2, say: "You have a key. It works, slowly. The money is gone, and nothing they left behind has been removed.", fx: g => { g.dmg += 120; g.paid = 1; } }, { n: "Refuse, and rely on your backups", h: 0, say: "No payment. The backups had better be good.", fx: () => {} }] }] },
+  { base: 1250, act: 2, hit: 1, fuse: null, climb: 0.12, find: 0.75, more: 0.3, bad: 0.35, reach: 2,
+    floors: [{ name: "Local office", val: 3, route: "an automatic update to a tax program", holds: ["the poisoned tax-program update", "a wiped machine still trying to spread"] },
+      { name: "Worldwide PCs and servers", val: 6, route: "a stolen administrator password", holds: ["a copy of the malware on an unplugged laptop", "a server restarting infected", "a stolen administrator password in use"] },
+      { name: "Company directory", val: 6, route: "directory servers that all copy one another", holds: ["a ruined directory server", "malware on a directory backup"] }],
+    forks: [{ at: "start", q: "Screens went black across the whole company within minutes. It looks like ransomware.", rush: 1, real: 0, fact: "Unlocking the machines was judged impractical, so the company rebuilt from scratch. It reinstalled about 45,000 PCs and 4,000 servers in ten days, its chairman said.",
+        opts: [{ n: "Accept the machines are lost and plan a rebuild", h: 2, say: "Nobody wastes time on a key that doesn't exist. Rebuilding will go faster on every floor.", fx: g => { g.slow = -1; } }, { n: "Put your best people on unlocking them", h: 8, say: "Hours later it's clear there was never a way to unlock them.", fx: () => {} }] },
+      { at: "floor2", q: "Every copy of the company directory looks ruined. Without it, nobody can log in to anything.", rush: 1, real: 0, fact: "One office in West Africa had been knocked offline by a power cut, and its copy survived. Accounts differ on whether that was in Ghana or Nigeria. It was carried back by hand and became the base for the rebuild.",
+        opts: [{ n: "Ask every office whether anything was switched off", h: 3, say: "One office had a power cut that morning. Its copy of the directory is untouched.", fx: g => { g.fl[2].bad = false; } }, { n: "Rebuild the directory from memory and old files", h: 9, say: "It works, more or less. Some of it will be wrong for months.", fx: g => { g.dmg += 30; } }] }] },
+  { base: 1250, act: 0, hit: 0, fuse: [16, 34], climb: 0.08, find: 0.6, more: 0.6, bad: 0.35, reach: 1,
+    floors: [{ name: "One workstation", val: 2, route: "a spreadsheet attached to a phishing email", holds: ["a remote-control tool on the first workstation", "a program that starts itself at every login"] },
+      { name: "Hospital servers", val: 6, route: "powerful accounts shared across the health network", holds: ["odd activity on a directory server", "a remote-control tool on a hospital server", "an antivirus alert nobody handled"] },
+      { name: "National systems", val: 8, route: "a network that joins every hospital together", holds: ["an administrator login at one in the morning", "the locking program, being copied out"] }],
+    forks: [{ at: "start", q: "A hospital reports strange activity on its servers. It could be their problem alone.", rush: 0, real: null, fact: "Alerts came in on May 10, 12 and 13, 2021. A hospital and the Department of Health each blocked the attack on their own networks. The ransomware ran in the health service at about 1 a.m. on May 14.",
+        opts: [{ n: "Let that hospital handle it", h: 0, say: "They'll look into it. Nobody else has been told.", fx: () => {} }, { n: "Wake every hospital tonight", h: 3, say: "It's a bad night for everyone, but now all of them are looking.", fx: g => { g.evid = 1; g.fuse += 8; g.fl[1].holds.forEach(x => { x.found = true; }); g.fl[2].route = "closed"; g.fl[2].shut = 1; } }] },
+      { at: "restore", hit: 1, q: "A decryption tool appears online, posted by the attackers, for free.", rush: 0, real: 1, fact: "The response firm validated the tool, reverse engineered it and produced its own version. All servers were counted as decrypted by September 21, 2021, 130 days after the attack.",
+        opts: [{ n: "Run it everywhere straight away", h: 0, say: "It unlocks files. You have no idea what else it does.", fx: g => { g.paid = 1; cvPlant(g, 1, 1); cvPlant(g, 2, 1); g.fl[1].back = 0; g.fl[2].shut = 0; } }, { n: "Take it apart first and build a safe copy", h: 3, say: "Your copy unlocks files and does nothing else.", fx: g => { g.paid = 1; } }] }] },
+  { base: 1250, act: 0, hit: 0, fuse: [14, 30], climb: 0.08, find: 0.5, more: 0.6, bad: 0.2, reach: 1,
+    floors: [{ name: "Remote access server", val: 2, route: "a login page with only a password on it", holds: ["a stolen partner login", "a remote session in the middle of the night"] },
+      { name: "Main servers", val: 6, route: "a flat network with few walls inside it", holds: ["a copying job aimed at staff folders", "an administrator tool nobody installed", "a program that wipes servers on its way out"] },
+      { name: "Old systems", val: 6, route: "software too old to be made safe", holds: ["an unsupported server running hidden commands", "a saved password on a machine from years ago"] }],
+    forks: [{ at: "start", q: "Just after midnight, monitoring blocked an account acting strangely. A scan finds nothing wrong with it.", rush: 0, real: 0, fact: "The account was given a new password and unblocked the same day, October 26, 2023, after nothing obviously malicious turned up. The Library's own review now believes it was seeing hostile reconnaissance.",
+        opts: [{ n: "Give it a new password and unblock it", h: 1, say: "The user can work again. So can whoever else had it.", fx: g => { g.fuse -= 5; cvPlant(g, 2, 1); } }, { n: "Keep it blocked and dig deeper", h: 3, say: "The login came from somewhere the partner has never worked. Now you know what to look for.", fx: g => { g.evid = 1; g.fuse += 8; g.fl[0].holds.forEach(x => { x.found = true; }); g.fl[0].route = "known"; } }] },
+      { at: "restore", hit: 1, q: "Your backups are safe. But so many servers were destroyed that there's nothing to restore them onto.", rush: 0, real: 1, fact: "The Library's review calls the destroyed servers the most damaging part of the attack. New infrastructure had to be built first, and the old systems were the main reason recovery was slow. It paid nothing and never talked to the attackers.",
+        opts: [{ n: "Nurse the old systems back", h: 2, say: "They're running, with the same holes as before.", fx: g => { const x = g.fl[2]; cvPlant(g, 2, 1); x.shut = 0; } }, { n: "Build new infrastructure, then restore onto it", h: 7, say: "Slow, but the old holes don't come back with it.", fx: g => { g.fl.forEach(x => { x.bad = false; }); g.fl[2].shut = 1; g.fl[2].route = "closed"; } }] }] },
+  { base: 1550, act: 1, hit: 0, fuse: null, dark: 0.7, climb: 0.02, find: 0.5, more: 0.5, bad: 0.4, reach: 3,
+    floors: [{ name: "Monitoring server", val: 1.5, route: "a signed update from a trusted supplier", holds: ["a supplier update with a back door inside", "traffic dressed up as the monitoring tool's own"] },
+      { name: "Staff accounts", val: 1.5, route: "a second phone registered for login codes", holds: ["a phone the employee never registered", "a login from a place the employee has never been"] },
+      { name: "Internal servers", val: 2, route: "a different stolen login for every machine", holds: ["a scheduled job that puts itself back", "a memory-only program on a server", "a service account doing new things"] },
+      { name: "Cloud mail", val: 2, route: "forged sign-in passes the cloud trusted", holds: ["a new key added to a mail application", "a forged sign-in pass"] }],
+    forks: [{ at: "start", q: "An employee's account has a second phone registered for login codes.", rush: 1, real: 0, fact: "At the security firm FireEye, staff called the employee, who said they hadn't registered a phone. That call led to the discovery of the poisoned SolarWinds update, announced on December 13, 2020.",
+        opts: [{ n: "Call the employee and ask", h: 1, say: "They never registered it. This is an intruder, and they don't know you've noticed.", fx: g => { g.evid = 1; g.fl[1].been = true; } }, { n: "Remove the phone and move on", h: 0, say: "The phone is gone, and the intruder knows why.", fx: g => { cvPlant(g, 2, 1); cvPlant(g, 3, 1); } }] },
+      { at: "seal", q: "The guidance says to evict them in a set order, with the whole network off the internet for days.", rush: 1, real: null, fact: "US guidance for the worst-hit agencies said the steps must be done in the order given, with the network offline for three to five days, and warned that fixing single machines or accounts would likely fail.",
+        opts: [{ n: "Go offline and follow the order", h: 8, say: "Everything is dark, and so are they. Nothing new can be planted.", fx: g => { g.fl.forEach(x => { if (!x.back) x.sealed = 1; }); } }, { n: "Stay online and fix machines one by one", h: 1, say: "Work goes on. They watch you do it.", fx: g => { cvPlant(g, 3, 1); } }] }] },
+  { base: 2000, act: 1, hit: 0, fuse: null, dark: 0.7, climb: 0.02, find: 0.5, more: 0.4, bad: 0.5, reach: 4, boss: 1,
+    floors: [{ name: "Edge router", val: 1, route: "an unpatched router facing the internet", holds: ["a router setting nobody remembers changing", "a hidden relay through a small office router"] },
+      { name: "Office network", val: 1.5, route: "a real administrator's login", holds: ["an ordinary admin tool, used at an odd hour", "a gap where the logs should be"] },
+      { name: "Directory servers", val: 2, route: "a copy of the whole password database", holds: ["a copied password database", "a second copy, taken months later", "an old account that woke up"] },
+      { name: "Jump server", val: 2, route: "the one machine allowed to talk to the plant", holds: ["a saved session into the plant", "a tunnel built from built-in commands"] },
+      { name: "Plant controls", val: 4, route: "default passwords on the control side", holds: ["a login to the control system that changed nothing", "a stolen drawing of the control network", "a test of the cooling controls"] }],
+    forks: [{ at: "start", q: "There's no malware anywhere. Just a few logins at odd hours, and logs with holes in them.", rush: 1, real: null, fact: "US agencies say this group uses the tools already on a system instead of malware, which makes it look like normal administration. They reported access to some victims lasting at least five years.",
+        opts: [{ n: "Compare every admin login with normal habits", h: 4, say: "Slow work, but now you know what normal looks like, and this isn't it.", fx: g => { g.evid = 1; g.fl[0].holds.concat(g.fl[1].holds).forEach(x => { x.found = true; }); } }, { n: "Close the ticket: no malware, no incident", h: 0, say: "Quiet again. They were quiet before, too.", fx: g => { g.dmg += 60; cvPlant(g, 4, 1); } }] },
+      { at: "floor2", q: "The password database has been copied. Whose passwords do you treat as stolen?", rush: 0, real: null, fact: "The advisory describes this group taking the directory's password database, in some cases more than once from the same victim.",
+        opts: [{ n: "Only the accounts you've seen misused", h: 1, say: "A short list. They have the long one.", fx: g => { cvPlant(g, 1, 1); cvPlant(g, 3, 1); g.dmg += 40; } }, { n: "Everyone's", h: 2, say: "Every password will have to change, at the right moment and all together.", fx: () => {} }] },
+      { at: "floor4", q: "They've reached the plant controls and touched nothing. What do you do with the plant?", rush: 0, real: null, fact: "The agencies assess that the aim is to be in position to disrupt critical services in a crisis. A small Massachusetts utility found the group had been in its network for more than 300 days, and changed its network design to remove what access might be left.",
+        opts: [{ n: "Leave it running and hope", h: 0, say: "It runs. Someone else could stop it.", fx: g => { g.dmg += 40; } }, { n: "Run it by hand while you clean", h: 3, say: "Operators are at the valves. The controls can be cut off without stopping the plant.", fx: g => { g.fl[4].manual = 1; g.dmg += 10; } }] }] }
+];
+// ===================== real-case mazes (several floors) =====================
+// Each floor is part of the network. An attacker on an unsealed floor does damage and can climb to the next one.
+const CV = { hour: 3, back: 0.25, open: 0.35, shut: 60, hit: 90, loops: 3 };
+const CVC = {
+  hunt: { n: "Search this floor for footholds and their route in", h: 5 }, image: { n: "Copy evidence before it's lost", h: 2 },
+  seal: { n: "Seal this floor off", h: 2 }, all: { n: "Seal every floor at the same moment", h: 5 },
+  clear: { n: "Clear out what you've found here", h: 4 }, close: { n: "Guess at their route and close it", h: 2 }, keys: { n: "Reset every password and key", h: 4 },
+  safe: { n: "Check this floor's backups, then rebuild and reopen", h: 6 }, fast: { n: "Restore last night's backup and reopen", h: 3 },
+  up: { n: "Take the stairs back up", h: 1 }, down: { n: "Take the stairs deeper", h: 1 }, leave: { n: "Go to the exit", h: 1 },
+  watch: { n: "Watch closely for a while, then decide", h: 6 }, done: { n: "Declare it over", h: 0 }, back: { n: "Turn back inside", h: 1 }
+};
+const cvLive = f => f.holds.filter(h => !h.gone).length;
+const cvLeft = g => g.fl.reduce((a, f) => a + cvLive(f), 0);
+const cvLimit = c => 50 + 32 * c.floors.length;
+function cvNew(seed, ci) {
+  const c = CASES[ci], r = rng(seed * 29 + ci * 211 + 11);
+  const g = { ci, seed, r, fl: [], f: 0, z: "s", hr: 0, t: 0, dmg: 0, loops: 0, evid: 0, keys: 0, fuse: c.fuse ? c.fuse[0] + Math.floor(r() * (c.fuse[1] - c.fuse[0] + 1)) : 9999, ev: null, seen: {}, paid: 0, slow: 0, path: [], hist: [], over: false, out: null };
+  c.floors.forEach((F, i) => g.fl.push({ holds: [], route: "", sealed: 0, hit: c.hit ? 1 : 0, back: 0, bad: r() < c.bad, been: i === 0 }));
+  c.floors.forEach((F, i) => { const n = i <= c.reach ? 1 + (r() < c.more ? 1 : 0) : 0; for (let k = 0; k < n; k++) cvPlant(g, i); });
+  g.fl[0].holds[0].found = true;
+  cvEvent(g, "start"); g.offer = cvOffer(g); return g;
+}
+function cvPlant(g, i, late) { const F = CASES[g.ci].floors[i], used = g.fl[i].holds.map(h => h.k), free = F.holds.map((_, k) => k).filter(k => !used.includes(k)); if (!free.length) return false; g.fl[i].holds.push({ k: free[Math.floor(g.r() * free.length)], found: false, gone: false, late: late ? 1 : 0 }); return true; }
+function cvEvent(g, at) { const i = CASES[g.ci].forks.findIndex((e, j) => e.at === at && !g.seen[j] && (!e.hit || g.struck)); if (i >= 0) { g.ev = i; g.seen[i] = 1; } }
+function cvOffer(g) {
+  if (g.ev != null) return CASES[g.ci].forks[g.ev].opts.map((_, i) => "e" + i);
+  const f = g.fl[g.f], n = g.fl.length, st = [];
+  if (g.z === "x") return ["watch", "done", "back"];
+  if (g.f < n - 1) st.push("down"); if (g.f > 0) st.push("up");
+  return ["hunt", !g.evid ? "image" : [], !f.sealed && !f.back ? "seal" : [], g.fl.filter(x => !x.sealed && !x.back).length > 1 ? "all" : [], f.holds.some(h => h.found && !h.gone) || f.route === "known" ? "clear" : [], f.looked && !f.route ? "close" : [], !g.keys ? "keys" : [], f.sealed || f.hit ? ["safe", "fast"] : [], st, g.f === 0 ? "leave" : []].flat();
+}
+function cvStep(g, k) {
+  if (!g.offer.includes(k)) return;
+  const c = CASES[g.ci], r = g.r, say = [], from = [g.f, g.z], n0 = g.dmg, f = g.fl[g.f], ev = g.ev != null ? c.forks[g.ev] : null;
+  const nm = (i, h) => c.floors[i].holds[h.k];
+  let h = ev ? ev.opts[+k[1]].h : CVC[k].h; if (k === "safe" || k === "fast") h = Math.max(1, h + g.slow - (g.paid && f.hit ? 1 : 0));
+  g.hr += h;
+  g.fl.forEach((x, i) => {   // the attacker's turn
+    const v = c.floors[i].val, on = !x.sealed && cvLive(x);
+    if (on) g.dmg += v * h; else if ((x.sealed || x.hit) && !x.back) g.dmg += v * (x.manual ? 0.15 : c.dark || 0.35) * h;
+    if (on && r() < 1 - Math.pow(1 - c.climb, h)) { const to = [i + 1, i - 1].filter(j => g.fl[j] && !g.fl[j].sealed && g.fl[j].route !== "closed" && cvLive(g.fl[j]) < 2); if (to.length) { const j = to[0]; if (cvPlant(g, j, 1) && g.fl[j].back) g.fl[j].again = 1; } }
+  });
+  if (g.hr >= g.fuse && !g.blown) { g.blown = 1; const hit = g.fl.filter(x => !x.sealed && cvLive(x)); hit.forEach(x => { x.hit = 1; x.back = 0; g.dmg += CV.hit; }); if (hit.length) g.struck = 1; if (hit.length) say.push(`<b>The attackers have encrypted ${hit.length === 1 ? "a floor" : hit.length + " floors"}.</b>`); }
+  const tip = () => { if (c.act !== 1) return; const o = g.fl.map((x, i) => i).filter(i => !g.fl[i].sealed && cvLive(g.fl[i])); if (o.length) cvPlant(g, o[Math.floor(r() * o.length)], 1); };
+  const go = i => { g.f = i; const x = g.fl[i]; g.z = "s"; if (!x.been) { x.been = true; cvEvent(g, "floor" + i); } };
+  if (ev) { const o = ev.opts[+k[1]]; g.ev = null; o.fx(g); say.push(o.say); cvEvent(g, ev.at); g.picks = (g.picks || []).concat([[c.forks.indexOf(ev), +k[1]]]); }
+  else if (k === "hunt") {
+    const p = Math.min(0.95, c.find + (g.evid ? 0.2 : 0)), q = f.holds.filter(x => !x.found && !x.gone && r() < p * (x.late ? 0.7 : 1)); q.forEach(x => x.found = true); f.looked = (f.looked || 0) + 1;
+    say.push(q.length ? `Found: ${q.map(x => nm(g.f, x)).join(" and ")}.` : "No new footholds turned up. That's a clue, not proof.");
+    if ((!f.route || f.route === "guess") && r() < p) { if (f.holds.length) { f.route = "known"; say.push(`Their route in: ${c.floors[g.f].route}.`); } else { f.route = "closed"; say.push("There's no sign anyone ever reached this floor."); } }
+  }
+  else if (k === "image") { g.evid = 1; say.push("You have copies to search. Searching will go better on every floor."); }
+  else if (k === "seal") { f.sealed = 1; g.z = "s"; say.push("This floor is cut off from the rest."); if (g.fl.some(x => !x.sealed && cvLive(x))) tip(); cvEvent(g, "seal"); }
+  else if (k === "all") { g.fl.forEach(x => { if (!x.back) x.sealed = 1; }); g.z = "s"; if (c.act === 1) g.fl.forEach((x, i) => { if (x.holds.some(y => !y.found && !y.gone) && cvLive(x) < 3) cvPlant(g, i, 1); }); say.push("Every floor is cut off at once. Nobody in here can move."); cvEvent(g, "seal"); }
+  else if (k === "clear") { const q = f.holds.filter(x => x.found && !x.gone); q.forEach(x => x.gone = true); if (q.length) say.push(`Removed: ${q.map(x => nm(g.f, x)).join(", ")}.`); if (f.route === "known") { f.shut = 1; f.route = "closed"; say.push("Their route onto this floor is closed."); } }
+  else if (k === "close") { if (r() < 0.3) f.shut = 1; f.route = "guess"; say.push("You closed what seemed likeliest. You don't know if that was it."); }
+  else if (k === "keys") { g.keys = g.fl.some(x => !x.sealed && cvLive(x)) ? 2 : 1; say.push("Every password and key is new."); }
+  else if (k === "safe") { if (f.bad) { g.hr += 3; say.push("The recent backup was no good. An older clean one worked, but it took longer."); } else say.push("The backup checked out."); f.back = 1; f.sealed = 0; f.hit = 0; say.push("This floor is open again."); cvEvent(g, "restore"); }
+  else if (k === "fast") { f.back = 1; f.sealed = 0; f.hit = 0; say.push("This floor is open again."); if (f.bad) cvPlant(g, g.f, 1); cvEvent(g, "restore"); }
+  else if (k === "up") go(g.f - 1); else if (k === "down") go(g.f + 1);
+  else if (k === "leave") g.z = "x"; else if (k === "back") g.z = "s";
+  else {   // the exit: does anything left inside follow you out?
+    const i = g.fl.findIndex(x => cvLive(x)), o = g.fl.findIndex(x => x.holds.length && !x.shut), bad = i >= 0 || o >= 0 || g.keys !== 1, w = i >= 0 ? i : o >= 0 ? o : 0;
+    const show = () => { if (i >= 0) { const x = g.fl[i].holds.find(y => !y.gone); x.found = true; return nm(i, x); } if (o >= 0) { g.fl[o].route = "known"; return "their old route, still open: " + c.floors[o].route; } g.keys = 0; return "a stolen password that still works"; };
+    if (k === "watch" && bad && r() < 0.92) { const s = show(); g.f = w; g.fl[w].been = true; g.z = "s"; say.push(`The watch paid off on the ${c.floors[w].name.toLowerCase()} floor: ${s}.`); }
+    else if (k === "done" && bad && r() < 0.8 && g.loops < CV.loops) { g.loops++; g.dmg += CV.back * c.base; const s = show(); g.f = w; g.fl[w].been = true; g.z = "s"; g.fl[w].back = 0; g.fl[w].sealed = 0; say.push(`<b>Weeks later the alarm goes off again</b>, on the ${c.floors[w].name.toLowerCase()} floor: ${s}.`); }
+    else { g.over = true; g.out = bad ? "open" : g.fl.some(x => x.hit || (x.sealed && !x.back)) ? "half" : "clean"; if (k === "watch") say.push("A quiet watch."); }
+  }
+  g.t++; g.path.push({ k, from, to: [g.f, g.over ? "o" : g.z], ev: !!ev, loop: k === "done" && !g.over });
+  g.hist.push({ t: g.t, k, n: ev ? ev.opts[+k[1]].n : CVC[k].n, say: say.join(" "), dmg: g.dmg - n0, hr: g.hr });
+  if (!g.over && g.hr >= cvLimit(c)) { g.over = true; g.out = "time"; }
+  g.offer = g.over ? [] : cvOffer(g);
+}
+function cvPoints(g) { let p = CASES[g.ci].base - g.dmg - CV.hour * g.hr - CV.shut * g.fl.filter(x => x.hit || (x.sealed && !x.back)).length; if (g.out === "open") p -= CV.open * CASES[g.ci].base + 40 * cvLeft(g); if (g.out === "time") p -= CV.open * CASES[g.ci].base; return Math.round(Math.max(0, p)); }
+// The expert uses only what's on screen. P: hunts per floor before sealing, whether to scout every floor first, and which fork options to take.
+function cvRule(g, P) {
+  const o = g.offer, has = k => o.includes(k), f = g.fl[g.f], n = g.fl.length, known = x => x.holds.some(h => h.found && !h.gone), en = x => (x.looked || 0) >= P.hunts && (x.route || (x.looked || 0) >= P.hunts + 2);
+  if (g.ev != null) return "e" + P.pick[g.ev];
+  if (g.z === "x") return "watch";
+  const ok = x => en(x) && x.route && !known(x) && x.route !== "known" && (x.back || (!x.sealed && !x.hit)), dirty = g.fl.findIndex(x => !ok(x)), any = g.fl.some(x => x.sealed || x.back);
+  if (P.first === "all" && !any && has("all")) return "all";
+  if (P.image && has("image")) return "image";
+  if (!en(f)) return "hunt";
+  if (P.first === "scout" && !any) return g.f < n - 1 ? "down" : has("all") ? "all" : "seal";
+  if (P.first === "seal" && has("seal")) return "seal";
+  if (has("clear")) return "clear";
+  if (has("close")) return "close";
+  if (has("safe") && (f.sealed || f.hit)) return "safe";
+  if (dirty >= 0 && dirty !== g.f) return dirty > g.f ? "down" : "up";
+  if (has("keys")) return "keys";
+  return g.f > 0 ? "up" : "leave";
+}
+const cvNaive = g => { const o = g.offer, f = g.fl[g.f]; return g.ev != null ? "e" + CASES[g.ci].forks[g.ev].rush : g.z === "x" ? "done" : ["clear", "fast"].find(k => o.includes(k)) || (o.includes("seal") && !f.done ? (f.done = 1, "seal") : g.f > 0 ? "up" : "leave"); };
+const CV_X = [{ pick: [0, 1], first: "all", hunts: 1, image: 1 }, { pick: [0, 0], first: "all", hunts: 2, image: 1 }, { pick: [1, 1], first: "all", hunts: 1, image: 1 }, { pick: [1, 1], first: "all", hunts: 2, image: 1 }, { pick: [0, 1], first: "all", hunts: 3, image: 1 }, { pick: [0, 1, 1], first: "all", hunts: 3, image: 1 }];
+const CL = i => ({ make: s => cvNew(s, i), step: cvStep, points: cvPoints, bots: { expert: g => cvRule(g, CV_X[i]), naive: cvNaive }, floor: Math.round(0.35 * CASES[i].base) });
 const LV = i => ({ make: s => ceNew(s, i), step: ceStep, points: cePoints, bots: ceBots, floor: 350 });
 
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { l0: LV(0), l1: LV(1), l2: LV(2) };
+const MKT = { l0: LV(0), l1: LV(1), l2: LV(2), c0: CL(0), c1: CL(1), c2: CL(2), c3: CL(3), c4: CL(4), c5: CL(5) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1731Z", STAMP = "2026-12-27T17:31:31Z", KEY = "cleanexit.v1";
+const BUILD = "ARCD-20261227-1743Z", STAMP = "2026-12-27T17:43:08Z", KEY = "cleanexit.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -435,7 +607,7 @@ const WHY = {
   shut: "You know enough, and every hour they stay connected does damage.", purge: "Clear what you've found before anything else, or new passwords can be stolen too.", patch: "An open way in makes the rest of the clean-up temporary.", keys: "Reset these after the footholds are gone, so the new ones aren't captured.", look: "Something you need isn't reachable from here.", start: "There's nothing left here that you know how to clean.", safe: "A tampered backup brings the attacker back with your data.", watch: "Whatever you missed tends to show itself if you give it a few hours."
 };
 const seenZ = g => g.holds.filter(h => h.found);
-const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = ceBots.expert(g); return `The expert would take <b>${COR[a].n.toLowerCase()}</b>. ${WHY[a] || ""}`; }]));
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = ceBots.expert(g); return `The expert would <b>${COR[a].n.toLowerCase()}</b>. ${WHY[a] || ""}`; }]));
 const nudge = g => { const has = k => g.offer.includes(k), f = seenZ(g).filter(h => !h.gone).length, last = g.path[g.path.length - 1];
   if (g.z === 4 && (!g.patched || !g.keys || f)) return `Before you leave: ${[f ? "you know of a foothold that's still there" : "", !g.patched ? "nobody has closed the way in" : "", !g.keys ? "stolen passwords still work" : ""].filter(Boolean).join(", and ")}.`;
   if (g.z === 3) return "How sure are you that the backups were made before the attacker arrived?";
@@ -463,6 +635,59 @@ const playCe = () => {
   $("pBrief").classList.toggle("hide", g.t > 0);   $("pGo").classList.add("hide"); $("pNote").innerHTML = ""; $("pChartH").textContent = "Your path"; $("pChart").innerHTML = ceMap(g);
 };
 const PLAY = Object.fromEntries(ORDER.map(k => [k, playCe]));
+const CI = k => +k[1];
+Object.assign(M, {
+  c0: { icon: "⛽", name: "Case 1: The pipeline (2021)", tag: "2 floors. Colonial Pipeline and the DarkSide crew.", brief: "An extortion crew is in the office network of a company that moves fuel. The floor below runs the pipeline." },
+  c1: { icon: "🚢", name: "Case 2: The shipping line (2017)", tag: "3 floors. Maersk and the NotPetya malware.", brief: "Everything is already wrecked, on every floor, and it's still trying to spread. This one is about rebuilding without letting it back in." },
+  c2: { icon: "🏥", name: "Case 3: The health service (2021)", tag: "3 floors. Ireland's HSE and the Conti crew.", brief: "The crew has been inside for weeks and is climbing from one workstation toward the national systems. They haven't locked anything yet." },
+  c3: { icon: "📚", name: "Case 4: The library (2023)", tag: "3 floors. The British Library and the Rhysida crew.", brief: "It starts with one blocked account that looks harmless. Below it are the main servers, and below those, systems too old to protect." },
+  c4: { icon: "🛰️", name: "Case 5: The trusted update (2020)", tag: "4 floors. SolarWinds, FireEye and a patient spy.", brief: "A spy came in through a supplier's signed update and uses a different stolen login everywhere. They plant more wherever they still have a foothold when you make your move." },
+  c5: { icon: "👑", name: "Final boss: No malware at all (2023)", tag: "5 floors. Volt Typhoon and the plant controls.", brief: "Nothing here is malware. The intruder uses your own tools and your own logins, and has had years to settle in. The bottom floor runs a plant that a town depends on." }
+});
+const CRULE = "Each floor is part of the network, joined by stairs. Until a floor is sealed, an attacker on it does damage every hour and can climb to the next. Sealed floors are safe but out of service until you rebuild them. Clear every floor, close the routes between them, change the passwords, and walk out clean. ";
+for (let i = 0; i < 6; i++) { M["c" + i].unit = "junction"; M["c" + i].brief = CRULE + M["c" + i].brief; ORDER.push("c" + i); }
+const CWHY = { hunt: "Two careful passes catch what one misses, and you need their route in as well.", image: "Copies make every later search better, on every floor.", seal: "Stop the damage here before cleaning.", all: "Sealing one floor at a time leaves them somewhere to go. Do it everywhere at once.", clear: "Clear what you've found while they can't move.", close: "You've searched enough. A guess beats leaving the route open.", keys: "The footholds are gone, so new passwords will stay secret.", safe: "A bad backup brings them back with your data.", up: "The work on this floor is done.", down: "There's work left below.", leave: "Every floor you know about is clear.", watch: "Whatever you missed tends to show itself in a few hours." };
+const cvN = k => k[0] === "e" ? null : CVC[k].n;
+const cvCoach = g => { const a = cvRule(g, CV_X[g.ci]); return g.ev != null ? `The expert would <b>${CASES[g.ci].forks[g.ev].opts[+a[1]].n.toLowerCase()}</b>. Weigh what each choice leaves in the attacker's hands.` : `The expert would <b>${CVC[a].n.toLowerCase()}</b>. ${CWHY[a] || ""}`; };
+const cvNudge = g => { if (g.ev != null) return null; const f = g.fl[g.f], open = g.fl.map((x, i) => i).filter(i => !g.fl[i].sealed && !g.fl[i].back && g.fl[i].holds.some(h => h.found && !h.gone)), name = i => CASES[g.ci].floors[i].name.toLowerCase();
+  if (g.z === "x") { const w = g.fl.map((x, i) => i).filter(i => !g.fl[i].looked); return w.length ? `You never searched ${w.length === 1 ? "one floor" : w.length + " floors"}: ${w.map(name).join(", ")}.` : !g.keys ? "Stolen passwords still work." : null; }
+  if (f.sealed && f.looked && f.holds.every(h => !h.found || h.gone) && f.looked < 2 && !f.route) return "You still don't know how they reached this floor.";
+  if (open.length && g.hr >= 12) return `They're still active on: ${open.map(name).join(", ")}.`;
+  const dark = g.fl.filter(x => x.sealed && x.looked >= 2 && x.route && x.route !== "known" && x.holds.every(h => h.gone || !h.found)).length; if (dark) return "At least one sealed floor looks ready to rebuild. Every hour it stays dark costs you.";
+  return null; };
+const cvStat = f => f.hit ? ["wrecked", "no"] : f.sealed ? ["sealed", ""] : f.back ? ["rebuilt, open", "ok"] : ["open", "mute"];
+function cvMap(g) {   // a side view of the building: floors stacked, time running left to right
+  const c = CASES[g.ci], n = c.floors.length, W = 340, L = 8, H = 46, st = g.path, m = Math.max(12, st.length), x = i => L + 8 + (W - 2 * L - 16) * i / m, y = f => 38 + f * H, last = st.length ? st[st.length - 1].to[0] : 0;
+  let s = `<svg viewBox="0 0 ${W} ${y(n - 1) + 24}" role="img" aria-label="Side view of the building with your path, ${st.length} steps">`;
+  c.floors.forEach((F, i) => { const f = g.fl[i], q = cvStat(f); s += `<rect x="${L}" y="${y(i) - 14}" width="${W - 2 * L}" height="${H - 10}" rx="6" fill="var(--chip)" stroke="var(${f.hit ? "--bad" : f.back ? "--good" : f.sealed ? "--s1" : "--line"})"/><text x="${L + 6}" y="${y(i) + 17}" font-size="9.5" fill="var(--ink2)">${F.name}: ${q[0]}</text>`; });
+  st.forEach((p, i) => { const a = p.from[1] === "x" ? y(0) - 26 : y(p.from[0]), out = p.to[1] === "x" || p.to[1] === "o", b = out ? y(0) - 26 : y(p.to[0]); s += `<line x1="${x(i)}" y1="${a}" x2="${x(i + 1)}" y2="${b}" stroke="var(${p.loop || (p.k === "watch" && !out) ? "--s2" : "--acc"})" stroke-width="2.5" stroke-linecap="round"/>${p.ev ? `<rect x="${x(i) - 4}" y="${a - 4}" width="8" height="8" transform="rotate(45 ${x(i)} ${a})" fill="var(--s4)"/>` : `<circle cx="${x(i)}" cy="${a}" r="2.6" fill="var(--ink2)"/>`}`; });
+  const e = st.length ? st[st.length - 1].to[1] : "s"; s += `<circle cx="${x(st.length)}" cy="${e === "x" || e === "o" ? y(0) - 26 : y(last)}" r="6" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/></svg>`;
+  return `<div style="max-width:560px;margin:0 auto">${s}</div><p class="sub">Time runs left to right, and the line above the top floor is the exit. Diamonds are the forks from the real case. Orange means you were sent back in.</p>`;
+}
+const playCv = () => {
+  const g = G, c = CASES[g.ci], l = g.hist[g.hist.length - 1], f = g.fl[g.f], F = f.holds.filter(h => h.found);
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pGo").classList.add("hide"); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.hr, cvLimit(c), `Hour ${g.hr} of ${cvLimit(c)}`, g.z === "x" ? "at the exit" : `floor ${g.f + 1} of ${c.floors.length}`);
+  $("pState").innerHTML = (l && l.say ? note(l.say, l.dmg >= 90 ? "bad" : "") : "") + (g.z === "x" ? `<h2>The exit</h2><p style="margin:0;font-size:14px">Everything looks normal. Is it?</p>` : `<h2>Floor ${g.f + 1}: ${c.floors[g.f].name}</h2>` + tiles([["This floor is", cvStat(f)[0]], ["Their route in", f.route === "known" ? "found" : f.route === "guess" ? "guessed" : f.route || "unknown"], ["Footholds found here", F.length], ["Of those, removed", F.filter(h => h.gone).length]]) + (F.length ? `<p class="sub">Found here: ${F.map(h => (h.gone ? "<s>" : "") + c.floors[g.f].holds[h.k] + (h.gone ? "</s>" : "")).join(", ")}.</p>` : "")) + `<p class="sub">Passwords and keys: ${g.keys ? "reset" : "not reset"}. Evidence: ${g.evid ? "copied" : "not copied"}.</p>`;
+  const ev = g.ev != null ? c.forks[g.ev] : null, btn = k => { const o = ev ? ev.opts[+k[1]] : CVC[k], n = k === "up" ? `Take the stairs up to ${c.floors[g.f - 1].name.toLowerCase()}` : k === "down" ? `Take the stairs down to ${c.floors[g.f + 1].name.toLowerCase()}` : o.n; return `<button type="button" class="fork" data-cor="${k}"><span>${n}</span><small>${o.h ? o.h + " h" : "now"}</small></button>`; };
+  const move = ["up", "down", "leave"], here = g.offer.filter(k => !move.includes(k)), on = g.offer.filter(k => move.includes(k)), lab = t => `<div style="font-weight:600;font-size:14px;margin-top:12px">${t}</div>`;
+  $("pCtl").innerHTML = ev ? `<p style="margin:0 0 4px;font-size:15px"><b>${ev.q}</b></p>` + g.offer.map(btn).join("") : `<div style="font-weight:600;font-size:14px">${g.z === "x" ? "Which way?" : "On this floor"}</div>` + here.map(btn).join("") + (on.length ? lab("Ways on") + on.map(btn).join("") : "");
+  document.querySelectorAll("[data-cor]").forEach(b => b.onclick = () => act(b.dataset.cor));
+  $("pChartH").textContent = "The building"; $("pChart").innerHTML = cvMap(g);
+};
+const COUT = { clean: "You're out, and every floor is clean.", half: "You're out and it's clean, but part of the building is still dark.", open: "You walked out, but not everything came with you. An audit later finds what was left.", time: "You ran out of time, and an outside firm took over." };
+const cvGauge = g => { const c = CASES[g.ci], n = c.floors.length, left = cvLeft(g), rt = g.fl.filter(x => x.holds.length && !x.shut).length, un = g.fl.filter(x => !x.looked).length, seal = g.path.findIndex(p => p.k === "all" || p.k === "seal"); return [
+  { name: "Left behind at the end", v: left + rt + (g.keys === 1 ? 0 : 1), good: 0, ok: 1, hi: false, show: [left ? left + (left === 1 ? " foothold" : " footholds") : "", rt ? rt + (rt === 1 ? " open route" : " open routes") : "", g.keys === 1 ? "" : "working stolen passwords"].filter(Boolean).join(", ") || "nothing", dir: "Ideally nothing.", why: "Anything left is a way back in." },
+  { name: "Floors never searched", v: un, good: 0, ok: 1, hi: false, show: un + " of " + n, dir: "Ideally 0.", why: "A quiet floor isn't the same as a clean one." },
+  { name: "First floor sealed", v: seal < 0 ? 99 : g.hist[seal].hr, good: 12, ok: 24, hi: false, show: seal < 0 ? "never" : "hour " + g.hist[seal].hr, dir: "Ideally by hour 12.", why: "Until then, every infected floor takes damage." },
+  { name: "Times sent back in", v: g.loops, good: 0, ok: 1, hi: false, show: g.loops, dir: "Ideally 0.", why: `Each one costs ${Math.round(CV.back * c.base)} points.` }]; };
+const cvReveal = g => { const c = CASES[g.ci]; $("dRevealH").textContent = "Your building, and the real one"; $("dReveal").innerHTML = `<p style="margin-top:0"><b>${COUT[g.out]}</b></p>${cvMap(g)}
+  <table><tr><th>Floor</th><th>What was there</th></tr>${c.floors.map((F, i) => `<tr><td>${F.name}</td><td>${g.fl[i].holds.length ? g.fl[i].holds.map(h => `${F.holds[h.k]}: ${h.gone ? '<span class="ok">removed</span>' : h.found ? '<span class="no">found, not removed</span>' : '<span class="no">never found</span>'}`).join("<br>") + `<br>route: ${F.route}, ${g.fl[i].shut ? '<span class="ok">closed</span>' : '<span class="no">open</span>'}` : "nothing"}</td></tr>`).join("")}</table>
+  <h2 style="margin-top:16px">What really happened</h2>${c.forks.map((e, i) => { const p = (g.picks || []).find(x => x[0] === i); return `<p style="font-size:14px"><b>${e.q}</b><br>${p ? `You chose to ${e.opts[p[1]].n.replace(/^./, x => x.toLowerCase())}. ` : "You didn't reach this fork. "}${e.fact}</p>`; }).join("")}
+  <details><summary>Step by step</summary>${g.hist.map(h => `<p style="font-size:13px;margin:6px 0"><span class="mute">Hour ${h.hr}.</span> <b>${h.n}.</b> ${h.say}</p>`).join("")}</details>`; };
+const CLES = ["The office and the pipeline shared a building, so trouble in one stopped the other. Cutting them apart early costs a little and saves the floor that matters. A key you pay for unlocks files, but it doesn't remove anyone.", "When malware spreads by itself, speed is over before you arrive. What's left is order: stop hoping to unlock things, find one good copy of what everything else depends on, and rebuild from it.", "The warning came days before the damage, in pieces, to different people. Joining the pieces and waking everyone was the cheapest move in the maze.", "One blocked account was the whole warning. And safe backups were only half a plan, because there was nothing left to restore them onto.", "Fixing one machine at a time tells a patient intruder what you know. The expert seals everything at the same moment, then searches each floor more than once.", "There was nothing to detect except behavior. The expert learns what normal looks like, treats every password as stolen, evicts from all floors at once, and keeps the plant running by hand while it happens."];
+const cvLesson = g => `<p>${CLES[g.ci]}</p><p><b>Carry this out:</b> ${["know which systems must be cut off from the office within minutes, and who is allowed to say so at five in the morning.", "find out today what everything else needs in order to start, and keep one copy of it offline.", "decide in advance who can wake everybody, and make it normal to do it for something that turns out to be nothing.", "when something odd is blocked, ask what would have to be true for it to be hostile before you unblock it.", "when a person says \"that wasn't me,\" treat it as the best alert you'll get all year.", "write down what your administrators normally do and when. Without that, someone using their logins is invisible."][g.ci]}</p>`;
+for (let i = 0; i < 6; i++) { const k = "c" + i; COACH[k] = cvCoach; NUDGE[k] = cvNudge; PLAY[k] = playCv; }
 
 function finish() {
   const cur = store.cur, E = MKT[cur.m], g = G;
@@ -511,6 +736,7 @@ const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealCe]));
 const lessonCe = g => `<p>${["Against a crew after money, time is the main cost. The expert cuts them off early, accepts that some things will be missed, and relies on careful clean-up, checked backups and a watch at the door to catch the rest.", "Against a patient intruder, the main cost is acting too soon. The expert keeps quiet, copies the evidence, hunts more than once and traces the way in before cutting anything, because one missed foothold undoes the rest.", "An insider already has a key. There may be no clever break-in to find, so the work is finding which access was used and taking it away."][g.act]}${g.lvl === 2 ? " On this level you had to work out which of those you were in, from signs that were sometimes wrong." : ""}</p>
   <p><b>Carry this out:</b> the shortest corridor is often a loop. Before anyone calls an incident over, ask four questions: do we know how they got in, is that closed, were passwords changed after the last foothold was removed, and who checked the backups?</p>`;
 const LESSON = Object.fromEntries(ORDER.map(k => [k, lessonCe]));
+for (let i = 0; i < 6; i++) { const k = "c" + i; NAIVE[k] = "quickest way out"; GAUGES[k] = cvGauge; REVEAL[k] = cvReveal; LESSON[k] = cvLesson; }
 
 function chart(el, series, o) {
   o = o || {};

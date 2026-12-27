@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T17:31:44Z
+Generated (UTC): 2026-12-27T17:43:47Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -8,7 +8,7 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 
 | Game | About | Build |
 |---|---|---|
-| [Clean Exit](clean-exit.html) | A maze where every fork is a breach-response decision, and the shortcuts lead back to the alarm. | ARCD-20261227-1731Z |
+| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-1743Z |
 | [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1708Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
