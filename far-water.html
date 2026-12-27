@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Far Water</title>
+<!-- BUILD: ARCD-20261227-1935Z | SHIPPED: 2026-12-27T19:35:14Z -->
+<meta name="build-id" content="ARCD-20261227-1935Z">
+<meta name="shipped-utc" content="2026-12-27T19:35:14Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#0f5f86;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#8fd3f5;--acc-ink:#04263a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#8fd3f5;--acc-ink:#04263a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.chip svg{color:inherit!important}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Far Water</h1><div class="meta" id="hdr">risk and return</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>How far would you go?</h2>
+    <p class="sub" style="margin:0">Find the routes that pay, turn for home in time, and stake your money without losing the lot. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Far Water"</h2>
+    <p>Everything past the edge of the chart might be better than what you have, or much worse. This game is about how much to risk finding out.</p>
+    <p class="sub">The sea, routes, captains and numbers are invented. The history below is real.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Explore or exploit</summary>
+      <p>Should you use the best option you know, or try one that might be better? Mathematicians call this the bandit problem, after slot machines. It's hard enough that Peter Whittle joked in 1979 that Allied scientists had been so distracted by it during the Second World War that someone suggested dropping it over Germany as "the ultimate instrument of intellectual sabotage" (<a href="https://cse-robotics.engr.tamu.edu/dshell/cs625/bandit-problem-quote.pdf">quoted here</a>).</p></details>
+    <details><summary>Ninety-seven miles short</summary>
+      <p>On 9 January 1909 Ernest Shackleton stood 97 miles from the South Pole, closer than anyone had ever been. His party was very short of food, and he turned back. They all lived. He wrote to his wife that he thought she'd rather have "a live ass than a dead lion" (<a href="https://www.coolantarctica.com/Antarctica%20fact%20file/History/Ernest%20Shackleton_Nimrod_expedition.php">Cool Antarctica</a>).</p></details>
+    <details><summary>Going broke on a good bet</summary>
+      <p>In one experiment, 61 people were given $25 and a coin that landed heads 60% of the time. They could bet on it for 30 minutes, knowing the odds. Betting 20% of their money on heads each time would have been a sound plan. Instead, 28% of them went bust, and 67% bet on tails at some point (<a href="https://arxiv.org/pdf/1701.01427">Haghani and Dewey, 2016</a>).</p></details>
+    <details><summary>How much to stake</summary>
+      <p>In 1956 John Kelly worked out which share of your money makes it grow fastest over many bets. For a bet that doubles your stake, it's the chance of winning minus the chance of losing. For a 60% coin, that's 20%. Betting more than this makes you grow more slowly, and about twice as much wipes out the growth completely. Many people bet less than Kelly's share, because the ride is much smoother.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Kelly, J. L. (1956) A new interpretation of information rate. <i>Bell System Technical Journal</i> 35.</li>
+      <li>Christian, B. and Griffiths, T. <i>Algorithms to Live By</i> (2016), chapter 2 on exploring and exploiting.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Which way pays: each route has a fixed hidden average, drawn from the range shown for its type, and single voyages vary around it by about 8. Real routes change over time. Turn for home: one hidden number sets how many days back each day out will cost, usually between 0.8 and 1.4, plus a small surprise. The crew's guesses are rough and the wind study is close to exact. Never bet the ship: the odds you see are the true odds, which real life never offers. Each season has one offer that's clearly good on average, one that's roughly fair to good, and one that loses, in a random order. Luck matters a lot in this mission, but your voyages and the expert's succeed or fail together. The score is 100 plus 100 for each doubling of your money, with a minimum of 0. The expert plays several versions of the same sound method, from cautious to bold, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 150 points in the first mission and 100 in the others. This is a game about odds, not financial advice.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== shared odds helpers =====================
+const phi = z => { const t = 1 / (1 + 0.2316419 * Math.abs(z)), d = 0.3989423 * Math.exp(-z * z / 2), p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return z > 0 ? 1 - p : p; };
+// ===================== 1. which way pays? =====================
+// Seven routes with hidden average cargoes and 24 voyages to share between them. Near routes are well known, far ones could be anything.
+const RT = { n: 24, noise: 8, cost: 12, kinds: { near: { m: 20, s: 2 }, mid: { m: 20, s: 7 }, far: { m: 18, s: 13 } }, list: ["near", "near", "mid", "mid", "far", "far", "far"] };
+function rtNew(seed) { const r = rng(seed * 61 + 17); return { kind: "rt", seed, r, t: 0, left: RT.n, pts: 0, hist: [], over: false, out: null, R: RT.list.map(k => ({ k, m: Math.max(0, RT.kinds[k].m + RT.kinds[k].s * gauss(r)), got: [] })) }; }
+// what the returns so far say about a route: best guess and how unsure
+function rtBelief(R) { const K = RT.kinds[R.k], a = 1 / (K.s * K.s), b = R.got.length / (RT.noise * RT.noise); return { m: (K.m * a + (R.got.length ? mean(R.got) : 0) * b) / (a + b), s: Math.sqrt(1 / (a + b)) }; }
+function rtStep(g, a) { if (g.over) return; const R = g.R[a[1]]; if (!R) return; const c = Math.max(0, Math.round(R.m + RT.noise * gauss(g.r))); R.got.push(c); g.pts += c - RT.cost; g.left--; g.t++; g.hist.push({ i: a[1], c }); if (!g.left) { g.over = true; g.out = "done"; } }
+const top1 = v => v.indexOf(Math.max(...v)), rtPlay = c => g => ["s", top1(g.R.map(R => { const B = rtBelief(R); return B.m + c * B.s * Math.sqrt((g.left - 1) / RT.n); }))];
+// ===================== 2. turn for home =====================
+// Go further for richer islands, but the wind that carries you out is the wind you must beat to get back.
+const TH = { v: 5, food: 100, lost: 30, look: 4, legs: 9, m: 1.12, s: 0.3, seen: 0.35, exact: 0.06, slop: 0.08 };
+function thNew(seed) { const g = { kind: "th", seed, r: rng(seed * 43 + 29), t: 0, k: 0, pts: 0, hist: [], over: false, out: null }; thDeal(g); return g; }
+function thDeal(g) { const r = g.r; g.w = clamp(TH.m + TH.s * gauss(r), 0.7, 2); g.slop = 1 + TH.slop * gauss(r); g.L = Array.from({ length: TH.legs }, (_, i) => ({ est: 6 + Math.floor(r() * 9), f: 0.8 + 0.5 * r(), v: Math.max(3, Math.round((8 + 5 * i) * (0.55 + 0.9 * r()))), obs: g.w + TH.seen * gauss(r) })); g.look = g.w + TH.exact * gauss(r); g.i = 0; g.food = TH.food; g.out_ = 0; g.val = 0; g.log = []; g.m = TH.m; g.p = 1 / (TH.s * TH.s); g.asked = false; }
+function thSee(g, x, sd) { const q = 1 / (sd * sd); g.m = (g.m * g.p + x * q) / (g.p + q); g.p += q; }
+// chance the food lasts all the way home from here
+const thSafe = (food, dist, m, s) => dist <= 0 ? 1 : phi((food / dist - m) / Math.hypot(s, TH.slop * m));
+const thHome = (food, dist, val, m, s) => { const P = thSafe(food, dist, m, s); return P * val - (1 - P) * TH.lost; };
+const thNext = (g, m, s) => { const L = g.L[g.i]; if (!L || L.est * 1.3 >= g.food) return -1e9; const d = L.est * 1.05; return thHome(g.food - d, g.out_ + d, g.val + 8 + 5 * g.i, m, s); };
+// actions: ["g"] go on, ["w"] stop and study the wind, ["h"] turn for home
+function thStep(g, a) {
+  if (g.over) return; if (a[0] === "w") { if (g.asked || g.food <= TH.look) return; g.asked = true; g.food -= TH.look; thSee(g, g.look, TH.exact); g.log.push({ w: 1 }); g.t++; return; }
+  if (a[0] === "g") { const L = g.L[g.i]; if (!L || L.est * 1.3 >= g.food) return; const d = Math.round(L.est * L.f); g.food -= d; g.out_ += d; g.val += L.v; g.i++; thSee(g, L.obs, TH.seen); g.log.push({ d, v: L.v, obs: L.obs }); g.t++; return; }
+  if (a[0] !== "h" || !g.i) return; const need = Math.round(g.out_ * g.w * g.slop), ok = need <= g.food, pts = ok ? g.val : -TH.lost; g.pts += pts; g.hist.push({ k: g.k + 1, legs: g.i, food: g.food, need, ok, pts, val: g.val, w: g.w, safe: thSafe(g.food, g.out_, g.m, Math.sqrt(1 / g.p)), asked: g.asked, out: g.out_ }); g.t++; g.k++; if (g.k >= TH.v) { g.over = true; g.out = "done"; } else thDeal(g);
+}
+const QZ = [-1.5, -1, -0.6, -0.3, 0, 0.3, 0.6, 1, 1.5], QW = QZ.map(z => Math.exp(-z * z / 2)), QS = QW.reduce((a, b) => a + b, 0);
+const thPlay = k => g => { if (!g.i) return ["g"]; const s = Math.sqrt(1 / g.p), h = thHome(g.food, g.out_, g.val, g.m, s), n = thNext(g, g.m, s) + k; let w = -1e9; if (!g.asked && g.food > TH.look + 15) { const q = { ...g, food: g.food - TH.look }; w = QZ.reduce((t, z, i) => { const m = g.m + z * s; return t + QW[i] / QS * Math.max(thHome(q.food, q.out_, q.val, m, TH.exact), thNext(q, m, TH.exact) + k); }, 0); } return w > Math.max(h, n) + 0.5 ? ["w"] : n > h ? ["g"] : ["h"]; };
+const thNaive = g => !g.i || (g.food > 55 && g.L[g.i] && g.L[g.i].est * 1.3 < g.food) ? ["g"] : ["h"];
+// ===================== 3. never bet the ship =====================
+// Three ventures a season. Choose how much of your money to put into each. Whatever you keep back is safe.
+const NB = { n: 20, start: 100, bust: 10 };
+function nbkNew(seed) { const g = { kind: "nb", seed, r: rng(seed * 83 + 41), t: 0, F: NB.start, hist: [], over: false, out: null, pts: 100 }; nbkDeal(g); return g; }
+function nbkDeal(g) { const r = g.r, mk = (p, e) => { const q = Math.round(p * 20) / 20, b = Math.max(0.2, Math.round(((1 - q + e) / q) * 10) / 10); return { p: q, b, u: r() }; }; const V = [mk(0.6 + 0.25 * r(), 0.15 + 0.2 * r()), mk(0.45 + 0.4 * r(), -0.05 + 0.2 * r()), mk(0.1 + 0.25 * r(), -0.32 + 0.22 * r())]; for (let i = 2; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [V[i], V[j]] = [V[j], V[i]]; } g.V = V; }
+const edge = v => v.p * v.b - (1 - v.p), nbkPts = F => Math.max(0, Math.round(100 + 100 * Math.log2(Math.max(F, 1) / NB.start)));
+// action: ["b", stake, stake, stake]
+function nbkStep(g, a) {
+  if (g.over) return; const s = [1, 2, 3].map(i => Math.max(0, Math.floor(+a[i] || 0))), T = s[0] + s[1] + s[2]; if (T > g.F) return; const won = g.V.map(v => v.u < v.p), F0 = g.F; g.F = Math.round(g.F + s.reduce((t, x, i) => t + (won[i] ? x * g.V[i].b : -x), 0)); g.pts = nbkPts(g.F);
+  g.hist.push({ t: g.t + 1, F0, F: g.F, V: g.V, s, won, full: nbkBest(g.V) }); g.t++; if (g.F < NB.bust || g.t >= NB.n) { g.over = true; g.out = g.F < NB.bust ? "bust" : "done"; if (g.F < NB.bust) g.pts = 0; } else nbkDeal(g);
+}
+// the shares that make the money grow fastest over many seasons: try every mix in small steps
+function nbkGrow(V, f) { let t = 0; for (let m = 0; m < 8; m++) { let p = 1, x = 1; for (let i = 0; i < 3; i++) { const w = m >> i & 1; p *= w ? V[i].p : 1 - V[i].p; x += w ? f[i] * V[i].b : -f[i]; } t += p * Math.log(Math.max(x, 1e-6)); } return t; }
+function nbkBest(V) { let f = [0, 0, 0], v = 0; for (const d of [0.08, 0.02, 0.01]) for (let go = true, n = 0; go && n < 60; n++) { go = false; for (let i = 0; i < 3; i++) for (const e of [d, -d]) { const q = f.slice(); q[i] = Math.round((q[i] + e) * 100) / 100; if (q[i] < 0 || q[0] + q[1] + q[2] > 0.95) continue; const x = nbkGrow(V, q); if (x > v + 1e-9) { v = x; f = q; go = true; } } } return f; }
+const nbkPlay = c => g => { const f = nbkBest(g.V); let s = f.map(x => Math.round(x * c * g.F)); while (s[0] + s[1] + s[2] > g.F) s = s.map(x => Math.max(0, x - 1)); return ["b", ...s]; };
+const nbkNaive = g => { const e = g.V.map(edge), i = top1(e); return ["b", ...[0, 1, 2].map(j => j === i ? Math.floor(g.F * 0.9) : 0)]; };
+
+// The expert plays several sound styles, from cautious to bold, and keeps whichever did best on this seed.
+const FWK = {
+  c0: { make: rtNew, step: rtStep, styles: [0.3, 0.6, 1, 1.4].map(rtPlay), naive: rtPlay(0), floor: 150 },
+  c1: { make: thNew, step: thStep, styles: [-4, 0, 3, 6].map(thPlay), naive: thNaive, floor: 100 },
+  c2: { make: nbkNew, step: nbkStep, styles: [0.5, 0.75, 1].map(nbkPlay), naive: nbkNaive, floor: 100 } };
+const fwBest = {};
+function fwStyle(m, seed) { const K = FWK[m], key = m + ":" + seed; if (fwBest[key] == null) { let b = 0, bv = -1e9; K.styles.forEach((f, i) => { const g = K.make(seed); while (!g.over) K.step(g, f(g)); if (g.pts > bv) { bv = g.pts; b = i; } }); fwBest[key] = b; } return K.styles[fwBest[key]]; }
+const FWM = k => ({ make: FWK[k].make, step: FWK[k].step, points: g => g.pts, bots: { expert: g => fwStyle(k, g.seed)(g), naive: FWK[k].naive }, floor: FWK[k].floor });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: FWM("c0"), c1: FWM("c1"), c2: FWM("c2") };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1935Z", STAMP = "2026-12-27T19:35:14Z", KEY = "farwater.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  c0: { icon: "🧭", name: "Which way pays?", tag: "Seven routes, 24 voyages, no reviews.", unit: "voyage", brief: "Your harbor sits at the edge of uncharted sea. Seven routes lead out. Each has its own average cargo, which stays the same all game, but every voyage varies around it. The near routes are well known. The far ones could be far better or far worse. Every voyage costs 12. Learn which routes pay, and use what you learn before your 24 voyages run out." },
+  c1: { icon: "⛵", name: "Turn for home", tag: "The richest islands are always one more leg away.", unit: "step", brief: "Five voyages, each with 100 days of food. Every island you reach adds cargo, and further ones usually hold more. But you have to get back, and the wind that carries you out is the wind you'll fight on the way home. If the food runs out, you lose all the cargo and 30 points for the rescue. After each leg the crew guess at the wind. You can also stop once per voyage and spend 4 days studying it properly." },
+  c2: { icon: "⚖️", name: "Never bet the ship", tag: "Good odds can still ruin you.", unit: "season", brief: "You have 100 crowns and 20 seasons. Each season three captains ask you to back their voyages, and the odds and the payoff are both known. If a voyage succeeds you get your stake back plus the profit. If it fails you lose the stake. Money you keep back is safe. Choose how much to put on each. Every doubling of your money is worth 100 points, and if you fall below 10 crowns it's over." }
+};
+const ORDER = ["c0", "c1", "c2"];
+let sel = null;
+const RN = ["Harbor Shoals", "Gull Banks", "Lantern Reach", "The Combs", "Halfmoon Deep", "Saltglass", "The Far Quiet"], RKD = { near: "Near and well known", mid: "Further out, less certain", far: "Far, and could be anything" };
+const sgn = n => (n < 0 ? "−" : "+") + Math.abs(n);
+const playRt = () => { const g = G, h = g.hist[g.hist.length - 1];
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, RT.n, `Voyage ${g.t + 1} of ${RT.n}`, `${g.pts} points`);
+  $("pState").innerHTML = `<p style="margin-top:0;font-weight:600" aria-live="polite">${h ? `${RN[h.i]} brought back ${h.c}, for ${sgn(h.c - RT.cost)} points after costs. ` : ""}Where next?</p>` + g.R.map((R, i) => `<button type="button" class="ghost nbT" data-s="${i}"><span style="min-width:0"><b>${RN[i]}</b><br><span class="sub">${R.got.length ? `${R.got.length} voyage${R.got.length > 1 ? "s" : ""}: ${R.got.slice(-6).join(", ")}` : `${RKD[R.k]}, usually ${RT.kinds[R.k].m - RT.kinds[R.k].s} to ${RT.kinds[R.k].m + RT.kinds[R.k].s}`}</span></span><span class="nbR">${R.got.length ? `average <b>${mean(R.got).toFixed(0)}</b>` : "not tried"}</span></button>`).join("");
+  $("pCtl").innerHTML = `<p class="sub" style="margin:0">Single voyages vary by about ${RT.noise} either way, so one good or bad trip doesn't prove much.</p>`; document.querySelectorAll("[data-s]").forEach(b => b.onclick = () => act(["s", +b.dataset.s])); $("pGo").classList.add("hide");
+  $("pChartH").textContent = "Cargo by voyage"; chart($("pChart"), h ? [{ name: "Cargo", vals: g.hist.map(x => x.c), color: "var(--s1)" }, { name: "Cost", vals: g.hist.map(() => RT.cost), color: "var(--mute)", dash: true, w: 1 }] : [], { xlabel: "voyage" }); };
+const windW = x => x < 0.95 ? "helping you home" : x < 1.15 ? "about even" : x < 1.4 ? "against you going home" : "hard against you going home";
+const thTell = h => `Voyage ${h.k}: ${h.ok ? `home safe with ${h.val} of cargo, after ${h.legs} leg${h.legs > 1 ? "s" : ""}` : `the food ran out on the way home. ${h.val} of cargo was lost`}. The trip back took ${h.need} days and you had ${h.food}. ${sgn(h.pts)} points.`;
+function seaMap(g) { const n = TH.legs, X = i => 24 + i * 34; let s = `<svg viewBox="0 0 354 92" role="img" aria-label="You are ${g.i ? "at island " + g.i : "in harbor"}" style="display:block;width:100%;max-width:480px;background:var(--chip);border-radius:8px;margin:8px 0"><path d="M${X(0)} 44H${X(g.i)}" stroke="var(--acc)" stroke-width="3"/><path d="M${X(g.i)} 44H${X(n)}" stroke="var(--ink2)" stroke-width="1.5" stroke-dasharray="3 5"/><rect x="12" y="34" width="20" height="20" fill="var(--ink)"/><text x="14" y="78" font-size="11" fill="var(--ink2)">Harbor</text>`; for (let i = 1; i <= n; i++) s += `<circle cx="${X(i)}" cy="44" r="${i <= g.i ? 9 : 5}" fill="${i <= g.i ? "var(--acc)" : "var(--ink2)"}" ${i <= g.i ? "" : 'opacity=".45"'}/>${i <= g.i ? `<text x="${X(i)}" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">+${g.L[i - 1].v}</text>` : ""}`; return s + `<path d="M${X(g.i) - 10} 60H${X(g.i) + 10}L${X(g.i) + 5} 68H${X(g.i) - 5}ZM${X(g.i) - 1} 58V44L${X(g.i) + 9} 58Z" fill="var(--s2)"/></svg>`; }
+const playTh = () => { const g = G, h = g.hist[g.hist.length - 1], L = g.L[g.i], can = L && L.est * 1.3 < g.food, s = Math.sqrt(1 / g.p), lo = Math.round(g.out_ * Math.max(0.5, g.m - s)), hi = Math.round(g.out_ * (g.m + s)), e = g.log[g.log.length - 1];
+  $("pBrief").classList.toggle("hide", g.k > 0 || g.t > 2); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.k, TH.v, `Voyage ${g.k + 1} of ${TH.v}`, `${g.pts} points`);
+  $("pState").innerHTML = (!g.log.length && h ? note(thTell(h), h.ok ? "" : "warn") : "") + seaMap(g) + `<p aria-live="polite">${!e ? "You're in harbor, loaded and ready." : e.w ? `You studied the wind. It's <b>${windW(g.m)}</b>: each day out should cost about ${g.m.toFixed(1)} days back.` : `That leg took ${e.d} days and added ${e.v} cargo. The crew think the wind will be <b>${windW(e.obs)}</b>.`}</p>` + tiles([["Food left", g.food + " days"], ["Cargo aboard", g.val], ["Days sailed out", g.out_], ["Likely trip home", g.i ? `${lo} to ${hi} days` : "–"]]);
+  $("pCtl").innerHTML = `<button type="button" class="big" id="thG" ${can ? "" : "disabled"}>${L ? `Sail on (about ${L.est} days)` : "No islands left"}</button><div style="height:8px"></div><button type="button" class="ghost" id="thW" style="width:100%" ${g.asked || g.food <= TH.look ? "disabled" : ""}>${g.asked ? "Wind already studied" : `Study the wind (${TH.look} days)`}</button><div style="height:8px"></div><button type="button" class="ghost" id="thH" style="width:100%" ${g.i ? "" : "disabled"}>Turn for home</button><p class="sub" style="margin-bottom:0">Legs can take up to 30% longer than the chart says. The trip home comes in within the likely range about two times in three.</p>`;
+  $("thG").onclick = () => act(["g"]); $("thW").onclick = () => act(["w"]); $("thH").onclick = () => act(["h"]); $("pGo").classList.add("hide");
+  $("pChartH").textContent = "Voyages so far"; $("pChart").innerHTML = g.hist.length ? g.hist.map(x => `<p style="font-size:14px;margin:6px 0">${thTell(x)}</p>`).join("") : '<p class="sub">Each finished voyage is listed here.</p>'; };
+const CAP = ["Captain Oru", "Captain Teale", "Captain Vance"], nbkTell = h => { const b = [0, 1, 2].filter(i => h.s[i]); return b.length ? b.map(i => `${CAP[i]} ${h.won[i] ? `came home: +${Math.round(h.s[i] * h.V[i].b)}` : `was lost: −${h.s[i]}`}`).join(". ") + "." : "You kept everything in harbor."; };
+const playNbk = () => { const g = G, h = g.hist[g.hist.length - 1]; if (!sel || sel.key !== g.t) sel = { key: g.t, s: [0, 0, 0] };
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, NB.n, `Season ${g.t + 1} of ${NB.n}`, `${g.pts} points`); const q = [["None", 0], ["10%", Math.round(g.F * 0.1)], ["20%", Math.round(g.F * 0.2)], ["30%", Math.round(g.F * 0.3)]];
+  $("pState").innerHTML = (h ? note(nbkTell(h), h.F < h.F0 ? "warn" : "") : "") + `<h2 style="margin-top:0">You have ${fmt(g.F)} crowns</h2><p class="sub" style="margin-bottom:0">Three captains are asking.</p>`;
+  $("pCtl").innerHTML = g.V.map((v, i) => stepper("b" + i, `${CAP[i]}: ${pct(v.p)} chance, pays ${v.b.toFixed(1)} per crown`, sel.s[i], g.F, "", q)).join("") + `<p class="sub" id="nbT" aria-live="polite"></p>`; const st = {}; [0, 1, 2].forEach(i => st["b" + i] = Math.max(1, Math.round(g.F / 50))); wire(st);
+  const up = () => { sel.s = [0, 1, 2].map(i => num("b" + i)); const T = sel.s.reduce((a, b) => a + b, 0); $("pGo").disabled = T > g.F; $("nbT").innerHTML = T > g.F ? `<span class="no">That's ${fmt(T)} crowns. You only have ${fmt(g.F)}.</span>` : `Staking <b>${fmt(T)}</b>, ${pct(T / g.F)} of your money. If everything fails you'll have <b>${fmt(g.F - T)}</b>.`; };
+  $("pGo").classList.remove("hide"); $("pGo").textContent = "Send them out"; $("pGo").onclick = () => act(["b", ...sel.s]); [0, 1, 2].forEach(i => $("b" + i).addEventListener("input", up)); up();
+  $("pChartH").textContent = "Your money"; chart($("pChart"), h ? [{ name: "Crowns", vals: [NB.start].concat(g.hist.map(x => x.F)), color: "var(--s1)" }] : [], { xlabel: "season", x0: 0 }); };
+const PLAY = { c0: playRt, c1: playTh, c2: playNbk };
+const exA = g => FWM(store.cur.m).bots.expert(g);
+const COACH = {
+  c0: g => { const i = exA(g)[1], B = rtBelief(g.R[i]), b = top1(g.R.map(R => rtBelief(R).m)); return `The expert would send this one to <b>${RN[i]}</b>. ${i === b ? "It has the best expected cargo, and nothing uncertain is promising enough to beat it." : `Its best guess there is only ${B.m.toFixed(0)}, but it could easily be ${(B.m + B.s).toFixed(0)}, and there are ${g.left - 1} voyages left to use the answer.`}`; },
+  c1: g => { const a = exA(g)[0], s = Math.sqrt(1 / g.p); return `The expert would <b>${{ g: "sail on", w: "study the wind", h: "turn for home" }[a]}</b>. ${g.i ? `Turning back now gets home safely about ${pct(thSafe(g.food, g.out_, g.m, s))} of the time.${a === "g" ? " Going on is worth more, even after counting the extra risk." : a === "w" ? " Knowing the wind would settle the choice, so it's worth four days." : ""}` : "There's nothing to lose yet."}`; },
+  c2: g => { const a = exA(g).slice(1), f = nbkBest(g.V); return `The expert would stake ${a.map((x, i) => `<b>${fmt(x)}</b> on ${CAP[i]}`).join(", ")}. ${f.some(x => x > 0) ? `On average, a crown returns ${g.V.map((v, i) => `${edge(v) < 0 ? "−" : "+"}${Math.abs(edge(v)).toFixed(2)} with ${CAP[i]}`).join(", ")}.` : "None of them is worth it."}`; } };
+const NUDGE = {
+  c0: g => { const un = g.R.filter(R => R.k === "far" && !R.got.length).length; if (g.left > 14 && g.t >= 4 && un === 3) return "You haven't tried any of the far routes. What you learn is worth most while there's time to use it."; if (g.left < 5) return "Few voyages left. Anything new you learn now has little time to pay off."; const h = g.hist; if (h.length > 2 && h[h.length - 1].c < RT.cost && g.R[h[h.length - 1].i].got.length === 1) return "One poor trip isn't much evidence. The next could be 8 higher or lower."; return null; },
+  c1: g => { if (!g.i) return null; const P = thSafe(g.food, g.out_, g.m, Math.sqrt(1 / g.p)); if (P < 0.8) return "The trip home is already in doubt. More cargo aboard also means more to lose."; if (!g.asked && g.i >= 3) return "How sure are you about the wind? Four days would settle most of the doubt."; return null; },
+  c2: g => { const h = g.hist[g.hist.length - 1], i = top1(g.V.map(v => v.b)); if (h && h.s.reduce((a, b) => a + b, 0) > 0.6 * h.F0) return "You had more than 60% of your money at sea last season. A loss of half needs a gain of double just to get back."; if (edge(g.V[i]) < 0) return `${CAP[i]} promises the biggest payoff. Multiply it by the chance of success before you believe it.`; return null; } };
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "risk and return"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, 99) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "b" || a[0] === "h") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "always the best so far", c1: "back near halfway", c2: "nearly all on the best" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const GAUGES = {
+  c0: g => { const b = top1(g.R.map(R => R.m)), late = g.hist.slice(12), on = late.filter(h => g.R[h.i].m >= g.R[b].m - 3).length / 12, tried = g.R.filter(R => R.got.length).length, first = new Set(g.hist.slice(0, 8).map(h => h.i)).size; return [
+    { name: "Second half on a top route", v: on, good: 0.75, ok: 0.4, hi: true, show: pct(on), dir: "Ideally 75% or more.", why: "This is where exploring pays you back." },
+    { name: "Routes tried in the first 8 voyages", v: first, good: 4, ok: 3, hi: true, show: first, dir: "Ideally 4 or more.", why: "Early lessons can be used for longer." },
+    { name: "Average cargo", v: mean(g.hist.map(h => h.c)), good: 26, ok: 20, hi: true, show: mean(g.hist.map(h => h.c)).toFixed(1), dir: "Ideally 26 or more.", why: `Each voyage costs ${RT.cost}.` }]; },
+  c1: g => { const lost = g.hist.filter(h => !h.ok).length, sf = mean(g.hist.map(h => h.safe)), sp = mean(g.hist.map(h => h.food - h.need)); return [
+    { name: "Voyages lost", v: lost, good: 0, ok: 1, hi: false, show: `${lost} of 5`, dir: "Ideally none.", why: "A loss costs the whole cargo and 30 more." },
+    { name: "Average safety when you turned back", v: sf, good: 0.9, ok: 0.75, hi: true, show: pct(sf), dir: "Ideally 90% or more.", why: "This is the chance of getting home, on what you knew then." },
+    { name: "Food left over", v: Math.max(0, sp), good: 25, ok: 45, hi: false, show: `${Math.round(sp)} days on average`, dir: "Ideally under 25, without losing any.", why: "A lot left over means you could have gone further." }]; },
+  c2: g => { const x = g.hist.map(h => h.s.reduce((a, b) => a + b, 0) / h.F0), F = [NB.start].concat(g.hist.map(h => h.F)); let pk = 0, dd = 0; F.forEach(f => { pk = Math.max(pk, f); dd = Math.max(dd, 1 - f / pk); }); const bad = g.hist.filter(h => h.V.some((v, i) => edge(v) < 0 && h.s[i] > 0.02 * h.F0)).length; return [
+    { name: "Final money", v: g.F, good: 300, ok: 120, hi: true, show: fmt(g.F) + " crowns", dir: "Ideally 300 or more.", why: "You started with 100." },
+    { name: "Average share at sea", v: Math.abs(mean(x) - 0.45), good: 0.25, ok: 0.4, hi: false, show: pct(mean(x)), dir: "Ideally between 20% and 70%.", why: "Too little and you barely grow. Too much and one bad season sinks you." },
+    { name: "Worst fall from a peak", v: dd, good: 0.6, ok: 0.8, hi: false, show: pct(dd), dir: "Ideally 60% or less.", why: "After a 75% fall you need to quadruple your money to recover." },
+    { name: "Seasons backing a losing bet", v: bad, good: 0, ok: 3, hi: false, show: bad, dir: "Ideally none.", why: "Some offers lose money on average, however big the prize." }]; } };
+const REVEAL = {
+  c0: g => { $("dRevealH").textContent = "What each route was really worth"; $("dReveal").innerHTML = `<table><tr><th style="text-align:left">Route</th><th>True average</th><th>Your voyages</th><th>You saw</th></tr>${g.R.map((R, i) => [R, i]).sort((a, b) => b[0].m - a[0].m).map(([R, i]) => `<tr><td style="text-align:left">${RN[i]}</td><td>${R.m.toFixed(0)}</td><td>${R.got.length}</td><td>${R.got.length ? mean(R.got).toFixed(0) : "–"}</td></tr>`).join("")}</table>`; },
+  c1: g => { $("dRevealH").textContent = "Each voyage"; $("dReveal").innerHTML = `<table><tr><th>Voyage</th><th>Legs</th><th>Days back per day out</th><th>Food</th><th>Needed</th><th>Points</th></tr>${g.hist.map(h => `<tr><td>${h.k}</td><td>${h.legs}</td><td>${(h.need / h.out).toFixed(2)}</td><td>${h.food}</td><td>${h.ok ? h.need : `<span class="no">${h.need}</span>`}</td><td>${h.pts}</td></tr>`).join("")}</table>`; },
+  c2: g => { const x = runBot("c2", g.seed, "expert"); $("dRevealH").textContent = "Same luck, different stakes"; chart($("dReveal"), [{ name: "You", vals: [NB.start].concat(g.hist.map(h => h.F)), color: "var(--s1)" }, { name: "Expert", vals: [NB.start].concat(x.hist.map(h => h.F)), color: "var(--good)", dash: true }], { xlabel: "season", x0: 0 }); $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">Every voyage succeeded or failed the same way for both of you. Only the stakes differed. The expert finished with ${fmt(x.F)} crowns.</p>`); } };
+const LESSON = {
+  c0: g => `<p>Every voyage does two jobs: it earns cargo, and it teaches you something. Sticking with the best route so far earns well today and never finds out what it's missing. The expert gives uncertain routes extra credit early on, and lets that credit shrink as time runs out.</p><p><b>Carry this out:</b> try new things most when you have the longest to benefit: a new job, a new town, the start of a project. Near the end, enjoy what you already know is good.</p>`,
+  c1: g => `<p>"Turn back at halfway" sounds safe, but it assumes the road home is the same as the road out. When the way back is harder, halfway is already too far. The expert plans the return first, spends a little to learn the wind when that would change its mind, and treats whatever's left as the budget for going on.</p><p><b>Carry this out:</b> set your turning point before you leave, while nothing is pulling you onward. Then ask what could make the way back slower than the way out.</p>`,
+  c2: g => `<p>${g.out === "bust" ? "<b>You were ruined with good odds.</b> " : ""}Picking the right voyage is only half of it. Put nearly everything on a good bet and you'll win often, until the season you don't. The expert backs only voyages that pay on average, and stakes more when the edge is bigger, but never so much that one loss is hard to come back from.</p><p><b>Carry this out:</b> with money, time or trust, ask two questions. Is this worth doing on average? And if it fails, can I still play next season?</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

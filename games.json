@@ -11,6 +11,7 @@
    {"file": "set-and-sprung.html", "name": "Set and Sprung", "about": "Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails."},
    {"file": "then-they-move.html", "name": "Then They Move", "about": "Guard a vault, then try to break into it, on a small board where the other side always gets a reply."},
    {"file": "narrowband.html", "name": "Narrowband", "about": "Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers."},
+   {"file": "far-water.html", "name": "Far Water", "about": "Explore unknown routes, turn for home in time, and stake your money without going broke."},
    {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
    {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},
    {"url": "https://grumby42.github.io/uptime/", "name": "Uptime", "about": "A security-analyst RPG in several editions. It has its own repo, so this link needs a connection."}]},
