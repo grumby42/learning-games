@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Casebook</title>
-<!-- BUILD: ARCD-20261026-1901Z | SHIPPED: 2026-10-26T19:01:18Z -->
-<meta name="build-id" content="ARCD-20261026-1901Z">
-<meta name="shipped-utc" content="2026-10-26T19:01:18Z">
+<!-- BUILD: ARCD-20261227-1844Z | SHIPPED: 2026-12-27T18:44:33Z -->
+<meta name="build-id" content="ARCD-20261227-1844Z">
+<meta name="shipped-utc" content="2026-12-27T18:44:33Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -155,7 +155,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="home">
   <div class="card">
     <h2>Real decisions. No hindsight allowed.</h2>
-    <p class="sub" style="margin:0">Six famous business decisions per run, from a shelf of real cases. For each, you know only what the people in the room knew. Choose, say how sure you are, then see what actually happened. Your score is for the quality of the decision given what was knowable, not for whether it happened to work out: a good call can fail, and a bad one can get lucky. Along the way you build a profile of your own decision habits.</p>
+    <p class="sub" style="margin:0">Two shelves of real cases: famous business decisions, and security breaches. Each run draws six from one shelf. For each, you know only what the people in the room knew. Choose, say how sure you are, then see what actually happened. Your score is for the quality of the decision given what was knowable, not for whether it happened to work out: a good call can fail, and a bad one can get lucky. Along the way you build a profile of your own decision habits.</p>
   </div>
   <div class="card" id="mList"></div>
   <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
@@ -188,6 +188,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div class="card"><h2>Sources</h2><div id="srcList" class="sub"></div></div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Duke, A. <i>Thinking in Bets</i> (2018).</li>
+    <li>CISA, <i>#StopRansomware Guide</i>, free from the US Cybersecurity and Infrastructure Security Agency.</li>
     <li>Grove, A. <i>Only the Paranoid Survive</i> (1996).</li>
     <li>Rosenzweig, P. <i>The Halo Effect</i> (2007), on how outcomes colour our view of the decisions behind them.</li>
   </ul></div>
@@ -200,7 +201,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each run draws six cases, in an order set by the seed. Choices earn up to 900 points: each case scores the share of the gap between its worst and best option (by expected value) that your option covers. Calibration earns up to 100: 100 × (1 − 4 × your average Brier score), where "right" means you picked the best option by the model. The expert picks the best option every time at 90% confidence. The naive benchmark always protects this year's numbers. Profile axes average the tags on the options you chose; they describe tendencies and aren't scored.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Each run draws six cases from the shelf you pick, eight on each, in an order set by the seed. Choices earn up to 900 points: each case scores the share of the gap between its worst and best option (by expected value) that your option covers. Calibration earns up to 100: 100 × (1 − 4 × your average Brier score), where "right" means you picked the best option by the model. The expert picks the best option every time at 90% confidence. The naive benchmark always protects this year's numbers, or in the breach room, makes the problem go away for now. The breach room's scenario odds and values are this game's estimates too, and they don't capture every cost: ransoms, for example, also fund later attacks. It's for practice, not legal advice. Profile axes average the tags on the options you chose; they describe tendencies and aren't scored.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -353,6 +354,147 @@ const CASES = [
   verdict: "A good decision that left value on the table. Moving fast and open was right; it created the industry standard. Letting the operating system go is the part hindsight punishes, but the warning signs were visible then: whoever owned the software layer of an open standard would own the standard.",
   src: [["IBM Personal Computer (Wikipedia)", "https://en.wikipedia.org/wiki/IBM_Personal_Computer"], ["IBM 8-K on the Lenovo sale (SEC)", "https://www.sec.gov/Archives/edgar/data/0000051143/000110465904038729/a04-14476_18k.htm"]] }
 ];
+// ===== the second shelf: real security incidents =====
+const BREACHES = [
+{ id: "uber", year: "November 2016", co: "Uber", title: "A hundred thousand to stay quiet",
+  role: "You're on Uber's leadership team.",
+  brief: ["Two hackers have emailed your security chief. They say they've stolen data on about 57 million users, including some 600,000 driver's license numbers, and they want money. Your team checks, and the claim is real.", "The timing is terrible. The Federal Trade Commission is already investigating an earlier breach at Uber, and your security chief testified to it under oath ten days ago. Someone suggests paying the pair through the program that rewards researchers for reporting bugs, and having them sign a promise to say nothing."],
+  data: [["Users affected", "about 57M"], ["License numbers", "about 600,000"], ["Price of silence", "$100,000"], ["FTC inquiry", "already open"]],
+  q: "What do you do?",
+  options: [
+    { short: "Pay, and keep it quiet", text: "Pay through the bug bounty program, get signed promises of silence, and tell no regulator.", naive: true, tags: { horizon: -1, risk: 1, who: -1, commit: 0, core: -1 } },
+    { short: "Tell the FTC and the people affected", text: "Bring in the lawyers, call the police, notify regulators and drivers, and take the bad headlines now.", tags: { horizon: 1, risk: -0.5, who: 1, commit: 1, core: 0 } },
+    { short: "Tell the FTC, but not the public", text: "Inform the investigators and ask for time before anyone else is told.", tags: { horizon: 0, risk: 0, who: -0.5, commit: -0.5, core: 0 } },
+    { short: "Refuse to pay and say nothing", text: "Fix the hole, ignore the hackers, and hope they move on.", tags: { horizon: -1, risk: 1, who: -1, commit: -1, core: -1 } }],
+  scen: [{ name: "The secret comes out later", p: 0.65 }, { name: "The secret holds", p: 0.35 }],
+  pay: [[-90, -5], [-25, -30], [-50, -30], [-98, -10]], unit: "Values: change in the company's long-run standing, illustrative units.",
+  actual: 0, happened: 0,
+  reveal: ["Uber paid the hackers $100,000 in bitcoin in December 2016 and had them sign agreements that falsely said no data had been taken. New management looked into it in the fall of 2017, and Uber went public that November.", "In 2018 Uber paid $148 million to settle with all 50 states and the District of Columbia. In 2022 a federal jury convicted its former security chief of obstructing the FTC's proceedings and of concealing a felony. The two hackers had also pleaded guilty, and had gone on to hit another company."],
+  verdict: "A bad decision with a bad outcome. Telling the truth hurts under either scenario, which is why it felt like the worse choice in the room. But a secret known to two criminals and a team of employees rarely keeps, and hiding it turned a breach into a crime.",
+  src: [["US Department of Justice", "https://www.justice.gov/usao-ndca/pr/former-chief-security-officer-uber-convicted-federal-charges-covering-data-breach"], ["NPR", "https://www.npr.org/2018/09/27/652119109/uber-pays-148-million-over-yearlong-cover-up-of-data-breach"]] },
+
+{ id: "fireeye", year: "Early December 2020", co: "FireEye", title: "The burglar alarm company gets burgled",
+  role: "You're Kevin Mandia, CEO of FireEye.",
+  brief: ["Your company is who others call after a breach. In late November an alert showed that an employee's account had registered a second phone for login codes. The employee hadn't done it. Someone very skilled is inside your network.", "They reached the tools your testers use to break into clients' systems with permission. You don't know how they got in, you don't know whether they'll use or publish the tools, and your whole business is trust."],
+  data: [["First clue", "a second phone"], ["Stolen", "testing tools"], ["Entry point", "still unknown"], ["Your product", "trust"]],
+  q: "How do you handle it?",
+  options: [
+    { short: "Investigate quietly until you know everything", text: "Say nothing in public until you can explain the whole attack.", tags: { horizon: 0, risk: 0, who: -0.5, commit: -1, core: -0.5 } },
+    { short: "Issue a short, vague statement", text: "Confirm “an incident”, leave out the stolen tools, and reassure investors.", naive: true, tags: { horizon: -1, risk: 0.5, who: -1, commit: -0.5, core: -1 } },
+    { short: "Go public now and give away the defenses", text: "Admit the theft, publish ways to detect and block your own stolen tools, and keep digging for the way in.", tags: { horizon: 1, risk: 0.5, who: 1, commit: 1, core: 0.5 } },
+    { short: "Tell customers privately", text: "Warn your clients one by one under confidentiality agreements.", tags: { horizon: 0, risk: 0, who: 0.5, commit: 0, core: 0 } }],
+  scen: [{ name: "You're one victim of a much bigger attack", p: 0.4 }, { name: "It was aimed only at you", p: 0.35 }, { name: "The stolen tools get used on others", p: 0.25 }],
+  pay: [[-30, -10, -90], [-60, -30, -98], [70, -15, -5], [0, -20, -50]], unit: "Values: change in the company's long-run standing, illustrative units.",
+  actual: 2, happened: 0,
+  reveal: ["FireEye went public on 8 December 2020 and released its countermeasures for anyone to use, more than 500 in the end. Its shares fell by as much as 9.8% in late trading.", "It kept digging, took apart the network software it used from SolarWinds, and found that the maker's own updates carried a hidden back door. It told SolarWinds on 12 December and the world on the 13th. That exposed a spying campaign that had breached dozens of organizations and left thousands more open. FireEye said it saw no evidence that its stolen tools were used."],
+  verdict: "A good decision with a good outcome. Going public cost something in every scenario, but it was the only choice that held up if the tools were turned on others. It also meant that when the bigger story broke, FireEye was the one telling it.",
+  src: [["Mandia's Senate testimony (2021)", "https://www.intelligence.senate.gov/wp-content/uploads/2024/08/sites-default-files-documents-os-kmandia-022321.pdf"], ["Fortune", "https://fortune.com/2020/12/08/cybersecurity-fireeye-stock-hack/"]] },
+
+{ id: "hydro", year: "March 2019", co: "Norsk Hydro", title: "Aluminum by hand",
+  role: "You're on the executive team at Norsk Hydro.",
+  brief: ["Ransomware has locked files across one of the world's big aluminum makers. All 35,000 employees in 40 countries are affected, and some of your roughly 170 plants have stopped. The attackers want payment for the key.", "Your backup servers look intact, but rebuilding a whole company from them is a huge job with no guarantees. Some of the older staff remember how to run the lines by hand."],
+  data: [["Employees", "35,000"], ["Countries", "40"], ["Plants", "about 170"], ["Backups", "look intact"]],
+  q: "What's the plan?",
+  options: [
+    { short: "Pay and move on", text: "Buy the key, unlock the machines and get back to full production.", naive: true, tags: { horizon: -1, risk: 0.5, who: -0.5, commit: -0.5, core: -1 } },
+    { short: "Refuse, rebuild, and do it in the open", text: "Restore from backups, run plants by hand, and brief staff, press and customers every day.", tags: { horizon: 1, risk: 0, who: 1, commit: 1, core: 0.5 } },
+    { short: "Refuse, rebuild, and say little", text: "Restore from backups but keep the details private to protect the share price.", tags: { horizon: 0.5, risk: 0, who: -0.5, commit: 0.5, core: -0.5 } },
+    { short: "Negotiate while you rebuild", text: "Keep the attackers talking as a fallback in case the backups fail.", tags: { horizon: 0, risk: -0.5, who: 0, commit: -1, core: 0 } }],
+  scen: [{ name: "The backups work", p: 0.7 }, { name: "The backups turn out to be damaged", p: 0.3 }],
+  pay: [[-55, -45], [-15, -75], [-35, -90], [-30, -60]], unit: "Values: change in company value, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["Hydro decided to pay nothing. It restored its data from trusted backups while plants ran on pen and paper, and retired workers came back to help. It held daily webcasts and press conferences, posted updates on Facebook and let journalists into its control rooms.", "The attack still cost it close to $71 million. The way in had been a single infected email opened about three months earlier."],
+  verdict: "A good decision, at a real price. Refusing was only as strong as the backups behind it, and those were bought long before the attack. Talking openly cost little and kept customers and staff on side.",
+  src: [["Microsoft", "https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/"]] },
+
+{ id: "colonial", year: "7 May 2021", co: "Colonial Pipeline", title: "Half the East Coast's fuel",
+  role: "You're Joseph Blount, CEO of Colonial Pipeline.",
+  brief: ["A ransom note has appeared on your office systems. Your pipeline carries roughly half the fuel used on the US East Coast. You can't yet tell whether the attackers can reach the controls that run it.", "They want 75 bitcoin, about $4.4 million. The FBI has long discouraged paying. Your team hasn't yet confirmed whether your backups are safe or how long a restore would take."],
+  data: [["East Coast fuel carried", "roughly half"], ["Ransom", "75 bitcoin"], ["In dollars", "about $4.4M"], ["Backups", "not yet checked"]],
+  q: "What do you do tonight?",
+  options: [
+    { short: "Keep pumping", text: "Isolate the office network and keep the fuel moving while you investigate.", naive: true, tags: { horizon: -1, risk: 1, who: -0.5, commit: -0.5, core: -1 } },
+    { short: "Shut down, refuse to pay", text: "Stop the pipeline, call the FBI, and restore from backups however long it takes.", tags: { horizon: 1, risk: 0, who: 0, commit: 1, core: 0 } },
+    { short: "Shut down, pay, and restore in parallel", text: "Stop the pipeline, tell the FBI, buy the key as insurance, and check your backups at the same time.", tags: { horizon: 0, risk: -0.5, who: 0.5, commit: -0.5, core: 0 } },
+    { short: "Shut down and wait for certainty", text: "Stop the pipeline and decide nothing more until investigators finish.", tags: { horizon: 0, risk: -1, who: -1, commit: -1, core: -0.5 } }],
+  scen: [{ name: "Backups are fine, controls untouched", p: 0.5 }, { name: "Backups are damaged", p: 0.3 }, { name: "Attackers can reach the controls", p: 0.2 }],
+  pay: [[-10, -40, -400], [-20, -95, -70], [-28, -50, -50], [-60, -98, -80]], unit: "Values: harm to the company and its customers, illustrative units.",
+  actual: 2, happened: 0,
+  reveal: ["Colonial shut the pipeline down and paid the 75 bitcoin soon after. Bloomberg reported that the key it bought worked so slowly that the company restored from its own backups anyway. Colonial said its whole system was running again on 13 May.", "In June the Justice Department seized back 63.7 of the 75 bitcoin. The price of bitcoin had dropped, so that was worth about $2.3 million. Blount told senators that paying was the right thing to do for the country."],
+  verdict: "A defensible decision with a disappointing result. The key turned out to be nearly useless, but nobody knew that on the first night. This is the closest call on the shelf. The model counts only Colonial and its customers. It leaves out a real cost, which is why authorities discourage paying: ransoms fund the next attack. Weigh that heavily and refusing comes out ahead.",
+  src: [["Fortune", "https://fortune.com/2021/06/08/colonial-pipeline-ceo-joseph-blount-senate-testify-ransomware-hack/"], ["BleepingComputer", "https://www.bleepingcomputer.com/news/security/colonial-pipeline-restores-operations-5-million-ransom-demanded/amp/"]] },
+
+{ id: "change", year: "Late February 2024", co: "Change Healthcare", title: "Buying back a promise",
+  role: "You're on the crisis team at UnitedHealth, which owns Change Healthcare.",
+  brief: ["Attackers got in through a server that didn't have multi-factor login. Change handles about 15 billion medical claims a year, close to 40% of all US claims. With its systems down, doctors and hospitals aren't being paid, and some are running out of cash.", "The attackers also copied patient data. For $22 million in bitcoin, they say, they'll unlock your systems and delete their copy."],
+  data: [["Claims a year", "about 15 billion"], ["Share of US claims", "nearly 40%"], ["Ransom", "$22M"], ["On offer", "a key and a promise"]],
+  q: "Do you pay?",
+  options: [
+    { short: "Pay to protect the data", text: "Pay the $22 million for the key and the promise to delete, and restore service.", naive: true, tags: { horizon: -0.5, risk: 0.5, who: 0.5, commit: 0, core: -1 } },
+    { short: "Don't pay; rebuild and fund the doctors", text: "Rebuild clean, assume the data is gone, warn patients early, and lend cash to clinics until claims flow.", tags: { horizon: 1, risk: 0, who: 1, commit: 1, core: 0.5 } },
+    { short: "Don't pay; rebuild and say little", text: "Rebuild clean and wait for the full investigation before saying whose data was taken.", tags: { horizon: 0, risk: 0, who: -1, commit: 0, core: -0.5 } },
+    { short: "Switch the old systems back on", text: "Reconnect quickly to get claims moving, and clean up later.", tags: { horizon: -1, risk: 1, who: 0, commit: -1, core: -1 } }],
+  scen: [{ name: "The criminals keep their word", p: 0.4 }, { name: "They take the money and the data leaks", p: 0.6 }],
+  pay: [[-20, -90], [-45, -50], [-60, -90], [-95, -160]], unit: "Values: harm to the company, clinics and patients, illustrative units.",
+  actual: 0, happened: 1,
+  reveal: ["UnitedHealth paid the $22 million. The gang appears to have run off with the money without paying its own partner. In April a new group calling itself RansomHub demanded a second ransom and published some of the stolen files.", "By January 2025 the company put the number of people affected at 190 million."],
+  verdict: "An understandable decision with a bad outcome, and the model rates it below refusing. Compare it with Colonial. A key can be tested as soon as you have it. A promise to delete a copy can never be checked, so it's worth much less than it feels like in the moment.",
+  src: [["House Energy and Commerce Committee", "https://energycommerce.house.gov/posts/what-we-learned-change-healthcare-cyber-attack"], ["TechCrunch timeline", "https://techcrunch.com/2025/01/27/how-the-ransomware-attack-at-change-healthcare-went-down-a-timeline/"]] },
+
+{ id: "target", year: "30 November 2013", co: "Target", title: "One alert among many",
+  role: "You run Target's security operations.",
+  brief: ["It's the busiest shopping weekend of the year. A malware detection system you bought recently has raised an urgent alert about a program it doesn't recognize on your network. Your team sees a great many alerts, and most come to nothing.", "The new system can delete suspicious files by itself, but your team has left that turned off. No customer data seems to have left the building."],
+  data: [["Season", "holiday peak"], ["Alert level", "urgent"], ["Auto-delete", "switched off"], ["Data known to be lost", "none yet"]],
+  q: "What do you do with the alert?",
+  options: [
+    { short: "Log it and keep watching", text: "Note the alert, judge that it isn't serious, and revisit after the holidays.", naive: true, tags: { horizon: -1, risk: 0.5, who: -0.5, commit: -1, core: -1 } },
+    { short: "Go to the server and find out", text: "Pull two people off other work today to see what the program does and where it's sending data.", tags: { horizon: 0.5, risk: -0.5, who: 0.5, commit: 0, core: 0 } },
+    { short: "Switch on auto-delete everywhere", text: "Let the new system remove anything suspicious across the company, right now, at peak season.", tags: { horizon: 0, risk: 0.5, who: 0, commit: 1, core: 1 } },
+    { short: "Take the payment network offline", text: "Stop taking cards until the alert is explained.", tags: { horizon: 0, risk: -1, who: 0, commit: 1, core: -0.5 } }],
+  scen: [{ name: "It's a false alarm", p: 0.75 }, { name: "Someone is stealing card data", p: 0.25 }],
+  pay: [[0, -160], [-2, -15], [-15, -20], [-90, -60]], unit: "Values: change in company value, illustrative units.",
+  actual: 0, happened: 1,
+  reveal: ["The alerts were real, and they came again around 2 December, the day stolen data started to leave. The team judged them not serious and didn't look at the server itself. Target says it learned of the breach on 12 December, when the Justice Department called.", "About 40 million card accounts were exposed, along with contact details for up to 70 million customers. Target reported breach costs of $184 million before tax for 2014 and 2015 combined, after insurance."],
+  verdict: "A bad decision with a bad outcome, though most alerts like it really are false. That's why a cheap look beats both ignoring it and pulling the plug. When checking costs a few hours and missing costs a fortune, you check, even at three to one odds against.",
+  src: [["Senate hearing and staff report (2014)", "https://www.govinfo.gov/content/pkg/CHRG-113shrg92594/html/CHRG-113shrg92594.htm"], ["NPR", "https://www.npr.org/transcripts/289836952"], ["Target 10-K, fiscal 2016", "https://www.sec.gov/Archives/edgar/data/27419/000002741917000008/tgt-20170128x10k.htm"]] },
+
+{ id: "equifax", year: "March 2017", co: "Equifax", title: "The scan came back clean",
+  role: "You're responsible for security at Equifax, which holds credit files on most American adults.",
+  brief: ["The government has warned of a critical hole in Apache Struts, a widely used web tool. Your team sent an email ordering everyone to patch within 48 hours. A week later you ran a scan for the hole, and it found nothing.", "You have no complete list of which systems use Struts, and nobody has replied to say they've patched anything. The team has plenty of other work waiting."],
+  data: [["Patch order", "within 48 hours"], ["Scan result", "nothing found"], ["Confirmed patched", "no replies"], ["List of Struts systems", "incomplete"]],
+  q: "The scan is clean. What now?",
+  options: [
+    { short: "Close the ticket", text: "The order went out and the scan found nothing. Move on to the next problem.", naive: true, tags: { horizon: -1, risk: 0.5, who: -0.5, commit: -0.5, core: -1 } },
+    { short: "Scan again next month", text: "Add it to the regular schedule and see whether anything turns up.", tags: { horizon: -0.5, risk: 0, who: 0, commit: -1, core: -0.5 } },
+    { short: "Make each system's owner confirm", text: "Find every public-facing system, name an owner, and don't close this until each one has replied with proof.", tags: { horizon: 1, risk: -0.5, who: 0.5, commit: 1, core: 0 } },
+    { short: "Take all public web systems down", text: "Shut every customer-facing site until each is proven safe.", tags: { horizon: 0, risk: -1, who: 0, commit: 1, core: -0.5 } }],
+  scen: [{ name: "The scan is right", p: 0.6 }, { name: "The scan missed one", p: 0.4 }],
+  pay: [[0, -250], [-1, -170], [-8, -12], [-95, -70]], unit: "Values: change in company value, illustrative units.",
+  actual: 0, happened: 1,
+  reveal: ["The scan had missed the hole in an online dispute site. The patch email had gone to an out-of-date list, so the people who ran that system never saw it. Attackers pulled data from 51 databases from May to the end of July. A tool that should have spotted the traffic was blind, because its security certificate had expired about ten months earlier.", "About 147 million people were affected. In 2019 Equifax agreed to pay at least $575 million, and possibly up to $700 million."],
+  verdict: "A bad decision with a bad outcome. A clean scan is evidence, not proof, and silence isn't a yes. The better choice cost a few dull weeks of chasing replies. It was the only one that was cheap whether or not the scan was right.",
+  src: [["Federal Trade Commission", "https://www.ftc.gov/news-events/news/press-releases/2019/07/equifax-pay-575-million-part-settlement-ftc-cfpb-states-related-2017-data-breach"], ["BankInfoSecurity on the GAO report", "https://www.bankinfosecurity.com/postmortem-multiple-failures-behind-equifax-breach-a-11480"]] },
+
+{ id: "cloudflare", year: "November 2023", co: "Cloudflare", title: "Five thousand locks",
+  role: "You lead security at Cloudflare, which carries traffic for a large part of the web.",
+  brief: ["On Thanksgiving Day your team found an intruder on the server that holds internal wiki pages and work tickets. They got in with logins stolen from a supplier, Okta, which your team had failed to change because it thought they weren't in use. You cut them off within a day.", "The evidence says they read some pages, looked at some source code and never reached customer systems. But some of what they read describes how your network works. They also tried, and failed, to get into a data center in Brazil that isn't live yet."],
+  data: [["Time to cut them off", "about a day"], ["Customer systems reached", "none found"], ["Wiki pages viewed", "202"], ["Production logins", "5,000+"]],
+  q: "The intruder is out. How far do you go?",
+  options: [
+    { short: "Close it out", text: "Change the stolen logins, write the report, and let people get back to work.", naive: true, tags: { horizon: -1, risk: 0.5, who: -0.5, commit: -1, core: -1 } },
+    { short: "Change every login, check every machine", text: "Pull staff off other work for weeks, replace all production logins, and rebuild as if the intruder got further than you can see.", tags: { horizon: 1, risk: -1, who: 1, commit: 1, core: -0.5 } },
+    { short: "Clean only the systems they touched", text: "Rebuild the wiki and ticket servers thoroughly, and leave the rest alone.", tags: { horizon: 0, risk: 0, who: 0, commit: 0, core: 0 } },
+    { short: "Shut the network down to inspect it", text: "Take services offline until every system has been examined.", tags: { horizon: 0, risk: -1, who: -1, commit: 1, core: -1 } }],
+  scen: [{ name: "They really are gone", p: 0.85 }, { name: "They left a hidden way back in", p: 0.15 }],
+  pay: [[-2, -400], [-15, -25], [-6, -220], [-150, -130]], unit: "Values: change in company value, illustrative units.",
+  actual: 1, happened: 0,
+  reveal: ["Cloudflare changed more than 5,000 production logins, examined 4,893 systems, and reimaged and rebooted every machine in its global network. It even sent the equipment in the Brazil data center back to the makers to be checked, and replaced it. The effort ran until 5 January.", "It found no sign that the intruder had got any further, and it published a detailed account, including its own mistake with the old logins."],
+  verdict: "A good decision, even though the extra work found nothing. It would be easy to call those weeks wasted. They bought certainty against a small chance of a disaster, the same way an insurance policy isn't wasted in a year without a fire.",
+  src: [["Cloudflare's own account", "https://blog.cloudflare.com/thanksgiving-2023-security-incident"]] }
+];
+CASES.push(...BREACHES);
+// which cases each shelf draws from: [first, how many]
+const SHELF = { cb: [0, 8], cy: [8, 8] };
 
 // =====================================================================
 // CASEBOOK — real business decisions, judged on what was knowable at the time.
@@ -367,7 +509,7 @@ const CB = { per: 6 };
 // expected value of each option; ruinous outcomes (value ≤ -100) count double, because a firm that dies can't play again
 const cbUtil = v => v <= -100 ? 2 * v : v;
 function cbEV(c) { return c.options.map((o, i) => c.scen.reduce((s, sc, j) => s + sc.p * cbUtil(c.pay[i][j]), 0)); }
-function cbNew(seed) { const r = rng(seed * 89 + 7), idx = CASES.map((_, i) => i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return { kind: "cb", m: "cb", seed, order: idx.slice(0, CB.per), t: 0, rec: [], over: false }; }
+function cbNew(seed, m) { m = SHELF[m] ? m : "cb"; const r = rng(seed * 89 + 7), idx = Array.from({ length: SHELF[m][1] }, (_, i) => SHELF[m][0] + i); for (let i = idx.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; } return { kind: "cb", m, seed, order: idx.slice(0, CB.per), t: 0, rec: [], over: false }; }
 // a = { i: option index, conf: 50..95 (how sure you are it's the best call), peek: bool }
 function cbStep(g, a) {
   if (g.over) return; const c = CASES[g.order[g.t]], ev = cbEV(c), best = Math.max(...ev), worst = Math.min(...ev), i = clamp(a.i | 0, 0, c.options.length - 1);
@@ -381,7 +523,7 @@ const cbAcc = g => mean(g.rec.map(r => r.kept)), cbCal = g => mean(g.rec.map(r =
 function cbPoints(g) { return Math.round(900 * cbAcc(g) + 100 * Math.max(0, 1 - 4 * cbCal(g))); }
 function cbExpert(g) { const c = CASES[g.order[g.t]], ev = cbEV(c); return { i: ev.indexOf(Math.max(...ev)), conf: 90, peek: true }; }
 function cbNaive(g) { const c = CASES[g.order[g.t]]; return { i: c.options.findIndex(o => o.naive), conf: 90, peek: false }; }   // protect this year's numbers
-function runCB(seed, bot) { const g = cbNew(seed), f = bot === "expert" ? cbExpert : cbNaive; while (!g.over) cbStep(g, f(g)); return g; }
+function runCB(seed, bot, m) { const g = cbNew(seed, m), f = bot === "expert" ? cbExpert : cbNaive; while (!g.over) cbStep(g, f(g)); return g; }
 // the decision profile: tendencies, not grades. Each option is tagged on five axes from -1 to +1.
 const CB_AXES = [["horizon", "Time horizon", "this year", "the next decade"], ["risk", "Risk appetite", "cautious", "bold"], ["who", "Who comes first", "shareholders now", "customers and staff"], ["commit", "Commitment", "keep options open", "burn the boats"], ["core", "Core vs new", "defend the core", "back the new thing"]];
 function cbProfile(g) { const P = {}; for (const [k] of CB_AXES) { const v = g.rec.map(r => (CASES[r.c].options[r.i].tags || {})[k]).filter(x => x != null); P[k] = v.length ? mean(v) : null; } return P; }
@@ -389,7 +531,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261026-1901Z", STAMP = "2026-10-26T19:01:18Z", KEY = "casebook.v1";
+const BUILD = "ARCD-20261227-1844Z", STAMP = "2026-12-27T18:44:33Z", KEY = "casebook.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -421,9 +563,10 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 
 const ADV = { off: ["Off", "No hints. The analyst's model stays closed unless you open it."], nudge: ["Nudge", "Opens the analyst's model for you and flags short-termism and ruin risk."], coach: ["Coach", "Shows each option's expected value and the expert's pick. Saved as an assisted run."] };
 const MIS = {
-  cb: { icon: "📒", name: "The casebook", tag: "Six real decisions from business history. Judge them as they stood." }
+  cb: { icon: "📒", name: "The casebook", tag: "Six real decisions from business history. Judge them as they stood." },
+  cy: { icon: "🔐", name: "The breach room", tag: "Six real security incidents. Decide before you know how they end." }
 };
-const ORDER = ["cb"];
+const ORDER = ["cb", "cy"];
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -445,7 +588,7 @@ function renderHome() {
 $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 let G = null, FB = null;
-function build(c) { const g = cbNew(c.seed); for (const a of c.actions) cbStep(g, a); return g; }
+function build(c) { const g = cbNew(c.seed, c.m); for (const a of c.actions) cbStep(g, a); return g; }
 function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
@@ -483,7 +626,7 @@ function playCB() {
   wire();
   document.querySelectorAll(".opt").forEach(b => b.onclick = () => { PICK = +b.dataset.i; document.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b)); $("go").disabled = false; upd(); });
   if ($("peek")) $("peek").onclick = () => { PEEK = true; playCB(); };
-  const upd = () => { CONF = +$("conf").value; let n = ""; if (adv() === "nudge" && PICK != null) { const o = c.options[PICK]; if (c.pay[PICK].some(v => v <= -100)) n = "One scenario for this option threatens the company itself. Is the upside worth that?"; else if (o.naive) n = "This choice protects this year's numbers. Check what it does in the scenarios that worry you."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
+  const upd = () => { CONF = +$("conf").value; let n = ""; if (adv() === "nudge" && PICK != null) { const o = c.options[PICK]; if (c.pay[PICK].some(v => v <= -100)) n = "One scenario for this option threatens the company itself. Is the upside worth that?"; else if (o.naive) n = G.m === "cy" ? "This choice makes the problem go away for now. Check what it does in the scenario that worries you." : "This choice protects this year's numbers. Check what it does in the scenarios that worry you."; } $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
   $("conf").addEventListener("input", upd); upd();
   $("go").onclick = () => { if (PICK == null) return; const a = { i: PICK, conf: CONF, peek: showModel }; PICK = null; PEEK = false; act(a); window.scrollTo({ top: 0, behavior: "smooth" }); };
   wireQuit();
@@ -492,7 +635,7 @@ function playReveal() {
   const g = G, r = g.rec[g.rec.length - 1], c = CASES[r.c], act_ = c.actual, hist = c.options[act_], happened = c.happened != null ? c.scen[c.happened] : null;
   const good = r.kept >= 0.85, histGood = (() => { const ev = cbEV(c), b = Math.max(...ev), w = Math.min(...ev); return b - w > 1e-9 ? (ev[act_] - w) / (b - w) : 1; })();
   $("playBody").innerHTML = `<div class="card"><span class="act">What happened</span><div class="yr">${esc(c.year)} · ${esc(c.co)}</div><h2 style="margin-top:4px">${esc(c.title)}</h2>
-      <p>You chose <b>${esc(c.options[r.i].short)}</b>${r.isBest ? " — the expert's choice too." : `. The expert would have chosen <b>${esc(c.options[r.bi].short)}</b>.`} Your call kept <b>${pct(r.kept)}</b> of the value at stake.</p>
+      <p>You chose <b>${esc(c.options[r.i].short)}</b>${r.isBest ? ", the expert's choice too." : `. The expert would have chosen <b>${esc(c.options[r.bi].short)}</b>.`} Your call kept <b>${pct(r.kept)}</b> of the value at stake.</p>
       <p><b>The real decision:</b> ${esc(hist.short)}.</p>${c.reveal.map(p => `<p>${esc(p)}</p>`).join("")}
       ${happened ? `<p class="sub">In the game's model, history landed in the “${esc(happened.name)}” scenario, which it gave a ${pct(happened.p)} chance.</p>` : ""}
       ${note(`<b class="tag">Hindsight check</b>${esc(c.verdict)}`, "adv")}
@@ -505,7 +648,7 @@ function playReveal() {
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
-  ex = cbPoints(runCB(c.seed, "expert")); you = cbPoints(g); nv = cbPoints(runCB(c.seed, "naive"));
+  ex = cbPoints(runCB(c.seed, "expert", c.m)); you = cbPoints(g); nv = cbPoints(runCB(c.seed, "naive", c.m));
   const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
   if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
@@ -514,7 +657,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { cb: "protect this year's numbers" };
+const NAIVE = { cb: "protect this year's numbers", cy: "make it go away" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -538,7 +681,7 @@ function debCB(g) {
   $("dRevealH").textContent = "Your decision profile";
   $("dReveal").innerHTML = CB_AXES.map(([k, name, lo, hi]) => P[k] == null ? "" : `<div class="axis"><b>${esc(name)}</b><div class="tr"><b style="left:${((P[k] + 1) / 2 * 100).toFixed(0)}%"></b></div><div class="ends"><span>${esc(lo)}</span><span>${esc(hi)}</span></div></div>`).join("") + `<p class="sub">Tendencies, not grades. Good decisions can sit anywhere on these lines; what matters is whether the lean fits the case.</p>
     <div style="overflow-x:auto;max-width:100%"><table style="min-width:520px"><tr><th>Case</th><th>You</th><th>Expert</th><th>History</th><th>Kept</th></tr>${g.rec.map(r => { const c = CASES[r.c]; return `<tr><td>${esc(c.year)} ${esc(c.co)}</td><td>${esc(c.options[r.i].short)}</td><td>${esc(c.options[r.bi].short)}</td><td>${esc(c.options[c.actual].short)}</td><td>${pct(r.kept)}</td></tr>`; }).join("")}</table></div>`;
-  $("dLesson").innerHTML = `<p>History remembers outcomes, and outcomes flatter or punish decisions unfairly. Some celebrated calls were bold bets that happened to land; some notorious mistakes were sensible at the time. The skill these cases train is separating the two: what was known, what could happen, what each choice risked, and whether any of it could sink the company.</p><p><b>Carry this out:</b> when you review a decision, at work or anywhere, write down what you knew, the scenarios you saw, and how sure you were, before you learn the outcome. Then you can learn from the decision, not just the result.</p>`;
+  $("dLesson").innerHTML = (g.m === "cy" ? `<p>These cases share a pattern. The tempting choice makes the problem go away today: close the ticket, pay for silence, trust the clean scan. The better one usually costs something now in every scenario, and stays affordable when things turn out badly. Two questions sort most of them. Can you check it? A key can be tested, but a promise can't. And who else gets hurt if you're wrong?</p><p><b>Carry this out:</b> agree on the hard calls before the bad night: who can shut things down, whether you'd ever pay, who gets told and how fast, and when the backups were last tested. Every company here that came out well was leaning on something it had built earlier.</p>` : `<p>History remembers outcomes, and outcomes flatter or punish decisions unfairly. Some celebrated calls were bold bets that happened to land; some notorious mistakes were sensible at the time. The skill these cases train is separating the two: what was known, what could happen, what each choice risked, and whether any of it could sink the company.</p><p><b>Carry this out:</b> when you review a decision, at work or anywhere, write down what you knew, the scenarios you saw, and how sure you were, before you learn the outcome. Then you can learn from the decision, not just the result.</p>`);
 }
 $("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
