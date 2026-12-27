@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Then They Move</title>
+<!-- BUILD: ARCD-20261227-1830Z | SHIPPED: 2026-12-27T18:30:29Z -->
+<meta name="build-id" content="ARCD-20261227-1830Z">
+<meta name="shipped-utc" content="2026-12-27T18:30:29Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#34479a;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a8b8ff;--acc-ink:#0c1440;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a8b8ff;--acc-ink:#0c1440;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.ssQ{margin-top:8px}[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Then They Move</h1><div class="meta" id="hdr">planning</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Plan for the reply</h2>
+    <p class="sub" style="margin:0">Guard a vault, then try to break into it, against opponents who look further and further ahead. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Then They Move"</h2>
+    <p>Most plans stop at our own move. This game is about the half that comes after it. The other side is looking at the same board, and they get a turn too.</p>
+    <p class="sub">Board games of pure planning, with no dice and nothing hidden, are thousands of years old. This board, its uneven sides, its pieces and its words are new.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Best of the worst cases</summary>
+      <p>For each move you could make, find the reply that would hurt you most. Then choose the move whose worst reply hurts least. Mathematicians call this minimax. Every opponent in this game plays that way, and only the number of moves they look ahead changes.</p></details>
+    <details><summary>How a machine looks ahead</summary>
+      <p>In March 1950 Claude Shannon published a paper on how a computer could play chess. It would try every line of play to a fixed depth, then score the positions it reached by things like material and mobility. He warned that scoring in the middle of an exchange is meaningless, because the next capture changes everything. Stop thinking halfway through a trade and you'll misjudge it.</p></details>
+    <details><summary>Attack trees</summary>
+      <p>In December 1999 Bruce Schneier described attack trees: put the attacker's goal at the top, and branch down through every way of reaching it. He called them "a formal, methodical way of describing the security of systems." It's the same habit as looking ahead, done on paper.</p></details>
+    <details><summary>Uneven sides</summary>
+      <p>The intruders only have to get through once. The guards have to stop them every time, but they know where the vault is and can change the ground itself. When two equal programs played this game against each other 60 times, looking three moves ahead, the intruders won 47.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Shannon, C. (1950) Programming a computer for playing chess. <i>Philosophical Magazine</i> 41(314).</li>
+      <li>Schneier, B. (1999) Attack trees. <i>Dr. Dobb's Journal</i>, December.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Nothing is hidden and nothing is random once a board is set up, except the slips: in the first mission the intruders make a random move 25% of the time, and in the second the guards do 12% of the time. Starting places are random and differ from game to game, so some boards favor one side. A side with no legal move loses. As the guards you score 60 for a win plus 10 for each capture, or 8 for each capture and half a point a turn if you lose. As the intruders you score 70 for a win plus up to 30 for speed, or 8 for each capture if you lose. "Moves ahead" counts each side's move as one. The expert looks four ahead, so it isn't perfect and you can beat it. Real attackers and defenders see far less of each other's board than this. If the expert does badly on a seed, scores are measured against a minimum of 90 points.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the board =====================
+// 6 by 6. Three guards and two patches against four intruders. The intruders win by reaching the vault, the guards by capturing them all or holding out.
+const TM = { n: 6, games: 3, max: 10 };
+const TX = i => i % 6, TY = i => Math.floor(i / 6), VAULT = [32, 33];
+// guards: W warden, S scanner, H hunter. intruders: c crawler, p phantom. x is a wall.
+const KIND = { W: { n: "Warden", side: 0, v: 3.2 }, S: { n: "Scanner", side: 0, v: 3.6 }, H: { n: "Hunter", side: 0, v: 3 }, c: { n: "Crawler", side: 1, v: 3 }, p: { n: "Phantom", side: 1, v: 4.5 } };
+const ALL8 = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
+const RAY = (i, dx, dy) => { const L = []; let x = TX(i) + dx, y = TY(i) + dy; while (x >= 0 && y >= 0 && x < 6 && y < 6) { L.push(y * 6 + x); x += dx; y += dy; } return L; };
+const RAYS = Array.from({ length: 36 }, (_, i) => ALL8.map(([a, b]) => RAY(i, a, b)));
+const sideOf = c => c && c !== "x" ? KIND[c].side : -1;
+function reachOf(b, i) {   // squares a piece can move to
+  const c = b[i], s = KIND[c].side, out = [], ok = j => b[j] !== "x" && sideOf(b[j]) !== s, R = RAYS[i];
+  const slide = (d, n) => { for (let k = 0; k < Math.min(n, R[d].length); k++) { const j = R[d][k]; if (!ok(j)) break; out.push(j); if (b[j]) break; } }, jump = d => { const j = R[d][1]; if (j != null && ok(j)) out.push(j); };
+  if (c === "W") for (let d = 0; d < 8; d++) slide(d, 1); else if (c === "S") for (const d of [0, 2, 4, 6]) slide(d, 3); else if (c === "H") for (let d = 0; d < 8; d++) jump(d);
+  else if (c === "c") for (const d of [2, 3, 4, 5, 6]) slide(d, 1); else for (const d of [1, 3, 5, 7]) { slide(d, 2); if (d === 1) slide(4, 1); }
+  return out;
+}
+// moves are [from, to]; a guard's patch is [-1, square]
+function movesOf(P, side) { const L = [], b = P.b; for (let i = 0; i < 36; i++) if (sideOf(b[i]) === side) for (const j of reachOf(b, i)) L.push([i, j]); if (side === 0 && P.patch > 0) { const S = new Set(); for (let i = 0; i < 36; i++) if (sideOf(b[i]) === 0) for (const r of RAYS[i]) if (r.length && !b[r[0]] && !VAULT.includes(r[0])) S.add(r[0]); for (const j of S) L.push([-1, j]); } return L; }
+function play1(P, m) { const b = P.b.slice(), Q = { b, patch: P.patch, turn: 1 - P.turn, k: P.k + 1 }; if (m[0] < 0) { b[m[1]] = "x"; Q.patch--; } else { b[m[1]] = b[m[0]]; b[m[0]] = 0; } return Q; }
+// 0 guards have won, 1 intruders have won, -1 still going
+function winner(P) { for (const v of VAULT) if (sideOf(P.b[v]) === 1) return 1; let n = 0; for (const c of P.b) if (sideOf(c) === 1) n++; if (!n || P.k >= 2 * TM.max) return 0; return -1; }
+function evalB(P) {   // from the intruders' side
+  let v = 0; for (let i = 0; i < 36; i++) { const c = P.b[i]; if (!c || c === "x") continue; const K = KIND[c]; if (K.side) { const d = Math.max(TY(32) - TY(i), Math.min(...VAULT.map(q => Math.abs(TX(q) - TX(i))))); v += K.v + (5 - d) * 0.35; } else v -= K.v + (3 - Math.min(3, Math.abs(TY(i) - 4))) * 0.12 + (2.5 - Math.abs(TX(i) - 2.5)) * 0.08; }
+  return v - P.patch * 0.4 - P.k * 0.06;
+}
+let tmNodes = 0;
+function searchB(P, depth, a, z) {
+  const w = winner(P); if (w >= 0) return w ? 100 + depth : -100 - depth; if (!depth) return evalB(P); tmNodes++;
+  const L = movesOf(P, P.turn); if (!L.length) return P.turn ? -100 - depth : 100 + depth;   // no legal move loses
+  L.sort((m, n) => (P.b[n[1]] ? 1 : 0) - (P.b[m[1]] ? 1 : 0));
+  if (P.turn) { let v = -1e9; for (const m of L) { v = Math.max(v, searchB(play1(P, m), depth - 1, a, z)); a = Math.max(a, v); if (a >= z) break; } return v; }
+  let v = 1e9; for (const m of L) { v = Math.min(v, searchB(play1(P, m), depth - 1, a, z)); z = Math.min(z, v); if (a >= z) break; } return v;
+}
+function bestB(P, depth, r) { const L = movesOf(P, P.turn), s = P.turn ? 1 : -1; let best = L[0], bv = -1e9; L.sort((m, n) => (P.b[n[1]] ? 1 : 0) - (P.b[m[1]] ? 1 : 0)); for (const m of L) { const v = s * searchB(play1(P, m), depth - 1, s > 0 ? bv : -1e9, s > 0 ? 1e9 : -bv) + (r ? r() * 0.05 : 0); if (v > bv) { bv = v; best = m; } } return best; }
+const TL = [{ you: [0, 0, 0], d: 1, slip: 0.25 }, { you: [1, 1, 1], d: 2, slip: 0.12 }, { you: [0, 1, 0], d: 3, slip: 0 }];
+function setup(r) { const b = Array(36).fill(0), put = (c, L) => { let i; do { i = L[Math.floor(r() * L.length)]; } while (b[i]); b[i] = c; }; const row = (a, z) => Array.from({ length: (z - a + 1) * 6 }, (_, k) => a * 6 + k); put("p", row(0, 0)); put("c", [0, 1, 6, 7]); put("c", [4, 5, 10, 11]); put("c", [2, 3, 8, 9]); put("W", row(4, 4)); put("S", row(4, 5).filter(i => !VAULT.includes(i))); put("H", row(4, 5).filter(i => !VAULT.includes(i))); for (let k = 0; k < 2; k++) put("x", row(2, 3)); return { b, patch: 2, turn: 1, k: 0 }; }
+function tmNew(seed, lvl) { const g = { seed, lvl, r: rng(seed * 97 + lvl * 181 + 61), t: 0, gm: 0, over: false, out: null, hist: [], log: [], pts: 0 }; tmBoard(g); return g; }
+function tmBoard(g) { g.P = setup(g.r); g.you = TL[g.lvl].you[g.gm]; g.last = null; g.reply = null; if (g.P.turn !== g.you) tmReply(g); }
+function tmReply(g) { const L = TL[g.lvl], M = movesOf(g.P, g.P.turn), m = g.r() < L.slip ? M[Math.floor(g.r() * M.length)] : bestB(g.P, L.d, g.r); g.log.push({ gm: g.gm, side: g.P.turn, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], x: g.P.b[m[1]], k: g.P.k }); g.reply = m; g.P = play1(g.P, m); }
+const alive = (P, s) => P.b.filter(c => sideOf(c) === s).length;
+const cap30 = x => Math.max(0, Math.min(30, x));
+function gamePts(g, w) { const P = g.P, y = g.you, win = w === y; if (y === 0) return win ? 60 + 10 * (4 - alive(P, 1)) : 8 * (4 - alive(P, 1)) + P.k * 0.5; return win ? 70 + cap30(30 - 2 * (P.k - 6)) : 8 * (3 - alive(P, 0)); }
+// action: ["m", from, to]
+function tmStep(g, a) {
+  if (g.over) return; const L = movesOf(g.P, g.you), m = [a[1], a[2]]; if (!L.some(x => x[0] === m[0] && x[1] === m[1])) return;
+  g.log.push({ gm: g.gm, side: g.you, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], x: g.P.b[m[1]], k: g.P.k, you: true }); g.P = play1(g.P, m); g.t++; let w = winner(g.P); if (w < 0 && !movesOf(g.P, g.P.turn).length) w = g.you; if (w < 0) { tmReply(g); w = winner(g.P); if (w < 0 && !movesOf(g.P, g.you).length) w = 1 - g.you; }
+  if (w >= 0) { const p = Math.round(gamePts(g, w)); g.pts += p; g.hist.push({ gm: g.gm + 1, you: g.you, win: w === g.you, pts: p, P: g.P, k: g.P.k, w }); g.gm++; if (g.gm >= TM.games) { g.over = true; g.out = "done"; } else tmBoard(g); }
+}
+const tmPoints = g => g.pts;
+let tmMemo = new Map();
+const tmExpert = g => { const k = g.P.turn + "" + g.P.k + g.P.patch + g.P.b.join(","); if (!tmMemo.has(k)) { if (tmMemo.size > 2000) tmMemo.clear(); tmMemo.set(k, bestB(g.P, 4)); } return ["m", ...tmMemo.get(k)]; };
+// The naive player captures if it can, and otherwise makes whichever move looks best right now, without asking what comes back.
+const tmNaive = g => ["m", ...bestB(g.P, 1)];
+const tmBots = { expert: tmExpert, naive: tmNaive };
+const TT = i => ({ make: s => tmNew(s, i), step: tmStep, points: tmPoints, bots: tmBots, floor: 90 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: TT(0), c1: TT(1), c2: TT(2) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1830Z", STAMP = "2026-12-27T18:30:29Z", KEY = "thentheymove.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const TS = ["guards", "intruders"], sqn = i => "ABCDEF"[TX(i)] + (6 - TY(i));
+const PDO = { W: "One square in any direction.", S: "Up to three squares straight across, up or down. It can't pass through anything.", H: "Jumps exactly two squares in any direction, over anything.", c: "One square down, sideways or diagonally down. Never up.", p: "Up to two squares diagonally, or one straight down." };
+const TRULE = "Three guards face four intruders on a 6 by 6 board. The intruders win by getting any piece onto a vault square. The guards win by capturing all four, or by keeping the vault safe for ten rounds. Move onto an enemy to capture it. Instead of moving, the guards can patch an empty square next to one of their pieces, twice a game, and nothing can enter it again. The intruders move first. ";
+const M = {
+  c0: { icon: "🛡️", name: "Hold the vault", tag: "You're the guards, three games running.", unit: "move", brief: TRULE + "These intruders look only one move ahead, and sometimes slip." },
+  c1: { icon: "🥷", name: "Think like them", tag: "Now you're the intruders.", unit: "move", brief: TRULE + "This time you're the intruders. The guards look two moves ahead. Quicker wins score more." },
+  c2: { icon: "👑", name: "Both sides of the board", tag: "The boss looks three moves ahead and never slips.", unit: "move", brief: TRULE + "You play the guards, then the intruders, then the guards again." }
+};
+const ORDER = ["c0", "c1", "c2"];
+let sel = null;
+const PIC = (c, x, y) => { const g = KIND[c] && KIND[c].side === 0, f = g ? "var(--acc)" : "var(--s2)", t = g ? "var(--acc-ink)" : "#14110f"; return (g ? `<circle cx="${x}" cy="${y}" r="19" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>` : `<path d="M${x} ${y - 23}L${x + 23} ${y}L${x} ${y + 23}L${x - 23} ${y}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>`) + `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${t}">${c.toUpperCase()}</text>`; };
+function tmMap(P, o) {
+  const Z = 56, X = i => TX(i) * Z + 28, Y = i => TY(i) * Z + 28, to = o.to || [], lm = o.last;
+  let s = `<svg viewBox="-1 -1 338 338" role="group" aria-label="The board" style="display:block;width:100%;max-width:430px;margin:0 auto;touch-action:manipulation">`;
+  for (let i = 0; i < 36; i++) { const c = P.b[i], v = VAULT.includes(i), hot = to.includes(i), was = lm && (lm[0] === i || lm[1] === i); s += `<g ${o.live ? `data-n="${i}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="${sqn(i)}${v ? ", vault" : ""}, ${c === "x" ? "wall" : c ? KIND[c].n : "empty"}${hot ? ", you can go here" : ""}"><rect x="${X(i) - 27}" y="${Y(i) - 27}" width="54" height="54" rx="4" fill="${c === "x" ? "var(--mute)" : was ? "var(--grid)" : "var(--chip)"}" stroke="${v ? "var(--s4)" : o.pick === i ? "var(--ink)" : "var(--line)"}" stroke-width="${v || o.pick === i ? 3 : 1}"/><text x="${X(i) - 23}" y="${Y(i) - 16}" font-size="9.5" fill="${c === "x" ? "var(--card)" : "var(--ink2)"}">${sqn(i)}</text>${v && !c ? `<text x="${X(i)}" y="${Y(i) + 5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Vault</text>` : ""}${c && c !== "x" ? PIC(c, X(i), Y(i)) : ""}${hot ? (c ? `<rect x="${X(i) - 25}" y="${Y(i) - 25}" width="50" height="50" rx="4" fill="none" stroke="var(--bad)" stroke-width="3.5"/>` : `<circle cx="${X(i)}" cy="${Y(i)}" r="8" fill="var(--ink)" opacity=".65"/>`) : ""}</g>`; }
+  const arrow = (m, col) => { if (!m || m[0] < 0) return m ? `<rect x="${X(m[1]) - 25}" y="${Y(m[1]) - 25}" width="50" height="50" rx="4" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="5 4" pointer-events="none"/>` : ""; const a = X(m[0]), b = Y(m[0]), c = X(m[1]), d = Y(m[1]), L = Math.hypot(c - a, d - b), u = (c - a) / L, w = (d - b) / L, e = c - u * 22, f = d - w * 22; return `<g pointer-events="none"><line x1="${a + u * 22}" y1="${b + w * 22}" x2="${e}" y2="${f}" stroke="${col}" stroke-width="4"/><path d="M${e + u * 8} ${f + w * 8}L${e - w * 7} ${f + u * 7}L${e + w * 7} ${f - u * 7}Z" fill="${col}"/></g>`; };
+  return s + arrow(lm, "var(--ink2)") + arrow(o.hint, "var(--s3)") + "</svg>";
+}
+const tmTell = e => `${e.you ? "You" : e.side ? "The intruders" : "The guards"} ${e.m[0] < 0 ? `patched ${sqn(e.m[1])}` : `moved the ${KIND[e.c].n} from ${sqn(e.m[0])} to ${sqn(e.m[1])}${e.x ? ` and <b>captured ${e.you ? "a" : "your"} ${KIND[e.x].n}</b>` : ""}`}.`;
+const tmEnd = h => `Game ${h.gm}: ${h.win ? "you won" : "you lost"} as the ${TS[h.you]}. ${h.w ? (VAULT.some(v => sideOf(h.P.b[v]) === 1) ? "The intruders reached the vault" : "The guards had no move left") : alive(h.P, 1) ? (h.k >= 2 * TM.max ? "The guards held out for ten rounds" : "The intruders had no move left") : "Every intruder was captured"}. +${h.pts} points.`;
+const hang = (P, side) => { const T = new Set(); for (let i = 0; i < 36; i++) if (sideOf(P.b[i]) === 1 - side) for (const j of reachOf(P.b, i)) if (sideOf(P.b[j]) === side || (side === 0 && VAULT.includes(j))) T.add(j); return [...T]; };
+const tmWhy = (g, a) => { const Q = play1(g.P, [a[1], a[2]]), h = hang(Q, g.you), w0 = hang(g.P, g.you), x = a[1] >= 0 && g.P.b[a[2]]; if (winner(Q) === g.you) return "It wins on the spot."; if (g.you === 0 && w0.some(i => VAULT.includes(i))) return "The vault is under threat right now."; if (x && !h.includes(a[2])) return "It's a free capture."; if (x) return "You may lose the piece, but the trade is worth it."; if (a[1] < 0) return "It closes a path for good."; if (w0.includes(a[1])) return "That piece was about to be captured."; return g.you ? "It gets closer without giving them a good reply." : "It limits what they can do next."; };
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = tmExpert(g); return `The expert would ${a[1] < 0 ? `<b>patch ${sqn(a[2])}</b>` : `move the <b>${KIND[g.P.b[a[1]]].n}</b> from <b>${sqn(a[1])}</b> to <b>${sqn(a[2])}</b>`}. ${tmWhy(g, a)}`; }]));
+const nudgeT = g => { const h = hang(g.P, g.you), v = h.find(i => VAULT.includes(i)), p = h.find(i => sideOf(g.P.b[i]) === g.you); if (v != null) return `An intruder can reach the vault next move, at ${sqn(v)}.`; if (p != null) return `Your ${KIND[g.P.b[p]].n} at ${sqn(p)} can be captured next move.`; return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeT]));
+const playTm = () => {
+  const g = G, P = g.P, key = g.gm + "/" + P.k; if (!sel || sel.key !== key) sel = { key, i: null, pt: false }; const L = movesOf(P, g.you), to = sel.pt ? L.filter(m => m[0] < 0).map(m => m[1]) : sel.i != null ? L.filter(m => m[0] === sel.i).map(m => m[1]) : [], h = g.hist[g.hist.length - 1], mine = g.log.filter(e => e.gm === g.gm), e = mine[mine.length - 1], fresh = !mine.some(e => e.you);
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.gm * 2 * TM.max + P.k, TM.games * 2 * TM.max, `Game ${g.gm + 1} of ${TM.games}, round ${Math.floor(P.k / 2) + 1} of ${TM.max}`, `${g.pts} points`);
+  $("pState").innerHTML = (fresh && h ? note(tmEnd(h), h.win ? "" : "warn") : "") + `<p style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">You're the ${TS[g.you]}. ${e && !e.you ? tmTell(e) : ""} ${sel.pt ? "Tap a marked square to patch it." : sel.i != null ? `${KIND[P.b[sel.i]].n}: tap a marked square.` : "Your move: tap a piece."}</p>` + tmMap(P, { live: true, to, pick: sel.i, last: e && !e.you ? e.m : null, hint: store.cur.adv === "coach" ? tmExpert(g).slice(1) : null });
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const i = +b.dataset.n; if (to.includes(i)) { act(["m", sel.pt ? -1 : sel.i, i]); return; } sel.pt = false; sel.i = sideOf(P.b[i]) === g.you && sel.i !== i ? i : null; playTm(); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  const pc = sel.i != null ? P.b[sel.i] : null; $("pCtl").innerHTML = (g.you === 0 ? `<button type="button" class="chip" id="tmP" aria-pressed="${sel.pt}" ${P.patch ? "" : "disabled"}>Patch a square (${P.patch} left)</button>` : `<p class="sub" style="margin:0">The guards have ${P.patch} ${P.patch === 1 ? "patch" : "patches"} left.</p>`) +
+    `<details ${g.t < 2 || pc ? "open" : ""} style="margin-top:10px"><summary>How ${pc ? "the " + KIND[pc].n + " moves" : "the pieces move"}</summary>${(pc ? [pc] : ["W", "S", "H", "c", "p"]).map(c => `<p style="margin:6px 0;font-size:14px"><b>${c.toUpperCase()}, ${KIND[c].n}</b> (${TS[KIND[c].side]}). ${PDO[c]}</p>`).join("")}</details>`;
+  if ($("tmP")) $("tmP").onclick = () => { sel.pt = !sel.pt; sel.i = null; playTm(); };
+  $("pGo").classList.add("hide");
+  $("pChartH").textContent = "Games so far"; $("pChart").innerHTML = g.hist.length ? `<table><tr><th>Game</th><th>You were</th><th>Result</th><th>Points</th></tr>${g.hist.map(q => `<tr><td>${q.gm}</td><td>${TS[q.you]}</td><td>${q.win ? "won" : "lost"}</td><td>${q.pts}</td></tr>`).join("")}</table>` : '<p class="sub">Each finished game is listed here.</p>';
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playTm]));
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "planning"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, 99) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (0) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "one move at a time", c1: "one move at a time", c2: "one move at a time" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugeT = g => { const my = g.log.filter(e => e.you), th = g.log.filter(e => !e.you), got = my.filter(e => e.x).length, lost = th.filter(e => e.x).length, W = g.hist.filter(h => h.win).length; let back = 0; g.log.forEach((e, i) => { const n = g.log[i + 1]; if (e.you && n && !n.you && n.gm === e.gm && n.x && n.m[1] === e.m[1]) back++; }); return [
+  { name: "Games won", v: W, good: 2, ok: 1, hi: true, show: W + " of 3", dir: "Ideally 2 or 3.", why: "Most of the points come from winning." },
+  { name: "Captures against losses", v: got - lost, good: 2, ok: 0, hi: true, show: got + " to " + lost, dir: "Ideally at least 2 more than you lost.", why: "Fewer enemy pieces means fewer replies to worry about." },
+  { name: "Pieces moved straight into capture", v: back, good: 1, ok: 3, hi: false, show: back, dir: "Ideally 1 or none.", why: "Each time, their reply was there to be seen. Some were worth it as trades." }]; };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeT]));
+const revealT = g => { $("dRevealH").textContent = "How each game ended"; $("dReveal").innerHTML = g.hist.map(h => { const L = g.log.filter(e => e.gm === h.gm - 1); return `<p style="font-size:14px;margin:12px 0 6px"><b>${tmEnd(h)}</b></p><div style="max-width:300px">${tmMap(h.P, { last: L[L.length - 1].m })}</div><details><summary>Every move</summary><ol style="font-size:13.5px">${L.map(e => `<li>${tmTell(e)}</li>`).join("")}</ol></details>`; }).join(""); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealT]));
+const LESSON = { c0: g => `<p>The natural question is "What's my best move?" The expert asks a different one first: "If I do this, what's their best reply?" Then it picks the move whose worst case is best. That's why it often passes up a capture, and why it blocks a path before anyone is on it.</p><p><b>Carry this out:</b> before you change a defense, say out loud what you'd do next if you were the attacker. If you like the answer, don't make the change yet.</p>`,
+  c1: g => `<p>From the other side, the guards look thin. They can't be everywhere, and one threat on the left makes room on the right. The expert wins by making two threats at once, so that no single reply answers both.</p><p><b>Carry this out:</b> spend an hour attacking your own plans on paper. You'll find the double threats before someone else does.</p>`,
+  c2: g => `<p>Against someone who sees as far as you do, tricks stop working. What's left is position: keeping your pieces covering each other and near what matters, so that you're never forced to choose between two losses.</p><p><b>Carry this out:</b> a strong opponent won't fall for your trap, so don't build a plan that needs them to. Choose the one that still works after their best reply.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
