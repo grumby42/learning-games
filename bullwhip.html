@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title>Bullwhip</title>
-<!-- BUILD: ARCD-20261227-1652Z | SHIPPED: 2026-12-27T16:52:01Z -->
+<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
 <!-- Original game and text. Mechanics modeled on the Beer Distribution Game (MIT System Dynamics Group, 1960s) as studied by J. Sterman (1989). -->
-<meta name="build-id" content="ARCD-20261227-1652Z">
-<meta name="shipped-utc" content="2026-12-27T16:52:01Z">
+<meta name="build-id" content="ARCD-20261227-1807Z">
+<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -663,7 +663,7 @@ const shScore = (g, ex) => Math.max(0, Math.round(1000 * g.shops[0].profit / Mat
 /*SHORT-ENGINE-END*/
 
 
-const BUILD = "ARCD-20261227-1652Z", STAMP = "2026-12-27T16:52:01Z";
+const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z";
 const KEY = "bullwhip.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -974,7 +974,7 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
   if (G && !$("game").classList.contains("hide")) drawMine();
   if (SG) shDraw();
   if (!document.querySelector('section[data-tab="results"]').classList.contains("hide")) renderResults(); }, 200); });

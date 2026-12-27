@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Short Border</title>
-<!-- BUILD: ARCD-20261227-1747Z | SHIPPED: 2026-12-27T17:47:41Z -->
-<meta name="build-id" content="ARCD-20261227-1747Z">
-<meta name="shipped-utc" content="2026-12-27T17:47:41Z">
+<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
+<meta name="build-id" content="ARCD-20261227-1807Z">
+<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -289,7 +289,7 @@ const MKT = { s0: MS(0), s1: MS(1) };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1747Z", STAMP = "2026-12-27T17:47:41Z", KEY = "shortborder.v1";
+const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "shortborder.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -535,7 +535,7 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
 
 // ===== boot =====
 load(); applyTheme();

@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T17:55:27Z
+Generated (UTC): 2026-12-27T18:12:15Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -8,16 +8,17 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 
 | Game | About | Build |
 |---|---|---|
-| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-1743Z |
-| [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1708Z |
-| [Short Border](short-border.html) | Take and hold territory on a tangled network, with the odds shown before every attack. | ARCD-20261227-1747Z |
-| [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. | ARCD-20261227-1755Z |
+| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-1807Z |
+| [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted. | ARCD-20261227-1807Z |
+| [Short Border](short-border.html) | Take and hold territory on a tangled network, with the odds shown before every attack. | ARCD-20261227-1807Z |
+| [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time. | ARCD-20261227-1807Z |
+| [Paid Passage](paid-passage.html) | Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. | ARCD-20261227-1811Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261023-0340Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261022-1146Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
-| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage. | ARCD-20261227-1652Z |
+| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage. | ARCD-20261227-1807Z |
 | [Casebook](casebook.html) | Real business decisions, with only what the people in the room knew. | ARCD-20261026-1901Z |
-| [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1701Z |
+| [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1807Z |
 | [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261023-1819Z |
 | [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
 | [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261022-1645Z |
@@ -28,8 +29,8 @@ To add a game, put its file here, add it to `games.json`, and run `python3 build
 | [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261027-0711Z |
 | [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261023-1747Z |
 | [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261023-1808Z |
-| [Red Queen](red-queen.html) | Breeding, superbugs, conservation and behavior, where human choices meet evolution. | ARCD-20261022-1017Z |
-| [Keystone](keystone.html) | Fisheries, kelp, invasions and food webs. | ARCD-20261023-0952Z |
+| [Red Queen](red-queen.html) | Breeding, superbugs, conservation and behavior, where human choices meet evolution. | ARCD-20261227-1807Z |
+| [Keystone](keystone.html) | Fisheries, kelp, invasions and food webs. | ARCD-20261227-1807Z |
 | [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261027-1729Z |
 | [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261027-1729Z |
 | [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261027-1729Z |

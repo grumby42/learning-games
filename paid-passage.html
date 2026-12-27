@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Paid Passage</title>
+<!-- BUILD: ARCD-20261227-1811Z | SHIPPED: 2026-12-27T18:11:44Z -->
+<meta name="build-id" content="ARCD-20261227-1811Z">
+<meta name="shipped-utc" content="2026-12-27T18:11:44Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#6b3fa0;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#c3a1f5;--acc-ink:#1b0c30;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#c3a1f5;--acc-ink:#1b0c30;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Paid Passage</h1><div class="meta" id="hdr">property</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Own the stops everyone has to pass</h2>
+    <p class="sub" style="margin:0">Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Paid Passage"</h2>
+    <p>Whoever owns the place everyone has to pass through can charge for it. That's true of bridges, ports and network links. This game is about what such a place is worth, how to pay for it, and what can take it away.</p>
+    <p class="sub">Games about buying land and charging rent go back to The Landlord's Game, patented by Lizzie Magie in January 1904 to show the faults of monopolies. This loop, its rules and its words are new, and the crews and places are invented.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Bid what it's worth</summary>
+      <p>In 1961 the economist William Vickrey described auctions where the highest sealed bid wins but pays the second-highest price. If you know what something is worth to you, your best bid is exactly that. Bidding more risks overpaying, and bidding less risks losing something you wanted, without making it cheaper. Stamp collectors had been using the format since 1893.</p></details>
+    <details><summary>Not all stops are equal</summary>
+      <p>Two dice make 7 the most common roll, so a courier seven stops before your site is good news. The Diversion also sends movers back to the Clearing house, which gets about twice as many visits as an ordinary stop. The sites a roll or so beyond it get more than their share too.</p></details>
+    <details><summary>Three kinds of borrower</summary>
+      <p>The economist Hyman Minsky sorted borrowers by whether their income covers everything they owe, only the interest, or not even that. He warned that when many borrowers run short of cash at once, they're forced to sell what they own, and prices are likely to collapse. The second mission is a small version of that.</p></details>
+    <details><summary>Protect what earns</summary>
+      <p>In the third mission the attackers choose targets by how much they earn. That's a simplification, but the lesson holds: the systems your income depends on deserve protection first.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Vickrey, W. (1961) Counterspeculation, auctions, and competitive sealed tenders. <i>Journal of Finance</i>.</li>
+      <li>Minsky, H. (1992) The financial instability hypothesis. Levy Economics Institute, working paper 74.</li>
+      <li>British Library, Lizzie Magie and the history of Monopoly.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. A site's basic fee is 20% of its list price. One, two and three upgrades multiply it by 2.2, 3.4 and 4.5, and a whole district doubles it. An upgrade costs half the list price and counts for half of that in your net worth. Without the whole district you can upgrade a site once. A rival always names an asking price, and it is very high for a site in a district they've completed. Rivals never make you an offer and never buy from each other except in auctions. A crew that runs out of cash first sells upgrades at half price, then its sites go to auction one at a time, with a lowest bid of 30% of list price. In the second mission lending stops at a random point from round 11 to 15. In the third, a site is attacked in 60% of rounds from the third on, and a site's chance of being picked goes up with its upgrades. The fee, interest and attack numbers are invented to make 24 rounds interesting. The expert plays the whole run in eight styles and keeps the one that scored best on that seed, so it has some hindsight that you don't, and luck with the dice still matters. If the expert does badly on a seed, scores are measured against a minimum of $800 of growth.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== the loop =====================
+// 24 stops: 18 sites in 6 districts, 6 others. Three crews and four couriers go round on two dice. Whoever stops on a site pays its owner.
+const PR = { n: 24, rounds: 24, cash: 600, home: 80, cap: 3, fee: 0.2, mult: [1, 2.2, 3.4, 4.5], up: 0.5, hard: 0.25, reserve: 0.5, rate: 0.04, off: 3 };
+const DIST = [{ n: "Docks", p: 60 }, { n: "Market", p: 90 }, { n: "Clinic Row", p: 120 }, { n: "Old Exchange", p: 140 }, { n: "Data Quarter", p: 170 }, { n: "Harbor Point", p: 200 }];
+// each stop: a district number, or a letter: H home, A audit, R redirect, C clearing house, . quiet stop
+const STOP = ["H", 0, 0, "A", 0, 1, "C", 1, 1, ".", 2, 2, 2, 3, "A", 3, 3, 4, "R", 4, 4, 5, 5, 5];
+const isSite = i => typeof STOP[i] === "number", price = i => DIST[STOP[i]].p, distOf = k => STOP.map((s, i) => s === k ? i : -1).filter(i => i >= 0);
+const SITES = STOP.map((s, i) => i).filter(isSite);
+const RED = STOP.indexOf("R"), CLR = STOP.indexOf("C");
+const DICE = [0, 0, 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1].map(x => x / 36);
+function prNew(seed, lvl) {
+  const g = { seed, lvl, r: rng(seed * 53 + lvl * 101 + 17), t: 0, rounds: PR.rounds, phase: "manage", q: [], log: [], hist: [], over: false, out: null, own: Array(PR.n).fill(-1), up: Array(PR.n).fill(0), hard: Array(PR.n).fill(0), off: Array(PR.n).fill(0), c: [0, 1, 2].map(() => ({ cash: PR.cash, debt: 0, pos: 0, out: false })), cour: [0, 0, 0, 0], paid: [0, 0, 0], got: [0, 0, 0], bought: 0 };
+  g.cour = g.cour.map(() => Math.floor(g.r() * PR.n)); g.k = [0, 0.95 + 0.25 * g.r(), 0.95 + 0.25 * g.r()]; g.crunch = lvl === 1 ? 11 + Math.floor(g.r() * 5) : 99; g.hist.push(prNet(g)); return g;
+}
+const mineAll = (g, p, k) => distOf(k).every(i => g.own[i] === p);
+const fee = (g, i) => g.off[i] || g.own[i] < 0 ? 0 : Math.round(price(i) * PR.fee * PR.mult[g.up[i]] * (mineAll(g, g.own[i], STOP[i]) ? 2 : 1));
+const upCost = i => Math.round(price(i) * PR.up), hardCost = i => Math.round(price(i) * PR.hard);
+const worth = (g, p) => SITES.reduce((s, i) => s + (g.own[i] === p ? price(i) + g.up[i] * upCost(i) / 2 : 0), 0);
+const prNet = g => g.c.map((c, p) => c.out ? 0 : Math.round(c.cash + worth(g, p) - c.debt));
+const limit = (g, p) => g.lvl === 1 && g.t < g.crunch ? Math.max(0, Math.floor((worth(g, p) * 0.5 - g.c[p].debt) / 50) * 50) : 0;
+const upMax = (g, p, i) => mineAll(g, p, STOP[i]) ? PR.cap : 1;   // one upgrade alone, three once the district is yours
+// chance each stop is hit next round by someone who'd pay crew p
+function hits(g, p) { const H = Array(PR.n).fill(0), one = x => { for (let d = 2; d <= 12; d++) { const y = (x + d) % PR.n; H[y === RED ? CLR : y] += DICE[d]; } }; g.cour.forEach(one); g.c.forEach((c, j) => { if (j !== p && !c.out) one(c.pos); }); return H; }
+// long-run chance per move of stopping at each place
+const LONG = (() => { let v = Array(PR.n).fill(1 / PR.n); for (let k = 0; k < 300; k++) { const w = Array(PR.n).fill(0); v.forEach((x, i) => { for (let d = 2; d <= 12; d++) { const y = (i + d) % PR.n; w[y === RED ? CLR : y] += x * DICE[d]; } }); v = w; } return v; })();
+const payers = (g, p) => 4 + g.c.filter((c, j) => j !== p && !c.out).length;
+function value(g, p, i, k) {   // what a site is worth to a crew: resale plus expected fees for the rounds left, more if it builds a district
+  const D = distOf(STOP[i]), have = D.filter(j => j !== i && g.own[j] === p).length, open = D.filter(j => j !== i && g.own[j] < 0).length, left = Math.max(0, g.rounds - g.t - 1), f = price(i) * PR.fee * LONG[i] * payers(g, p) * left;
+  return price(i) * 0.9 + k * f * (have === D.length - 1 ? 5 : have + open === D.length - 1 ? 1.7 : 1.1) + g.up[i] * upCost(i) / 2;
+}
+const quote = (g, i) => { const p = g.own[i]; return Math.round(Math.max(1.4 * price(i), 1.25 * value(g, p, i, 1), mineAll(g, p, STOP[i]) ? 5 * price(i) : 0) + g.up[i] * upCost(i)); };
+function rivalBid(g, p, i) { const c = g.c[p], keep = g.t < 4 ? 40 : 110; return c.out ? 0 : Math.max(0, Math.round(Math.min(c.cash - keep, value(g, p, i, g.k[p]) * (0.85 + 0.3 * g.r())))); }
+function rivalManage(g, p) {
+  const c = g.c[p]; if (c.out) return; const keep = 130;
+  if (g.lvl === 1 && limit(g, p) >= 50 && c.cash < 250 && g.t > 1) { const b = Math.min(150, limit(g, p)); c.debt += b; c.cash += b; }
+  if (g.t >= g.crunch && c.debt > 0) { const x = Math.min(c.debt, Math.max(0, c.cash - 60)); c.debt -= x; c.cash -= x; }
+  for (let n = 0; n < 3; n++) { const L = SITES.filter(i => g.own[i] === p && g.up[i] < upMax(g, p, i) && c.cash - upCost(i) > keep).sort((a, b) => LONG[b] * (mineAll(g, p, STOP[b]) ? 2 : 1) - LONG[a] * (mineAll(g, p, STOP[a]) ? 2 : 1)); if (!L.length || g.t > g.rounds - 6) break; c.cash -= upCost(L[0]); g.up[L[0]]++; }
+  if (g.lvl === 2) for (const i of SITES) if (g.own[i] === p && !g.hard[i] && g.up[i] > 1 && c.cash > keep + hardCost(i)) { c.cash -= hardCost(i); g.hard[i] = 1; }
+}
+const say2 = (g, e) => g.log.push({ t: g.t + 1, ...e });
+function sellOff(g, p, need) {   // cash is short: upgrades go back at half price, then sites go to auction
+  const c = g.c[p]; if (c.cash >= 0) return;
+  const M = SITES.filter(i => g.own[i] === p).sort((a, b) => fee(g, a) - fee(g, b));
+  for (const i of M) while (c.cash < 0 && g.up[i] > 0) { g.up[i]--; c.cash += Math.round(upCost(i) / 2); say2(g, { k: "strip", p, i }); }
+  if (c.cash < 0) { const i = M[0]; if (i == null) { c.out = true; c.cash = 0; c.debt = 0; say2(g, { k: "bust", p }); } else { g.q.unshift({ k: "auc", i, from: p }); } }
+}
+function pay(g, p, to, x) { g.c[p].cash -= x; if (to >= 0) { g.c[to].cash += x; g.got[to] += x; } g.paid[p] += x; }
+function land(g, w, p) {   // w: which mover, p: crew number or -1 for a courier
+  let y = w.y; if (y === RED) y = CLR; if (p >= 0) g.c[p].pos = y; else g.cour[w.i] = y;
+  if (isSite(y)) { const o = g.own[y]; if (o < 0) { if (p >= 0) g.q.unshift({ k: "auc", i: y, from: -1 }); } else if (o !== p) { const f = fee(g, y); if (f) { if (p >= 0) { pay(g, p, o, f); say2(g, { k: "fee", p, o, i: y, x: f }); sellOff(g, p); } else { g.c[o].cash += f; g.got[o] += f; say2(g, { k: "cust", o, i: y, x: f }); } } } }
+  else if (STOP[y] === "A" && p >= 0) { const x = Math.round(Math.max(0, g.c[p].cash - 200) * 0.12); if (x) { g.c[p].cash -= x; say2(g, { k: "audit", p, x }); } }
+}
+function run1(g) {   // work through the queue until the player has to decide something
+  while (g.q.length) {
+    const e = g.q[0];
+    if (e.k === "auc") {
+      if (e.from >= 0 && g.c[e.from].cash >= 0) { g.q.shift(); continue; }
+      const min = Math.round(price(e.i) * (e.from >= 0 ? 0.3 : PR.reserve));
+      if (e.bids == null) e.bids = g.c.map((c, p) => p === 0 || p === e.from ? 0 : rivalBid(g, p, e.i));
+      e.min = min; if (e.from !== 0 && !g.c[0].out && g.c[0].cash >= min) { g.phase = "bid"; return; }
+      settle(g, 0); continue;
+    }
+    g.q.shift();
+    if (e.k === "mv") { const p = e.p; if (p >= 0 && g.c[p].out) continue; const d = 2 + Math.floor(g.r() * 6) + Math.floor(g.r() * 6), x = p >= 0 ? g.c[p].pos : g.cour[e.i], y = (x + d) % PR.n; if (p >= 0) { if (x + d >= PR.n) g.c[p].cash += PR.home; say2(g, { k: "move", p, d, i: y === RED ? CLR : y, red: y === RED }); } land(g, { y, i: e.i }, p); }
+    if (e.k === "end") endRound(g);
+    if (g.over) return;
+  }
+  g.phase = "manage";
+}
+function settle(g, b) {   // sealed bids: the highest wins and pays the second highest
+  const e = g.q.shift(), B = e.bids.slice(); B[0] = b; const O = [0, 1, 2].filter(p => p !== e.from && B[p] >= e.min).sort((x, y) => B[y] - B[x]), w = O[0];
+  if (w == null) { if (e.from >= 0) { g.own[e.i] = -1; g.hard[e.i] = 0; g.off[e.i] = 0; g.c[e.from].cash += Math.round(price(e.i) * 0.3); sellOff(g, e.from); } say2(g, { k: "unsold", i: e.i, from: e.from }); return; }
+  const x = O.length > 1 ? Math.max(e.min, B[O[1]]) : e.min; g.c[w].cash -= x; g.own[e.i] = w; if (w === 0) g.bought++; say2(g, { k: "won", p: w, i: e.i, x, b: B, from: e.from }); if (e.from >= 0) { g.c[e.from].cash += x; sellOff(g, e.from); }
+}
+function endRound(g) {
+  g.off = g.off.map(x => Math.max(0, x - 1));
+  g.c.forEach((c, p) => { if (c.debt && !c.out) c.cash -= Math.round(c.debt * PR.rate); });
+  if (g.t + 1 === g.crunch) say2(g, { k: "crunch" });
+  if (g.t >= g.crunch) g.c.forEach((c, p) => { if (c.debt && !c.out) { const x = Math.min(c.debt, Math.max(50, Math.ceil(c.debt / 2 / 50) * 50)); c.debt -= x; c.cash -= x; say2(g, { k: "call", p, x }); } });
+  if (g.lvl === 2 && g.t > 1 && g.r() < 0.6) { const T = SITES.filter(i => g.own[i] >= 0 && !g.off[i]); if (T.length) { const W = T.map(i => (1 + 2 * g.up[i])), tot = W.reduce((a, b) => a + b, 0); let x = g.r() * tot, k = 0; while ((x -= W[k]) > 0 && k < T.length - 1) k++; const i = T[k]; if (g.hard[i]) say2(g, { k: "held", p: g.own[i], i }); else { g.off[i] = PR.off; if (g.up[i]) g.up[i]--; say2(g, { k: "hit", p: g.own[i], i }); } } }
+  g.t++; g.phase = "manage"; g.c.forEach((c, p) => { if (!c.out && c.cash < 0) { g.t--; sellOff(g, p); g.t++; } });
+  g.hist.push(prNet(g));
+  if (g.t >= g.rounds || g.c[0].out || (g.c[1].out && g.c[2].out && g.t >= g.rounds)) { g.over = true; g.out = g.c[0].out ? "bust" : "done"; }
+}
+// actions: ["u",site] upgrade, ["h",site] harden, ["q",site] buy at the asking price, ["l",x] borrow, ["r",x] repay, ["g"] roll, ["b",amount] bid
+function prStep(g, a) {
+  if (g.over) return; const c = g.c[0], i = a[1];
+  if (g.phase === "bid") { if (a[0] !== "b") return; g.phase = "run"; settle(g, Math.max(0, Math.min(c.cash, Math.round(a[1]) || 0))); run1(g); return; }
+  if (a[0] === "u" && g.own[i] === 0 && g.up[i] < upMax(g, 0, i) && c.cash >= upCost(i)) { c.cash -= upCost(i); g.up[i]++; }
+  if (a[0] === "h" && g.lvl === 2 && g.own[i] === 0 && !g.hard[i] && c.cash >= hardCost(i)) { c.cash -= hardCost(i); g.hard[i] = 1; }
+  if (a[0] === "q" && g.own[i] > 0) { const x = quote(g, i), o = g.own[i]; if (c.cash >= x) { c.cash -= x; g.c[o].cash += x; g.own[i] = 0; g.bought++; say2(g, { k: "deal", i, o, x }); } }
+  if (a[0] === "l") { const x = Math.min(a[1], limit(g, 0)); c.cash += x; c.debt += x; }
+  if (a[0] === "r") { const x = Math.min(a[1], c.debt, c.cash); c.cash -= x; c.debt -= x; }
+  if (a[0] === "g") { rivalManage(g, 1); rivalManage(g, 2); g.q = [{ k: "mv", p: 0 }, { k: "mv", p: -1, i: 0 }, { k: "mv", p: -1, i: 1 }, { k: "mv", p: 1 }, { k: "mv", p: -1, i: 2 }, { k: "mv", p: 2 }, { k: "mv", p: -1, i: 3 }, { k: "end" }]; g.phase = "run"; run1(g); }
+}
+const prPoints = g => Math.max(0, prNet(g)[0] - PR.cash);
+function prMove(g, o) {
+  const c = g.c[0];
+  if (g.phase === "bid") { const e = g.q[0], v = value(g, 0, e.i, o.k); return ["b", Math.max(0, Math.round(Math.min(c.cash - o.keep * 0.6, v)))]; }
+  if (g.t >= g.crunch && c.debt && c.cash > 60) return ["r", Math.min(c.debt, c.cash - 60)];
+  const left = g.rounds - g.t, H = hits(g, 0), rate = i => 0.5 * H[i] + 0.5 * LONG[i] * payers(g, 0);
+  const deals = SITES.filter(i => g.own[i] > 0 && distOf(STOP[i]).every(j => j === i || g.own[j] === 0)).map(i => [i, quote(g, i)]).filter(([i, x]) => x + o.keep / 2 < c.cash && left > 7 && x < price(i) + 3 * price(i) * PR.fee * 2 * LONG[i] * payers(g, 0) * left * o.k); if (deals.length) return ["q", deals.sort((a, b) => a[1] - b[1])[0][0]];
+  const ups = SITES.filter(i => g.own[i] === 0 && g.up[i] < upMax(g, 0, i) && !g.off[i] && c.cash - upCost(i) > o.keep).map(i => { const f = price(i) * PR.fee * (mineAll(g, 0, STOP[i]) ? 2 : 1) * (PR.mult[g.up[i] + 1] - PR.mult[g.up[i]]); return [i, (f * (H[i] + (left - 1) * LONG[i] * payers(g, 0)) + upCost(i) / 2) / upCost(i)]; }).filter(x => x[1] > 1.1).sort((a, b) => b[1] - a[1]);
+  if (g.lvl === 2 && left > 4) { const h = SITES.filter(i => g.own[i] === 0 && !g.hard[i] && g.up[i] >= o.hard && c.cash - hardCost(i) > o.keep / 2).sort((a, b) => g.up[b] - g.up[a]); if (h.length) return ["h", h[0]]; }
+  if (ups.length) return ["u", ups[0][0]];
+  if (o.debt && limit(g, 0) >= 50 && g.t > 0 && g.t < 9 && c.cash < o.debt) return ["l", 50];
+  return ["g"];
+}
+// The expert plays the whole run in eight styles and keeps the one that scores best on this seed.
+const PR_STY = [{ k: 1, keep: 120, hard: 1 }, { k: 1.8, keep: 60, hard: 2 }, { k: 0.6, keep: 120, hard: 1 }, { k: 0.6, keep: 250, hard: 1 }, { k: 1, keep: 60, hard: 1, debt: 150 }, { k: 0.6, keep: 60, hard: 1, debt: 250 }, { k: 0.4, keep: 120, hard: 1 }, { k: 0.8, keep: 200, hard: 1 }];
+let prMemo = {};
+function prStyle(seed, lvl) { const m = seed + "/" + lvl; if (prMemo[m]) return prMemo[m]; let best = null, bp = -1; for (const o of PR_STY) { const g = prNew(seed, lvl); let n = 0; while (!g.over && n++ < 900) prStep(g, prMove(g, o)); const x = prPoints(g); if (x > bp) { bp = x; best = o; } } return prMemo[m] = best; }
+// The naive player bids twice the list price for everything and spends what's left on whatever upgrade comes first.
+const prNaive = g => { const c = g.c[0]; if (g.phase === "bid") return ["b", Math.min(c.cash, 2 * price(g.q[0].i))]; const i = SITES.find(i => g.own[i] === 0 && g.up[i] < upMax(g, 0, i) && c.cash >= upCost(i)); return i != null ? ["u", i] : ["g"]; };
+const prBots = { expert: g => prMove(g, prStyle(g.seed, g.lvl)), naive: prNaive };
+const MP = i => ({ make: s => prNew(s, i), step: prStep, points: prPoints, bots: prBots, floor: 800 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { g0: MP(0), g1: MP(1), g2: MP(2) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1811Z", STAMP = "2026-12-27T18:11:44Z", KEY = "paidpassage.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const PN = ["", "Pump house", "Net loft", "", "Slipway", "Fruit stall", "", "Butcher's row", "Corner café", "", "Waiting room", "Lab bench", "Pharmacy desk", "Switch hall", "", "Cable vault", "Relay room", "Records hall", "", "Server barn", "Backup bunker", "Pier office", "Glass tower", "Lighthouse suite"];
+const PW = ["You", "Kestrel Lines", "Orchard & Pike"], PCOL = ["var(--acc)", "var(--s2)", "var(--s4)"], DAB = ["Dk", "Mk", "Cl", "Ex", "Da", "Ha"], $$ = x => (x < 0 ? "−$" : "$") + Math.abs(Math.round(x)).toLocaleString("en-US");
+const stopName = i => isSite(i) ? PN[i] : { H: "Home gate", A: "Audit office", R: "Diversion", C: "Clearing house", ".": "Quiet stretch" }[STOP[i]];
+const PRULE = "Three crews and four couriers go round a loop of 24 stops on two dice. Stop on a site and you pay its owner a passage fee. When a crew stops on a free site, it goes to sealed bids: the highest bid wins but pays only the second-highest price. Owning a whole district doubles its fees and lets you upgrade it further. After 24 rounds, the score is how much your net worth has grown. ";
+const M = {
+  g0: { icon: "🛤️", name: "First fees", tag: "Two rival crews, one loop, 24 rounds.", unit: "round", brief: PRULE + "You start with $600 and get $80 each time you pass the Home gate." },
+  g1: { icon: "🏦", name: "Easy money", tag: "You can borrow. One day the lenders will want it back.", unit: "round", brief: PRULE + "You can also borrow up to half of what your sites are worth, at 4% a round. Some time from round 11 on, lending stops and at least half of every debt falls due each round. Crews that can't pay have to sell." },
+  g2: { icon: "🔐", name: "Held to ransom", tag: "Attackers go for the sites that earn the most.", unit: "round", brief: PRULE + "In most rounds from the third on, a ransomware crew picks a site. More upgrades make a likelier target. A hit site earns nothing for the next few rounds and loses an upgrade. Hardening costs a quarter of the list price, once, and stops the attack." }
+};
+const ORDER = ["g0", "g1", "g2"];
+let sel = null;
+const cellXY = i => i < 7 ? [6 - i, 6] : i < 13 ? [0, 12 - i] : i < 19 ? [i - 12, 0] : [6, i - 18];
+function prMap(g, live) {
+  const H = hits(g, 0), Z = 50, cur = g.phase === "bid" && g.q[0] ? g.q[0].i : sel && sel.i;
+  let s = `<svg viewBox="-1 -1 352 352" role="group" aria-label="The loop" style="display:block;width:100%;max-width:470px;margin:0 auto;touch-action:manipulation">`;
+  for (let i = 0; i < PR.n; i++) {
+    const [cx, cy] = cellXY(i), x = cx * Z, y = cy * Z, o = g.own[i], site = isSite(i), whole = o >= 0 && mineAll(g, o, STOP[i]), at = [0, 1, 2].filter(p => !g.c[p].out && g.c[p].pos === i), co = g.cour.filter(c => c === i).length;
+    s += `<g ${live ? `data-n="${i}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="${stopName(i)}${site ? `, ${DIST[STOP[i]].n}, ${o < 0 ? "free, list price " + price(i) : PW[o] + ", fee " + fee(g, i)}` : ""}${at.length ? ", here: " + at.map(p => PW[p]).join(" and ") : ""}${co ? `, ${co} ${co === 1 ? "courier" : "couriers"}` : ""}"><rect x="${x + 1}" y="${y + 1}" width="${Z - 2}" height="${Z - 2}" rx="5" fill="var(--chip)" stroke="${i === cur ? "var(--ink)" : "var(--line)"}" stroke-width="${i === cur ? 3 : 1}"/>`;
+    if (site) {
+      if (o >= 0) s += `<rect x="${x + 3}" y="${y + 3}" width="${Z - 6}" height="16" rx="3" fill="${PCOL[o]}" ${g.off[i] ? 'opacity=".35"' : ""}/>`;
+      s += `<text x="${x + 6}" y="${y + 15}" font-size="11" font-weight="700" fill="${o === 0 ? "var(--acc-ink)" : o > 0 ? "#14110f" : "var(--ink)"}">${DAB[STOP[i]]}${whole ? "★" : ""}</text>${g.up[i] ? `<text x="${x + Z - 5}" y="${y + 15}" text-anchor="end" font-size="11" font-weight="700" fill="${o === 0 ? "var(--acc-ink)" : "#14110f"}">+${g.up[i]}</text>` : ""}<text x="${x + Z / 2}" y="${y + 31}" text-anchor="middle" font-size="12" fill="var(--ink)" font-weight="${o >= 0 ? 700 : 400}">${g.off[i] ? "down" : o >= 0 ? "$" + fee(g, i) : "free"}</text>`;
+      if (g.hard[i]) s += `<rect x="${x + 5}" y="${y + 35}" width="8" height="9" rx="2" fill="none" stroke="var(--good)" stroke-width="2"/>`;
+    } else s += `<text x="${x + Z / 2}" y="${y + 21}" text-anchor="middle" font-size="11" font-weight="650" fill="var(--ink2)">${{ H: "Home", A: "Audit", R: "Divert", C: "Clear", ".": "Quiet" }[STOP[i]]}</text>`;
+    const T = at.map(p => p === 0 ? '<circle r="5" fill="var(--acc)" stroke="var(--ink)" stroke-width="1.5"/>' : p === 1 ? '<rect x="-5" y="-5" width="10" height="10" fill="var(--s2)" stroke="var(--ink)" stroke-width="1.5"/>' : '<path d="M0-6L6 0L0 6L-6 0Z" fill="var(--s4)" stroke="var(--ink)" stroke-width="1.5"/>').concat(co ? [`<path d="M0-5L5 4L-5 4Z" fill="var(--ink)"/>` + (co > 1 ? `<text x="7" y="4" font-size="10" fill="var(--ink)">${co}</text>` : "")] : []);
+    s += T.map((t, k) => `<g transform="translate(${x + Z - 8 - (co > 1 ? 6 : 0) - (T.length - 1 - k) * 11} ${y + 41})">${t}</g>`).join("") + "</g>";
+  }
+  const nw = prNet(g); s += [0, 1, 2].map(p => `<text x="64" y="${92 + p * 44}" font-size="14" font-weight="700" fill="var(--ink)">${p === 0 ? "●" : p === 1 ? "■" : "◆"} ${PW[p]}</text><text x="80" y="${109 + p * 44}" font-size="12.5" fill="var(--ink2)">${g.c[p].out ? "bankrupt" : `${$$(g.c[p].cash)} cash, worth ${$$(nw[p])}${g.c[p].debt ? `, owes ${$$(g.c[p].debt)}` : ""}`}</text>`).join("") + `<text x="64" y="232" font-size="12" fill="var(--ink2)">▲ courier</text><text x="64" y="249" font-size="12" fill="var(--ink2)">★ whole district, fees doubled</text><text x="64" y="266" font-size="12" fill="var(--ink2)">+1 upgrades${g.lvl === 2 ? "   ▢ hardened" : ""}</text>`;
+  return s + "</svg>";
+}
+const told = e => { const w = PW[e.p], v = (a, b) => e.p === 0 ? a : b; return e.k === "fee" ? `${w} paid ${$$(e.x)} to ${e.o === 0 ? "you" : PW[e.o]} at ${PN[e.i]}.` : e.k === "cust" ? null : e.k === "won" ? `${w} won ${PN[e.i]} for ${$$(e.x)}.${e.b[0] || e.p === 0 ? "" : ""}` : e.k === "unsold" ? (e.from >= 0 ? `Nobody bid for ${PN[e.i]}, so the bank took it back.` : `Nobody bid enough for ${PN[e.i]}.`) : e.k === "audit" ? `${w} paid ${$$(e.x)} at the Audit office.` : e.k === "strip" ? `${w} sold off an upgrade at ${PN[e.i]} to cover a debt.` : e.k === "bust" ? `<b>${w} went bankrupt.</b>` : e.k === "crunch" ? "<b>Lending has stopped. From the next round, at least half of every debt falls due each round.</b>" : e.k === "call" ? `The lenders took ${$$(e.x)} back from ${v("you", w)}.` : e.k === "hit" ? `<b>Ransomware shut ${PN[e.i]} (${v("yours", w)}).</b>` : e.k === "held" ? `${PN[e.i]} (${v("yours", w)}) was attacked, and the hardening held.` : e.k === "move" && e.p === 0 ? `You rolled ${e.d}${e.red ? ", hit the Diversion," : ""} and stopped at ${stopName(e.i)}.` : null; };
+const news = (g, t) => { const L = g.log.filter(e => e.t === t), c = L.filter(e => e.k === "cust" && e.o === 0), r = L.map(told).filter(Boolean); if (c.length) r.push(`Couriers paid you ${$$(c.reduce((a, e) => a + e.x, 0))}.`); return r; };
+const perRound = (g, i, m) => Math.round(price(i) * PR.fee * PR.mult[g.up[i]] * (m ? 2 : 1) * LONG[i] * payers(g, 0));
+const whyP = (g, a) => a[0] === "b" ? (a[1] === 0 ? "It isn't worth the reserve price to you right now." : "In a second-price auction you bid what it's really worth to you. You only pay what the next crew bid.") : a[0] === "u" ? `Upgrades there pay back fastest with ${g.rounds - g.t} rounds left.` : a[0] === "h" ? "Your busiest sites are the likeliest targets." : a[0] === "q" ? "It completes a district, and that doubles all three fees." : a[0] === "l" ? "Sites earn more than the 4% it costs, for now." : a[0] === "r" ? "Pay it back before it's taken." : "What's left is your cushion for other crews' fees.";
+const COACH = Object.fromEntries(ORDER.map(k => [k, g => { const a = prBots.expert(g); return `The expert would ${a[0] === "b" ? (a[1] < g.q[0].min ? "<b>pass</b>" : `bid <b>${$$(a[1])}</b>`) : a[0] === "u" ? `upgrade <b>${PN[a[1]]}</b>` : a[0] === "h" ? `harden <b>${PN[a[1]]}</b>` : a[0] === "q" ? `buy <b>${PN[a[1]]}</b> at the asking price` : a[0] === "l" ? "<b>borrow $50</b>" : a[0] === "r" ? `<b>repay ${$$(a[1])}</b>` : "<b>roll</b>"}. ${whyP(g, a)}`; }]));
+const nudgeP = g => { if (g.phase === "bid") return g.q[0].from >= 0 ? "This is a forced sale, so the reserve is low. Cash is worth the most when others have run out." : null; const c = g.c[0], big = Math.max(0, ...SITES.filter(i => g.own[i] > 0).map(i => fee(g, i))); if (g.lvl === 2) { const x = SITES.find(i => g.own[i] === 0 && g.up[i] > 1 && !g.hard[i]); if (x) return `${PN[x]} has ${g.up[x]} upgrades and no hardening.`; } if (c.debt > c.cash && g.t >= 8 && g.lvl === 1 && g.t < g.crunch) return "You owe more than you hold in cash. Lending can stop any round from 11 on."; if (c.cash < big) return `The dearest fee on the loop is ${$$(big)}, and you have ${$$(c.cash)}.`; return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeP]));
+const playPr = () => {
+  const g = G, c = g.c[0], bid = g.phase === "bid"; if (!sel) sel = { i: null, b: 50 };
+  $("pBrief").classList.toggle("hide", g.t > 0 || bid); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.t, g.rounds, `Round ${g.t + 1} of ${g.rounds}`, `${$$(c.cash)} cash, worth ${$$(prNet(g)[0])}`);
+  const N = news(g, bid ? g.t + 1 : g.t); $("pState").innerHTML = (N.length ? note(N.join("<br>")) : "") + prMap(g, true);
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { if (bid) return; sel.i = sel.i === +b.dataset.n ? null : +b.dataset.n; playPr(); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  if (bid) {
+    const e = g.q[0], i = e.i, D = distOf(STOP[i]), have = D.filter(j => j !== i && g.own[j] === 0).length, riv = D.filter(j => j !== i && g.own[j] > 0).length;
+    $("pCtl").innerHTML = `<h3 style="margin:0 0 4px">${e.from >= 0 ? "Forced sale" : "Sealed bids"}: ${PN[i]}, ${DIST[STOP[i]].n}</h3><p class="sub" style="margin:0 0 8px">List price ${$$(price(i))}, lowest bid ${$$(e.min)}. You own ${have} of the other 2 in this district${riv ? `, and rivals own ${riv}` : ""}. Expect about ${$$(perRound(g, i, false))} a round in fees, or ${$$(perRound(g, i, true))} once the district is whole. ${g.rounds - g.t - 1} rounds follow this one.</p>` +
+      stepper("prB", "Your bid", sel.d && sel.d[0] === store.cur.actions.length ? sel.d[1] : 0, c.cash, "The highest bid wins and pays the second-highest.", [["Pass", 0], ["Lowest", e.min], ["List price", Math.min(c.cash, price(i))], ["1½ × list", Math.min(c.cash, Math.round(price(i) * 1.5))]]);
+    wire({ prB: 10 }); const go = () => { const v = num("prB"); sel.d = [store.cur.actions.length, v]; $("pGo").textContent = v < e.min ? "Pass" : `Bid ${$$(v)}`; }; $("prB").addEventListener("input", go); go(); $("pGo").onclick = () => { const v = num("prB"); act(["b", v < e.min ? 0 : v]); };
+  } else {
+    const i = sel.i; let h = "";
+    if (i == null) h = `<p class="sub" style="margin:0 0 8px">Tap a stop to see it, upgrade it${g.lvl === 2 ? ", harden it" : ""} or buy it from a rival.</p>`;
+    else if (!isSite(i)) h = `<h3 style="margin:0 0 4px">${stopName(i)}</h3><p class="sub" style="margin:0 0 8px">${{ H: "Each crew gets $80 for passing or stopping here.", A: "Crews that stop here pay 12% of any cash above $200.", R: "Anyone who stops here is sent back to the Clearing house, so the stops just after the Clearing house see more traffic.", C: "Traffic from the Diversion ends up here.", ".": "Nothing happens here." }[STOP[i]]}</p>`;
+    else { const o = g.own[i], x = o > 0 ? quote(g, i) : 0, mx = o === 0 ? upMax(g, 0, i) : 0, H = hits(g, 0)[i];
+      h = `<h3 style="margin:0 0 4px">${PN[i]}, ${DIST[STOP[i]].n}</h3><p class="sub" style="margin:0 0 8px">${o < 0 ? `Free. List price ${$$(price(i))}. It goes to bids when a crew stops here.` : `${o === 0 ? "Yours" : PW[o]}. Fee ${$$(fee(g, i))}, ${g.up[i]} ${g.up[i] === 1 ? "upgrade" : "upgrades"}${g.off[i] ? `, down for ${g.off[i]} more ${g.off[i] === 1 ? "round" : "rounds"}` : ""}.`} Expect ${H.toFixed(2)} paying visits here next round.</p><div class="row">` +
+        (o === 0 ? (g.up[i] < mx ? `<button class="ghost" id="prU" ${c.cash < upCost(i) ? "disabled" : ""}>Upgrade for ${$$(upCost(i))}</button>` : `<span class="sub">${g.up[i] >= PR.cap ? "Fully upgraded." : "Own the whole district to upgrade further."}</span>`) + (g.lvl === 2 ? (g.hard[i] ? '<span class="sub">Hardened.</span>' : `<button class="ghost" id="prH" ${c.cash < hardCost(i) ? "disabled" : ""}>Harden for ${$$(hardCost(i))}</button>`) : "") : o > 0 ? `<button class="ghost" id="prQ" ${c.cash < x ? "disabled" : ""}>Buy for ${$$(x)}</button>` : "") + "</div>"; }
+    if (g.lvl === 1) h += `<div class="row" style="margin-top:10px"><button class="ghost" id="prL" ${limit(g, 0) < 50 ? "disabled" : ""}>Borrow $50</button><button class="ghost" id="prR" ${!c.debt || c.cash < 1 ? "disabled" : ""}>Repay ${$$(Math.max(0, Math.min(50, c.debt, c.cash)))}</button></div><p class="sub" style="margin:6px 0 0">${g.t >= g.crunch ? "Lending has stopped." : `You can borrow ${$$(limit(g, 0))} more at 4% a round.`} You owe ${$$(c.debt)}.</p>`;
+    $("pCtl").innerHTML = h; const on = (id, a) => { if ($(id)) $(id).onclick = () => act(a()); };
+    on("prU", () => ["u", i]); on("prH", () => ["h", i]); on("prQ", () => ["q", i]); on("prL", () => ["l", 50]); on("prR", () => ["r", Math.min(50, c.debt, c.cash)]);
+    $("pGo").textContent = g.t === g.rounds - 1 ? "Roll the last round" : "Roll"; $("pGo").onclick = () => { sel.i = null; act(["g"]); };
+  }
+  $("pChartH").textContent = "Net worth"; chart($("pChart"), g.hist.length > 1 ? [0, 1, 2].map(p => ({ name: PW[p], vals: g.hist.map(h => h[p]), color: PCOL[p] })) : [], { xlabel: "round" });
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playPr]));
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "property"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, G.rounds) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "g" || a[0] === "b") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { g0: "buys everything", g1: "buys everything", g2: "buys everything" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugePr = g => { const W = g.log.filter(e => e.k === "won" && e.p === 0 && e.from < 0), r = W.length ? mean(W.map(e => e.x / price(e.i))) : null, D = DIST.filter((d, k) => mineAll(g, 0, k)).length, U = SITES.filter(i => g.own[i] === 0).reduce((a, i) => a + g.up[i], 0), F = g.log.filter(e => (e.k === "strip") && e.p === 0).length + g.log.filter(e => (e.k === "won" || e.k === "unsold") && e.from === 0).length; return [
+  { name: "Price you paid against list price", v: r, good: 1.1, ok: 1.5, hi: false, show: r == null ? "bought nothing" : r.toFixed(2) + "×", dir: "Ideally under 1.1×.", why: "The winner of an auction is often the one who overestimated most." },
+  { name: "Whole districts at the end", v: D, good: 2, ok: 1, hi: true, show: D + " of 6", dir: "Ideally 2 or more.", why: "A whole district doubles its fees and unlocks bigger upgrades." },
+  { name: "Upgrades standing at the end", v: U, good: 8, ok: 4, hi: true, show: U, dir: "Ideally 8 or more.", why: "Upgrades usually pay back faster than another site." },
+  { name: "Forced sales", v: F, good: 0, ok: 1, hi: false, show: F, dir: "Ideally none.", why: "Selling because you have to means selling at half price or less." }].concat(g.lvl === 2 ? [{ name: "Shut down by ransomware", v: g.log.filter(e => e.k === "hit" && e.p === 0).length, good: 1, ok: 3, hi: false, show: g.log.filter(e => e.k === "hit" && e.p === 0).length, dir: "Ideally 1 or fewer.", why: "Harden the sites that earn the most first." }] : []); };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugePr]));
+const revealPr = g => { const w = prNet(g); $("dRevealH").textContent = "The final loop"; $("dReveal").innerHTML = `<p style="margin-top:0"><b>${g.out === "bust" ? "You went bankrupt." : w[0] >= Math.max(w[1], w[2]) ? "You finished as the richest crew." : `${PW[w[1] > w[2] ? 1 : 2]} finished richest.`}</b> You took ${$$(g.got[0])} in fees and paid ${$$(g.paid[0])}.${g.lvl === 1 ? (g.t >= g.crunch ? ` Lending stopped after round ${g.crunch}.` : "") : ""}</p>${prMap(g, false)}<div id="dPr" class="chart"></div>`; chart($("dPr"), [0, 1, 2].map(p => ({ name: PW[p], vals: g.hist.map(h => h[p]), color: PCOL[p] })), { xlabel: "round" }); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealPr]));
+const LESSON = { g0: g => `<p>New players try to own everything. The expert bids less than the most it could justify, lets rivals overpay, and puts the cash it saved into upgrades on districts it has finished. It also notices where traffic goes: the Diversion keeps sending movers back, so the stops just past the Clearing house are visited more than the rest.</p><p><b>Carry this out:</b> before you buy, work out what the thing will earn you in the time you have left. That number is your bid, whatever anyone else is doing.</p>`,
+  g1: g => `<p>Borrowing works while your sites earn more than the interest. The danger isn't the interest. It's having the loan called when you have no cash, because then you sell at the same moment as everyone else, and the crew that kept cash buys your best sites cheaply.</p><p><b>Carry this out:</b> ask of any debt, "What happens if I have to pay this back next month?" If the answer is a forced sale, the debt is too big, however cheap it is.</p>`,
+  g2: g => `<p>Hardening earns nothing you can see, so it's easy to put off. But the attackers pick the sites that earn the most, so the cost of skipping it grows with your success. The expert hardens the busiest sites as soon as it upgrades them.</p><p><b>Carry this out:</b> rank your systems by what an outage would cost you, and protect them from the top of that list down. Protecting everything equally means your best assets are under-protected.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

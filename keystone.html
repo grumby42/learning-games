@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121315">
 <title>Keystone</title>
-<!-- BUILD: ARCD-20261023-0952Z | SHIPPED: 2026-10-23T09:52:46Z -->
-<meta name="build-id" content="ARCD-20261023-0952Z">
-<meta name="shipped-utc" content="2026-10-23T09:52:46Z">
+<!-- BUILD: ARCD-20261227-1807Z | SHIPPED: 2026-12-27T18:07:09Z -->
+<meta name="build-id" content="ARCD-20261227-1807Z">
+<meta name="shipped-utc" content="2026-12-27T18:07:09Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -477,7 +477,7 @@ function runBot(kind, seed, bot) {
 }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261023-0952Z", STAMP = "2026-10-23T09:52:46Z", KEY = "keystone.v1";
+const BUILD = "ARCD-20261227-1807Z", STAMP = "2026-12-27T18:07:09Z", KEY = "keystone.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -945,7 +945,7 @@ $("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
 $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
-let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => {
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
   const vis = document.querySelector("section[data-tab]:not(.hide)"); if (vis && vis.dataset.tab === "play") renderPlay(); if (vis && vis.dataset.tab === "debrief") renderDebrief(); }, 200); });
 
 // ---------- boot ----------
