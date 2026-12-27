@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101418">
 <title>Interlock</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261227-2314Z | SHIPPED: 2026-12-27T23:14:01Z -->
+<meta name="build-id" content="ARCD-20261227-2314Z">
+<meta name="shipped-utc" content="2026-12-27T23:14:01Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -158,6 +158,11 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.pk{display:block;width:100%;text-align:left;min-height:48px;margin-top:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:9px 12px;cursor:pointer}
+.pk .sub{display:block;margin:2px 0 0}.pk[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.wtank{display:block;width:100%;max-width:460px;height:auto}.wp{fill:color-mix(in srgb,var(--s1) 22%,var(--card))}.wp.good{fill:color-mix(in srgb,var(--good) 30%,var(--card))}.wp.warn{fill:color-mix(in srgb,var(--okc) 38%,var(--card))}.wp.bad{fill:color-mix(in srgb,var(--bad) 45%,var(--card))}
+.learnl{padding-left:20px;margin:6px 0;font-size:14px}.learnl li{margin:5px 0}
+@media (min-width:760px){#wjobs{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
 </style>
 </head>
 <body>
@@ -236,6 +241,26 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>In 2021 ransomware hit Colonial Pipeline's business network through a legacy VPN account protected only by a password, without multi-factor authentication. The company shut down pipeline operations as a precaution, causing fuel shortages along the US East Coast. Remote access needs MFA, and it should land in a DMZ, never directly on control systems.</p></details>
   </div>
   <div class="card">
+    <span class="act">Act 2 · Water</span>
+    <h2>Running a process that answers late</h2>
+    <details open><summary>What the clearwell is for</summary>
+      <p>Chlorine doesn't kill germs instantly. US guidance multiplies the chlorine left in the water by the minutes it had to work, and calls the result <b>CT</b>. It's worked out at the busiest hour, when water rushes through fastest. A tank also gets less credit than its size suggests, because some water takes a short cut: an open tank with no baffles counts for a tenth of its time, and a well-baffled one for about seven tenths.</p></details>
+    <details><summary>Too little and too much</summary>
+      <p>For US plants that draw on rivers and lakes, the chlorine entering the pipes can't be under 0.2 mg/L for more than four hours. The legal maximum level is 4.0 mg/L. The game's tighter target, 0.8 to 2.5, is mine.</p></details>
+    <details><summary>Dead time</summary>
+      <p>The gap between turning a knob and seeing any result is called dead time. If you keep turning while you wait, you overshoot, then overshoot back. Plants handle it in two ways. They set the feed from the flow and the dose they want (feedforward), then let a measured reading make small corrections (feedback, or trim). And they put the measuring point soon after the chemical goes in, because control works best when dead time is short.</p></details>
+    <details><summary>Spencer, Massachusetts, 2007</summary>
+      <p>A treatment plant put too much sodium hydroxide, which is lye or caustic, into a town's water. About 40 people went to hospital with rashes or burns. No attacker was involved.</p></details>
+    <details><summary>A switch left in manual</summary>
+      <p>Massachusetts publishes a sample incident report, with the town's name removed, dated November 2008. After maintenance, a caustic pump was left in manual, so it kept feeding when the main pumps stopped. The first customers got water above pH 12 and about 15 people were burned. The high-level alarm went off, but the device that should have phoned an operator wasn't connected.</p></details>
+    <details><summary>What the rules ask for</summary>
+      <p>Massachusetts guidelines say chemical pumps must stop when the water stops, using a flow signal. A plant that isn't staffed around the clock must shut itself down when a critical chemical goes out of range, and call an operator. The alarms and interlocks must be tested every three months.</p></details>
+    <details><summary>Oldsmar, Florida, 2021</summary>
+      <p>The sheriff said an intruder used remote access to change a water plant's sodium hydroxide setting from about 100 parts per million to 11,100. The operator saw it and put it back. Officials said the water would have taken more than a day to reach anyone, and pH alarms stood in the way. In 2023 the former city manager said the FBI had found no sign of outside access and that it was an employee's mistake. The FBI wouldn't comment. Either way, the same protections would have helped.</p></details>
+    <details><summary>Screens on the open internet</summary>
+      <p>In 2023 attackers took over a controller at a booster station in Aliquippa, Pennsylvania. It raised an alarm and staff ran the station by hand. In a December 2024 fact sheet, CISA and the EPA described hacktivists who got into water plants' control screens, set values to maximum, turned off alarms and locked operators out by changing passwords. The first advice is to take those screens off the public internet.</p></details>
+  </div>
+  <div class="card">
     <span class="act">Act 3 · Freight</span>
     <h2>Moving things across modes</h2>
     <details open><summary>The four modes</summary>
@@ -257,6 +282,14 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <li>Symantec, <a href="https://www.cs.umd.edu/class/fall2023/cmsc614/papers/stuxnet-dossier.pdf" target="_blank" rel="noopener"><i>W32.Stuxnet Dossier</i></a> (2011).</li>
       <li>FireEye (December 14, 2017) <a href="https://cloud.google.com/blog/topics/threat-intelligence/attackers-deploy-new-ics-attack-framework-triton" target="_blank" rel="noopener">Attackers deploy new ICS attack framework "TRITON"</a>.</li>
       <li>J. Blount, Colonial Pipeline (June 8, 2021) <a href="https://www.hsgac.senate.gov/imo/media/doc/Testimony-Blount-2021-06-08.pdf" target="_blank" rel="noopener">testimony to the US Senate Homeland Security Committee</a>.</li>
+      <li>US EPA (2020) <a href="https://epa.gov/system/files/documents/2022-02/disprof_bench_3rules_final_508.pdf" target="_blank" rel="noopener"><i>Disinfection Profiling and Benchmarking: Technical Guidance Manual</i></a>: contact time and baffling.</li>
+      <li>US rules: <a href="https://www.law.cornell.edu/cfr/text/40/141.72" target="_blank" rel="noopener">40 CFR 141.72</a> (the 0.2 mg/L minimum) and <a href="https://www.ecfr.gov/current/title-40/chapter-I/subchapter-D/part-141/subpart-G/section-141.65" target="_blank" rel="noopener">40 CFR 141.65</a> (the 4.0 mg/L maximum).</li>
+      <li>ISA, <a href="https://www.automation.com/article/gaining-control-of-effluent-residual-part-2" target="_blank" rel="noopener">Gaining control of effluent residual, part 2</a>: flow pacing, trim and dead time.</li>
+      <li>MassDEP, <a href="https://www.mass.gov/files/documents/2016/08/ra/glchpt6.pdf" target="_blank" rel="noopener">Guidelines for Public Water Systems, chapter 6</a> and its <a href="https://www.mass.gov/doc/emergency-response-after-action-report-sample-report/download" target="_blank" rel="noopener">sample emergency response report</a>.</li>
+      <li>Water &amp; Wastes Digest (April 30, 2007) <a href="https://www.wwdmag.com/excessive-lye-city-water-sends-residents-hospitals" target="_blank" rel="noopener">Excessive lye in city water sends residents to hospitals</a>.</li>
+      <li>Oldsmar: <a href="https://www.npr.org/2021/02/09/965791252/fbi-called-in-after-hacker-tries-to-poison-tampa-area-citys-water-with-lye" target="_blank" rel="noopener">NPR, February 9, 2021</a>, and <a href="https://www.route-fifty.com/cybersecurity/2023/03/florida-city-water-cyber-incident-allegedly-caused-employee-error/384267" target="_blank" rel="noopener">Route Fifty, March 2023</a>.</li>
+      <li>WaterWorld, <a href="https://waterworld.com/water-utility-management/article/14302077/aliquippa-pennsylvania-suffers-cyberattack-on-booster-station-plc" target="_blank" rel="noopener">Aliquippa suffers cyberattack on booster station PLC</a>.</li>
+      <li>CISA and US EPA (December 2024) <a href="https://cisa.gov/sites/default/files/2024-12/joint-factsheet-epa-cisa-internet-exposed-human-machine-interfaces-508c.pdf" target="_blank" rel="noopener">Internet-exposed HMIs pose cybersecurity risks to water and wastewater systems</a>.</li>
       <li>Port Economics, Management and Policy, <a href="https://porteconomicsmanagement.org/suez-canal-blockage-2021/" target="_blank" rel="noopener">Blockage of the Suez Canal, March 2021</a>.</li>
       <li>CSO (October 9, 2019) <a href="https://www.csoonline.com/article/3444620/rebuilding-after-notpetya-how-maersk-moved-forward.html" target="_blank" rel="noopener">Rebuilding after NotPetya: how Maersk moved forward</a>.</li>
       <li>US Army Corps of Engineers (June 10, 2024) <a href="https://www.army.mil/article/277129/usace_announces_full_restoration_of_baltimores_fort_mchenry_federal_channel" target="_blank" rel="noopener">Full restoration of Baltimore's Fort McHenry Federal Channel</a>.</li>
@@ -275,7 +308,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   </div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card"><h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Ladder: rungs of series segments, each with parallel paths of contacts; a 100 ms scan; on-delay timers. Zones: 11 assets in Purdue levels and 14 possible flows, checked against 5 business needs and 7 attack paths; an attacker can use any allowed connection in the direction it's opened. The replay: 20 shifts; on about 70% of seeds an attacker becomes active between shifts 4 and 10, overspeeding machines in bursts while the HMI shows normal readings; hidden wear raises failures and rejects; an independent vibration sensor reads the real physics; network monitoring catches some attack traffic and raises some false alarms; a logic-integrity check confirms modified PLC code during an investigation. Freight: 30 days, 1–3 new shipments a day, ocean 18 days, rail 5 days (departs Mondays and Thursdays), truck 2 days, air 1 day, with daily capacity limits; three disruptions arrive at random times. Expert benchmarks are rules or optimal designs; on some seeds you can beat them.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Ladder: rungs of series segments, each with parallel paths of contacts; a 100 ms scan; on-delay timers. Zones: 11 assets in Purdue levels and 14 possible flows, checked against 5 business needs and 7 attack paths; an attacker can use any allowed connection in the direction it's opened. The replay: 20 shifts; on about 70% of seeds an attacker becomes active between shifts 4 and 10, overspeeding machines in bursts while the HMI shows normal readings; hidden wear raises failures and rejects; an independent vibration sensor reads the real physics; network monitoring catches some attack traffic and raises some false alarms; a logic-integrity check confirms modified PLC code during an investigation. The clearwell: 30 turns of two hours; the town, plant and numbers are invented; the tank is a queue of batches, first in and first out, with 12% mixing between neighbors a turn; chlorine fades 4% an hour; useful contact time is half the time a batch spent in the tank, and the amount needed is a round number; pH is a curve on how many times the normal caustic was fed; four of six faults turn up on each seed, plus a storm; the expert sees only what you can see, and the score falls as harm grows compared with the expert's run. Freight: 30 days, 1–3 new shipments a day, ocean 18 days, rail 5 days (departs Mondays and Thursdays), truck 2 days, air 1 day, with daily capacity limits; three disruptions arrive at random times. Expert benchmarks are rules or optimal designs; on some seeds you can beat them.</p>
   </div>
 </section>
 
@@ -654,9 +687,166 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 function runRp(seed, bot, opts) { const g = rpNew(seed, opts); while (!g.over) rpStep(g, RP_BOTS[bot](g)); return g; }
 function runHb(seed, bot, opts) { const g = hbNew(seed, opts); while (!g.over) hbStep(g, HB_BOTS[bot](g)); return g; }
+// =====================================================================
+// ACT 2c · THE CLEARWELL  (a water plant where every dose is a promise about the future)
+// 30 turns of two hours. River water is dosed with chlorine and caustic, waits in a covered tank
+// (the clearwell) while the chlorine works, then goes to the town. The analyzer is on the way out,
+// so what you set now shows up hours later. The tank is a queue of parcels, first in, first out.
+// =====================================================================
+const WT = { steps: 30, h: 2, cap: 1000, start: 650, pump: 50, tower: 420, refill: 25, lo: 0.8, hi: 2.5, ctNeed: 100, decay: 0.04, good: 20,
+  jobCost: { none: 0, sin: 1, sout: 1, walk: 3, reset: 2, cal: 4, drain: 8, notice: 45 } };
+const WT_UP = {
+  inlet: ["An analyzer at the dosing point", "Reads chlorine and pH as the water goes in, not only as it goes out."],
+  pace: ["Flow pacing", "The chlorine pump speeds up and slows down with the plant's flow, so the dose you set is the dose you get."],
+  limit: ["Hard limits on the caustic pump", "It can't feed more than 2.5 times normal, whatever the screen or the switch says, and it stops when the water stops."],
+  shut: ["An automatic valve to the town", "If the outgoing reading is dangerous it closes by itself and dumps the bad water."] };
+function wtNew(seed) {
+  const r = rng(seed * 13 + 407), noise = []; const pick = (a, b) => a + r() * (b - a);
+  const stormAt = 4 + Math.floor(r() * 9), stormPk = pick(1.4, 2.4), stormLen = 7 + Math.floor(r() * 4);
+  const kinds = ["drift", "hand", "prime", "remote", "main", "trip"];
+  for (let i = kinds.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [kinds[i], kinds[j]] = [kinds[j], kinds[i]]; }
+  const base = [3, 10, 17, 22], ev = kinds.slice(0, 4).map((k, i) => ({ k, at: base[i] + Math.floor(r() * 4), done: null }));
+  const sign = r() < 0.5 ? -1 : 1;
+  for (let i = 0; i < 600; i++) noise.push(r());
+  const g = { kind: "wt", seed, t: 0, noise, ni: 0, ev, sign, storm: { at: stormAt, pk: stormPk, len: stormLen }, up: null, parcels: [], tower: WT.tower, pool: 0, value: 0, hist: [], over: false, notice: 0,
+    last: { p: 2, dose: 2.4 }, view: null, tot: { good: 0, low: 0, high: 0, ph: 0, ct: 0, dry: 0, spill: 0, drained: 0 } };
+  for (let i = 0; i < 6; i++) g.parcels.push({ v: WT.start / 6, cl: 1.4 + 0.03 * i, k: 1, age: (6 - i) * 1.15 * 1 , at: -(6 - i), set: 2.4, seen: null });
+  return g;
+}
+const wtDemand = h => 90 + 34 * Math.sin((h - 9.5) / 24 * 2 * Math.PI) + 22 * Math.sin((h - 5) / 12 * 2 * Math.PI);   // thousand gallons an hour, two daily peaks
+const wtHour = t => (6 + t * WT.h) % 24;
+function wtNeed(g, t) { const s = g.storm; const x = t - s.at; if (x < 0) return 1; if (x < 3) return 1 + s.pk * (x + 1) / 3; if (x < s.len) return 1 + s.pk; return 1 + s.pk * Math.max(0, 1 - (x - s.len + 1) / 4); }  // chlorine the river uses up, mg/L
+const wtPH = k => k <= 1 ? 7.8 - 1.2 * (1 - k) : Math.min(12.6, 7.8 + 2.2 * Math.pow(Math.log2(k), 0.8));
+const wtFault = (g, k) => { const e = g.ev.find(e => e.k === k); return e && g.t >= e.at && !e.done ? e : null; };
+const wtLevel = g => g.parcels.reduce((a, p) => a + p.v, 0);
+const wtTownNow = (g, t) => { const m = g.ev.find(e => e.k === "main"); return wtDemand(wtHour(t) + 1) * (m && t >= m.at && t < m.at + 4 ? 1.55 : 1); };
+const wtPumpsMax = (g, t) => { const e = g.ev.find(e => e.k === "trip"); return e && t >= e.at && t < e.at + 4 ? 1 : 3; };
+// harm of water sent to the town, per turn's worth of water
+function wtHarm(cl, k, ct) {
+  const ph = wtPH(k); let low = 0, high = 0, pp = 0, c = 0;
+  if (cl < WT.lo) low = cl < 0.2 ? 60 : 4 + 40 * (WT.lo - cl) / 0.6;
+  if (cl > WT.hi) high = cl > 4 ? 45 + 6 * Math.min(4, cl - 4) : 3 + 16 * (cl - WT.hi) / 1.5;
+  if (ph > 9.2) pp = ph > 11 ? 110 + 30 * (ph - 11) : 5 + 55 * (ph - 9.2) / 1.8;
+  if (ct < 1) c = 8 + 32 * (1 - ct);
+  return { low, high, ph: pp, ct: c, sum: low + high + pp + c };
+}
+function wtTake(parcels, vol) { // remove vol from the outlet end; returns the pieces
+  const out = []; while (vol > 1e-6 && parcels.length) { const p = parcels[0], v = Math.min(vol, p.v); out.push({ ...p, v }); p.v -= v; vol -= v; if (p.v < 1e-6) parcels.shift(); } return out;
+}
+function wtMixOf(a) { const V = a.reduce((x, p) => x + p.v, 0) || 1, f = q => a.reduce((x, p) => x + p.v * q(p), 0) / V; return { v: V, cl: f(p => p.cl), k: f(p => p.k), age: f(p => p.age) }; }
+// action: first {up:[a,b]}; then {p: pumps 0-3, dose: mg/L at two pumps (or true dose with flow pacing), job}
+function wtStep(g, a) {
+  if (!g.up) { g.up = {}; for (const u of a.up) g.up[u] = true; g.view = wtLook(g, null); return null; }
+  const nz = () => g.noise[(g.ni++) % g.noise.length] - 0.5, t = g.t, U = g.up, job = a.job || "none";
+  const fixed = []; let cost = WT.jobCost[job], finding = null;
+  // jobs done at the start of the turn
+  if (job === "walk") { for (const k of ["hand", "prime"]) { const e = wtFault(g, k); if (e && e.at < t) { e.done = t; fixed.push(k); } } finding = fixed.length ? fixed.slice() : ["nothing"]; }
+  if (job === "reset") { const e = wtFault(g, "remote"); if (e && e.at < t) { e.done = t; fixed.push("remote"); } finding = fixed.length ? fixed.slice() : ["nothing"]; }
+  if (job === "cal") { const e = wtFault(g, "drift"); if (e && e.at < t) { e.done = t; fixed.push("drift"); } finding = fixed.length ? fixed.slice() : ["nothing"]; }
+  if (job === "notice") g.notice = 4;
+  const p = Math.min(a.p, wtPumpsMax(g, t)), Q = p * WT.pump * WT.h, need = wtNeed(g, t), town = wtTownNow(g, t) * WT.h;
+  // dosing
+  const prime = wtFault(g, "prime"), hand = wtFault(g, "hand"), rem = wtFault(g, "remote");
+  let dose = p ? (U.pace ? a.dose : a.dose * 2 / p) : 0; if (prime) dose *= t === prime.at ? 0.65 : 0.3;
+  let feed = p;                                                    // caustic in "one pump's worth" units
+  if (hand) feed = 4; if (rem) feed = p * (t === rem.at ? 5 : 10);
+  if (U.limit) feed = Math.min(feed, p * 2.5);
+  let k = 1; if (p) { k = (feed + g.pool) / p; g.pool = 0; } else g.pool = Math.min(12, g.pool + feed);
+  // water in
+  if (p) g.parcels.push({ v: Q, cl: Math.max(0, dose - need), k, age: 0, at: t, set: a.dose, seen: null });
+  // water out
+  for (const x of g.parcels) { x.age += x.at === t ? WT.h / 2 : WT.h; x.cl *= 1 - WT.decay * (x.at === t ? 1 : 2); }
+  for (let i = 0; i + 1 < g.parcels.length; i++) { const A = g.parcels[i], B = g.parcels[i + 1], m = 0.12 * Math.min(A.v, B.v); for (const q of ["cl", "k"]) { const d = (B[q] - A[q]) * m; A[q] += d / A.v; B[q] -= d / B.v; } }
+  const off = (() => { const e = wtFault(g, "drift"); return e ? g.sign * Math.min(1.1, 0.25 * (t - e.at + 1)) : 0; })();
+  const front = wtMixOf(wtTake(g.parcels.map(x => ({ ...x })), Math.max(1, town)));
+  const rd = { cl: Math.max(0, front.cl + off + nz() * 0.14), ph: wtPH(front.k) + nz() * 0.16 };
+  let shut = false, drain = job === "drain";
+  if (!drain && U.shut && (rd.ph > 10 || rd.cl > 4 || rd.cl < 0.25)) { shut = drain = true; cost += WT.jobCost.drain; }
+  let harm = { low: 0, high: 0, ph: 0, ct: 0, sum: 0 }, dry = 0, sent = null, ct = null, good = 0;
+  if (drain) { const d = wtTake(g.parcels, 220); g.tot.drained += d.reduce((x, q) => x + q.v, 0); g.tower -= town; if (g.tower < 0) { dry = -g.tower / town; g.tower = 0; } }
+  else {
+    const fill = Math.min(WT.refill * WT.h, WT.tower - g.tower), want = town + fill, got = wtTake(g.parcels, want), m = wtMixOf(got), v = got.reduce((x, q) => x + q.v, 0);
+    if (v < want) { g.tower -= want - v - fill; if (g.tower < 0) { dry = -g.tower / town; g.tower = 0; } g.tower = Math.min(WT.tower, g.tower); } else g.tower += fill;
+    if (v > 1) { sent = m; ct = m.cl * m.age * 60 * 0.5 / WT.ctNeed; harm = wtHarm(m.cl, m.k, ct); }
+  }
+  const over = Math.max(0, wtLevel(g) - WT.cap); if (over > 0) { let v = over; const l = g.parcels[g.parcels.length - 1]; if (l) l.v = Math.max(1, l.v - v); cost += over / 20; g.tot.spill += over; }
+  const soft = g.notice > 0 ? 0.2 : 1; if (g.notice > 0) g.notice--;
+  const loss = harm.sum * soft + dry * 90; good = harm.sum === 0 && dry === 0;
+  const peak = wtHour(t) >= 14 && wtHour(t) < 20; cost += p * (peak ? 2 : 1);
+  const val = (good ? WT.good : Math.max(0, WT.good * (1 - dry) - 10)) - loss - cost;
+  g.value += val; for (const q of ["low", "high", "ph", "ct"]) g.tot[q] += harm[q] > 0 ? 1 : 0; g.tot.dry += dry > 0 ? 1 : 0; g.tot.good += good ? 1 : 0;
+  // samples are read at the end of the turn, by hand, so they're honest
+  const newest = g.parcels.length && g.parcels[g.parcels.length - 1].at === t ? g.parcels[g.parcels.length - 1] : null;
+  let sample = null;
+  if (job === "sin") sample = newest ? { w: "in", cl: Math.max(0, newest.cl + nz() * 0.06), ph: wtPH(newest.k) + nz() * 0.1 } : { w: "in", none: true };
+  if (job === "sout") sample = { w: "out", cl: Math.max(0, front.cl + nz() * 0.06), ph: wtPH(front.k) + nz() * 0.1 };
+  const inl = U.inlet && newest ? { cl: Math.max(0, newest.cl + nz() * 0.1), ph: wtPH(newest.k) + nz() * 0.12 } : null;
+  if (newest && (inl || (sample && sample.w === "in" && !sample.none))) newest.seen = inl || { cl: sample.cl, ph: sample.ph };
+  g.hist.push({ t, p, want: a.p, dose: a.dose, job, need, sent, ct, harm, dry, rd, off, inl, sample, finding, fixed, shut, drained: drain, val, lvl: wtLevel(g), tower: g.tower, town: town / WT.h, noticeOn: soft < 1,
+    usedCl: p ? dose * p * (1 + nz() * 0.06) : 0, wantCl: p ? (U.pace ? a.dose * p : a.dose * 2) : 0, usedK: feed * (1 + nz() * 0.06), wantK: p, k, trueCl: front.cl, truePh: wtPH(front.k) });
+  g.last = { p: a.p, dose: a.dose }; g.t++;
+  if (g.t >= WT.steps) { g.over = true; // whatever is still in the tank will reach the town
+    let e = 0; for (const x of g.parcels) { const ct2 = 1; e += wtHarm(x.cl, x.k, ct2).sum * x.v / 200 * 0.7; } const l = wtLevel(g); if (l < 450) e += (450 - l) / 8; g.endLoss = e; g.value -= e; }
+  else g.view = wtLook(g);
+  return g.hist[g.hist.length - 1];
+}
+// what the operator can see at the start of a turn, besides last turn's readings
+function wtLook(g) {
+  const nz = () => g.noise[(g.ni++) % g.noise.length] - 0.5, t = g.t, rem = wtFault(g, "remote");
+  const left = g.storm.at - t;
+  return { need: Math.max(0.6, wtNeed(g, t) + nz() * 0.2), level: wtLevel(g), tower: g.tower, setK: rem && rem.at < t ? 1000 : 100, max: wtPumpsMax(g, t), main: g.ev.some(e => e.k === "main" && t >= e.at && t < e.at + 4),
+    storm: left > 0 && left <= 5 ? left : left <= 0 && t < g.storm.at + 3 ? 0 : null };
+}
+function wtForecast(g, n) { const v = g.view, o = []; for (let i = 0; i < n; i++) { const t = g.t + i; o.push(wtDemand(wtHour(t) + 1) * (v.main && i < 2 ? 1.55 : 1)); } return o; }
+const wtScore = (g, x) => Math.round(1000 * Math.exp((g.value - x.value) / 600));   // 1000 = level with the expert on this seed
+// ----- the expert: keeps its own copy of the tank, fed only with what an operator can see -----
+function wtMind(g) {
+  const T = []; for (let i = 0; i < 6; i++) T.push({ v: WT.start / 6, cl: 1.45, k: 1, age: (6 - i) * 1.15, at: -9 });
+  let prevNeed = null; const m = { T, pool: 0, odd: 0 };
+  const age = (h, need) => {
+    if (h.p) { const d = h.usedCl / h.p, k = (h.usedK + m.pool) / h.p; m.pool = 0; const kk = Math.abs(k - 1) < 0.08 ? 1 : k; let cl = Math.max(0, d - need), kq = kk; if (h.inl) { cl = (cl + h.inl.cl) / 2; } T.push({ v: h.p * WT.pump * WT.h, cl, k: kq, age: 0, at: h.t }); } else m.pool = Math.min(12, m.pool + h.usedK);
+    for (const x of T) { x.age += x.at === h.t ? 1 : 2; x.cl *= 1 - WT.decay * (x.at === h.t ? 1 : 2); }
+    for (let i = 0; i + 1 < T.length; i++) { const A = T[i], B = T[i + 1], q = 0.12 * Math.min(A.v, B.v); for (const c of ["cl", "k"]) { const d = (B[c] - A[c]) * q; A[c] += d / A.v; B[c] -= d / B.v; } }
+    const f = wtMixOf(wtTake(T.map(x => ({ ...x })), h.town * 2)); m.pred = f;
+    const inV = h.p * 100, before = T.reduce((a, x) => a + x.v, 0); wtTake(T, Math.max(0, before - h.lvl));
+  };
+  g.hist.forEach((h, i) => age(h, g.views[i].need)); return m;
+}
+function wtFrontOf(T, vol) { const c = T.map(x => ({ ...x })), a = wtTake(c, vol); return a.length ? wtMixOf(a) : null; }
+function wtExpert(g) {
+  if (!g.up) return { up: ["inlet", "limit"] };
+  const v = g.view, l = g.hist[g.hist.length - 1], F = wtForecast(g, 7), m = wtMind(g);
+  // pumps: end near the target level, checked a few turns out
+  let best = null; for (let p = 0; p <= v.max; p++) { let L = v.level, worst = 0; for (let i = 0; i < 5; i++) { const q = i === 0 ? p : Math.min(3, Math.max(0, Math.round((F[i] + (720 - L) / 10) / 50))); L += q * 100 - F[i] * 2 - (i === 0 && v.tower < WT.tower ? 40 : 0); worst += Math.abs(L - 720) / 100 + (L < 380 ? 3 : 0) + (L > 960 ? 5 : 0); } if (!best || worst < best.w - 1e-9) best = { p, w: worst }; }
+  const p = best.p;
+  // chlorine: what the river will use up, plus what should be left, plus what the wait will cost
+  const hrs = v.level / Math.max(50, mean(F)), need = v.need + (v.storm === 0 && g.t < 40 ? 0.15 : 0) + (v.storm === 1 ? 0.1 : 0);
+  let real = need + 1.45 * (1 + 0.04 * Math.min(10, hrs)); real = Math.max(0.5, Math.min(6, real)); const dose = Math.round((g.up.pace || !p ? real : real * p / 2) * 10) / 10;
+  // the one job
+  let job = "none", why = "";
+  const f = wtFrontOf(m.T, (F[0] + 10) * 2), ha = f ? wtHarm(f.cl, f.k, 1).sum : 0;
+  const kBad = l && l.usedK > Math.max(1, l.wantK) * 1.2 && !(l.fixed || []).length, cBad = l && l.p && l.usedCl < l.wantCl * 0.8, disc = l && m.pred ? Math.abs(l.rd.cl - m.pred.cl) : 0;
+  const recentWalk = g.hist.slice(-1).some(h => h.job === "walk" || h.job === "reset");
+  const fault = v.setK > 100 ? "reset" : (kBad || cBad) && !(recentWalk && l.fixed.length) ? "walk" : null;
+  const hot = ha > 28 && v.tower >= F[0] * 2 * 0.8 && v.level > 330;
+  if (fault && !(hot && ha > 90 && g.up.limit)) { job = fault; why = fault === "reset" ? "the caustic setpoint isn't the one you entered" : kBad ? "the caustic tank is dropping faster than it should" : "the chlorine tank is hardly dropping"; }
+  else if (hot) { job = "drain"; why = "the next water out is bad, and the tower can carry the town while you dump it"; }
+  else if (ha > 60 && !g.notice) { job = "notice"; why = "bad water is about to go out and the tower can't cover for it"; }
+  else if (l && l.sample && l.sample.w === "out" && Math.abs(l.sample.cl - l.rd.cl) > 0.32) { job = "cal"; why = "your hand sample and the analyzer disagree"; }
+  else if (disc > 0.42 && !(l.job === "cal" && l.fixed.length)) { job = "sout"; why = "the analyzer doesn't match what you put in this tank hours ago"; }
+  return { p, dose, job, why, need, hrs };
+}
+// every run keeps the views it saw, so the expert can rebuild its picture from them
+function wtPlay(g, a) { if (!g.views) g.views = []; if (g.up) g.views.push(g.view); return wtStep(g, a); }
+const WT_BOTS = {
+  expert: wtExpert,
+  chase: g => { if (!g.up) return { up: ["pace", "shut"] }; const l = g.hist[g.hist.length - 1]; const d = l ? clamp(l.dose + (1.5 - l.rd.cl), 0, 6) : 2.4; const L = g.view.level; return { p: Math.min(g.view.max, L < 550 ? 3 : L > 800 ? 1 : 2), dose: Math.round(d * 10) / 10, job: "none" }; },
+  hold: g => !g.up ? { up: ["inlet", "limit"] } : { p: Math.min(g.view.max, g.view.level < 550 ? 3 : g.view.level > 800 ? 1 : 2), dose: 2.5, job: "none" }
+};
+function runWt(seed, bot) { const g = wtNew(seed); while (!g.over) wtPlay(g, WT_BOTS[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "interlock.v1";
+const BUILD = "ARCD-20261227-2314Z", STAMP = "2026-12-27T23:14:01Z", KEY = "interlock.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -696,6 +886,7 @@ const MIS = {
   logic: { act: 1, icon: "⚡", name: "Ladder logic", tag: "Nine circuits, from a light switch to a timed alarm." },
   zones: { act: 2, icon: "🧱", name: "Zones and conduits", tag: "Design the plant network's firewall rules." },
   replay: { act: 2, icon: "🌀", name: "The replay", tag: "Run the line while something may be lying to you." },
+  water: { act: 2, icon: "💧", name: "The clearwell", tag: "Run a town's water plant, where a wrong setting takes hours to show." },
   hub: { act: 3, icon: "🚢", name: "The intermodal hub", tag: "Thirty days of freight across four modes." }
 };
 
@@ -715,6 +906,7 @@ function hdr() {
   if (c.m === "logic") where = c.level ? LEVELS.find(l => l.id === c.level).name : "levels";
   if (c.m === "replay" && G) where = "shift " + (G.t + 1);
   if (c.m === "hub" && G) where = "day " + (G.t + 1);
+  if (c.m === "water" && G) where = G.up ? wtWhen(G.t) : "before the shift";
   if (c.m === "zones") where = "tests " + (c.tests || 0);
   $("hdr").innerHTML = esc(m.name) + "<br>" + esc(where) + " · " + ADV[c.adv][0].toLowerCase();
 }
@@ -723,7 +915,7 @@ function hdr() {
 function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
 function renderHome() {
   const solved = LEVELS.filter(l => store.levels[l.id] && store.levels[l.id].pass).length;
-  const rows = ["logic", "zones", "replay", "hub"].map(k => {
+  const rows = ["logic", "zones", "replay", "water", "hub"].map(k => {
     const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
     const extra = k === "logic" ? ` · ${solved}/9 solved` : k === "replay" && !(store.levels.L8 && store.levels.L8.pass) ? " · your Act 1 interlock isn't solved yet" : k === "hub" && store.plantDown ? ` · ${fmt(store.plantDown)} plant shifts lost carry over` : "";
     return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><span class="act">Act ${m.act}</span><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}${esc(extra)}</span></div>
@@ -744,6 +936,7 @@ let G = null;
 function interlockOK() { const s = store.levels.L8; return !!(s && s.pass); }
 function buildGame(c) {
   if (c.m === "replay") { const g = rpNew(c.seed, { interlockOK: c.interlockOK }); for (const a of c.actions) rpStep(g, a); return g; }
+  if (c.m === "water") { const g = wtNew(c.seed); for (const a of c.actions) wtPlay(g, a); return g; }
   if (c.m === "hub") { const g = hbNew(c.seed, { plantDown: c.plantDown }); for (const a of c.actions) hbStep(g, a); return g; }
   return null;
 }
@@ -753,14 +946,14 @@ function start(k) {
   if (k === "zones") { c.cfg = {}; c.tests = 0; c.result = null; }
   if (k === "replay") c.interlockOK = interlockOK();
   if (k === "hub") c.plantDown = store.plantDown || 0;
-  store.cur = c; save(); G = buildGame(c); go("play");
+  store.cur = c; save(); G = buildGame(c); WS = null; go("play");
 }
 function renderPlay() {
   const has = !!store.cur;
   $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
   if (!has) return;
-  if (!G && (store.cur.m === "replay" || store.cur.m === "hub")) G = buildGame(store.cur);
-  ({ logic: playLogic, zones: playZones, replay: playReplay, hub: playHub })[store.cur.m]();
+  if (!G && (store.cur.m === "replay" || store.cur.m === "water" || store.cur.m === "hub")) G = buildGame(store.cur);
+  ({ logic: playLogic, zones: playZones, replay: playReplay, water: playWater, hub: playHub })[store.cur.m]();
   hdr();
 }
 function quitBox() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -989,6 +1182,107 @@ function finishReplay() {
 }
 
 // =====================================================================
+// ACT 2c UI · the clearwell
+// =====================================================================
+const wtClock = h => { h = ((Math.round(h) % 24) + 24) % 24; return (h % 12 || 12) + (h < 12 ? " am" : " pm"); };
+const wtWhen = t => `Day ${Math.floor((6 + t * 2) / 24) + 1}, ${wtClock(6 + t * 2)}`;
+const WT_JOBS = [["none", "Watch the screens", "Free"], ["sin", "Test the water going in", "By hand, just after the dosing point. Tells you what this turn's water really got"], ["sout", "Test the water going out", "By hand, at the outlet. Checks the analyzer"],
+  ["walk", "Walk the chemical room", "Look at the pumps, switches and lines, and fix what's wrong"], ["reset", "Reset the setpoints and cut remote access", "Puts the caustic back to 100 and pulls the outside link"], ["cal", "Clean and recalibrate the analyzer", "Worth it only if it's wrong"],
+  ["drain", "Dump the oldest water", "Close the valve to town for two hours and dump about 220,000 gallons. The tower carries the town"], ["notice", "Tell the town not to drink the water", "Protects people for eight hours, and costs a lot of trust"]];
+const WT_EV = {
+  drift: ["The outgoing analyzer drifted", "A hand sample at the outlet didn't match it"], hand: ["The caustic pump was left in hand", "The caustic tank dropped faster than it should have"], prime: ["The chlorine pump lost its prime", "The chlorine tank hardly dropped"],
+  remote: ["Someone outside changed the caustic setpoint", "The screen showed 1,000, not the 100 you use"], main: ["A water main broke in town", "Announced"], trip: ["Two plant pumps tripped out", "Announced"] };
+let WS = null;
+function wtTank(g) {
+  const L = wtLevel(g), W = 340, H = 118, top = 20 + 78 * (1 - Math.min(1, L / WT.cap)), F = wtForecast(g, 14); let x = 0, cum = 0, s = "";
+  const eta = v => { let i = 0; while (v > 0 && i < 14) { const d = F[i] * 2; if (v <= d) return i * 2 + 2 * v / d; v -= d; i++; } return 28; };
+  for (const p of g.parcels) { // oldest first, drawn from the outlet (right) back
+    const w = p.v / L * W, X = W - x - w, k = p.seen ? (p.seen.ph > 9.2 || p.seen.cl > 4.4 || p.seen.cl < 0.7 ? "bad" : p.seen.cl > 3 || p.seen.cl < 1 ? "warn" : "good") : "na", mid = eta(cum + p.v / 2);
+    s += `<rect x="${X.toFixed(1)}" y="${top.toFixed(1)}" width="${Math.max(0, w - 1).toFixed(1)}" height="${(98 - top).toFixed(1)}" class="wp ${k}"/>`;
+    if (w > 33) s += `<text x="${(X + w / 2).toFixed(1)}" y="112" text-anchor="middle" font-size="10.5" fill="var(--ink2)">${mid < 1.5 ? "now" : Math.round(mid) + " h"}</text>` + (98 - top > 34 ? `<text x="${(X + w / 2).toFixed(1)}" y="${((top + 98) / 2 + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="600" fill="var(--ink)">${p.seen ? p.seen.cl.toFixed(1) : "?"}</text>` + (p.seen && p.seen.ph > 9.2 ? `<text x="${(X + w / 2).toFixed(1)}" y="${((top + 98) / 2 + 17).toFixed(1)}" text-anchor="middle" font-size="10" fill="var(--ink)">pH ${p.seen.ph.toFixed(0)}</text>` : "") : "");
+    x += w; cum += p.v;
+  }
+  return `<svg viewBox="0 0 ${W} ${H}" class="wtank" role="img" aria-label="The clearwell, ${Math.round(L / 10)} percent full, holding ${g.parcels.length} batches of water in order"><rect x="0.5" y="19.5" width="${W - 1}" height="79" fill="none" stroke="var(--ink2)" rx="3"/>${s}<text x="2" y="12" font-size="11" fill="var(--ink2)">from the plant →</text><text x="${W - 2}" y="12" text-anchor="end" font-size="11" fill="var(--ink2)">→ to the town</text></svg>`;
+}
+function wtSaid(l) { // what last turn's job and events told you
+  if (!l) return ""; let h = "";
+  const s = l.sample; if (s) h += s.none ? note("No water came in, so there was nothing to test at the inlet.") : note(`<b>Hand sample, water going ${s.w}:</b> chlorine ${s.cl.toFixed(1)} mg/L, pH ${s.ph.toFixed(1)}.${s.w === "out" ? ` The analyzer said ${l.rd.cl.toFixed(1)}.` : ""}`);
+  const FX = { hand: "The caustic pump's switch was in hand, so it ran flat out whatever the plant was doing. It's back in automatic.", prime: "Gas had collected in the chlorine pump and it was hardly pumping. You bled it, and it's feeding again.", remote: "The caustic setpoint is back at 100 and the remote link is unplugged.", drift: "The analyzer's sensor was fouled. It reads true again." };
+  if (l.finding) h += l.finding[0] === "nothing" ? note({ walk: "Everything in the chemical room is as it should be.", reset: "The setpoints were already right.", cal: "The analyzer was fine." }[l.job]) : l.finding.map(k => note(FX[k], "good")).join("");
+  if (l.finding && l.fixed.some(k => k !== "drift")) h += note("That fixes the feed. It doesn't fix the water already dosed, which is still in the tank.", "warn");
+  if (l.shut) h += note("The automatic valve closed on a dangerous reading and dumped two hours of water.", "warn"); else if (l.drained) h += note("You dumped the oldest water. The tower carried the town.");
+  if (l.dry > 0) h += note("The tower ran dry and parts of the town lost pressure.", "bad");
+  const H = l.harm; if (H.ph > 40) h += note("Calls are coming in: the water stings and feels slippery.", "bad"); else if (H.ph > 0) h += note("A few people say the water feels slippery.", "warn");
+  if (H.high > 20) h += note("Complaints about a strong smell of chlorine.", "warn"); if (H.low > 20) h += note("The health inspector's sample in town found almost no chlorine.", "bad");
+  return h;
+}
+function playWater() {
+  const g = G, c = store.cur;
+  if (!g.up) {
+    const pk = new Set(c.pick || []);
+    $("playBody").innerHTML = `<div class="card"><span class="act">Act 2 · Plant</span><h2>The clearwell</h2>
+      <p>You run a town's water plant for two and a half days, two hours at a time. River water comes in, gets <b>chlorine</b> to kill germs and <b>caustic</b> to stop it corroding the pipes, then waits in a covered tank called the clearwell while the chlorine works. Then it goes to the town.</p>
+      <p>The analyzer is at the way out. So whatever you set now, you'll see it <b>hours later</b>, and so will the town.</p>
+      <ul class="learnl"><li>Leave <b>0.8 to 2.5 mg/L</b> of chlorine in the water that goes out. The river uses some up first, so the dose has to cover both.</li><li>Keep enough water in the tank. It needs time with the chlorine, and the town never stops drinking.</li><li>Things will go wrong. You have one pair of hands: one job a turn.</li></ul></div>
+      <div class="card"><h2>Before you start</h2><p class="sub" style="margin-top:0">There's money for two of these four.</p>${Object.entries(WT_UP).map(([k, [n, d]]) => `<button type="button" class="pk" data-up="${k}" aria-pressed="${pk.has(k)}"><b>${n}</b><span class="sub">${d}</span></button>`).join("")}
+      <div style="height:12px"></div><button class="big" id="wBuy" ${pk.size === 2 ? "" : "disabled"}>${pk.size === 2 ? "Start the first shift" : `Choose ${2 - pk.size} more`}</button>
+      ${advBox("The expert buys <b>hard limits on the caustic pump</b> and <b>an analyzer at the dosing point</b>. Limits stop the worst accident even when nobody notices it. The analyzer shows a mistake in two hours instead of eight.", null)}</div>${quitBox()}`;
+    document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const k = b.dataset.up; if (pk.has(k)) pk.delete(k); else { if (pk.size === 2) pk.delete([...pk][0]); pk.add(k); } c.pick = [...pk]; save(); const y = window.scrollY; playWater(); window.scrollTo(0, y); });
+    $("wBuy").onclick = () => { const a = { up: c.pick.slice(0, 2) }; c.actions.push(a); wtPlay(G, a); WS = null; save(); playWater(); window.scrollTo(0, 0); }; wireQuit(); return;
+  }
+  const v = g.view, l = g.hist[g.hist.length - 1], F = wtForecast(g, 4);
+  if (!WS || WS.t !== g.t || WS.seed !== g.seed) WS = { t: g.t, seed: g.seed, p: Math.min(g.last.p, v.max), dose: g.last.dose, job: "none" };
+  const amount = (u, w) => l ? `${fmt(u * 100)} lb <span class="sub">should be ${fmt(w * 100)}</span>` : "–";
+  const news = []; const ev = k => g.ev.find(e => e.k === k), M = ev("main"), T = ev("trip");
+  if (M && M.at === g.t) news.push("A water main has broken in town. Until it's repaired, in about eight hours, the town will draw half as much again."); else if (v.main) news.push("The broken main is still pouring water into the street.");
+  if (T && T.at === g.t) news.push("Two of the three plant pumps have tripped out. You have one for about eight hours."); else if (v.max < 3) news.push("Still down to one plant pump.");
+  if (v.storm) news.push(`Heavy rain is due upstream. The river should start to turn muddy in about ${v.storm * 2} hours, and muddy water uses up more chlorine.`); else if (v.storm === 0) news.push("The river is turning muddy. It's using up more chlorine each hour.");
+  $("playBody").innerHTML = `<div class="card"><span class="act">Act 2 · Plant</span><h2>${wtWhen(g.t)}</h2>${pace(g.t, WT.steps, `Turn ${g.t + 1} of ${WT.steps}`, `${g.tot.good} good so far`)}
+      ${news.map(x => note(x, "warn")).join("")}${wtSaid(l)}</div>
+    <div class="card"><h2>The clearwell</h2>${wtTank(g)}<p class="sub" style="margin:6px 0 10px">Each block is a batch of water, with the chlorine measured in it (“?” means nobody has). Underneath: hours until it reaches the town.</p>
+      ${tiles([["Tank", Math.round(v.level / 10) + "% full"], ["Water tower", Math.round(v.tower / WT.tower * 100) + "% full"],
+      ["Going out: chlorine", l ? (l.rd.cl < 0.8 || l.rd.cl > 2.5 ? `<span class="no">${l.rd.cl.toFixed(1)}</span>` : l.rd.cl.toFixed(1)) + " mg/L" : "–"], ["Going out: pH", l ? (l.rd.ph > 9.2 ? `<span class="no">${l.rd.ph.toFixed(1)}</span>` : l.rd.ph.toFixed(1)) : "–"],
+      ...(g.up.inlet ? [["Going in: chlorine", l && l.inl ? l.inl.cl.toFixed(1) + " mg/L" : "–"], ["Going in: pH", l && l.inl ? (l.inl.ph > 9.2 ? `<span class="no">${l.inl.ph.toFixed(1)}</span>` : l.inl.ph.toFixed(1)) : "–"]] : []),
+      ["Chlorine used last turn", amount(l && l.usedCl, l && l.wantCl)], ["Caustic used last turn", amount(l && l.usedK, l && l.wantK)],
+      ["Caustic setpoint", v.setK === 100 ? "100" : `<span class="no">${fmt(v.setK)}</span>`], ["The river uses up", "about " + v.need.toFixed(1) + " mg/L"]])}
+      <p class="sub" style="margin-bottom:0">The town should draw, over the next four turns: ${F.map(x => Math.round(x * 2)).join(", ")} thousand gallons. Each pump makes 100 a turn.</p></div>
+    <div class="card"><h2>The next two hours</h2>
+      ${choice("wp", "Plant pumps running", [0, 1, 2, 3].filter(n => n <= v.max).map(n => [n, String(n)]), WS.p)}
+      <div class="ctl"><label for="wd">Chlorine dose, mg/L</label><span class="sub" id="wdv"></span><div class="stepper"><button type="button" id="wdm" aria-label="less">−</button><input id="wd" type="number" inputmode="decimal" min="0" max="9" step="0.1" value="${WS.dose.toFixed(1)}"><button type="button" id="wdp" aria-label="more">+</button></div></div>
+      <div class="ctl"><span class="lbl">Your one job this turn</span><div id="wjobs">${WT_JOBS.map(([k, n, d]) => `<button type="button" class="pk" data-job="${k}" aria-pressed="${WS.job === k}"><b>${n}</b><span class="sub">${d}</span></button>`).join("")}</div></div>
+      <div style="height:12px"></div><button class="big" id="wGo">Run two hours</button>${(() => { const e = c.adv === "coach" ? wtCoach() : null; return advBox(e, c.adv === "off" ? null : wtNudge()); })()}</div>
+    <div class="card"><h2>Chlorine going out, as the analyzer sees it</h2><div id="wChart"></div></div>${quitBox()}`;
+  wire(); hdr();
+  const show = () => { WS.p = +$("wp").value; WS.dose = clamp(Math.round((+$("wd").value || 0) * 10) / 10, 0, 9); const d = WS.p ? (g.up.pace ? WS.dose : WS.dose * 2 / WS.p) : 0; $("wdv").innerHTML = WS.p ? `The water gets <b>${d.toFixed(1)} mg/L</b> with ${WS.p} pump${WS.p > 1 ? "s" : ""} running, before the river uses any up.${g.up.pace ? "" : " The chlorine pump doesn't follow the flow, so fewer plant pumps means a stronger dose."}` : "With no water coming in, no chlorine is fed."; };
+  const bump = d => { $("wd").value = clamp(WS.dose + d, 0, 9).toFixed(1); show(); }; $("wdm").onclick = () => bump(-0.1); $("wdp").onclick = () => bump(0.1);
+  $("wp").oninput = show; $("wd").oninput = show; show();
+  document.querySelectorAll("[data-job]").forEach(b => b.onclick = () => { WS.job = b.dataset.job; document.querySelectorAll("[data-job]").forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); });
+  $("wGo").onclick = () => { const a = { p: WS.p, dose: WS.dose, job: WS.job }; c.actions.push(a); wtPlay(G, a); save(); if (G.over) return finishWater(); playWater(); window.scrollTo(0, 0); };
+  chart($("wChart"), g.hist.length ? [{ name: "Analyzer, mg/L", vals: g.hist.map(h => +h.rd.cl.toFixed(1)), color: "var(--s1)" }, { name: "Least you want", vals: g.hist.map(() => 0.8), color: "var(--mute)", dash: 1 }, { name: "Most you want", vals: g.hist.map(() => 2.5), color: "var(--mute)", dash: 1 }] : [], { xlabel: "turn" });
+  wireQuit();
+}
+function wtCoach() {
+  const e = wtExpert(G), j = WT_JOBS.find(x => x[0] === e.job)[1].toLowerCase();
+  return `The expert runs <b>${e.p} pump${e.p === 1 ? "" : "s"}</b> and sets the chlorine to <b>${e.dose.toFixed(1)}</b>. The river uses up about ${e.need.toFixed(1)}, about 1.5 should be left at the outlet, and a little fades during a wait of roughly ${Math.round(e.hrs)} hours. ${e.job === "none" ? "No job is needed: the tank gauges and the readings agree." : `The job: <b>${j}</b>, because ${e.why}.`}`;
+}
+function wtNudge() {
+  const g = G, v = g.view, l = g.hist[g.hist.length - 1]; if (!l) return "The first readings come from water dosed before you arrived. Plan for the town's morning, not for the numbers on the screen.";
+  if (v.setK > 100) return "The caustic setpoint isn't a number you entered. Who changed it?";
+  if (l.wantK && l.usedK > l.wantK * 1.2 && !l.fixed.length || !l.wantK && l.usedK > 0.5) return "The chemical tanks can't be fooled by a screen. Is one dropping faster than it should?";
+  if (l.p && l.usedCl < l.wantCl * 0.8) return "You asked for more chlorine than the tank says you fed.";
+  if (g.parcels.some(p => p.seen && p.seen.ph > 10)) return "Bad water is on its way through the tank, and you can see when it arrives. Will the tower have enough to cover for it?";
+  if (v.level < 380) return "The tank is low. Water is reaching the town before the chlorine has had its time.";
+  if (v.level > 930) return "The tank is nearly full. Anything more spills.";
+  const h = g.hist; if (h.length > 3 && Math.abs(h[h.length - 1].dose - h[h.length - 2].dose) >= 0.5 && Math.abs(h[h.length - 2].dose - h[h.length - 3].dose) >= 0.5 && !(v.storm === 0)) return "You've made big changes two turns running. The water you changed first hasn't reached the analyzer yet.";
+  if (v.need > 2 && l.dose * (g.up.pace ? 1 : 2 / Math.max(1, l.p)) < v.need + 0.8) return "The river is using up most of what you're feeding. The outlet will still look fine for hours.";
+  return null;
+}
+function finishWater() {
+  const g = G, x = runWt(g.seed, "expert"), n = runWt(g.seed, "chase");
+  finishCommon("water", wtScore(g, x), wtScore(n, x), "chase the reading", {});
+}
+
+// =====================================================================
 // ACT 3 UI · the hub
 // =====================================================================
 let PLAN = {};
@@ -1048,12 +1342,12 @@ function renderDebrief() {
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = MIS[L.m];
-  $("dTitle").textContent = `${m.icon} ${m.name}${L.m === "replay" || L.m === "hub" ? " · seed " + L.seed : ""}${L.adv === "coach" ? " · coached" : ""}`;
+  $("dTitle").textContent = `${m.icon} ${m.name}${L.m === "replay" || L.m === "water" || L.m === "hub" ? " · seed " + L.seed : ""}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
   const near = Math.abs(L.score - 1000) < 120;
   $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
     <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
-      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}">${esc(L.naiveName)} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 200 ? ";transform:none;margin-left:-8px" : ""}">${esc(L.naiveName)} ${L.naiveS}</div>
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 160 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : 0}px">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First score here." : L.score > L.prevSeed ? `<b class="ok">New best</b> (was ${L.prevSeed}).` : `Best here: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
@@ -1102,6 +1396,22 @@ const DEBRIEF = {
       reveal: `<div id="rvc"></div><p class="sub">${g.attacked ? (g.cleaned ? "You restored the PLCs and removed it." : "It was still in the PLCs at the end.") : "Everything you spent on tools was insurance that wasn't needed this time. On about 70% of seeds, it is."} ${g.incident ? "Your Act 1 interlock caused a near-miss on shift 6." : ""}</p>`,
       after: () => chart($("rvc"), [{ name: "HMI speed (what you saw)", vals: g.hist.map(h => h.hmi - 1000), color: "var(--s1)" }, { name: "Actual overspeed bursts", vals: g.hist.map(h => h.burst ? 60 : 0), color: "var(--bad)" }, { name: "Hidden wear ×100", vals: g.hist.map(h => Math.round(h.wear * 100)), color: "var(--s4)" }], { xlabel: "shift", label: "HMI vs reality" }),
       lesson: `<p>${g.attacked ? "The HMI showed a steady 1064 Hz the whole time, because when the PLC is compromised the screen shows whatever the attacker wants. " : ""}The expert buys an independent sensor and logic-integrity checking on day one, investigates when the physics disagrees with the screen, and restores from a known-good backup only when the code is confirmed modified. That's the Stuxnet lesson.</p><p><b>Carry this out:</b> in OT, verify the process with something that doesn't go through the controller: a local gauge, a vibration probe, a sample. And keep known-good copies of PLC logic you can compare against.</p>` };
+  },
+  water: L => {
+    const g = buildGame({ m: "water", seed: L.seed, actions: L.actions }), x = runWt(L.seed, "expert"), H = g.hist, faults = g.ev.filter(e => ["hand", "prime", "remote", "drift"].includes(e.k)), H2 = H.slice(1);
+    const lag = mean(faults.map(e => ((e.done == null ? WT.steps : e.done) - e.at) * 2)), low = Math.min(...H.map(h => h.lvl)), conc = H.filter(h => h.p).map(h => g.up.pace ? h.dose : h.dose * 2 / h.p), swing = mean(conc.slice(1).map((d, i) => Math.abs(d - conc[i]))), bad = H.filter(h => h.harm.ph > 20 || h.harm.low > 20 || h.harm.high > 20).length;
+    const mins = e => e.k === "main" || e.k === "trip" ? "over in 8 hours" : e.done == null ? '<span class="no">never fixed</span>' : `fixed after ${(e.done - e.at) * 2} hours`;
+    return { gauges: [
+      { name: "Turns the town got good water", v: g.tot.good, good: 28, ok: 23, hi: true, show: g.tot.good + " of 30", dir: "Ideally 28 or more.", why: `The expert managed ${x.tot.good} on this seed.` },
+      { name: "Turns of harmful water", v: bad, good: 0, ok: 2, hi: false, show: bad, dir: "Ideally 0.", why: "Far too much caustic, far too much chlorine, or almost none." },
+      { name: "Average time a fault ran", v: lag, good: 4, ok: 8, hi: false, show: faults.length ? Math.round(lag) + " hours" : "–", dir: "Ideally 4 hours or less.", why: "The tank gauges show most faults one turn after they start. The outlet shows them a whole tank later." },
+      { name: "Lowest the clearwell got", v: low / 10, good: 45, ok: 33, hi: true, show: Math.round(low / 10) + "%", dir: "Ideally 45% or more.", why: "A low tank means less time with the chlorine, and less time to catch a mistake." },
+      { name: "Average change in the chlorine dose", v: swing, good: 0.3, ok: 0.6, hi: false, show: swing.toFixed(1) + " mg/L a turn", dir: "Ideally under 0.3.", why: "Big changes in a row usually mean you're chasing old news." }],
+      revealH: "What was really going out",
+      reveal: `<div id="wv1"></div><p class="sub">The storm began on ${wtWhen(g.storm.at)}. ${faults.some(e => e.k === "drift") ? `The analyzer drifted ${g.sign < 0 ? "low, so it asked for chlorine the water didn't need" : "high, so it hid water that needed more chlorine"}.` : "The analyzer stayed honest this time."}</p>
+        <table><tr><th>What happened</th><th>When</th></tr>${g.ev.map(e => `<tr><td>${WT_EV[e.k][0]}<br><span class="sub">${WT_EV[e.k][1]}</span></td><td>${wtWhen(e.at)}<br><span class="sub">${mins(e)}</span></td></tr>`).join("")}</table>`,
+      after: () => chart($("wv1"), [{ name: "Chlorine really at the outlet", vals: H.map(h => +h.trueCl.toFixed(1)), color: "var(--s1)" }, { name: "What the analyzer said", vals: H.map(h => +h.rd.cl.toFixed(1)), color: "var(--s2)", dash: 1 }, { name: "pH above 7", vals: H.map(h => +(h.truePh - 7).toFixed(1)), color: "var(--bad)" }], { xlabel: "turn", label: "Chlorine and pH leaving the clearwell" }),
+      lesson: `<p>The outlet analyzer tells you about a decision you made hours ago. The expert doesn't steer by it. It works out the dose from what's coming in, then uses the outlet to check that sum. If the two disagree, it takes a sample by hand before it changes anything.</p><p>Fixing a fault takes minutes. The bad batch it made is still in the tank, and knowing when that batch arrives is what lets you dump it and let the tower carry the town.</p><p>A hard limit works even when nobody is watching. An alarm needs somebody to hear it. A pump that can't overfeed doesn't.</p><p><b>Carry this out:</b> before you change a setting, ask how long until you'd see the result, and don't change it again until then. And when you defend a plant, ask what the pump could do at its very worst, with every screen and password in the wrong hands.</p>` };
   },
   hub: L => {
     const g = buildGame({ m: "hub", seed: L.seed, plantDown: L.plantDown, actions: L.actions }), s = hbStats(g);
@@ -1164,7 +1474,7 @@ function multiples(el, series, xlabel, x0) {
 function renderAbout() {
   $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
   $("bSave").textContent = (() => { try { localStorage.setItem("il.t", "1"); localStorage.removeItem("il.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
-  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.m === "replay" || r.m === "hub" ? r.seed : "–"}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.m === "replay" || r.m === "water" || r.m === "hub" ? r.seed : "–"}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
 }
 function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
 $("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };

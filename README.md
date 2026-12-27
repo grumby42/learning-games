@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T23:05:40Z
+Generated (UTC): 2026-12-27T23:14:06Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -24,7 +24,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Tuesday at Ten](tuesday-at-ten.html) | Break a tram ticket system on purpose, get it out of a pile-up, and send changes out a few readers at a time. | ARCD-20261227-2138Z |
 | [Square Law: Six Battles](square-law-campaign.html) | Six short battles from Square Law, one hard question each. | ARCD-20261227-2203Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-2257Z |
-| [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261227-2249Z |
+| [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, keep a town's water safe, then ship the freight. | ARCD-20261227-2314Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
 | [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage, then decide how much to tell a partner who may not keep it quiet. | ARCD-20261227-2249Z |
 | [Casebook](casebook.html) | Real business decisions, security breaches and close calls, with only what the people in the room knew. | ARCD-20261227-2232Z |
