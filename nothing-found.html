@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Nothing Found</title>
+<!-- BUILD: ARCD-20261227-2032Z | SHIPPED: 2026-12-27T20:32:19Z -->
+<meta name="build-id" content="ARCD-20261227-2032Z">
+<meta name="shipped-utc" content="2026-12-27T20:32:19Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#5b3f8f;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#cdb4ff;--acc-ink:#1f1038;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#cdb4ff;--acc-ink:#1f1038;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.swV{display:block;width:100%;border-radius:10px;margin-bottom:10px}.swB{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.swL{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--ink2)}.swL b{color:var(--ink)}.swT{height:7px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:3px}.swT i{display:block;height:100%}.swG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swP{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:52px;margin:0}.swP+.swP{margin-top:8px}.swG .swP{margin:0}.swP[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.swG .swP:last-child:nth-child(odd){grid-column:1/-1}.swP:disabled,.swQ:disabled{opacity:.5}.swQ{display:block;width:100%;text-align:left;margin-top:8px;min-height:48px}.swQ.on{border-left:3px solid var(--acc);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 12px}.swQ.on p{margin:4px 0 0;font-size:14px}.chip,button.ghost{min-height:44px}.lwM{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.lwS{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;display:flex;flex-direction:column}.lwS span{font-size:12px;color:var(--ink2)}.lwS.up{border-left:4px solid var(--good)}.lwS.dn{border-left:4px solid var(--bad);background:var(--chip)}.lwS i{position:absolute;left:0;bottom:0;height:3px;background:var(--good)}.lwK{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.lwK div{display:flex;flex-direction:column}.lwH{display:flex;flex-wrap:wrap;gap:4px}.lwR{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.lwR>div:first-child{display:flex;flex-direction:column}.lwR .stepper{flex:none;display:flex;align-items:center;gap:4px}.lwR .stepper button{min-width:44px;min-height:44px}.lwR output{min-width:26px;text-align:center;font-weight:700;font-size:18px}.lwT{font-weight:650;margin:14px 0 6px}.lwI{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}.lwI.on{border-color:var(--acc)}.lwI p{margin:0 0 8px;font-size:15px}.lwO{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.lwO .chip{padding:4px 6px}.nfV{display:block;width:100%;max-width:560px;margin:10px auto 0}.nfE{fill:none;stroke:var(--line);stroke-width:2.5}.nfN{cursor:pointer;outline:none}.nfN:focus-visible circle{stroke:var(--acc);stroke-width:4}.nfL{margin:4px 0 0}.nfH{margin:6px 0;padding-left:18px;font-size:14px}#pCtl h2{margin-top:20px}#pCtl h2:first-child{margin-top:0}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Nothing Found</h1><div class="meta" id="hdr">search</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Somebody's in there</h2>
+    <p class="sub" style="margin:0">Choose where to look and how, and work out what an empty result is really worth. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+<div class="card">
+    <h2>Why "Nothing Found"</h2>
+    <p>Most looking finds nothing. This game is about what that's worth: which looks were able to see, which weren't, and where the odds go when a good look comes back empty.</p>
+    <p class="sub">Ardle Sound Ferries, the intruders, the map and every number in the model are invented. The history and research below are real. It grew out of Datum, which asks the same question about lost ships.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>How a miss moves the odds</summary>
+      <p>Say there's a 20% chance they're on a machine, and your look would catch them 3 times in 4. If you find nothing, the chance falls to about 6%, and every other place becomes a little likelier. If the look would catch them only 1 time in 12, the chance falls from 20% to about 19%. It's the same report, "nothing found," and it's worth almost nothing.</p></details>
+    <details><summary>The search that listened for silence</summary>
+      <p>Air France Flight 447 disappeared over the Atlantic on 1 June 2009 with 228 people aboard. After two years of unsuccessful searches, analysts combined everything known, failed searches included, into one map of odds. It guided the third year's search, which found the wreckage after about a week (<a href="https://arxiv.org/abs/1405.4720">Stone and colleagues, 2014</a>).</p></details>
+    <details><summary>Intruders who bring nothing</summary>
+      <p>In 2024, government agencies in several countries described a group that had kept access to some American infrastructure networks for at least five years. It rarely used malware. It relied on real accounts and on tools that were already on the machines, and it selectively cleared logs (<a href="https://www.cyber.gov.au/about-us/view-all-content/alerts-and-advisories/prc-state-sponsored-actors-compromise-and-maintain-persistent-access-us-critical-infrastructure">joint advisory</a>). A scan for known bad files has little to find there.</p></details>
+    <details><summary>The machine nobody could see into</summary>
+      <p>When a US government team tested the defenses of an infrastructure organization, an old machine without monitoring software let the team stay for months. The report said the organization relied too heavily on software installed on each machine, and had too little watching the network. Some alerts did fire, and nobody reviewed them (<a href="https://cisa.gov/news-events/cybersecurity-advisories/aa24-326a">CISA, 2024</a>).</p></details>
+    <details><summary>Why most alarms are false</summary>
+      <p>If real intrusions are rare, even a good detector mostly raises false alarms, simply because there's so much innocent activity to be wrong about. Stefan Axelsson argued in 1999 that the false alarm rate, and not the detection rate, is what limits these systems (<a href="https://www.cerias.purdue.edu/apps/reports_and_papers/view/2815">paper</a>). In the game, that's why asking the owner is worth an hour.</p></details>
+    <details><summary>All of them, in the right order</summary>
+      <p>US guidance after a major 2020 compromise told agencies to work out the full extent first, then carry out the eviction steps completely and in order. It warned that an incomplete job leaves a network open to long-term access that nobody notices, and that intruders with stolen credentials often look like ordinary users (<a href="https://us-cert.cisa.gov/ncas/analysis-reports/ar21-134a">CISA AR21-134A</a>). An attack that's actively spreading is different, and there the first step is to isolate it.</p></details>
+    <details><summary>How long it takes in practice</summary>
+      <p>In intrusions one firm investigated in 2025, attackers had been inside for a median of 14 days, up from 11 the year before. Victims spotted the problem themselves 52% of the time, and heard it from someone else in the rest (<a href="https://nhimg.org/incident-response-statistics-guide">summary of Mandiant's M-Trends 2026</a>). In a 2026 survey of people who hunt for a living, half said the quality or amount of data was their biggest barrier, and 40% formally measured whether their hunts worked (<a href="https://www.helpnetsecurity.com/2026/09/25/sans-threat-hunting-data-quality/">Help Net Security on the SANS survey</a>).</p></details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">A teaching model, simplified on purpose. The crew has one of three habits. Each way of looking catches each habit with a set chance, from about 4% to 82% where logs are good. Thin logs halve that, and no logs cut it to about a twelfth. Watching the wires depends on whether that place is watched, not on its logs. Innocent oddities stay put: if one shows up once, it shows up every time. An owner clears an innocent oddity 88% of the time, and wrongly explains away a real one 14% of the time. The odds are updated after each result with Bayes' rule, using one shortcut: innocent oddities are tracked separately from where the intruder is. In the first mission, last month's scan is already folded in. In the second, they move on about half the nights and lean toward the bookings, and a trap catches a visitor three nights in four. The expert spends each hour on whatever narrows the odds most, knows only what you could know, and keeps the best of several styles on each seed. Luck still matters in a single run.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== nothing found: the hunt =====================
+// Sixteen places on one network. Each way of looking sees some habits and misses others, and nothing found is only as good as the look.
+const PL = ["book", "vpn", "mail", "supp", "office", "fin", "print", "kiosk", "sign", "db", "back", "files", "ship", "engine", "gates", "cams"], NP = 16, HAB = ["tools", "names", "starts"], WAY = ["files", "acct", "conn", "auto"];
+const ED = [[0, 4], [0, 9], [0, 1], [1, 4], [1, 5], [1, 8], [2, 5], [2, 6], [2, 3], [3, 7], [3, 11], [4, 5], [4, 8], [5, 9], [6, 7], [6, 10], [7, 11], [8, 9], [8, 12], [9, 10], [9, 13], [10, 11], [10, 14], [11, 15], [12, 13], [13, 14], [14, 15]];
+const NB = PL.map((_, i) => ED.filter(e => e.includes(i)).map(e => e[0] === i ? e[1] : e[0])), JEWEL = 9;
+const DJ = (() => { const d = Array(NP).fill(99), q = [JEWEL]; d[JEWEL] = 0; while (q.length) { const x = q.shift(); NB[x].forEach(y => { if (d[y] > d[x] + 1) { d[y] = d[x] + 1; q.push(y); } }); } return d; })();
+// chance that a look finds someone with each habit, where the logs are good
+const SEE = { files: [.82, .04, .12], acct: [.15, .66, .2], conn: [.55, .3, .42], auto: [.35, .08, .74] }, FP = { files: .03, acct: .17, conn: .13, auto: .1 }, LOGQ = [.08, .5, 1];
+const DEEP = .95, OWN = [.88, .14], TRAP = .75, TFALSE = .015, COST = { look: 1, ask: 1, log: 1, trap: 2, deep: 3 };
+const NF = { c0: { days: 7, hrs: 7 }, c1: { days: 9, hrs: 6, move: .5 }, c2: { days: 6, hrs: 8 } };
+const MISS = 230, WIPE = 45, DAYC = 24;
+const hsh = (g, ...a) => { let h = g.seed * 7919 + 13; a.forEach(x => { h = (Math.imul(h ^ (x + 101), 2654435761) >>> 0) + x * 31; h ^= h >>> 15; }); return rng(h % 99991 + 1)(); };
+const START = i => i < 4 ? 3 : i < 8 ? 1.6 : 1;
+const qOf = (g, m, h, i) => SEE[m][h] * (m === "conn" ? (g.wat[i] ? 1 : .2) : LOGQ[g.lg[i]]);
+
+function nfNew(seed, m) {
+  const S = NF[m], r = rng(seed * 83 + { c0: 5, c1: 311, c2: 727 }[m]), g = { m, S, seed, day: 0, hrs: S.hrs, n: S.days, lg: [], wat: [], odd: {}, seen: [], asked: {}, traps: {}, deep: {}, up: [], W: null, wh: null, P: null, pb: {}, tr: null, set: null, hab: 0, path: [], hist: [], over: false, out: null, pts: 0, t: 0, last: null, news: [], jn: 0, foundAt: {}, wiped: null };
+  for (let i = 0; i < NP; i++) { const u = r(); g.lg.push(u < .22 ? 0 : u < .55 ? 1 : 2); g.wat.push(r() < .68); }
+  for (let i = 0; i < NP; i++) WAY.forEach(k => { g.odd[i + k] = r() < FP[k]; g.pb[i + k] = FP[k]; });
+  if (m === "c2") { g.wh = [1 / 3, 1 / 3, 1 / 3]; const p = PL.map((_, i) => i < 4 ? .24 : .17); g.P = HAB.map(() => p.slice()); let k = 0; do { g.hab = Math.floor(r() * 3); g.set = p.map(x => r() < x); k = g.set.filter(Boolean).length; } while (k < 2 || k > 5); g.nf0 = k; }
+  else { const s = PL.reduce((t, _, i) => t + START(i), 0); g.W = HAB.map(() => PL.map((_, i) => START(i) / s / 3)); for (let t = 0; t < 400; t++) { let u = r() * s, i = 0; while ((u -= START(i)) > 0) i++; const h = Math.floor(r() * 3); if (r() < SEE.files[h] * LOGQ[g.lg[i]] && m === "c0") continue; if (m === "c1" && i === JEWEL) continue; g.tr = i; g.hab = h; break; }
+    // last month's contractor scanned everything for known bad files and found nothing
+    if (m === "c0") { HAB.forEach((_, h) => PL.forEach((_, i) => { g.W[h][i] *= 1 - SEE.files[h] * LOGQ[g.lg[i]]; })); nrm(g); } else { HAB.forEach((_, h) => g.W[h][JEWEL] = 0); nrm(g); } g.path = [g.tr]; }
+  return g;
+}
+const nrm = g => { const s = g.W.reduce((t, a) => t + a.reduce((x, y) => x + y, 0), 0) || 1; g.W = g.W.map(a => a.map(x => x / s)); };
+// how likely each place is to have them, given everything seen so far
+const odds = g => g.W ? PL.map((_, i) => g.W[0][i] + g.W[1][i] + g.W[2][i]) : PL.map((_, i) => g.wh.reduce((t, w, h) => t + w * g.P[h][i], 0));
+const habOdds = g => g.W ? g.W.map(a => a.reduce((x, y) => x + y, 0)) : g.wh.slice();
+// fold one result into the odds. a[h] = chance of it if they're there, b = chance of it if they aren't
+function fold(g, i, a, b) { if (g.W) { HAB.forEach((_, h) => PL.forEach((_, j) => { g.W[h][j] *= j === i ? a[h] : b; })); nrm(g); return; } const L = HAB.map((_, h) => g.P[h][i] * a[h] + (1 - g.P[h][i]) * b); HAB.forEach((_, h) => { g.P[h][i] = L[h] > 0 ? g.P[h][i] * a[h] / L[h] : 0; g.wh[h] *= L[h]; }); const s = g.wh.reduce((x, y) => x + y, 0) || 1; g.wh = g.wh.map(x => x / s); }
+const here = (g, i) => g.set ? g.set[i] : g.tr === i;
+function lookLik(g, i, k, hit) { const pb = g.pb[i + k]; return hit ? [HAB.map((_, h) => pb + (1 - pb) * qOf(g, k, h, i)), pb] : [HAB.map((_, h) => (1 - pb) * (1 - qOf(g, k, h, i))), 1 - pb]; }
+const did = (g, i, k) => g.seen.some(x => x.i === i && x.k === k && x.day === g.day);
+function nfCan(g, a) { if (g.over) return false; const [w, i, k] = a; if (w === "end") return true; if (w === "wipe") return g.m === "c2" && Array.isArray(i) && i.every((x, n) => Number.isInteger(x) && x >= 0 && x < NP && i.indexOf(x) === n); if (!COST[w] || !Number.isInteger(i) || i < 0 || i >= NP || g.hrs < COST[w]) return false;
+  if (w === "look") return WAY.includes(k) && !did(g, i, k); if (w === "ask") return !g.asked[i] && g.seen.some(x => x.i === i && x.hit && WAY.includes(x.k)); if (w === "log") return g.lg[i] < 2 && !g.up.includes(i); if (w === "trap") return g.m === "c1" && !g.traps[i]; return !(g.deep[i] && g.m !== "c1") && !did(g, i, "deep"); }
+function nfStep(g, a) {
+  if (!nfCan(g, a)) return; const [w, i, k] = a; g.t++; g.news = [];
+  if (w === "end") return nfNight(g); if (w === "wipe") return nfWipe(g, i); g.hrs -= COST[w];
+  if (w === "log") { g.up.push(i); g.last = { w, i }; return; } if (w === "trap") { g.traps[i] = 1; g.last = { w, i }; return; }
+  const at = here(g, i);
+  if (w === "look") { const hit = g.odd[i + k] || (at && hsh(g, i, WAY.indexOf(k), g.day) < qOf(g, k, g.hab, i)), [A, b] = lookLik(g, i, k, hit), p = odds(g)[i]; fold(g, i, A, b); const pb = g.pb[i + k], ph = habOdds(g).reduce((t, x, h) => t + x * qOf(g, k, h, i), 0), num = hit ? pb : 0, den = hit ? pb + (1 - pb) * p * ph : 1; g.pb[i + k] = num / den; g.seen.push({ i, k, day: g.day, hit, at }); g.last = { w, i, k, hit }; return; }
+  if (w === "ask") { const ours = hsh(g, i, 77, 1) < (at ? OWN[1] : OWN[0]); g.asked[i] = ours ? 1 : 2; fold(g, i, HAB.map(() => ours ? OWN[1] : 1 - OWN[1]), ours ? OWN[0] : 1 - OWN[0]); g.seen.push({ i, k: "ask", day: g.day, hit: !ours, at }); g.last = { w, i, hit: !ours }; return; }
+  if (w === "deep") { const hit = at && hsh(g, i, 99, g.day) < DEEP; g.deep[i] = hit ? 2 : 1; g.seen.push({ i, k: "deep", day: g.day, hit, at }); g.last = { w, i, hit }; if (hit) g.foundAt[i] = g.day; if (hit && !g.set) { HAB.forEach((_, h) => PL.forEach((_, j) => g.W[h][j] *= j === i ? 1 : 0)); nrm(g); return nfFin(g, "caught"); }
+    if (hit) { const wh = g.wh.slice(), L = HAB.map((_, h) => g.P[h][i] * DEEP); g.wh = HAB.map((_, h) => h === g.hab ? 1 : 0); HAB.forEach((_, h) => g.P[h][i] = 1); } else fold(g, i, HAB.map(() => 1 - DEEP), 1); }
+}
+function moveW(g) { const N = HAB.map(() => Array(NP).fill(0)); g.W.forEach((a, h) => a.forEach((p, i) => { if (!p) return; const w = NB[i].map(j => DJ[j] < DJ[i] ? 3 : DJ[j] === DJ[i] ? 1 : .6), s = w.reduce((x, y) => x + y, 0), mv = i === JEWEL ? 0 : g.S.move; N[h][i] += p * (1 - mv); NB[i].forEach((j, n) => N[h][j] += p * mv * w[n] / s); })); g.W = N; nrm(g); }
+function nfNight(g) {
+  const o = odds(g); g.hist.push({ p: g.set ? 0 : o[g.tr], best: o.indexOf(Math.max(...o)), top: Math.max(...o), un: o.reduce((t, x) => t + bin(x), 0), hrs: g.hrs }); g.up.forEach(i => g.lg[i] = 2); g.up = [];
+  if (g.m === "c1") { if (g.tr === JEWEL) g.jn++; if (g.jn >= 3) { g.day++; return nfFin(g, "took"); } if (g.tr !== JEWEL && hsh(g, g.day, 5, 5) < g.S.move) { const w = NB[g.tr].map(j => DJ[j] < DJ[g.tr] ? 3 : DJ[j] === DJ[g.tr] ? 1 : .6); let u = hsh(g, g.day, 6, 6) * w.reduce((x, y) => x + y, 0), n = 0; while (n < w.length - 1 && (u -= w[n]) > 0) n++; g.tr = NB[g.tr][n]; } g.path.push(g.tr); moveW(g);
+    Object.keys(g.traps).map(Number).forEach(i => { const at = g.tr === i, fire = hsh(g, i, 55, g.day) < (at ? TRAP : TFALSE); fold(g, i, HAB.map(() => fire ? TRAP : 1 - TRAP), fire ? TFALSE : 1 - TFALSE); if (fire) { g.news.push(["trap", i]); g.seen.push({ i, k: "trap", day: g.day + 1, hit: true, at }); } }); }
+  g.day++; g.hrs = g.S.hrs; g.last = { w: "end" }; if (g.day >= g.n) { if (g.m === "c2") return nfWipe(g, PL.map((_, i) => i).filter(i => g.deep[i] === 2)); nfFin(g, "out"); }
+}
+const bin = p => p <= 0 || p >= 1 ? 0 : -(p * Math.log2(p) + (1 - p) * Math.log2(1 - p));
+function nfWipe(g, L) { g.wiped = L.slice(); const miss = PL.filter((_, i) => g.set[i] && !L.includes(i)).length, clean = L.filter(i => !g.set[i]).length; g.missed = miss; g.clean = clean; g.pts = Math.max(0, 800 - MISS * miss - WIPE * clean - DAYC * Math.min(g.day, g.n - 1)); nfFin(g, miss ? "back" : "gone"); }
+function nfFin(g, out) { g.over = true; g.out = out; if (g.m !== "c2") { const P = g.hist.map(h => h.p); while (P.length < g.n) P.push(out === "caught" ? 1 : 0); g.track = mean(P); g.pts = Math.round(350 * g.track + (out === "caught" ? 650 * (1 - .8 * g.day / g.n) : out === "took" ? -60 : 0)); g.pts = Math.max(0, g.pts); } }
+// ===================== the expert and the beginner =====================
+const ent = g => g.W ? odds(g).reduce((t, p) => t - (p > 0 ? p * Math.log2(p) : 0), 0) : odds(g).reduce((t, x) => t + bin(x), 0);
+const lite = g => ({ ...g, W: g.W && g.W.map(a => a.slice()), P: g.P && g.P.map(a => a.slice()), wh: g.wh && g.wh.slice() });
+const xl = x => x > 0 ? x * Math.log2(x) : 0;
+function worth(g, i, A, b, o) { let ph = 0; if (g.W) { let at = 0; HAB.forEach((_, h) => at += g.W[h][i] * A[h]); ph = at + (1 - o[i]) * b; if (ph <= 1e-9) return 0; const c = b / ph, rest = o.sx - xl(o[i]); return ph * -(xl(at / ph) + (c > 0 ? c * rest + xl(c) * (1 - o[i]) : 0)); }
+  const L = HAB.map((_, h) => g.P[h][i] * A[h] + (1 - g.P[h][i]) * b), w = L.map((x, h) => x * g.wh[h]); ph = w[0] + w[1] + w[2]; if (ph <= 1e-9) return 0; let e = 0; for (let j = 0; j < NP; j++) { let q = 0; for (let h = 0; h < 3; h++) q += w[h] / ph * (j === i ? (L[h] > 0 ? g.P[h][i] * A[h] / L[h] : 0) : g.P[h][j]); e += bin(q); } return ph * e; }
+let OC = null; const oddsC = g => { if (OC && OC.g === g && OC.t === g.t && OC.w === (g.W || g.P)) return OC.o; const o = odds(g); o.sx = o.reduce((t, x) => t + xl(x), 0); o.e = g.W ? -o.sx : o.reduce((t, x) => t + bin(x), 0); OC = { g, t: g.t, w: g.W || g.P, o }; return o; };
+function gainOf(g, a) { const [w, i, k] = a, o = oddsC(g), e = o.e; let A, b; if (w === "look") [A, b] = lookLik(g, i, k, true); else if (w === "ask") { A = HAB.map(() => 1 - OWN[1]); b = 1 - OWN[0]; } else { A = HAB.map(() => DEEP); b = 1e-6; } return e - worth(g, i, A, b, o) - worth(g, i, A.map(x => 1 - x), 1 - b, o); }
+const nfPlay = S => g => {
+  const o = odds(g), top = o.map((p, i) => [p, i]).sort((x, y) => y[0] - x[0]), left = g.n - g.day;
+  if (g.m === "c2") { const T = WIPE / (WIPE + MISS), L = top.filter(x => x[0] > T).map(x => x[1]), risk = o.reduce((t, p) => t + Math.min(p * MISS, (1 - p) * WIPE), 0); if (g.day && g.hrs === g.S.hrs && risk < S.stop || left === 1 && g.hrs < 1) return ["wipe", L.sort((x, y) => x - y)]; }
+  else if (top[0][0] > S.deep && g.hrs >= 3) { const c = top.find(x => nfCan(g, ["deep", x[1]])); if (c && c[0] > S.deep) return ["deep", c[1]]; }
+  if (g.m === "c1" && Object.keys(g.traps).length < S.traps && g.hrs >= 2) { const x = lite(g); moveW(x); const q = odds(x).map((p, i) => [g.traps[i] ? 0 : p * (DJ[i] < 3 ? 1.3 : 1), i]).sort((a, b) => b[0] - a[0])[0]; return ["trap", q[1]]; }
+  if (S.logs && g.day < 2 && g.hrs >= 1) { const c = top.filter(x => g.lg[x[1]] === 0 && !g.up.includes(x[1])).filter(x => x[0] > .05); if (g.up.length < S.logs && c.length) return ["log", c[0][1]]; }
+  let b = null; for (let i = 0; i < NP; i++) { for (const k of WAY) { const a = ["look", i, k]; if (nfCan(g, a)) { const v = gainOf(g, a); if (!b || v > b.v) b = { v, a }; } } const a = ["ask", i]; if (nfCan(g, a)) { const v = gainOf(g, a); if (!b || v > b.v) b = { v, a }; } if (g.m === "c2") { const d = ["deep", i]; if (nfCan(g, d)) { const v = gainOf(g, d) / 3; if (!b || v > b.v) b = { v, a: d }; } } }
+  if (b && b.v > .002) return b.a; if (g.m !== "c2" && g.hrs >= 3) { const c = top.find(x => nfCan(g, ["deep", x[1]])); if (c) return ["deep", c[1]]; } return ["end"]; };
+const NFS = { c0: [], c1: [], c2: [] }; for (const deep of [.25, .35, .5]) for (const logs of [0, 2]) { NFS.c0.push({ deep, logs }); for (const traps of [1, 3]) NFS.c1.push({ deep, logs, traps }); } for (const stop of [45, 75, 115, 160]) for (const logs of [0, 3]) NFS.c2.push({ stop, logs });
+// the beginner: one favorite tool on every machine in order, a deep look at anything that lights up, and takes "nothing found" for "nothing there"
+function nfNaive(g) { const hot = PL.map((_, i) => i).find(i => g.seen.some(x => x.i === i && x.k === "files" && x.hit) && !g.deep[i]); if (hot != null) return g.hrs >= 3 ? ["deep", hot] : ["end"]; if (g.hrs < 1) return ["end"]; const i = PL.findIndex((_, i) => !g.seen.some(x => x.i === i && x.k === "files")); if (i < 0) return g.m === "c2" ? ["wipe", PL.map((_, i) => i).filter(i => g.deep[i] === 2)] : ["look", (g.t * 5) % NP, "files"].every((x, n, a) => n || nfCan(g, a)) ? ["look", (g.t * 5) % NP, "files"] : ["end"]; return ["look", i, "files"]; }
+function nfRun(seed, m, f) { const g = nfNew(seed, m); let n = 0; while (!g.over && n++ < 400) { const t = g.t; nfStep(g, f(g)); if (t === g.t) throw new Error("stuck " + m + seed + JSON.stringify(f(g))); } return g; }
+const NFB = {};
+function nfBest(seed, m) { const k = m + seed; if (NFB[k]) return NFB[k]; let b = null; NFS[m].forEach((S, i) => { const g = nfRun(seed, m, nfPlay(S)); if (!b || g.pts > b.pts) b = { i, pts: g.pts, hist: g.hist, out: g.out, day: g.day }; }); return NFB[k] = b; }
+const nfExpert = g => nfPlay(NFS[g.m][nfBest(g.seed, g.m).i])(g);
+const nfMk = m => ({ make: s => nfNew(s, m), step: nfStep, points: g => g.pts, bots: { expert: g => nfExpert(g), naive: nfNaive }, floor: 400 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: nfMk("c0"), c1: nfMk("c1"), c2: nfMk("c2") };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-2032Z", STAMP = "2026-12-27T20:32:19Z", KEY = "nothingfound.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = {
+  c0: { icon: "🔦", name: "The tip", tag: "Someone's in there. One place, seven days.", unit: "day", brief: "A stranger's phone call: one of the machines at Ardle Sound Ferries has been talking to somebody it shouldn't. They don't know which. Last month a contractor scanned everything for known bad files and wrote \"nothing found\" across the whole report. You have seven days, and seven hours of looking in each. Tap a place on the map, then choose how to look. When you're sure enough, take a machine apart." },
+  c1: { icon: "👣", name: "One that moves", tag: "They don't stay put, and they want the bookings.", unit: "day", brief: "This one moves. On about half the nights they step from one machine to a connected one, usually closer to the bookings database. If they spend three nights there, they leave with everything. You have nine days of six hours. Yesterday's clue is about where they were yesterday. You can also leave a trap: a tempting file or account that nobody honest would ever touch." },
+  c2: { icon: "🧹", name: "All of them", tag: "More than one foothold. Miss one and they're back.", unit: "day", brief: "You've known for a week that they're in, and that they're in more than one place. The same crew uses the same habit everywhere, so finding one tells you something about the rest. You have six days of eight hours, and one chance to pull them out. Rebuild too few places, and they walk back in through the one you missed. Rebuild them all, and there are no ferries. Waiting costs a little every day." } };
+const ORDER = ["c0", "c1", "c2"];
+let sel = null;
+const PN = { book: ["Booking site", "Booking", "The website where people buy tickets. The whole internet can reach it.", "A travel agent's old program books forty seats every night at 2 am. It's been doing it for nine years."],
+  vpn: ["Staff remote access", "Remote", "How people get in from home.", "The harbor master signs in from Portugal every winter. He says it's for his knees."],
+  mail: ["Email server", "Email", "Every message, and every attachment anyone ever clicked.", "Marketing send the newsletter from here. All 60,000 of them, all at once."],
+  supp: ["Supplier door", "Suppliers", "Where the engine makers and caterers log in.", "The caterers all share one login, and there are eleven of them."],
+  office: ["Office computers", "Office", "Thirty desks and one very old scanner.", "The scanner restarts itself every morning. Nobody knows why, and nobody dares to stop it."],
+  fin: ["Finance", "Finance", "Payments, invoices and payroll.", "Month end. Someone in finance really was signed in at four in the morning."],
+  print: ["Print server", "Printing", "Nobody's thought about it since it was installed.", "It phones the printer company to order its own toner."],
+  kiosk: ["Terminal kiosks", "Kiosks", "Ticket machines on the quayside.", "They restart at midnight, all together. It's in the manual."],
+  sign: ["Sign-in server", "Sign-in", "Decides who's allowed in anywhere else.", "It does talk to everything. That's its entire job."],
+  db: ["Bookings database", "Bookings", "Names, cards and passports for nine years of passengers.", "The nightly report copies half of it to finance. They asked for it in 2019."],
+  back: ["Backups", "Backups", "A copy of everything, which makes it worth visiting.", "It signs in everywhere at 1 am, because that's how backups work."],
+  files: ["Shared files", "Files", "Plans, photos, and a folder called NEW NEW FINAL.", "Someone's uploading the whole of the staff party. It's mostly video."],
+  ship: ["Ship link", "Ship link", "The satellite line between the office and the ferries.", "The line drops in bad weather, and signs itself back in each time."],
+  engine: ["Engine monitor", "Engines", "Temperatures and pressures from four ships.", "The engine maker checks in from Finland every six hours. It's in the contract."],
+  gates: ["Dock gates", "Gates", "Opens for lorries, and closes behind them.", "The gate controller runs a tiny program every minute to ask whether it's a gate."],
+  cams: ["Camera recorder", "Cameras", "Thirty days of rain, on a loop.", "The recorder downloads its own updates. Badly, and very often."] };
+const XY = PL.map((_, i) => [48 + (i % 4) * 88 + (Math.floor(i / 4) % 2 ? 0 : -4), 40 + Math.floor(i / 4) * 86]);
+const HN = ["brings their own tools", "borrows real people's names", "hides in things that start by themselves"];
+const WN = { files: ["Known bad files", "Good against their own tools. Blind to a borrowed name.", 1], acct: ["Odd sign-ins", "Good against borrowed names. Honest people are odd too.", 1], conn: ["Strange connections", "Watches the wires, so it works on machines that keep no logs.", 0], auto: ["Things that start by themselves", "Good against hidden starters.", 1] };
+const HIT = { files: ["A file here matches one on the bad list.", "There's a program here with a borrowed icon and no maker's name."], acct: ["Someone signed in here at an hour when they'd normally be asleep.", "One account here has been to six machines in a minute."], conn: ["This machine calls the same address outside, every eleven minutes.", "It's been sending a little more than it receives, every night."], auto: ["A task here was created on a Sunday, by nobody in particular.", "Something here starts itself whenever the machine does, under a very dull name."] };
+const NONE = { files: ["Nothing on the bad list.", "Every file here is one you'd expect."], acct: ["Every sign-in belongs to someone, at a sensible hour.", "The names and times all fit."], conn: ["It talks to the machines it should, and nobody else.", "The wires are quiet."], auto: ["Everything that starts here has a reason to.", "The list of starters is short and dull."] };
+const LGN = ["No logs", "Thin logs", "Good logs"];
+const cap1 = s => s[0].toUpperCase() + s.slice(1), nm = i => PN[PL[i]][0], low = i => { const s = nm(i); return s[0].toLowerCase() + s.slice(1); }, the = i => (["fin", "back", "vpn"].includes(PL[i]) ? "" : "the ") + low(i);
+const trust = (g, k, i) => { const q = k === "conn" ? (g.wat[i] ? 1 : .2) : LOGQ[g.lg[i]]; return q > .9 ? "" : q > .4 ? " Thin logs here, so it can miss a lot." : k === "conn" ? " Nobody watches the wires here, so a quiet result means little." : " No logs here, so a quiet result means almost nothing."; };
+const tellRes = g => { const L = g.last; if (!L) return ""; const v = L.i == null ? 0 : (g.seed + g.t + L.i) % 2, N = L.i == null ? "" : `<b>${nm(L.i)}.</b> `; if (L.w === "look") return note(`${N}${L.hit ? HIT[L.k][v] : `${NONE[L.k][v]} <span class="sub">${trust(g, L.k, L.i)}</span>`}`, L.hit ? "warn" : ""); if (L.w === "ask") return note(`${N}${L.hit ? `"${["That isn't ours. I've never seen it before.", "No idea. It wasn't like that last month."][v]}"` : `"${PN[PL[L.i]][3]}"`}`, L.hit ? "warn" : ""); if (L.w === "log") return note(`${N}Proper logs switch on overnight. From tomorrow, looks here will mean something.`); if (L.w === "trap") return note(`${N}The trap is set. You'll hear in the morning if anyone touches it.`); if (L.w === "deep") return note(`${N}${L.hit ? `<b>There they are.</b> This crew ${HN[g.hab]}.` : "You took it apart piece by piece, and it's clean."}`, L.hit ? "bad" : ""); return ""; };
+function nfMap(g, o) { o = o || {}; const od = o.odds, sc = i => g.seen.filter(x => x.i === i && WAY.includes(x.k)); let h = `<svg viewBox="0 0 360 350" class="nfV" role="group" aria-label="Map of the network">`; ED.forEach(([a, b]) => { const c = (a === 0 && b === 9) || (a === 3 && b === 11); h += c ? `<path d="M${XY[a][0]} ${XY[a][1]}Q${a ? 356 : (XY[a][0] + XY[b][0]) / 2 - 0} ${(XY[a][1] + XY[b][1]) / 2} ${XY[b][0]} ${XY[b][1]}" class="nfE"/>` : `<path d="M${XY[a].join(" ")}L${XY[b].join(" ")}" class="nfE"/>`; });
+  if (o.path) h += `<path d="M${o.path.map(i => XY[i].join(" ")).join("L")}" fill="none" stroke="var(--bad)" stroke-width="4" stroke-linejoin="round" opacity=".7"/>`;
+  PL.forEach((k, i) => { const [x, y] = XY[i], s = sc(i), hits = s.filter(q => q.hit).length, on = o.truth ? here(g, i) : g.deep[i] === 2, clr = g.deep[i] === 1, s_ = sel && sel.i === i && !o.truth; h += `<g ${o.truth ? "" : `data-n="${i}" role="button" tabindex="0" aria-pressed="${!!s_}"`} aria-label="${nm(i)}. ${LGN[g.lg[i]]}. ${s.length} looks, ${hits} odd.${clr ? " Taken apart, clean." : ""}${on ? " They are here." : ""}" class="nfN"><rect x="${x - 43}" y="${y - 28}" width="86" height="70" fill="transparent"/><circle cx="${x}" cy="${y}" r="21" fill="${on ? "var(--bad)" : od ? `color-mix(in srgb, var(--s1) ${Math.min(88, Math.round(od[i] * (g.set ? 95 : 160)))}%, var(--card))` : clr ? "color-mix(in srgb, var(--good) 28%, var(--card))" : "var(--card)"}" stroke="${s_ ? "var(--acc)" : g.wiped && g.wiped.includes(i) ? "var(--good)" : "var(--ink2)"}" stroke-width="${s_ ? 4 : g.wiped && g.wiped.includes(i) ? 4 : 1.5}" ${g.lg[i] === 0 ? 'stroke-dasharray="3 4"' : g.lg[i] === 1 ? 'stroke-dasharray="10 3"' : ""}/>`;
+    h += od && !on ? `<text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" font-weight="650" fill="${od[i] * (g.set ? 95 : 160) > 50 ? "#fff" : "var(--ink)"}">${od[i] < .005 ? "0" : Math.round(od[i] * 100)}%</text>` : on ? `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">!</text>` : i === JEWEL && !s.length ? `<path d="M${x - 8} ${y - 3}l5-6h6l5 6-8 10z" fill="none" stroke="var(--ink2)" stroke-width="1.6"/>` : s.slice(-8).map((q, n) => `<circle cx="${x - 3 * (Math.min(4, Math.min(8, s.length) - 4 * Math.floor(n / 4)) - 1) + (n % 4) * 6}" cy="${y - (s.length > 4 ? 3 : 0) + Math.floor(n / 4) * 7}" r="2.6" fill="${q.hit ? "var(--okc)" : "none"}" stroke="${q.hit ? "var(--okc)" : "var(--ink2)"}" stroke-width="1.2"/>`).join("");
+    if (g.traps[i]) h += `<path d="M${x + 13} ${y - 21}h11v9h-11z" fill="var(--acc)"/>`; if (g.asked[i]) h += `<text x="${x - 33}" y="${y - 12}" font-size="15" font-weight="700" fill="${g.asked[i] === 2 ? "var(--bad)" : "var(--good)"}">${g.asked[i] === 2 ? "?" : "✓"}</text>`; h += `<text x="${x}" y="${y + 36}" text-anchor="middle" font-size="12" fill="var(--ink)"${s_ ? ' font-weight="700"' : ""}>${PN[k][1]}</text></g>`; }); return h + "</svg>"; }
+const btn = (t, s, d, off, on) => `<button type="button" class="ghost swP" ${d} ${off ? "disabled" : ""}${on != null ? ` aria-pressed="${on}"` : ""}><b>${t}</b>${s ? `<span class="sub">${s}</span>` : ""}</button>`;
+const HK = { ask: "Asked the owner", deep: "Took it apart", trap: "Trap" };
+const playNf = () => { const g = G, key = g.m + g.seed; if (!sel || sel.key !== key) sel = { key, i: null, w: null }; const coach = store.cur && store.cur.adv === "coach", i = sel.i;
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.day + 1 - g.hrs / g.S.hrs, g.n, `Day ${g.day + 1} of ${g.n}`, `${g.hrs} hour${g.hrs === 1 ? "" : "s"} left today`); $("pGo").classList.remove("hide");
+  const traps = g.news.filter(x => x[0] === "trap");
+  $("pState").innerHTML = `<div aria-live="polite">${traps.map(([, k]) => note(`<b>The trap at ${the(k)} went off in the night.</b> Somebody opened something nobody should.`, "bad")).join("")}${g.day ? (traps.length ? "" : note(g.m === "c1" ? `A new day. ${Object.keys(g.traps).length ? "The traps are quiet. " : ""}They may have moved in the night.` : g.m === "c2" ? "A new day. They're still in there, and nothing's been pulled out yet." : "A new day. Whatever you missed yesterday, you get a fresh chance at today.")) : note(g.m === "c0" ? "Machines facing the outside, along the top, are the likeliest way in." : g.m === "c1" ? "They came in along the top, most likely. The bookings are in the middle." : "Machines along the top are a little likelier than the rest.")}</div>${nfMap(g, { odds: coach ? odds(g) : null })}
+    <p class="sub nfL">Solid ring: good logs. Broken ring: thin logs. Dotted ring: none. ${coach ? "The numbers are the odds that they're there, given everything you've seen." : "Each small dot is one look: filled if something was odd, empty if nothing was found."}${Object.keys(g.asked).length ? " ✓ the owner explained it, ? they couldn't." : ""}${Object.keys(g.traps).length ? " A small flag marks a trap." : ""}</p>`;
+  const H = i == null ? [] : g.seen.filter(x => x.i === i).slice().reverse();
+  $("pCtl").innerHTML = i == null ? `<h2>Pick a place</h2><p class="sub" style="margin:0">Tap anywhere on the map to see what's there and how you could look.</p>` : `<h2>${nm(i)}</h2><p style="margin:0 0 4px">${PN[PL[i]][2]}</p><p class="sub" style="margin-top:0">${g.up.includes(i) ? "Good logs from tomorrow" : LGN[g.lg[i]]}. ${g.wat[i] ? "The wires here are watched." : "Nobody watches the wires here."} Connected to ${NB[i].map(low).join(", ")}.</p>
+    <div aria-live="polite">${g.last && g.last.i === i ? tellRes(g) : ""}</div>${H.length ? `<ul class="nfH">${H.slice(0, 7).map(x => `<li>Day ${x.day + 1}. ${WN[x.k] ? WN[x.k][0] : HK[x.k]}: ${x.k === "ask" ? (x.hit ? '<b class="no">not theirs</b>' : '<span class="ok">explained</span>') : x.k === "trap" ? '<b class="no">went off</b>' : x.hit ? `<b class="no">${x.k === "deep" ? "found them" : "something odd"}</b>` : x.k === "deep" ? '<span class="ok">clean</span>' : "nothing found"}</li>`).join("")}</ul>` : ""}
+    <h2>Look, 1 hour each</h2>${WAY.map(k => btn(WN[k][0], WN[k][1] + trust(g, k, i), `data-a="look" data-w="${k}"`, !nfCan(g, ["look", i, k]))).join("")}
+    <h2>Do something else</h2><div class="swG">${btn("Ask the owner", g.asked[i] ? "Asked already." : g.seen.some(x => x.i === i && x.hit && WAY.includes(x.k)) ? "1 hour. Is this odd thing theirs?" : "Only once you've seen something odd.", 'data-a="ask"', !nfCan(g, ["ask", i]))}${btn("Switch on logs", g.lg[i] === 2 ? "Already good." : g.up.includes(i) ? "On from tomorrow." : "1 hour. Works from tomorrow.", 'data-a="log"', !nfCan(g, ["log", i]))}${g.m === "c1" ? btn("Set a trap", g.traps[i] ? "Set." : "2 hours. Watches every night from now on.", 'data-a="trap"', !nfCan(g, ["trap", i])) : ""}${btn("Take it apart", "3 hours. Finds them 19 times in 20 if they're here.", 'data-a="deep"', !nfCan(g, ["deep", i]))}</div>`;
+  if (g.m === "c2") { if (!sel.w) sel.w = []; const F = PL.map((_, n) => n).filter(n => g.deep[n] === 2), W = [...new Set(F.concat(sel.w))]; $("pCtl").innerHTML += `<h2>Pull them out</h2><p class="sub" style="margin-top:0">One go, everywhere at once. Every place you miss costs ${MISS} points, and every clean place you rebuild costs ${WIPE}. Each day you wait costs ${DAYC}. ${F.length ? `You've found them in ${F.length === 1 ? "one place" : F.length + " places"}.` : ""}</p><div class="chips">${PL.map((_, n) => `<button type="button" class="chip" data-x="${n}" aria-pressed="${W.includes(n)}">${PN[PL[n]][1]}</button>`).join("")}</div><button type="button" class="ghost" id="nfW" style="width:100%;margin-top:10px;min-height:48px" ${W.length ? "" : "disabled"}>${sel.sure ? `Yes, rebuild ${W.length === 1 ? "this one" : "these " + W.length} now` : `Rebuild ${W.length || "no"} place${W.length === 1 ? "" : "s"} and end the hunt`}</button>`;
+    document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => stay(() => { const n = +b.dataset.x; sel.sure = 0; if (F.includes(n)) return; sel.w = sel.w.includes(n) ? sel.w.filter(x => x !== n) : sel.w.concat(n); })); if ($("nfW")) $("nfW").onclick = () => sel.sure ? act(["wipe", W.slice().sort((a, b) => a - b)]) : stay(() => sel.sure = 1); }
+  const pickN = n => stay(() => { sel.i = n; sel.sure = 0; }); document.querySelectorAll("#pState [data-n]").forEach(b => { b.onclick = () => pickN(+b.dataset.n); b.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); const n = b.dataset.n; pickN(+n); const q = document.querySelector(`[data-n="${n}"]`); if (q) q.focus(); } }; });
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { sel.sure = 0; const y = window.scrollY; act(b.dataset.a === "look" ? ["look", i, b.dataset.w] : [b.dataset.a, i]); if (G) window.scrollTo(0, y); });
+  $("pGo").textContent = g.day === g.n - 1 ? "End the last day" : g.hrs ? `End the day with ${g.hrs} hour${g.hrs === 1 ? "" : "s"} unused` : "End the day"; $("pGo").disabled = false; $("pGo").onclick = () => act(["end"]);
+  $("pChartH").textContent = "Where you've looked"; const T = WAY.map(k => [WN[k][0], g.seen.filter(x => x.k === k).length, g.seen.filter(x => x.k === k && x.hit).length]); $("pChart").innerHTML = `<table><tr><th style="text-align:left">Way of looking</th><th>Looks</th><th>Odd</th></tr>${T.map(t => `<tr><td style="text-align:left">${t[0]}</td><td>${t[1]}</td><td>${t[2]}</td></tr>`).join("")}</table><p class="sub">${new Set(g.seen.filter(x => WAY.includes(x.k)).map(x => x.i)).size} of ${NP} places looked at so far.</p>`; };
+const stay = f => { const y = window.scrollY; f(); playNf(); renderAdvice(); window.scrollTo(0, y); };
+const renderAdvice = () => { const e = $("pAdv"); if (!e || !store.cur || !G || G.over) return; const v = store.cur.adv; const h = v === "coach" ? COACH.c0(G) : v === "nudge" ? NUDGE.c0(G) : null; e.innerHTML = h ? note(`<b class="tag">${v === "coach" ? "Coach" : "Nudge"}</b>${h}`, "adv") : ""; };
+const PLAY = { c0: playNf, c1: playNf, c2: playNf };
+const COACH = { c0: g => { const a = nfExpert(g), o = odds(g), H = habOdds(g), t = o.map((p, i) => [p, i]).sort((x, y) => y[0] - x[0]), b = H.indexOf(Math.max(...H)), i = a[1], pi = typeof i === "number" ? pct(o[i]) : ""; const tail = ` ${g.set ? `About ${o.reduce((x, y) => x + y, 0).toFixed(1)} footholds expected in all` : `Likeliest place: ${the(t[0][1])}, ${pct(t[0][0])}`}. Likeliest habit: ${HN[b]}, ${pct(H[b])}.`;
+  if (a[0] === "end") return `The expert would <b>end the day</b>. Nothing left today is worth the hours.${tail}`; if (a[0] === "wipe") return `The expert would <b>pull them out now</b>: ${a[1].map(the).join(", ")}. Anywhere above about ${pct(WIPE / (WIPE + MISS))} is worth rebuilding, because missing one costs far more.${tail}`; if (a[0] === "deep") return `The expert would <b>take ${the(i)} apart</b>. The odds are ${pi}, which is enough to spend three hours on.${tail}`; if (a[0] === "log") return `The expert would <b>switch on logs at ${the(i)}</b>. Right now, nothing found there means nothing.${tail}`; if (a[0] === "trap") return `The expert would <b>set a trap at ${the(i)}</b>, where they're likely to step next.${tail}`; if (a[0] === "ask") return `The expert would <b>ask the owner of ${the(i)}</b>. One question tells you whether it's odd or only unusual.${tail}`; return `The expert would look at <b>${the(i)}</b> for <b>${WN[a[2]][0].toLowerCase()}</b>. Of everything you could do with an hour, the answer narrows it down the most.${tail}`; } };
+const NUDGE = { c0: g => { const c = {}, L = g.seen; L.forEach(x => { if (WAY.includes(x.k) && x.hit) c[x.i] = (c[x.i] || new Set()).add(x.k); }); const u = Object.keys(c).map(Number).filter(i => !g.asked[i] && !g.deep[i]); if (u.length && g.hrs) return `Something odd at ${the(u[0])}. The owner may know why, and it only takes an hour to ask.`; const two = Object.keys(c).map(Number).find(i => (c[i].size > 1 || g.asked[i] === 2) && !g.deep[i]); if (two != null && g.hrs >= 3) return `More than one thing points to ${the(two)}. That's worth taking apart.`; const F = L.filter(x => x.k === "files").length, W = L.filter(x => WAY.includes(x.k)).length; if (W >= 5 && F / W > .6) return g.m === "c0" ? "Last month's contractor looked for known bad files too. Try a way of looking that they didn't." : "You're mostly using one way of looking. A crew that borrows names would never show up in it."; const z = L.filter(x => !x.hit && WAY.includes(x.k) && x.k !== "conn" && g.lg[x.i] === 0); if (z.length && !g.up.includes(z[z.length - 1].i)) return `${nm(z[z.length - 1].i)} keeps no logs, so "nothing found" there tells you very little. Watch its wires, or switch the logs on.`; if (g.m === "c1" && g.day && !Object.keys(g.traps).length) return "Think about where they'll be tonight, not where they were. A trap keeps watching while you sleep."; if (g.m === "c2" && Object.values(g.deep).includes(2) && L.filter(x => x.day === g.day).length < 2) return `You know this crew ${HN[g.hab]}. Look for that everywhere else.`; return g.t === 0 ? "Before you look, ask what each way of looking would miss." : null; } };
+NUDGE.c1 = NUDGE.c2 = NUDGE.c0; COACH.c1 = COACH.c2 = COACH.c0;
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "search"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.day + 1, G.n) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "end") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "one tool, in order", c1: "one tool, in order", c2: "one tool, in order" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const nfG = g => { const L = g.seen.filter(x => WAY.includes(x.k)), n = k => L.filter(x => x.k === k).length, ways = WAY.filter(k => n(k) >= Math.max(1, L.length * .1)).length, top = WAY.slice().sort((x, y) => n(y) - n(x))[0], fit = SEE[top][g.hab] >= Math.max(...WAY.map(k => SEE[k][g.hab])) - .01, blind = L.filter(x => !x.hit && (x.k === "conn" ? !g.wat[x.i] : g.lg[x.i] === 0)).length / (L.length || 1), wrong = Object.values(g.deep).filter(x => x === 1).length, w = [
+  { name: "Ways of looking you relied on", v: L.length < 5 ? null : fit ? 3 : ways, good: 3, ok: 2, hi: true, show: `${ways} of 4${fit && L.length > 4 && ways < 3 ? ", but your main one suited this crew" : ""}`, dir: "Ideally three or more, until you know their habit.", why: "Each way is blind to some habits, so one favorite leaves whole habits unsearched." },
+  { name: "Looks where little could be seen", v: blind, good: .12, ok: .3, hi: false, show: pct(blind), dir: "Ideally 12% or fewer.", why: "Nothing found in a place without logs is close to not having looked." },
+  { name: "Clean machines taken apart", v: wrong, good: 1, ok: 3, hi: false, show: wrong, dir: "Ideally one or none.", why: "Three hours each. A second way of looking, or a question, is cheaper." }];
+  if (g.set) return [{ name: "Footholds you pulled out", v: 1 - g.missed / g.nf0, good: 1, ok: .7, hi: true, show: `${g.nf0 - g.missed} of ${g.nf0}`, dir: "Ideally all of them.", why: "One left behind is enough for them to come back." }, { name: "Clean places rebuilt", v: g.clean, good: 1, ok: 3, hi: false, show: g.clean, dir: "Ideally one or none, but a few are worth it.", why: "Some doubt is cheaper to rebuild than to settle." }].concat(w);
+  return [{ name: "Days until you found them", v: g.out === "caught" ? g.day + 1 : 99, good: 3, ok: 5, hi: false, show: g.out === "caught" ? `day ${g.day + 1}` : "not found", dir: "Ideally by day three.", why: "Every extra day is a day for them, too." }, { name: "How well your looks pointed at them", v: g.track, good: .5, ok: .25, hi: true, show: pct(g.track), dir: "Ideally 50% or more.", why: "The odds your own evidence gave to the right place, averaged over the days." }].concat(w); };
+const GAUGES = { c0: nfG, c1: nfG, c2: nfG };
+const nfRv = g => { $("dRevealH").textContent = "Where they really were"; const o = odds(g), t = o.map((p, i) => [p, i]).sort((x, y) => y[0] - x[0]).slice(0, 5), b = nfBest(g.seed, g.m), fw = PL.map((_, i) => i).filter(i => g.set ? g.set[i] : i === g.tr);
+  const at = i => g.seen.filter(x => x.at && x.i === i && WAY.includes(x.k)), all = g.seen.filter(x => x.at && WAY.includes(x.k)), ms = all.filter(x => !x.hit).length;
+  $("dReveal").innerHTML = `<p>${g.set ? (g.out === "gone" ? "<b>They're gone.</b> You pulled out every foothold in one go." : `<b>They came back.</b> You missed ${fw.filter(i => !g.wiped.includes(i)).map(the).join(" and ")}.`) : g.out === "caught" ? `<b>You found them</b> in ${the(g.tr)} on day ${g.day + 1}.` : g.out === "took" ? "<b>They got the bookings</b>, and left the way they came." : `<b>Time ran out.</b> They were in ${the(g.tr)}.`} This crew ${HN[g.hab]}.</p>${nfMap(g, { truth: true, path: g.m === "c1" ? g.path : null })}<p class="sub nfL">${g.set ? "Red marks where they were. A thick green ring marks what you rebuilt." : g.m === "c1" ? "The red line is the route they took." : "Red marks where they were."}</p>
+    <p>${all.length ? `You looked right at them <b>${all.length} time${all.length > 1 ? "s" : ""}</b>, and ${ms ? `<b>${ms === all.length ? (ms === 1 ? "it" : "every one") : ms}</b> came back "nothing found."` : "every look showed something odd."}` : "None of your looks landed on a place they were in at the time."}</p>${g.set || g.out !== "caught" ? `<h2 style="margin-top:14px">What your evidence added up to</h2><table><tr><th style="text-align:left">Place</th><th>Odds</th></tr>${t.map(([p, i]) => `<tr><td style="text-align:left">${nm(i)}${here(g, i) ? " (they were here)" : ""}</td><td>${pct(p)}</td></tr>`).join("")}</table>` : ""}<p class="sub">The expert ${g.set ? `pulled them out on day ${Math.min(b.day + 1, g.n)}, and ${b.out === "gone" ? "got them all" : "still missed some"}` : b.out === "caught" ? `found them on day ${b.day + 1}` : "didn't find them in time either"}.</p>`; };
+const REVEAL = { c0: nfRv, c1: nfRv, c2: nfRv };
+const nfLs = g => `<p>"Nothing found" sounds like an answer. It's half of one. The other half is how likely you'd have been to see something if it had been there.</p><p>${{ c0: "The contractor's report was true, and nearly useless against anyone who didn't bring their own tools. It only felt like good news because it covered every machine.", c1: "A clue about something that moves goes stale overnight. The useful map is the one for tonight, spread out along the ways they could have gone.", c2: "Finding one foothold is the most dangerous moment, because it feels like the end. It's really the best clue you'll get about where the others are." }[g.m]}</p><p><b>Carry this out:</b> the next time somebody tells you they checked and it's fine, ask two things. What would that check have missed? And were they able to see at all in the place that matters most?</p>`;
+const LESSON = { c0: nfLs, c1: nfLs, c2: nfLs };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

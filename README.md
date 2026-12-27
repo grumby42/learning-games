@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T20:21:04Z
+Generated (UTC): 2026-12-27T20:32:19Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -18,6 +18,7 @@ To add a game, put its file here, add it to `games.json` with its missions and s
 | [Set and Sprung](set-and-sprung.html) | Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails. | ARCD-20261227-1957Z |
 | [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. | ARCD-20261227-1957Z |
 | [The Long Weekend](long-weekend.html) | Run the incident room while ransomware locks a hospital group. Who works, who sleeps, what comes back first, and what the next shift needs to know. | ARCD-20261227-2021Z |
+| [Nothing Found](nothing-found.html) | Hunt an intruder through a ferry company's network, and learn what an empty search is really worth. | ARCD-20261227-2032Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-1957Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261227-1957Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
