@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Short Border</title>
+<!-- BUILD: ARCD-20261227-1747Z | SHIPPED: 2026-12-27T17:47:41Z -->
+<meta name="build-id" content="ARCD-20261227-1747Z">
+<meta name="shipped-utc" content="2026-12-27T17:47:41Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#1f5fbf;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#7fb0ff;--acc-ink:#08152b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#7fb0ff;--acc-ink:#08152b;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+[data-n]:focus-visible{outline:none}[data-n]:focus-visible circle{stroke:var(--ink);stroke-width:2}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Short Border</h1><div class="meta" id="hdr">territory</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Two maps to win by holding less edge</h2>
+    <p class="sub" style="margin:0">Take and hold territory on a tangled network. You always see the odds before you attack. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Short Border"</h2>
+    <p>A defender with a long border has to be strong everywhere, while an attacker only has to be strong once. Shortening the border is often worth more than adding guards. That's the idea behind splitting a network into segments.</p>
+    <p class="sub">Contesting a map for territory is an old family of games. This map, its rules for fighting, and its words are new, and the crews are invented.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>A string of duels</summary>
+      <p>Every attack is a series of one-on-one duels, and the attacker wins each with a 47% chance. Small numbers are a gamble, but the bigger your advantage, the closer the whole attack gets to certain. The percentages on the map are exact.</p></details>
+    <details><summary>Concentration</summary>
+      <p>In 1916 the engineer Frederick Lanchester wrote simple equations for battles. If fighters meet one at a time, strength grows in step with numbers. If everyone can fire on everyone, it grows with the square of the numbers, so splitting a force is far more costly. This game uses the gentler one-at-a-time case, and concentrating still wins.</p></details>
+    <details><summary>Lists and graphs</summary>
+      <p>In 2015 John Lambert of Microsoft wrote that defenders think in lists while attackers think in graphs, and that attackers win for as long as that's true. A list says what you own. A graph shows which small system leads to an important one.</p></details>
+    <details><summary>Segments</summary>
+      <p>The US cyber agency CISA recommends dividing a network into segments so that someone who gets into one part can't move freely to the rest. On this map, the dashed links are the crossings between segments.</p></details>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Lanchester, F. (1916) <i>Aircraft in Warfare: The Dawn of the Fourth Arm</i>.</li>
+      <li>Lambert, J. (2015) Defenders think in lists. Attackers think in graphs. As long as this is true, attackers win.</li>
+      <li>CISA (2022) <i>Layering Network Security Through Segmentation</i>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">Teaching model with invented numbers. Twenty systems in five zones. You receive 5 units a turn and each rival 3, plus 1 for every four systems held and 1 or 2 for each complete zone. You may attack three times a turn and rivals twice. An attack sends every unit but one, and duels continue until one side is gone; the attacker wins each duel 47% of the time. Each turn scores one point per system and two for each unit of zone bonus; the last turn counts four times, and taking the whole network early fills in the remaining turns. The expert and the rivals follow the same kind of rule: shore up what is likely to fall, put everything else on one front, attack only when the odds and the prize justify it, then move idle units to the border. The expert's settings were tuned over many seeds. If the expert does badly on a seed, scores are measured against a minimum of 110 points.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== territory on a network =====================
+// 20 systems in 5 zones. A clash is a string of one-on-one duels: the attacker wins each with chance P.
+const SF = { P: 0.47, rounds: 12, base: 5, rbase: 3, per: 4, acts: 3, racts: 2 };
+const ZONES = [{ n: "Branches", b: 1, s: [0, 1, 4] }, { n: "Cloud", b: 2, s: [2, 3, 6, 7] }, { n: "Office", b: 2, s: [5, 8, 9, 12] }, { n: "Warehouse", b: 2, s: [10, 11, 14, 15] }, { n: "Plant", b: 2, s: [13, 16, 17, 18, 19] }];
+const LINK = [[0, 1], [0, 4], [1, 4], [1, 2], [4, 8], [2, 3], [2, 6], [3, 7], [6, 7], [5, 6], [6, 10], [7, 11], [5, 9], [5, 8], [8, 9], [8, 12], [9, 12], [9, 10], [12, 16], [10, 11], [10, 14], [11, 15], [14, 15], [14, 18], [13, 16], [13, 17], [16, 17], [17, 18], [18, 19]];
+const NB = Array.from({ length: 20 }, (_, i) => LINK.filter(l => l.includes(i)).map(l => l[0] === i ? l[1] : l[0]));
+const zoneOf = i => ZONES.findIndex(z => z.s.includes(i));
+const WIN = (() => { const T = []; for (let a = 0; a <= 90; a++) { T.push([]); for (let d = 0; d <= 90; d++) T[a].push(d === 0 ? 1 : a === 0 ? 0 : SF.P * T[a][d - 1] + (1 - SF.P) * T[a - 1][d]); } return T; })();
+const odds = (a, d) => WIN[Math.max(0, Math.min(90, a))][Math.max(0, Math.min(90, d))];
+const owned = (g, p) => g.o.reduce((n, x) => n + (x === p), 0);
+const zones = (g, p) => ZONES.filter(z => z.s.every(i => g.o[i] === p));
+const income = (g, p) => owned(g, p) ? (p === 0 ? SF.base : SF.rbase) + Math.floor(owned(g, p) / SF.per) + zones(g, p).reduce((a, z) => a + z.b, 0) : 0;
+function sfNew(seed, siege) {
+  const r = rng(seed * 37 + (siege ? 900 : 5)), g = { seed, siege: !!siege, r, o: Array(20).fill(0), n: Array(20).fill(2), t: 0, phase: "place", left: 0, moved: 0, acts: 0, hist: [], log: [], over: false, out: null, took: 0, lost: 0, fights: [], rivals: siege ? 1 : 2, rounds: siege ? 10 : SF.rounds };
+  if (siege) { g.o = g.o.map((_, i) => ZONES[4].s.includes(i) || i === 12 || i === 14 ? 0 : 1); g.n = g.n.map((_, i) => g.o[i] === 0 ? 4 : 1 + Math.floor(r() * 3)); }
+  else { const d = [...Array(20).keys()]; for (let i = 19; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } d.forEach((x, i) => g.o[x] = i % 3); [0, 1, 2].forEach(p => { const m = d.filter(x => g.o[x] === p); for (let k = 0; k < 20 - 2 * m.length; k++) g.n[m[Math.floor(r() * m.length)]]++; }); }
+  g.left = income(g, 0); return g;
+}
+function clash(g, a, b) { let x = g.n[a] - 1, y = g.n[b]; const x0 = x, y0 = y, p = g.o[a], q = g.o[b], od = odds(x, y); while (x > 0 && y > 0) if (g.r() < SF.P) y--; else x--; const win = y === 0; if (win) { g.o[b] = p; g.n[b] = x; g.n[a] = 1; } else { g.n[a] = 1; g.n[b] = y; } const e = { t: g.t + 1, p, q, a, b, x0, y0, od, win }; g.log.push(e); if (p === 0) { g.fights.push(e); if (win) g.took++; } else if (q === 0 && win) g.lost++; return win; }
+const reach = (g, a) => { const p = g.o[a], S = new Set([a]), Q = [a]; while (Q.length) for (const y of NB[Q.pop()]) if (g.o[y] === p && !S.has(y)) { S.add(y); Q.push(y); } return S; };
+// how good is taking system b for player p?
+function worth(g, p, b, W) { const z = ZONES[zoneOf(b)], mine = z.s.filter(i => g.o[i] === p).length, q = g.o[b]; let v = 1 + W.finish * z.b * Math.pow((mine + 1) / z.s.length, 2); if (z.s.every(i => g.o[i] === q)) v += W.brk * z.b; v += W.link * (NB[b].filter(i => g.o[i] === p).length - NB[b].filter(i => g.o[i] !== p).length * 0.5); return v; }
+function sfPlan(g, p, W, left) {   // the one front where new units do the most good
+  let best = null, bv = -1e9; for (let a = 0; a < 20; a++) if (g.o[a] === p) for (const b of NB[a]) if (g.o[b] !== p) { const od = odds(g.n[a] - 1 + left, g.n[b]), v = worth(g, p, b, W) * od - W.risk * (1 - od); if (v > bv) { bv = v; best = [a, b]; } } return best;
+}
+function sfGuard(g, p, W) {   // the system most worth shoring up: likely to fall, and costly to lose
+  let best = -1, bv = W.guard; for (let i = 0; i < 20; i++) if (g.o[i] === p) { const th = Math.max(0, ...NB[i].filter(j => g.o[j] !== p).map(j => g.n[j] - 1)); if (!th) continue; const z = ZONES[zoneOf(i)], full = z.s.every(k => g.o[k] === p), v = odds(th + 2, g.n[i]) * (full ? 1 + z.b : NB[i].filter(j => g.o[j] === p).length * 0.35); if (v > bv) { bv = v; best = i; } } return best;
+}
+function sfMove(g, p, W) {   // the rule both the expert and the rivals follow, with different weights
+  if (g.phase === "place" && (p === 0 ? g.left : g.pl) > 0) { const L = p === 0 ? g.left : g.pl, s = sfGuard(g, p, W); if (s >= 0) return ["p", s, 1]; const b = sfPlan(g, p, W, L); if (!b) return ["e"]; return ["p", b[0], L]; }
+  let best = null, bv = 0; if ((p === 0 ? SF.acts - g.acts : SF.racts - g.pa) > 0) for (let a = 0; a < 20; a++) if (g.o[a] === p && g.n[a] > 1) for (const b of NB[a]) if (g.o[b] !== p) { const od = odds(g.n[a] - 1, g.n[b]); if (od < W.min) continue; const v = worth(g, p, b, W) * od - W.risk * (1 - od); if (v > bv) { bv = v; best = ["a", a, b]; } }
+  if (best) return best;
+  if (!(p === 0 ? g.moved : g.pm)) { let f = -1, n = 1; for (let i = 0; i < 20; i++) if (g.o[i] === p && g.n[i] > n && NB[i].every(j => g.o[j] === p)) { n = g.n[i]; f = i; } if (f >= 0) { const S = reach(g, f); let t = -1, tv = -1; for (const i of S) { const th = NB[i].filter(j => g.o[j] !== p).reduce((m, j) => m + g.n[j], 0); if (th > tv && th > 0) { tv = th; t = i; } } if (t >= 0) return ["m", f, t]; } }
+  return ["e"];
+}
+const RIVAL = { finish: 1, brk: 0.5, link: 0.2, risk: 1.5, min: 0.62, guard: 9 };
+function sfRival(g, p) { if (!owned(g, p)) return; g.phase = "place"; g.pl = income(g, p); g.pm = 0; g.pa = 0; for (let k = 0; k < 60; k++) { const m = sfMove(g, p, RIVAL); if (m[0] === "p") { g.n[m[1]] += m[2]; g.pl -= m[2]; if (g.pl <= 0) g.phase = "act"; } else if (m[0] === "a") { g.pa++; clash(g, m[1], m[2]); } else if (m[0] === "m") { g.n[m[2]] += g.n[m[1]] - 1; g.n[m[1]] = 1; g.pm = 1; } else break; } }
+function sfStep(g, a) {
+  if (g.over) return; const [k, x, y] = a;
+  if (k === "p") { if (g.phase !== "place" || g.o[x] !== 0) return; const c = Math.min(g.left, y); g.n[x] += c; g.left -= c; if (!g.left) g.phase = "act"; return; }
+  if (k === "a") { if (g.phase !== "act" || g.acts >= SF.acts || g.o[x] !== 0 || g.o[y] === 0 || g.n[x] < 2 || !NB[x].includes(y)) return; g.acts++; clash(g, x, y); if (owned(g, 0) === 20) { g.t++; sfRow(g); g.over = true; g.out = "all"; } return; }
+  if (k === "m") { if (g.phase !== "act" || g.moved || g.o[x] !== 0 || g.o[y] !== 0 || x === y || !reach(g, x).has(y)) return; g.n[y] += g.n[x] - 1; g.n[x] = 1; g.moved = 1; return; }
+  if (g.phase === "place") return;
+  for (let p = 1; p <= g.rivals; p++) sfRival(g, p);
+  g.t++; sfRow(g); g.phase = "place"; g.moved = 0; g.acts = 0; g.left = income(g, 0);
+  if (!owned(g, 0)) { g.over = true; g.out = "gone"; } else if (g.t >= g.rounds) { g.over = true; g.out = "time"; }
+}
+function sfRow(g) { const c = [0, 1, 2].map(p => owned(g, p)); g.hist.push({ t: g.t, own: c, inc: income(g, 0), zn: zones(g, 0).length, units: g.n.reduce((s, n, i) => s + (g.o[i] === 0 ? n : 0), 0), pts: c[0] + 2 * zones(g, 0).reduce((s, z) => s + z.b, 0) }); }
+function sfPoints(g) { let p = g.hist.reduce((s, h) => s + h.pts, 0); const l = g.hist[g.hist.length - 1]; if (g.out === "all") p += (g.rounds - g.t) * l.pts; return Math.round(p + 3 * (l ? l.pts : 0)); }
+const SF_X = [{ finish: 1, brk: 0.3, link: 0.2, risk: 1.5, min: 0.6, guard: 9 }, { finish: 1, brk: 1, link: 0.2, risk: 3, min: 0.5, guard: 9 }];
+const sfNaive = g => { const r = rng(g.seed + g.log.length * 7 + g.t * 131 + g.left), my = [...Array(20).keys()].filter(i => g.o[i] === 0); if (g.phase === "place") return ["p", my[Math.floor(r() * my.length)], 1]; const L = []; for (const a of my) if (g.n[a] > 2) for (const b of NB[a]) if (g.o[b] !== 0 && g.n[a] > g.n[b]) L.push(["a", a, b]); return L.length && g.acts < SF.acts ? L[Math.floor(r() * L.length)] : ["e"]; };
+const MS = i => ({ make: s => sfNew(s, i), step: sfStep, points: sfPoints, bots: { expert: g => sfMove(g, 0, SF_X[i]), naive: sfNaive }, floor: 110 });
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { s0: MS(0), s1: MS(1) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-1747Z", STAMP = "2026-12-27T17:47:41Z", KEY = "shortborder.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const SN = ["North shop", "Harbor shop", "Web server", "File cloud", "South shop", "Front desk", "Sign-in service", "Backup cloud", "Payroll", "Printers", "Loading dock", "Stock records", "Meeting rooms", "Boiler", "Scanners", "Gate cameras", "Control room", "Pumps", "Sensors", "Generator"];
+const WHO = ["You", "The Ferrets", "The Magpies"], WC = ["var(--acc)", "var(--s2)", "var(--s4)"];
+const SRULE = "You hold part of a network and rival crews hold the rest. Each turn you get new units: 5, plus 1 for every four systems you hold, plus 1 or 2 for each complete zone. Place them, then make up to three attacks along the links, then shift units once. An attack is a string of one-on-one duels. You win each duel 47% of the time, so an even fight favors the defender. ";
+const M = {
+  s0: { icon: "🗺️", name: "Three-way split", tag: "Two rival crews, one tangled network, 12 turns.", unit: "turn", brief: SRULE + "Everyone starts scattered. Points come every turn from the systems and complete zones you hold." },
+  s1: { icon: "🏭", name: "The last zone", tag: "You're down to the plant. Hold it, then take the rest back.", unit: "turn", brief: SRULE + "One crew has everything except the plant and its two approaches. Points come every turn from the systems and complete zones you hold." }
+};
+const ORDER = ["s0", "s1"];
+let sel = null;
+const POS = [[45, 40], [125, 30], [215, 34], [300, 40], [50, 118], [135, 165], [205, 105], [300, 118], [40, 205], [120, 242], [215, 205], [300, 200], [42, 300], [105, 372], [225, 285], [300, 278], [40, 385], [95, 445], [205, 430], [292, 420]], ZT = [[84, 76], [255, 74], [84, 208], [262, 244], [150, 408]];
+const front = g => [...Array(20).keys()].filter(i => g.o[i] === 0 && NB[i].some(j => g.o[j] !== 0));
+function sfMap(g, live) {
+  const tgt = live && sel && sel.a != null && g.phase === "act" ? sel.a : -1, near = tgt >= 0 ? NB[tgt].filter(j => g.o[j] !== 0) : [], can = tgt >= 0 && g.acts < SF.acts && g.n[tgt] > 1, mv = tgt >= 0 && !g.moved && g.n[tgt] > 1 ? reach(g, tgt) : new Set();
+  let s = `<svg viewBox="0 0 340 475" role="group" aria-label="Network map" style="display:block;width:100%;max-width:460px;margin:0 auto;touch-action:manipulation">`;
+  s += LINK.map(([a, b]) => `<line x1="${POS[a][0]}" y1="${POS[a][1]}" x2="${POS[b][0]}" y2="${POS[b][1]}" stroke="var(${zoneOf(a) === zoneOf(b) ? "--ink2" : "--mute"})" stroke-width="${zoneOf(a) === zoneOf(b) ? 3 : 1.5}" ${zoneOf(a) === zoneOf(b) ? "" : 'stroke-dasharray="5 4"'}/>`).join("");
+  s += ZONES.map((z, i) => { const own = [0, 1, 2].find(p => z.s.every(k => g.o[k] === p)); return `<text x="${ZT[i][0]}" y="${ZT[i][1]}" text-anchor="middle" font-size="10" font-weight="650" fill="${own != null ? WC[own] : "var(--ink2)"}" stroke="var(--card)" stroke-width="3" paint-order="stroke">${z.n} +${z.b}</text>`; }).join("");
+  s += POS.map(([x, y], i) => { const o = g.o[i], hot = can && near.includes(i), lab = `${SN[i]}, ${WHO[o]}, ${g.n[i]} units${hot ? ", " + pct(odds(g.n[tgt] - 1, g.n[i])) + " to take" : ""}`; return `<g ${live ? `data-n="${i}" role="button" tabindex="0" aria-label="${lab}" style="cursor:pointer"` : ""}><circle cx="${x}" cy="${y}" r="24" fill="transparent"/>${o === 1 ? `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="4" fill="${WC[1]}"/>` : o === 2 ? `<path d="M${x} ${y - 19}L${x + 19} ${y}L${x} ${y + 19}L${x - 19} ${y}Z" fill="${WC[2]}"/>` : `<circle cx="${x}" cy="${y}" r="16" fill="${WC[0]}"/>`}${i === tgt ? `<circle cx="${x}" cy="${y}" r="21" fill="none" stroke="var(--ink)" stroke-width="2.5"/>` : hot ? `<circle cx="${x}" cy="${y}" r="22" fill="none" stroke="var(--bad)" stroke-width="2" stroke-dasharray="4 3"/>` : ""}<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="${o === 0 ? "var(--acc-ink)" : "#14110f"}">${g.n[i]}</text>${hot ? `<text x="${x}" y="${y + 35}" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)" stroke="var(--card)" stroke-width="3" paint-order="stroke">${pct(odds(g.n[tgt] - 1, g.n[i]))}</text>` : ""}</g>`; }).join("") + "</svg>";
+  return s + `<div class="legend" style="justify-content:center"><span style="color:${WC[0]}">● You</span><span style="color:${WC[1]}">■ ${WHO[1]}</span>${g.rivals > 1 ? `<span style="color:${WC[2]}">◆ ${WHO[2]}</span>` : ""}<span>Dashed links join two zones</span></div>`;
+}
+const say = e => `${e.p === 0 ? "You" : WHO[e.p]} attacked ${SN[e.b]} from ${SN[e.a]}, ${e.x0} against ${e.y0} (${pct(e.od)}), and ${e.win ? "took it" : "failed"}.`;
+const why = (g, a) => a[0] === "p" ? (NB[a[1]].some(j => g.o[j] !== 0 && g.n[j] > g.n[a[1]]) ? "It's exposed to a bigger neighbor." : "Concentrating on one front beats spreading units around.") : a[0] === "a" ? `The odds are ${pct(odds(g.n[a[1]] - 1, g.n[a[2]]))}, and ${ZONES[zoneOf(a[2])].s.filter(i => g.o[i] !== 0).length === 1 ? "it completes a zone." : g.o[a[2]] && ZONES[zoneOf(a[2])].s.every(i => g.o[i] === g.o[a[2]]) ? "it breaks a rival's zone." : "it shortens your border or builds toward a zone."}` : a[0] === "m" ? "Units with no enemy next to them do nothing." : "No attack left is worth the risk.";
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "territory"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + ((G ? G.t : 0) + 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] === "e") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+const COACH = Object.fromEntries(ORDER.map((k, i) => [k, g => { const a = sfMove(g, 0, SF_X[i]); return `The expert would ${a[0] === "p" ? `place ${a[2]} on <b>${SN[a[1]]}</b>` : a[0] === "a" ? `attack <b>${SN[a[2]]}</b> from <b>${SN[a[1]]}</b>` : a[0] === "m" ? `shift units from <b>${SN[a[1]]}</b> to <b>${SN[a[2]]}</b>` : "<b>end the turn</b>"}. ${why(g, a)}`; }]));
+const nudge = g => { const l = g.fights[g.fights.length - 1]; if (g.phase === "act" && l && l.t === g.t + 1 && l.od < 0.5) return `That attack had a ${pct(l.od)} chance. Even numbers favor the defender.`; const idle = [...Array(20).keys()].filter(i => g.o[i] === 0 && g.n[i] > 3 && NB[i].every(j => g.o[j] === 0)); if (g.phase === "act" && !g.moved && idle.length) return `${SN[idle[0]]} has ${g.n[idle[0]]} units and no enemy next to it. You can shift them once a turn.`; const z = ZONES.find(z => z.s.filter(i => g.o[i] !== 0).length === 1); if (z && g.phase === "place") return `${z.n} is one system short of complete.`; return null; };
+const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudge]));
+const playSf = () => {
+  const g = G, last = g.log.filter(e => e.t === g.t && e.p !== 0), mine = g.log.filter(e => e.t === g.t + 1), e = mine[mine.length - 1];
+  if (!sel || sel.t !== g.t) sel = { t: g.t, a: null, c: sel ? sel.c : 99 }; if (sel.a != null && (g.o[sel.a] !== 0 || g.n[sel.a] < 2)) sel.a = null;
+  $("pBrief").classList.toggle("hide", g.t > 0 || g.phase !== "place" || g.left < income(g, 0)); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.t, g.rounds, `Turn ${g.t + 1} of ${g.rounds}`, `${owned(g, 0)} systems, ${zones(g, 0).length} complete ${zones(g, 0).length === 1 ? "zone" : "zones"}`);
+  $("pState").innerHTML = (e ? note(say(e), e.win ? "" : "warn") : last.length && g.phase === "place" ? note(last.map(say).join("<br>")) : "") +
+    `<p id="sMsg" style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">${g.phase === "place" ? `Tap a system of yours to place units. ${g.left} left.` : sel.a == null ? `Tap one of your systems to attack or shift from. ${SF.acts - g.acts} ${SF.acts - g.acts === 1 ? "attack" : "attacks"} left${g.moved ? "" : ", 1 shift left"}.` : `From ${SN[sel.a]}: tap a ringed rival to attack${g.moved ? "" : ", or one of your own linked systems to shift units"}.`}</p>` +
+    (g.phase === "place" ? `<div class="chips" style="margin-bottom:8px">${[[1, "1 at a time"], [3, "3 at a time"], [99, "All at once"]].map(([v, t]) => `<button type="button" class="chip" data-c="${v}" aria-pressed="${sel.c === v}">${t}</button>`).join("")}</div>` : "") + sfMap(g, true);
+  document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { sel.c = +b.dataset.c; playSf(); });
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const i = +b.dataset.n; if (g.phase === "place") { if (g.o[i] === 0) act(["p", i, Math.min(sel.c, g.left)]); return; }
+    if (g.o[i] === 0) { if (sel.a == null || sel.a === i || g.moved || !reach(g, sel.a).has(i)) { sel.a = sel.a === i || g.n[i] < 2 ? null : i; playSf(); } else { const a = sel.a; sel.a = null; sel.ask = [a, i]; playSf(); } }
+    else if (sel.a != null && NB[sel.a].includes(i) && g.acts < SF.acts) { const a = sel.a; act(["a", a, i]); if (G && G === g && !g.over) { sel.a = g.o[i] === 0 && g.n[i] > 1 ? i : null; playSf(); } } };
+    b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  if (sel.ask) { const [a, b] = sel.ask; sel.ask = null; $("pCtl").innerHTML = `<div class="note"><p style="margin:0 0 8px">Shift ${g.n[a] - 1} from ${SN[a]} to ${SN[b]}? You can do this once a turn.</p><div class="row"><button class="ghost" id="sY">Shift them</button><button class="ghost" id="sN">Select ${SN[b]} instead</button></div></div>`; $("sY").onclick = () => act(["m", a, b]); $("sN").onclick = () => { sel.a = g.n[b] > 1 ? b : null; playSf(); }; } else $("pCtl").innerHTML = "";
+  $("pGo").textContent = "End the turn"; $("pGo").disabled = g.phase === "place"; $("pGo").onclick = () => act(["e"]);
+  $("pChartH").textContent = "Systems held"; chart($("pChart"), g.hist.length ? [0, 1, 2].slice(0, g.rivals + 1).map(p => ({ name: WHO[p], vals: g.hist.map(h => h.own[p]), color: WC[p] })) : [], { xlabel: "turn" });
+};
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playSf]));
+
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { s0: "spreads and hopes", s1: "spreads and hopes" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const gaugeSf = g => { const F = g.fights, l = g.hist[g.hist.length - 1], od = F.length ? 100 * mean(F.map(f => f.od)) : null, zt = mean(g.hist.map(h => h.zn)); return [
+  { name: "Average odds when you attacked", v: od, good: 65, ok: 50, hi: true, show: od == null ? "never attacked" : od.toFixed(0) + "%", dir: "Ideally 65% or more.", why: "You choose when to fight. Choose fights you'd take ten times." },
+  { name: "Complete zones held, on average", v: zt, good: 1.5, ok: 0.7, hi: true, show: zt.toFixed(1), dir: "Ideally 1.5 or more.", why: "A complete zone pays in units and points every turn." },
+  { name: "Systems lost to rivals", v: g.lost, good: 12, ok: 20, hi: false, show: g.lost, dir: "Ideally 12 or fewer.", why: "Some losses are the price of attacking. Many mean your units are in the wrong place." },
+  { name: "Systems held at the end", v: l.own[0], good: 14, ok: 8, hi: true, show: l.own[0] + " of 20", dir: "Ideally 14 or more.", why: "The final position counts four times over." }]; };
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeSf]));
+const revealSf = g => { const F = g.fights, exp = F.reduce((a, f) => a + f.od, 0), won = F.filter(f => f.win).length; $("dRevealH").textContent = "The final map, and your luck";
+  $("dReveal").innerHTML = `<p style="margin-top:0"><b>${g.out === "all" ? "You took the whole network." : g.out === "gone" ? "You were pushed off the network." : "Time ran out with the map like this."}</b></p>${sfMap(g, false)}<p>You attacked ${F.length} ${F.length === 1 ? "time" : "times"} and won ${won}. The odds said to expect about ${exp.toFixed(1)}. ${Math.abs(won - exp) < 1 ? "Luck played little part." : won > exp ? "Luck was on your side." : "Luck ran against you."}</p><div id="dSf" class="chart"></div>`;
+  chart($("dSf"), [0, 1, 2].slice(0, g.rivals + 1).map(p => ({ name: WHO[p], vals: g.hist.map(h => h.own[p]), color: WC[p] })), { xlabel: "turn" }); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealSf]));
+const LESSON = Object.fromEntries(ORDER.map(k => [k, g => `<p>Territory is easy to count, so it's easy to chase. What matters more is the border: a zone with two ways in is far cheaper to hold than the same number of systems scattered around the map. The expert doesn't guard everything. It keeps one strong group, fights where the odds are well in its favor, and goes for zones it can complete.</p>
+  <p><b>Carry this out:</b> draw your network as a map of what can reach what, not as a list of machines. Then count the links between the parts. Each one you remove is a border you never have to defend.</p>`]));
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>
