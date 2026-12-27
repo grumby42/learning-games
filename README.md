@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-27T21:39:39Z
+Generated (UTC): 2026-12-27T22:03:16Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games.
 
@@ -22,6 +22,7 @@ To add a game, put its file here, add it to `games.json` with its missions and s
 | [The Soft Side](soft-side.html) | Defend a small bank against people who change what they do. Close one door and they try the next. | ARCD-20261227-2106Z |
 | [Eleven Lines](eleven-lines.html) | Find the small free packages your software stands on, work out who pays for them, and decide which updates to trust. | ARCD-20261227-2120Z |
 | [Tuesday at Ten](tuesday-at-ten.html) | Break a tram ticket system on purpose, get it out of a pile-up, and send changes out a few readers at a time. | ARCD-20261227-2138Z |
+| [Square Law: Six Battles](square-law-campaign.html) | Six short battles from Square Law, one hard question each. | ARCD-20261227-2203Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-1957Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, then ship what it makes. | ARCD-20261227-1957Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
@@ -30,7 +31,7 @@ To add a game, put its file here, add it to `games.json` with its missions and s
 | [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption and the marketplace nobody wants to join first. | ARCD-20261227-1957Z |
 | [Load Factor](loadfactor.html) | Fares, overbooking and routes for a product that spoils when the door closes. | ARCD-20261227-1957Z |
 | [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
-| [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261227-1957Z |
+| [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261227-2203Z |
 | [Say the Word](say-the-word.html) | Captain a patrol ship you can't touch the controls of. Ask your officers, work out who's out there, and give the word. | ARCD-20261227-2009Z |
 | [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261227-1957Z |
 | [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back. | ARCD-20261227-1957Z |
