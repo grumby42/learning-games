@@ -4,6 +4,7 @@
    {"file": "clean-exit.html", "name": "Clean Exit", "about": "Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss."},
    {"file": "first-foothold.html", "name": "First Foothold", "about": "Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted."},
    {"file": "short-border.html", "name": "Short Border", "about": "Take and hold territory on a tangled network, with the odds shown before every attack."},
+   {"file": "hemmed-in.html", "name": "Hemmed In", "about": "Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live or one move at a time."},
    {"file": "lure.html", "name": "Lure", "about": "Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong."},
    {"file": "interlock.html", "name": "Interlock", "about": "Wire the logic that runs a plant, defend its network, then ship what it makes."},
    {"url": "https://grumby42.github.io/uptime/", "name": "Uptime", "about": "A security-analyst RPG in several editions. It has its own repo, so this link needs a connection."}]},
