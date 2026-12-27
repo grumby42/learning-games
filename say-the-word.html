@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Say the Word</title>
+<!-- BUILD: ARCD-20261227-2009Z | SHIPPED: 2026-12-27T20:09:00Z -->
+<meta name="build-id" content="ARCD-20261227-2009Z">
+<meta name="shipped-utc" content="2026-12-27T20:09:00Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#3b4fa0;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a9b8ff;--acc-ink:#0d1433;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a9b8ff;--acc-ink:#0d1433;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.swV{display:block;width:100%;border-radius:10px;margin-bottom:10px}.swB{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.swL{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--ink2)}.swL b{color:var(--ink)}.swT{height:7px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:3px}.swT i{display:block;height:100%}.swG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swP{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:52px;margin:0}.swP+.swP{margin-top:8px}.swG .swP{margin:0}.swP[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.swG .swP:last-child:nth-child(odd){grid-column:1/-1}.swP:disabled,.swQ:disabled{opacity:.5}.swQ{display:block;width:100%;text-align:left;margin-top:8px;min-height:48px}.swQ.on{border-left:3px solid var(--acc);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 12px}.swQ.on p{margin:4px 0 0;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><h1>Say the Word</h1><div class="meta" id="hdr">command</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>You have the bridge</h2>
+    <p class="sub" style="margin:0">Ask your officers, work out who is really out there, and decide how much to leave to your crew. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same luck. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+<div class="card">
+    <h2>Why "Say the Word"</h2>
+    <p>On the bridge, a word from you is the only tool you have. This game is about choosing who to ask, putting their answers together, and knowing how much to spell out.</p>
+    <p class="sub">The Ash Wren, her crew, the people she meets and every number here are invented. The history and research below are real.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Everyone holds one piece</summary>
+      <p>A review of 72 studies found that groups spend more of their time on what everyone already knows than on what only one person knows. Sharing the rare pieces was the better sign of a group that would do well (<a href="https://atlas.northwestern.edu/papers/information.pdf">Mesmer-Magnus and DeChurch, 2009</a>). In the game, no single station can tell you who's out there.</p></details>
+    <details><summary>One wrong report, no time to check</summary>
+      <p>On 3 July 1988 the cruiser USS Vincennes was fighting small boats when it shot down Iran Air Flight 655, killing all 290 people aboard. The crew reported a contact that was descending, which was true of a different aircraft. The ship's own radar showed the airliner climbing. A nearby frigate had judged it to be an airliner and didn't pass that on (<a href="https://history.navy.mil/about-us/leadership/director/directors-corner/h-grams/h-gram-020/h-020-1-uss-vincennes-tragedy--.html">US Navy history</a>).</p></details>
+    <details><summary>When the captain has the controls</summary>
+      <p>A study of 841 airline accidents and incidents from 2000 to 2020 found the captain was the one flying in 71% of them. One possible reason is that it's harder for a junior pilot to correct a captain than the other way round. The authors are clear that this is a link, not proof of a cause (<a href="https://eprints.whiterose.ac.uk/id/eprint/204208/1/Effects%20of%20Flight%20Crew%20Role%20Assignment.pdf">Becker and Ayton, 2024</a>).</p></details>
+    <details><summary>Giving control away</summary>
+      <p>Captain David Marquet took over the submarine USS Santa Fe when it ranked last in the fleet for keeping its people. He stopped handing out detailed orders and gave the crew more control. The boat went on to rank first, and ten of its officers later commanded submarines (<a href="https://en.wikipedia.org/wiki/David_Marquet">summary</a>). It's one striking story, told mostly by the people in it, so treat it as an example and not as proof.</p></details>
+    <details><summary>The same evidence, two stories</summary>
+      <p>A distress call fits a stranded ship, and it also fits a trap. When a report fits both stories, it hasn't told you which is true. The useful question is the one the two stories would answer differently.</p></details>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">A teaching model, simplified on purpose. There are six kinds of ship you can meet, and each looks a certain way to each station. An officer reads their own station correctly somewhere between about half and nine times in ten, depending on skill and how tired the crew is. Asking the same officer again in a later round gives a fresh reading. The first officer weighs only what has been said aloud and trusts everyone equally, so that advice is useful but not perfect. Skills grow when an officer leads a job or is left to carry out an order. The rival captain usually repeats a style but sometimes changes it. The expert knows only what you could know, except that it uses each officer's exact skill where you see a word for it. It keeps the best of four styles on each seed.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+function gauss(r) { let u = 0, v = 0; while (u === 0) u = r(); while (v === 0) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const sd = a => { const m = mean(a); return Math.sqrt(mean(a.map(x => (x - m) ** 2))); };
+// ===================== say the word: the ship =====================
+// You never touch a control. Each officer sees one part of what's going on, and you choose who to ask, what the ship should do, and how much to spell out.
+const LEGS = 12, BEATS = 7, HULL = 100, SALVO = 7;
+const OF = ["sen", "tac", "helm", "sig", "eng"], FIELD = { survey: "sen", convoy: "tac", medicine: "helm", talks: "sig", beacon: "eng" };
+// who might be out there. Nobody on the bridge is ever told which one it is until it's over.
+const TY = ["lost", "stranger", "bluffer", "raider", "hunter", "friend"], PRIOR = [.18, .17, .2, .18, .12, .15];
+// what each officer would see if they read it right: sensors = strength, tactical = weapons, helm = movement, signals = voice, counselor = mood
+const SEES = {
+  sen: { n: 3, t: [0, 1, 0, 1, 2, 0] }, tac: { n: 3, t: [0, 1, 2, 2, 0, 0] }, helm: { n: 3, t: [0, 2, 1, 1, 2, 0] }, sig: { n: 4, t: [3, 1, 2, 0, 3, 1] }, cou: { n: 4, t: [0, 1, 0, 2, 3, 3] },
+  rtalk: { n: 3, t: [0, 0, 1, 2, 2, 0] }, rshow: { n: 3, t: [1, 1, 0, 2, 2, 1] } };   // the last two: how they react when you talk, and when you show strength
+const ASK = ["sen", "tac", "helm", "sig", "cou"], ORD = ["talk", "hold", "show", "strike", "leave"], DOES = { talk: "sig", hold: "sen", show: "tac", strike: "tac", leave: "helm" }, FOC = { shields: "eng", weapons: "tac", engines: "helm", scan: "sen" };
+const HP = [20, 60, 36, 72, 115, 20], HIT = [0, 18, 13, 25, 34, 0];
+const WORTH = { helped: 55, contact: 85, drove: 60, beat: 70, slipped: 40, away: 15, left: -45, wary: -10, fired: -120, war: -40, faded: 10, lost: -150 };
+const skillOf = (g, k) => g.sk[k], able = (g, k) => .6 + .7 * g.sk[k] - .22 * g.tired / 100, sure = (g, k) => clamp((k === "cou" ? .68 : .44 + .44 * g.sk[k]) - .14 * g.tired / 100, .4, .95);
+
+function swNew(seed) {
+  const r = rng(seed * 71 + 37), sk = {}; OF.forEach(k => sk[k] = .3 + .55 * r());
+  const g = { seed, r, t: 0, leg: 0, hull: HULL, salvo: SALVO, tired: 10, calls: 2, sk, rec: {}, pts: 0, phase: "leg", E: null, offers: null, log: [], hist: [], over: false, out: null, jobs: [], told: 0, gave: 0, asked: 0, just: null };
+  ASK.forEach(k => g.rec[k] = [0, 0]); g.rival = { type: [2, 3, 4][Math.floor(r() * 3)], met: 0 };
+  // which legs bring company, and when the rival captain turns up
+  const L = Array.from({ length: LEGS }, (_, i) => i), at = []; while (at.length < 7) { const x = L[1 + Math.floor(r() * (LEGS - 1))]; if (!at.includes(x)) at.push(x); } at.sort((a, b) => a - b); g.meet = {}; at.forEach((x, i) => { g.meet[x] = i === 1 || i === 3 || i === 6 ? "rival" : "any"; }); swOffer(g); return g;
+}
+const JOB = { survey: 26, convoy: 38, medicine: 32, talks: 30, beacon: 24, quiet: 0 };
+function swOffer(g) { const r = g.r, k = ["survey", "convoy", "medicine", "talks", "beacon"], o = []; while (o.length < 2) { const x = k[Math.floor(r() * 5)]; if (!o.includes(x)) o.push(x); } o.push("quiet"); g.offers = o; g.phase = "leg"; }
+const jobP = (g, j, k) => clamp(.25 + .6 * g.sk[k] + (FIELD[j] === k ? .15 : -.12) - .2 * g.tired / 100, .05, .97);
+function swMeet(g, kind) { const r = g.r; let ty; if (kind === "rival") { ty = r() < .85 ? g.rival.type : [2, 3, 4][Math.floor(r() * 3)]; } else { let u = r(); ty = PRIOR.findIndex(p => (u -= p) < 0); if (ty < 0) ty = 0; }
+  g.E = { ty, rival: kind === "rival", known: kind === "rival" && g.rival.met > 0, beat: 0, hp: HP[ty], r: 0, nerve: 0, esc: 0, amb: 0, hot: false, ally: 0, att: 2, seen: [], now: {}, moves: [], dmg: 0, shots: 0 }; g.phase = "meet"; swDeal(g); }
+// this beat's readings are fixed before anyone asks, so asking twice in one beat tells you nothing new
+function swDeal(g) { const E = g.E; E.now = {}; E.got = {}; ASK.forEach(k => { const S = SEES[k], a = sure(g, k), t = S.t[E.ty], u = g.r(), w = Math.floor(g.r() * (S.n - 1)); E.now[k] = u < a ? t : w >= t ? w + 1 : w; }); }
+function swPrior(g) { const E = g.E; if (!E.known) return E.rival ? [0, 0, 1 / 3, 1 / 3, 1 / 3, 0] : PRIOR.slice(); return TY.map((_, i) => i < 2 || i > 4 ? 0 : i === g.rival.type ? .9 : .05); }
+// what the readings so far add up to, if you allow for how good each officer is
+function swBelief(g) { const b = swPrior(g); g.E.seen.forEach(([k, v, a]) => { const S = SEES[k]; for (let i = 0; i < 6; i++) b[i] *= S.t[i] === v ? a : (1 - a) / (S.n - 1); }); if (g.E.hot) { b[0] = 0; b[5] = 0; } const T = b.reduce((x, y) => x + y, 0) || 1; return b.map(x => x / T); }
+
+// one beat of the encounter. Returns how it ended, or null if it goes on. Used by the game and by the expert's look ahead.
+function swBeat(q, E, P, F, m, fm, r) {
+  const T = E.ty, ally = E.ally === 1 ? 1 : 0, eng = F === "engines" ? .5 * fm : 0, out = { d: 0, hit: 0, end: null, ev: [] };
+  if (P === "strike" && q.salvo > 0) { q.salvo--; E.shots++; const x = 21 * m * (F === "weapons" ? 1 + .5 * fm : 1) * (ally ? 1.7 : 1) * (.8 + .4 * r()); if (T === 0 || T === 5) { out.end = "fired"; return out; } E.hp -= x; out.hit = x; if (T !== 1) E.nerve += T === 2 ? 1.2 : .35; E.hot = true; if (E.hp <= 0) { out.end = T === 1 ? "war" : T === 2 ? "drove" : "beat"; return out; } }
+  if (P === "talk") { E.r += [1.3, .9, .1, 0, 0, 1.3][T] * m; if (E.hot && T === 1) E.r -= .5; }
+  if (P === "hold") { E.r += [.4, .5, 0, 0, 0, .4][T] * m; }
+  if (P === "show") { const x = m * (F === "weapons" ? 1 + .35 * fm : 1) * (ally ? 1.6 : 1); if (T === 2) E.nerve += 1.1 * x; else if (T === 3) E.nerve += .4 * x; else if (T === 4) E.nerve += ally ? .5 * x : .05; else E.r -= T === 1 ? 1 : .6; if (T === 1 && E.r < -.8) E.hot = true; }
+  if (P === "leave") { E.esc += [1.4, 1.2, 1, .75, .7, 1.4][T] * m + eng; if (E.esc >= 2) { out.end = ["left", "wary", "away", "away", "slipped", "left"][T]; return out; } } else if (F === "engines") E.esc += .35 * fm;
+  if (E.r >= 2.6) { out.end = T === 1 ? "contact" : "helped"; return out; } if (E.r <= -1.7 && (T === 0 || T === 5)) { out.end = "left"; return out; }
+  if (E.nerve >= 2) { out.end = "drove"; return out; }
+  // their move
+  let pa = 0; if (T === 1) pa = E.hot ? .6 : 0; if (T === 2) pa = { talk: .35, hold: .3, show: .15, strike: .55, leave: .6 }[P]; if (T === 3) pa = { talk: .75, hold: .6, show: .55, strike: .85, leave: .6 }[P]; if (T === 4) { E.amb++; pa = E.amb >= 3 || E.hot ? .85 : .1; }
+  if (r() < pa) { const d = HIT[T] * (.75 + .5 * r()) * (F === "shields" ? 1 - .55 * Math.min(1.2, fm) : 1) * (ally ? .65 : 1) * (P === "leave" ? .85 : 1); out.d = d; E.dmg += d; q.hull -= d; if (T !== 1) E.hot = true; if (q.hull <= 0) { out.end = "lost"; return out; } }
+  E.beat++; if (E.ally > 1) E.ally--; if (E.beat >= BEATS) out.end = "faded"; return out;
+}
+function swClose(g, end) { const E = g.E; let w = WORTH[end]; if (E.ty === 4 && end === "beat") w = 110; if (E.ty === 4 && end === "drove") w = 80; g.pts += w; g.log.push({ leg: g.leg, ty: E.ty, rival: E.rival, end, w, beats: E.beat + 1, dmg: E.dmg, seen: E.seen.slice(), moves: E.moves.slice(), shots: E.shots });
+  E.seen.forEach(([k, v]) => { if (!g.rec[k]) return; g.rec[k][1]++; if (SEES[k].t[E.ty] === v) g.rec[k][0]++; }); if (E.rival) g.rival.met++; g.tired = clamp(g.tired + 6 + 2 * E.beat, 0, 100); g.last = { end, w, ty: E.ty, rival: E.rival, seen: E.seen.slice(), dmg: E.dmg }; g.E = null; if (end === "lost") { g.hull = 0; swFin(g, "lost"); return; } swNext(g); }
+function swNext(g) { g.hist.push(g.pts); g.leg++; if (g.leg >= LEGS) return swFin(g, "home"); if (g.leg === 4 || g.leg === 8) { g.phase = "base"; return; } swOffer(g); }
+function swFin(g, out) { g.over = true; g.out = out; g.phase = "end"; if (out === "home") g.pts += Math.round(g.hull * .5) + g.salvo * 4; g.pts = Math.max(0, Math.round(g.pts)); }
+// actions: ["leg", job, officer] | ["ask", who] | ["call"] | ["order", what, power to, spelled out 0/1] | ["base", a, b]
+const BASE = ["repair", "rest", "salvos", "school"];
+function swStep(g, a) {
+  if (g.over) return; const r = g.r; g.just = null;
+  if (g.phase === "leg" && a[0] === "leg") { const j = a[1], k = a[2]; if (!g.offers.includes(j) || (j !== "quiet" && !OF.includes(k))) return; let ok = null, w = 0;
+    if (j === "quiet") g.tired = clamp(g.tired - 28, 0, 100); else { ok = r() < jobP(g, j, k); w = ok ? JOB[j] : Math.round(JOB[j] * .2); g.sk[k] = Math.min(.97, g.sk[k] + (ok ? .045 : .06)); g.tired = clamp(g.tired + 5, 0, 100); g.pts += w; } g.jobs.push({ leg: g.leg, j, k, ok, w }); g.just = { k: "leg", j, o: k, ok, w }; g.t++; if (g.meet[g.leg]) swMeet(g, g.meet[g.leg]); else swNext(g); return; }
+  if (g.phase === "base" && a[0] === "base") { const A = a.slice(1, 3); if (A.length !== 2 || A.some(x => !BASE.includes(x)) || A[0] === A[1]) return; A.forEach(x => { if (x === "repair") g.hull = Math.min(HULL, g.hull + 35); if (x === "rest") g.tired = clamp(g.tired - 45, 0, 100); if (x === "salvos") g.salvo = Math.min(SALVO, g.salvo + 4); if (x === "school") OF.slice().sort((p, q) => g.sk[p] - g.sk[q]).slice(0, 2).forEach(k => g.sk[k] = Math.min(.97, g.sk[k] + .12)); }); g.just = { k: "base", A }; g.t++; swOffer(g); return; }
+  const E = g.E; if (g.phase !== "meet" || !E) return;
+  if (a[0] === "ask") { const k = a[1]; if (!ASK.includes(k) || E.got[k] != null || E.att < 1) return; E.att--; E.got[k] = E.now[k]; E.seen.push([k, E.now[k], sure(g, k), E.beat]); g.asked++; g.just = { k: "ask", who: k }; g.t++; return; }
+  if (a[0] === "call") { if (!g.calls || E.ally) return; g.calls--; E.ally = 3; g.just = { k: "call" }; g.t++; return; }
+  if (a[0] === "order") { const [, P, F, sp] = a; if (!ORD.includes(P) || !FOC[F] || (P === "strike" && !g.salvo) || (sp && E.att < 1)) return; const k = DOES[P], m = sp ? 1 : able(g, k), fm = able(g, FOC[F]), ty = E.ty; if (sp) { E.att--; g.told++; } else { g.gave++; g.sk[k] = Math.min(.97, g.sk[k] + .01); }
+    const h0 = E.hp, o = swBeat(g, E, P, F, m, fm, r); E.moves.push({ P, F, sp: !!sp, d: o.d, hit: o.hit }); g.just = { k: "order", P, F, sp: !!sp, d: o.d, hit: o.hit, ty: o.end ? ty : null, hp: E.hp / HP[ty], came: E.ally === 1 }; g.t++; if (o.end) return swClose(g, o.end); if (P === "talk" || P === "show") { const S = SEES["r" + P], t = S.t[ty], w = Math.floor(r() * 2), v = r() < .8 ? t : w >= t ? w + 1 : w; E.seen.push(["r" + P, v, .8, E.beat]); g.just.rx = v; } E.last = g.just; E.att = 2 + (F === "scan" ? 1 : 0); swDeal(g); }
+}
+
+// ===================== the expert and the beginner =====================
+const KNOW = [["talk", "shields"], ["talk", "shields"], ["show", "weapons"], ["strike", "shields"], ["leave", "engines"], ["talk", "shields"]];
+const FOCS = { talk: ["shields", "scan", "engines"], hold: ["shields", "scan"], show: ["weapons", "shields"], strike: ["weapons", "shields"], leave: ["engines", "shields"] };
+const TAIL = E => E.ty === 1 && E.hot ? ["leave", "engines"] : KNOW[E.ty];
+// play each possible order out against each captain it might be, and weigh the results by how likely each one is
+function weigh(g, n) { const E = g.E, b = swBelief(g), s = rng(g.seed * 13 + g.t * 7 + 5), R = []; const hw = g.leg > 8 ? .7 : 1.1; for (const P of ORD) { if (P === "strike" && !g.salvo) continue; for (const F of FOCS[P]) { let v = 0; for (let ty = 0; ty < 6; ty++) { if (b[ty] < .02) continue; let t = 0; for (let i = 0; i < n; i++) { const q = { hull: g.hull, salvo: g.salvo }, e = { ...E, ty, hp: Math.max(8, HP[ty] - E.moves.reduce((x, m) => x + m.hit, 0)), nerve: E.nerve, r: E.r }; let c = [P, F], end = null, k = 0; while (!end && k++ < 9) { const o = swBeat(q, e, c[0], c[1], able(g, DOES[c[0]]), able(g, FOC[c[1]]), s); end = o.end; c = TAIL(e); if (c[0] === "strike" && !q.salvo) c = ["leave", "engines"]; } let w = WORTH[end]; if (ty === 4 && end === "beat") w = 110; if (ty === 4 && end === "drove") w = 80; t += w - hw * (g.hull - Math.max(0, q.hull)) - 5 * (g.salvo - q.salvo); } v += b[ty] * t / n; } R.push({ P, F, v }); } } return R.sort((x, y) => y.v - x.v); }
+const ent = b => -b.reduce((t, x) => t + (x > 0 ? x * Math.log(x) : 0), 0);
+function gain(g, k) { const b = swBelief(g), S = SEES[k], a = sure(g, k); let t = 0; for (let v = 0; v < S.n; v++) { const q = b.map((x, i) => x * (S.t[i] === v ? a : (1 - a) / (S.n - 1))), Z = q.reduce((x, y) => x + y, 0); if (Z > 0) t += Z * ent(q.map(x => x / Z)); } return ent(b) - t; }
+const swPlay = S => g => {
+  if (g.phase === "leg") { const L = g.offers.filter(j => j !== "quiet"); if (g.tired > S.tired) return ["leg", "quiet", ""]; let b = null; for (const j of L) for (const k of OF) { const v = jobP(g, j, k) * JOB[j] + S.grow * (LEGS - g.leg) * (1 - g.sk[k]); if (!b || v > b.v) b = { v, j, k }; } return ["leg", b.j, b.k]; }
+  if (g.phase === "base") { const w = { repair: Math.min(35, HULL - g.hull) * 1.2, rest: Math.min(45, g.tired) * .7, salvos: Math.min(4, SALVO - g.salvo) * 9, school: g.leg === 4 ? 24 : 14 }; return ["base", ...BASE.slice().sort((a, b) => w[b] - w[a]).slice(0, 2)]; }
+  const E = g.E, b = swBelief(g); if (E.att > 0) { const c = ASK.filter(k => E.got[k] == null).map(k => [k, gain(g, k)]).sort((x, y) => y[1] - x[1]); if (Math.max(...b) < .93 && c.length && !(E.att === 1 && S.spell && spellIt(g))) return ["ask", c[0][0]]; }
+  if (g.calls && !E.ally && b[4] + b[3] > S.call && E.beat < 4) return ["call"]; const w = weigh(g, S.n)[0], sp = E.att > 0 && able(g, DOES[w.P]) < .93 ? 1 : 0; return ["order", w.P, w.F, sp]; };
+const spellIt = g => Math.max(...swBelief(g)) > .8 && able(g, DOES[weigh(g, 6)[0].P]) < .85;
+const SWS = [{ tired: 45, grow: 1, call: .75, n: 14, spell: true }, { tired: 60, grow: 2, call: .6, n: 14, spell: false }, { tired: 35, grow: .5, call: .85, n: 14, spell: true }, { tired: 50, grow: 1.5, call: 2, n: 14, spell: false }];
+// what each officer would do, going only on their own station
+const SAY = { sen: ["show", "hold", "leave"], tac: ["hold", "show", "strike"], helm: ["talk", "strike", "leave"], sig: ["strike", "hold", "show", "talk"], cou: ["talk", "talk", "strike", "leave"] };
+// the beginner: always sends the same best officer, asks tactical, does what tactical says and spells every order out
+function swNaive(g) { if (g.phase === "leg") { const L = g.offers.filter(j => j !== "quiet").sort((a, b) => JOB[b] - JOB[a]); return ["leg", L[0], OF.slice().sort((a, b) => g.sk[b] - g.sk[a])[0]]; } if (g.phase === "base") return ["base", "salvos", "repair"]; const E = g.E; if (E.got.tac == null) return ["ask", "tac"]; const P = SAY.tac[E.got.tac], q = P === "strike" && !g.salvo ? "show" : P; return ["order", q, "weapons", E.att > 0 ? 1 : 0]; }
+function swRun(seed, f) { const g = swNew(seed); let n = 0; while (!g.over && n++ < 600) swStep(g, f(g)); return g; }
+const SWB = {};
+function swBest(seed) { if (SWB[seed]) return SWB[seed]; let b = null; SWS.forEach((S, i) => { const g = swRun(seed, swPlay(S)); if (g.over && (!b || g.pts > b.pts)) b = { i, pts: g.pts, hist: g.hist, log: g.log, out: g.out }; }); return SWB[seed] = b; }
+const swExpert = g => swPlay(SWS[swBest(g.seed).i])(g);
+const swMk = { make: swNew, step: swStep, points: g => g.pts, bots: { expert: g => swExpert(g), naive: swNaive }, floor: 350 };
+
+// ===================== shared =====================
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { c0: swMk };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+
+const BUILD = "ARCD-20261227-2009Z", STAMP = "2026-12-27T20:09:00Z", KEY = "saytheword.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+// ===== ARCD kit: small UI helpers =====
+function stepper(id, label, val, max, help, quick, min) {
+  return `<div class="ctl"><label for="${id}">${label}</label>${help ? `<span class="sub">${help}</span>` : ""}
+    <div class="stepper"><button type="button" data-dec="${id}" aria-label="less">−</button><input id="${id}" type="number" inputmode="numeric" min="${min || 0}" max="${max}" value="${val}"><button type="button" data-inc="${id}" aria-label="more">+</button></div>
+    ${quick ? `<div class="chips">${quick.map(([t, v]) => `<button type="button" class="chip" data-set="${id}" data-v="${v}">${t}</button>`).join("")}</div>` : ""}</div>`;
+}
+function choice(id, label, opts, val, help) {
+  return `<div class="ctl"><span class="lbl">${label}</span>${help ? `<span class="sub">${help}</span>` : ""}<div class="chips" style="margin-top:6px" role="group" aria-label="${esc(label)}">${opts.map(([v, t]) => `<button type="button" class="chip" data-ch="${id}" data-v="${v}" aria-pressed="${String(v) === String(val)}">${t}</button>`).join("")}</div><input type="hidden" id="${id}" value="${val}"></div>`;
+}
+function wire(step) {
+  document.querySelectorAll("[data-dec]").forEach(b => b.onclick = () => { const i = $(b.dataset.dec); i.value = Math.max(+i.min || 0, (+i.value || 0) - ((step || {})[b.dataset.dec] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-inc]").forEach(b => b.onclick = () => { const i = $(b.dataset.inc); i.value = Math.min(+i.max, (+i.value || 0) + ((step || {})[b.dataset.inc] || 1)); i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => { const i = $(b.dataset.set); i.value = b.dataset.v; i.dispatchEvent(new Event("input")); });
+  document.querySelectorAll("[data-ch]").forEach(b => b.onclick = () => { $(b.dataset.ch).value = b.dataset.v; document.querySelectorAll(`[data-ch="${b.dataset.ch}"]`).forEach(x => x.setAttribute("aria-pressed", x === b ? "true" : "false")); $(b.dataset.ch).dispatchEvent(new Event("input")); });
+}
+const num = id => { const el = $(id), v = Math.round(+el.value); return Number.isFinite(v) ? Math.max(+el.min || 0, Math.min(v, +el.max)) : 0; };
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== missions =====
+const M = { c0: { icon: "🛰️", name: "The first tour", tag: "Twelve legs, seven encounters, five stations.", unit: "leg", brief: "You have command of the Ash Wren, a small patrol ship working between Halden Dock and the Far Lamps. The tour is twelve legs long. On each one you pick a job and an officer to lead it. Sometimes you'll have company, and nobody aboard will know who it is. You can't touch the controls. Ask your officers what they see, decide what the ship should do, and give the word." } };
+const ORDER = ["c0"];
+let sel = null;
+// ----- the crew -----
+const CREW = { sen: ["Wen Halloran", "Sensors"], tac: ["Ruk Adeyemi", "Tactical"], helm: ["Teo Varga", "Helm"], sig: ["Pia Norrgard", "Signals"], eng: ["Dov Castellane", "Engineering"], cou: ["Ilo Sunde", "Counselor"], xo: ["Maren Achterberg", "First officer"] };
+const fst = k => CREW[k][0].split(" ")[0], lvl = s => s < .45 ? "Green" : s < .65 ? "Steady" : s < .82 ? "Sharp" : "Superb";
+const REP = {
+  sen: [["Their reactor's barely warm. They couldn't hurt us much if they tried.", "Weak power readings, Captain. That's a small ship, or a tired one."], ["About our size and about our power. It'd be an even match.", "I read them as our equal, near enough."], ["There's far more power in there than that hull should need.", "Big numbers, Captain. Bigger than ours."]],
+  tac: [["No weapons lit. Nothing's pointed at us.", "Their weapons are cold."], ["Something's armed, but it isn't aimed. It could just be nerves.", "They've raised something. I can't tell if it's a shield or a threat."], ["Weapons hot, and we're in the middle of their sights.", "They're armed and tracking us, Captain."]],
+  helm: [["They're drifting. No one's really flying that ship.", "No thrust. They're just falling along."], ["They're closing, fast and straight.", "Coming right at us, Captain, and not slowing."], ["They're keeping their distance. Every time I turn, they turn.", "They're pacing us. Not closer, not farther."]],
+  sig: [["Nothing on any channel. They can hear us, and they're choosing not to answer.", "Silence, Captain. It feels deliberate."], ["They're sending something, but I can't make sense of it. It could be old codes, or no code of ours.", "There's a signal. It's regular, and I can't read a word."], ["They want us to cut engines and hand over our cargo. They said it twice.", "Demands, Captain. Loud ones."], ["It's a distress call. Automatic, on repeat.", "They're calling for help, on the open channel."]],
+  cou: [["Whoever's in command over there is frightened.", "I hear fear in this. It may be hiding under something louder."], ["I don't think this is hostile. They're curious, and unsure of the rules.", "They're watching to see what we do. So would I."], ["That captain has already decided. You won't talk them out of it.", "Very sure of themselves. They've done this before."], ["They're calm. They're waiting for something.", "Patient. Too patient, or simply relieved. I can't tell you which."]] };
+const ADVISE = { talk: ["I'd open a channel.", "I'd talk to them."], hold: ["I'd hold here and watch.", "I'd wait a little."], show: ["I'd show them we're not easy.", "Raise the guns where they can see them."], strike: ["I'd hit first.", "Permission to fire, Captain."], leave: ["I'd get us out of here.", "I'd turn and go."] };
+const TYN = ["a stranded freighter", "strangers from outside the charts", "a bluffer", "a raider", "a hunter lying in wait", "one of our own, badly damaged"], TYH = ["Talk to them", "Talk, and keep the weapons quiet", "Show strength", "Fight, shields up", "Get out early, or call for help", "Talk to them"];
+const ORDN = { talk: ["Talk to them", "Good with anyone who's lost, hurt or new to us."], hold: ["Hold and watch", "Safe with the harmless. It gives an enemy time."], show: ["Show strength", "Stops a bluffer. Scares the innocent."], strike: ["Open fire", "Uses a salvo. There's no taking it back."], leave: ["Break away", "Usually takes two or three rounds. You may be leaving someone behind."] };
+const FOCN = { shields: ["Shields", "Hits hurt about half as much."], weapons: ["Weapons", "Threats and shots land harder."], engines: ["Engines", "Get away sooner."], scan: ["Sensors", "One more question next round."] };
+const JOBN = { survey: ["Chart a dust field", "Slow, careful sensor work."], convoy: ["Escort a grain convoy", "Three fat freighters and a nervous insurer."], medicine: ["Run medicine to a colony", "Fever at Tamsin's Reach. The clock is running."], talks: ["Host a water-rights meeting", "Two moons, one ice ring, no patience."], beacon: ["Mend a dead beacon", "Someone has to go outside and hit it."], quiet: ["Take it quietly", "No job. The crew gets some sleep."] };
+const JOBT = { survey: ["The chart comes back clean and beautiful.", "Half the readings are smeared, and you'll have to send another ship."], convoy: ["All three freighters are delivered, and only one captain complained.", "One freighter wanders off and has to be fetched. You arrive late."], medicine: ["You land with a day to spare. Children wave at the shuttle.", "You arrive late. It still helps, but less than it would have."], talks: ["They sign. Nobody's happy, which probably means it's fair.", "They walk out. You did at least get them into one room."], beacon: ["The beacon lights on the first try. Everyone pretends that's normal.", "It lights, then dies again an hour after you leave."] };
+const SCN = ["A single ship ahead, no flag showing.", "Something has dropped out of the dark, two hours off.", "A shape against the dust, not answering to any schedule.", "There's a ship where there shouldn't be one.", "A contact, dead ahead. The room goes quiet."];
+const ENDT = { helped: ["You brought them in", "They were in real trouble, and you answered."], contact: ["First contact", "Their ship turns slowly, shows you its whole side, and leaves a gift of numbers on the open channel."], drove: ["They backed off", "They break away, and the bridge breathes out."], beat: ["You won the fight", "Their engines go dark. It's over, and you're still here."], slipped: ["You got clear", "You're away before they could close the door."], away: ["You broke away", "You got out. They'll trouble someone else."], left: ["You left them there", "They needed help, and you were the only ship for a week in any direction."], wary: ["They're gone", "They meant no harm, and now they'll remember you as the ones who ran."], fired: ["You fired on people who needed help", "The bridge is silent. There's nothing anyone can say."], war: ["You destroyed a ship that meant no harm", "They'd never met us before. This is how they'll remember it."], faded: ["They slipped away", "You waited too long, and they were gone."], lost: ["The Ash Wren is lost", "The crew gets to the boats. The ship doesn't get home."] };
+const RX = { talk: ["Someone answers. It's a start.", "They talk over you.", "Nothing comes back."], show: ["They waver, and drop back a little.", "They flinch.", "It doesn't move them at all."] };
+const did = j => { const o = CREW[DOES[j.P]], w = { talk: `${fst("sig")} opens a channel.`, hold: "You hold position. Every screen on the bridge is watching.", show: `${fst("tac")} runs out the guns and turns you side-on.`, strike: `${fst("tac")} fires. ${j.hp > .66 ? "It lands, but they're still strong." : j.hp > .33 ? "It bites. They're hurt." : "They're close to breaking."}`, leave: `${fst("helm")} swings the ship around and runs for it.` }[j.P]; return `${j.sp ? `You spell it out step by step for ${fst(DOES[j.P])}. ` : ""}${w}${j.rx != null ? " " + RX[j.P][j.rx] : ""}${j.d > 0 ? ` <b>You're hit.</b> The hull loses ${Math.round(j.d)}.` : ""}${j.came ? " The <b>Long Patience</b> comes up alongside. You're not alone out here now." : ""}`; };
+const RIV = "Captain Vantz";
+// the first officer weighs only what's been said aloud, and trusts every officer the same
+function xo(g) { const E = g.E, b = swPrior(g); E.seen.forEach(([k, v]) => { const S = SEES[k]; for (let i = 0; i < 6; i++) b[i] *= S.t[i] === v ? .62 : .38 / (S.n - 1); }); if (E.hot) b[0] = b[5] = 0; if (!E.seen.length && !E.known) return "\"It could be anyone. Two reports would narrow it down.\""; const o = b.map((x, i) => [x, i]).sort((x, y) => y[0] - x[0]), [p, q] = o; return `"It looks like ${TYN[p[1]]}, and if so I'd say: ${TYH[p[1]].toLowerCase()}. ${q[0] > p[0] * .45 ? `But it could be ${TYN[q[1]]}, and then I'd ${TYH[q[1]].toLowerCase()}.` : "I don't see a close second."}"`; }
+// ----- the view ahead -----
+function view(g) { const E = g.E, r = rng(g.seed * 7 + g.leg * 31 + 3), f = n => n.toFixed(1); let o = `<svg viewBox="0 0 360 170" class="swV" role="img" aria-label="${E ? "The view ahead: one unknown ship" : "The view ahead: open space"}"><rect width="360" height="170" fill="#0a1020"/>`; for (let i = 0; i < 80; i++) o += `<circle cx="${f(r() * 360)}" cy="${f(r() * 170)}" r="${f(.4 + r() * .9)}" fill="#fff" opacity="${f(.25 + r() * .6)}"/>`;
+  const px = 40 + r() * 280, pr = 16 + r() * 34, hue = Math.floor(r() * 360); o += `<circle cx="${f(px)}" cy="${f(26 + r() * 30)}" r="${f(pr)}" fill="hsl(${hue} 32% 34%)"/>`;
+  if (E) { const x = 180 + (r() - .5) * 70, y = 88, k = .8 + E.beat * .09, a = 14 + r() * 16, w = 40 + r() * 26; o += `<g transform="translate(${f(x)} ${y}) scale(${f(k)})"><path d="M${f(-w)} 0L${f(-w * .5)} ${f(-a * .7)}L${f(w * .55)} ${f(-a * .5)}L${f(w)} 0L${f(w * .55)} ${f(a * .5)}L${f(-w * .5)} ${f(a * .7)}Z" fill="#2c3850" stroke="#8fa3cc" stroke-width="1.4"/><path d="M${f(-w * .3)} ${f(-a * .6)}L${f(-w * .1)} ${f(-a * 1.3)}L${f(w * .2)} ${f(-a * .55)}Z" fill="#2c3850" stroke="#8fa3cc" stroke-width="1.2"/><circle cx="${f(-w * .95)}" cy="0" r="3" fill="${E.hot ? "#ff8a5c" : "#9fd0ff"}"/></g>`; if (E.hot) o += `<path d="M${f(x)} ${y + 6}L170 170" stroke="#ff8a5c" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>`; if (E.ally === 1) o += `<path d="M20 150L62 138L96 146L62 156Z" fill="#33506a" stroke="#9fd8c8" stroke-width="1.4"/>`; }
+  o += `<path d="M0 170V150Q180 128 360 150V170Z" fill="#1a2234"/>`; for (let i = 0; i < 9; i++) o += `<rect x="${24 + i * 37}" y="${f(152 - 14 * Math.sin((i + .5) / 9 * Math.PI) + 6)}" width="16" height="4" rx="2" fill="${["#ffb35c", "#7fd0c4", "#9fb8ff"][i % 3]}" opacity=".85"/>`; return o + "</svg>"; }
+const bars = g => `<div class="swB">${[["Hull", g.hull, HULL, g.hull > 60 ? "var(--good)" : g.hull > 30 ? "var(--okc)" : "var(--bad)", Math.round(g.hull)], ["Crew", g.tired, 100, g.tired < 40 ? "var(--good)" : g.tired < 65 ? "var(--okc)" : "var(--bad)", g.tired < 40 ? "Rested" : g.tired < 65 ? "Tired" : "Worn out"], ["Salvos", g.salvo, SALVO, "var(--s1)", g.salvo]].map(([n, v, m, c, t]) => `<div><div class="swL"><span>${n}</span><b>${t}</b></div><div class="swT"><i style="width:${clamp(100 * v / m, 0, 100).toFixed(0)}%;background:${c}"></i></div></div>`).join("")}</div>`;
+const rec = (g, k) => g.rec[k][1] ? `Right ${g.rec[k][0]} of ${g.rec[k][1]} so far` : "No track record yet";
+const lastTell = g => { const L = g.last; if (!L) return ""; const T = ENDT[L.end]; return note(`<b>${T[0]}.</b> ${T[1]} ${L.rival ? `It was ${RIV}, playing ${TYN[L.ty].replace(/ lying in wait$/, "")}.` : `It was ${TYN[L.ty]}.`} <b>${L.w > 0 ? "+" : "−"}${Math.abs(L.w)}</b>${L.seen.some(q => CREW[q[0]]) ? `<br><span class="sub">${L.seen.filter(q => CREW[q[0]]).map(([k, v]) => `${CREW[k][0]} ${SEES[k].t[L.ty] === v ? '<span class="ok">read it right</span>' : '<span class="no">read it wrong</span>'}`).join(". ")}.</span>` : ""}`, L.w < 0 ? "bad" : ""); };
+const jobTell = j => j.k !== "leg" ? "" : j.j === "quiet" ? note("A quiet leg. Somebody finds a pack of cards.") : note(`${CREW[j.o][0]} led it. ${JOBT[j.j][j.ok ? 0 : 1]} <b>+${j.w}</b>`, j.ok ? "" : "warn");
+const pick = (k, v, on, t, s, off) => `<button type="button" class="ghost swP" data-k="${k}" data-v="${v}" aria-pressed="${on}" ${off ? "disabled" : ""}><b>${t}</b>${s ? `<span class="sub">${s}</span>` : ""}</button>`;
+const playSw = () => { const g = G, j = g.just || {}; $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.leg, LEGS, `Leg ${Math.min(g.leg + 1, LEGS)} of ${LEGS}`, `${Math.round(g.pts)} points`); $("pGo").classList.remove("hide"); if (!sel || sel.key !== g.phase + g.leg + (g.E ? g.E.beat : "")) sel = { key: g.phase + g.leg + (g.E ? g.E.beat : ""), a: null, b: null, c: null };
+  const go = (t, ok, a) => { $("pGo").textContent = t; $("pGo").disabled = !ok; $("pGo").onclick = () => act(a()); }, wireP = () => document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const y = window.scrollY; sel[b.dataset.k] = b.dataset.v; playSw(); renderAdvice(); window.scrollTo(0, y); });
+  if (g.phase === "meet") { const E = g.E, first = E.beat === 0;
+    $("pState").innerHTML = view(g) + (first && j.k === "leg" ? jobTell(j) : "") + `<p aria-live="polite">${j.k === "call" ? "Pia sends the call. The <b>Long Patience</b> answers at once. She'll be here in two rounds." : first ? (E.known ? `<b>You know that ship. It's ${RIV}.</b> Last time it was ${TYN[g.rival.type].replace(/ lying in wait$/, "")}. People have habits, but they also learn.` : E.rival ? `${SCN[(g.seed + g.leg) % SCN.length]} The name on the hull has been burned off. This one isn't here by accident.` : SCN[(g.seed + g.leg) % SCN.length]) : did(E.last)}</p>` + bars(g);
+    const heard = E.seen.filter(q => CREW[q[0]] && q[3] < E.beat);
+    $("pCtl").innerHTML = `<h2>Ask your officers</h2><p class="sub" style="margin-top:0">${E.att ? `You have time for <b>${E.att}</b> more question${E.att > 1 ? "s" : ""} this round.` : "No time for more questions. Give the word."} Each officer sees only their own station.</p>${ASK.map(k => E.got[k] != null ? `<div class="swQ on"><b>${CREW[k][0]}</b> <span class="sub">${CREW[k][1]}</span><p>"${REP[k][E.got[k]][(g.seed + g.leg + E.beat) % 2]} ${ADVISE[SAY[k][E.got[k]]][(g.leg + E.beat) % 2]}"</p></div>` : `<button type="button" class="ghost swQ" data-q="${k}" ${E.att ? "" : "disabled"}><b>${CREW[k][0]}</b> <span class="sub">${CREW[k][1]}. ${k === "cou" ? "" : lvl(g.sk[k]) + ". "}${rec(g, k)}</span></button>`).join("")}
+      ${heard.length ? `<details><summary>What you've heard in earlier rounds</summary><ul class="sub">${heard.map(([k, v, , b]) => `<li>Round ${b + 1}, ${CREW[k][1].toLowerCase()}: ${SUM[k][v]}</li>`).join("")}</ul></details>` : ""}
+      <div class="note"><b>${CREW.xo[0]}, first officer:</b> ${xo(g)}</div>
+      <h2 style="margin-top:14px">What should the ship do?</h2><div class="swG">${ORD.map(k => pick("a", k, sel.a === k, ORDN[k][0], ORDN[k][1], k === "strike" && !g.salvo)).join("")}</div>
+      <h2 style="margin-top:14px">Where should the power go?</h2><div class="swG">${Object.keys(FOC).map(k => pick("b", k, sel.b === k, FOCN[k][0], FOCN[k][1])).join("")}</div>
+      ${sel.a ? `<h2 style="margin-top:14px">How will you put it?</h2><div class="swG">${pick("c", "0", sel.c !== "1", `Leave it to ${fst(DOES[sel.a])}`, `${lvl(g.sk[DOES[sel.a]])} at ${CREW[DOES[sel.a]][1].toLowerCase()}${g.tired > 60 ? ", but tired" : ""}. They'll learn from it.`)}${pick("c", "1", sel.c === "1" && E.att > 0, "Spell it out", "Uses a question. Safe with a green officer, but nobody learns.", !E.att)}</div>` : ""}
+      ${g.calls && !E.ally ? `<div style="height:10px"></div><button type="button" class="ghost" id="swC" style="width:100%">Call the Long Patience for help (${g.calls} left this tour)</button>` : E.ally > 1 ? `<p class="sub">The Long Patience is ${E.ally - 1} round${E.ally > 2 ? "s" : ""} away.</p>` : ""}`;
+    document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const y = window.scrollY, s = { ...sel }; act(["ask", b.dataset.q]); if (G && G.E) { sel = s; playSw(); renderAdvice(); window.scrollTo(0, y); } }); if ($("swC")) $("swC").onclick = () => { const y = window.scrollY, s = { ...sel }; act(["call"]); sel = s; playSw(); renderAdvice(); window.scrollTo(0, y); }; wireP();
+    go("Give the word", sel.a && sel.b, () => ["order", sel.a, sel.b, sel.c === "1" && E.att > 0 ? 1 : 0]); }
+  else if (g.phase === "base") { const N = { repair: ["Repair the hull", "Up to 35 back."], rest: ["Shore leave", "Everyone sleeps in a real bed."], salvos: ["Load salvos", "Up to 4 more."], school: ["Send two officers on a course", "The two greenest come back better."] }; if (!sel.l) sel.l = [];
+    $("pState").innerHTML = view(g) + (j.k === "leg" ? jobTell(j) : lastTell(g)) + `<p><b>${g.leg === 4 ? "Halden Dock" : "The Far Lamps"}.</b> You have two days in port, which is time for two things.</p>` + bars(g); $("pCtl").innerHTML = `<h2>Pick two</h2><div class="swG">${BASE.map(k => pick("l", k, sel.l.includes(k), N[k][0], N[k][1])).join("")}</div>`;
+    document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const v = b.dataset.v, y = window.scrollY; sel.l = sel.l.includes(v) ? sel.l.filter(x => x !== v) : sel.l.concat(v).slice(-2); playSw(); renderAdvice(); window.scrollTo(0, y); }); go("Cast off", sel.l.length === 2, () => ["base", ...sel.l]); }
+  else { $("pState").innerHTML = view(g) + (g.last && j.k === "order" ? lastTell(g) : jobTell(j)) + (j.k === "base" ? note("Lines away. The Ash Wren feels lighter.") : "") + `<p>${g.t ? "Fleet has sent the next list." : "Your first morning aboard. Seven people stand up when you walk in, and you wish they wouldn't."} What will you take on, and who leads it?</p>` + bars(g);
+    $("pCtl").innerHTML = `<h2>The job</h2>${g.offers.map(k => pick("a", k, sel.a === k, JOBN[k][0] + (JOB[k] ? ` <span class="nbR sub">up to ${JOB[k]} points</span>` : ""), JOBN[k][1] + (FIELD[k] ? ` Suits ${CREW[FIELD[k]][1].toLowerCase()}.` : ""))).join("")}${sel.a && sel.a !== "quiet" ? `<h2 style="margin-top:14px">Who leads it?</h2><p class="sub" style="margin-top:0">Whoever leads gets better at their own station. That matters when you have company.</p><div class="swG">${OF.map(k => pick("b", k, sel.b === k, CREW[k][0], `${CREW[k][1]}. ${lvl(g.sk[k])}. ${chW(jobP(g, sel.a, k))}`)).join("")}</div>` : ""}`; wireP(); go("Under way", sel.a === "quiet" || (sel.a && sel.b), () => ["leg", sel.a, sel.a === "quiet" ? "" : sel.b]); }
+  $("pChartH").textContent = "Ship's log"; $("pChart").innerHTML = g.log.length ? g.log.slice().reverse().map(L => `<p style="font-size:14px;margin:6px 0">Leg ${L.leg + 1}: ${L.rival ? RIV + ", " : ""}${TYN[L.ty]}. ${ENDT[L.end][0]}. ${L.w > 0 ? "+" : "−"}${Math.abs(L.w)}</p>`).join("") : '<p class="sub">Each encounter is written up here once you know who it was.</p>'; };
+const chW = p => p > .8 ? "Very likely to go well." : p > .62 ? "Likely to go well." : p > .45 ? "Could go either way." : "A stretch for them.";
+const SUM = { sen: ["weaker than us", "about our strength", "much stronger than they look"], tac: ["weapons cold", "something armed but not aimed", "weapons hot and aimed at us"], helm: ["drifting", "closing fast", "keeping their distance"], sig: ["silent", "a signal nobody can read", "making demands", "a distress call"], cou: ["frightened", "curious", "certain", "calm and waiting"] };
+const renderAdvice = () => { const e = $("pAdv"); if (!e || !store.cur || !G || G.over) return; const v = store.cur.adv; const h = v === "coach" ? COACH.c0(G) : v === "nudge" ? NUDGE.c0(G) : null; e.innerHTML = h ? note(`<b class="tag">${v === "coach" ? "Coach" : "Nudge"}</b>${h}`, "adv") : ""; };
+const PLAY = { c0: playSw };
+const COACH = { c0: g => { const a = swExpert(g); if (a[0] === "leg") return a[1] === "quiet" ? "The expert would <b>take it quietly</b>. Tired officers misread things." : `The expert would <b>${JOBN[a[1]][0].toLowerCase()}</b> with <b>${CREW[a[2]][0]}</b> in charge.${FIELD[a[1]] === a[2] ? " It suits them." : " It isn't their usual work, but they'll be sharper for it."}`; if (a[0] === "base") return `The expert would pick <b>${a.slice(1).map(k => ({ repair: "repairs", rest: "shore leave", salvos: "salvos", school: "the course" }[k])).join(" and ")}</b>.`; const b = swBelief(g), i = b.indexOf(Math.max(...b)), i2 = b.map((x, n) => [n === i ? -1 : x, n]).sort((x, y) => y[0] - x[0])[0][1], w = ` Allowing for how reliable each officer is, the likeliest answer is ${TYN[i]}, at about ${pct(b[i])}.${b[i] < .75 ? ` Next is ${TYN[i2]}, at ${pct(b[i2])}, so the expert picks what turns out best across both.` : ""}`; if (a[0] === "ask") return `The expert would ask <b>${CREW[a[1]][0]}</b>. That answer would settle the most.${g.E.seen.length ? w : ""}`; if (a[0] === "call") return `The expert would <b>call the Long Patience</b>.${w} Help takes two rounds to arrive, so call early or not at all.`; return `The expert would <b>${ORDN[a[1]][0].toLowerCase()}</b>, with power to <b>${FOCN[a[2]][0].toLowerCase()}</b>, and ${a[3] ? "spell it out" : `leave the how to ${fst(DOES[a[1]])}`}.${w}`; } };
+const NUDGE = { c0: g => { if (g.phase === "leg") return g.tired > 60 ? "The crew is worn out, and tired officers misread their own screens." : null; if (g.phase !== "meet") return null; const E = g.E, h = {}; E.seen.forEach(q => h[q[0]] = 1); if (sel && sel.a === "strike" && !E.hot && Object.keys(h).filter(k => CREW[k]).length < 3) return "They haven't fired on you, and you've heard from very few people. You can't take a salvo back."; if (E.att === 2 && !E.seen.length) return "Pick two officers whose answers would change your mind."; const k = Object.keys(h).filter(k => CREW[k] && g.rec[k][1] >= 4 && g.rec[k][0] / g.rec[k][1] < .5); if (k.length) return `${fst(k[0])} has been wrong more often than right. Weigh that report accordingly.`; if (h.tac && !h.sig && !h.sen && E.beat > 0) return "Tactical only sees weapons. A frightened ship and a dangerous one can both be armed."; return null; } };
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "command"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.leg + 1, 12) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); if (a[0] !== "ask" && a[0] !== "call") window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = { c0: "asks only tactical" };
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+const GAUGES = { c0: g => { const good = g.log.filter(L => L.w >= 40).length, n = g.log.length || 1, harm = g.log.filter(L => ["fired", "war", "left"].includes(L.end)).length, sp = g.told / Math.max(1, g.told + g.gave), sk = mean(OF.map(k => g.sk[k])); return [
+  { name: "Encounters handled well", v: good / n, good: .8, ok: .55, hi: true, show: `${good} of ${g.log.length}`, dir: "Ideally 80% or more.", why: "The right answer depends on who it is, so this shows how well you read them." },
+  { name: "Harmless ships hurt or abandoned", v: harm, good: 0, ok: 1, hi: false, show: harm, dir: "Ideally none.", why: "Acting too fast costs other people more than it costs you." },
+  { name: "Orders you spelled out", v: sp, good: .25, ok: .5, hi: false, show: pct(sp), dir: "Ideally a quarter or fewer.", why: "It uses up your attention, and officers don't grow." },
+  { name: "Hull at the end", v: g.hull, good: 65, ok: 35, hi: true, show: Math.round(g.hull), dir: "Ideally 65 or more.", why: "A ship that limps home can't answer the next call." },
+  { name: "Your officers' skill", v: sk, good: .75, ok: .62, hi: true, show: lvl(sk).toLowerCase() + ", on average", dir: "Ideally sharp or better.", why: "It grows when you let them lead and leave them to it." }]; } };
+const REVEAL = { c0: g => { $("dRevealH").textContent = "Who it was, and who read it right"; $("dReveal").innerHTML = `<table><tr><th>Leg</th><th style="text-align:left">It was</th><th style="text-align:left">Result</th><th>Points</th></tr>${g.log.map(L => `<tr><td>${L.leg + 1}</td><td style="text-align:left">${L.rival ? RIV + ", " : ""}${TYN[L.ty]}</td><td style="text-align:left">${ENDT[L.end][0]}</td><td>${L.w > 0 ? "+" : "−"}${Math.abs(L.w)}</td></tr>`).join("")}</table><h2 style="margin-top:14px">Your officers' reports</h2><table><tr><th>Officer</th><th>Asked</th><th>Right</th></tr>${ASK.map(k => `<tr><td>${CREW[k][0]}, ${CREW[k][1].toLowerCase()}</td><td>${g.rec[k][1]}</td><td>${g.rec[k][1] ? pct(g.rec[k][0] / g.rec[k][1]) : "–"}</td></tr>`).join("")}</table>`; } };
+const LESSON = { c0: g => `<p>${g.log.some(L => L.end === "fired" || L.end === "war") ? "<b>You fired on someone who meant no harm.</b> Look back at who you'd asked by then, and who you hadn't. " : ""}Every officer told you the truth about one small part. A hot weapon means a raider, or a bluffer. A distress call means someone in trouble, or a trap. The answer was only ever in the combination, and you were the only one placed to put it together.</p><p>Doing it yourself has a price too. Each order you spelled out used up a question, and taught nobody anything.</p><p><b>Carry this out:</b> before a hard call, ask the people whose answers would change your mind, not the ones who speak loudest. Ask what else would look exactly like this. Then say what you want done, and let someone good at it decide how.</p>` };
+
+function chart(el, series, o) {
+  o = o || {};
+  if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
+  const W = Math.max(300, Math.round(el.clientWidth || 640)), H = o.h || 200, L = 40, R = 12, T = 10, B = 26, x0 = o.x0 ?? 1;
+  const n = Math.max(...series.map(s => s.vals.length));
+  let lo = Math.min(0, ...series.flatMap(s => s.vals)), hi = Math.max(1, ...series.flatMap(s => s.vals));
+  const rough = (hi - lo) / 4, mag = Math.pow(10, Math.floor(Math.log10(rough || 1)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(v => v >= rough) || 10 * mag;
+  lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step;
+  const x = i => L + (W - L - R) * (n <= 1 ? 0.5 : i / (n - 1)), y = v => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label || series.map(s => s.name).join(", "))}">`;
+  for (let t = lo; t <= hi + 1e-9; t += step) svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--grid)"/><text x="${L - 6}" y="${y(t) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${+t.toFixed(2)}${o.unit || ""}</text>`;
+  const xt = Math.max(1, Math.ceil(n / Math.max(4, Math.floor((W - L - R) / 48))));
+  for (let i = 0; i < n; i += xt) if (!o.xlabel || x(i) < W - R - 8 * (o.xlabel.length + 3)) svg += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${i + x0}</text>`;
+  svg += `<text x="${W - R}" y="${H - 8}" text-anchor="end" font-size="11" fill="var(--mute)">${o.xlabel || ""}</text>`;
+  series.forEach(s => {
+    const d = s.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(v).toFixed(1)).join("");
+    svg += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${s.w || 2}" stroke-linejoin="round" stroke-linecap="round"${s.dash ? ' stroke-dasharray="5 4"' : ""}/>`;
+    if (s.vals.length === 1) svg += `<circle cx="${x(0)}" cy="${y(s.vals[0])}" r="4" fill="${s.color}"/>`;
+  });
+  svg += `<line class="xh" x1="0" x2="0" y1="${T}" y2="${H - B}" stroke="var(--mute)" visibility="hidden"/><rect x="${L}" y="${T}" width="${W - L - R}" height="${H - T - B}" fill="transparent"/></svg>`;
+  el.innerHTML = (series.length > 1 ? `<div class="legend">${series.map(s => `<span><i style="background:${s.color}"></i>${esc(s.name)}</span>`).join("")}</div>` : "") + svg;
+  const sv = el.querySelector("svg"), xh = sv.querySelector(".xh"); let tip = null;
+  const move = ev => {
+    const r = sv.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    const i = Math.max(0, Math.min(n - 1, Math.round((px - L) / ((W - L - R) / Math.max(1, n - 1)))));
+    xh.setAttribute("x1", x(i)); xh.setAttribute("x2", x(i)); xh.setAttribute("visibility", "visible");
+    if (!tip) { tip = document.createElement("div"); tip.className = "tip"; el.appendChild(tip); }
+    tip.innerHTML = `<b>${esc((o.xlabel || "point").replace(/^./, c => c.toUpperCase()))} ${i + x0}</b>` + series.map(s => `<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color};margin-right:5px"></span>${esc(s.name)}: ${s.vals[i] == null ? "–" : s.vals[i]}${o.unit || ""}`).join("<br>");
+    const lx = x(i) * r.width / W; tip.style.left = Math.min(Math.max(0, lx - 70), r.width - tip.offsetWidth) + "px"; tip.style.top = "22px";
+  };
+  sv.addEventListener("pointermove", move); sv.addEventListener("pointerdown", move);
+  sv.addEventListener("pointerleave", () => { xh.setAttribute("visibility", "hidden"); if (tip) { tip.remove(); tip = null; } });
+}
+function multiples(el, series, xlabel, x0) {
+  el.innerHTML = series.map((s, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${esc(s.name)}</b></div><div class="chart" data-mi="${i}"></div>`).join("");
+  series.forEach((s, i) => chart(el.querySelector(`[data-mi="${i}"]`), [s], { h: 120, xlabel, x0 }));
+}
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

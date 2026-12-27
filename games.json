@@ -20,6 +20,7 @@
    {"file": "clipmind.html", "name": "ClipMind", "about": "One long game about a machine that makes paperclips and doesn't stop.", "skills": ["systems"], "missions": {"*": "The long game"}},
    {"file": "square-law.html", "name": "Square Law", "about": "Build, scout and fight in a strategy game against hidden opponents.", "skills": ["opponent", "plan"], "missions": {"*": "The campaign"}}]},
  {"name": "Emergencies and command", "games": [
+   {"file": "say-the-word.html", "name": "Say the Word", "about": "Captain a patrol ship you can't touch the controls of. Ask your officers, work out who's out there, and give the word.", "skills": ["people", "evidence"], "missions": {"c0": "The first tour"}},
    {"file": "command.html", "name": "Command", "about": "Plan, give clear intent, and build an organization while the emergency grows.", "skills": ["people", "plan"], "missions": {"tp": "Time to plan", "mil2": "Radios down", "ics1": "First on scene", "ics2": "It keeps growing"}},
    {"file": "reset.html", "name": "Reset", "about": "The first seconds after a shock, and how to get your judgment back.", "skills": ["people"], "missions": {"ef": "Dead air", "sh": "The horn", "na": "The needle drops", "wr": "Wires!"}}]},
  {"name": "Air, sea and underground", "games": [
