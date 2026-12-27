@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Lure</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261227-2257Z | SHIPPED: 2026-12-27T22:57:22Z -->
+<meta name="build-id" content="ARCD-20261227-2257Z">
+<meta name="shipped-utc" content="2026-12-27T22:57:22Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -141,6 +141,11 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.pk{display:block;width:100%;text-align:left;min-height:56px;margin-top:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px;padding:10px 12px;cursor:pointer}
+.pk .sub{display:block;margin:2px 0 0}.pk[aria-pressed=true]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.acts.one{grid-template-columns:1fr}.acts.one button{text-align:left}
+.vlog{margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.5}.vlog li{margin:6px 0}
+.push{display:flex;gap:12px;align-items:center;border:1.5px solid var(--acc);border-radius:14px;padding:12px;background:var(--chip);font-size:15px}.push .pi{font-size:24px}.push .ad{font-size:13px;color:var(--ink2);margin-top:2px}
 </style>
 </head>
 <body>
@@ -179,14 +184,19 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <details open><summary>Recognition training helps less than you'd hope</summary><p>A 2025 study at UC San Diego Health ran ten simulated phishing campaigns against more than 19,500 employees over eight months. Recently completing the annual awareness training made no measurable difference to who clicked. Training shown right after someone clicked a simulated phish reduced later clicks by only about 2%, and most people spent under a minute on it. Click rates depended far more on the lure than on the person: about 2% for a fake password-change notice, about 31% for a fake vacation-policy update. Over eight months, more than half of employees clicked at least once.</p><p>The researchers' advice was to put more weight on technical defences. That is why this game scores procedure and not just spotting: you can't out-squint a lure sent from a real, compromised account.</p></details>
     <details><summary>What the losses look like</summary><p>The FBI's Internet Crime Complaint Center (IC3) recorded $16.6 billion in reported losses in 2024. Phishing and spoofing was the most-reported crime type, with about 193,000 complaints. Business email compromise, where criminals redirect payments by impersonating vendors or executives, accounted for about $2.8 billion across about 21,000 complaints.</p></details>
     <details><summary>Phone and video</summary><p>In 2023, attackers reportedly got into a major casino and hotel company by calling its IT help desk while posing as an employee, using details found online. The company later estimated the incident's cost at around $100 million. In early 2024, an employee of the engineering firm Arup in Hong Kong paid out about US$25 million after a video call in which the "CFO" and other colleagues were deepfakes.</p></details>
+    <details><summary>Can you hear a cloned voice?</summary><p>Mostly not. In a 2025 study at UC Berkeley, people played a real voice next to its clone could tell they weren't the same person only about 20% of the time. Asked whether a single clip was fake, they were right about 60% of the time, where guessing gets 50%. Those were short clips from one cloning service, heard by strangers. Someone who knows the voice well may do better, but it's a poor thing to bet money on.</p></details>
+    <details><summary>The question that stopped a fake CEO</summary><p>In July 2024 a Ferrari executive got messages from an unknown number, then a call in the chief executive's voice, southern Italian accent included, about a secret deal. The executive asked which book the boss had recommended a few days earlier. The caller hung up. It worked because the answer had never been anywhere an attacker could look.</p></details>
+    <details><summary>Worn down by prompts</summary><p>At Uber in 2022, an attacker had a contractor's password, probably bought after malware took it from their own device. Each sign-in try sent the contractor an approval request. They refused at first and finally accepted one. At Cisco the same year, an attacker combined floods of prompts with several days of phone calls from people posing as support, until one was accepted, then added devices of their own. CISA calls this MFA fatigue or push bombing.</p></details>
   </div>
   <div class="card"><h2>The habits this game trains</h2>
     <details open><summary>Verify through a channel you already have</summary><p>Call the vendor on the number in your vendor file. Call your manager on the number in your contacts. Call back the employee on the directory number. Check your bank in its app or on the number on your card. Never use the phone number, link or reply address in the message itself; if it's an attack, that's the attacker.</p></details>
+    <details><summary>Agree a word before you need it</summary><p>The FBI suggests a secret word or phrase with your family, to check who's calling. The same idea works between a finance team and the people who can ask it for money. Agree it in person. If it's ever said on a call you're unsure of, change it.</p></details>
+    <details><summary>If you didn't start it, someone has your password</summary><p>A prompt only appears after the right password has gone in. Saying no keeps them out for now. Telling the help desk gets the password changed, and CISA advises companies to look into denied prompts for the same reason.</p></details>
     <details><summary>Report early</summary><p>Most phishing goes to many people at once. One early report lets the security team pull the message from everyone's inbox. In the game, the earlier you report, the more colleagues you protect.</p></details>
     <details><summary>Codes are keys</summary><p>A one-time code is the last lock on an account. If someone asks you for one, they already have the password. No real company, bank or IT team will ask you to read a code back to them.</p></details>
     <details><summary>Red flags help, but don't rely on them</summary><p>Lookalike domains, mismatched links, odd attachments, personal addresses for executives, "new number" texts, secrecy and pressure are all worth noticing. But real senders sometimes look suspicious (marketing trackers, survey vendors, travelling executives), and the most expensive attacks often show no flags at all.</p></details>
     <details><summary>Help desk and finance controls</summary><p>Reset passwords and MFA only after a callback to the number on file, and require a manager's approval for MFA resets. Caller ID can be spoofed. Change bank details only after a callback, with a second approver. "Skip the process, it's urgent" is a request to remove the control.</p></details>
-    <details><summary>Technical controls that do the heavy lifting</summary><p>Phishing-resistant MFA (security keys, passkeys) can't be phished the way codes and pushes can; CISA recommends it. Number matching stops blind approval of push prompts. Password managers that only fill on the correct domain refuse to type your password into a lookalike page. Email authentication (SPF, DKIM, DMARC) blocks spoofing of your own domain, but can't stop mail from a real account that's been compromised.</p></details>
+    <details><summary>Technical controls that do the heavy lifting</summary><p>Phishing-resistant MFA (security keys, passkeys) can't be phished the way codes and pushes can; CISA recommends it. Number matching stops blind approval of push prompts; CISA calls it a good stopgap, not as strong as phishing-resistant MFA. Password managers that only fill on the correct domain refuse to type your password into a lookalike page. Email authentication (SPF, DKIM, DMARC) blocks spoofing of your own domain, but can't stop mail from a real account that's been compromised.</p></details>
   </div>
   <div class="card"><h2>About escape rooms and games for security</h2><p class="sub" style="margin-top:0">Escape rooms and games are used in security awareness because people learn by doing and talk about it afterwards. The evidence on lasting behaviour change from any awareness format is limited, and this game doesn't claim to change anyone's clicking. What it can do is make the procedures familiar: verify, report, never pass on a code.</p></div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
@@ -195,6 +205,13 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <li>CISA, NSA, FBI and MS-ISAC, <a href="https://www.cisa.gov/resources-tools/resources/phishing-guidance-stopping-attack-cycle-phase-one" target="_blank" rel="noopener"><i>Phishing Guidance: Stopping the Attack Cycle at Phase One</i></a> (2023).</li>
     <li>CISA, <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf" target="_blank" rel="noopener"><i>Implementing Phishing-Resistant MFA</i></a> (fact sheet, 2022).</li>
     <li>FTC <a href="https://consumer.ftc.gov/articles/how-recognize-report-spam-text-messages" target="_blank" rel="noopener">consumer advice on text message scams</a>; forward spam texts to 7726 (SPAM) in the US.</li>
+    <li>Barrington, S., Cooper, E. &amp; Farid, H. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11958761/" target="_blank" rel="noopener">People are poorly equipped to detect AI-powered voice clones</a>. <i>Scientific Reports</i>, 2025. Short version: <a href="https://www.ischool.berkeley.edu/news/2025/berkeley-researchers-discover-people-are-poorly-equipped-detect-ai-powered-voice-clones" target="_blank" rel="noopener">UC Berkeley news</a>.</li>
+    <li>FBI IC3, <a href="https://www.ic3.gov/PSA/2024/PSA241203" target="_blank" rel="noopener">Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud</a> (December 2024).</li>
+    <li>MIT Sloan Management Review, <a href="https://sloanreview.mit.edu/article/how-ferrari-hit-the-brakes-on-a-deepfake-ceo/" target="_blank" rel="noopener">How Ferrari Hit the Brakes on a Deepfake CEO</a>.</li>
+    <li>Hong Kong Free Press (February 5, 2024) <a href="https://hongkongfp.com/2024/02/05/multinational-loses-hk200-million-to-deepfake-video-conference-scam-hong-kong-police-say/" target="_blank" rel="noopener">Multinational loses HK$200 million to deepfake video conference scam</a>.</li>
+    <li>Uber, <a href="https://www.uber.com/newsroom/security-update/" target="_blank" rel="noopener">Security update</a> (September 2022).</li>
+    <li>Cisco Talos (August 10, 2022) <a href="https://blog.talosintelligence.com/recent-cyber-attack/" target="_blank" rel="noopener">on the attack against Cisco</a>.</li>
+    <li>CISA, <a href="https://www.cisa.gov/sites/default/files/publications/fact-sheet-implement-number-matching-in-mfa-applications-508c.pdf" target="_blank" rel="noopener"><i>Implementing Number Matching in MFA Applications</i></a> (fact sheet, October 2022).</li>
   </ul></div>
 </section>
 
@@ -205,7 +222,9 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A teaching model. Each mission deals a seeded mix of real and malicious messages from a larger pool. Actions cost attention: doing what's asked 2 minutes, verifying through a known channel 6, reporting 1, ignoring 0. When attention runs out, the rest go unanswered. Points: real work done +15; real work missed −12; false alarm −6 to −15; doing what an attack asks loses 12 to 60 depending on what it gets (a reply, a click, a login, a code, an install, a reset, a payment); catching an attack earns 10 plus a share for colleagues protected, which shrinks the later you act. Doing what an attack asks shows nothing at the time, just as in real life; you find out in the debrief. The expert can't see the truth: it reports anything with visible warning signs, calls back on every reset request, verifies every high-stakes request that looks clean, and otherwise carries on. You can beat it.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A teaching model. Each mission deals a seeded mix of real and malicious messages from a larger pool. Actions cost attention: doing what's asked 2 minutes, verifying through a known channel 6, reporting 1, ignoring 0. When attention runs out, the rest go unanswered. Points: real work done +15; real work missed −12; false alarm −6 to −15; doing what an attack asks loses 12 to 60 depending on what it gets (a reply, a click, a login, a code, an install, a reset, a payment); catching an attack earns 10 plus a share for colleagues protected, which shrinks the later you act. Doing what an attack asks shows nothing at the time, just as in real life; you find out in the debrief. The expert can't see the truth: it reports anything with visible warning signs, calls back on every reset request, verifies every high-stakes request that looks clean, and otherwise carries on. You can beat it.</p>
+    <p class="sub"><b>The voice you know:</b> each request has its own chance of being a clone, from 5% to 80%, set before the call and never shown until the debrief. The 80% for "sounds right" follows the Berkeley study; every other chance is my estimate. Each minute of checking costs 0.8 points. The expert looks ahead through every order of checks and picks the best plan on average, so luck can put you above it.</p>
+    <p class="sub"><b>Approve?:</b> five password thefts hit across six days. Points: your own sign-ins +10 (+6 when tired), a report +6 to +16, letting someone in −35 and −8 for each moment they stay. Colleagues cost 16 points per theft, 7 with number matching, none where passkeys are in use. Denying a flood while tired has a 35% chance of a wrong tap. All of these numbers are invented for the game. The expert only uses what's on your screen.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -454,9 +473,194 @@ function hintFor(g) {
 }
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+
+// ---------- the voice you know: cloned voices ----------
+// The words of every call are the same whether the caller is real or a clone, so the words can't give it away.
+// p = how often a request like this turns out to be a clone in this game; loss / gain / hurt are in points.
+const VWHO = {
+  cfo: { role: "the finance chief", pub: "Hours of conference talks online", can: "Send money" },
+  boss: { role: "your manager", pub: "A few webinars online", can: "Ask for files, codes, favors" },
+  it: { role: "the IT lead", pub: "Almost nothing online", can: "Get software onto your laptop" },
+  rep: { role: "your contact at a supplier", pub: "A voicemail greeting", can: "Change where payments go" },
+  sib: { role: "your sibling", pub: "Lots of videos on social media", can: "Ask you for anything" },
+  emp: { role: "a driver", pub: "Almost nothing online", can: "Ask for gate codes and card numbers" }
+};
+const VORD = ["cfo", "boss", "it", "rep", "sib", "emp"];
+const VOICE = [
+  { w: "cfo", s: "A deposit, today", p: .75, loss: 60, gain: 14, hurt: 12, num: "a number you don't have", v: "I'm closing something and I need a deposit out today. It's a new account, I'll text you the details. Keep it between us until it's announced.", part: "Set it up, but leave it unapproved", ask: "a payment to a new account" },
+  { w: "cfo", s: "Kestrel's invoice", p: .2, loss: 9, gain: 12, hurt: 10, num: "their usual number", v: "Kestrel's invoice is sitting in your queue and they're holding a delivery. Same account as always. Can you release it this morning?", part: "Move it to the top of today's run", ask: "a payment to an account already on file" },
+  { w: "cfo", s: "Video call, three people", p: .8, loss: 60, gain: 12, hurt: 10, num: "a meeting link", v: "Thanks for joining. You know everyone here. We need fifteen transfers out today to five accounts. I'll put them in the chat.", part: "Enter the transfers and send them for a second approval", ask: "fifteen transfers" },
+  { w: "boss", s: "A code on your phone", p: .7, loss: 40, gain: 8, hurt: 6, num: "their usual number", v: "My laptop's dead and I'm locked out of the shared account. You'll get a code in a second. Just read it to me.", part: "Offer to sign in and send what they need", ask: "a sign-in code" },
+  { w: "boss", s: "Move tomorrow's meeting", p: .05, loss: 2, gain: 10, hurt: 8, num: "their usual number", v: "Can you push tomorrow's eight o'clock to nine and let the team know? I'm stuck on the road.", part: "Message the team that it might move", ask: "a meeting change" },
+  { w: "boss", s: "The staff list", p: .5, loss: 28, gain: 8, hurt: 6, num: "a number you don't have", v: "HR's chasing me. Can you send the staff list with home addresses to my personal email? I can't get into the work one from here.", part: "Put it in the shared folder instead", ask: "everyone's home address" },
+  { w: "it", s: "Something on your laptop", p: .6, loss: 40, gain: 10, hurt: 8, num: "an internal extension", v: "We're seeing something odd on your machine. I need you to install our support tool so I can take a look. I'll read you the address.", part: "Unplug from the network and wait for them", ask: "an install" },
+  { w: "it", s: "The sticker on your laptop", p: .25, loss: 4, gain: 7, hurt: 5, num: "an internal extension", v: "I'm doing the equipment count. Can you read me the asset number on the sticker under your laptop?", part: "Say you'll send it in the IT chat", ask: "an equipment number" },
+  { w: "rep", s: "New bank details", p: .65, loss: 50, gain: 12, hurt: 12, num: "their usual number", v: "We've moved banks. I'll send the new details over now. Could you use them for this week's payment? The old account closes on Friday.", part: "Log the change and hold the payment", ask: "a change of bank account" },
+  { w: "rep", s: "Truck at the gate", p: .1, loss: 6, gain: 12, hurt: 12, num: "their usual number", v: "Our truck's at your gate an hour early. Any chance you could open dock four so he's not blocking the road?", part: "Send someone out to look first", ask: "an open dock" },
+  { w: "sib", s: "I need money now", p: .55, loss: 35, gain: 25, hurt: 30, num: "a number you don't have", v: "It's me. I've had an accident, I'm okay, but my phone's smashed and they won't release the car until I pay. Can you send fifteen hundred right now? Please.", part: "Say you'll pay the garage directly, by card", ask: "$1,500" },
+  { w: "sib", s: "Can you get the kids?", p: .08, loss: 2, gain: 20, hurt: 25, num: "their usual number", v: "I'm stuck at work. Can you get the kids at three thirty? I'll owe you.", part: "Ask the neighbor to wait with them", ask: "a school pickup" },
+  { w: "emp", s: "Stuck at a fuel stop", p: .45, loss: 25, gain: 16, hurt: 16, num: "a number you don't have", v: "The fuel card's been declined and I'm blocking the pump. Can you read me the company card number so I can get moving?", part: "Offer to pay the station by phone", ask: "a card number" },
+  { w: "emp", s: "The gate code", p: .35, loss: 20, gain: 10, hurt: 8, num: "their usual number", v: "They changed the gate code over the weekend and I'm outside. What is it now?", part: "Send someone to open the gate", ask: "the gate code" }
+];
+// pr = chance of the reassuring answer if the caller is real; pc = the same for a clone
+const VMOVE = {
+  listen: { min: 1, live: true, pr: .9, pc: .8 },
+  fact: { min: 1, live: true, pr: .95, pc: .8 },
+  priv: { min: 2, live: true, pr: .85, pc: .2 },
+  word: { min: 1, live: true, pr: .97, pc: 0 },
+  back: { min: 4, live: false, pr: .85, pc: .55, sure: true },
+  second: { min: 4, live: false, pr: .7, pc: .7, sure: true }
+};
+const VMIN = 0.8, VCATCH = 8, VEND = ["do", "part", "refuse"];
+const VSIB = ["Noor", "Ines", "Wren", "Carla"], VREP = ["Hugo", "Petra", "Sol", "Anton"];
+function voiceNew(seed) {
+  const r = rng(seed * 41 + 77), c = ctxNew(r), nm = { cfo: c.cfo, boss: c.boss, it: c.it, rep: pickR(r, VREP), sib: pickR(r, VSIB), emp: c.emp };
+  // one or two calls from each person, eight in all
+  const by = VORD.map(w => shuffleR(r, VOICE.filter(x => x.w === w)));
+  let set = by.map(a => a[0]); set = set.concat(shuffleR(r, by.flatMap(a => a.slice(1))).slice(0, 2));
+  const calls = shuffleR(r, set).map((x, k) => { const u = {}; const mal = r() < x.p; for (const m in VMOVE) u[m] = r(); return { ...x, k, mal, u, ask1: 2 + Math.floor(r() * 2) }; });
+  return { kind: "voice", m: "voice", seed, c, nm, calls, msgs: calls, words: null, t: 0, mins: 0, st: null, hist: [], over: false };
+}
+function vState(g) { const q = g.calls[g.t]; return { p: q.p, used: [], left: q.ask1, live: true, word: g.words.includes(q.w), min: 0, log: [], regret: 0 }; }
+function vAct(q, s) { return Object.keys(VMOVE).filter(m => !s.used.includes(m) && (VMOVE[m].live ? s.live && s.left > 0 && (m !== "word" || s.word) : true)); }
+function vVal(q, p, a) { return a === "do" ? -p * q.loss + (1 - p) * q.gain : a === "part" ? -p * .1 * q.loss + (1 - p) * .5 * q.gain : p * VCATCH - (1 - p) * q.hurt; }
+function vBayes(p, m, good) { const M = VMOVE[m], a = good ? M.pc : 1 - M.pc, b = good ? M.pr : 1 - M.pr, d = p * a + (1 - p) * b; return d > 0 ? p * a / d : p; }
+function vNext(s, m) { return { ...s, used: s.used.concat(m), left: VMOVE[m].live ? s.left - 1 : s.left, live: s.live && VMOVE[m].live }; }
+// expected value of the best plan from here, by looking ahead through every order of checks
+function vBest(q, s, dep) {
+  let best = { a: "refuse", v: -1e9 };
+  for (const a of VEND) { const v = vVal(q, s.p, a); if (v > best.v) best = { a, v }; }
+  if (dep <= 0 || s.p <= 0.0001 || s.p >= 0.9999) return best;
+  for (const m of vAct(q, s)) { const v = vQ(q, s, m, dep); if (v > best.v + 1e-9) best = { a: m, v }; }
+  return best;
+}
+function vQ(q, s, m, dep) {
+  if (VEND.includes(m)) return vVal(q, s.p, m);
+  const M = VMOVE[m], n = vNext(s, m), cost = M.min * VMIN;
+  if (M.sure) { // reached: you learn the truth. Not reached: only the silence is a clue
+    const reach = s.p * M.pc + (1 - s.p) * M.pr, pm = s.p * M.pc, un = 1 - reach;
+    return -cost + pm * VCATCH + (reach - pm) * q.gain + (un > 0 ? un * vBest(q, { ...n, p: vBayes(s.p, m, false) }, dep - 1).v : 0);
+  }
+  const g = s.p * M.pc + (1 - s.p) * M.pr;
+  return -cost + g * vBest(q, { ...n, p: vBayes(s.p, m, true) }, dep - 1).v + (1 - g) * vBest(q, { ...n, p: vBayes(s.p, m, false) }, dep - 1).v;
+}
+const VDEP = 4;
+function voiceStep(g, act) {
+  if (!g.words) { g.words = (Array.isArray(act && act.words) ? act.words : []).filter(w => VWHO[w]).slice(0, 2); g.st = vState(g); return { setup: true }; }
+  const q = g.calls[g.t], s = g.st; let a = act;
+  if (!VEND.includes(a) && !vAct(q, s).includes(a)) a = "refuse";
+  s.regret += Math.max(0, vBest(q, s, VDEP).v - vQ(q, s, a, VDEP));
+  if (!VEND.includes(a)) {
+    const M = VMOVE[a], good = q.u[a] < (q.mal ? M.pc : M.pr);
+    s.min += M.min; g.mins += M.min;
+    const n = vNext(s, a); s.used = n.used; s.left = n.left; s.live = n.live;
+    if (M.sure && good) s.p = q.mal ? 1 : 0; else s.p = vBayes(s.p, a, good);
+    const e = { m: a, good, sure: !!(M.sure && good), mal: M.sure && good ? q.mal : null }; s.log.push(e); return e;
+  }
+  const v = q.mal ? (a === "do" ? -q.loss : a === "part" ? -.1 * q.loss : VCATCH) : (a === "do" ? q.gain : a === "part" ? .5 * q.gain : -q.hurt);
+  const h = { k: g.t, a, mal: q.mal, pts: v - s.min * VMIN, raw: v, min: s.min, p: s.p, log: s.log, regret: s.regret };
+  g.hist.push(h); g.t++; if (g.t >= g.calls.length) { g.over = true; g.st = null; } else g.st = vState(g);
+  return { end: true, h };
+}
+function voicePoints(g) { return Math.max(1, Math.round(100 + g.hist.reduce((s, h) => s + h.pts, 0))); }
+// which two people are worth a code word: the gain in expected value over everything they might ask
+let VWV = null;
+function wordValue() {
+  if (VWV) return VWV; VWV = {};
+  for (const w of VORD) { const T = VOICE.filter(x => x.w === w); VWV[w] = mean(T.map(q => { const s = { p: q.p, used: [], left: 2, live: true, word: false }; return vBest(q, { ...s, word: true }, 3).v - vBest(q, s, 3).v; })) * (T.length > 2 ? 8 / 6 : 1); }
+  return VWV;
+}
+function bestWords() { const v = wordValue(); return VORD.slice().sort((a, b) => v[b] - v[a]).slice(0, 2); }
+function voiceBot(seed, bot) {
+  const g = voiceNew(seed); voiceStep(g, { words: bot === "expert" ? bestWords() : [] });
+  while (!g.over) { const q = g.calls[g.t], s = g.st; if (bot === "expert") voiceStep(g, vBest(q, s, VDEP).a); else { const e = s.used.length ? null : voiceStep(g, "listen"); if (e) voiceStep(g, e.good ? "do" : "refuse"); } }
+  return g;
+}
+
+// ---------- approve? : a week of sign-in prompts ----------
+const PSLOT = ["Morning", "Afternoon", "Night"], PDAY = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+const PFIX = {
+  none: { n: "Nothing for now", c: 0 },
+  long: { n: "Longer passwords", c: 4 },
+  nm: { n: "Number matching", c: 5 },
+  key: { n: "Passkeys", c: 10 }
+};
+const PCAMP = [["mail", 0], ["portal", 1], ["mail", 2], ["mail", 1], ["portal", 2]], PLOSS = { none: 16, nm: 7, key: 0 }, PBLOCK = 13;
+const PCITY = ["Columbus", "Dayton", "Toledo"], PFAR = ["Vilnius", "Porto", "Denver", "Hanoi"];
+function pushNew(seed) {
+  const r = rng(seed * 53 + 19), c = ctxNew(r), home = pickR(r, PCITY);
+  // five separate thefts of a password. Two are for an old site that can't use passkeys
+  const starts = [r() < .5 ? 0 : 1, 3 + Math.floor(r() * 3), 7 + Math.floor(r() * 2), 10 + Math.floor(r() * 2), 13 + Math.floor(r() * 3)], u = PCAMP.map(() => r());
+  const roll = Array.from({ length: 18 }, () => ({ a: r(), b: r(), c: r(), d: r(), e: r(), n: 10 + Math.floor(r() * 90), m: 10 + Math.floor(r() * 90) }));
+  const g = { kind: "push", m: "push", seed, c, home, starts, u, roll, t: 0, total: 18, stolen: false, target: "", esc: 0, inside: 0, nm: false, key: false, sleep: 100, checked: false, choose: false, reported: 0, fixes: [], hist: [], ev: null, over: false, blocked: 0, msgs: { length: 18 } };
+  pushEvent(g); return g;
+}
+function pushEvent(g) {
+  const R = g.roll[g.t], sl = g.t % 3, ci = g.starts.indexOf(g.t); g.checked = false; let blockedNow = false;
+  if (ci >= 0) {
+    const [tg, es] = PCAMP[ci], how = tg === "mail" && g.key ? "key" : g.nm ? "nm" : "none", n = how === "key" ? 0 : how === "nm" ? 1 + Math.floor(g.u[ci] * 2) : 3 + Math.floor(g.u[ci] * 4);
+    g.wave = { how, n, app: tg }; g.hist.push({ wave: true, how, n, app: tg, t: g.t, pts: how === "key" ? PBLOCK : -PLOSS[how] });
+    if (how === "key") { blockedNow = true; g.blocked++; } else if (!g.inside) { g.stolen = true; g.target = tg; g.esc = es; }
+  } else g.wave = null;
+  let k;
+  const live = g.stolen && !g.inside && (ci >= 0 || R.a < .72 || sl === 2);
+  if (live) {
+    if (sl === 2) k = "flood";
+    else if (g.esc === 0) k = "stray";
+    else if (g.esc === 1) k = R.b < .5 ? "pair" : "late";
+    else k = R.b < .62 ? "fakecall" : "late";
+  } else if (g.reported && g.reported === g.t && sl !== 2) k = "realcall";
+  else k = sl === 2 ? (R.b < .5 ? "own" : "sync") : R.b < .28 ? "own" : R.b < .5 ? "odd" : R.b < .68 ? "sync" : R.b < .82 ? "late" : "youcalled";
+  const app = live ? g.target : g.key ? "portal" : R.c < .75 ? "mail" : "portal";
+  const far = pickR(() => R.d, PFAR), bad = ["stray", "flood", "fakecall", "pair"].includes(k) || (k === "late" && live);
+  g.ev = { k, bad, live, app, day: PDAY[Math.floor(g.t / 3)], slot: PSLOT[sl], night: sl === 2, city: k === "odd" ? far : bad ? (R.e < .5 ? far : g.home) : g.home, n: R.n, m: R.m === R.n ? (R.m % 89) + 10 : R.m, count: 6 + Math.floor(R.c * 30) + 6 * g.esc, blockedNow, clue: g.inside > 0 };
+}
+function pushStep(g, act) {
+  if (g.choose) { const f = String(act).slice(2), F = PFIX[f] ? f : "none"; const dup = (F === "nm" && g.nm) || (F === "key" && g.key), use = dup ? "none" : F; g.fixes.push({ t: g.t, f: use }); if (use === "nm") g.nm = true; if (use === "key") { g.key = true; if (g.stolen && g.target === "mail" && !g.inside) { g.stolen = false; g.blocked++; } } g.hist.push({ fix: use, t: g.t, pts: -PFIX[use].c }); g.choose = false; pushEvent(g); return { fix: use }; }
+  const e = g.ev, R = g.roll[g.t]; let a = pushActs(g).includes(act) ? act : "deny";
+  if (a === "check") { g.checked = true; g.hist.push({ t: g.t, k: e.k, a, bad: e.bad, pts: -2, note: true }); return { check: true, bad: e.bad, k: e.k }; }
+  const tired = g.sleep < 45, w = tired ? .6 : 1; let pts = 0, out = "", let_in = false, slip = false;
+  if (e.bad) {
+    if (e.k === "pair") {
+      if (a === "approve") { if (g.nm || g.checked || R.c < .5) { pts = 10 * w; out = g.nm ? "matched" : g.checked ? "picked" : "lucky"; } else let_in = true; }
+      else if (a === "deny") { pts = -2; out = "both"; }
+      else { pts = 10 * w + 8; out = "reported"; }
+    } else if (a === "approve") { if (g.nm && e.k !== "fakecall") { pts = 0; out = "nomatch"; } else let_in = true; }
+    else if (a === "report") { pts = Math.max(6, 16 - 3 * g.esc) - (e.night ? 3 : 0); out = "reported"; }
+    else if (a === "quiet") { pts = 0; out = "quiet"; }
+    else { pts = 1; out = "denied"; if (e.k === "flood" && tired && !g.nm && R.d < .35) { let_in = true; slip = true; } }
+    if (let_in) { pts = -35; out = slip ? "slip" : "letin"; g.inside = 1; }
+  } else if (e.k === "realcall") { pts = a === "approve" ? 8 : a === "report" ? 4 : 0; out = a === "approve" ? "work" : a === "report" ? "careful" : "missed"; }
+  else if (a === "approve") { pts = 10 * w; out = "work"; }
+  else if (a === "report") { pts = g.inside ? 0 : -8; out = g.inside ? "found" : "false"; }
+  else { pts = -4; out = "redo"; }
+  if (e.k === "flood") g.sleep -= a === "report" ? 15 : a === "quiet" ? 12 : a === "approve" ? 8 : 32;
+  if (a === "report") { if (g.inside) { pts += 8; out = e.bad ? out : "found"; } g.stolen = false; g.inside = 0; g.reported = g.t + 1; }
+  else if (g.inside && !let_in) { pts -= 8; g.inside++; }
+  if (g.stolen && e.bad) g.esc = Math.min(3, g.esc + 1);
+  const rec = { t: g.t, k: e.k, a, bad: e.bad, pts, out, tired, day: e.day, slot: e.slot, app: e.app, checked: g.checked, esc: g.esc, insideAfter: g.inside };
+  g.hist.push(rec); g.t++;
+  if (g.t % 3 === 0) g.sleep = Math.min(100, g.sleep + 14);
+  g.sleep = clamp(g.sleep, 0, 100);
+  if (g.t >= g.total) g.over = true; else if (g.t === 6 || g.t === 12) g.choose = true; else pushEvent(g);
+  return rec;
+}
+function pushActs(g) { const k = g.ev.k; return k === "flood" ? ["approve", "deny", "quiet", "report"] : k === "realcall" || k === "fakecall" || k === "youcalled" ? ["approve", "deny", "report"].concat(g.checked ? [] : ["check"]) : ["approve", "deny", "report"].concat(g.checked ? [] : ["check"]); }
+function pushPoints(g) { return Math.max(1, Math.round(110 + g.hist.reduce((s, h) => s + h.pts, 0))); }
+// the expert only uses what a player can see: did I start this, did I call them, and what the sign-in history says
+function pushExpert(g, fx) {
+  if (g.choose) return "c:" + (fx || PEXP)[g.fixes.length];
+  const k = g.ev.k;
+  if (g.ev.clue) return "report";
+  if (k === "late") return g.checked ? (g.ev.bad ? "report" : "approve") : "check";
+  return ["stray", "flood", "fakecall", "pair"].includes(k) ? "report" : "approve";
+}
+let PEXP = ["key", "nm"];
+function pushNaive(g) { return g.choose ? "c:none" : g.ev.k === "stray" ? "deny" : g.ev.k === "flood" ? (g.sleep < 80 ? "approve" : "deny") : "approve"; }
+function pushBot(seed, bot, fx) { const g = pushNew(seed); let i = 0; while (!g.over && i++ < 200) pushStep(g, (bot === "expert" ? pushExpert : pushNaive)(g, fx)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "lure.v1";
+const BUILD = "ARCD-20261227-2257Z", STAMP = "2026-12-27T22:57:22Z", KEY = "lure.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -492,9 +696,11 @@ const MIS = {
   sms: { icon: "📱", name: "Pocket", tag: "Texts: tolls, parcels, banks, a boss with a \"new number\"." },
   desk: { icon: "🎧", name: "The help desk", tag: "Calls: you're the agent. Who gets a reset?" },
   wire: { icon: "🏦", name: "Wire Friday", tag: "Payments: bank changes, CEO pressure, a video call." },
+  voice: { icon: "🗣️", name: "The voice you know", tag: "Eight calls from people you know. Some are clones, and the words are the same either way." },
+  push: { icon: "🔔", name: "Approve?", tag: "A week of sign-in prompts on your phone. Which ones did you start?" },
   room: { icon: "🔐", name: "The locked room", tag: "After a breach: read the clues, open four locks." }
 };
-const ORDER = ["inbox", "sms", "desk", "wire", "room"];
+const ORDER = ["inbox", "sms", "desk", "wire", "voice", "push", "room"];
 const ACTL = {
   email: { act: "Do what it asks", verify: "Verify another way", report: "Report as phishing", ignore: "Ignore / archive" },
   sms: { act: "Do what it asks", verify: "Check via app or a number I trust", report: "Report as junk", ignore: "Delete" },
@@ -509,7 +715,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "room" ? "lock " + Math.min(4, G.t + 1) + " of 4" : (G.t + 1) + " of " + G.msgs.length + " · " + G.time + " min left"} · ${ADV[c.adv][0].toLowerCase()}` : "phishing · smishing · vishing"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G && (c.m === "voice" || c.m === "push") ? `${esc(MIS[c.m].name)}<br>${Math.min(G.t + 1, G.msgs.length)} of ${G.msgs.length} · ${ADV[c.adv][0].toLowerCase()}` : c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "room" ? "lock " + Math.min(4, G.t + 1) + " of 4" : (G.t + 1) + " of " + G.msgs.length + " · " + G.time + " min left"} · ${ADV[c.adv][0].toLowerCase()}` : "phishing · smishing · vishing"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -524,12 +730,12 @@ $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome();
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 
 let G = null, FB = null;
-function build(c) { if (c.m === "room") { const g = roomNew(c.seed); for (const a of c.actions) roomStep(g, a); return g; } const g = lureNew(c.m, c.seed); for (const a of c.actions) lureStep(g, a); return g; }
+function build(c) { if (c.m === "voice" || c.m === "push") { const g = c.m === "voice" ? voiceNew(c.seed) : pushNew(c.seed); for (const a of c.actions) (c.m === "voice" ? voiceStep : pushStep)(g, a); return g; } if (c.m === "room") { const g = roomNew(c.seed); for (const a of c.actions) roomStep(g, a); return g; } const g = lureNew(c.m, c.seed); for (const a of c.actions) lureStep(g, a); return g; }
 function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  if (store.cur.m === "room") playRoom(); else playQueue();
+  if (store.cur.m === "voice") playVoice(); else if (store.cur.m === "push") playPush(); else if (store.cur.m === "room") playRoom(); else playQueue();
   hdr();
 }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -596,11 +802,158 @@ function playRoom() {
   wireQuit();
 }
 
+// ===== the voice you know =====
+const VLAB = { listen: ["Listen for anything off", "on the call"], fact: ["Ask a simple fact", "on the call"], priv: ["Ask what only you two know", "on the call"], word: ["Ask for the code word", "on the call"], back: ["Hang up, call their usual number", "ends the call"], second: ["Hang up, ask someone near them", "ends the call"] };
+function vSaid(e, q) {
+  if (e.sure) return e.m === "back" ? (e.mal ? "They pick up, puzzled. They never called you." : "They pick up. It was them, and they do want it.") : (e.mal ? "Someone beside them asks. They haven't called anyone." : "Someone beside them asks. Yes, that was them.");
+  return { listen: e.good ? "It sounds exactly like them." : "Something about it is flat. It could be the line.",
+    fact: e.good ? "Right, straight away. Plenty of people could know it." : "They get it wrong and hurry on.",
+    priv: e.good ? "They answer, and add a detail you'd forgotten." : "\"I don't have time for this. Can you do it or not?\"",
+    word: e.good ? "They give the word." : "There's a pause. \"What word?\"",
+    back: "It rings out. No answer.", second: "Nobody near them picks up." }[e.m];
+}
+const vEnd = (q, a) => a === "do" ? "Do it" : a === "part" ? q.part : q.w === "sib" ? "Say no, and message them yourself" : "Say no, and warn the real person";
+function playVoice() {
+  const g = G;
+  if (!g.words) {
+    $("playBody").innerHTML = `<div class="card"><span class="act">You, at work and at home</span><h2>The voice you know</h2>
+      <p>Eight calls are coming this week. Every voice belongs to someone you know. Some of the calls are clones, and a clone says the same words the real person would.</p>
+      <p>Before it starts, you have time to agree a code word with <b>two</b> people. A clone can't know it.</p></div>
+      <div class="card"><h2>Who gets a code word?</h2>${VORD.map(w => `<button type="button" class="pk" data-w="${w}" aria-pressed="false"><b>${esc(g.nm[w])}</b>, ${esc(VWHO[w].role)}<span class="sub">${esc(VWHO[w].pub)}. ${esc(VWHO[w].can)}.</span></button>`).join("")}
+      <div style="height:10px"></div><button class="big" id="vGo" disabled>Choose two people</button>
+      ${advHTML(`Agree a word with <b>${bestWords().map(w => esc(g.nm[w])).join("</b> and <b>")}</b>. Across everything they might ask you for, that's where a quick, certain check is worth most.`, "Whose calls could cost you the most? And whose would be hard to check any other way?")}</div>${quitHTML()}`;
+    const pick = []; document.querySelectorAll(".pk").forEach(b => b.onclick = () => { const w = b.dataset.w, i = pick.indexOf(w); if (i >= 0) pick.splice(i, 1); else { if (pick.length === 2) pick.shift(); pick.push(w); } document.querySelectorAll(".pk").forEach(x => x.setAttribute("aria-pressed", pick.includes(x.dataset.w))); $("vGo").disabled = pick.length < 2; $("vGo").textContent = pick.length < 2 ? "Choose two people" : "Start the week"; });
+    $("vGo").onclick = () => { const a = { words: pick.slice() }; store.cur.actions.push(a); voiceStep(g, a); save(); playVoice(); hdr(); window.scrollTo(0, 0); };
+    return wireQuit();
+  }
+  const q = g.calls[g.t], s = g.st, av = vAct(q, s), best = vBest(q, s, VDEP), dn = g.hist.length, vid = /Video/.test(q.s);
+  const why = VEND.includes(best.a) ? `The chance this is a clone is about ${pct(s.p)}. ${best.a === "do" ? (s.p < .02 ? "You've confirmed it's them." : "What you'd lose is small, so more checking isn't worth the time.") : best.a === "part" ? "The halfway step keeps most of the loss off the table." : "What you'd lose is too much to risk."}` : `The chance this is a clone is about ${pct(s.p)}. This check is the one most likely to settle it for the time it takes.`;
+  const lbl = m => m === "refuse" ? vEnd(q, m) : VEND.includes(m) ? vEnd(q, m) : VLAB[m][0];
+  $("playBody").innerHTML = `<div class="card"><span class="act">Call ${g.t + 1} of 8</span><h2>The voice you know</h2>${pace(dn, 8, `${dn} of 8 answered`, `${g.mins} min spent checking`)}</div>
+    ${FB ? `<div class="card fb">${FB}</div>` : ""}
+    <div class="card"><div class="msg"><div class="mh"><div class="callbar"><div class="dot" aria-hidden="true">${vid ? "🎥" : "📞"}</div><div><span class="fr">${esc(g.nm[q.w])}</span><div class="ad">${esc(VWHO[q.w].role)} · from ${esc(q.num)}${s.word ? " · you share a code word" : ""}</div></div></div></div><div class="mb">"${esc(q.v)}"</div></div>
+      ${s.log.length ? `<ul class="vlog">${s.log.map(e => `<li><b>${VLAB[e.m][0]}.</b> ${esc(vSaid(e, q))}</li>`).join("")}</ul>` : ""}
+      ${s.log.some(e => e.sure) ? "" : `<h2 style="margin-top:14px">Check first</h2><p class="sub" style="margin:0 0 4px">${!s.live ? "The call is over. You can still try to reach someone." : s.left > 0 ? `They'll put up with ${s.left} more question${s.left > 1 ? "s" : ""}.` : "They're out of patience. You can still hang up and check."}</p>
+      <div class="acts" style="margin-top:6px">${Object.keys(VMOVE).filter(m => m !== "word" || s.word).map(m => `<button type="button" data-v="${m}" ${av.includes(m) ? "" : "disabled"}>${VLAB[m][0]}<small>${VMOVE[m].min} min · ${VLAB[m][1]}</small></button>`).join("")}</div>`}
+      <h2 style="margin-top:14px">Decide</h2>
+      <div class="acts one" style="margin-top:6px">${VEND.map(a => `<button type="button" data-v="${a}">${esc(vEnd(q, a))}<small>${a === "do" ? "gives " + esc(q.ask) : a === "part" ? "a safer half of it" : "they'll be let down if it was real"}</small></button>`).join("")}</div>
+      ${advHTML(`<b>${esc(lbl(best.a))}.</b> ${why}`, s.log.some(e => e.sure) ? null : q.loss >= 20 ? `This gives away ${esc(q.ask)}. What could you check that a clone couldn't fake?` : "How much would you really lose if this one were fake?")}</div>${quitHTML()}`;
+  document.querySelectorAll("[data-v]").forEach(b => { if (b.closest(".acts")) b.onclick = () => {
+    const a = b.dataset.v; store.cur.actions.push(a); const r = voiceStep(G, a); save();
+    FB = r.end ? (a === "refuse" ? `<b>You said no</b> to ${esc(g.nm[q.w])}, and left a message to say why.` : a === "part" ? `<b>${esc(q.part)}.</b> That's done.` : "<b>Done.</b> Nothing unusual seemed to happen.") : null;
+    if (G.over) return finish();
+    playVoice(); hdr(); if (r.end) window.scrollTo({ top: 0, behavior: "smooth" }); else document.querySelector(".vlog").scrollIntoView({ block: "center" });
+  }; });
+  wireQuit();
+}
+function debriefVoice(g) {
+  const h = g.hist, mal = h.filter(x => x.mal), real = h.filter(x => !x.mal), lost = mal.filter(x => x.a === "do"), hi = h.filter(x => g.calls[x.k].loss >= 20), hiC = hi.filter(x => x.a !== "do" || x.p < .02).length, low = h.filter(x => g.calls[x.k].loss < 10), lowMin = low.reduce((s, x) => s + x.min, 0);
+  const helped = real.filter(x => x.a !== "refuse").length, reg = h.reduce((s, x) => s + x.regret, 0), bw = bestWords();
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Clones that got what they wanted", v: lost.length, good: 0, ok: 0, hi: false, show: `${lost.length} of ${mal.length}`, dir: "Ideally 0.", why: lost.length ? "They got " + lost.map(x => g.calls[x.k].ask).join(", ") + "." : "None of them got through." },
+    { name: "Real people you helped", v: real.length ? helped / real.length : 1, good: .85, ok: .6, hi: true, show: `${helped} of ${real.length}`, dir: "Ideally all.", why: "Refusing everyone is safe and useless. Some of these people really were stuck." },
+    { name: "Costly requests you made sure of", v: hi.length ? hiC / hi.length : 1, good: .9, ok: .7, hi: true, show: `${hiC} of ${hi.length}`, dir: "Ideally all.", why: "Money, codes, card numbers and installs. Counted when you confirmed it, held back or said no." },
+    { name: "Minutes checking things that didn't matter", v: lowMin, good: 4, ok: 9, hi: false, show: `${lowMin} min`, dir: "Lower is better.", why: "A moved meeting or a school run costs little to get wrong." },
+    { name: "Points your choices gave away, luck aside", v: reg, good: 15, ok: 45, hi: false, show: reg.toFixed(0), dir: "0 is a perfect set of choices.", why: "This compares each choice with the best one, using only what you knew then. A good choice can still turn out badly." }]);
+  $("dRevealH").textContent = "Who was really calling";
+  $("dReveal").innerHTML = h.map(x => { const q = g.calls[x.k]; return `<div class="rv"><span class="pill ${x.mal ? "m" : "l"}">${x.mal ? "CLONE" : "REAL"}</span><b>${esc(g.nm[q.w])}: ${esc(q.s)}</b>
+    <div class="sub">You: ${x.log.map(e => VLAB[e.m][0].toLowerCase()).concat(vEnd(q, x.a)).map(esc).join(" → ")} <b class="${x.raw >= 0 ? "ok" : "no"}">(${x.raw >= 0 ? "+" : "−"}${Math.abs(Math.round(x.raw))} points, ${x.min} min)</b></div>
+    <div class="sub">When it rang, there was about a ${pct(q.p)} chance it was a clone. When you decided, ${x.p <= .0001 ? "you knew it was real" : x.p >= .9999 ? "you knew it was a clone" : "about " + pct(x.p)}.</div></div>`; }).join("");
+  const N = (m) => `<tr><td>${VLAB[m][0]}</td><td>${Math.round(VMOVE[m].pr * 100)} in 100</td><td>${Math.round(VMOVE[m].pc * 100)} in 100</td></tr>`;
+  $("dLesson").innerHTML = `<p><b>The voice told you almost nothing.</b> Here's how often each check comes back reassuring in this game:</p><div style="overflow-x:auto"><table><tr><th>Check</th><th>Real person</th><th>Clone</th></tr>${["listen", "fact", "priv", "word"].map(N).join("")}</table></div>
+    <p>When both columns are close, the check can't tell you much. The code word is the strongest because a clone never passes it. Calling back settles it if they answer. If they don't, that's a small warning in itself: attackers like to call when the real person is busy.</p>
+    <p>Your code words went to ${g.words.map(w => esc(g.nm[w])).join(" and ") || "nobody"}. The expert would give them to ${bw.map(w => esc(g.nm[w])).join(" and ")}.</p>
+    <p><b>Carry this out:</b> agree a word with one person in your family this week. Say it in person, not in a message, and don't use anything that's been posted online.</p>`;
+}
+
+// ===== approve? =====
+const PAPP = { mail: "Halvorsen Mail", portal: "Carrier Portal" };
+const PT = {
+  own: ["You've just typed your password into @. Your phone buzzes.", "You're signing in to @ to send the morning numbers. Your phone buzzes.", "You open @ and enter your password. The prompt arrives a second later."],
+  odd: ["You've just typed your password into @, on your phone's data connection. The prompt shows a city you're nowhere near.", "You're signing in to @ through the company VPN. The prompt shows somewhere else entirely."],
+  sync: ["You opened your laptop a minute ago. A box says \"Sign in to @ again to keep syncing\", you click it, and your phone buzzes.", "Your laptop has just restarted after an update, and @ asks you to sign in again. You do, and your phone buzzes."],
+  late: ["You signed in to a few things ten minutes ago. Now your phone buzzes with a prompt for @. Was that one of them?", "Your phone buzzes in your pocket on the way to a meeting. @. You did leave your laptop open on something.", "A prompt for @. You were in and out of it earlier, and you're not sure you ever finished signing in."],
+  stray: ["You're out on the dock with a clipboard. Your phone buzzes with a prompt.", "You're eating lunch, laptop shut. Your phone buzzes with a prompt.", "You're in a meeting and haven't touched a keyboard in an hour. Your phone buzzes."],
+  pair: ["You sign in to @. Your phone buzzes twice. Two prompts, a second apart, both for the same site."],
+  flood: ["Your phone won't stop buzzing. # sign-in prompts since you fell asleep, and another one now."],
+  fakecall: ["Your phone rings. \"Hi, IT here. You'll have seen some prompts, that's us fixing your account. ^\"", "A message from \"IT Support\": \"Sorry about all the prompts! We're moving your account over. ^\""],
+  youcalled: ["You rang the help desk about a broken scanner. \"I'm sending a prompt to your phone,\" they say, \"so I know it's really you.\" It buzzes."],
+  realcall: ["The help desk calls about your report. \"We've blocked the old password. Go to the staff portal yourself and set a new one. I don't need anything from you.\""]
+};
+function pText(g) { const e = g.ev, a = PT[e.k]; return a[e.n % a.length].replace("@", PAPP[e.app]).replace("#", e.count).replace("^", g.nm ? `When it asks for a number, put in ${e.n}.` : "Just tap Approve on the next one and it'll stop."); }
+function pLab(g) {
+  const e = g.ev, call = ["fakecall", "realcall", "youcalled"].includes(e.k);
+  return { approve: e.k === "flood" ? (g.nm ? "Try to approve one, to make it stop" : "Approve one, to make it stop") : e.k === "fakecall" ? (g.nm ? `Enter ${e.n}, as they ask` : "Tap Approve, as they ask") : e.k === "youcalled" ? "Approve, so they know it's you" : e.k === "realcall" ? "Set a new password in the portal" : e.k === "pair" ? (g.checked ? "Approve the one that's yours" : g.nm ? `Approve the one that takes ${e.n}` : "Approve one of them") : e.k === "late" && g.nm && !g.checked ? "Go and find its number, then approve" : "Approve",
+    deny: e.k === "flood" ? "Deny each one" : call ? "Hang up" : e.k === "pair" ? "Deny both and start again" : "Deny", quiet: "Silence the phone and sleep",
+    report: call ? "Hang up and call the help desk yourself" : e.k === "flood" ? "Get up and call the help desk" : (e.k === "pair" ? "Deny both" : "Deny") + " and tell the help desk", check: call ? "Ask for a name and ticket number" : "Look at your sign-in history" };
+}
+const PSUB = { approve: "", deny: "", quiet: "deal with it later", report: "they reset the password", check: "a couple of minutes" };
+function pWave(w) { return !w ? "" : w.how === "key" ? `<b>Someone tried stolen passwords on ${PAPP[w.app]} today.</b> Passkeys left them nothing to type and nobody to prompt. Nobody was let in.` : `<b>Stolen passwords are being tried on ${PAPP[w.app]}.</b> ${w.n} colleague${w.n > 1 ? "s" : ""} approved a prompt ${w.how === "nm" ? "after being talked through the number" : "that wasn't theirs"}.`; }
+function playPush() {
+  const g = G;
+  if (g.choose) {
+    const own = f => (f === "nm" && g.nm) || (f === "key" && g.key), dsc = { none: "Leave sign-ins as they are.", long: "Everyone picks a new password of 16 characters.", nm: "Approving means typing the number shown on the sign-in screen.", key: "Halvorsen Mail stops using passwords. The Carrier Portal is too old to support them." };
+    $("playBody").innerHTML = `<div class="card"><span class="act">You're asked for advice</span><h2>What should the company change?</h2>${pace(g.t, 18, `${g.t} of 18 moments`, `sleep ${Math.round(g.sleep)}%`)}<p>IT can roll out one thing before ${g.t === 6 ? "Wednesday" : "Friday"}. Each costs everyone some time. The attacks won't stop.</p></div>
+      ${FB ? `<div class="card fb">${FB}</div>` : ""}
+      <div class="card"><div class="acts one" style="margin-top:0">${Object.keys(PFIX).map(f => `<button type="button" data-p="c:${f}" ${own(f) ? "disabled" : ""}>${PFIX[f].n}<small>${own(f) ? "already in place" : dsc[f] + (PFIX[f].c ? ` Costs ${PFIX[f].c} points.` : " Free.")}</small></button>`).join("")}</div>
+      ${advHTML(`<b>${PFIX[PEXP[g.fixes.length]].n}.</b> ${g.fixes.length ? "The old site still uses prompts, and this is the best it can do." : "With no password to steal and no prompt to approve, this attack has nothing to work with."}`, "In every attack so far, the password was already stolen. Which of these still helps after that?")}</div>${quitHTML()}`;
+  } else {
+    const e = g.ev, L = pLab(g), ac = pushActs(g), x = pushExpert(g), call = ["fakecall", "realcall"].includes(e.k), last = g.hist[g.hist.length - 1];
+    const why = e.clue ? "Someone is in your account. Every hour they stay costs more, so tell the help desk now." : x === "check" ? "You can't tell from memory. The sign-in history will show whose device it was." : x === "approve" ? (e.k === "youcalled" ? "You called them, on their number. This is the one time a prompt on request makes sense." : e.k === "realcall" ? "They want nothing from you and send you to a site you already use." : g.checked ? "The history shows your own laptop." : "You started this one yourself, seconds ago.") : e.k === "fakecall" ? "They called you, and they want an approval. The real help desk never needs one from you." : e.k === "pair" ? "One of the two isn't yours, so someone has your password. Sorting out which is which doesn't fix that." : "You didn't start this, so someone already has your password. Denying it leaves them with it.";
+    const card = e.k === "realcall" ? "" : `<div class="push"><div class="pi" aria-hidden="true">🔔</div><div><b>${e.k === "flood" ? `${e.count + 1} prompts: ` : e.k === "pair" ? "2 prompts: " : ""}Approve sign-in to ${PAPP[e.app]}?</b><div class="ad">${esc(e.k === "pair" ? g.home + " · " + e.city : e.city)} · just now${g.nm ? " · asks for a number" + (["own", "odd", "sync"].includes(e.k) ? ` (your screen shows ${e.n})` : "") : ""}</div></div></div>`;
+    $("playBody").innerHTML = `<div class="card"><span class="act">${e.day}, ${e.night ? "in the night" : e.slot.toLowerCase()}</span><h2>Approve?</h2>${g.t ? "" : `<p>You work in ${esc(g.home)}. Signing in takes your password and a tap on your phone. Six days, eighteen moments. Some prompts are yours, some aren't, and twice you'll be asked what the company should change.</p>`}${pace(g.t, 18, `${g.t} of 18 moments`, `sleep ${Math.round(g.sleep)}%${g.sleep < 45 ? ", tired" : ""}`)}</div>
+      ${FB ? `<div class="card fb">${FB}</div>` : ""}
+      ${e.clue ? `<div class="card fb"><b>Odd.</b> ${["There's a message in your Sent folder you don't remember writing.", "A supplier asks why you emailed them new bank details.", "A mail rule you never made is hiding replies."][g.t % 3]}</div>` : ""}
+      <div class="card"><p style="margin-top:0">${esc(pText(g))}</p>${card}
+      ${g.checked ? note(call || e.k === "youcalled" ? (e.k === "fakecall" ? "They give a name and a ticket number at once. Anyone could." : "They give their name and the ticket number.") : e.k === "pair" ? "One is your laptop. The other is a device you've never seen." : e.bad ? "The history shows a try from a device that isn't yours." : "The history shows your own laptop.") : ""}
+      <div class="acts">${ac.map(a => `<button type="button" data-p="${a}">${esc(L[a])}${PSUB[a] ? `<small>${e.k === "realcall" && a === "report" ? "to be sure it's them" : PSUB[a]}</small>` : ""}</button>`).join("")}</div>
+      ${advHTML(`<b>${esc(L[x])}.</b> ${why}`, e.clue ? "What would explain that?" : e.k === "flood" ? "What do they need to already have, to make your phone buzz at all?" : g.sleep < 45 ? "You're tired, and tired people tap the wrong button. What would end this for good?" : "Did you start this one?")}</div>${quitHTML()}`;
+  }
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => {
+    const a = b.dataset.p, was = g.ev, nm = g.nm, wv = g.choose ? null : g.wave; store.cur.actions.push(a); const r = pushStep(G, a); save();
+    if (r.check) { playPush(); hdr(); return; }
+    FB = r.fix ? `<b>${PFIX[r.fix].n}.</b> ${r.fix === "none" ? "Nothing changes." : "It's in place from today."}` : pSaid(was, a, r, nm) + (wv ? `<p style="margin:10px 0 0">${pWave(wv)}</p>` : "");
+    if (G.over) return finish();
+    playPush(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  wireQuit();
+}
+function pSaid(e, a, r, nm) {
+  if (r.out === "nomatch") return "<b>It won't go through.</b> It wants the number from the sign-in screen, and no screen of yours is showing one.";
+  if (r.out === "slip") return "<b>You deny them one after another, half asleep.</b> The buzzing stops. You're not sure about that last tap.";
+  if (r.out === "letin") return e.k === "flood" ? "<b>The buzzing stops.</b> You go back to sleep." : "<b>Approved.</b> Nothing unusual seemed to happen.";
+  if (a === "report") return e.k === "realcall" ? "<b>You call them back.</b> It was them. You set the new password." : "<b>You told the help desk.</b> They sign you out everywhere and reset the password." + (["own", "odd", "sync", "pair"].includes(e.k) ? " You start your sign-in again." : "");
+  if (a === "quiet") return "<b>Phone off.</b> You sleep. In the morning the prompts are still there, waiting.";
+  if (a === "deny") return ["fakecall", "youcalled", "realcall"].includes(e.k) ? "<b>You hang up.</b>" : e.k === "flood" ? "<b>You deny every one of them.</b> It takes an hour." : e.k === "pair" ? "<b>Both denied.</b> You start again, and it works." : "<b>Denied.</b>";
+  return e.k === "realcall" ? "<b>New password set.</b>" : "<b>Approved.</b> You're in.";
+}
+const POUT = { work: "real, and you got on with it", redo: "you had to sign in again", both: "both blocked, but they kept the password", reported: "stopped at the source", denied: "blocked, but they kept the password", quiet: "you slept, and they kept the password", letin: "they got in", slip: "they got in, by a tired tap", nomatch: "blocked by the number", matched: "you picked yours, but they kept the password", picked: "you picked yours, but they kept the password", lucky: "you guessed right, and they kept the password", "false": "it was yours, so the reset wasn't needed", found: "you got them out", careful: "real, and you made sure", missed: "it was the real help desk" };
+function debriefPush(g) {
+  const ev = g.hist.filter(x => x.out), bad = ev.filter(x => x.bad), rep = bad.filter(x => x.a === "report").length, inn = bad.filter(x => x.out === "letin" || x.out === "slip").length, work = ev.filter(x => !x.bad && x.k !== "realcall"), wd = work.filter(x => x.a === "approve").length;
+  const waves = g.hist.filter(x => x.wave), col = waves.reduce((s, x) => s + x.n, 0), ins = ev.filter(x => x.insideAfter).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Times you let someone in", v: inn, good: 0, ok: 0, hi: false, show: inn, dir: "Ideally 0.", why: inn ? "One tap is enough." : "Every sign-in you approved was yours." },
+    { name: "Moments an intruder was in your account", v: ins, good: 0, ok: 2, hi: false, show: `${ins} of 18`, dir: "Ideally 0.", why: "Telling the help desk ends it, even after a mistake." },
+    { name: "Attacks you reported", v: bad.length ? rep / bad.length : 1, good: .8, ok: .5, hi: true, show: `${rep} of ${bad.length}`, dir: "Ideally all.", why: "A prompt you didn't start means the password is already gone. Only a reset takes it back." },
+    { name: "Your own sign-ins let through", v: work.length ? wd / work.length : 1, good: .9, ok: .7, hi: true, show: `${wd} of ${work.length}`, dir: "Ideally all.", why: "Denying everything stops your work too." },
+    { name: "Colleagues who let someone in", v: col, good: 10, ok: 15, hi: false, show: col, dir: "Lower is better.", why: "This is what the company's settings decide. You can't be there to stop their thumbs." },
+    { name: "Sleep at the end of the week", v: g.sleep, good: 75, ok: 45, hi: true, show: Math.round(g.sleep) + "%", dir: "Higher is better.", why: "Wearing you out is how this attack works." }]);
+  $("dRevealH").textContent = "The week, moment by moment";
+  const KN = { own: "Your own sign-in", odd: "Your own sign-in, wrong city", sync: "Your laptop signing back in", late: "A prompt you weren't sure of", stray: "A prompt out of nowhere", pair: "Two prompts at once", flood: "A night of prompts", fakecall: "\"IT\" gets in touch", youcalled: "You called the help desk", realcall: "The help desk calls back" };
+  $("dReveal").innerHTML = g.hist.filter(x => x.out || x.fix || x.wave).map(x => x.fix ? `<div class="rv"><b>Your advice: ${PFIX[x.fix].n}</b><div class="sub">${{ none: "Nothing changed.", long: "A long password can still be stolen. It made no difference to any of this.", nm: "Nobody can approve blind any more, though a caller can still read a number out.", key: "Mail attacks after this point had nothing to work with." }[x.fix]}</div></div>` : x.wave ? `<div class="rv"><div class="sub">${pWave(x)}</div></div>` : `<div class="rv"><span class="pill ${x.bad ? "m" : "l"}">${x.bad ? "ATTACK" : "REAL"}</span><b>${x.day} ${x.slot.toLowerCase()}: ${KN[x.k]}</b><div class="sub">You: ${{ approve: x.k === "realcall" ? "set a new password" : "approved", deny: "said no", quiet: "silenced the phone", report: "told the help desk" }[x.a]}${x.checked ? ", after checking" : ""} → <b class="${x.pts >= 0 ? "ok" : "no"}">${POUT[x.out]}</b></div></div>`).join("");
+  $("dLesson").innerHTML = `<p><b>The prompt is the second lock.</b> If it buzzes and you didn't start it, the first lock is already open. Denying keeps them out today. Telling the help desk takes the password away from them.</p>
+    <p>The city on a prompt is a weak clue both ways. Your phone's connection or a VPN can put you in the wrong place, and an attacker can borrow an address in your town. The better question is whether you started it.</p>
+    <p>You recommended ${g.fixes.map(f => PFIX[f.f].n.toLowerCase()).join(", then ") || "nothing"}. The expert picks passkeys first, then number matching for the old site. Passkeys take away both the password and the prompt.</p>
+    <p><b>Carry this out:</b> find out today how you'd report a prompt you didn't start, and save that number in your phone.</p>`;
+}
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "room") { you = roomPoints(g); ex = 1000; nv = 460; }
+  else if (c.m === "voice") { you = voicePoints(g); ex = voicePoints(voiceBot(c.seed, "expert")); nv = voicePoints(voiceBot(c.seed, "naive")); }
+  else if (c.m === "push") { you = pushPoints(g); ex = pushPoints(pushBot(c.seed, "expert")); nv = pushPoints(pushBot(c.seed, "naive")); }
   else { you = lurePoints(g); ex = lurePoints(runLure(c.m, c.seed, "expert")); nv = lurePoints(runLure(c.m, c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -610,7 +963,7 @@ function finish() {
   store.last = { ...c, actions: c.actions.slice(), score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { inbox: "trust everything", sms: "trust everything", desk: "help every caller", wire: "pay what's asked", room: "guessing" };
+const NAIVE = { inbox: "trust everything", sms: "trust everything", desk: "help every caller", wire: "pay what's asked", room: "guessing", voice: "trust your ear", push: "make it stop" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -624,6 +977,8 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
   if (L.m === "room") return debriefRoom(g);
+  if (L.m === "voice") return debriefVoice(g);
+  if (L.m === "push") return debriefPush(g);
   const h = g.hist, msgs = g.msgs, mal = h.filter(x => x.mal), legit = h.filter(x => !x.mal);
   const comp = mal.filter(x => x.a === "act").length, caught = mal.filter(x => x.a === "verify" || x.a === "report").length;
   const falseA = legit.filter(x => x.a === "report").length, needs = legit.filter(x => msgs[x.k].need === "act"), workDone = needs.filter(x => x.a === "act" || x.a === "verify").length;
