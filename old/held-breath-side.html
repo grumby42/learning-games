@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#11131a">
+<title>Held Breath</title>
+<!-- BUILD: ARCD-20261228-0310Z | SHIPPED: 2026-12-28T03:10:41Z -->
+<meta name="build-id" content="ARCD-20261228-0310Z">
+<meta name="shipped-utc" content="2026-12-28T03:10:41Z">
+<style>
+
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f1f2f3;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#3f55a8;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a9b8ff;--acc-ink:#10143a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1311;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#a9b8ff;--acc-ink:#10143a;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:22px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+.act{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.org{display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0;font-size:12px}
+.org .lvl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.org .box{border:1.5px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--chip);text-align:center;min-width:64px}
+.org .box b{display:block;font-size:12px}
+.org .box.warn{border-color:var(--okc)} .org .box.bad{border-color:var(--bad)} .org .box.ic{border-color:var(--acc)}
+.org .stem{width:2px;height:10px;background:var(--line)}
+.span{font-weight:650}
+.span.good{color:var(--good)} .span.ok{color:var(--okc)} .span.poor{color:var(--bad)}
+ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
+.round{border-left:3px solid var(--acc);padding-left:10px}
+/* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.stage{position:relative;border-radius:12px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;cursor:pointer;background:#1c2458}
+.stage canvas{display:block;width:100%;height:clamp(330px,min(100vw,58vh),500px);touch-action:none}
+.stage.small canvas{height:240px}
+.stage .veil{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:18px;background:rgba(10,14,40,.42);color:#fff;pointer-events:none}
+.stage .veil b{font-size:22px;display:block;margin-bottom:6px}.stage .veil span{font-size:15px;max-width:30ch}
+.stage .cue{position:absolute;left:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:rgba(10,14,40,.78);color:#fff;font-weight:700;font-size:15px;pointer-events:none}
+.hud{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin:0 0 8px;font-variant-numeric:tabular-nums}
+.hud .dots i{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink2);margin-left:4px;vertical-align:-1px}.hud .dots i.on{background:var(--bad);border-color:var(--bad)}
+.prog{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin:8px 0}.prog i{display:block;height:100%;width:0;background:var(--acc)}
+.exit{display:none}
+.mission canvas{width:92px;height:69px;border-radius:9px;flex:none;display:block}
+.map svg{display:block;width:100%;height:auto;margin:6px 0;border-radius:8px}
+@media (max-height:500px) and (orientation:landscape){body.fly .stage{position:fixed;inset:0;z-index:20;border-radius:0}body.fly .stage canvas{height:100vh;height:100dvh}body.fly .exit{display:block;position:fixed;right:10px;top:10px;z-index:21;background:rgba(10,14,40,.7);color:#fff;border-color:rgba(255,255,255,.5)}}
+</style>
+</head>
+<body>
+<header><h1>Held Breath</h1><div class="meta" id="hdr">five dreams of flying</div></header>
+<main>
+
+<section data-tab="home">
+  <div class="card">
+    <h2>One thumb, five ways to fly</h2>
+    <p class="sub" style="margin:0">Hold anywhere on the picture and you're lifted. Let go and you sink. Follow the lights, miss what's in the way, and don't get bumped awake. Each dream answers your thumb differently, and that's the whole puzzle. Breathe normally: only the dreamer holds their breath.</p>
+  </div>
+  <div class="card" id="mList"></div>
+  <div class="card"><h2>Help while you fly</h2><div class="chips" id="advChips"></div><p class="sub" id="advDesc"></p>
+    <div class="chips"><button type="button" class="chip" id="slowBtn"></button><button type="button" class="chip" id="soundBtn"></button></div><p class="sub" style="margin-bottom:0">A slow dream runs at 60% speed. Slow and coached flights are saved on their own "assisted" scoreboard.</p></div>
+  <div class="card"><h2>Seed</h2><p class="sub" style="margin-top:0">A new seed is a new night: the same dream with a different sky.</p><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
+</section>
+
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Home tab.</p></div>
+  <div id="playBody" class="hide"></div>
+</section>
+
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Watch it again</h2><div id="dWatch"></div></div>
+    <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
+  </div>
+</section>
+
+<section data-tab="learn" class="hide learn">
+  <div class="card"><h2>Why so many people dream of flying</h2>
+    <details open><summary>It's one of the common ones</summary><p>In a 2014 study of 684 people who have lucid dreams, meaning they know they're dreaming, flying ranked first among the things they chose to do. Interest in it goes back much further than sleep labs.</p></details>
+    <details><summary>People who fly awake fly more asleep</summary><p>The dream researcher Michael Schredl found that people who have flown while awake dream about flying more often. Reports of flying dreams also rose after the 1950s, as air travel became ordinary. That fits the "continuity" idea, that dreams carry on from waking life, though how far it goes is still argued about.</p></details>
+    <details><summary>The breath idea is an old one</summary><p>In the 19th century, Karl Scherner linked flying dreams to the movement of the chest in breathing. A more recent idea points to the brain stem and the inner ear, which handles balance. Neither is settled, so treat both as good questions.</p></details>
+  </div>
+  <div class="card"><h2>The real flying behind each dream</h2>
+    <details><summary>Balloon: the answer comes late</summary><p>The FAA's Balloon Flying Handbook says a balloon responds 6 to 15 seconds after the burner is used, and lists anticipating that delay among the skills of smooth flying. This dream shortens the wait to a second or two so a flight fits in under a minute. The lesson is the same.</p></details>
+    <details><summary>Power lines: only in a dream</summary><p>Flying under wires is for this game only. The FAA's paper on balloons and power lines tells pilots to cross them with several hundred feet to spare. If contact is about to happen, it calls ripping the balloon open to come down the safer decision. Real pilots should follow their training and the full paper, not this page.</p></details>
+    <details><summary>Bird and plane: height is saved-up speed</summary><p>The FAA's Airplane Flying Handbook treats an aircraft's energy as two parts: height and speed. When one is traded for the other, one goes up as the other comes down. Engines, drag and rising air change the total. That's why the picnic dive pays for the climb after it.</p></details>
+    <details><summary>Short, rough strips: don't pull up early</summary><p>Within about a wingspan of the ground, a wing makes less drag, which is called ground effect. A plane pulled off too soon can lift, then settle back. On a rough field, pilots get the weight off the wheels early and then stay low, in ground effect, until there's enough speed to climb. This dream keeps only the idea of speed first.</p></details>
+    <details><summary>Bungee: stretch is stored work</summary><p>Stretching something springy stores energy, and it comes back as motion when it's released. For an ideal spring, twice the stretch stores four times the energy. Real cords lose some as heat and aren't perfectly springy. This dream also lets you catch branches by wishing.</p></details>
+  </div>
+  <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li>Atlas Obscura, <a href="https://www.atlasobscura.com/articles/why-we-love-to-fly-in-our-dreams" target="_blank" rel="noopener">Why we love to fly in our dreams</a>, for all of the dream research above.</li>
+    <li>FAA, <a href="https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/Balloon_Flying_Handbook_FAA-H-8083-11B/bfh_chapter_7.pdf" target="_blank" rel="noopener">Balloon Flying Handbook, chapter 7</a>.</li>
+    <li>FAA, <a href="https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/powerlines_and_thunderstorms.pdf" target="_blank" rel="noopener">Power lines and thunderstorms</a>, for balloon pilots.</li>
+    <li>FAA, Airplane Flying Handbook, <a href="https://www.faasafety.gov/files/events/SO/SO15/2023/SO15121592/Airplane_Flying_Hdbk_Chap_4.pdf" target="_blank" rel="noopener">chapter 4, energy</a>, and <a href="https://www.faasafety.gov/files/events/SO/SO15/2022/SO15112841/Chapter6TakeoffsAndDepartureClimbs.pdf" target="_blank" rel="noopener">chapter 6, takeoffs</a>.</li>
+    <li>OpenStax, <a href="https://openstax.org/books/college-physics-ap-courses-2e/pages/16-1-hookes-law-stress-and-strain-revisited" target="_blank" rel="noopener">Hooke's law</a>, on energy stored by stretching.</li>
+  </ul></div>
+</section>
+
+<section data-tab="about" class="hide">
+  <div class="card"><h2>About this build</h2>
+    <table><tr><td>Build</td><td id="bId"></td></tr><tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr><tr><td>Saved progress</td><td id="bSave"></td></tr></table>
+    <p class="sub">Works offline. Progress saves in this browser.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">These are dreams, so the numbers are invented and tuned to feel right. They aren't flight training. For each seed, the dream first flies itself along a random line, looking about two seconds ahead. The lights are laid along that flight, and the wires, rocks, trees and chimneys are placed clear of it, so there's always a way through. Score is 750 points for the share of lights gathered, plus 250 for distance, cut by a fifth for each bump. The dream's own flight is set to 1000. "Chasing each light" is a simple flyer who steers at the next light a quarter of a second late. Six bumps wake you. Seen from the side only, with no wind changes and no turns. If your device asks for reduced motion, the shaking, twinkling, drifting clouds and bursts are off, but the view still scrolls as you fly.</p></div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Home</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+function rng(seed) { let s = ((seed * 2654435761) >>> 0) || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; for (let i = 0; i < 12; i++) f(); return f; }
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x)), mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const DT = 1 / 60, TOP = 58;      // metres and seconds; the sky is 58 m high
+// Five ways to fly. One input each time: holding, or not.
+//   r = your size, lo/hi = heights the dream likes, gap = metres between turns of the path, m = clearance left around the path, first to last
+const DR = {
+  wires:  { L: 400, r: 2.6, lo: 16, hi: 47, gap: [52, 80], m: [5.5, 3.6], ob: [30, 44], salt: 11 },
+  island: { L: 640, r: 1.1, lo: 7, hi: 44, gap: [70, 105], m: [5, 3.2], ob: [38, 54], salt: 23 },
+  strip:  { L: 760, r: 1.5, lo: 13, hi: 42, gap: [95, 140], m: [5.5, 3.6], ob: [44, 62], salt: 37 },
+  woods:  { L: 720, r: 1.0, lo: 14, hi: 34, gap: [60, 90], m: [4.6, 3.4], ob: [40, 56], salt: 41 },
+  string: { L: 400, r: 1.1, lo: 9, hi: 47, gap: [44, 66], m: [4.8, 3.0], ob: [26, 38], salt: 53 }
+};
+function fresh(k) { return { x: 0, y: k === "strip" ? 3.5 : k === "woods" ? 24 : 22, vx: k === "strip" ? 0 : 9, vy: 0, v: k === "strip" ? 0 : 16, p: 0, e: k === "string" ? 1 : 0, hook: -1, gasp: 0, roll: k === "strip" ? 1 : 0, bump: 0 }; }
+function glide(s, hold, P, lift) {      // height and speed are the same money: climbing spends speed, diving earns it back
+  const stall = s.v < P.stall; let rate = hold ? P.up : -P.down; if (stall) rate = -1.6;
+  s.p = clamp(s.p + rate * DT, -0.75, 0.7);
+  s.v = Math.max(4, s.v + (P.T - (hold ? P.pull : 1) * P.T * (s.v / P.v0) ** 2 - 9.8 * Math.sin(s.p)) * DT);
+  s.vx = s.v * Math.cos(s.p); s.vy = s.v * Math.sin(s.p) + lift; s.stall = stall ? 1 : 0;
+}
+const FLY = {
+  // a balloon answers late: the burner warms the air, warm air lifts, and it all takes seconds
+  wires(s, hold) { s.e = clamp(s.e + (hold ? 1.35 : -0.6) * DT, -1.1, 1.5); s.vy += (5 * s.e - 0.8 * s.vy) * DT; s.vx = 7 + 0.09 * s.y; },
+  island(s, hold, W) { let l = 0; for (const t of W.warm) if (Math.abs(s.x - t.x) < t.w) l = 3.2 * (1 - Math.abs(s.x - t.x) / t.w); glide(s, hold, { up: 1.5, down: 1.05, T: 2.4, v0: 16, pull: 1.25, stall: 8 }, l); },
+  strip(s, hold, W) {
+    if (s.roll) {      // on the wheels: pulling too soon holds the nose up and drags
+      s.v = Math.max(0, s.v + (s.x > W.L - 80 ? -3 : 5.4 - (hold ? 3.2 : 0) - 0.05 * s.v) * DT); s.vx = Math.max(s.v, s.x > W.L - 80 ? 5 : 0); s.vy = 0; s.p = hold ? Math.min(0.16, s.p + 0.5 * DT) : Math.max(0, s.p - 0.6 * DT);
+      if (hold && s.v > 14 && s.x < W.L - 80) { s.roll = 0; s.p = 0.12; } return;
+    }
+    glide(s, hold, { up: 0.95, down: 0.72, T: 3.1, v0: 18.5, pull: 1.35, stall: 11 }, 0);
+  },
+  // an elastic cord: stretch stores the energy, letting go at the right moment spends it
+  woods(s, hold, W) {
+    if (hold && s.hook < 0) { let b = -1, bd = 1e9; W.hooks.forEach((h, i) => { const dx = h.x - s.x, dy = h.y - s.y, d = Math.hypot(dx - 9, dy); if (dx > 1 && dx < 27 && dy > -4 && d < bd) { b = i; bd = d; } }); s.hook = b; }
+    if (!hold) s.hook = -1;
+    let ax = 0, ay = -13; if (s.hook >= 0) { const h = W.hooks[s.hook], dx = h.x - s.x, dy = h.y - s.y, d = Math.hypot(dx, dy) || 1, f = 2.5 * Math.max(0, d - 5); ax += f * dx / d; ay += f * dy / d; s.str = Math.max(0, d - 5); } else s.str = 0;
+    s.vx += (ax - 0.12 * s.vx) * DT; s.vy += (ay - 0.12 * s.vy) * DT; if (s.vx < 7) s.vx += 9 * DT; const v = Math.hypot(s.vx, s.vy); if (v > 21) { s.vx *= 21 / v; s.vy *= 21 / v; }
+  },
+  // a held breath lifts you by a thread in the middle of your back, for as long as the breath lasts
+  string(s, hold) {
+    if (s.gasp && s.e > 0.45) s.gasp = 0; const on = hold && !s.gasp && s.e > 0; s.lift = on ? 1 : 0;
+    s.e = clamp(s.e + (on ? -0.36 : 0.5) * DT, 0, 1); if (on && s.e <= 0) s.gasp = 1;
+    s.vy += ((on ? 13 : -7.5) - 0.85 * s.vy) * DT; s.vx = 9;
+  }
+};
+const groundAt = (W, x) => { const i = clamp(x / 2, 0, W.g.length - 1.001), a = Math.floor(i); return W.g[a] + (W.g[a + 1] - W.g[a]) * (i - a); };
+function tick(W, s, hold) {
+  FLY[W.k](s, hold, W); s.x += s.vx * DT; s.y += s.vy * DT; const r = DR[W.k].r;
+  if (s.y > TOP - r) { s.y = TOP - r; if (s.vy > 0) { s.vy = 0; if (s.p > 0) s.p = 0; if (s.e > 0 && W.k === "wires") s.e = 0; } }
+  s.bump = Math.max(0, s.bump - DT); let hit = 0; const g = groundAt(W, s.x);
+  if (s.y - r < g) {
+    if (W.k === "strip" && !s.roll && s.vy > -5.5 && W.flat(s.x)) { s.roll = 1; s.y = g + r; s.p = 0; }
+    else if (W.k === "strip" && s.roll) s.y = g + r;
+    else { hit = W.k === "woods" ? 0 : 1; s.y = g + r; s.vy = Math.max(6, Math.abs(s.vy) * 0.8); s.p = Math.max(s.p, 0.35); s.v = Math.max(s.v, 13); if (W.k === "wires") s.e = 0.9; }
+  }
+  if (!s.bump && W.obs) for (const o of W.obs) if (Math.abs(o.x - s.x) < o.w + r * 0.8) { const lowHit = o.low != null && s.y - r * 0.8 < o.low && s.y - r * 0.8 > (o.low0 ?? -99), highHit = o.high != null && s.y + r * 0.8 > o.high && s.y + r * 0.8 < (o.high1 ?? 99); if (lowHit || highHit) { hit = 1; if (W.k === "wires") s.e = lowHit ? 0.9 : -0.7; s.vy = lowHit ? 6 : -5; s.p = lowHit ? 0.4 : -0.4; } }
+  if (hit) { if (s.bump) hit = 0; s.bump = 1.4; }
+  return hit;
+}
+const copy = s => ({ ...s });
+// look a couple of seconds ahead: try sixteen patterns of hold and let go, keep the one that stays closest to the line
+function pilot(W, s, now) {
+  let best = now, bc = 1e18; const n = W.k === "wires" ? 34 : W.k === "strip" ? 26 : 20;
+  for (let m = 0; m < 16; m++) { const c = copy(s); let cost = 0; for (let b = 0; b < 4; b++) { const h = (m >> b) & 1; for (let i = 0; i < n; i++) { if (tick(W, c, h)) cost += 4000; if (i % 4 === 0) { const e = c.y - W.line(c.x); cost += e * e; if (W.k === "woods") cost -= 1.2 * c.vx; if (c.stall) cost += 60; } } } if (((m & 1) !== 0) !== !!now) cost += { wires: 25, island: 160, strip: 160, woods: 60, string: 60 }[W.k]; if (cost < bc) { bc = cost; best = m & 1; } }
+  return !!best;
+}
+function dream(k, seed) {
+  const D = DR[k], r = rng(seed * 31 + D.salt), W = { k, seed, L: D.L, warm: [], hooks: [], obs: null };
+  const pts = [[0, k === "strip" ? 3.5 : k === "woods" ? 24 : 22], [k === "strip" ? 95 : 25, k === "strip" ? 3.5 : 22]]; let x = pts[1][0], up = r() < 0.5, swoops = 0;
+  while (x < D.L - 60) { x += D.gap[0] + (D.gap[1] - D.gap[0]) * r(); const mid = (D.lo + D.hi) / 2; let y = up ? mid + (D.hi - mid) * (0.35 + 0.65 * r()) : mid - (mid - D.lo) * (0.35 + 0.65 * r()); if (k === "island" && !up) y = D.lo + 2 * r(); pts.push([x, y]); up = !up; }
+  if (k === "strip") { while (pts[pts.length - 1][0] > D.L - 190) pts.pop(); pts.push([D.L - 170, 20], [D.L - 72, 3.2], [D.L + 60, 3.2]); } else pts.push([D.L + 90, 24]);
+  W.line = X => { let i = 1; while (i < pts.length - 1 && pts[i][0] < X) i++; const [a, b] = [pts[i - 1], pts[i]], t = clamp((X - a[0]) / (b[0] - a[0]), 0, 1); return a[1] + (b[1] - a[1]) * (1 - Math.cos(Math.PI * t)) / 2; };
+  if (k === "island") for (let i = 2; i < pts.length - 1; i++) if (pts[i][1] > 25) W.warm.push({ x: pts[i][0] - 16, w: 16 });
+  if (k === "woods") for (let h = 18; h < D.L + 60; h += 13 + 8 * r()) W.hooks.push({ x: h, y: clamp(W.line(h) + 12 + 5 * r(), 24, 52) });
+  const base = k === "woods" ? 3 : 2, N = Math.ceil((D.L + 160) / 2) + 2; W.g = Array(N).fill(base); W.flat = X => k === "strip" && (X < 130 || X > D.L - 105);
+  // the dream flies itself once, and the world is then built around that flight, so there is always a way through
+  const s = fresh(k), P = [], H = []; let hold = false; for (let t = 0; t < 60 * 120 && s.x < D.L; t++) { if (t % 10 === 0) { const n = pilot(W, s, hold); if (n !== hold) { H.push(t); hold = n; } } tick(W, s, hold); P.push([s.x, s.y]); }
+  W.path = P; W.holds = H; const span = (a, b) => { let lo = 99, hi = -99; for (const [px, py] of P) if (px >= a && px <= b) { lo = Math.min(lo, py); hi = Math.max(hi, py); } return [lo, hi]; };
+  const A = [0, 0, 0, 0].map(() => 6.28 * r()), rough = { wires: 26, island: 15, strip: 9, woods: 0, string: 0 }[k];
+  if (rough) for (let i = 0; i < N; i++) { const X = i * 2; if (W.flat(X) || W.flat(X - 24) || W.flat(X + 24)) continue; const h = base + rough * Math.max(0, 0.35 + 0.45 * Math.sin(X / 31 + A[0]) + 0.3 * Math.sin(X / 17 + A[1]) + 0.12 * Math.sin(X / 7 + A[2])), lo = span(X - 7, X + 7)[0]; W.g[i] = X < 30 ? base : clamp(Math.min(h, lo - D.r - 4), k === "island" ? 1 : base, 60); }
+  W.obs = []; let ox = k === "strip" ? 150 : 48, kind = r() < 0.5 ? 0 : 1; const end = D.L - (k === "strip" ? 130 : 14);
+  while (ox < end) { const f = ox / D.L, m = D.m[0] + (D.m[1] - D.m[0]) * f + D.r, w = { wires: 0.5, island: 1.6, strip: 2.2, woods: 1.3, string: 3 }[k], [lo, hi] = span(ox - w - D.r - 1, ox + w + D.r + 1), g = groundAt(W, ox), o = { x: ox, w, id: Math.floor(r() * 1e6) };
+    const canLow = lo - m > g + 3, canHigh = hi + m < TOP - 3; let both = r() < 0.25 + 0.35 * f; if (k === "wires") both = false; if (k === "island") both = both && canLow;
+    if ((kind === 0 || both) && canLow) { o.low = lo - m; if (k === "wires") o.low0 = o.low - 1.2; } if ((kind === 1 || both) && canHigh && !(k === "island" && !both)) { o.high = hi + m; if (k === "wires" || k === "string" || k === "woods") o.high1 = o.high + 2; } if (o.low == null && o.high == null) { if (canLow) { o.low = lo - m; if (k === "wires") o.low0 = o.low - 1.2; } else if (canHigh && k !== "island") { o.high = hi + m; if (k !== "strip") o.high1 = o.high + 2; } }
+    if (o.low != null || o.high != null) W.obs.push(o); kind = 1 - kind; ox += D.ob[0] + (D.ob[1] - D.ob[0]) * r(); }
+  W.lights = []; let nx = k === "strip" ? 40 : 26; for (const [px, py] of P) if (px >= nx && px < D.L - 4) { W.lights.push({ x: px, y: py }); nx = px + 10.5; }
+  W.fog = []; if (k === "wires") for (let f = 90 + 40 * r(); f < D.L - 60; f += 100 + 50 * r()) W.fog.push({ x: f, y: W.line(f) + 4, s: r() });
+  W.picnic = []; if (k === "island") { let last = -99; for (let i = 1; i < P.length - 1; i++) if (P[i][1] < P[i - 1][1] !== P[i + 1][1] < P[i][1] && P[i][1] < 15 && P[i][0] - last > 60) { W.picnic.push({ x: P[i][0] + 3 }); last = P[i][0]; } }
+  return W;
+}
+function begin(W) { return { W, s: fresh(W.k), t: 0, got: W.lights.map(() => 0), n: 0, bumps: 0, tg: [], hold: false, over: false, woke: false, tr: [], early: [] }; }
+const WAKE = 6;
+function run1(g, hold) {      // one sixtieth of a second
+  if (g.over) return null; if (hold !== g.hold) { g.tg.push(g.t); g.hold = hold; } const s = g.s, W = g.W, ev = {};
+  if (tick(W, s, hold)) { g.bumps++; ev.bump = 1; } const R = 2.7 + 0.35 * DR[W.k].r;
+  for (let i = g.lo || 0; i < W.lights.length; i++) { const l = W.lights[i]; if (l.x < s.x - 12) { g.lo = i; continue; } if (l.x > s.x + 12) break; if (!g.got[i] && (l.x - s.x) ** 2 + (l.y - s.y) ** 2 < R * R) { g.got[i] = 1; g.n++; ev.got = i; } }
+  if (g.t % 6 === 0) g.tr.push([s.x, s.y]); g.t++;
+  if (g.bumps >= WAKE) { g.woke = g.over = true; ev.end = 1; } if (s.x >= W.L || g.t > 60 * 150) { g.over = true; ev.end = 1; } return ev;
+}
+function points(g) { const far = clamp(g.s.x / g.W.L, 0, 1); return Math.round(750 * g.n / Math.max(1, g.W.lights.length) + 250 * far * Math.max(0, 1 - g.bumps / 5)); }
+function replay(W, tg) { const g = begin(W); let i = 0, h = false; while (!g.over) { while (i < tg.length && tg[i] === g.t) { h = !h; i++; } run1(g, h); } return g; }
+// steers at the next light, a quarter of a second late, like a person reacting to what they see
+function naive(W) { const g = begin(W), q = []; let i = 0; while (!g.over) { while (i < W.lights.length - 1 && W.lights[i].x < g.s.x + 1) i++; q.push(g.s.roll && g.s.v < 15 ? false : g.s.y < (W.lights[i] || { y: 20 }).y); run1(g, q.length > 16 ? q.shift() : false); } return g; }
+/*ENGINE-END*/
+function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const BUILD = "ARCD-20261228-0310Z", STAMP = "2026-12-28T03:10:41Z", KEY = "heldbreath.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", slow: false, sound: false, cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+// ===== ARCD kit: small UI helpers =====
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+// ===== the pictures =====
+const hsh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const SKY = { wires: ["#2f3f73", "#b9738a", "#f6b98a", "#ffe3b5"], island: ["#1b8fc0", "#58bfd8", "#b4e8e4", "#e9f7e6"], strip: ["#3c5f8a", "#8fa7a8", "#e2cf94", "#f8e6ae"], woods: ["#123f3a", "#2f7461", "#8dbb83", "#e3ecb0"], string: ["#080d2b", "#1c2458", "#46407e", "#8a6a9c"] };
+const CO = {
+  wires: { far: "#8d6a8f", mid: "#6b5580", gr: "#3d3a5c", edge: "#8a7ba6", light: "#fff3c4", trail: "255,236,190", ink: "#1f1c33" },
+  island: { far: "#6cc4b4", mid: "#3f9d83", gr: "#2c7a53", edge: "#9ad47f", light: "#fff7b0", trail: "255,255,255", ink: "#113a35" },
+  strip: { far: "#8d9c80", mid: "#5f7a58", gr: "#4a5a34", edge: "#a7b86a", light: "#fffbd0", trail: "255,250,225", ink: "#22301f" },
+  woods: { far: "#4f8a6e", mid: "#2c5f4c", gr: "#1c3f31", edge: "#5fa05f", light: "#f4ffb0", trail: "240,255,190", ink: "#0c241d" },
+  string: { far: "#2a2c62", mid: "#1f2150", gr: "#12143a", edge: "#3a3d7c", light: "#ffe9a8", trail: "190,205,255", ink: "#05071c" }
+};
+const ell = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const poly = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+function hills(c, w, h, S, cam, f, base, amp, seed, col) { c.fillStyle = col; c.beginPath(); c.moveTo(0, h); for (let p = 0; p <= w + 8; p += 8) { const X = (p / S + cam * f); c.lineTo(p, h - S * (base + amp * (0.5 + 0.35 * Math.sin(X / 23 + seed) + 0.2 * Math.sin(X / 9.3 + seed * 2.1) + 0.1 * Math.sin(X / 4.1 + seed * 3)))); } c.lineTo(w, h); c.fill(); }
+function sky(c, w, h, S, k, cam, t, calm) {
+  const g = c.createLinearGradient(0, 0, 0, h); SKY[k].forEach((x, i) => g.addColorStop(i / 3, x)); c.fillStyle = g; c.fillRect(0, 0, w, h); const C = CO[k];
+  const disc = (x, y, r, a, b) => { const q = c.createRadialGradient(x, y, r * 0.3, x, y, r * 4); q.addColorStop(0, b); q.addColorStop(1, "rgba(255,255,255,0)"); c.fillStyle = q; c.fillRect(0, 0, w, h); c.fillStyle = a; ell(c, x, y, r, r); };
+  if (k === "string") { for (let i = 0; i < 70; i++) { const x = ((hsh(i) * w * 1.3 - cam * S * 0.02) % (w * 1.3) + w * 1.3) % (w * 1.3), tw = calm ? 0.7 : 0.5 + 0.5 * Math.sin(t * 1.3 + i * 2); c.fillStyle = `rgba(255,255,255,${(0.25 + 0.6 * hsh(i + 90) * tw).toFixed(2)})`; const r = 0.5 + 1.2 * hsh(i + 40); ell(c, x, hsh(i + 9) * h * 0.7, r, r); } disc(w * 0.76, h * 0.2, S * 5, "#f6edcf", "rgba(240,230,200,.32)"); c.fillStyle = "rgba(190,175,150,.35)"; ell(c, w * 0.76 - S * 1.6, h * 0.2 - S, S * 1.1, S); ell(c, w * 0.76 + S * 1.4, h * 0.2 + S * 1.3, S * 0.8, S * 0.7); }
+  if (k === "wires") disc(w * 0.7, h * 0.66, S * 4.5, "#fff1c9", "rgba(255,226,160,.6)"); if (k === "strip") disc(w * 0.8, h * 0.36, S * 3.6, "#fffbe2", "rgba(255,246,200,.6)"); if (k === "island") disc(w * 0.82, h * 0.16, S * 3.4, "#fffde6", "rgba(255,255,220,.55)");
+  const cl = (n, f, y0, a) => { c.fillStyle = `rgba(255,255,255,${a})`; for (let i = 0; i < n; i++) { const sp = w / S + 40, x = (((hsh(i + 60) * sp * 1.5 - cam * f - (calm ? 0 : t * 0.4)) % (sp * 1.5)) + sp * 1.5) % (sp * 1.5) - 20, y = y0 + 16 * hsh(i + 70), z = 3 + 4 * hsh(i + 80); for (const [dx, dy, r] of [[0, 0, 1], [-1.1, 0.25, 0.65], [1.15, 0.3, 0.7], [0.4, -0.4, 0.75]]) ell(c, (x + dx * z) * S, h - (y - dy * z * 0.5) * S, r * z * S, r * z * 0.42 * S); } };
+  if (k !== "string" && k !== "woods") cl(5, 0.12, 40, k === "wires" ? 0.22 : 0.5);
+  if (k === "island") { c.fillStyle = "#2f9fbd"; c.fillRect(0, h - S * 15, w, S * 15); c.fillStyle = "rgba(255,255,255,.22)"; for (let i = 0; i < 26; i++) { const x = (((hsh(i) * 120 - cam * 0.3 + (calm ? 0 : t)) % 120) + 120) % 120; c.fillRect((x - 10) * S, h - S * (3 + 11 * hsh(i + 5)), S * (2 + 3 * hsh(i + 8)), Math.max(1, S * 0.14)); } }
+  if (k === "woods") {
+    for (const [f, n, col, wd] of [[0.18, 34, "rgba(28,84,68,.55)", 1.1], [0.4, 26, "rgba(18,62,50,.8)", 1.9]]) { c.fillStyle = col; const per = n * 7; for (let i = 0; i < n; i++) { const x = (((i * 7 + 5 * hsh(i + f * 100) - cam * f) % per) + per) % per - 10; if (x * S > w + 20) continue; const q = wd * (0.7 + 0.7 * hsh(i + 3)); poly(c, [[(x - q * 0.7) * S, h], [(x - q * 0.38) * S, 0], [(x + q * 0.38) * S, 0], [(x + q * 0.7) * S, h]]); } }
+    c.save(); c.globalCompositeOperation = "lighter"; for (let i = 0; i < 4; i++) { const x = (((i * 34 - cam * 0.1) % 136) + 136) % 136 - 30; c.fillStyle = `rgba(230,240,150,${calm ? 0.07 : 0.06 + 0.03 * Math.sin(t * 0.6 + i)})`; poly(c, [[x * S, 0], [(x + 9) * S, 0], [(x - 14) * S, h], [(x - 30) * S, h]]); } c.restore();
+  } else { hills(c, w, h, S, cam, 0.16, k === "island" ? 6 : 8, k === "wires" ? 24 : k === "string" ? 7 : 13, 1.7, C.far); hills(c, w, h, S, cam, 0.38, 4, k === "wires" ? 17 : k === "string" ? 5 : 9, 4.2, C.mid); }
+  if (k === "string") for (let i = 0; i < 40; i++) { const per = 40 * 6, x = (((i * 6 - cam * 0.5) % per) + per) % per - 8; if (x * S > w + 20) continue; const H = 7 + 9 * hsh(i + 20); c.fillStyle = "#191b45"; c.fillRect(x * S, h - H * S, 5.6 * S, H * S); poly(c, [[(x - 0.4) * S, h - H * S], [(x + 2.8) * S, h - (H + 2.8) * S], [(x + 6) * S, h - H * S]]); for (let j = 0; j < 4; j++) if (hsh(i * 7 + j) > 0.55) { c.fillStyle = "rgba(255,214,130,.55)"; c.fillRect((x + 1 + (j % 2) * 2.4) * S, h - (H - 2 - 3 * (j >> 1)) * S, 1.1 * S, 1.5 * S); } }
+}
+function pine(c, x, g, top, wd, col) { c.fillStyle = "#4b3524"; c.fillRect(x - 0.35, g, 0.7, 3); const n = Math.max(3, Math.round((top - g) / 4)); for (let i = 0; i < n; i++) { const y0 = g + 2 + (top - g - 2) * i / n, y1 = Math.min(top, y0 + (top - g) / n * 1.7), q = wd * (1 - 0.75 * i / n); c.fillStyle = i % 2 ? col : "#2f5a37"; poly(c, [[x - q, y0], [x + q, y0], [x, y1]]); } }
+function blobs(c, x, y0, y1, wd, id, a, b) { for (let y = y0, i = 0; y < y1 + 2; y += 2.2, i++) for (const d of [-1, 0, 1]) { c.fillStyle = hsh(id + i * 3 + d) > 0.5 ? a : b; const r = 1.7 + 0.9 * hsh(id + i + d * 5); ell(c, x + d * wd * 0.85 + hsh(id + i) - 0.5, y + 1.2 + (d ? 0.7 : 0), r, r * 0.9); } }
+function obst(c, W, o, t) {
+  const g = groundAt(W, o.x), k = W.k;
+  if (k === "wires") {
+    const y = o.low != null ? o.low - 0.6 : o.high + 0.6, H = o.low != null ? y : Math.min(TOP + 6, y + 1); c.strokeStyle = o.low != null ? "rgba(31,28,51,.8)" : "rgba(31,28,51,.3)"; c.lineWidth = 0.3; c.beginPath(); c.moveTo(o.x - 2.6, g - 1); c.lineTo(o.x - 0.6, H); c.moveTo(o.x + 2.6, g - 1); c.lineTo(o.x + 0.6, H); for (let q = g; q < H - 3; q += 4) { const f = (q - g) / (H - g), f2 = Math.min(1, (q + 4 - g) / (H - g)), a = 2.6 - 2 * f, b = 2.6 - 2 * f2; c.moveTo(o.x - a, q); c.lineTo(o.x + b, q + 4); c.moveTo(o.x + a, q); c.lineTo(o.x - b, q + 4); } c.moveTo(o.x - 5, y); c.lineTo(o.x + 5, y); c.stroke();
+    for (const d of [-4.6, 0, 4.6]) for (const [q, e, m] of [[-13, 4, -0.4], [13, -3, -1.9]]) { const f = c.createLinearGradient(o.x + d, 0, o.x + d + q, 0); f.addColorStop(0, "rgba(23,21,42,.95)"); f.addColorStop(1, "rgba(23,21,42,0)"); c.strokeStyle = f; c.lineWidth = 0.22; c.beginPath(); c.moveTo(o.x + d, y); c.quadraticCurveTo(o.x + d + q * 0.45, y + m, o.x + d + q, y + e); c.stroke(); }
+    c.fillStyle = "#e8432e"; for (const d of [-4.6, 0, 4.6]) ell(c, o.x + d, y, 0.85, 0.85); c.fillStyle = "rgba(255,255,255,.55)"; for (const d of [-4.6, 0, 4.6]) ell(c, o.x + d - 0.25, y + 0.28, 0.25, 0.25); return;
+  }
+  if (k === "island") { const rock = (a, b, flip) => { c.fillStyle = "#6e6459"; const q = o.w + 1.2; poly(c, flip ? [[o.x - q * 2.2, b], [o.x + q * 2.2, b], [o.x + q, a + 2], [o.x + 0.4, a], [o.x - q * 0.9, a + 1.4]] : [[o.x - q * 2, a], [o.x + q * 2, a], [o.x + q, b - 1.6], [o.x + 0.2, b], [o.x - q * 0.9, b - 1]]); c.fillStyle = "rgba(255,255,255,.14)"; poly(c, [[o.x - q * 0.7, flip ? a + 3 : b - 2], [o.x, flip ? a + 1.5 : b - 1], [o.x - 0.6, flip ? b : a]]); c.fillStyle = "#57a35a"; if (!flip) ell(c, o.x, b - 0.7, q * 0.95, 0.9); };
+    if (o.low != null) rock(g - 1, o.low, 0); if (o.high != null) rock(o.high, TOP + 8, 1); return; }
+  if (k === "strip") { if (o.low != null) { pine(c, o.x - 2.4, g - 0.5, o.low - 3, 3.2, "#3d6f3f"); pine(c, o.x + 2.6, g - 0.5, o.low - 2, 3, "#356338"); pine(c, o.x, g - 0.5, o.low, 3.6, "#447a45"); } if (o.high != null) { c.fillStyle = "rgba(75,53,36,.45)"; c.fillRect(o.x + 1, g, 1.7, TOP - g + 8); blobs(c, o.x, o.high, TOP + 4, o.w, o.id, "#3d6f3f", "#2f5a37"); } return; }
+  if (k === "woods") { if (o.low != null) { c.fillStyle = "#5b4630"; poly(c, [[o.x - 2.5, g - 1], [o.x + 2.5, g - 1], [o.x + 1.5, o.low - 0.6], [o.x - 1.4, o.low]]); c.fillStyle = "#79b35c"; ell(c, o.x, o.low - 0.5, 1.8, 0.7); c.fillStyle = "#e9d3a4"; ell(c, o.x + 1.9, g + (o.low - g) * 0.55, 1.1, 0.4); }
+    if (o.high != null) { c.fillStyle = "#4a3826"; c.fillRect(o.x - 1.7, o.high, 3.4, 2); ell(c, o.x - 1.7, o.high + 1, 0.6, 1); c.fillStyle = "#d9c08c"; ell(c, o.x + 1.7, o.high + 1, 0.55, 1); c.strokeStyle = "#76a05a"; c.lineWidth = 0.25; c.beginPath(); for (const d of [-1.2, 1.2]) { c.moveTo(o.x + d, o.high + 2); c.quadraticCurveTo(o.x + d * 2, o.high + 9, o.x + d * 1.5, TOP + 6); } c.stroke(); } return; }
+  if (o.low != null) { c.fillStyle = "#20234f"; c.fillRect(o.x - o.w, g - 1, o.w * 2, o.low - g - 1); c.fillStyle = "#6b3f56"; poly(c, [[o.x - o.w - 0.6, o.low - 2.4], [o.x - 0.2, o.low], [o.x + 0.2, o.low], [o.x + o.w + 0.6, o.low - 2.4]]); for (let y = g + 2, j = 0; y < o.low - 5; y += 3.6, j++) for (const d of [-1.6, 0.5]) { c.fillStyle = hsh(o.id + j * 2 + d) > 0.4 ? "#ffd98a" : "#2d3168"; c.fillRect(o.x + d, y, 1.1, 1.7); } }
+  if (o.high != null) { c.strokeStyle = "#c9cdf2"; c.lineWidth = 0.16; c.beginPath(); c.moveTo(o.x - 7, o.high + 3); c.quadraticCurveTo(o.x, o.high + 1.2, o.x + 7, o.high + 3); c.stroke(); ["#d86a6a", "#e9e4d0", "#6fa8d8"].forEach((q, i) => { const X = o.x - 2.6 + i * 2.1, sw = 0.3 * Math.sin(t * 2 + i); c.fillStyle = q; poly(c, [[X - 0.7, o.high + 2], [X + 0.9, o.high + 2], [X + 0.8 + sw, o.high], [X - 0.6 + sw, o.high]]); }); }
+}
+function flyer(c, k, s, hold, t, W) {
+  c.lineCap = "round"; c.lineJoin = "round"; const Z = { wires: 1, island: 1.6, strip: 1.25, woods: 1.6, string: 1.5 }[k]; c.scale(Z, Z);      // drawn a little bigger than the part that can be bumped
+  const man = (col, arms) => { c.strokeStyle = "#f1c9a5"; c.fillStyle = "#f1c9a5"; ell(c, 1.55, 0.25, 0.48, 0.5); c.strokeStyle = col; c.lineWidth = 0.75; c.beginPath(); c.moveTo(1, 0.05); c.quadraticCurveTo(0.2, 0.45, -0.7, 0); c.stroke(); c.lineWidth = 0.36; c.strokeStyle = "#f1c9a5"; c.beginPath(); c.moveTo(0.9, 0.1); c.lineTo(0.9 + arms[0], arms[1]); c.moveTo(0.7, 0.1); c.lineTo(0.7 + arms[0] * 0.6, arms[1] * 0.8); c.stroke(); c.strokeStyle = "#39406b"; c.lineWidth = 0.42; c.beginPath(); c.moveTo(-0.7, 0); c.quadraticCurveTo(-1.5, -0.2 + 0.2 * Math.sin(t * 3), -2.1, -0.7); c.moveTo(-0.7, 0); c.quadraticCurveTo(-1.4, -0.6, -1.8, -1.25 + 0.2 * Math.sin(t * 3 + 1)); c.stroke(); };
+  if (k === "wires") { c.rotate(clamp(-s.vy * 0.012, -0.1, 0.1)); const R = 2.75; if (hold) { const q = c.createRadialGradient(0, 0.4, 0.2, 0, 0.4, R * 1.5); q.addColorStop(0, "rgba(255,236,150,.95)"); q.addColorStop(1, "rgba(255,170,60,0)"); c.fillStyle = q; ell(c, 0, 0.4, R * 1.5, R * 1.5); }
+    c.beginPath(); c.moveTo(-0.7, -2); c.bezierCurveTo(-1.3, -1.2, -R, -0.4, -R, 1); c.bezierCurveTo(-R, 3.6, R, 3.6, R, 1); c.bezierCurveTo(R, -0.4, 1.3, -1.2, 0.7, -2); c.closePath(); c.save(); c.clip(); ["#d7473a", "#f3c64b", "#2f7fae", "#f3c64b", "#d7473a"].forEach((q, i) => { c.fillStyle = q; c.fillRect(-R + i * R * 0.4, -3, R * 0.42, 7); }); c.fillStyle = `rgba(255,240,180,${hold ? 0.38 : 0.08})`; c.fillRect(-4, -4, 8, 9); c.fillStyle = "rgba(0,0,0,.12)"; ell(c, 1.7, 0.6, 1.7, 3.4); c.restore();
+    c.strokeStyle = "#3b2f2a"; c.lineWidth = 0.09; c.beginPath(); c.moveTo(-0.7, -2); c.lineTo(-0.5, -3); c.moveTo(0.7, -2); c.lineTo(0.5, -3); c.stroke(); if (hold) { c.fillStyle = "#ffb347"; poly(c, [[-0.25, -2.9], [0.25, -2.9], [0, -1.4 + 0.35 * Math.sin(t * 40)]]); } c.fillStyle = "#8a5a33"; c.fillRect(-0.6, -3.9, 1.2, 0.9); c.fillStyle = "#f1c9a5"; ell(c, 0, -2.85, 0.25, 0.27); return; }
+  if (k === "island") { c.rotate(s.p * 0.9); const f = hold ? Math.sin(t * 17) : 0.25 + 0.12 * Math.sin(t * 2.4), tip = 2.1 * f; c.fillStyle = "#dfe7ea"; poly(c, [[0.5, 0.15], [-0.5, 0.15], [-1.5, tip * 0.8 + 0.25], [-0.6, tip + 0.5]]); c.fillStyle = "#fff"; poly(c, [[-1.2, 0], [-2.3, 0.4], [-2.2, -0.3]]); ell(c, 0, 0, 1.45, 0.52); ell(c, 1.35, 0.25, 0.48, 0.42); c.fillStyle = "#f2a03d"; poly(c, [[1.75, 0.35], [2.4, 0.12], [1.75, 0.05]]); c.fillStyle = "#222"; ell(c, 1.5, 0.35, 0.09, 0.09); c.fillStyle = "#c9d6dc"; poly(c, [[0.6, 0.2], [-0.6, 0.2], [-1.2, tip + 0.1], [0.1, tip * 1.25 + 0.35]]); c.fillStyle = "#39434d"; poly(c, [[-1.2, tip + 0.1], [0.1, tip * 1.25 + 0.35], [-0.5, tip * 1.3 + 0.3]]); return; }
+  if (k === "strip") { c.rotate(s.p * 0.85 + (s.roll ? 0.05 * Math.sin(s.x * 1.9) * Math.min(1, s.v / 8) : 0)); c.fillStyle = "#c8402f"; poly(c, [[-3, 0.35], [-3.4, 1.7], [-2.6, 1.7], [-1.9, 0.4]]); c.fillStyle = "#f4efe0"; poly(c, [[2.3, 0.45], [2.4, -0.45], [0.8, -0.75], [-3.1, 0], [-3.1, 0.45], [-0.6, 0.75], [0.3, 1], [1.2, 0.95]]); c.fillStyle = "#8fc3dc"; poly(c, [[1.15, 0.9], [1.6, 0.42], [0.1, 0.42], [0.1, 0.92]]); c.fillStyle = "#c8402f"; c.fillRect(-1, 0.95, 2.6, 0.28); c.fillRect(-3, 0, 5.2, 0.17); c.strokeStyle = "#444"; c.lineWidth = 0.12; c.beginPath(); c.moveTo(0.9, -0.6); c.lineTo(1, -1.15); c.moveTo(0.1, -0.6); c.lineTo(0, -1.15); c.stroke(); c.fillStyle = "#222"; ell(c, 0.95, -1.2, 0.33, 0.33); ell(c, 0, -1.2, 0.33, 0.33); ell(c, -2.9, -0.3, 0.18, 0.18); c.fillStyle = "rgba(60,60,60,.4)"; ell(c, 2.5, 0, 0.09, 1.25 * Math.abs(Math.sin(t * 47)) + 0.15); return; }
+  if (k === "woods") { c.rotate(clamp(Math.atan2(s.vy, s.vx) * 0.6, -0.8, 0.8)); man("#e08a2e", s.hook >= 0 ? [0.9, 1.2] : [1.4, 0.1]); c.strokeStyle = "#d8443c"; c.lineWidth = 0.3; c.beginPath(); c.moveTo(1.1, 0); c.quadraticCurveTo(0, 0.9 + 0.3 * Math.sin(t * 9), -1.4, 0.7 + 0.4 * Math.sin(t * 7)); c.stroke(); return; }
+  c.rotate(s.lift ? 0.1 : clamp(s.vy * 0.03, -0.35, 0)); man("#7fb6e6", s.lift ? [0.5, -1.2] : [1.3, 0.35]);
+}
+// everything is drawn from the state of the flight, so a replay looks exactly like the flight did
+function paint(cv, g, o) {
+  o = o || {}; const dpr = o.dpr || Math.min(2, window.devicePixelRatio || 1), w = o.w || cv.clientWidth, h = o.h || cv.clientHeight; if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const c = cv.getContext("2d"), W = g.W, k = W.k, C = CO[k], S = h / 60, s = g.s, t = g.t / 60 + (o.idle || 0), cam = s.x - (w / S) * (o.at || 0.26), X0 = cam - 12, X1 = cam + w / S + 12;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0); sky(c, w, h, S, k, cam, t, o.calm);
+  c.setTransform(dpr * S, 0, 0, -dpr * S, -cam * S * dpr, h * dpr);      // from here on, metres with up as up
+  for (const q of W.warm) if (q.x + q.w > X0 && q.x - q.w < X1) { c.strokeStyle = "rgba(255,255,255,.34)"; c.lineWidth = 0.28; for (let i = 0; i < 5; i++) { const y = (hsh(i + q.x) * 50 + t * 7) % 50; c.beginPath(); for (let j = 0; j <= 10; j++) { const X = q.x + (i - 2) * 4.5 + 1.1 * Math.sin(j * 0.8 + t * 2 + i), Y = y + j * 0.9; j ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); } }
+  for (const x of W.obs) if (k !== "wires" ? x.high != null || x.low != null : 1) if (x.x > X0 - 26 && x.x < X1 + 26) obst(c, W, x, t);
+  c.fillStyle = C.gr; c.beginPath(); c.moveTo(X0, -2); for (let x = Math.floor(X0 / 2) * 2; x <= X1 + 2; x += 2) c.lineTo(x, groundAt(W, x)); c.lineTo(X1 + 2, -2); c.fill(); c.strokeStyle = C.edge; c.lineWidth = 0.5; c.beginPath(); for (let x = Math.floor(X0 / 2) * 2; x <= X1 + 2; x += 2) c.lineTo(x, groundAt(W, x) - 0.2); c.stroke();
+  if (k === "island" || k === "strip") for (let i = Math.floor(X0 / 5); i < X1 / 5; i++) { const x = i * 5 + 3 * hsh(i), y = groundAt(W, x), z = 0.5 + 0.8 * hsh(i + 3); if (W.flat(x) || y < 2.6) continue; c.fillStyle = hsh(i + 1) > 0.5 ? "#3f8f52" : "#58a05c"; ell(c, x, y + z * 0.4, z, z * 0.8); }
+  if (k === "woods") for (let i = Math.floor(X0 / 2.2); i < X1 / 2.2; i++) { const x = i * 2.2, y = groundAt(W, x) - 0.3, q = 0.25 * Math.sin(t * 1.5 + i); c.strokeStyle = hsh(i) > 0.5 ? "#4f8f4e" : "#3a7446"; c.lineWidth = 0.22; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x - 0.4, y + 1, x - 1 + q, y + 1.6); c.moveTo(x, y); c.quadraticCurveTo(x + 0.3, y + 1.2, x + 0.8 + q, y + 1.9); c.stroke(); }
+  if (k === "strip") for (const [a, b] of [[-10, 104], [W.L - 86, W.L + 60]]) { c.fillStyle = "#8d7a55"; c.fillRect(a, 1.4, b - a, 0.75); c.fillStyle = "#efe6c4"; for (let x = a + 2; x < b - 4; x += 8) if (x > X0 && x < X1) c.fillRect(x, 1.75, 3.6, 0.22); c.strokeStyle = "#eee"; c.lineWidth = 0.18; c.beginPath(); c.moveTo(b - 6, 2); c.lineTo(b - 6, 7); c.stroke(); c.fillStyle = "#ef7a2e"; const q = Math.sin(t * 4) * 0.3; poly(c, [[b - 6, 7], [b - 6, 5.9], [b - 2.6, 6.2 + q], [b - 2.6, 6.6 + q]]); }
+  for (const q of W.picnic) if (q.x > X0 - 8 && q.x < X1 + 8) { const y = groundAt(W, q.x) + 0.1; c.fillStyle = "#fff"; poly(c, [[q.x - 3.4, y], [q.x + 3.4, y], [q.x + 2.6, y + 0.8], [q.x - 2.6, y + 0.8]]); c.fillStyle = "#d6453d"; for (let i = 0; i < 5; i++) c.fillRect(q.x - 2.7 + i * 1.2, y + 0.05, 0.55, 0.7); c.fillStyle = "#a8743f"; c.fillRect(q.x - 0.7, y + 0.7, 1.5, 0.9); const near = Math.abs(s.x - q.x) < 14; [[-4.4, "#3b6fb5"], [4.3, "#c9567f"]].forEach(([d, col], i) => { c.fillStyle = col; ell(c, q.x + d, y + 0.8, 0.7, 1); c.fillStyle = "#f1c9a5"; ell(c, q.x + d, y + 2.1, 0.48, 0.5); c.strokeStyle = "#f1c9a5"; c.lineWidth = 0.3; const u = near ? 1.5 + 0.5 * Math.sin(t * 13 + i) : 0.1; c.beginPath(); c.moveTo(q.x + d - 0.4, y + 1.2); c.lineTo(q.x + d - 1.3, y + 1.3 + u); c.moveTo(q.x + d + 0.4, y + 1.2); c.lineTo(q.x + d + 1.3, y + 1.3 + u); c.stroke(); }); }
+  if (k === "woods") for (const [i, q] of W.hooks.entries()) if (q.x > X0 && q.x < X1) { c.strokeStyle = "#5b4630"; c.lineWidth = 0.7; c.beginPath(); c.moveTo(q.x + 1.4, TOP + 4); c.quadraticCurveTo(q.x + 1, q.y + 5, q.x, q.y); c.stroke(); c.fillStyle = "#6fae5c"; ell(c, q.x + 1.6, q.y + 2, 1.3, 0.8); ell(c, q.x - 0.9, q.y + 1.2, 1, 0.6); c.fillStyle = s.hook === i ? "#ffef9a" : "#f0c04a"; ell(c, q.x, q.y, 0.65, 0.65); }
+  // lights
+  for (let i = 0; i < W.lights.length; i++) { const l = W.lights[i]; if (l.x < X0 || l.x > X1 || g.got[i]) continue; const r = 0.62 + (o.calm ? 0 : 0.1 * Math.sin(t * 4 + i)), q = c.createRadialGradient(l.x, l.y, 0, l.x, l.y, r * 3.4); q.addColorStop(0, "rgba(255,255,225,.95)"); q.addColorStop(0.3, "rgba(255,236,150,.6)"); q.addColorStop(1, "rgba(255,220,120,0)"); c.fillStyle = q; ell(c, l.x, l.y, r * 3.4, r * 3.4); c.fillStyle = "#fffef0"; ell(c, l.x, l.y, r, r); c.strokeStyle = C.ink; c.globalAlpha = 0.35; c.lineWidth = 0.12; c.beginPath(); c.arc(l.x, l.y, r + 0.05, 0, 6.2832); c.stroke(); c.globalAlpha = 1; }
+  if (o.ghost) { const p = W.path[Math.min(W.path.length - 1, g.t)]; if (p) { c.save(); c.globalAlpha = 0.3; c.translate(p[0], p[1]); flyer(c, k, { ...fresh(k), x: p[0], vx: 10, roll: 0 }, false, t, W); c.restore(); } }
+  // where you're heading: brighter dots if you keep doing this, fainter ones if you change
+  if (o.see && !g.over) for (const [h2, a] of [[g.hold, 0.9], [!g.hold, 0.32]]) { const q = copy(s); c.fillStyle = h2 ? "#fff" : "#ffe08a"; c.globalAlpha = a; for (let i = 1; i <= 90; i++) { tick(W, q, h2); if (i % 9 === 0) { const r = 0.42 - i * 0.0018; ell(c, q.x, q.y, r, r); } } c.globalAlpha = 1; }
+  const T = g.tr.slice(-26); if (T.length > 2) for (let i = 1; i < T.length; i++) { c.strokeStyle = `rgba(${C.trail},${(0.6 * i / T.length).toFixed(2)})`; c.lineWidth = 0.9 * i / T.length; c.beginPath(); c.moveTo(T[i - 1][0], T[i - 1][1]); c.lineTo(T[i][0], T[i][1]); c.stroke(); }
+  if (k === "woods" && s.hook >= 0) { const q = W.hooks[s.hook], z = clamp(s.str / 14, 0, 1); c.strokeStyle = `rgb(255,${Math.round(210 - 130 * z)},${Math.round(90 - 50 * z)})`; c.lineWidth = 0.42 - 0.24 * z; c.beginPath(); c.moveTo(s.x + 1, s.y + 0.6); c.lineTo(q.x, q.y); c.stroke(); }
+  if (k === "string") { c.strokeStyle = `rgba(220,230,255,${s.lift ? 0.95 : 0.28})`; c.lineWidth = s.lift ? 0.2 : 0.12; c.beginPath(); c.moveTo(s.x, s.y + 0.4); c.quadraticCurveTo(s.x + (s.lift ? 0 : 1.4 * Math.sin(t * 2)), s.y + 14, s.x + 2, TOP + 8); c.stroke(); c.strokeStyle = "rgba(255,255,255,.22)"; c.lineWidth = 0.4; c.beginPath(); c.arc(s.x, s.y, 4.2, 0, 6.2832); c.stroke(); c.strokeStyle = s.gasp ? "#ff9d8a" : "#bfe3ff"; c.beginPath(); c.arc(s.x, s.y, 4.2, 1.5708, 1.5708 + 6.2832 * s.e); c.stroke(); }
+  if (o.cue != null) { c.strokeStyle = o.cue ? "#fff" : "#ffe08a"; c.lineWidth = 0.45; c.setLineDash(o.cue ? [] : [1, 1]); c.beginPath(); c.arc(s.x, s.y, 5.4, 0, 6.2832); c.stroke(); c.setLineDash([]); }
+  c.save(); c.translate(s.x, s.y); if (s.bump > 0 && !o.calm) c.translate(0, 0.35 * Math.sin(s.bump * 40) * s.bump); flyer(c, k, s, g.hold && !s.gasp, t, W); c.restore();
+  if (k === "wires") for (const f of W.fog) if (f.x > X0 - 12 && f.x < X1 + 12) for (let i = 0; i < 7; i++) { const r = 5 + 3 * hsh(i + f.x); c.fillStyle = "rgba(255,240,225,.42)"; ell(c, f.x + (i - 3) * 3.6, f.y + 3 * (hsh(i + 9 + f.x) - 0.5) + 0.5 * Math.sin(t * 0.7 + i), r, r * 0.62); }
+  for (const p of o.sparks || []) { c.fillStyle = `rgba(255,246,190,${clamp(p.a, 0, 1).toFixed(2)})`; ell(c, p.x, p.y, 0.26, 0.26); }
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  // each bump lets a little morning in
+  if (g.bumps && !o.still) { const q = c.createRadialGradient(w * 0.45, h * 0.5, h * 0.25, w * 0.45, h * 0.5, h * 0.95), a = Math.min(0.85, g.bumps * 0.13) + 0.25 * s.bump / 1.4; q.addColorStop(0, "rgba(255,250,235,0)"); q.addColorStop(1, `rgba(255,250,235,${clamp(a, 0, 0.95).toFixed(2)})`); c.fillStyle = q; c.fillRect(0, 0, w, h); }
+}
+function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
+const ADV = { off: ["Off", "Just you and the sky."], nudge: ["Nudge", "Dots show where you're heading for the next second and a half: bright if you carry on, faint if you change."], coach: ["Coach", "Dots, plus a live cue to hold or let go. Saved as an assisted flight."] };
+const MIS = {
+  wires: { name: "Under the wires", tag: "A balloon at dawn. It answers late, so act early.", how: "Hold to burn. The balloon answers a second or two later. Only the red balls and the bar between them can bump you." },
+  island: { name: "The picnic", tag: "A bird over an island. Dive for speed, spend it on height.", how: "Hold to climb, let go to dive. Climbing costs speed." },
+  strip: { name: "The short strip", tag: "A small plane, a bumpy strip and tall trees.", how: "Let the plane roll until it's quick, then hold to lift off. Let go to come down." },
+  woods: { name: "The cord", tag: "A bungee through the woods. Catch, stretch, let go.", how: "Hold to catch the next branch. Let go to be flung." },
+  string: { name: "The string in your back", tag: "Hold your breath and be lifted over the rooftops.", how: "Hold and you're lifted by the back until the breath runs out. Let go to breathe." }
+};
+const ORDER = ["wires", "island", "strip", "woods", "string"], CALM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const assisted = c => c.adv === "coach" || !!c.slow, pbKey = (m, a) => m + (a ? "+coach" : "");
+
+function go(tab) {
+  if (V && V.live && tab !== "play") pause(); if (tab !== "debrief" && V && V.watch) stop();
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() { const c = V && !V.watch && V.c; $("hdr").innerHTML = c ? `${esc(MIS[c.m].name)}<br>${ADV[c.adv][0].toLowerCase()}${c.slow ? " · slow" : ""}` : "five dreams of flying"; }
+
+const WORLDS = {}; function world(k, seed) { const id = k + seed; if (!WORLDS[id]) { const ks = Object.keys(WORLDS); if (ks.length > 12) delete WORLDS[ks[0]]; WORLDS[id] = dream(k, seed); } return WORLDS[id]; }
+let CARDS = null;
+function card(k) { CARDS = CARDS || {}; if (!CARDS[k]) { const W = world(k, 7), g = begin(W), T = { wires: 760, island: 620, strip: 1020, woods: 520, string: 800 }[k]; let i = 0, h = false; while (g.t < T && !g.over) { while (W.holds[i] === g.t) { h = !h; i++; } run1(g, h); } const cv = document.createElement("canvas"); paint(cv, g, { w: 184, h: 138, dpr: 1.5, at: 0.34, calm: true }); CARDS[k] = cv; } return CARDS[k]; }
+function renderHome() {
+  $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><canvas width="276" height="207" aria-hidden="true"></canvas><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div><div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not flown"}${pa ? `<br><span class="mute">assisted ${pa.score}</span>` : ""}</div></div>`; }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.querySelector("canvas").getContext("2d").drawImage(card(el.dataset.m), 0, 0); el.onclick = () => start(el.dataset.m); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("slowBtn").textContent = "Slow dream: " + (store.slow ? "on" : "off"); $("slowBtn").setAttribute("aria-pressed", store.slow); $("soundBtn").textContent = "Sound: " + (store.sound ? "on" : "off"); $("soundBtn").setAttribute("aria-pressed", store.sound);
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("slowBtn").onclick = () => { store.slow = !store.slow; save(); renderHome(); };
+$("soundBtn").onclick = () => { store.sound = !store.sound; save(); renderHome(); if (store.sound) { wake(); chime(3); } };
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== sound, made on the spot: wind, and a chime for each light =====
+let AU = null;
+function wake() { if (!store.sound) return; try { if (!AU) { const a = new (window.AudioContext || window.webkitAudioContext)(), b = a.createBuffer(1, a.sampleRate * 2, a.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = b; s.loop = true; f.type = "lowpass"; f.frequency.value = 300; g.gain.value = 0; s.connect(f).connect(g).connect(a.destination); s.start(); AU = { a, f, g }; } AU.a.resume(); } catch (e) { AU = null; } }
+function wind(v) { if (AU) { AU.g.gain.setTargetAtTime(v ? 0.02 + 0.0022 * v : 0, AU.a.currentTime, 0.2); AU.f.frequency.setTargetAtTime(180 + 28 * v, AU.a.currentTime, 0.2); } }
+function tone(f, len, vol, type) { if (!AU || !store.sound) return; const a = AU.a, o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len); }
+function chime(i) { const P = [0, 2, 4, 7, 9]; tone(392 * 2 ** ((P[i % 5] + 12 * (Math.floor(i / 5) % 2)) / 12), 0.9, 0.07); }
+
+// ===== the flight loop: the dream moves in sixtieths of a second however fast the screen is =====
+let V = null, HOLD = false;
+const stageHTML = small => `<div class="stage${small ? " small" : ""}" id="stage"><canvas id="cv" role="img" aria-label="The dream, seen from the side"></canvas><div class="veil hide" id="veil"></div><div class="cue hide" id="cue"></div></div>`;
+function stop() { if (V) { cancelAnimationFrame(V.raf); V = null; } HOLD = false; wind(0); document.body.classList.remove("fly"); }
+function veil(b, t) { const v = $("veil"); if (!v) return; v.classList.toggle("hide", !b); if (b) v.innerHTML = `<b>${b}</b><span>${t}</span>`; }
+function pause() { if (V && V.live && !V.end) { V.live = false; HOLD = false; wind(0); veil("Paused", "Hold the picture to carry on."); } }
+function start(k, seed, adv, slow) { stop(); const c = { m: k, seed: seed ?? store.seed, adv: adv ?? store.advisor, slow: slow ?? store.slow }; V = { c, g: begin(world(k, c.seed)), live: false, acc: 0, sparks: [], idle: 0, cue: false }; go("play"); }
+function renderPlay() {
+  const has = !!(V && !V.watch); $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return; const m = MIS[V.c.m];
+  $("playBody").innerHTML = `<div class="hud"><span id="hN"></span><span class="dots" id="hB"></span></div>${stageHTML()}<button class="ghost exit" id="exBtn">Leave</button><div class="prog"><i id="hP"></i></div><p class="sub" style="margin:0 0 10px">${m.how} The space bar works too.</p><div class="row"><button class="ghost" id="again">Start over</button><button class="ghost" id="qBtn">Leave</button></div>`;
+  document.body.classList.add("fly"); veil(V.g.t ? "Paused" : m.name, V.g.t ? "Hold the picture to carry on." : m.how + " Hold the picture to begin."); hook($("stage")); $("again").onclick = () => start(V.c.m, V.c.seed, V.c.adv, V.c.slow); $("qBtn").onclick = $("exBtn").onclick = () => { stop(); go("home"); }; hud(); spin();
+}
+function hook(el) { el.onpointerdown = e => { e.preventDefault(); press(true); try { el.setPointerCapture(e.pointerId); } catch (x) {} }; el.onpointerup = el.onpointercancel = () => press(false); el.oncontextmenu = e => e.preventDefault(); }
+function press(on) { if (!V || V.watch || V.end) return; HOLD = on; if (on && !V.live) { V.live = true; V.last = 0; veil(); wake(); } }
+document.addEventListener("keydown", e => { if (e.code === "Space" && V && !V.watch && !$("playBody").classList.contains("hide") && !document.querySelector('[data-tab="play"]').classList.contains("hide")) { e.preventDefault(); if (!e.repeat) press(true); } });
+document.addEventListener("keyup", e => { if (e.code === "Space" && V && !V.watch) { if (V.live) e.preventDefault(); press(false); } });
+window.addEventListener("blur", () => { press(false); }); document.addEventListener("visibilitychange", () => { if (document.hidden) pause(); });
+function hud() { const g = V.g, a = $("hN"); if (!a) return; a.textContent = `Lights ${g.n} of ${g.W.lights.length}`; $("hB").innerHTML = `<span class="sub">bumps</span>` + Array.from({ length: WAKE }, (_, i) => `<i class="${i < g.bumps ? "on" : ""}"></i>`).join(""); $("hB").setAttribute("aria-label", g.bumps + " of " + WAKE + " bumps"); $("hP").style.width = (100 * clamp(g.s.x / g.W.L, 0, 1)).toFixed(1) + "%"; }
+function advance(n) {      // n sixtieths of a second
+  const g = V.g; for (let i = 0; i < n && !g.over; i++) {
+    let h = HOLD; if (V.watch) { while (V.i < V.tg.length && V.tg[V.i] === g.t) { V.h = !V.h; V.i++; } h = V.h; }
+    if (!V.watch && V.c.adv === "coach" && g.t % 10 === 0) V.cue = pilot(g.W, g.s, V.cue);
+    const e = run1(g, h); if (!e) break;
+    if (e.got != null) { const l = g.W.lights[e.got]; V.run = (V.run || 0) + 1; chime(V.run); if (!CALM) for (let j = 0; j < 9; j++) V.sparks.push({ x: l.x, y: l.y, u: 7 * Math.cos(j * 0.7) + g.s.vx * 0.5, v: 7 * Math.sin(j * 0.7), a: 1 }); }
+    if (e.bump) { V.run = 0; tone(110, 0.35, 0.12, "triangle"); if (!V.watch && navigator.vibrate) try { navigator.vibrate(40); } catch (x) {} }
+    if (!V.watch && (e.got != null || e.bump || g.t % 12 === 0)) hud();
+  }
+  const d = n / 60; V.sparks = V.sparks.filter(p => (p.x += p.u * d, p.y += p.v * d, p.a -= 1.6 * d) > 0);
+}
+function view() { const c = V.c, coach = !V.watch && c.adv === "coach" && V.live && !V.end; paint($("cv"), V.g, { idle: V.idle, calm: CALM, sparks: V.sparks, see: !V.watch && c.adv !== "off" && !V.end, ghost: V.watch, cue: coach ? V.cue : null }); const q = $("cue"); q.classList.toggle("hide", !coach); if (coach) q.textContent = V.cue ? "HOLD" : "LET GO"; }
+function spin() { cancelAnimationFrame(V.raf); V.last = 0; const me = V; const f = t => { if (V !== me || !$("cv")) return; const dt = V.last ? Math.min(0.1, (t - V.last) / 1000) : 0; V.last = t;
+  if (V.live) { V.acc += dt * (V.c.slow && !V.watch ? 0.6 : 1) * 60; const n = Math.floor(V.acc); V.acc -= n; if (n) advance(n); if (!V.watch) wind(V.g.s.vx); } else if (!CALM) V.idle += dt;
+  if (V.g.over) { if (!V.end) { V.end = t; V.live = false; HOLD = false; wind(0); veil(V.watch ? "The end" : V.g.woke ? "You're awake" : "Still asleep", V.watch ? "" : V.g.woke ? "One bump too many." : `${V.g.n} of ${V.g.W.lights.length} lights.`); } if (!V.watch && t - V.end > 1300) return finish(); if (V.watch && t - V.end > 1300) return watchEnd(); }
+  view(); V.raf = requestAnimationFrame(f); }; V.raf = requestAnimationFrame(f); }
+
+function marks(k, seed) { const W = world(k, seed); if (!W.marks) W.marks = { ex: points(replay(W, W.holds)), nv: points(naive(W)) }; return W.marks; }
+function finish() {
+  const c = V.c, g = V.g, M = marks(c.m, c.seed), sc = v => Math.max(0, Math.round(1000 * v / Math.max(1, M.ex))), score = sc(points(g)), naiveS = sc(M.nv), gr = grade(score), key = pbKey(c.m, assisted(c)), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr }; if (prev == null || score > prev) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: c.m, seed: c.seed, adv: c.adv, slow: c.slow, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { ...c, tg: g.tg.slice(), score, grade: gr, naiveS, prev }; stop(); save(); go("debrief");
+}
+// how far behind (or ahead of) the dream's own path you flew: slide one along the other until they fit best
+function lateness(g) {
+  const P = g.W.path, at = x => { let a = 0, b = P.length - 1; while (b - a > 1) { const m = (a + b) >> 1; P[m][0] < x ? a = m : b = m; } return P[a][1]; }, T = g.tr.filter(p => p[0] > 30 && p[0] < g.W.L - 5); if (T.length < 30) return { lag: null, off: null };
+  let best = 0, bc = 1e9; for (let d = -24; d <= 24; d++) { const e = mean(T.map(p => (p[1] - at(p[0] - d)) ** 2)) + 0.002 * d * d; if (e < bc) { bc = e; best = d; } } const v = (T[T.length - 1][0] - T[0][0]) / ((T.length - 1) / 10);
+  return { lag: best / Math.max(4, v), off: mean(T.map(p => Math.abs(p[1] - at(p[0])))) };
+}
+function mapHTML(g) {
+  const W = g.W, k = W.k, R = 3, w = W.L / R; let h = ""; for (let i = 0; i < R; i++) { const a = i * w, b = a + w, u = Math.max(0.7, w / 180), y = v => (TOP - v).toFixed(1), inn = p => p[0] >= a - 6 && p[0] <= b + 6, line = P => P.filter(inn).map(p => p[0].toFixed(1) + "," + y(p[1])).join(" "); if (i && g.s.x < a - 1 && !W.path.some(inn)) continue; let gr = ""; for (let x = Math.floor(a / 2) * 2 - 2; x <= b + 2; x += 2) gr += `${x},${y(groundAt(W, x))} `;
+    h += `<svg viewBox="${a} 0 ${w} ${TOP}" role="img" aria-label="Part ${i + 1} of ${R} of the flight"><rect x="${a}" y="0" width="${w}" height="${TOP}" fill="var(--chip)"/>${W.obs.filter(o => o.x > a - 6 && o.x < b + 6).map(o => { let q = ""; if (o.low != null) { const t = o.low0 != null ? o.low0 : groundAt(W, o.x); q += `<rect x="${o.x - o.w - (k === "wires" ? 1 : 0)}" y="${y(o.low)}" width="${2 * o.w + (k === "wires" ? 2 : 0)}" height="${Math.max(0.5, o.low - t)}"/>`; } if (o.high != null) { const t = o.high1 != null ? o.high1 : TOP; q += `<rect x="${o.x - o.w - (k === "wires" ? 1 : 0)}" y="${y(t)}" width="${2 * o.w + (k === "wires" ? 2 : 0)}" height="${Math.max(0.5, t - o.high)}"/>`; } return `<g fill="var(--bad)" fill-opacity=".75">${q}</g>`; }).join("")}<polygon points="${a - 4},${TOP} ${gr}${b + 4},${TOP}" fill="var(--mute)" fill-opacity=".55"/><polyline points="${line(W.path.filter((_, j) => j % 6 === 0))}" fill="none" stroke="var(--good)" stroke-width="${u}" stroke-dasharray="${3 * u} ${2 * u}"/><polyline points="${line(g.tr)}" fill="none" stroke="var(--s1)" stroke-width="${1.5 * u}" stroke-linejoin="round"/>${W.lights.map((l, j) => [l, g.got[j]]).filter(([l]) => l.x >= a && l.x < b).map(([l, q]) => `<circle cx="${l.x.toFixed(1)}" cy="${y(l.y)}" r="${1.3 * u}" fill="${q ? "var(--s4)" : "none"}" stroke="${q ? "var(--card)" : "var(--ink2)"}" stroke-width="${0.45 * u}"/>`).join("")}</svg>`; }
+  return `<div class="map">${h}</div><div class="legend"><span><i style="background:var(--s1)"></i>you</span><span><i style="background:var(--good)"></i>the dream's own flight</span><span><i style="background:var(--s4);height:9px;width:9px;border-radius:50%"></i>light gathered</span><span><i style="background:var(--bad);height:9px"></i>in the way</span></div><p class="sub" style="margin-bottom:0">Read it left to right, top to bottom.</p>`;
+}
+function watchEnd() { stop(); if ($("dWatch")) watchBox(); }
+function watchBox() { $("dWatch").innerHTML = `<p class="sub" style="margin-top:0">Your flight, with the dream's own flight beside you as a ghost.</p><button class="ghost" id="wBtn" style="width:100%">Watch it again</button>`; $("wBtn").onclick = () => { stop(); const L = store.last; $("dWatch").innerHTML = stageHTML(true) + `<button class="ghost" id="wStop" style="width:100%;margin-top:8px">Stop</button>`; V = { c: L, g: begin(world(L.m, L.seed)), watch: true, tg: L.tg, i: 0, h: false, live: true, acc: 0, sparks: [], idle: 0 }; $("wStop").onclick = watchEnd; wake(); spin(); }; }
+const LESSON = {
+  wires: [q => q.lag > 0.35 ? `<b>You were about ${q.lag.toFixed(1)} seconds late</b>, and in a balloon that's usually where the bumps come from. ` : "", `The burner heats the air, the warm air builds lift, and only then do you rise. By the time you see yourself climbing, the next second of climb is already bought. The dream's own flight lets go well before the height it wants, and burns again while it's still coming down.`, `when something answers slowly, act on where it's going to be, and then wait to see what your last move did before you make another.`],
+  island: [q => q.n < 0.7 ? "<b>Many of the lights got away.</b> " : "", `Height and speed are the same money in two pockets. Diving to the picnic turns height into speed, and that speed is what carries you back up. Hold too long and you slow until the wings stop working and the nose drops. The columns of warm air are the only free height on the island.`, `before you spend something, notice what it was already turning into. A dip can be how the next climb gets paid for.`],
+  strip: [q => q.b > 1 ? "<b>The trees got you more than once.</b> " : "", `Speed first, then height. If you hold from the start, the nose comes up, the plane drags and the strip runs out. Let it roll until it's quick, lift off, and don't haul it up at the first tree. Coming in, begin sinking early, because a fast plane needs a long way to come down.`, `don't pull up before you have the speed to stay up. Build the thing that carries you first.`],
+  woods: [q => q.b > 1 ? "<b>The trunks caught you more than once.</b> " : "", `The cord stores your fall as stretch and gives it back. Let go too soon and most of it is still in the cord. Hold too long and it pulls you backward. The best moment is when you're moving fastest toward where you want to go, usually just after the bottom of the swing.`, `stored effort is only worth as much as the moment you release it.`],
+  string: [q => q.gasp > 0 ? `<b>You ran out of breath ${q.gasp} time${q.gasp > 1 ? "s" : ""}</b>, and then had to sink until it came back. ` : "", `The string lifts you for as long as the breath lasts, and it comes back faster than you spend it. The dream's own flight uses short breaths and lets go early, so there's always some left when a chimney turns up.`, `pace a limited thing by stopping before it's empty, not when it is.`]
+};
+function renderDebrief() {
+  const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return; if (V && V.watch) stop();
+  const W = world(L.m, L.seed), g = replay(W, L.tg), m = MIS[L.m], F = lateness(g), n = g.n / W.lights.length;
+  let gasp = 0; { const s = begin(W); let i = 0, h = false, was = 0; if (L.m === "string") while (!s.over) { while (L.tg[i] === s.t) { h = !h; i++; } run1(s, h); if (s.s.gasp && !was) gasp++; was = s.s.gasp; } }
+  $("dTitle").textContent = `${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}${L.slow ? " · slow" : ""}`;
+  const hi = Math.max(1150, L.score), pos = v => (v / hi * 100).toFixed(1) + "%", edge = v => v / hi < 0.18 ? "transform:none;margin-left:-6px;" : v / hi > 0.8 ? "transform:translateX(-100%);margin-left:10px;" : "", close = Math.abs(L.naiveS - 1000) < 380;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${g.woke ? "you woke up " + Math.round(100 * g.s.x / W.L) + "% of the way" : "you made it to the end"} · 1000 = the dream's own flight</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div><div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}${close ? "top:-34px;" : ""}">chasing each light ${L.naiveS}</div><div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${edge(1000)}">the dream 1000</div><div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First flight on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Lights gathered", v: n, good: 0.8, ok: 0.5, hi: true, show: `${g.n} of ${W.lights.length}`, dir: "Aim for 80% or more.", why: "Three quarters of the score." },
+    { name: "Bumps", v: g.bumps, good: 0, ok: 2, hi: false, show: g.bumps, dir: "Ideally none.", why: `Each one lets a little morning in, and ${WAKE} wake you up.` },
+    { name: "Timing", v: F.lag == null ? null : Math.abs(F.lag), good: 0.2, ok: 0.5, hi: false, show: F.lag == null ? "too short to say" : Math.abs(F.lag) < 0.1 ? "right on time" : `about ${Math.abs(F.lag).toFixed(1)} s ${F.lag > 0 ? "late" : "early"}`, dir: "Ideally within 0.2 s.", why: "This compares when you rose and sank with when the dream did." },
+    { name: "Distance from the line", v: F.off, good: 2.5, ok: 6, hi: false, show: F.off == null ? "–" : F.off.toFixed(1) + " m", dir: "Ideally under 2.5 m.", why: "Lights are within reach at about 3 m." }]);
+  $("dRevealH").textContent = "The whole flight"; $("dReveal").innerHTML = mapHTML(g); watchBox();
+  const T = LESSON[L.m]; $("dLesson").innerHTML = `<p>${T[0]({ lag: F.lag || 0, n, b: g.bumps, gasp })}${T[1]}</p><p><b>Carry this out:</b> ${T[2]}</p>`;
+}
+$("dSame").onclick = () => { const L = store.last; if (L) start(L.m, L.seed, L.adv, L.slow); };
+$("dHome").onclick = () => go("home");
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP; $("bSave").textContent = (() => { try { localStorage.setItem("hb.t", "1"); localStorage.removeItem("hb.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Dream</th><th>Seed</th><th>Help</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(MIS[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}${r.slow ? ", slow" : ""}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished flights yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+load(); store.cur = null; applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+go("home");
+</script>
+</body>
+</html>

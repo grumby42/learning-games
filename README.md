@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T03:41:55Z
+Generated (UTC): 2026-12-28T04:02:22Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -35,7 +35,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Say the Word](say-the-word.html) | Captain a patrol ship you can't touch the controls of. Ask your officers, work out who's out there, and give the word. | ARCD-20261227-2009Z |
 | [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows, and hand it over without losing anything. | ARCD-20261228-0320Z |
 | [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back, in the air and on the ground. | ARCD-20261228-0007Z |
-| [Held Breath](held-breath.html) | Five dreams of flying, one thumb. Hold to be lifted, let go to sink, and learn how each one answers. | ARCD-20261228-0310Z |
+| [Held Breath](held-breath.html) | Five dreams of flying, seen through your own eyes: a bird, a bungee, a small plane, a balloon, and a string in your back. | ARCD-20261228-0402Z |
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
 | [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261228-0019Z |
 | [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and a good clock, then find a hidden island by its birds and swells. | ARCD-20261228-0341Z |
