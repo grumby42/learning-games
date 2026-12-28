@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Creative Destruction</title>
-<!-- BUILD: ARCD-20261228-0053Z | SHIPPED: 2026-12-28T00:53:41Z -->
-<meta name="build-id" content="ARCD-20261228-0053Z">
-<meta name="shipped-utc" content="2026-12-28T00:53:41Z">
+<!-- BUILD: ARCD-20261228-0333Z | SHIPPED: 2026-12-28T03:33:52Z -->
+<meta name="build-id" content="ARCD-20261228-0333Z">
+<meta name="shipped-utc" content="2026-12-28T03:33:52Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -144,7 +146,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
   <div id="playBody" class="hide">
     <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
-    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pScene"></div><div id="pState"></div></div>
     <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
     <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
     <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
@@ -158,6 +160,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
@@ -502,7 +505,7 @@ const MKT = {
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261228-0053Z", STAMP = "2026-12-28T00:53:41Z", KEY = "destruction.v1";
+const BUILD = "ARCD-20261228-0333Z", STAMP = "2026-12-28T03:33:52Z", KEY = "destruction.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -604,7 +607,10 @@ function renderPlay() {
   const m = M[store.cur.m];
   $("pTitle").textContent = m.icon + " " + m.name;
   $("pBrief").textContent = m.brief;
+  $("pScene").innerHTML = sceneHTML(store.cur.m);
   PLAY[store.cur.m]();
+  sceneNow(store.cur.m, G, 0, !G.t);
+  $("pCtl").querySelectorAll("input").forEach(e => e.addEventListener("input", () => sceneNow(store.cur.m, G, 450)));
   advise();
   hdr();
 }
@@ -729,6 +735,68 @@ const PLAY = {
 };
 function pfTable(g) { return `<table style="margin-top:10px"><tr><th>City (size)</th><th>Shoppers</th><th>Shops</th><th>Rival's shoppers</th></tr>${g.c.map((c, i) => `<tr><td>${PF_CITY[i]} (${c.z})</td><td>${c.open ? (pfWon(c) ? `<span class="ok">${pct(c.b)} won</span>` : pct(c.b)) : '<span class="mute">not open</span>'}</td><td>${c.open ? pct(c.s) : "–"}</td><td>${g.t >= c.ropen ? (c.rb >= 0.5 ? `<span class="no">${pct(c.rb)}</span>` : pct(c.rb)) : "–"}</td></tr>`).join("")}</table>`; }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+const Vn = (id, d) => $(id) && $(id).tagName === "INPUT" ? num(id) : d, YOU = "#2f73b8", RIV = "#b5492f", NEW = "#7a4fb0";
+const lcSt = (yp, rp, yc, sy, m, out) => ({ yp, rp, yc, sy, m, out }), ownI = o => ({ you: 0, youB: 1, entrant: 2 })[o];
+const dsSt = (A, B, E, needs, segs, lab) => ({ A, B, E, n0: needs[0], n1: needs[1], n2: needs[2], o0: ownI(segs[0]), o1: ownI(segs[1]), o2: ownI(segs[2]), lab });
+const pfSt = C => { const o = {}; C.forEach(([op, b, s, rb, won], i) => { o["o" + i] = op ? 1 : 0; o["b" + i] = b; o["s" + i] = s; o["r" + i] = rb; o["w" + i] = won ? 1 : 0; }); return o; };
+const wlSt = (g, own, cap, dc, sw, perf, use, rp) => ({ own: 40 * own / g.est, cap: cap / 100, dc: Math.max(0, dc) / 100, sw, perf: perf / 100, use, r0: rp[0] != null ? 1 : 0, r1: rp[1] != null ? 1 : 0, r2: rp[2] != null ? 1 : 0 });
+const SCENE = {
+  lc: { note: "Each shopper is 1 in 20 of last year's buyers, and the blue bags are yours. The signs show this year's prices, and yours changes as you set it.", back: "Each shopper is 1 in 20 of the year's buyers. Blue bags are yours. The town grows as cheaper prices bring more people in.",
+    now: g => { const l = g.hist[g.hist.length - 1]; return lcSt(Vn("pr", 130), lcCost(g.rival.cum) * 1.3, lcCost(g.you.cum), l ? l.sy : 0.5, l ? l.market : 45, g.rivalOut ? 1 : 0); }, film: g => g.hist.map(h => [`Year ${h.t}: you had ${Math.round(h.sy * 100)}% of buyers`, lcSt(h.yp, h.rp, h.yc, h.sy, h.market, g.rivalOut && h.t > g.rivalOut ? 1 : 0)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#a7d1ea"], [0.7, "#f6ecd2"], [1, "#d8cdb0"]]); const big = clamp(Math.log(v.m / 30) / 4.6, 0, 1); for (let i = 0; i < 16; i++) { const x = i * w / 15 - 10, h = (24 + 70 * lh(i + 2)) * (0.25 + 0.75 * big); c.fillStyle = i % 2 ? "#b9c6cf" : "#c9d3d6"; c.fillRect(x, 138 - h, w / 15 + 2, h); c.fillStyle = "rgba(255,240,190,.8)"; for (let j = 8; j < h - 5; j += 10) c.fillRect(x + 5 + 7 * (j % 3), 138 - h + j, 3, 4); } c.fillStyle = "#bfb294"; c.fillRect(0, 138, w, 62);
+      const sw = Math.min(118, w * 0.33); [[8, YOU, v.yp, "You", 0], [w - 8 - sw, RIV, v.rp, "Rival", v.out]].forEach(([x, col, p, nm, out]) => { c.fillStyle = "#efe4cd"; c.fillRect(x, 78, sw, 64); c.fillStyle = out > 0.5 ? "#8b8f94" : col; c.fillRect(x - 3, 70, sw + 6, 12); for (let k = 0; k < 6; k++) { c.fillStyle = k % 2 ? "#fff" : out > 0.5 ? "#8b8f94" : col; c.beginPath(); c.arc(x + (k + 0.5) * sw / 6, 82, sw / 12, 0, Math.PI); c.fill(); } c.fillStyle = out > 0.5 ? "#777c82" : "#7fa8bf"; c.fillRect(x + 8, 98, sw * 0.5, 30); if (out > 0.5) { c.strokeStyle = "#5e6368"; c.lineWidth = 1; for (let q = 101; q < 128; q += 4) { c.beginPath(); c.moveTo(x + 8, q); c.lineTo(x + 8 + sw * 0.5, q); c.stroke(); } } c.fillStyle = "#6b4a34"; c.fillRect(x + sw - 28, 100, 18, 42); plate(c, out > 0.5 ? "closed" : `${nm}: ${Math.round(p)}`, x + sw / 2, 48, "center"); });
+      plate(c, `your cost ${Math.round(v.yc)}`, w / 2, 6, "center"); for (let i = 0; i < 20; i++) { const mine = (i + 0.5) / 20 < v.sy, k = mine ? i : 19 - i, x = mine ? 16 + (k % 10) * (w * 0.5 - 20) / 10 : w - 16 - (k % 10) * (w * 0.5 - 20) / 10, y = 164 + 26 * Math.floor(k / 10) + 4 * lh(i); guy(c, x + (STILL ? 0 : 2 * Math.sin(t * 0.8 + i)), y, 1, ["#7a8a6a", "#a9804e", "#8a6d8f", "#6b8791"][i % 4], t, i, true); c.fillStyle = mine ? YOU : RIV; c.fillRect(x + 3, y - 8, 6, 6); } } },
+  la: { note: "Each house is about 1 in 40 of the market research expects, and lit ones have bought. Each factory hall makes 10 a quarter, and scaffolding is capacity on the way. People at the gate went without.", back: "Lit houses have bought. Each hall makes 10 a quarter, and dark halls sat idle.",
+    now: g => { const l = g.hist[g.hist.length - 1]; return { a: 40 * g.adopted / g.est, cap: g.cap / 10, pipe: (g.pipe.reduce((x, y) => x + y, 0) + Vn("cp", 0)) / 10, use: l ? Math.min(1, l.sold / g.cap) : 0.5, lost: l ? l.lost / 5 : 0 }; }, film: g => g.hist.map(h => [`Quarter ${h.t}: ${fmt(h.sold)} sold`, { a: 40 * h.adopted / g.est, cap: h.cap / 10, pipe: h.add / 10, use: h.util, lost: h.lost / 5 }]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#23365e"], [0.6, "#6f86a8"], [1, "#5f7d5a"]]); for (let i = 0; i < 20; i++) { c.fillStyle = "rgba(255,255,255,.7)"; oval(c, lh(i) * w, 40 * lh(i + 9), 0.9, 0.9); } ridge(c, w, 62, 18, 1.1, "#4c6b56"); const n = Math.max(40, Math.min(52, Math.ceil(v.a))), col = 10; for (let i = 0; i < n; i++) { const r = Math.floor(i / col), k = (i * 3) % col, x = (k + 0.5 + (r % 2) * 0.3 - 0.15) * w / col, y = 76 + r * (n > 40 ? 12 : 17), on = i < v.a; if (on) { c.fillStyle = "rgba(255,214,110,.28)"; oval(c, x, y - 5, 12, 10); } house(c, x, y, 0.95, on ? "#f4e6c4" : "#8d97a0", on ? "#b65b3a" : "#5c6670", on ? "#ffcf4a" : "#4b545d"); }
+      c.fillStyle = "#59616a"; c.fillRect(0, 140, w, 60); const s = Math.min(24, (w - 20) / 14); herd(v.cap, 28, (i, a) => { c.globalAlpha = a; const x = 8 + (i % 14) * s, y = 168 + 28 * Math.floor(i / 14), busy = i < v.cap * v.use; hall(c, x, y, s - 4, 14, busy ? "#c98a4e" : "#8a8f96", t, i, busy); if (busy && i % 3 === 0) puffs(c, x + 5, y - 20, 2, t, i); }); const c0 = Math.min(28, Math.ceil(v.cap)); herd(v.pipe, 28 - c0, (i, a) => { const q = c0 + i, x = 8 + (q % 14) * s, y = 168 + 28 * Math.floor(q / 14); c.globalAlpha = a; c.strokeStyle = "#f0c95a"; c.lineWidth = 1.2; c.strokeRect(x, y - 16, s - 5, 16); c.beginPath(); c.moveTo(x, y); c.lineTo(x + s - 5, y - 16); c.moveTo(x, y - 8); c.lineTo(x + s - 5, y - 8); c.stroke(); });
+      herd(v.lost, 12, (i, a) => { c.globalAlpha = a; guy(c, w - 12 - i * 11, 197, 0.85, "#d6604a", t, i, false); }); c.globalAlpha = 1; } },
+  ds: { note: "Height is performance. The three shelves are what premium, mainstream and value customers need, and the shelves rise too. Shirts show whom they bought from: blue is your old product, purple your new one, red the entrant.",
+    now: g => { const l = g.hist[g.hist.length - 1], gr = Math.pow(1 + g.ng, g.t); return dsSt(g.A, g.B, g.entrantB, DS.segs.map(s => s.need * gr), l ? l.segs : ["you", "you", "you"], g.bUnit ? 1 : 0); }, film: g => g.hist.map(h => ["Year " + h.t, dsSt(h.A, h.B, h.E, h.needs, h.segs, h.bUnit ? 1 : 0)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#8fc3e6"], [0.7, "#e8f0ea"], [1, "#cfd8b0"]]); const Y = p => 186 - 158 * clamp(Math.log(p / 18) / Math.log(400 / 18), 0, 1), x0 = w * 0.4; for (let i = 0; i < 4; i++) { c.fillStyle = "rgba(255,255,255,.75)"; const x = ((lh(i + 3) * w + (STILL ? 0 : t * 4)) % (w + 70)) - 35, y = 20 + 40 * lh(i); oval(c, x, y, 24, 7); oval(c, x + 9, y - 5, 12, 7); } c.fillStyle = "#9db36a"; c.fillRect(0, 188, w, 12);
+      ["Premium", "Mainstream", "Value"].forEach((nm, k) => { const y = Y(v["n" + k]), n = [2, 5, 4][k], col = [YOU, NEW, RIV][Math.round(v["o" + k])]; c.fillStyle = "#8a6b4a"; c.fillRect(x0, y, w - x0, 5); c.fillStyle = "#6f543a"; c.fillRect(w - 7, y, 4, 190 - y); for (let i = 0; i < n; i++) guy(c, x0 + 14 + i * 16, y, 0.95, col, t, i + k * 5, false); sign(c, nm, w - 12, y - 4, "#2b2622", 11, "right"); });
+      [[v.E, RIV, 0.29, "entrant"], [v.B, NEW, 0.18, v.lab > 0.5 ? "new" : "lab"], [v.A, YOU, 0.07, "you"]].forEach(([p, col, f, nm], i) => { const x = w * f + 4, y = Y(p) + (STILL ? 0 : 1.5 * Math.sin(t * 1.4 + i * 2)); c.strokeStyle = "rgba(60,50,50,.35)"; c.lineWidth = 1; c.beginPath(); c.moveTo(x, y); c.lineTo(x, 188); c.stroke(); c.fillStyle = col; oval(c, x, y - 11, 11, 13); c.fillStyle = "rgba(255,255,255,.35)"; oval(c, x - 3, y - 14, 3.5, 7); c.fillStyle = "#6b4a34"; c.fillRect(x - 4, y + 4, 8, 6); c.strokeStyle = "#6b4a34"; c.beginPath(); c.moveTo(x - 7, y - 2); c.lineTo(x - 4, y + 4); c.moveTo(x + 7, y - 2); c.lineTo(x + 4, y + 4); c.stroke(); sign(c, nm, x, 198, "#2b2622", 10); }); } },
+  pf: { note: "Eight cities, each house about 10 in size. Blue houses shop with you and red ones with the rival. A flag means you've won the city, and a pale one isn't open yet.",
+    now: g => pfSt(g.c.map(c => [c.open || Vn("oc", 0) > g.c.filter(x => !x.open).indexOf(c) ? 1 : 0, c.b, c.s, g.t >= c.ropen ? c.rb : 0, pfWon(c)])), film: g => g.hist.map(h => [`Quarter ${h.t}: ${h.tipped} won`, pfSt(h.snap)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#7fb9d6"], [1, "#a9d3dd"]]); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1; for (let i = 0; i < 22; i++) { const x = lh(i) * w + (STILL ? 0 : 4 * Math.sin(t + i)), y = lh(i + 30) * LH; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + 5, y - 3, x + 10, y); c.stroke(); } const Z = (G && G.kind === "pf" ? G : FILMG).c.map(q => q.z), cw = w / 4; Z.forEach((z, i) => { const cx = (i % 4 + 0.5) * cw, cy = i < 4 ? 62 : 160, n = Math.round(z / 10), op = v["o" + i], R = cw * (0.36 + 0.012 * n); c.globalAlpha = 0.45 + 0.55 * op; c.fillStyle = "#e2cf9b"; oval(c, cx, cy + 4, R + 3, 31); c.fillStyle = "#8db56a"; oval(c, cx, cy + 2, R, 27); for (let k = 0; k < n; k++) { const f = (k + 0.5) / n, me = f < v["b" + i] * op, th = !me && f > 1 - v["r" + i], x = cx + ((k % 4) - 1.5) * cw * 0.17 + (Math.floor(k / 4) % 2) * 4, y = cy - 6 + Math.floor(k / 4) * 13; house(c, x, y, 0.72, me ? "#cfe2f5" : th ? "#f2d3c8" : "#eceae4", me ? YOU : th ? RIV : "#a3a09a", me || th ? "#ffe08a" : "#8c9197"); } if (v["w" + i] > 0.05) { c.globalAlpha = v["w" + i]; const x = cx + R * 0.72, y = cy - 4, q = STILL ? 0 : 2 * Math.sin(t * 5 + i); c.fillStyle = "#5a4632"; c.fillRect(x, y - 27, 1.8, 27); c.fillStyle = "#f2b631"; tri(c, [[x + 1.8, y - 27], [x + 15, y - 22 + q], [x + 1.8, y - 16]]); } c.globalAlpha = 1; sign(c, PF_CITY[i], cx, cy - 33, "#173042", 11); }); } },
+  wl: { note: "Each house is about 1 in 40 of the expected market. Lit ones own the product, and purple shows the share of buyers choosing the new technology. Each blue hall makes 100 thousand a year. Red works are rivals.", back: "Lit houses own the product, and purple shows buyers choosing the new technology. Dark halls sat idle, and red works are rivals.",
+    now: g => { const l = g.hist[g.hist.length - 1], dc = Vn("wc", 0); return wlSt(g, g.own, g.cap + Math.min(0, dc), dc, l ? l.sw : 0, l ? l.perf : 0, l ? Math.min(1, l.sold / Math.max(1, g.cap)) : 1, wlPrices(g)); }, film: g => g.hist.map(h => [`Year ${h.t}: ${kk(h.sold)} sold`, wlSt(g, h.own, h.cap, h.dc, h.sw, h.perf, h.sold / Math.max(1, h.cap), h.rp)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#c7a6b8"], [0.5, "#f6dfc0"], [1, "#b9bf8f"]]); ridge(c, w, 62, 24, 0.4, "#a8a58c"); const nx = w * 0.8, ny = 46; if (v.perf > 0.01) { const r = 5 + 15 * Math.min(1.5, v.perf), gl = c.createRadialGradient(nx, ny, 2, nx, ny, r * 2.2); gl.addColorStop(0, "rgba(150,95,215,.75)"); gl.addColorStop(1, "rgba(150,95,215,0)"); c.fillStyle = gl; c.fillRect(nx - 70, 0, 140, 110); c.fillStyle = NEW; c.beginPath(); c.arc(nx, ny + 6, r, Math.PI, 0); c.fill(); c.strokeStyle = "#e9dcff"; c.lineWidth = 1.4; c.beginPath(); const a = STILL ? 0.6 : t * 0.9; c.ellipse(nx, ny + 2, r * 1.4, r * 0.45, 0, a, a + 4.6); c.stroke(); plate(c, `new tech ${Math.round(v.perf * 100)}`, nx, 4, "center"); }
+      c.fillStyle = "#9fae72"; c.fillRect(0, 66, w, 74); for (let i = 0; i < 40; i++) { const r = Math.floor(i / 10), k = (i * 3) % 10, x = (k + 0.5 + (r % 2) * 0.3 - 0.15) * w / 10, y = 82 + r * 17, on = i < v.own, nw = on && lh(i + 5) < v.sw; house(c, x, y, 0.95, on ? "#f6ead0" : "#c3c4bb", nw ? NEW : on ? "#c0623c" : "#8f938c", nw ? "#d6b6ff" : on ? "#ffcf4a" : "#7a7f7b"); }
+      c.fillStyle = "#6c7077"; c.fillRect(0, 142, w, 58); const RW = 86, s = Math.min(24, (w - RW - 14) / 10); herd(v.cap, 20, (i, a) => { c.globalAlpha = a; const x = 7 + (i % 10) * s, y = 169 + 28 * Math.floor(i / 10), busy = i < v.cap * v.use; hall(c, x, y, s - 4, 14, busy ? YOU : "#8a8f96", t, i, busy); if (busy && i % 4 === 0) puffs(c, x + 4, y - 20, 2, t, i); }); const c0 = Math.min(20, Math.ceil(v.cap)); herd(v.dc, 20 - c0, (i, a) => { const q = c0 + i, x = 7 + (q % 10) * s, y = 169 + 28 * Math.floor(q / 10); c.globalAlpha = a; c.strokeStyle = "#f0c95a"; c.lineWidth = 1.2; c.strokeRect(x, y - 16, s - 5, 16); c.beginPath(); c.moveTo(x, y); c.lineTo(x + s - 5, y - 16); c.stroke(); });
+      [0, 1, 2].forEach(i => { const a = v["r" + i]; if (a < 0.03) return; c.globalAlpha = a; const x = w - RW + 4 + i * 28; hall(c, x, 190, 22, 20, RIV, t, i, true); c.fillStyle = "#8c3a26"; c.fillRect(x + 15, 154, 5, 18); puffs(c, x + 17, 153, 3, t, i + 9); }); c.globalAlpha = 1; } }
+};
+let FILMG = null;
+
 // ===== finish + scorecard =====
 function finish() {
   const cur = store.cur, E = MKT[cur.m], g = G;
@@ -748,6 +816,7 @@ function renderDebrief() {
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  FILMG = g; lifeFilm(L.m, g);
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
   const near = Math.abs(L.score - 1000) < 120, nearN = Math.abs(L.naiveS - L.score) < 120;
