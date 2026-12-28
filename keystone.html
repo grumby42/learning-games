@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#121315">
 <title>Keystone</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261228-0317Z | SHIPPED: 2026-12-28T03:17:13Z -->
+<meta name="build-id" content="ARCD-20261228-0317Z">
+<meta name="shipped-utc" content="2026-12-28T03:17:13Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -113,6 +113,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .feedlog li{margin:3px 0}
 .ok{color:var(--good)} .no{color:var(--bad)}
 /* tap */.chip,button.ghost{min-height:44px}
+.scene{display:block;width:100%;height:208px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -140,7 +142,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
   <div id="playBody" class="hide">
     <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
-    <div class="card"><div id="pState"></div></div>
+    <div class="card"><canvas class="scene hide" id="life" role="img" aria-label="The place as it stands now"></canvas><p class="sub hide" id="lifeNote" style="margin:0 0 10px"></p><div id="pState"></div></div>
     <div class="card" id="pCtlCard"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next year</button><div id="pNote"></div></div>
     <div class="card" id="pChartCard"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
     <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
@@ -154,6 +156,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">Each one says which direction is good and where the target band sits. Gauges show <i>how</i> you got your score. Some trade off against each other, and that's the point: there's rarely one number that captures doing well.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch the years go by</h2><canvas class="scene" id="film" role="img" aria-label="The place, year by year"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="40" value="1" aria-label="Year"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card" id="dRevealCard"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><div class="row"><button class="big" id="dSame">Replay same seed</button></div><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
@@ -508,7 +511,7 @@ function runBot(kind, seed, bot) {
 }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "keystone.v1";
+const BUILD = "ARCD-20261228-0317Z", STAMP = "2026-12-28T03:17:13Z", KEY = "keystone.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -522,6 +525,77 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catc
 const ADV = { off: ["Off", "No hints. Just you and the system."], nudge: ["Nudge", "Speaks up when a leading indicator turns, or when you're heading for a known trap."], coach: ["Coach", "Shows what the expert would do this turn, and why. Saved as an assisted run."] };
 function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
 const pbKey = (m, adv) => m + (adv === "coach" ? "+coach" : "");
+
+// ===== living pictures: how many of each animal you see comes from the numbers; where they stand is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 208;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+function wash(c, w, stops) { const g = c.createLinearGradient(0, 0, 0, LH); stops.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); }
+function fishy(c, x, y, s, col, dir, t) { c.save(); c.translate(x, y); c.scale(dir * s, s); c.fillStyle = col; oval(c, 0, 0, 6, 2.7); const q = 1.2 * Math.sin(t * 9 + x); tri(c, [[-5, 0], [-9.5, -3 + q], [-9.5, 3 + q]]); c.fillStyle = "#17212b"; oval(c, 3.8, -0.6, 0.6, 0.6); c.restore(); }
+const LIFE = {
+  fish: {
+    now: g => ({ n: g.est / 14, y: g.young === "few" ? 0 : g.young === "many" ? 26 : 11, h: g.hist.length ? g.hist[g.hist.length - 1].catch / 14 : 0 }), at: r => ({ n: r.x / 14, y: 0, h: r.catch / 14 }),
+    note: "Each fish is about 14 in the survey, so it's an estimate too. Small pale fish are the young ones.", back: "This time the fish are the true stock, not the survey. Each one is about 14.",
+    draw(c, w, v, t) {
+      wash(c, w, [[0, "#cfe9f5"], [0.2, "#f3ecd2"], [0.22, "#4fa9c4"], [0.6, "#1f6f95"], [1, "#0e3a5a"]]); const top = LH * 0.22;
+      const bx = w * 0.7 + (STILL ? 0 : 6 * Math.sin(t * 0.4)), by = top + (STILL ? 0 : 1.5 * Math.sin(t * 1.3)); c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 0.8; const nd = 26 + Math.min(70, v.h * 3); if (v.h > 0.3) { for (let i = 0; i <= 5; i++) { c.beginPath(); c.moveTo(bx - 18, by); c.quadraticCurveTo(bx - 40 - i * 4, by + nd * (0.3 + i * 0.12), bx - 62 + i * 9, by + nd); c.stroke(); } c.beginPath(); c.moveTo(bx - 62, by + nd); c.lineTo(bx - 17, by + nd); c.stroke(); }
+      herd(v.h, 24, (i, a) => { c.globalAlpha = a; fishy(c, bx - 54 + (i % 6) * 6.5, by + nd - 5 - Math.floor(i / 6) * 6, 0.62, "#ffd08a", 1, t); }); c.globalAlpha = 1;
+      c.fillStyle = "#b5412f"; tri(c, [[bx - 22, by - 9], [bx + 26, by - 11], [bx + 18, by + 4], [bx - 16, by + 4]]); c.fillStyle = "#f4efe0"; c.fillRect(bx - 6, by - 21, 14, 12); c.fillStyle = "#8fc3dc"; c.fillRect(bx - 3, by - 18, 4, 4); c.fillRect(bx + 3, by - 18, 4, 4); c.fillStyle = "#4a4a52"; c.fillRect(bx - 17, by - 28, 1.6, 20);
+      herd(v.n, 78, (i, a) => { const d = lh(i + 3) > 0.5 ? 1 : -1, sp = 7 + 9 * lh(i + 11), L = w + 40, x = ((lh(i) * L + d * (STILL ? 0 : t) * sp) % L + L) % L - 20, y = top + 22 + (LH - top - 34) * lh(i + 50) + 3 * Math.sin(t + i); c.globalAlpha = a; fishy(c, x, y, 0.9 + 0.5 * lh(i + 8), i % 4 ? "#dfe9ee" : "#b9cfda", d, t); });
+      herd(v.y, 30, (i, a) => { const L = w + 20, x = ((lh(i + 200) * L + (STILL ? 0 : t) * 5) % L) - 10; c.globalAlpha = 0.75 * a; fishy(c, x, LH - 12 - 16 * lh(i + 230), 0.42, "#ffeec2", 1, t); }); c.globalAlpha = 1;
+    } },
+  kelp: {
+    now: g => ({ k: g.k / 1000, u: g.u / 20, o: g.o / 8 }), at: r => ({ k: r.k / 1000, u: r.u / 20, o: r.o / 8 }),
+    note: "Each otter stands for about 8, and each urchin for about 20. The kelp is as thick as the canopy number.", back: "Each otter stands for about 8, and each urchin for about 20.",
+    draw(c, w, v, t) {
+      wash(c, w, [[0, "#d7edf3"], [0.12, "#eaf3e2"], [0.14, "#5fb7b0"], [0.6, "#2b7f86"], [1, "#134a57"]]); const top = LH * 0.14, bot = LH - 16; c.fillStyle = "#5b5148"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 10) c.lineTo(x, bot + 5 * Math.sin(x / 23) + 2 * Math.sin(x / 7)); c.lineTo(w, LH); c.fill();
+      const N = Math.floor(w / 11); for (let i = 0; i < N; i++) { const f = clamp(v.k * 1.25 - 0.25 * lh(i + 7), 0, 1); if (f < 0.03) { c.fillStyle = "#6e7a45"; c.fillRect(i * 11 + 6, bot - 3, 2, 5); continue; } const x0 = i * 11 + 4 + 5 * lh(i), hh = (bot - top + 4) * f; c.strokeStyle = i % 3 ? "#7d8f2e" : "#94a53a"; c.lineWidth = 2; c.beginPath(); c.moveTo(x0, bot + 3); let px, py; for (let j = 1; j <= 8; j++) { px = x0 + (STILL ? 3 : 5) * (j / 8) * Math.sin(t * 0.9 + i * 0.6 + j * 0.5); py = bot - hh * j / 8; c.lineTo(px, py); } c.stroke(); c.fillStyle = i % 3 ? "#8a9d33" : "#a5b545"; for (let j = 1; j <= 8; j++) { const y = bot - hh * j / 8, x = x0 + (STILL ? 3 : 5) * (j / 8) * Math.sin(t * 0.9 + i * 0.6 + j * 0.5); oval(c, x + (j % 2 ? 5 : -5), y + 2, 5, 1.6, j % 2 ? 0.4 : -0.4); } }
+      herd(v.u, 90, (i, a) => { const x = lh(i + 400) * w, y = bot + 2 + 9 * lh(i + 430) - (i % 3 ? 0 : 3); c.globalAlpha = a; c.strokeStyle = "#7a4fa8"; c.lineWidth = 0.9; c.beginPath(); for (let j = 0; j < 9; j++) { const q = j * 0.7 + lh(i); c.moveTo(x, y); c.lineTo(x + 5.4 * Math.cos(q), y + 5.4 * Math.sin(q)); } c.stroke(); c.fillStyle = "#5c3789"; oval(c, x, y, 3, 2.7); }); c.globalAlpha = 1;
+      herd(v.o, 40, (i, a) => { const L = w + 30, x = ((lh(i + 600) * L + (STILL ? 0 : t) * (2 + 3 * lh(i + 620))) % L) - 15, dive = i % 4 === 3 && !STILL, y = dive ? top + 40 + 40 * Math.sin(t * 0.5 + i) : top + 1.5 * Math.sin(t * 1.4 + i); c.globalAlpha = a; c.save(); c.translate(x, y); if (dive) c.rotate(0.6 * Math.cos(t * 0.5 + i)); c.fillStyle = "#6b4a34"; oval(c, 0, 0, 10, 3.6); oval(c, -11, 0.6, 4, 1.5); c.fillStyle = "#c9ab8a"; oval(c, 9, -2, 3.8, 3.4); c.fillStyle = "#2a1c14"; oval(c, 10.5, -2.4, 0.7, 0.7); oval(c, 12, -1.4, 1, 0.7); c.fillStyle = "#6b4a34"; oval(c, 2, -3.2, 2.2, 1.2); c.restore(); }); c.globalAlpha = 1;
+    } },
+  inv: {
+    now: g => ({ b: mean(g.pop) * 34, s: g.detected ? g.s * (0.7 + 0.6 * g.noise[g.t % 50]) : 0, q: g.captive.filter(Boolean).length, u: g.detected ? 0 : 1 }), at: r => ({ b: r.avgBird * 34, s: r.s, q: 0, u: 0 }),
+    note: "The birds you see follow the abundance index. Snakes only appear here once you've found one.", back: "This time the snakes are the true number, found or not.",
+    draw(c, w, v, t) {
+      wash(c, w, [[0, "#9fd3e6"], [0.55, "#dff0d6"], [1, "#b7d39a"]]); c.fillStyle = "#7fb58f"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 8) c.lineTo(x, LH * 0.55 - 22 * Math.sin(x / w * 3.1) - 5 * Math.sin(x / 21)); c.lineTo(w, LH); c.fill(); c.fillStyle = "#4e7a45"; c.fillRect(0, LH - 26, w, 26);
+      const N = Math.max(5, Math.floor(w / 62)), tw = w / N, sit = []; for (let i = 0; i < N; i++) { const x = (i + 0.5) * tw + 8 * (lh(i) - 0.5), h = 88 + 40 * lh(i + 4); c.strokeStyle = "#6a4c33"; c.lineWidth = 6; c.beginPath(); c.moveTo(x, LH - 14); c.quadraticCurveTo(x + 5, LH - h / 2, x, LH - h); c.stroke(); c.lineWidth = 3; c.beginPath(); c.moveTo(x + 2, LH - h * 0.55); c.lineTo(x + tw * 0.3, LH - h * 0.78); c.moveTo(x + 2, LH - h * 0.45); c.lineTo(x - tw * 0.32, LH - h * 0.68); c.stroke(); for (let j = 0; j < 6; j++) { c.fillStyle = ["#3f7d43", "#4f9250", "#347039"][j % 3]; oval(c, x + (lh(i * 9 + j) - 0.5) * tw * 0.75, LH - h - 6 + 22 * (lh(i * 7 + j) - 0.4), tw * 0.27, 13); } sit.push([x + tw * 0.27, LH - h * 0.78 - 4], [x - tw * 0.29, LH - h * 0.68 - 4], [x + tw * 0.12, LH - h * 0.65 - 4], [x - tw * 0.14, LH - h * 0.565 - 4]); }
+      const bird = (x, y, i, fly) => { const col = ["#d9482f", "#e9b22f", "#2f6fb8", "#f3f0e6", "#8a4fa3"][i % 5]; c.save(); c.translate(x, y); if (lh(i + 9) > 0.5) c.scale(-1, 1); c.fillStyle = col; oval(c, 0, 0, 4.6, 3.2, -0.3); oval(c, 3.6, -3, 2.3, 2.2); c.fillStyle = "#333"; tri(c, [[5.6, -3.4], [8.4, -2.6], [5.6, -2]]); oval(c, 4.1, -3.4, 0.5, 0.5); c.fillStyle = col; tri(c, [[-3.6, 0.6], [-9, 3], [-4, 2.6]]); if (fly) { const q = 6 * Math.sin(t * 14 + i); c.globalAlpha *= 0.85; tri(c, [[1.6, -1], [-2.6, -1], [-3, -1 - q]]); } c.restore(); };
+      herd(v.b, 34, (i, a) => { c.globalAlpha = a; if (i % 3 === 0) { const L = w + 30, x = ((lh(i + 700) * L + (STILL ? 0 : t) * (16 + 12 * lh(i))) % L) - 15; c.save(); if (lh(i + 9) > 0.5) { c.translate(w, 0); c.scale(-1, 1); } bird(x, 14 + 46 * lh(i + 720) + 4 * Math.sin(t * 2 + i), i, true); c.restore(); } else { const p = sit[(i * 7) % sit.length], hop = STILL ? 0 : Math.max(0, Math.sin(t * 1.7 + i * 2.3) - 0.92) * 40; bird(p[0] + 9 * (lh(i + 5) - 0.5), p[1] - hop, i, false); } }); c.globalAlpha = 1;
+      herd(v.s > 0 ? 1 + Math.log10(v.s + 1) * 3.4 : 0, 18, (i, a) => { c.globalAlpha = a; c.strokeStyle = i % 2 ? "#7c6a2e" : "#5f5a2a"; c.lineWidth = 3; const x = lh(i + 800) * (w - 40) + 10, y = i % 3 ? LH - 20 + 14 * lh(i + 830) : sit[(i * 5) % sit.length][1] + 5; c.beginPath(); for (let j = 0; j <= 14; j++) { const X = x + j * 2.2, Y = y + 2.6 * Math.sin(j * 0.8 + t * 2 + i); j ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.stroke(); c.fillStyle = "#5f5a2a"; oval(c, x + 32, y + 2.6 * Math.sin(11.2 + t * 2 + i), 3.2, 2.2); }); c.globalAlpha = 1;
+      if (v.q > 0.1) { c.fillStyle = "#e9dcc0"; c.fillRect(8, LH - 44, 46, 30); c.strokeStyle = "#8a6a45"; c.lineWidth = 1.2; for (let x = 8; x <= 54; x += 6) { c.beginPath(); c.moveTo(x, LH - 44); c.lineTo(x, LH - 14); c.stroke(); } c.strokeRect(8, LH - 44, 46, 30); herd(v.q, 10, (i, a) => { c.globalAlpha = a; bird(14 + (i % 5) * 8.5, LH - 20 - Math.floor(i / 5) * 12, i, false); }); c.globalAlpha = 1; }
+    } },
+  wolf: {
+    now: g => ({ W: g.W / 2, E: g.E / 4, L: g.L / 100, D: g.D / 100, T: g.T / 100 }), at: r => ({ W: r.W / 2, E: r.E / 4, L: r.L / 100, D: r.D / 100, T: r.T / 100 }),
+    note: "Each wolf stands for 2 and each elk for 4. Watch the stream widen and the willows fill in. Lit windows are neighbors who accept the wolves.", back: "Each wolf stands for 2 and each elk for 4. Lit windows are neighbors who accept the wolves.",
+    draw(c, w, v, t) {
+      wash(c, w, [[0, "#a9cbe0"], [0.4, "#f0e6cf"], [1, "#d9cf9c"]]); for (const [b, a, s, col] of [[0.42, 34, 1.3, "#8d9bb0"], [0.5, 18, 4, "#7a9a78"]]) { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 6) c.lineTo(x, LH * b - a * Math.abs(Math.sin(x / 71 + s)) - 4 * Math.sin(x / 17 + s)); c.lineTo(w, LH); c.fill(); }
+      const g = c.createLinearGradient(0, LH * 0.45, 0, LH); g.addColorStop(0, "#b9b870"); g.addColorStop(1, `rgb(${Math.round(190 - 90 * v.L)},${Math.round(176 - 10 * v.L)},${Math.round(104 - 20 * v.L)})`); c.fillStyle = g; c.fillRect(0, LH * 0.47, w, LH);
+      const sy = x => LH * 0.73 + 12 * Math.sin(x / 58) + 5 * Math.sin(x / 23); c.strokeStyle = "#4f9fc0"; c.lineCap = "round"; c.lineWidth = 3 + 20 * v.D; c.beginPath(); for (let x = -10; x <= w + 10; x += 6) x < 0 ? c.moveTo(x, sy(x)) : c.lineTo(x, sy(x)); c.stroke(); c.strokeStyle = "rgba(255,255,255,.5)"; c.lineWidth = 1; for (let i = 0; i < 12; i++) { const x = ((lh(i) * w + (STILL ? 0 : t) * 14) % w); c.beginPath(); c.moveTo(x, sy(x) + (lh(i + 3) - 0.5) * 10 * v.D); c.lineTo(x + 8, sy(x + 8) + (lh(i + 3) - 0.5) * 10 * v.D); c.stroke(); }
+      for (let i = 0; i < 6; i++) { c.fillStyle = "#6b5138"; const x = 12 + i * 15, y = LH * 0.5; c.fillStyle = "#8a5b3c"; c.fillRect(x, y - 8, 10, 8); c.fillStyle = "#5d3b2a"; tri(c, [[x - 1.5, y - 8], [x + 5, y - 13], [x + 11.5, y - 8]]); c.fillStyle = v.T * 6 > i + 0.5 ? "#ffd564" : "#3a3230"; c.fillRect(x + 3.4, y - 6, 3.4, 3.4); }
+      herd(v.D > 0.3 ? (v.D - 0.2) * 6 : 0, 5, (i, a) => { const x = w * (0.2 + 0.18 * i), y = sy(x); c.globalAlpha = a; c.strokeStyle = "#6a4c33"; c.lineWidth = 2; for (let j = 0; j < 5; j++) { c.beginPath(); c.moveTo(x - 5 + j, y - 8 - 8 * v.D + j * 5); c.lineTo(x + 6 - j, y - 5 - 8 * v.D + j * 5); c.stroke(); } if (v.L > 0.38) { const X = x + 16 + (STILL ? 0 : 6 * Math.sin(t * 0.6 + i)); c.fillStyle = "#5a3d29"; oval(c, X, y, 5, 2.6); oval(c, X + 5, y - 1.4, 2.4, 2); oval(c, X - 7, y + 0.6, 3.4, 1.2); } }); c.globalAlpha = 1;
+      const beasts = []; herd(v.L * 46, 46, (i, a) => { const x = lh(i + 900) * w, up = i % 2; beasts.push([sy(x) + (up ? -1 : 1) * (9 + 10 * v.D + 6 * lh(i + 910)), y => { const s = 0.6 + 0.6 * lh(i + 920), q = STILL ? 0 : 1.2 * Math.sin(t * 1.2 + i); c.globalAlpha = a; c.strokeStyle = "#7a6a3a"; c.lineWidth = 1.2; for (const d of [-4, -1.4, 1.4, 4]) { c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + d * 0.4 * s, y - 8 * s, x + d * 1.5 * s + q, y - 14 * s); c.stroke(); } c.fillStyle = i % 3 ? "#5f9a4c" : "#7bb05a"; for (const [d, e] of [[-5, -11], [0, -15], [5, -11], [0, -9]]) oval(c, x + d * s + q, y + e * s, 4.6 * s, 3.6 * s); }]); });
+      const beast = (x, y, dir, body, leg, wolf, i) => { const st = STILL ? 0 : Math.sin(t * (wolf ? 6 : 1.4) + i); c.save(); c.translate(x, y); c.scale(dir * (wolf ? 0.95 : 1.05), wolf ? 0.95 : 1.05); c.strokeStyle = leg; c.lineWidth = 1.5; for (const [d, p] of [[-5, 1], [-3.4, -1], [3.4, -1], [5, 1]]) { c.beginPath(); c.moveTo(d, -6); c.lineTo(d + (wolf ? 2 : 0.6) * st * p, 0); c.stroke(); } c.fillStyle = body; oval(c, 0, -8, 7.4, wolf ? 2.9 : 3.8); if (wolf) { oval(c, 8, -10.4, 2.9, 2.1); tri(c, [[9.4, -11], [13, -9.7], [9.4, -9]]); tri(c, [[6.6, -11.6], [7.2, -14.6], [8.6, -12]]); c.lineWidth = 2; c.strokeStyle = body; c.beginPath(); c.moveTo(-7, -8.6); c.quadraticCurveTo(-11, -8, -12.6, -4.6); c.stroke(); } else { const gz = i % 3 === 0; c.fillStyle = leg; tri(c, gz ? [[5, -10], [8, -8], [10, -2], [8, -2]] : [[4.6, -10], [7.6, -9], [9.6, -15], [7.6, -15.6]]); const X = gz ? 10.4 : 9.8, Y = gz ? -1.8 : -16; oval(c, X, Y, 2.8, 1.6, gz ? 0.9 : 0.2); c.fillStyle = "#ece2c8"; oval(c, -7, -8.6, 1.6, 2); if (i % 4 === 1) { c.strokeStyle = "#cdb58a"; c.lineWidth = 1; c.beginPath(); c.moveTo(8.6, -17); c.quadraticCurveTo(5, -22, 7, -26); c.moveTo(7, -21.4); c.lineTo(9.6, -24); c.moveTo(9.4, -17); c.quadraticCurveTo(12, -21, 14, -24.6); c.stroke(); } } c.restore(); };
+      herd(v.E, 32, (i, a) => { const d = lh(i + 30) > 0.5 ? 1 : -1, x = lh(i + 40) * (w - 30) + 15 + (STILL ? 0 : 7 * Math.sin(t * 0.13 + i)); let y = LH * 0.56 + (LH * 0.4) * lh(i + 60); if (Math.abs(y - sy(x)) < 12 + 10 * v.D) y = sy(x) + (y < sy(x) ? -1 : 1) * (14 + 10 * v.D); beasts.push([y, Y => { c.globalAlpha = a; beast(x, Math.min(LH - 3, Y), d, "#a67c52", "#6b4a30", false, i); }]); });
+      herd(v.W, 40, (i, a) => { const L = w + 60, k = Math.floor(i / 5), x = ((lh(k + 70) * L + (STILL ? 0 : t) * 13 + (i % 5) * 21) % L) - 30, y = LH * (0.6 + 0.3 * lh(k + 75)) + 6 * (i % 2); beasts.push([y, Y => { c.globalAlpha = a; beast(x, Y, 1, i % 3 ? "#5d6470" : "#3c4049", "#3c4049", true, i); }]); });
+      beasts.sort((a, b) => a[0] - b[0]).forEach(b => b[1](b[0])); c.globalAlpha = 1;
+    } }
+};
+// one picture at a time: it slides from the last state to the new one, then keeps moving gently while it's on screen
+let LV = null;
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv || !LIFE[kind]) return; cv.classList.remove("hide"); const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, cv, from: old, to: v, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1400), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); LIFE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+// the debrief shows the same scene year by year, from what was really there
+let lifeT = 0;
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); const on = !!LIFE[kind]; $("dFilm").classList.toggle("hide", !on); if (!on) return; const h = g.hist, N = h.length, at = $("filmAt"), go = $("filmGo"); at.max = N; at.value = 1; $("filmNote").textContent = LIFE[kind].back;
+  const show = (i, ms) => { at.value = i; at.setAttribute("aria-valuetext", "year " + i); $("filmYr").textContent = `Year ${i} of ${N}`; lifeShow($("film"), kind, LIFE[kind].at(h[i - 1]), false, ms); }, halt = () => { clearInterval(lifeT); lifeT = 0; go.textContent = +at.value >= N ? "Play again" : "Play"; };
+  at.oninput = () => { halt(); show(+at.value, 200); go.textContent = +at.value >= N ? "Play again" : "Play"; };
+  go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(+at.value + 1, 480); if (+at.value >= N) halt(); }, 500); }; go.textContent = "Play"; show(1);
+}
 
 // ---------- mission definitions ----------
 const M = {
@@ -646,6 +720,7 @@ function renderPlay() {
   $("pPace").innerHTML = k === "puz" ? pace(Math.min(G.tests || 0, 8), 8, `Tests used: ${G.tests || 0}`, "each extra test costs 100 points") : pace(G.t, yrs, `Year ${G.t + 1} of ${yrs}`, `${yrs - G.t} year${yrs - G.t === 1 ? "" : "s"} left`);
   $("pNote").insertAdjacentHTML("beforeend", advise(k));
   hdr();
+  ["life", "lifeNote"].forEach(i => $(i).classList.toggle("hide", !LIFE[k])); if (LIFE[k]) { $("lifeNote").textContent = LIFE[k].note; lifeShow($("life"), k, LIFE[k].now(G), !G.t); }
 }
 function act(a) {
   store.cur.actions.push(a); M[store.cur.m].apply(G, a); save();
@@ -851,6 +926,7 @@ function renderDebrief() {
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions, done: L.done });
+  lifeFilm(L.m, g);
   $("dTitle").textContent = m.icon + " " + m.name + " · seed " + L.seed + (L.adv === "coach" ? " · coached" : "");
   const fmtR = L.m === "fish" || L.m === "kelp" ? money : fmt;
   const naiveS = Math.round(1000 * L.bench.naive / L.bench.expert);
