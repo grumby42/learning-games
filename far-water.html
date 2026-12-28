@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Far Water</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261228-1607Z | SHIPPED: 2026-12-28T16:07:22Z -->
+<meta name="build-id" content="ARCD-20261228-1607Z">
+<meta name="shipped-utc" content="2026-12-28T16:07:22Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -111,6 +111,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 .nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.chip svg{color:inherit!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.lvM{position:relative;width:100%;aspect-ratio:100/66;border-radius:10px;overflow:hidden}.lvM canvas{position:absolute;inset:0;width:100%;height:100%;display:block}.lvB{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border:0;background:transparent;border-radius:50%;padding:0;cursor:pointer}.lvB[aria-pressed="true"]{box-shadow:0 0 0 2px #fff}
 /* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
@@ -122,7 +123,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>How far would you go?</h2>
-    <p class="sub" style="margin:0">Find the routes that pay, turn for home in time, and stake your money without losing the lot. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Find the routes that pay, turn for home in time, stake your money without losing the lot, then do all three on one long voyage. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -181,6 +182,12 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>In one experiment, 61 people were given $25 and a coin that landed heads 60% of the time. They could bet on it for 30 minutes, knowing the odds. Betting 20% of their money on heads each time would have been a sound plan. Instead, 28% of them went bust, and 67% bet on tails at some point (<a href="https://arxiv.org/pdf/1701.01427">Haghani and Dewey, 2016</a>).</p></details>
     <details><summary>How much to stake</summary>
       <p>In 1956 John Kelly worked out which share of your money makes it grow fastest over many bets. For a bet that doubles your stake, it's the chance of winning minus the chance of losing. For a 60% coin, that's 20%. Betting more than this makes you grow more slowly, and about twice as much wipes out the growth completely. Many people bet less than Kelly's share, because the ride is much smoother.</p></details>
+    <details><summary>Two ships are better than one</summary>
+      <p>In 1738 Daniel Bernoulli used a merchant to explain why risk can't be judged by averages alone. Sempronius has 8,000 ducats of goods to bring over the sea, where one ship in ten is lost. By Bernoulli's reckoning, sending it all in one ship is worth 6,751 ducats to him, and splitting it between two ships is worth 7,033 (<a href="https://cw.fel.cvut.cz/b191/_media/courses/xp36vpd/bernoulli-theorymeasurementofrisk.pdf">Bernoulli, in translation</a>). The average amount that arrives is the same. In One long voyage, the strongbox is your second ship.</p></details>
+    <details><summary>The price of sailing late</summary>
+      <p>A loan contract from ancient Athens survives in a court speech. Two merchants borrowed 3,000 drachmas for a trip to the Black Sea, paying 225 on every thousand. If they left for home after the star Arcturus rose, a sign of autumn, the price went up to 300 (<a href="https://topostext.org/work/435">Demosthenes, Against Lacritus</a>). The lenders were charging for a late return.</p></details>
+    <details><summary>Winds that turn around</summary>
+      <p>In the Indian Ocean the monsoon winds reverse with the seasons, and sailors planned whole voyages around the change. Ships could spend a long time in a distant port waiting for the wind that would take them home (<a href="https://www.qdl.qa/muscat-and-monsoon">Qatar Digital Library</a>). The wind in this game never turns, so you have to pay for the way back.</p></details>
   </div>
   <div class="card">
     <h2>Further reading</h2>
@@ -207,7 +214,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Which way pays: each route has a fixed hidden average, drawn from the range shown for its type, and single voyages vary around it by about 8. Real routes change over time. Turn for home: one hidden number sets how many days back each day out will cost, usually between 0.8 and 1.4, plus a small surprise. The crew's guesses are rough and the wind study is close to exact. Never bet the ship: the odds you see are the true odds, which real life never offers. Each season has one offer that's clearly good on average, one that's roughly fair to good, and one that loses, in a random order. Luck matters a lot in this mission, but your voyages and the expert's succeed or fail together. The score is 100 plus 100 for each doubling of your money, with a minimum of 0. The expert plays several versions of the same sound method, from cautious to bold, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 150 points in the first mission and 100 in the others. This is a game about odds, not financial advice.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. One long voyage: each port has one hidden true gain, and each sale varies a little around it. Hearsay is off by about 22 points either way. Storm risk is about 1.2% for each day at sea, and the odds shown are the ones used, give or take the wind. A port where you just sold pays about a third until you've called at two others. The ship can't be sunk outright, which is kinder than the real sea. The expert doesn't know the hidden numbers. Which way pays: each route has a fixed hidden average, drawn from the range shown for its type, and single voyages vary around it by about 8. Real routes change over time. Turn for home: one hidden number sets how many days back each day out will cost, usually between 0.8 and 1.4, plus a small surprise. The crew's guesses are rough and the wind study is close to exact. Never bet the ship: the odds you see are the true odds, which real life never offers. Each season has one offer that's clearly good on average, one that's roughly fair to good, and one that loses, in a random order. Luck matters a lot in this mission, but your voyages and the expert's succeed or fail together. The score is 100 plus 100 for each doubling of your money, with a minimum of 0. The expert plays several versions of the same sound method, from cautious to bold, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 150 points in the first mission and 100 in the others. This is a game about odds, not financial advice.</p>
   </div>
 </section>
 
@@ -275,11 +282,51 @@ function nbkBest(V) { let f = [0, 0, 0], v = 0; for (const d of [0.08, 0.02, 0.0
 const nbkPlay = c => g => { const f = nbkBest(g.V); let s = f.map(x => Math.round(x * c * g.F)); while (s[0] + s[1] + s[2] > g.F) s = s.map(x => Math.max(0, x - 1)); return ["b", ...s]; };
 const nbkNaive = g => { const e = g.V.map(edge), i = top1(e); return ["b", ...[0, 1, 2].map(j => j === i ? Math.floor(g.F * 0.9) : 0)]; };
 
+// ===================== 4. one long voyage =====================
+// All three lessons on one ship: which ports pay, how much to put in the hold, and when to turn for home.
+// Money in the strongbox is safe in a storm. Cargo isn't. The wind that is kind going out has to be beaten coming back.
+const LV = { food: 160, start: 100, port: 5, pace: 0.38, storm: 0.012, wm: 1.45, ws: 0.35, seen: 0.45, west: 0.1, slop: 0.06, drift: 0.07, rumor: 0.22, home: 0.6, glut: 0.35, salv: 0.5,
+  kinds: { near: { m: 0.3, s: 0.08 }, mid: { m: 0.65, s: 0.25 }, far: { m: 1.15, s: 0.5 } }, list: ["near", "near", "near", "mid", "mid", "mid", "mid", "far", "far", "far"] };
+const LVN = ["Tarn Quay", "Little Wick", "Osier", "Marrow Bay", "Sable Steps", "Candlemere", "Quill", "Emberfall", "Ninefold", "Last Light"];
+const lvDist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), lvWest = (a, b) => Math.max(0, (a.x - b.x) / (lvDist(a, b) || 1));   // how much of a leg is spent beating back west
+function lvNew(seed) {
+  const r = rng(seed * 101 + 53), g = { kind: "lv", seed, t: 0, F: LV.start, food: LV.food, pts: 100, hist: [], over: false, out: null, at: -1, m: LV.wm, p: 1 / (LV.ws * LV.ws), H: { x: 4, y: 32 } }; g.w = clamp(LV.wm + LV.ws * gauss(r), 0.8, 2.4);
+  const band = { near: [16, 34], mid: [40, 66], far: [74, 96] }; g.P = []; LV.list.forEach(k => { let q, n = 0; do { q = { k, x: band[k][0] + (band[k][1] - band[k][0]) * r(), y: 7 + 50 * r() }; } while (n++ < 200 && g.P.some(o => lvDist(o, q) < 13)); const K = LV.kinds[k]; q.true = clamp(K.m + K.s * gauss(r), 0.05, 2); q.m = K.m; q.v = K.s * K.s; q.seen = 0; q.last = -9; q.heard = null; g.P.push(q); });
+  g.luck = Array.from({ length: 60 }, () => ({ storm: r(), slop: 1 + LV.slop * gauss(r), obs: gauss(r), price: gauss(r), who: r(), rum: gauss(r) })); return g;
+}
+const lvHere = g => g.at < 0 ? g.H : g.P[g.at], lvTo = (g, j) => j < 0 ? g.H : g.P[j];
+const lvDays = (a, b, w) => lvDist(a, b) * LV.pace * (1 + (w - 1) * lvWest(a, b)), lvRisk = d => 1 - Math.exp(-d * LV.storm);
+const lvGlut = (g, j) => j >= 0 && g.P[j].seen && g.t - g.P[j].last < 3;   // sold there within the last two calls: the market is still full
+const lvPays = (g, j) => j < 0 ? LV.home : g.P[j].m * (lvGlut(g, j) ? LV.glut : 1);
+function lvLearn(o, x, sd) { const a = 1 / o.v, q = 1 / (sd * sd); o.m = (o.m * a + x * q) / (a + q); o.v = 1 / (a + q); }
+const lvWind = g => Math.sqrt(1 / g.p);
+// chance the stores last if you go to j and straight home from there
+function lvSafe(g, j) { const a = lvHere(g), b = lvTo(g, j), s = lvWind(g), f = w => lvDays(a, b, w) + (j < 0 ? 0 : LV.port + lvDays(b, g.H, w)), m = f(g.m), d = (f(g.m + s) - m); return phi((g.food - m) / Math.hypot(d, LV.slop * m, 0.5)); }
+// action: ["l", port, crowns of cargo]; port -1 is home, and ends the voyage
+function lvStep(g, a) {
+  if (g.over) return; const j = a[1], U = g.luck[g.t % 60]; if (j === g.at || j < -1 || j > 9) return; const s = clamp(Math.floor(+a[2] || 0), 0, g.F), A = lvHere(g), B = lvTo(g, j), full = lvDays(A, B, g.w) * U.slop, c = lvWest(A, B), F0 = g.F, food0 = g.food, h = { t: g.t + 1, from: g.at, to: j, s, F0, food0, full: lvBest(1 - lvRisk(lvDays(A, B, g.m)), lvPays(g, j)), known: j >= 0 && g.P[j].seen > 0, safe: lvSafe(g, j) };
+  h.d = Math.max(1, Math.round(full)); h.storm = U.storm < lvRisk(full); h.pay = j < 0 ? LV.home : Math.max(0, g.P[j].true + LV.drift * U.price) * (lvGlut(g, j) ? LV.glut : 1); g.t++;
+  if (h.d > g.food) { g.food = 0; h.dead = true; g.F = Math.round((g.F - s) * LV.salv); h.F = g.F; g.over = true; g.out = "lost"; } else {
+    g.food -= h.d; g.F = Math.round(h.storm ? g.F - s : g.F + s * h.pay); h.F = g.F; const w = { m: g.m, v: 1 / g.p };
+    if (c > 0.35) { h.wind = "beat"; lvLearn(w, g.w + (LV.west / c) * U.obs, LV.west / c); } else { h.wind = "guess"; h.obs = g.w + LV.seen * U.obs; lvLearn(w, h.obs, LV.seen); } g.m = w.m; g.p = 1 / w.v;
+    if (j < 0) { g.over = true; g.out = "home"; } else { const P = g.P[j]; g.food = Math.max(0, g.food - LV.port); lvLearn(P, P.true + LV.drift * U.price, LV.drift); P.seen++; if (!h.storm && s > 0) P.last = g.t;
+      g.at = j; const un = g.P.map((_, i) => i).filter(i => !g.P[i].seen); if (un.length) { const i = un[Math.floor(U.who * un.length)], x = Math.max(0, g.P[i].true + LV.rumor * U.rum); g.P[i].heard = Math.round(x * 20) / 20; lvLearn(g.P[i], x, LV.rumor); h.rumor = [i, g.P[i].heard]; } } }
+  h.food = g.food; g.hist.push(h); g.pts = Math.max(0, Math.round(100 + 100 * Math.log2(Math.max(g.F, 1) / LV.start)));
+}
+const lvBest = (p, b) => clamp(p - (1 - p) / Math.max(b, 0.01), 0, 0.95), lvGrow = (p, b, f) => p * Math.log(1 + f * b) + (1 - p) * Math.log(1 - f);   // the share that grows money fastest, and how fast
+// The expert: what a leg should earn, plus what the days left after it are worth, less the chance of not getting home
+const lvPlay = (rate, cu, k) => g => { let b = null, bv = -1e9; for (let j = -1; j < 10; j++) { if (j === g.at || (j < 0 && g.at < 0)) continue; const A = lvHere(g), B = lvTo(g, j), d = lvDays(A, B, g.m); if (d > g.food) { if (j >= 0) continue; } const p = 1 - lvRisk(d), m = lvPays(g, j), f = lvBest(p, m) * k, left = j < 0 ? 0 : g.food - d - LV.port - lvDays(B, g.H, g.m) * 1.05, un = j < 0 || g.P[j].seen ? 0 : Math.sqrt(g.P[j].v), P = lvSafe(g, j);
+    const v = lvGrow(p, m, f) + rate * Math.max(0, left) + cu * un * clamp(left / 60, 0, 1) - (1 - P) * 1.6; if (v > bv) { bv = v; b = ["l", j, Math.floor(g.F * f)]; } } return b || ["l", -1, 0]; };
+const LVSTY = [[0.008, 0.1, 1], [0.012, 0.2, 1], [0.012, 0.2, 0.7], [0.018, 0.3, 0.9], [0.005, 0.3, 0.8]].map(([a, b, c]) => lvPlay(a, b, c));
+// the tempting way: whatever is said to pay most, nearly everything in the hold, and home when half the stores are gone
+const lvNaive = g => { if (g.food < LV.food * 0.5 && g.at >= 0) return ["l", -1, Math.floor(g.F * 0.9)]; let b = -1, bv = -1; g.P.forEach((_, j) => { if (j !== g.at && lvPays(g, j) > bv) { bv = lvPays(g, j); b = j; } }); return ["l", b, Math.floor(g.F * 0.9)]; };
+
 // The expert plays several sound styles, from cautious to bold, and keeps whichever did best on this seed.
 const FWK = {
   c0: { make: rtNew, step: rtStep, styles: [0.3, 0.6, 1, 1.4].map(rtPlay), naive: rtPlay(0), floor: 150 },
   c1: { make: thNew, step: thStep, styles: [-4, 0, 3, 6].map(thPlay), naive: thNaive, floor: 100 },
-  c2: { make: nbkNew, step: nbkStep, styles: [0.5, 0.75, 1].map(nbkPlay), naive: nbkNaive, floor: 100 } };
+  c2: { make: nbkNew, step: nbkStep, styles: [0.5, 0.75, 1].map(nbkPlay), naive: nbkNaive, floor: 100 },
+  c3: { make: lvNew, step: lvStep, styles: LVSTY, naive: lvNaive, floor: 200 } };
 const fwBest = {};
 function fwStyle(m, seed) { const K = FWK[m], key = m + ":" + seed; if (fwBest[key] == null) { let b = 0, bv = -1e9; K.styles.forEach((f, i) => { const g = K.make(seed); while (!g.over) K.step(g, f(g)); if (g.pts > bv) { bv = g.pts; b = i; } }); fwBest[key] = b; } return K.styles[fwBest[key]]; }
 const FWM = k => ({ make: FWK[k].make, step: FWK[k].step, points: g => g.pts, bots: { expert: g => fwStyle(k, g.seed)(g), naive: FWK[k].naive }, floor: FWK[k].floor });
@@ -287,11 +334,11 @@ const FWM = k => ({ make: FWK[k].make, step: FWK[k].step, points: g => g.pts, bo
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { c0: FWM("c0"), c1: FWM("c1"), c2: FWM("c2") };
+const MKT = { c0: FWM("c0"), c1: FWM("c1"), c2: FWM("c2"), c3: FWM("c3") };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "farwater.v1";
+const BUILD = "ARCD-20261228-1607Z", STAMP = "2026-12-28T16:07:22Z", KEY = "farwater.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -325,9 +372,10 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 const M = {
   c0: { icon: "🧭", name: "Which way pays?", tag: "Seven routes, 24 voyages, no reviews.", unit: "voyage", brief: "Your harbor sits at the edge of uncharted sea. Seven routes lead out. Each has its own average cargo, which stays the same all game, but every voyage varies around it. The near routes are well known. The far ones could be far better or far worse. Every voyage costs 12. Learn which routes pay, and use what you learn before your 24 voyages run out." },
   c1: { icon: "⛵", name: "Turn for home", tag: "The richest islands are always one more leg away.", unit: "step", brief: "Five voyages, each with 100 days of food. Every island you reach adds cargo, and further ones usually hold more. But you have to get back, and the wind that carries you out is the wind you'll fight on the way home. If the food runs out, you lose all the cargo and 30 points for the rescue. After each leg the crew guess at the wind. You can also stop once per voyage and spend 4 days studying it properly." },
-  c2: { icon: "⚖️", name: "Never bet the ship", tag: "Good odds can still ruin you.", unit: "season", brief: "You have 100 crowns and 20 seasons. Each season three captains ask you to back their voyages, and the odds and the payoff are both known. If a voyage succeeds you get your stake back plus the profit. If it fails you lose the stake. Money you keep back is safe. Choose how much to put on each. Every doubling of your money is worth 100 points, and if you fall below 10 crowns it's over." }
+  c2: { icon: "⚖️", name: "Never bet the ship", tag: "Good odds can still ruin you.", unit: "season", brief: "You have 100 crowns and 20 seasons. Each season three captains ask you to back their voyages, and the odds and the payoff are both known. If a voyage succeeds you get your stake back plus the profit. If it fails you lose the stake. Money you keep back is safe. Choose how much to put on each. Every doubling of your money is worth 100 points, and if you fall below 10 crowns it's over." },
+  c3: { icon: "🗺️", name: "One long voyage", tag: "One ship, 160 days of stores, all three lessons.", unit: "leg", brief: "You leave home with 100 crowns and 160 days of stores. Load cargo, sail to a port, sell it for more, and load again. Near ports pay a little and far ones might pay a lot. A storm takes everything in the hold but not the crowns in your strongbox. Each call takes 5 days. The wind helps you out and fights you coming back, and nobody knows how hard. If the stores run out at sea, you lose the cargo and half the rest. Every doubling of your money is worth 100 points." }
 };
-const ORDER = ["c0", "c1", "c2"];
+const ORDER = ["c0", "c1", "c2", "c3"];
 let sel = null;
 const RN = ["Harbor Shoals", "Gull Banks", "Lantern Reach", "The Combs", "Halfmoon Deep", "Saltglass", "The Far Quiet"], RKD = { near: "Near and well known", mid: "Further out, less certain", far: "Far, and could be anything" };
 const sgn = n => (n < 0 ? "−" : "+") + Math.abs(n);
@@ -353,13 +401,75 @@ const playNbk = () => { const g = G, h = g.hist[g.hist.length - 1]; if (!sel || 
   const up = () => { sel.s = [0, 1, 2].map(i => num("b" + i)); const T = sel.s.reduce((a, b) => a + b, 0); $("pGo").disabled = T > g.F; $("nbT").innerHTML = T > g.F ? `<span class="no">That's ${fmt(T)} crowns. You only have ${fmt(g.F)}.</span>` : `Staking <b>${fmt(T)}</b>, ${pct(T / g.F)} of your money. If everything fails you'll have <b>${fmt(g.F - T)}</b>.`; };
   $("pGo").classList.remove("hide"); $("pGo").textContent = "Send them out"; $("pGo").onclick = () => act(["b", ...sel.s]); [0, 1, 2].forEach(i => $("b" + i).addEventListener("input", up)); up();
   $("pChartH").textContent = "Your money"; chart($("pChart"), h ? [{ name: "Crowns", vals: [NB.start].concat(g.hist.map(x => x.F)), color: "var(--s1)" }] : [], { xlabel: "season", x0: 0 }); };
-const PLAY = { c0: playRt, c1: playTh, c2: playNbk };
+// ===== one long voyage =====
+const lvN = j => j < 0 ? "Home harbor" : LVN[j], lvPct = x => (x < 0 ? "−" : "+") + Math.abs(Math.round(x * 100)) + "%";
+const lvRange = (g, j) => { if (j < 0) return lvPct(LV.home); const P = g.P[j], k = lvGlut(g, j) ? LV.glut : 1, s = Math.sqrt(P.v); return P.seen ? `about ${lvPct(P.m * k)}` : `${lvPct(Math.max(0, P.m - s))} to ${lvPct(P.m + s)}`; };
+const lvTell = h => `Leg ${h.t}, to ${lvN(h.to)}: ${h.dead ? `the stores ran out on the way. Salvors towed you in and took half of what was left. You have ${fmt(h.F)}` : h.storm ? `a storm took the hold${h.s ? `, and ${fmt(h.s)} crowns with it` : ", but it was empty"}. You have ${fmt(h.F)}` : h.s ? `${fmt(h.s)} crowns of cargo sold at ${lvPct(h.pay)}. You have ${fmt(h.F)}` : `nothing in the hold. You have ${fmt(h.F)}`}.`;
+const lvHomeDays = (g, j, z) => lvDays(lvTo(g, j), g.H, Math.max(0.7, g.m + z * lvWind(g)));
+const lvSafeW = P => P > 0.95 ? ["ok", "Stores should last home from there"] : P > 0.7 ? ["warn", "Stores might not last home from there"] : ["no", "You probably couldn't get home from there"];
+const LVCOL = { ok: "#7be08c", warn: "#ffc65c", no: "#ff7d6b" }, LSTILL = matchMedia("(prefers-reduced-motion: reduce)").matches; let LVR = 0, LVF = null, LVFILM = 0;
+// the chart: sea, islands and a ship. Tracks are lists of legs to draw; ring says how each island is outlined
+function lvSea(c, w, h, t, g, o) {
+  const X = x => x / 100 * w, Y = y => y / 64 * h, G2 = c.createLinearGradient(0, 0, w, 0); G2.addColorStop(0, "#2b7f9c"); G2.addColorStop(0.45, "#17587c"); G2.addColorStop(1, "#0b2747"); c.fillStyle = G2; c.fillRect(0, 0, w, h);
+  c.lineWidth = 1.2; for (let i = 0; i < 46; i++) { const a = (i * 61.8) % 100, b = (i * 37.3 + 4) % 64, x = X((a + t * 1.1) % 104 - 2), y = Y(b) + Math.sin(t * 1.4 + i) * 1.5, l = 5 + i % 4 * 2; c.strokeStyle = `rgba(255,255,255,${(0.1 + 0.07 * Math.sin(t + i * 2)).toFixed(3)})`; c.beginPath(); c.moveTo(x - l, y); c.quadraticCurveTo(x - l / 2, y - 3, x, y); c.quadraticCurveTo(x + l / 2, y - 3, x + l, y); c.stroke(); }
+  c.fillStyle = "#6f8f58"; c.beginPath(); c.moveTo(0, Y(12)); c.quadraticCurveTo(X(6), Y(20), X(2.6), Y(29)); c.quadraticCurveTo(X(1), Y(33), X(3), Y(37)); c.quadraticCurveTo(X(6), Y(46), 0, Y(54)); c.closePath(); c.fill(); c.fillStyle = "#f4efe2"; c.fillRect(X(1), Y(32) - 15, 5, 15); c.fillStyle = "#d3543c"; c.fillRect(X(1), Y(32) - 18, 5, 4);
+  (o.tracks || []).forEach(T => { c.strokeStyle = T.color; c.lineWidth = T.w || 2.5; c.setLineDash(T.dash || []); c.beginPath(); c.moveTo(X(g.H.x), Y(g.H.y)); T.legs.forEach((L, i) => { const a = L.from < 0 ? g.H : g.P[L.from], b = L.to < 0 ? g.H : g.P[L.to], u = i === T.legs.length - 1 && T.u != null ? T.u : 1, d = T.off || 0; if (!i) c.moveTo(X(a.x) + d, Y(a.y) + d); c.lineTo(X(a.x + (b.x - a.x) * u) + d, Y(a.y + (b.y - a.y) * u) + d); }); c.stroke(); c.setLineDash([]); });
+  g.P.forEach((P, i) => { const x = X(P.x), y = Y(P.y), r = P.k === "near" ? 7 : P.k === "mid" ? 8 : 9; c.fillStyle = "rgba(255,255,255,.16)"; c.beginPath(); c.ellipse(x, y + 2, r + 5, r * 0.7 + 3, 0, 0, 7); c.fill(); c.fillStyle = "#e8d3a0"; c.beginPath(); c.ellipse(x, y + 1, r + 1, r * 0.65, 0, 0, 7); c.fill(); c.fillStyle = P.k === "far" ? "#7a5a8c" : P.k === "mid" ? "#4f8a5e" : "#7fa85a"; c.beginPath(); c.moveTo(x - r + 1, y); if (P.k === "far") { c.lineTo(x - 3, y - r - 2); c.lineTo(x, y - r + 2); c.lineTo(x + 3, y - r - 5); } else c.quadraticCurveTo(x, y - r * 1.7, x + 1, y - r * 0.8); c.lineTo(x + r - 1, y); c.closePath(); c.fill();
+    if (o.ring && o.ring[i]) { c.strokeStyle = o.ring[i]; c.lineWidth = o.sel === i ? 3.5 : 1.8; c.beginPath(); c.ellipse(x, y - 1, r + 6, r + 4, 0, 0, 7); c.stroke(); }
+    if (o.tag && o.tag[i]) { c.font = "700 11px system-ui,sans-serif"; c.textAlign = "center"; c.lineWidth = 3; c.strokeStyle = "rgba(5,20,40,.8)"; const q = Math.min(x, w - c.measureText(o.tag[i]).width / 2 - 4); c.strokeText(o.tag[i], q, y + r + 12); c.fillStyle = "#fff"; c.fillText(o.tag[i], q, y + r + 12); } });
+  c.font = "700 11px system-ui,sans-serif"; c.textAlign = "left"; c.lineWidth = 3; c.strokeStyle = "rgba(5,20,40,.8)"; c.strokeText("Home", 4, Y(32) + 17); c.fillStyle = "#fff"; c.fillText("Home", 4, Y(32) + 17);
+  if (o.aim) { const a = o.aim[0], b = o.aim[1]; c.setLineDash([4, 5]); c.lineDashOffset = -t * 12; c.lineWidth = 2; c.strokeStyle = "#fff"; c.beginPath(); c.moveTo(X(a.x), Y(a.y)); c.lineTo(X(b.x), Y(b.y)); c.stroke(); c.setLineDash([]); }
+  (o.ships || []).forEach(S => { const x = X(S.x), y = Y(S.y) - 6 + Math.sin(t * 2) * 1.2, f = S.left ? -1 : 1; if (S.storm) { c.fillStyle = "rgba(20,22,34,.82)"; [[-13, 0, 10], [0, -5, 13], [13, 0, 10]].forEach(([p, q, r]) => { c.beginPath(); c.arc(x + p, y - 26 + q, r, 0, 7); c.fill(); }); c.strokeStyle = "rgba(190,215,240,.7)"; c.lineWidth = 1; for (let i = 0; i < 9; i++) { const p = x - 18 + i * 4.5, q = y - 18 + (t * 60 + i * 7) % 20; c.beginPath(); c.moveTo(p, q); c.lineTo(p - 3, q + 6); c.stroke(); } if (Math.sin(t * 17) > 0.5) { c.strokeStyle = "#fff3a0"; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 4, y - 18); c.lineTo(x - 2, y - 8); c.lineTo(x + 3, y - 8); c.lineTo(x - 2, y + 2); c.stroke(); } }
+    c.save(); c.translate(x, y); c.rotate(Math.sin(t * 1.7) * (S.storm ? 0.25 : 0.06)); c.scale(f, 1); c.fillStyle = S.hull || "#5b3418"; c.beginPath(); c.moveTo(-10, 3); c.lineTo(11, 2); c.lineTo(6, 9); c.lineTo(-7, 9); c.closePath(); c.fill(); c.strokeStyle = "#f1e3c8"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(-1, 3); c.lineTo(-1, -15); c.stroke(); c.fillStyle = S.sail || "#fff6e2"; c.beginPath(); c.moveTo(0, -15); c.quadraticCurveTo(12, -7, 9, 1); c.lineTo(0, 1); c.closePath(); c.fill(); c.beginPath(); c.moveTo(-2, -12); c.lineTo(-8, 1); c.lineTo(-2, 1); c.closePath(); c.fill(); c.restore(); });
+}
+function lvCanvas(cv, frame) { let last = 0, id = 0; const f = n => { if (!cv.isConnected || !cv.clientWidth) return; if (!LSTILL) id = requestAnimationFrame(f); if (n - last < 30 && !LSTILL) return; last = n; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); frame(c, w, h, LSTILL ? 0 : n / 1000, n); }; f(performance.now()); return () => cancelAnimationFrame(id); }
+let lvStop = () => {}, lvStop2 = () => {};
+function playLv() {
+  const g = G, h = g.hist[g.hist.length - 1], here = lvHere(g); if (!sel || sel.key !== g.t) sel = { key: g.t, to: null, share: sel && sel.share != null ? sel.share : 0.25 };
+  $("pBrief").classList.toggle("hide", g.t > 1); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(LV.food - g.food, LV.food, `${Math.round(g.food)} days of stores left`, `${g.pts} points`);
+  const safe = g.P.map((_, j) => j === g.at ? null : lvDays(here, g.P[j], g.m) > g.food ? "no" : lvSafeW(lvSafe(g, j))[0]), tag = g.P.map((P, j) => j !== g.at && lvGlut(g, j) ? "full" : P.seen ? lvPct(P.m) : P.heard != null ? "~" + lvPct(P.heard) : "?");
+  const btn = (j, P) => j === g.at ? "" : `<button type="button" class="lvB" data-lv="${j}" aria-pressed="false" style="left:${P.x}%;top:${P.y / 64 * 100}%" aria-label="${lvN(j)}, pays ${lvRange(g, j)}${j >= 0 ? ". " + lvSafeW(lvSafe(g, j))[1] : ""}"></button>`;
+  $("pState").innerHTML = (h ? note(lvTell(h) + (h.wind === "beat" ? ` Beating back against the wind took ${h.d} days, so you know it better now.` : ` The crew think the way home will be ${h.obs < 1.15 ? "easy" : h.obs < 1.5 ? "slow" : h.obs < 1.9 ? "hard" : "very hard"}, but they're guessing.`) + (h.rumor ? ` Word here is that ${lvN(h.rumor[0])} pays about ${lvPct(h.rumor[1])}.` : ""), h.storm ? "warn" : "") : "") +
+    `<div class="lvM"><canvas id="lvC" role="img" aria-label="Chart of the sea. Home is on the left, the far islands on the right."></canvas>${btn(-1, g.H)}${g.P.map((P, j) => btn(j, P)).join("")}</div>
+    <p class="sub" style="margin:6px 0 0">Tap an island. The number is what cargo gains there: plain if you've sold there, ~ if it's hearsay, “full” if you sold there too lately. Tap Home to end the voyage. <b style="color:var(--good)">Green</b> rings are safe to go to and still get home, <b style="color:var(--okc)">amber</b> are doubtful, <b class="no">red</b> are too far.</p>` + tiles([["Your money", fmt(g.F) + " crowns"], ["Straight home from here", g.at < 0 ? "–" : `${Math.round(lvHomeDays(g, g.at, -1))} to ${Math.round(lvHomeDays(g, g.at, 1))} days`]]);
+  const track = g.hist.slice(-4); lvStop(); lvStop = lvCanvas($("lvC"), (c, w, hh, t, n) => { let ship = { x: here.x, y: here.y }; if (LVF && LVF.t === g.t && h) { const u = (n - LVF.t0) / 2200, a = lvTo(g, h.from), b = here; if (u < 1) { const e = u * u * (3 - 2 * u); ship = { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, left: b.x < a.x, storm: h.storm && u > 0.3 && u < 0.85 }; } else LVF = null; }
+    lvSea(c, w, hh, t, g, { tracks: [{ legs: track, color: "rgba(255,255,255,.28)", w: 1.5 }], ring: safe.map(s => s && LVCOL[s]), sel: sel.to, tag, aim: sel.to != null && !LVF ? [here, lvTo(g, sel.to)] : null, ships: [ship] }); });
+  $("pCtl").innerHTML = '<div id="lvD" aria-live="polite"></div>' + stepper("lvS", "Crowns of cargo in the hold", Math.round(g.F * sel.share), g.F, "A storm takes the whole hold. What you keep in the strongbox is safe.", [["None", 0], ...[0.25, 0.5, 0.75].map(x => [x * 100 + "%", Math.round(g.F * x)]), ["All", g.F]]); wire({ lvS: Math.max(1, Math.round(g.F / 20)) });
+  const up = () => { const j = sel.to, s = num("lvS"); sel.share = g.F ? s / g.F : 0; document.querySelectorAll("[data-lv]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.lv === j)); if (LSTILL && $("lvC")) { lvStop(); const cv = $("lvC"); lvStop = lvCanvas(cv, (c, w, hh) => lvSea(c, w, hh, 0, g, { tracks: [{ legs: track, color: "rgba(255,255,255,.28)", w: 1.5 }], ring: safe.map(q => q && LVCOL[q]), sel: j, tag, aim: j != null ? [here, lvTo(g, j)] : null, ships: [here] })); }
+    const go = $("pGo"); if (j == null) { $("lvD").innerHTML = '<p style="margin:0 0 10px"><b>Where to?</b> Pick a place on the chart.</p>'; go.disabled = true; go.textContent = "Pick a place first"; advise(); return; }
+    const d = lvDays(here, lvTo(g, j), g.m), q = lvRisk(d), S = lvSafeW(lvSafe(g, j)), far = d > g.food; $("lvD").innerHTML = `<h2 style="margin:0">${lvN(j)}</h2><p class="sub" style="margin:2px 0 0">${j < 0 ? "Ends the voyage. Your cargo sells one last time." : `${RKD[g.P[j].k]}.${lvGlut(g, j) ? " You sold here lately, so the market is still full." : g.P[j].seen ? " You've sold here." : ""}`}</p>` + tiles([["Days there", `about ${Math.round(d)}`], ["Chance of a storm", pct(q)], ["Cargo gains", lvRange(g, j)], [j < 0 ? "Stores when home" : "Then home from there", j < 0 ? `about ${Math.max(0, Math.round(g.food - d))} days` : `${Math.round(lvHomeDays(g, j, -1))} to ${Math.round(lvHomeDays(g, j, 1))} days`]]) + `<p style="margin:8px 0" class="${S[0] === "ok" ? "ok" : S[0] === "no" ? "no" : ""}"><b>${j < 0 ? (S[0] === "ok" ? "Stores should last" : S[0] === "warn" ? "Stores might not last" : "Stores probably won't last") : S[1]}.</b> <span class="sub">${j < 0 ? "" : `You'd have about ${Math.max(0, Math.round(g.food - d - LV.port))} days left on leaving.`}</span></p>`;
+    go.disabled = far && j >= 0; go.textContent = far && j >= 0 ? "Too far for your stores" : `${j < 0 ? "Sail home" : "Sail to " + lvN(j)} with ${s ? fmt(s) + " crowns of cargo" : "an empty hold"}`; advise(); };
+  $("pGo").classList.remove("hide"); $("pGo").onclick = () => { const s = num("lvS"); if (!LSTILL) LVF = { t: g.t + 1, t0: performance.now() }; act(["l", sel.to, s]); if (store.cur) { const p = $("pState").getBoundingClientRect(); window.scrollTo({ top: Math.max(0, scrollY + p.top - 80), behavior: LSTILL ? "auto" : "smooth" }); } };
+  document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { sel.to = +b.dataset.lv; up(); }); $("lvS").addEventListener("input", up); up();
+  $("pChartH").textContent = "Ship's log"; $("pChart").innerHTML = g.hist.length ? g.hist.slice().reverse().map(x => `<p style="font-size:14px;margin:6px 0">${lvTell(x)}</p>`).join("") : '<p class="sub">Each leg is written up here.</p>';
+}
+const lvCoach = g => { const [, j, s] = exA(g), d = lvDays(lvHere(g), lvTo(g, j), g.m), q = lvRisk(d), sh = s / Math.max(1, g.F); return `The expert would <b>${j < 0 ? "sail home" : "sail to " + lvN(j)}</b> with about <b>${fmt(s)} crowns</b> of cargo, ${pct(sh)} of the money. ${j < 0 ? "The days left are worth less than the risk of staying out." : !g.P[j].seen ? `It could pay ${lvRange(g, j)}, and there's time to use what you learn.` : `It pays ${lvRange(g, j)} for about ${Math.round(d)} days at sea.`} ${sh > 0.7 ? "The gain is large next to the storm risk, so most of the money can go." : sh < 0.35 ? "The gain is small next to the storm risk, so most of the money stays in the strongbox." : ""}`; };
+const lvNudge = g => { if (!g.t) return null; const h = g.hist[g.hist.length - 1], now = lvSafe(g, -1), beat = g.hist.some(x => x.wind === "beat"); if (g.at >= 0 && now < 0.9) return "Getting home from here is already in doubt. Every further leg makes it worse."; if (sel && sel.share > 0.9 && sel.to != null) return "Nearly everything you own would be in the hold. One storm and you'd start again from almost nothing."; if (!beat && g.t >= 3) return "You've only sailed with the wind helping, so the way home is still a guess. A short leg back west would tell you."; if (h.s > 1.5 * h.full * h.F0 && h.s > 0.4 * h.F0) return "That was a lot in the hold for what the port was likely to pay."; if (g.t >= 5 && g.food > 80 && !g.hist.some(x => x.to > 6)) return "You haven't seen any of the far islands. What you learn is worth most while there are stores left to use it."; return null; };
+const lvGauge = g => { const L = g.hist, half = L.slice(0, Math.ceil(L.length / 2)), un = new Set(half.map(h => h.to).filter(j => j >= 0)).size, off = mean(L.map(h => Math.abs(h.s / Math.max(1, h.F0) - h.full))), over = L.filter(h => h.s / Math.max(1, h.F0) > h.full + 0.15).length, end = L[L.length - 1]; return [
+  { name: "Got home", v: g.out === "home" ? 1 : 0, good: 1, ok: 1, hi: true, show: g.out === "home" ? "yes" : "no, the stores ran out", dir: "Always.", why: `Salvors take half, and the last cargo is lost.` },
+  { name: "Final money", v: g.F, good: 1000, ok: 300, hi: true, show: fmt(g.F) + " crowns", dir: "Ideally 1,000 or more.", why: "You started with 100. Every doubling is worth 100 points." },
+  { name: "Ports tried in the first half", v: un, good: 4, ok: 3, hi: true, show: un, dir: "Ideally 4 or more.", why: "Early finds can be used for longer." },
+  { name: "Legs with too much in the hold", v: over, good: 1, ok: 3, hi: false, show: `${over} of ${L.length}`, dir: "Ideally 1 or none.", why: "Too much means clearly more than the odds and price you knew then could support." },
+  { name: "Average distance from the best-growing share", v: off, good: 0.15, ok: 0.3, hi: false, show: pct(off), dir: "Ideally 15% or less.", why: "This counts holding back too much as well." },
+  { name: "Stores left at the end", v: g.out === "home" ? g.food : null, good: 25, ok: 50, hi: false, show: Math.round(g.food) + " days", dir: "Ideally under 25, once you're home.", why: "Unused days are trades you could have made." }]; };
+const lvReveal = g => { const x = runBot("c3", g.seed, "expert"), tag = g.P.map(P => lvPct(P.true)); $("dRevealH").textContent = "The voyage, and what the ports really paid";
+  $("dReveal").innerHTML = `<div class="lvM"><canvas id="lvC2" role="img" aria-label="Your track and the expert's track across the sea"></canvas></div><p class="sub" id="lvCap" style="margin:6px 0">Your track is white. The expert's is orange. The numbers are each port's true gain.</p><button type="button" class="ghost" id="lvAgain" style="width:100%">Play it again</button><div id="lvCh" style="margin-top:14px"></div>${runBot("c3", g.seed, "naive").pts > x.pts ? "<p><b>The gamble got lucky here.</b> On this seed, chasing the biggest rumor with 90% loaded beat the expert. That happens on some seeds. Over many, it scores less than half as much.</p>" : ""}<p class="sub">Crowns after each leg. You and the expert had the same storm luck on each numbered leg, though a longer leg is easier to hit. The expert finished with ${fmt(x.F)} crowns after ${x.hist.length} legs. Sailing straight back west really took ${g.w.toFixed(1)} times as long as the same distance going out.</p><details><summary>Your log</summary>${g.hist.map(h => `<p style="font-size:14px;margin:6px 0">${lvTell(h)}</p>`).join("")}</details>`;
+  const N = Math.max(g.hist.length, x.hist.length); let t0 = performance.now(); const pos = (H, u) => { const i = Math.min(H.length - 1, Math.floor(u)), f = Math.min(1, u - i), L = H[i], a = lvTo(g, L.from), b = lvTo(g, L.to), e = L.dead ? f * 0.7 : f; return { i, e, x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, left: b.x < a.x, storm: L.storm && f > 0.3 && f < 0.85 }; };
+  const draw = (c, w, h, t, n) => { const u = LSTILL ? N : Math.min(N, (n - t0) / 900), A = pos(g.hist, u), B = pos(x.hist, u); lvSea(c, w, h, t, g, { tag, tracks: [{ legs: x.hist.slice(0, B.i + 1), u: B.e, color: "#ffab4a", w: 2, dash: [6, 4], off: 3 }, { legs: g.hist.slice(0, A.i + 1), u: A.e, color: "#ffffff", w: 2.4 }], ships: [{ ...B, sail: "#ffab4a" }, A] }); };
+  lvStop2(); lvStop2 = lvCanvas($("lvC2"), draw); $("lvAgain").onclick = () => { t0 = performance.now(); }; if (LSTILL) $("lvAgain").classList.add("hide");
+  chart($("lvCh"), [{ name: "You", vals: [LV.start].concat(g.hist.map(h => h.F)), color: "var(--s1)" }, { name: "Expert", vals: [LV.start].concat(x.hist.map(h => h.F)), color: "var(--good)", dash: true }], { xlabel: "leg", x0: 0 }); };
+const lvLesson = g => `<p>${g.out === "lost" ? "<b>You had the money and not the days.</b> " : ""}On one ship the three questions pull against each other. The best prices are furthest out, learning about them uses up stores, and each long leg is another chance to lose the hold. The expert tries new ports early, loads by the odds and the price, and keeps checking the road home before asking what's next.</p>
+  <p>On average, sailing for the biggest rumor with 90% in the hold scores about 440 of 1000 here. Taking the expert's route with 90% loaded every time scores about 630, and with a timid 25% about 530. The same good route is worth much more with the right amount on board.</p>
+  <p><b>Carry this out:</b> for any long project, keep three separate lists: what you still need to find out, what you can afford to lose on the next step, and what it takes to get back from here. Trouble usually comes from watching only one.</p>`;
+const PLAY = { c0: playRt, c1: playTh, c2: playNbk, c3: playLv };
 const exA = g => FWM(store.cur.m).bots.expert(g);
 const COACH = {
+  c3: lvCoach,
   c0: g => { const i = exA(g)[1], B = rtBelief(g.R[i]), b = top1(g.R.map(R => rtBelief(R).m)); return `The expert would send this one to <b>${RN[i]}</b>. ${i === b ? "It has the best expected cargo, and nothing uncertain is promising enough to beat it." : `Its best guess there is only ${B.m.toFixed(0)}, but it could easily be ${(B.m + B.s).toFixed(0)}, and there are ${g.left - 1} voyages left to use the answer.`}`; },
   c1: g => { const a = exA(g)[0], s = Math.sqrt(1 / g.p); return `The expert would <b>${{ g: "sail on", w: "study the wind", h: "turn for home" }[a]}</b>. ${g.i ? `Turning back now gets home safely about ${pct(thSafe(g.food, g.out_, g.m, s))} of the time.${a === "g" ? " Going on is worth more, even after counting the extra risk." : a === "w" ? " Knowing the wind would settle the choice, so it's worth four days." : ""}` : "There's nothing to lose yet."}`; },
   c2: g => { const a = exA(g).slice(1), f = nbkBest(g.V); return `The expert would stake ${a.map((x, i) => `<b>${fmt(x)}</b> on ${CAP[i]}`).join(", ")}. ${f.some(x => x > 0) ? `On average, a crown returns ${g.V.map((v, i) => `${edge(v) < 0 ? "−" : "+"}${Math.abs(edge(v)).toFixed(2)} with ${CAP[i]}`).join(", ")}.` : "None of them is worth it."}`; } };
 const NUDGE = {
+  c3: lvNudge,
   c0: g => { const un = g.R.filter(R => R.k === "far" && !R.got.length).length; if (g.left > 14 && g.t >= 4 && un === 3) return "You haven't tried any of the far routes. What you learn is worth most while there's time to use it."; if (g.left < 5) return "Few voyages left. Anything new you learn now has little time to pay off."; const h = g.hist; if (h.length > 2 && h[h.length - 1].c < RT.cost && g.R[h[h.length - 1].i].got.length === 1) return "One poor trip isn't much evidence. The next could be 8 higher or lower."; return null; },
   c1: g => { if (!g.i) return null; const P = thSafe(g.food, g.out_, g.m, Math.sqrt(1 / g.p)); if (P < 0.8) return "The trip home is already in doubt. More cargo aboard also means more to lose."; if (!g.asked && g.i >= 3) return "How sure are you about the wind? Four days would settle most of the doubt."; return null; },
   c2: g => { const h = g.hist[g.hist.length - 1], i = top1(g.V.map(v => v.b)); if (h && h.s.reduce((a, b) => a + b, 0) > 0.6 * h.F0) return "You had more than 60% of your money at sea last season. A loss of half needs a gain of double just to get back."; if (edge(g.V[i]) < 0) return `${CAP[i]} promises the biggest payoff. Multiply it by the chance of success before you believe it.`; return null; } };
@@ -449,7 +559,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { c0: "always the best so far", c1: "back near halfway", c2: "nearly all on the best" };
+const NAIVE = { c0: "always the best so far", c1: "back near halfway", c2: "nearly all on the best", c3: "biggest rumor, 90% loaded" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -457,12 +567,12 @@ function renderDebrief() {
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
-  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120, edgeL = v => (v - lo) / (hi - lo) > 0.72 ? ";transform:translateX(-88%)" : "";
   $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
     <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
-      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}${edgeL(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
       <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
-      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN && !edgeL(L.score) ? 30 : 0}px${edgeL(L.score)}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
   $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
   REVEAL[L.m](g);
@@ -472,6 +582,7 @@ $("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.ad
 $("dHome").onclick = () => go("home");
 
 const GAUGES = {
+  c3: lvGauge,
   c0: g => { const b = top1(g.R.map(R => R.m)), late = g.hist.slice(12), on = late.filter(h => g.R[h.i].m >= g.R[b].m - 3).length / 12, tried = g.R.filter(R => R.got.length).length, first = new Set(g.hist.slice(0, 8).map(h => h.i)).size; return [
     { name: "Second half on a top route", v: on, good: 0.75, ok: 0.4, hi: true, show: pct(on), dir: "Ideally 75% or more.", why: "This is where exploring pays you back." },
     { name: "Routes tried in the first 8 voyages", v: first, good: 4, ok: 3, hi: true, show: first, dir: "Ideally 4 or more.", why: "Early lessons can be used for longer." },
@@ -486,10 +597,12 @@ const GAUGES = {
     { name: "Worst fall from a peak", v: dd, good: 0.6, ok: 0.8, hi: false, show: pct(dd), dir: "Ideally 60% or less.", why: "After a 75% fall you need to quadruple your money to recover." },
     { name: "Seasons backing a losing bet", v: bad, good: 0, ok: 3, hi: false, show: bad, dir: "Ideally none.", why: "Some offers lose money on average, however big the prize." }]; } };
 const REVEAL = {
+  c3: lvReveal,
   c0: g => { $("dRevealH").textContent = "What each route was really worth"; $("dReveal").innerHTML = `<table><tr><th style="text-align:left">Route</th><th>True average</th><th>Your voyages</th><th>You saw</th></tr>${g.R.map((R, i) => [R, i]).sort((a, b) => b[0].m - a[0].m).map(([R, i]) => `<tr><td style="text-align:left">${RN[i]}</td><td>${R.m.toFixed(0)}</td><td>${R.got.length}</td><td>${R.got.length ? mean(R.got).toFixed(0) : "–"}</td></tr>`).join("")}</table>`; },
   c1: g => { $("dRevealH").textContent = "Each voyage"; $("dReveal").innerHTML = `<table><tr><th>Voyage</th><th>Legs</th><th>Days back per day out</th><th>Food</th><th>Needed</th><th>Points</th></tr>${g.hist.map(h => `<tr><td>${h.k}</td><td>${h.legs}</td><td>${(h.need / h.out).toFixed(2)}</td><td>${h.food}</td><td>${h.ok ? h.need : `<span class="no">${h.need}</span>`}</td><td>${h.pts}</td></tr>`).join("")}</table>`; },
   c2: g => { const x = runBot("c2", g.seed, "expert"); $("dRevealH").textContent = "Same luck, different stakes"; chart($("dReveal"), [{ name: "You", vals: [NB.start].concat(g.hist.map(h => h.F)), color: "var(--s1)" }, { name: "Expert", vals: [NB.start].concat(x.hist.map(h => h.F)), color: "var(--good)", dash: true }], { xlabel: "season", x0: 0 }); $("dReveal").insertAdjacentHTML("beforeend", `<p class="sub">Every voyage succeeded or failed the same way for both of you. Only the stakes differed. The expert finished with ${fmt(x.F)} crowns.</p>`); } };
 const LESSON = {
+  c3: lvLesson,
   c0: g => `<p>Every voyage does two jobs: it earns cargo, and it teaches you something. Sticking with the best route so far earns well today and never finds out what it's missing. The expert gives uncertain routes extra credit early on, and lets that credit shrink as time runs out.</p><p><b>Carry this out:</b> try new things most when you have the longest to benefit: a new job, a new town, the start of a project. Near the end, enjoy what you already know is good.</p>`,
   c1: g => `<p>"Turn back at halfway" sounds safe, but it assumes the road home is the same as the road out. When the way back is harder, halfway is already too far. The expert plans the return first, spends a little to learn the wind when that would change its mind, and treats whatever's left as the budget for going on.</p><p><b>Carry this out:</b> set your turning point before you leave, while nothing is pulling you onward. Then ask what could make the way back slower than the way out.</p>`,
   c2: g => `<p>${g.out === "bust" ? "<b>You were ruined with good odds.</b> " : ""}Picking the right voyage is only half of it. Put nearly everything on a good bet and you'll win often, until the season you don't. The expert backs only voyages that pay on average, and stakes more when the edge is bigger, but never so much that one loss is hard to come back from.</p><p><b>Carry this out:</b> with money, time or trust, ask two questions. Is this worth doing on average? And if it fails, can I still play next season?</p>` };
