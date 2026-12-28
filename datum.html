@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Datum</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0425Z | SHIPPED: 2026-12-28T04:25:02Z -->
+<meta name="build-id" content="ARCD-20261228-0425Z">
+<meta name="shipped-utc" content="2026-12-28T04:25:02Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -125,6 +125,14 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
 .site.coach{box-shadow:0 0 0 2px var(--s3) inset}
 input[type=range]{width:100%;accent-color:var(--acc)}
 .big2{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.funits{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:8px}
+.funit{display:flex;flex-direction:column;align-items:center;gap:3px;border:1.5px solid var(--line);border-radius:10px;padding:6px 0 4px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer;min-width:0;min-height:52px}
+.funit .ft{font-size:11px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.funit[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 18%,var(--card));box-shadow:0 0 0 1px var(--acc)}
+.fwho{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.fwho .chip{padding:4px 0;font-size:13px;border-radius:10px;min-width:0}
+.fb{flex:none;width:26px;height:26px;border-radius:50%;color:#fff;font-weight:800;display:grid;place-items:center}.fb.sq{border-radius:5px}
+.fwho .fdot{margin-right:3px}.fdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;border:1px solid #fff}
+.chip:disabled{opacity:.55}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
@@ -170,6 +178,10 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   </div>
   <div class="card"><h2>Tracking a moving target</h2>
     <details open><summary>Predict, then update</summary><p>A moving target's probability map has to move too. Each hour the map spreads out along the ways the target could have gone (prediction), then shrinks where you looked and found nothing (update). Engineers call this a Bayes filter; the Kalman filter in every GPS receiver is a close cousin. The naive mistake is searching where the target <i>was</i>.</p></details>
+    <details><summary>How lost people move</summary><p>In 2022 a team including Robert Koester, who built a large database of real searches, simulated lost hikers as a mix of six habits: random walking, following a route, heading in one direction, staying put, climbing for a view and backtracking. Fitted to 65 real hiker incidents, the best average mix was mostly heading in one direction (56%) and following routes such as trails and streams (38%). The effective speed was slow: about 230 meters an hour from the last known point, because lost people don't walk in straight lines. That study left out cases found within 1 km of the start, so it says little about people who stay close. "Five in the fog" borrows the idea that each person is a different mix. The five walkers and their numbers are invented.</p></details>
+    <details><summary>Maps that learn from terrain</summary><p>Lanny Lin and Michael Goodrich showed in 2010 how to turn terrain into a map of where a lost person may be at each hour: use the ground to set the chance of moving from one square to the next, and let experts adjust it. The mission does the same with 2,500 imagined walks per person. When a search finds nothing, the walks that would have been found count for less. When a boot print turns up, only the walks that fit it survive.</p></details>
+    <details><summary>Containment: watch the ways out</summary><p>Land search guidelines list ways to stop the search area growing: road blocks, camp-ins, patrols, observation points, string lines and track traps (smooth ground that shows prints). New Zealand's guideline puts it as confining the subject "so as to limit size of search area". Searching shrinks the map where you look. Containment stops it growing everywhere else.</p></details>
+    <details><summary>What dogs add</summary><p>A search dog finds scent, which the wind carries, so in the mission the dog team also covers squares upwind of it. The real effect is less tidy. A 2015 trial by Greatbatch, Gosling and Allen found no significant link between wind speed and how well the dogs did, and noted the winds that day were light (under 5 m/s).</p></details>
   </div>
   <div class="card"><h2>Is anything there at all?</h2>
     <details open><summary>Imperfect detection</summary><p>Field biologists learned the hard way that "we didn't see it" doesn't mean "it isn't there". A camera at a site where a shy animal lives might catch it only a few weeks out of a hundred. Occupancy models (developed by MacKenzie and colleagues in the early 2000s) use repeated surveys of the same sites to estimate the detection rate and correct for it. That's why the expert repeats sites rather than only spreading out.</p></details>
@@ -179,6 +191,10 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Koopman, B. O. <a href="https://www.informs.org/content/download/288001/2755862/file/OEG56.pdf" target="_blank" rel="noopener"><i>Search and Screening</i></a> (OEG Report 56, 1946; declassified 1958).</li>
     <li>Stone, L. D., Keller, C. M., Kratzke, T. M., Strumpfer, J. P. "<a href="https://arxiv.org/abs/1405.4720" target="_blank" rel="noopener">Search for the Wreckage of Air France Flight AF 447</a>." <i>Statistical Science</i> 29(1), 2014.</li>
+    <li>Hashimoto, A., Heintzman, L., Koester, R., Abaid, N. "<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8990012/" target="_blank" rel="noopener">An agent-based model reveals lost person behavior based on data from wilderness search and rescue</a>." <i>Scientific Reports</i> 12, 5873 (2022).</li>
+    <li>Lin, L. &amp; Goodrich, M. A. "<a href="https://ideas.repec.org/a/spr/comaot/v16y2010i3d10.1007_s10588-010-9066-2.html" target="_blank" rel="noopener">A Bayesian approach to modeling lost person behaviors based on terrain features in Wilderness Search and Rescue</a>." <i>Computational and Mathematical Organization Theory</i> 16(3), 2010.</li>
+    <li>New Zealand <a href="https://nzsar.cwp.govt.nz/assets/Downloadable-Files/Land-Search-and-Rescue-Response-Guideline-OCT-2020.pdf" target="_blank" rel="noopener">Land Search and Rescue Response Guideline</a> (October 2020).</li>
+    <li>Greatbatch, I., Gosling, R. J., Allen, S. "<a href="https://core.ac.uk/download/29471502.pdf" target="_blank" rel="noopener">Quantifying Search Dog Effectiveness in a Terrestrial Search and Rescue Environment</a>" (2015).</li>
     <li>Sontag, S. &amp; Drew, C. <i>Blind Man's Bluff</i> (1998), on Cold War submarine search.</li>
     <li>MacKenzie, D. I. et al. <i>Occupancy Estimation and Modeling</i> (2nd ed., 2017).</li>
     <li>Sykes, B. et al. "<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4100498" target="_blank" rel="noopener">Genetic analysis of hair samples attributed to yeti, bigfoot and other anomalous primates</a>." <i>Proc. R. Soc. B</i> (2014).</li>
@@ -192,7 +208,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. The wreck: a 14 × 14 grid; the prior is a weighted mix of three scenarios; each sweep of a cell detects with probability 0.75 on smooth seabed and 0.35 on rough ground; last year's acoustic search covered the glide area with 90% detection <i>if</i> the beacons worked, and they worked with probability 0.5; 7 days of 12 sweeps. Score: the expected share of probability found by each day under the correct model, averaged over the season (if you find it early, the rest of the season is filled with the expert's plan, so luck neither helps nor hurts). The quiet boat: a 12 × 12 grid; the boat holds course 60% of the time, turns 45° 30% of the time, stops 10%; each dip detects 70% in its cell and 20% in the 8 neighbours; 5 dips an hour for 12 hours. Score: the expected detection probability of your dips each hour, averaged. The survey: 16 sites; the animal exists with prior probability 25%; if it does, each site is occupied with an unknown rate (10–50%) and a camera at an occupied site photographs it in a given week with an unknown rate (3–15%); 3% of camera-weeks anywhere produce a convincing false photo; a hair-snare DNA kit at an occupied site succeeds half the time and never gives a false positive. Score: how close your probability is to the correct posterior (squared), times how decisive the evidence you gathered turned out to be. The expert searchers place each unit of effort where it adds the most detection, and report the correct posterior.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models. The wreck: a 14 × 14 grid; the prior is a weighted mix of three scenarios; each sweep of a cell detects with probability 0.75 on smooth seabed and 0.35 on rough ground; last year's acoustic search covered the glide area with 90% detection <i>if</i> the beacons worked, and they worked with probability 0.5; 7 days of 12 sweeps. Score: the expected share of probability found by each day under the correct model, averaged over the season (if you find it early, the rest of the season is filled with the expert's plan, so luck neither helps nor hurts). The quiet boat: a 12 × 12 grid; the boat holds course 60% of the time, turns 45° 30% of the time, stops 10%; each dip detects 70% in its cell and 20% in the 8 neighbours; 5 dips an hour for 12 hours. Score: the expected detection probability of your dips each hour, averaged. Five in the fog: a 12 × 12 map of squares about 500 m across; five invented walkers, each with their own chance of moving, holding a direction, following paths or streams, going downhill and sitting down for good; 2,500 simulated walks per person, reweighted after every hour. A team on foot finds 55% in woods, 75% in the open and 35% on crags (about half that after a two-square walk; less when tired, in the dark, or if the person has sat down). The dog finds 75% in its square and 40% in the three upwind squares. The helicopter finds 55% over open ground and 12% through trees, a little more after dark, for 5 of the 10 hours. A post stops 85% of people who pass and 30% of people sitting there. All of these numbers are invented for teaching; real ones vary a lot with ground, weather and training. Score: each hour, what the expert's orders would be worth from where your units stand, less what yours give up now and over the next three hours. The survey: 16 sites; the animal exists with prior probability 25%; if it does, each site is occupied with an unknown rate (10–50%) and a camera at an occupied site photographs it in a given week with an unknown rate (3–15%); 3% of camera-weeks anywhere produce a convincing false photo; a hair-snare DNA kit at an occupied site succeeds half the time and never gives a false positive. Score: how close your probability is to the correct posterior (squared), times how decisive the evidence you gathered turned out to be. The expert searchers place each unit of effort where it adds the most detection, and report the correct posterior.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -395,11 +411,173 @@ function cryPoints(g, answer) {
 }
 function runCry(seed, bot) { const g = cryNew(seed), f = bot === "expert" ? cryExpert : cryNaive; while (!g.over) cryStep(g, f(g)); const pb = cryPosterior(g); g.answer = bot === "expert" ? pb : (g.obs.some(o => o.photos > 0) ? 0.95 : 0.05); return g; }
 
+// ---------- Mission 4: five in the fog (several moving targets, several kinds of searcher) ----------
+// Every walker is a cloud of simulated walks (a particle filter). Searches, posts and boot prints reweight the cloud.
+const FG = { N: 12, hours: 10, before: 2, M: 2500, first: 14, dark: 6, flights: 5, clue: 0.8, clueDark: 0.4, clueAge: 4, tired: 4, late: 0.04,
+  walk: { wood: 0.55, open: 0.75, crag: 0.35 }, quick: 0.55, dog: 0.75, dogUp: 0.4, air: { wood: 0.12, open: 0.55, crag: 0.4 }, airDark: { wood: 0.2, open: 0.65, crag: 0.45 }, post: 0.85, postStill: 0.3 };
+// invented walkers: go = chance of moving each hour by day; keep = how strongly they hold a direction; the rest are pulls
+const FGW = [
+  { id: "ash", name: "Ash", col: "#d6452b", tag: "Runs marathons. Picks a direction and keeps going.", go: 0.85, keep: 2.2, path: 1.2, water: 1, down: 0.4, stop: 0.02 },
+  { id: "bram", name: "Bram", col: "#7a3fc0", tag: "Knows the old advice: find a stream and follow it down.", go: 0.65, keep: 0.6, path: 1.3, water: 5, down: 1.4, stop: 0.03 },
+  { id: "cleo", name: "Cleo", col: "#0b7d6e", tag: "Will follow any path once on one, whichever way it goes.", go: 0.7, keep: 0.8, path: 6, water: 1.2, down: 0.2, stop: 0.03 },
+  { id: "dov", name: "Dov", col: "#b8690a", tag: "Bad knee. Moves a little, then sits down for good.", go: 0.5, keep: 0.4, path: 1.8, water: 1, down: 0.8, stop: 0.16 },
+  { id: "esi", name: "Esi", col: "#1c62c9", tag: "First hill walk. Wanders, doubles back, heads for open ground.", go: 0.6, keep: -0.2, path: 1.5, water: 1, down: 0.1, stop: 0.06, open: 2 }];
+const FGU = [
+  { id: "t1", name: "Red team", short: "R", kind: "walk", reach: 2 }, { id: "t2", name: "Blue team", short: "B", kind: "walk", reach: 2 },
+  { id: "dog", name: "Dog team", short: "D", kind: "dog", reach: 1 }, { id: "air", name: "Helicopter", short: "H", kind: "air", reach: 99 },
+  { id: "p1", name: "Post 1", short: "1", kind: "post", reach: 99 }, { id: "p2", name: "Post 2", short: "2", kind: "post", reach: 99 }, { id: "p3", name: "Post 3", short: "3", kind: "post", reach: 99 }];
+const FGK = {};   // per map: cached moves
+function fogMap(seed) {
+  const N = FG.N, r = rng(seed * 41 + 13), id = (x, y) => y * N + x, ter = new Array(N * N).fill("wood"), h = new Array(N * N).fill(0);
+  const bumps = Array.from({ length: 5 }, () => [r() * N, r() * N * 0.8, 1.5 + 2 * r(), 0.6 + r()]);
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { let z = (N - y) * 0.32; for (const [bx, by, s, a] of bumps) z += a * Math.exp(-((x - bx) ** 2 + (y - by) ** 2) / (2 * s * s)); h[id(x, y)] = z; }
+  const cut = h.slice().sort((a, b) => b - a)[Math.floor(N * N * 0.27)]; h.forEach((z, i) => { if (z > cut) ter[i] = "open"; });
+  for (let b = 0; b < 3; b++) { const cx = 1 + r() * (N - 2), cy = 4 + r() * 6, s = 1 + r(); for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if ((x - cx) ** 2 + (y - cy) ** 2 < s * s) ter[id(x, y)] = "open"; }
+  for (let b = 0; b < 3; b++) { let x = 1 + Math.floor(r() * (N - 2)), y = 1 + Math.floor(r() * (N - 5)); for (let k = 0; k < 3; k++) { ter[id(clamp(x, 0, N - 1), clamp(y, 0, N - 1))] = "crag"; x += r() < 0.7 ? 1 : 0; y += r() < 0.4 ? 1 : 0; } }
+  // the stream runs down from the high ground to the road; the path crosses it; the road runs along the bottom and up one side
+  const water = [], path = [], side = r() < 0.5 ? 0 : N - 1;
+  let x = 3 + Math.floor(r() * 6); for (let y = 1; y < N; y++) { water.push(id(x, y)); if (y < N - 1 && r() < 0.5) { x = clamp(x + (r() < 0.5 ? 1 : -1), 1, N - 2); water.push(id(x, y)); } }
+  let y = 3 + Math.floor(r() * 5); for (let k = 0; k < N; k++) { const px = side ? N - 1 - k : k; path.push(id(px, y)); if (k > 0 && k < N - 1 && r() < 0.45) { y = clamp(y + (r() < 0.5 ? 1 : -1), 2, N - 3); path.push(id(px, y)); } }
+  const road = []; for (let k = 0; k < N; k++) road.push(id(side ? k : N - 1 - k, N - 1)); for (let k = N - 2; k >= 0; k--) road.push(id(side, k));
+  const has = { water: new Set(water), path: new Set(path), road: new Set(road) };
+  for (const c of road) ter[c] = "open";
+  // last seen together: on the hill, away from the road
+  let lkp = id(5, 4), best = -9; for (let k = 0; k < 30; k++) { const c = id(3 + Math.floor(r() * 6), 3 + Math.floor(r() * 4)); if (ter[c] === "crag" || has.road.has(c)) continue; const v = r() + (has.path.has(c) ? 0.6 : 0); if (v > best) { best = v; lkp = c; } }
+  const base = id(clamp(lkp % N, 2, N - 3), N - 1);
+  const wind = []; let w = Math.floor(r() * 8); for (let t = 0; t < FG.hours; t++) { if (t && r() < 0.25) w = (w + (r() < 0.5 ? 1 : 7)) % 8; wind.push(w); }
+  return { N, ter, h, water, path, road, has, lkp, base, wind, side };
+}
+// chance table for one walker: from cell c with heading d (8 = none yet) to each neighbour
+function fogMoves(m, w) {
+  const N = m.N, T = [];
+  for (let c = 0; c < N * N; c++) { const x = c % N, y = Math.floor(c / N);
+    for (let d = 0; d < 9; d++) { const o = []; let s = 0;
+      for (let k = 0; k < 8; k++) { const nx = x + DIRS[k][0], ny = y + DIRS[k][1]; if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; const n = ny * N + nx;
+        let v = m.ter[n] === "crag" ? 0.25 : m.ter[n] === "open" ? 1.3 * (w.open || 1) : 1;
+        if (m.has.path.has(n)) v *= m.has.path.has(c) ? w.path : 1 + (w.path - 1) * 0.5; if (m.has.water.has(n)) v *= m.has.water.has(c) ? w.water : 1 + (w.water - 1) * 0.5;
+        if (m.has.road.has(n)) v *= 2.5;
+        v *= Math.exp(w.down * clamp(m.h[c] - m.h[n], -1, 1)); if (d < 8) { const a = Math.min((k - d + 8) % 8, (d - k + 8) % 8); v *= Math.exp(w.keep * Math.cos(a * Math.PI / 4)) * (a === 4 && w.keep > 0 ? 0.5 : 1); }
+        s += v; o.push(s, n, k); }
+      for (let i = 0; i < o.length; i += 3) o[i] /= s; T.push(o); } }
+  return T;
+}
+const fogDark = t => t >= FG.dark;   // t counts search hours from 0
+// one walker-hour. State: cell, heading (0-7, 8 none), stopped for good
+function fogWalk(T, w, t, c, d, st, r) {
+  if (st) return [c, d, 1]; if (r() < w.stop * (fogDark(t) ? 1.6 : 1)) return [c, d, 1];
+  if (r() >= w.go * (fogDark(t) ? 0.6 : 1)) return [c, d, 0];
+  const o = T[c * 9 + d], u = r(); let i = 0; while (i < o.length - 3 && u > o[i]) i += 3; return [o[i + 1], o[i + 2], 0];
+}
+// a cloud: for each particle its cell at every hour, plus when it stopped. Hour index k: 0 = last seen, before = search start
+function fogCloud(T, w, m, r) {
+  const M = FG.M, H = FG.before + FG.hours + 1, C = new Uint8Array(M * H), D = new Uint8Array(M * H), S = new Uint8Array(M * H), W = new Float64Array(M).fill(1 / M), P = { C, D, S, W };
+  for (let i = 0; i < M; i++) { C[i * H] = m.lkp; D[i * H] = 8; fogRun(P, i, 0, T, w, r); }
+  return P;
+}
+function fogRun(P, i, k0, T, w, r) { const H = FG.before + FG.hours + 1; let c = P.C[i * H + k0], d = P.D[i * H + k0], s = P.S[i * H + k0]; for (let k = k0 + 1; k < H; k++) { [c, d, s] = fogWalk(T, w, k - 1 - FG.before, c, d, s, r); P.C[i * H + k] = c; P.D[i * H + k] = d; P.S[i * H + k] = s; } }
+function fogNew(seed) {
+  const m = fogMap(seed), H = FG.before + FG.hours + 1, T = FGW.map(w => fogMoves(m, w)), r = rng(seed * 67 + 29), rt = rng(seed * 83 + 5);
+  const truth = FGW.map((w, j) => { const o = { c: [m.lkp], d: [8], s: [0] }; for (let k = 1; k < H; k++) { const [c, d, s] = fogWalk(T[j], w, k - 1 - FG.before, o.c[k - 1], o.d[k - 1], o.s[k - 1], rt); o.c.push(c); o.d.push(d); o.s.push(s); } return o; });
+  return { kind: "fog", m: "fog", seed, N: FG.N, map: m, T, truth, cloud: FGW.map((w, j) => fogCloud(T[j], w, m, r)), pos: FGU.map(() => m.base), work: FGU.map(() => 0), fuel: FG.flights, found: FGW.map(() => null), t: 0, hist: [], over: false, r, clues: [], points: 0, par: 0, lost: 0 };
+}
+const fogDist = (N, a, b) => Math.max(Math.abs(a % N - b % N), Math.abs(Math.floor(a / N) - Math.floor(b / N)));
+// what unit u sees this hour if ordered to cell c: list of [cell, chance if moving, chance if stopped]
+function fogSee(g, u, c, t, from, work, flying) {
+  const m = g.map, N = m.N, U = FGU[u], dk = fogDark(t), tired = work >= FG.tired ? Math.pow(0.8, work - FG.tired + 1) : 1, far = fogDist(N, from, c);
+  if (U.kind === "walk") return [[c, FG.walk[m.ter[c]] * (far > 1 ? FG.quick : 1) * tired * (dk ? 0.75 : 1), FG.walk[m.ter[c]] * (far > 1 ? FG.quick : 1) * tired * (dk ? 0.75 : 1) * 0.8]];
+  if (U.kind === "dog") { const o = [[c, FG.dog * tired, FG.dog * tired]], w = m.wind[t]; for (const k of [w, (w + 1) % 8, (w + 7) % 8]) { const x = c % N + DIRS[k][0], y = Math.floor(c / N) + DIRS[k][1]; if (x >= 0 && y >= 0 && x < N && y < N) o.push([y * N + x, FG.dogUp * tired, FG.dogUp * tired]); } return o; }
+  if (U.kind === "air") { if (!flying) return []; const o = []; for (let y = -1; y <= 1; y++) for (let x = -1; x <= 1; x++) { const X = c % N + x, Y = Math.floor(c / N) + y; if (X >= 0 && Y >= 0 && X < N && Y < N) { const n = Y * N + X, p = (dk ? FG.airDark : FG.air)[m.ter[n]]; o.push([n, p, p]); } } return o; }
+  const f = far > 0 ? 0.5 : 1; return [[c, FG.post * f, FG.postStill * f]];
+}
+const fogPostOK = (g, c) => g.map.has.road.has(c) || g.map.has.path.has(c);
+// orders: one per unit: a cell, or -1 to rest (ground, dog) or stay on the ground (helicopter)
+function fogLegal(g, ord) { return FGU.map((U, u) => { let c = ord && ord[u] != null ? ord[u] : U.kind === "air" ? -1 : g.pos[u]; if (U.kind === "air") return c >= 0 && g.fuel > 0 ? c : -1; if (U.kind === "post") return c >= 0 && fogPostOK(g, c) ? c : g.pos[u]; if (c < 0) return -1; return fogDist(g.N, g.pos[u], c) <= U.reach ? c : g.pos[u]; }); }
+function fogMiss(g, ord, t) {   // miss[2][cell]: chance that everyone misses someone moving / stopped there
+  const N2 = g.N * g.N, a = new Float64Array(N2).fill(1), b = new Float64Array(N2).fill(1);
+  ord.forEach((c, u) => { if (c < 0) return; for (const [n, p, q] of fogSee(g, u, c, t, g.pos[u], g.work[u], true)) { a[n] *= 1 - p; b[n] *= 1 - q; } }); return [a, b];
+}
+function fogMass(g, ahead, j) {   // expected people still out there, by cell, `ahead` hours from the last known hour; [moving, stopped]
+  const N2 = g.N * g.N, a = new Float64Array(N2), b = new Float64Array(N2), H = FG.before + FG.hours + 1, k = Math.min(H - 1, FG.before + g.t + ahead);
+  g.cloud.forEach((P, q) => { if (g.found[q] != null || (j != null && j !== q)) return; for (let i = 0; i < FG.M; i++) if (P.W[i] > 0) (P.S[i * H + k] ? b : a)[P.C[i * H + k]] += P.W[i]; }); return [a, b];
+}
+function fogStep(g, orders) {
+  const ord = fogLegal(g, orders), X = fogBest(g), lost = ord.every((c, u) => c === X.o[u]) ? 0 : X.v - fogPlan(g, ord).v; g.par += X.now; g.lost += lost;
+  const t = g.t, N = g.N, H = FG.before + FG.hours + 1, k = FG.before + t + 1, [ma, mb] = fogMiss(g, ord, t), rec = { t, ord, from: g.pos.slice(), pd: 0, lost, par: X.now, best: X.o, per: FGW.map(() => 0), found: [], clues: [], work: g.work.slice() };
+  const seekers = [], pc = fogDark(t) ? FG.clueDark : FG.clue;
+  ord.forEach((c, u) => { const kd = FGU[u].kind; if (c < 0 || (kd !== "walk" && kd !== "dog")) return; seekers.push(c); const p = g.pos[u]; if (fogDist(N, p, c) === 2) seekers.push(Math.round((Math.floor(p / N) + Math.floor(c / N)) / 2) * N + Math.round((p % N + c % N) / 2)); });
+  FGW.forEach((w, j) => { if (g.found[j] != null) return; const P = g.cloud[j]; let pd = 0;
+    for (let i = 0; i < FG.M; i++) if (P.W[i] > 0) pd += P.W[i] * (1 - (P.S[i * H + k] ? mb : ma)[P.C[i * H + k]]);
+    rec.per[j] = pd; rec.pd += pd;
+    const T = g.truth[j], c = T.c[k], u = rng(g.seed * 131 + t * 17 + j * 1009 + 3);
+    if (u() < 1 - (T.s[k] ? mb : ma)[c]) { g.found[j] = t; const by = ord.findIndex((o, q) => o >= 0 && fogSee(g, q, o, t, g.pos[q], g.work[q], true).some(e => e[0] === c)); rec.found.push({ j, c, by, still: T.s[k] }); return; }
+    // boot prints: only where a ground or dog team looks closely, and only from the last few hours
+    let clue = null; const seen = [];
+    for (const s of seekers) { if (seen.includes(s)) continue; seen.push(s); let a = 0; for (let q = 1; q <= FG.clueAge; q++) if (k - q >= 0 && T.c[k - q] === s && T.c[k - q + 1] !== s) { a = q; break; } if (a && u() < pc && !clue) clue = { j, c: s, a, d: T.d[k - a + 1] }; }
+    let tot = 0;
+    for (let i = 0; i < FG.M; i++) { if (!P.W[i]) continue; const o = i * H; let L = (P.S[o + k] ? mb : ma)[P.C[o + k]];
+      if (clue) { if (P.C[o + k - clue.a] !== clue.c || P.C[o + k - clue.a + 1] === clue.c || P.D[o + k - clue.a + 1] !== clue.d) L = 0; else for (let q = 1; q < clue.a; q++) if (P.C[o + k - q] === clue.c) L *= 0.3; }
+      else for (const s of seen) for (let q = 1; q <= FG.clueAge; q++) if (k - q >= 0 && P.C[o + k - q] === s && P.C[o + k - q + 1] !== s) { L *= 1 - pc; break; }
+      P.W[i] *= L; tot += P.W[i]; }
+    if (clue) { rec.clues.push(clue); g.clues.push({ ...clue, t }); }
+    fogTidy(g, j, k, tot, clue, [ma, mb]); });
+  g.points += 100 * rec.pd * (1 - FG.late * t);
+  ord.forEach((c, u) => { const kd = FGU[u].kind; if (kd === "air") { if (c >= 0) g.fuel--; } else if (c >= 0) { g.pos[u] = c; if (kd !== "post") g.work[u]++; } else g.work[u] = 0; });
+  g.hist.push(rec); g.t++; if (g.t >= FG.hours || g.found.every(f => f != null)) g.over = true; return rec;
+}
+// keep the cloud healthy: when few walks still fit, copy the ones that do and give the copies fresh futures
+function fogTidy(g, j, k, tot, clue, miss) {
+  const P = g.cloud[j], M = FG.M, H = FG.before + FG.hours + 1, w = FGW[j], T = g.T[j], r = g.r; let live = 0, s2 = 0;
+  if (tot > 0) for (let i = 0; i < M; i++) { P.W[i] /= tot; if (P.W[i] > 0) { live++; s2 += P.W[i] * P.W[i]; } }
+  if (live < 12 && clue) {   // the print is better evidence than any walk we imagined: restart from it
+    const [N] = [g.N], nx = clue.c % N + DIRS[clue.d][0], ny = Math.floor(clue.c / N) + DIRS[clue.d][1], n = ny * N + nx, k1 = k - clue.a + 1; tot = 0;
+    for (let i = 0; i < M; i++) { const o = i * H; P.C[o + k1 - 1] = clue.c; P.C[o + k1] = n; P.D[o + k1] = clue.d; P.S[o + k1] = 0; fogRun(P, i, k1, T, w, r); P.W[i] = (P.S[o + k] ? miss[1] : miss[0])[P.C[o + k]] + 1e-9; tot += P.W[i]; } for (let i = 0; i < M; i++) P.W[i] /= tot; return; }
+  if (!live) { for (let i = 0; i < M; i++) { P.C[i * H] = g.map.lkp; P.D[i * H] = 8; P.S[i * H] = 0; fogRun(P, i, 0, T, w, r); P.W[i] = 1 / M; } return; }
+  if (1 / s2 > M / 4) return;
+  const pick = new Int32Array(M); let i = 0, acc = P.W[0], u = r() / M; for (let q = 0; q < M; q++) { while (acc < u && i < M - 1) acc += P.W[++i]; pick[q] = i; u += 1 / M; }
+  const C = P.C.slice(), D = P.D.slice(), S = P.S.slice(); for (let q = 0; q < M; q++) { const a = pick[q] * H, o = q * H; for (let z = 0; z <= k; z++) { P.C[o + z] = C[a + z]; P.D[o + z] = D[a + z]; P.S[o + z] = S[a + z]; } fogRun(P, q, k, T, w, r); P.W[q] = 1 / M; }
+}
+// expert: plan each team a few hours ahead on the predicted maps, then improve the plans in turn
+// `fixed` = this hour's orders already given: plans the best follow-up, so any set of orders can be valued the same way
+function fogPlan(g, fixed) {
+  const N = g.N, N2 = N * N, LA = Math.min(4, FG.hours - g.t), mass = Array.from({ length: LA }, (_, a) => fogMass(g, a + 1)), miss = mass.map(() => [new Float64Array(N2).fill(1), new Float64Array(N2).fill(1)]), plans = FGU.map(() => null);
+  const gain = (see, a) => { let s = 0; for (const [n, p, q] of see) s += mass[a][0][n] * miss[a][0][n] * p + mass[a][1][n] * miss[a][1][n] * q; return s * (1 - FG.late * (g.t + a)); };
+  const put = (u, pl, sg) => { if (!pl) return; let from = g.pos[u], wk = g.work[u]; pl.forEach((c, a) => { if (c >= 0) { for (const [n, p, q] of fogSee(g, u, c, g.t + a, from, wk, true)) { if (sg > 0) { miss[a][0][n] *= 1 - p; miss[a][1][n] *= 1 - q; } else { miss[a][0][n] /= 1 - p; miss[a][1][n] /= 1 - q; } } if (FGU[u].kind !== "air") from = c; wk++; } else wk = 0; }); };
+  const plan = u => { const U = FGU[u];
+    if (U.kind === "air") { const left = FG.hours - g.t, b = []; for (let a = 0; a < LA; a++) { let best = -1, bc = 0; for (let c = 0; c < N2; c++) { const v = gain(fogSee(g, u, c, g.t + a, c, 0, true), a); if (v > best) { best = v; bc = c; } } b.push([best, bc]); }
+      let k = g.fuel >= left ? LA : Math.min(LA, Math.ceil(g.fuel * LA / left)), from = 0; const out = b.map(() => -1);
+      if (fixed) { out[0] = fixed[u]; from = 1; k = Math.min(LA - 1, fixed[u] >= 0 ? k - 1 : Math.min(k, g.fuel)); }
+      b.map((e, a) => [e[0], a, e[1]]).slice(from).sort((x, y) => y[0] - x[0]).slice(0, Math.max(0, Math.min(k, g.fuel))).forEach(e => out[e[1]] = e[2]); return out; }
+    if (U.kind === "post") { const now = [], rest = [], later = []; let bl = -1, bc = 0;   // where to watch this hour, and whether to move after it
+      for (let c = 0; c < N2; c++) if (fogPostOK(g, c)) { const f = c !== g.pos[u] ? 0.5 : 1; now[c] = gain([[c, FG.post * f, FG.postStill * f]], 0); let v = 0; for (let a = 1; a < LA; a++) { const x = gain([[c, FG.post, FG.postStill]], a); v += x; if (a === 1) later[c] = -x / 2; } rest[c] = v; later[c] = (later[c] || 0) + v; if (later[c] > bl) { bl = later[c]; bc = c; } }
+      let best = -1, o = null; for (let c = 0; c < N2; c++) if (now[c] != null && (!fixed || c === fixed[u])) { const st = rest[c] >= bl, v = now[c] + Math.max(rest[c], bl); if (v > best) { best = v; o = mass.map((_, a) => a === 0 || st ? c : bc); } } return o; }
+    // teams on foot: best route over the next hours, with rest as a choice
+    const R = U.reach, W0 = g.work[u], memo = new Map(), F = fixed ? fixed[u] : null;
+    const f = (a, c, wk) => { if (a >= LA) return [0, null]; const key = a * 100000 + c * 100 + wk, hit = memo.get(key); if (hit) return hit; if (a === 0 && F != null) { const r = F < 0 ? [0, -1] : [0, F]; return r; } let best = [f(a + 1, c, 0)[0], -1]; const x = c % N, y = Math.floor(c / N);
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) { const X = x + dx, Y = y + dy; if (X < 0 || Y < 0 || X >= N || Y >= N) continue; const n = Y * N + X, v = gain(fogSee(g, u, n, g.t + a, c, wk, true), a) + f(a + 1, n, wk + 1)[0]; if (v > best[0]) best = [v, n]; }
+      memo.set(key, best); return best; };
+    const out = []; let c = g.pos[u], wk = W0; for (let a = 0; a < LA; a++) { const o = f(a, c, wk)[1]; out.push(o); if (o >= 0) { c = o; wk++; } else wk = 0; } return out; };
+  for (let pass = 0; pass < 2; pass++) for (const u of [3, 2, 0, 1, 4, 5, 6]) { put(u, plans[u], -1); plans[u] = plan(u); put(u, plans[u], 1); }
+  let v = 0; for (let a = 0; a < LA; a++) for (let n = 0; n < N2; n++) v += (mass[a][0][n] * (1 - miss[a][0][n]) + mass[a][1][n] * (1 - miss[a][1][n])) * (1 - FG.late * (g.t + a));
+  let now = 0; for (let n = 0; n < N2; n++) now += mass[0][0][n] * (1 - miss[0][0][n]) + mass[0][1][n] * (1 - miss[0][1][n]);
+  return { t: g.t, o: plans.map(p => p[0]), v, now: now * (1 - FG.late * g.t) };
+}
+function fogBest(g) { if (!g._x || g._x.t !== g.t) g._x = fogPlan(g); return g._x; }
+const fogExpert = g => fogBest(g).o;
+// naive: everyone goes to where the group was last seen and searches around it; the posts stay at the car park
+function fogNaive(g) {
+  const N = g.N, to = (from, goal, R) => { const x = from % N, y = Math.floor(from / N), X = goal % N, Y = Math.floor(goal / N); return (y + clamp(Y - y, -R, R)) * N + x + clamp(X - x, -R, R); };
+  const L = g.map.lkp, ring = [L, L - 1, L + 1, L + N, L - N]; return FGU.map((U, u) => U.kind === "walk" ? to(g.pos[u], ring[(g.t + u) % 5], 2) : U.kind === "dog" ? to(g.pos[u], L, 1) : U.kind === "air" ? (g.fuel ? L : -1) : g.pos[u]);
+}
+// score: what the expert's orders were worth at each hour from where you stood, less what yours gave up now and over the next hours.
+// It is judged on the map everyone could see, so a lucky find neither helps nor hurts, and finding everyone early costs nothing.
+function fogPoints(g) { return Math.max(1, Math.round(1000 * (g.par - g.lost) / Math.max(1e-6, g.par))); }
+function runFog(seed, bot) { const g = fogNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? fogExpert : fogNaive; while (!g.over) fogStep(g, f(g)); return g; }
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "datum.v1";
+const BUILD = "ARCD-20261228-0425Z", STAMP = "2026-12-28T04:25:02Z", KEY = "datum.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -429,13 +607,14 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 
 
 
-const ADV = { off: ["Off", "No hints, and no probability map in the submarine hunt: you dead-reckon from the last contact."], nudge: ["Nudge", "Questions at the moments searchers usually go wrong."], coach: ["Coach", "Outlines the expert's choices on the map and shows the correct probability. Saved as an assisted run."] };
+const ADV = { off: ["Off", "No hints, and no probability map in the submarine hunt or the fog: you work out for yourself where they could be."], nudge: ["Nudge", "Questions at the moments searchers usually go wrong."], coach: ["Coach", "Outlines the expert's choices on the map and shows the correct probability. Saved as an assisted run."] };
 const MIS = {
   wreck: { icon: "🛩️", name: "The wreck", tag: "A lost aircraft on the seabed. Last year's search heard nothing." },
   boat: { icon: "🛥️", name: "The quiet boat", tag: "Track a submarine that keeps moving. Search ahead, not behind." },
-  cry: { icon: "🦶", name: "Is anything out there?", tag: "Cameras, blurry photos and hair snares. How sure can you be?" }
+  cry: { icon: "🦶", name: "Is anything out there?", tag: "Cameras, blurry photos and hair snares. How sure can you be?" },
+  fog: { icon: "🌫️", name: "Five in the fog", tag: "Five lost walkers, all still moving. Two teams, a dog, a helicopter and three posts." }
 };
-const ORDER = ["wreck", "boat", "cry"];
+const ORDER = ["wreck", "boat", "fog", "cry"];
 
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
@@ -444,7 +623,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "wreck" ? "day " + Math.min(WR.days, G.t + 1) + " of " + WR.days : c.m === "boat" ? "hour " + Math.min(QB.hours, G.t + 1) + " of " + QB.hours : G.over ? "your answer" : "week " + (G.t + 1) + " of " + CR.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "the mathematics of finding things"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "wreck" ? "day " + Math.min(WR.days, G.t + 1) + " of " + WR.days : c.m === "boat" ? "hour " + Math.min(QB.hours, G.t + 1) + " of " + QB.hours : c.m === "fog" ? "hour " + Math.min(FG.hours, G.t + 1) + " of " + FG.hours : G.over ? "your answer" : "week " + (G.t + 1) + " of " + CR.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "the mathematics of finding things"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -462,13 +641,14 @@ let G = null, PLAN = [];
 function build(c) {
   if (c.m === "wreck") { const g = wreckNew(c.seed); for (const a of c.actions) wreckStep(g, a); return g; }
   if (c.m === "boat") { const g = boatNew(c.seed); for (const a of c.actions) boatStep(g, a); return g; }
+  if (c.m === "fog") { const g = fogNew(c.seed); for (const a of c.actions) fogStep(g, a); return g; }
   const g = cryNew(c.seed); for (const a of c.actions) cryStep(g, a); return g;
 }
-function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = []; save(); G = build(store.cur); go("play"); }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = []; FO = null; FSEL = 0; FWHO = -1; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ wreck: playWreck, boat: playBoat, cry: playCry })[store.cur.m]();
+  ({ wreck: playWreck, boat: playBoat, fog: playFog, cry: playCry })[store.cur.m]();
   hdr();
 }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -574,12 +754,151 @@ function answerCry() {
   wireQuit();
 }
 
+// ---------- Five in the fog ----------
+let FO = null, FSEL = 0, FWHO = -1, FAN = null, FSTAT = null;
+const FDIR = ["north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"], fclock = t => String(FG.first + t).padStart(2, "0") + ":00";
+const FUC = { t1: "#d03b3b", t2: "#2563eb", dog: "#8a5a14", air: "#111827", p1: "#0f766e", p2: "#0f766e", p3: "#0f766e" };
+const fdark = () => { const t = store.theme; return t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme:dark)").matches); };
+const fstill = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+function fogBase(m) {   // the map itself, drawn once
+  const dk = fdark(), key = m.lkp + "|" + m.base + "|" + m.water.join() + dk; if (FSTAT && FSTAT.key === key) return FSTAT.cv;
+  const cv = document.createElement("canvas"), W = 720, N = m.N, s = W / N; cv.width = cv.height = W; const x = cv.getContext("2d"), r = rng(m.lkp * 7 + m.base + 3);
+  const col = dk ? { wood: "#24392b", open: "#3f4a33", crag: "#46474c", tree: "#35543f", tree2: "#2d4836", rock: "#6d6f76", water: "#4d87b8", path: "#c9b48c", road: "#8b8d92", edge: "#1a1d20" } : { wood: "#b9d3ae", open: "#e3e6bd", crag: "#cfccc6", tree: "#6f9f6c", tree2: "#84b07e", rock: "#918c84", water: "#5a9fd4", path: "#8d6f3e", road: "#6f7277", edge: "#ffffff" };
+  for (let i = 0; i < N * N; i++) { x.fillStyle = col[m.ter[i]]; x.fillRect((i % N) * s, Math.floor(i / N) * s, s + 1, s + 1); }
+  const lo = Math.min(...m.h), hi = Math.max(...m.h); for (let i = 0; i < N * N; i++) { x.fillStyle = dk ? "#fff" : "#fff"; x.globalAlpha = (dk ? 0.1 : 0.28) * (m.h[i] - lo) / (hi - lo); x.fillRect((i % N) * s, Math.floor(i / N) * s, s + 1, s + 1); } x.globalAlpha = 1;
+  const line = (L, w, c, dash) => { x.strokeStyle = c; x.lineWidth = w; x.lineJoin = x.lineCap = "round"; x.setLineDash(dash || []); x.beginPath(); const Q = L.map(c2 => [(c2 % N + 0.5) * s, (Math.floor(c2 / N) + 0.5) * s]); x.moveTo(...Q[0]); for (let k = 1; k < Q.length - 1; k++) { const e = Q[k + 1]; x.quadraticCurveTo(Q[k][0], Q[k][1], (Q[k][0] + e[0]) / 2, (Q[k][1] + e[1]) / 2); } x.lineTo(...Q[Q.length - 1]); x.stroke(); x.setLineDash([]); };
+  for (let i = 0; i < N * N; i++) { const X = (i % N) * s, Y = Math.floor(i / N) * s, busy = m.has.water.has(i) || m.has.path.has(i);
+    if (m.ter[i] === "wood") for (let k = 0; k < (busy ? 3 : 6); k++) { const a = X + 6 + r() * (s - 12), b = Y + 12 + r() * (s - 14), z = 6 + r() * 5; x.fillStyle = r() < 0.5 ? col.tree : col.tree2; x.beginPath(); x.moveTo(a, b - z * 1.5); x.lineTo(a + z * 0.8, b + z * 0.4); x.lineTo(a - z * 0.8, b + z * 0.4); x.fill(); }
+    if (m.ter[i] === "crag") for (let k = 0; k < 4; k++) { const a = X + 10 + r() * (s - 24), b = Y + 14 + r() * (s - 22); x.strokeStyle = col.rock; x.lineWidth = 3; x.beginPath(); x.moveTo(a - 8, b + 7); x.lineTo(a - 1, b - 7); x.lineTo(a + 9, b + 6); x.stroke(); } }
+  line(m.water, 7, col.water); line(m.path, 4, col.path, [10, 7]); line(m.road, 13, col.road); line(m.road, 2, col.edge, [9, 9]);
+  FSTAT = { key, cv }; return cv;
+}
+function fogUnit(x, U, X, Y, s, ms) {
+  const c = FUC[U.id], R = U.kind === "post" ? s * 0.25 : s * 0.31; x.save(); x.translate(X, Y);
+  if (U.kind === "air") { x.fillStyle = c; x.strokeStyle = "#fff"; x.lineWidth = 2.5; x.beginPath(); x.ellipse(0, 0, R, R * 0.62, 0, 0, 7); x.moveTo(-R * 0.8, -2); x.lineTo(-R * 1.9, -R * 0.4); x.lineTo(-R * 1.7, R * 0.1); x.closePath(); x.stroke(); x.fill(); x.fillStyle = "#9fd2ff"; x.beginPath(); x.ellipse(R * 0.45, -1, R * 0.34, R * 0.32, 0, 0, 7); x.fill(); x.strokeStyle = c; x.lineWidth = 4; const a = (ms || 0) / 60; x.beginPath(); x.moveTo(-Math.cos(a) * R * 1.7, -R * 0.85); x.lineTo(Math.cos(a) * R * 1.7, -R * 0.85); x.stroke(); x.restore(); return; }
+  x.fillStyle = c; x.strokeStyle = "#fff"; x.lineWidth = 3; x.beginPath(); if (U.kind === "post") x.rect(-R, -R, 2 * R, 2 * R); else x.arc(0, 0, R, 0, 7); x.fill(); x.stroke();
+  x.fillStyle = "#fff"; x.font = `800 ${Math.round(R * 1.25)}px system-ui`; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(U.short, 0, 1); x.restore();
+}
+// put several units that share a square side by side
+function fogSpots(cells) { const n = {}, k = {}; cells.forEach(c => { if (c >= 0) n[c] = (n[c] || 0) + 1; }); return cells.map(c => { if (c < 0) return [0, 0]; const i = k[c] = (k[c] || 0) + 1, m = n[c]; if (m === 1) return [0, 0]; const per = m > 4 ? 3 : 2, row = Math.floor((i - 1) / per), rows = Math.ceil(m / per); return [((i - 1) % per - (per - 1) / 2) * 0.46, (row - (rows - 1) / 2) * 0.46]; }); }
+function fogBoot(x, X, Y, d, col, z) { x.save(); x.translate(X, Y); x.rotate(d * Math.PI / 4); x.fillStyle = "#fff"; x.strokeStyle = col; x.lineWidth = 3; x.beginPath(); x.arc(0, 0, 17 * z, 0, 7); x.fill(); x.stroke(); x.fillStyle = col; for (const [a, b] of [[-5, 3], [5, -3]]) { x.beginPath(); x.ellipse(a * z, b * z, 3.4 * z, 6.5 * z, 0, 0, 7); x.fill(); } x.beginPath(); x.moveTo(0, -27 * z); x.lineTo(7 * z, -17 * z); x.lineTo(-7 * z, -17 * z); x.fill(); x.restore(); }
+function fogDraw(cv, g, o) {
+  const x = cv.getContext("2d"), m = g.map, N = m.N, W = cv.width, s = W / N, at = c => [(c % N + 0.5) * s, (Math.floor(c / N) + 0.5) * s]; x.clearRect(0, 0, W, W); x.drawImage(fogBase(m), 0, 0, W, W);
+  if (o.dark) { x.fillStyle = fdark() ? "rgba(4,8,26,.42)" : "rgba(24,32,74,.38)"; x.fillRect(0, 0, W, W); }
+  if (o.heat) { const mx = Math.max(o.floor || 0.02, ...o.heat); for (let i = 0; i < N * N; i++) { const v = o.heat[i] / mx; if (v < 0.015) continue; x.fillStyle = o.hue || (fdark() || o.dark ? "#ff9d3c" : "#c2410c"); x.globalAlpha = 0.1 + 0.78 * Math.pow(v, 0.65); x.beginPath(); x.roundRect((i % N) * s + 2, Math.floor(i / N) * s + 2, s - 4, s - 4, 9); x.fill(); } x.globalAlpha = 1; }
+  const frame = (c, r, col, dash, w) => { const X = Math.max(0, c % N - r), Y = Math.max(0, Math.floor(c / N) - r), X2 = Math.min(N, c % N + r + 1), Y2 = Math.min(N, Math.floor(c / N) + r + 1); x.strokeStyle = col; x.lineWidth = w || 4; x.setLineDash(dash || []); x.strokeRect(X * s + 3, Y * s + 3, (X2 - X) * s - 6, (Y2 - Y) * s - 6); x.setLineDash([]); };
+  const [lx, ly] = at(m.lkp); x.strokeStyle = "#fff"; x.lineWidth = 7; x.beginPath(); x.moveTo(lx - 11, ly - 11); x.lineTo(lx + 11, ly + 11); x.moveTo(lx + 11, ly - 11); x.lineTo(lx - 11, ly + 11); x.stroke(); x.strokeStyle = "#111"; x.lineWidth = 3.5; x.stroke();
+  (o.boots || []).forEach(b => { const [X, Y] = at(b.c); fogBoot(x, X, Y, b.d, FGW[b.j].col, 0.9); });
+  (o.tracks || []).forEach(t => { x.strokeStyle = "#fff"; x.lineJoin = x.lineCap = "round"; for (const [w, c] of [[8, "#fff"], [4.5, FGW[t.j].col]]) { x.strokeStyle = c; x.lineWidth = w; x.beginPath(); t.c.forEach((c2, k) => { let [X, Y] = at(c2); X += (t.j - 2) * 6; Y += (t.j - 2) * 6; k ? x.lineTo(X, Y) : x.moveTo(X, Y); }); if (t.tip) x.lineTo(t.tip[0] + (t.j - 2) * 6, t.tip[1] + (t.j - 2) * 6); x.stroke(); } });
+  (o.people || []).forEach(p => { let [X, Y] = p.xy || at(p.c); X += (p.j - 2) * 6; Y += (p.j - 2) * 6; x.fillStyle = FGW[p.j].col; x.strokeStyle = p.found ? "#ffd84a" : "#fff"; x.lineWidth = p.found ? 6 : 3; x.beginPath(); x.arc(X, Y, 15, 0, 7); x.stroke(); x.fill(); x.fillStyle = "#fff"; x.font = "800 18px system-ui"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(FGW[p.j].name[0], X, Y + 1); });
+  if (o.coach) o.coach.forEach((c, u) => { if (c < 0) return; frame(c, FGU[u].kind === "air" ? 1 : 0, "#fff", null, 7); frame(c, FGU[u].kind === "air" ? 1 : 0, "#15996b", null, 4); x.fillStyle = "#15996b"; x.font = "800 15px system-ui"; x.textAlign = "left"; x.textBaseline = "top"; x.fillText(FGU[u].short, (c % N) * s + 7 + (u % 3) * 13, Math.floor(c / N) * s + 6); });
+  if (o.sel != null) { const U = FGU[o.sel], c = o.ord[o.sel]; if (U.reach < 9) frame(g.pos[o.sel], U.reach, "#fff", null, 7), frame(g.pos[o.sel], U.reach, FUC[U.id], [12, 8], 4); if (c >= 0) for (const [n, p] of fogSee(g, o.sel, c, g.t, g.pos[o.sel], g.work[o.sel], true)) { x.fillStyle = FUC[U.id]; x.globalAlpha = 0.12 + 0.3 * p; x.fillRect((n % N) * s, Math.floor(n / N) * s, s, s); x.globalAlpha = 1; } if (U.kind === "air" && c >= 0) frame(c, 1, FUC.air, null, 4); }
+  if (o.ord) { const f = o.f == null ? 1 : o.f, from = o.from || g.pos, a = fogSpots(from), b = fogSpots(o.ord.map((c, u) => c < 0 ? (FGU[u].kind === "air" ? -1 : from[u]) : c));
+    FGU.forEach((U, u) => { let c = o.ord[u]; const p = from[u]; if (c < 0) c = p; let [X0, Y0] = at(p), [X1, Y1] = at(c); X0 += a[u][0] * s; Y0 += a[u][1] * s; X1 += b[u][0] * s; Y1 += b[u][1] * s;
+      if (U.kind === "air" && o.ord[u] < 0) { if (!o.f) { [X1, Y1] = at(m.base); X1 += s * 0.95; Y1 -= s * 0.05; } }
+      if (c !== p && o.f == null) { x.strokeStyle = "#fff"; x.lineWidth = 7; x.beginPath(); x.moveTo(X0, Y0); x.lineTo(X1, Y1); x.stroke(); x.strokeStyle = FUC[U.id]; x.lineWidth = 3.5; x.setLineDash([8, 6]); x.stroke(); x.setLineDash([]); x.globalAlpha = 1; }
+      const X = X0 + (X1 - X0) * f, Y = Y0 + (Y1 - Y0) * f, orb = U.kind === "air" && o.ms && f >= 1 ? [Math.cos(o.ms / 260) * s * 0.7, Math.sin(o.ms / 260) * s * 0.5] : [0, 0];
+      if (o.ping != null && o.ord[u] >= 0) { const [cx, cy] = at(c); x.strokeStyle = FUC[U.id]; x.globalAlpha = 1 - o.ping; x.lineWidth = 4; x.beginPath(); x.arc(cx, cy, s * (0.3 + o.ping * (U.kind === "air" ? 1.4 : 0.7)), 0, 7); x.stroke(); x.globalAlpha = 1; }
+      if (o.sel === u) { x.strokeStyle = "#ffd84a"; x.lineWidth = 6; x.beginPath(); x.arc(X, Y, s * 0.4, 0, 7); x.stroke(); }
+      fogUnit(x, U, X + orb[0], Y + orb[1], s, o.ms); }); }
+  if (o.wind != null) { x.save(); x.translate(W - 42 - (m.side ? s : 0), 42); x.fillStyle = "rgba(255,255,255,.9)"; x.beginPath(); x.arc(0, 0, 31, 0, 7); x.fill(); x.rotate((o.wind + 4) * Math.PI / 4); x.fillStyle = "#1f2937"; x.beginPath(); x.moveTo(0, -22); x.lineTo(11, 0); x.lineTo(4, -2); x.lineTo(4, 20); x.lineTo(-4, 20); x.lineTo(-4, -2); x.lineTo(-11, 0); x.fill(); x.restore(); }
+  if (o.pop) for (const p of o.pop) { const [X, Y] = at(p.c), z = clamp(o.popF * 1.6, 0, 1); x.fillStyle = "#ffd84a"; x.globalAlpha = 0.55 * (1 - o.popF * 0.6); x.beginPath(); x.arc(X, Y, s * (0.3 + o.popF * 1.1), 0, 7); x.fill(); x.globalAlpha = 1; x.font = `800 ${Math.round(24 * z + 1)}px system-ui`; x.textAlign = X < 90 ? "left" : X > W - 90 ? "right" : "center"; x.textBaseline = "bottom"; x.lineWidth = 6; x.strokeStyle = "#111"; x.fillStyle = "#fff"; const T = FGW[p.j].name + " found"; x.strokeText(T, X, Math.max(30, Y - 24)); x.fillText(T, X, Math.max(30, Y - 24)); }
+}
+const fogTer = (m, c) => m.has.road.has(c) ? "road" : (m.ter[c] === "wood" ? "woods" : m.ter[c] === "open" ? "open ground" : "crags") + (m.has.path.has(c) ? ", on the path" : m.has.water.has(c) ? ", by the stream" : "");
+function fogSay(g, u, c) {   // one line under each unit's name
+  const U = FGU[u], m = g.map; if (U.kind === "air") return c < 0 ? `on the ground · ${g.fuel} flying hour${g.fuel === 1 ? "" : "s"} left` : `flying · ${g.fuel - 1} hour${g.fuel === 2 ? "" : "s"} left after`;
+  if (c < 0) return "resting"; const p = Math.round(100 * fogSee(g, u, c, g.t, g.pos[u], g.work[u], true)[0][1]);
+  if (U.kind === "post") return (c === g.pos[u] ? "watching" : "moving") + ` · sees ${p}% walk by`; return `${fogTer(m, c).split(",")[0]} · ${p}%${g.work[u] >= FG.tired ? " · tired" : fogDist(g.N, g.pos[u], c) > 1 ? " · quick look" : ""}`;
+}
+const fogTiny = (g, u, c) => c < 0 ? (FGU[u].kind === "air" ? "down" : "rest") : FGU[u].kind === "air" ? "up" : Math.round(100 * fogSee(g, u, c, g.t, g.pos[u], g.work[u], true)[0][1]) + "%";
+const FHELP = {
+  walk: (g, u) => `Reaches 2 squares an hour. One square away or less, they search it well (55% in woods, 75% in the open). Two squares away, they only get a quick look on arrival. Now worked ${g.work[u]} hour${g.work[u] === 1 ? "" : "s"} in a row; after ${FG.tired} they start to miss things until they rest.`,
+  dog: (g) => `Moves 1 square. Finds 75% in its own square and 40% in the three squares upwind, because scent drifts down the wind to the dog. The wind is from the ${FDIR[g.map.wind[g.t]]}.`,
+  air: g => `Goes anywhere and looks over 3 × 3 squares: good over open ground (${fogDark(g.t) ? 65 : 55}%), poor through trees (${fogDark(g.t) ? 20 : 12}%). After dark its heat camera sees a bit better. ${g.fuel} of ${FG.flights} flying hours left.`,
+  post: () => `Sits on a road or path square and stops people who walk past (85%). Someone who has sat down in that square may be missed (30%). The hour it moves, it only watches half the time.` };
+function fogNews(g, l) {
+  if (!l) return `Five friends lost each other in fog on the hill at noon, at the cross. It's now ${fclock(0)} and nobody has walked out. You have until midnight and seven units, all at the car park. Each of the five is walking their own way, so find where they are <b>now</b>.`;
+  const f = l.found.map(e => `<b>${FGW[e.j].name} found</b> by ${FGU[e.by] ? (FGU[e.by].kind === "post" ? FGU[e.by].name.toLowerCase() : "the " + FGU[e.by].name.toLowerCase()) : "a search"}${e.still ? ", sitting still" : ", still walking"}.`), c = l.clues.map(b => `Boot print: <b>${FGW[b.j].name}</b> was here about ${b.a} hour${b.a > 1 ? "s" : ""} ago, heading ${FDIR[b.d]}.`);
+  return `${fclock(l.t)} to ${fclock(l.t + 1)}: ${f.concat(c).join(" ") || "nobody found and no prints."}${g.t === FG.dark ? " <b>It's dark now.</b> Teams on foot see less, and walkers slow down." : ""}`;
+}
+const fogCur = g => fogLegal(g, FO || g.pos.map((c, u) => FGU[u].kind === "air" ? -1 : c));
+function playFog() {
+  const g = G, l = g.hist[g.hist.length - 1], showMap = store.cur.adv !== "off", N = g.N, left = g.found.filter(f => f == null).length;
+  if (!FO || FO.t !== g.t) { FO = g.pos.map((c, u) => FGU[u].kind === "air" ? -1 : c); FO.t = g.t; } if (FWHO >= 0 && g.found[FWHO] != null) FWHO = -1;
+  const ex = store.cur.adv === "coach" ? fogExpert(g) : null;
+  $("playBody").innerHTML = `<div class="card"><span class="act">Search controller</span><h2>Five in the fog</h2><p id="fnews" aria-live="polite">${fogNews(g, l)}</p>${pace(g.t, FG.hours, `${fclock(g.t)}, hour ${g.t + 1} of ${FG.hours}`, `${left} still out there`)}</div>
+    <div class="card"><div class="fwho" id="fwho" role="group" aria-label="Whose map to show"><button type="button" class="chip" data-w="-1"><span class="fdot" style="background:var(--ink)"></span>All</button>${FGW.map((w, j) => `<button type="button" class="chip" data-w="${j}" ${g.found[j] != null ? "disabled" : ""}><span class="fdot" style="background:${w.col}"></span>${w.name}${g.found[j] != null ? " ✓" : ""}</button>`).join("")}</div>
+      <p class="sub" id="fwt" style="margin:6px 0"></p>
+      <canvas class="grid" id="gc" width="720" height="720" role="img" aria-label="Map of the hill, with your units and where the walkers may be"></canvas>
+      <div class="legend">${showMap ? '<span><i style="background:#c2410c"></i>where they may be this hour</span>' : "<span>Advisor off: no probability map</span>"}<span>✕ last seen together</span><span>➤ wind</span>${ex ? '<span><i style="border:2px solid #15996b"></i>coach</span>' : ""}</div>
+      <div class="funits" id="funits" role="group" aria-label="Your units"></div>
+      <p class="sub" id="fhelp" style="margin:8px 0;min-height:5.6em"></p>
+      <div class="row" style="margin-top:8px"><button class="ghost" id="frest"></button>${ex ? '<button class="ghost" id="fcoach">Use the coach\'s orders</button>' : ""}</div>
+      <div style="height:8px"></div><button class="big" id="go">Search ${fclock(g.t)} to ${fclock(g.t + 1)}</button><div id="fadv"></div></div>${quitHTML()}`;
+  const cv = $("gc"); let msg = "";
+  const paint = extra => { const o = fogCur(g), M = showMap ? fogMass(g, 1, FWHO < 0 ? null : FWHO) : null; fogDraw(cv, g, Object.assign({ heat: M ? M[0].map((v, i) => v + M[1][i]) : null, dark: fogDark(g.t), wind: g.map.wind[g.t], ord: o, sel: FSEL, boots: g.clues.filter(b => g.found[b.j] == null && (FWHO < 0 || FWHO === b.j)), coach: ex }, extra || {})); };
+  const draw = () => { const o = fogCur(g), U = FGU[FSEL];
+    document.querySelectorAll("#fwho [data-w]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.w === FWHO ? "true" : "false")); $("fwt").textContent = FWHO < 0 ? "Tap a name to see one person's map and what you know about them." : FGW[FWHO].tag;
+    $("funits").innerHTML = FGU.map((V, u) => `<button type="button" class="funit" data-u="${u}" aria-label="${V.name}: ${fogSay(g, u, o[u])}" aria-pressed="${u === FSEL}"><span class="fb${V.kind === "post" ? " sq" : ""}" style="background:${FUC[V.id]}">${V.short}</span><span class="ft">${fogTiny(g, u, o[u])}</span></button>`).join("");
+    document.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { stop(); FSEL = +b.dataset.u; msg = ""; draw(); });
+    $("fhelp").innerHTML = msg || `<b>${U.name}: ${fogSay(g, FSEL, o[FSEL])}.</b> ${FHELP[U.kind](g, FSEL)}`;
+    const R = $("frest"); R.disabled = U.kind === "post" || (U.kind === "air" && o[FSEL] < 0); R.textContent = U.kind === "air" ? "Keep it on the ground" : U.kind === "post" ? "Posts don't need rest" : o[FSEL] < 0 ? "Back to work" : `Rest ${U.name.toLowerCase()} this hour`;
+    const near = o.filter((c, u) => c >= 0 && FGU[u].kind !== "post" && fogDist(N, c, g.map.lkp) <= 1).length, idle = o.filter((c, u) => FGU[u].kind === "post" && c === g.map.base).length, tired = [0, 1, 2].find(u => o[u] >= 0 && g.work[u] >= FG.tired);
+    const nd = g.t >= 3 && near >= 3 ? `${near} units are looking close to where the five were last together. That was ${g.t + FG.before} hours ago. Where could each of them be by now?` : idle === 3 && g.t < 5 ? "All three posts are at the car park. Which road or path squares would a walker have to cross to get out?" : tired != null ? `The ${FGU[tired].name.toLowerCase()} has worked ${g.work[tired]} hours without a break. Is this the hour to rest them?` : g.t >= 7 && g.fuel >= FG.hours - g.t ? "There are enough flying hours left to use the helicopter every hour from here." : l && l.clues.length ? `A print tells you where someone was, and which way they went. ${FGW[l.clues[0].j].name} has moved on since.` : g.t === 0 ? "They've each been walking for two hours already. Look at each person's map before you send anyone." : null;
+    $("fadv").innerHTML = advHTML("The green squares are the expert's orders for this hour. It plans four hours ahead: helicopter over open ground, teams and dog into the woods, posts where the maps say people will come out.", nd); paint(); };
+  const stop = () => { if (FAN) { cancelAnimationFrame(FAN); FAN = null; } };
+  // show the hour that just happened: units go out, look, and anyone found stands up
+  if (l && l.show && !fstill()) { delete l.show; const t0 = performance.now(), T = 2300; FAN = -1; draw(); const tick = now => { if (!FAN || $("gc") !== cv) return; const ms = now - t0; if (ms > T) { FAN = null; return draw(); } const f = clamp(ms / 800, 0, 1), e = f * f * (3 - 2 * f); fogDraw(cv, g, { heat: showMap ? l.mass : null, dark: fogDark(l.t), wind: g.map.wind[l.t], ord: l.ord, from: l.from, f: e, ms, ping: ms > 800 ? ((ms - 800) % 700) / 700 : null, boots: ms > 1300 ? g.clues.filter(b => g.found[b.j] == null) : [], pop: ms > 1200 ? l.found : null, popF: clamp((ms - 1200) / 900, 0, 1) }); FAN = requestAnimationFrame(tick); }; FAN = requestAnimationFrame(tick); } else draw();
+  document.querySelectorAll("#fwho [data-w]").forEach(b => b.onclick = () => { stop(); FWHO = +b.dataset.w; draw(); });
+  cv.onclick = e => { if (FAN) { stop(); return draw(); } let c = cellAt(cv, e, N); if (c < 0) return; const U = FGU[FSEL], p = g.pos[FSEL]; msg = "";
+    if (U.kind === "post" && !fogPostOK(g, c)) { let b = null, bd = 9; for (let n = 0; n < N * N; n++) if (fogPostOK(g, n)) { const d = Math.hypot(n % N - c % N, Math.floor(n / N) - Math.floor(c / N)); if (d < bd) { bd = d; b = n; } } if (bd > 1.5) { msg = "Posts drive in, so they need a road or path square."; return draw(); } c = b; }
+    if (U.kind === "air" && !g.fuel) { msg = "The helicopter has used all its flying hours."; return draw(); }
+    if (U.reach < 9 && fogDist(N, p, c) > U.reach) { const x = p % N, y = Math.floor(p / N); c = (y + clamp(Math.floor(c / N) - y, -U.reach, U.reach)) * N + x + clamp(c % N - x, -U.reach, U.reach); msg = `<b>${U.name}</b> can't get that far in an hour, so they'll go as far as they can that way.`; }
+    FO[FSEL] = c; draw(); };
+  $("frest").onclick = () => { stop(); const U = FGU[FSEL]; FO[FSEL] = U.kind === "air" ? -1 : FO[FSEL] < 0 ? g.pos[FSEL] : -1; msg = ""; draw(); };
+  if ($("fcoach")) $("fcoach").onclick = () => { stop(); const t = FO.t; FO = fogExpert(g).slice(); FO.t = t; draw(); };
+  $("go").onclick = () => { stop(); const a = fogCur(g).slice(), M = fogMass(g, 1); store.cur.actions.push(a); const rec = fogStep(G, a); save(); rec.mass = Array.from(M[0]).map((v, i) => v + M[1][i]); rec.show = true; if (G.over) return finish(); playFog(); hdr(); const y = cv.getBoundingClientRect(); window.scrollTo({ top: Math.max(0, $("fnews").getBoundingClientRect().top + scrollY - 70), behavior: "smooth" }); };
+  wireQuit();
+}
+function debFog(g) {
+  const E = runFog(g.seed, "expert"), n = g.found.filter(f => f != null).length, en = E.found.filter(f => f != null).length, H = g.hist, m = g.map, N = g.N, kept = h => Math.round(100 * clamp(1 - h.lost / Math.max(1e-6, h.par), 0, 1.2));
+  const nearOf = g2 => { const late = g2.hist.filter(h => h.t >= 3); return late.length ? sum(late.map(h => h.ord.filter((c, u) => c >= 0 && FGU[u].kind !== "post" && fogDist(N, c, m.lkp) <= 1).length)) / sum(late.map(h => Math.max(1, h.ord.filter((c, u) => c >= 0 && FGU[u].kind !== "post").length))) : 0; }, near = nearOf(g), enear = nearOf(E);
+  const post = g2 => { let s = 0, k = 0; g2.hist.forEach(h => h.ord.forEach((c, u) => { if (FGU[u].kind === "post") { k++; if (c === g2.map.base) s++; } })); return k ? s / k : 0; }, tired = sum(H.map(h => [0, 1, 2].filter(u => h.ord[u] >= 0 && h.work[u] >= FG.tired).length));
+  const air = g2 => { const a = g2.hist.filter(h => h.ord[3] >= 0), v = []; a.forEach(h => { for (const [c] of fogSee(g2, 3, h.ord[3], h.t, 0, 0, true)) v.push(m.ter[c] === "open" ? 1 : 0); }); return v.length ? mean(v) : null; };
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "People found", v: n, good: en, ok: en - 1, hi: true, show: `${n} of 5 (expert ${en})`, dir: "More is better.", why: "This includes luck; the score above doesn't." },
+    { name: "Hours where you kept most of what the expert's orders were worth", v: H.filter(h => kept(h) >= 80).length / H.length, good: 0.75, ok: 0.45, hi: true, show: `${H.filter(h => kept(h) >= 80).length} of ${H.length}`, dir: "Higher is better.", why: "Judged each hour from where your teams stood." },
+    { name: "Searching where they were last together, after the third hour", v: near, good: Math.max(0.2, enear + 0.1), ok: Math.max(0.4, enear + 0.3), hi: false, show: `${pct(near)} (expert ${pct(enear)})`, dir: "Close to the expert's.", why: "Slow walkers and sitters stay near; the others are long gone." },
+    { name: "Post-hours spent at the car park", v: post(g), good: Math.max(0.15, post(E) + 0.1), ok: 0.45, hi: false, show: `${pct(post(g))} (expert ${pct(post(E))})`, dir: "Low.", why: "A post earns its keep where people have to cross." },
+    { name: "Helicopter view over open ground", v: air(g), good: 0.55, ok: 0.4, hi: true, show: air(g) == null ? "never flew" : `${pct(air(g))} (expert ${pct(air(E) || 0)})`, dir: "Higher is better.", why: "It sees about four times as much there as through trees." },
+    { name: "Team-hours worked while tired", v: tired, good: 4, ok: 9, hi: false, show: tired, dir: "Low.", why: "One hour's rest restores a team." }]);
+  $("dRevealH").textContent = "Where they really went";
+  const Hn = H.length + FG.before, worst = H.slice().sort((a, b) => b.lost - a.lost)[0], diff = worst ? FGU.map((U, u) => [U, u]).filter(([U, u]) => worst.ord[u] !== worst.best[u]) : [];
+  $("dReveal").innerHTML = `<canvas class="grid" id="rv" width="720" height="720" style="cursor:default" role="img" aria-label="Replay of the five walks and your search"></canvas><div class="row" style="margin-top:8px;align-items:center"><button class="ghost" id="fplay" style="flex:none">Play</button><input type="range" id="fat" min="0" max="${Hn}" step="1" value="${Hn}" aria-label="Hour"></div><p class="sub" id="fcap" style="min-height:2.8em"></p>
+    <div class="chips"><button type="button" class="chip" id="fex" aria-pressed="false">Show the expert's orders each hour</button></div>
+    <div style="overflow-x:auto"><table style="margin-top:8px"><tr><th>Walker</th><th style="text-align:left">What happened</th><th>Your chance</th></tr>${FGW.map((w, j) => { const T = g.truth[j], f = g.found[j], end = f != null ? f + FG.before + 1 : Hn, sat = T.s.findIndex(x => x), c = T.c[end], p = 1 - H.reduce((a, h) => a * (1 - h.per[j]), 1), ev = f != null ? H[f].found.find(e => e.j === j) : null; return `<tr><td style="white-space:nowrap"><span class="fdot" style="background:${w.col}"></span>${w.name}</td><td style="text-align:left">${f != null ? `Found by ${fclock(f + 1)}${ev && FGU[ev.by] ? " by " + FGU[ev.by].name.toLowerCase() : ""}` : "Not found"}: ${sat >= 0 && sat <= end ? `sat down around ${String(12 + sat).padStart(2, "0")}:00, ` : "still walking, "}${fogTer(m, c)}</td><td>${pct(p)}</td></tr>`; }).join("")}</table></div><p class="sub">"Your chance" is how likely your orders were to find each person, on what was known at the time.</p>
+    ${worst && worst.lost > 0.05 ? note(`<b>Your costliest hour was ${fclock(worst.t)} to ${fclock(worst.t + 1)}.</b> The expert would have changed ${diff.slice(0, 3).map(([U, u]) => `${U.kind === "post" ? U.name.toLowerCase() : "the " + U.name.toLowerCase()} (${worst.best[u] < 0 ? (U.kind === "air" ? "on the ground" : "resting") : fogTer(m, worst.best[u])})`).join(", ")}${diff.length > 3 ? ` and ${diff.length - 3} more` : ""}. <button type="button" class="ghost" id="fworst" style="margin-top:6px">Show that hour</button>`) : ""}<div id="cv2"></div>`;
+  const rv = $("rv"), at = $("fat"); let run = null, showX = false;
+  const frame = (k, f) => { const h = k > FG.before ? H[k - FG.before - 1] : null; if (!$("rv") || $("rv") !== rv) return; const xy = c => [(c % N + 0.5) * 60, (Math.floor(c / N) + 0.5) * 60];
+    fogDraw(rv, g, { dark: h && fogDark(h.t), wind: h ? m.wind[h.t] : null, ord: h ? h.ord : null, from: h ? h.from : null, f: h ? f : null, ms: f * 400 + 1, coach: h && showX ? h.best : null, tracks: FGW.map((w, j) => { const F = g.found[j], e = F != null ? Math.min(k, F + FG.before + 1) : k; const mv = f < 1 && e === k && k > 0, a = xy(g.truth[j].c[Math.max(0, e - 1)]), b = xy(g.truth[j].c[e]); return { j, c: g.truth[j].c.slice(0, e + (mv ? 0 : 1)), tip: mv ? [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f] : null }; }), people: FGW.map((w, j) => { const F = g.found[j], e = F != null ? Math.min(k, F + FG.before + 1) : k, a = xy(g.truth[j].c[Math.max(0, e - 1)]), b = xy(g.truth[j].c[e]), q = e === k ? f : 1; return { j, xy: [a[0] + (b[0] - a[0]) * q, a[1] + (b[1] - a[1]) * q], found: F != null && k >= F + FG.before + 1 && (f >= 1 || k > F + FG.before + 1) }; }) });
+    $("fcap").innerHTML = !h ? (k === 0 ? "12:00. The fog comes down and the five lose each other." : `${12 + k}:00. Nobody is looking yet.`) : fogNews({ t: -1 }, h); };
+  const halt = () => { if (run) cancelAnimationFrame(run); run = null; if ($("fplay")) $("fplay").textContent = "Play"; };
+  at.oninput = () => { halt(); frame(+at.value, 1); };
+  $("fplay").onclick = () => { if (run) return halt(); let k = +at.value >= Hn ? 0 : +at.value, t0 = null; $("fplay").textContent = "Pause"; const tick = now => { if ($("rv") !== rv) return; if (t0 == null) t0 = now; const f = fstill() ? 1 : clamp((now - t0) / 700, 0, 1); frame(k, f); at.value = k; if (now - t0 > 1250) { k++; t0 = now; if (k > Hn) return halt(); } run = requestAnimationFrame(tick); }; run = requestAnimationFrame(tick); };
+  $("fex").onclick = () => { showX = !showX; $("fex").setAttribute("aria-pressed", showX); halt(); frame(+at.value, 1); };
+  if ($("fworst")) $("fworst").onclick = () => { halt(); showX = true; $("fex").setAttribute("aria-pressed", "true"); at.value = worst.t + FG.before + 1; frame(+at.value, 1); rv.scrollIntoView({ block: "center" }); };
+  frame(Hn, 1);
+  chart($("cv2"), [{ name: "Share of the expert's value you kept (%)", vals: H.map(kept), color: "var(--s1)" }], { xlabel: "hour", h: 160 });
+  $("dLesson").innerHTML = `<p>There were five targets, so there were five maps, and each spread in its own way. The expert spends each unit on what it does best: the helicopter where there are no trees in the way, the dog where the wind brings scent out of the woods, teams on foot where someone may have sat down, and posts on the few squares that people have to cross. A post finds nobody by looking. It works because the walkers come to it, and because it lets you stop worrying about everything beyond it.</p><p>It also looks past the next hour. Teams on foot are slow, so the best square now is often the one on the way to where the map will be warm in three hours.</p><p><b>Carry this out:</b> when several things are moving at once (attackers in a network, a fault that is spreading, rumors), put cheap watchers on the ways out first. Then send your slow, careful people to the places where something may have stopped and be sitting quietly.</p>`;
+}
+
 // ---------- finish & debrief ----------
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "wreck") { you = wreckPoints(g); ex = wreckPoints(runWreck(c.seed, "expert")); nv = wreckPoints(runWreck(c.seed, "naive")); }
   else if (c.m === "boat") { you = boatPoints(g); ex = boatPoints(runBoat(c.seed, "expert")); nv = boatPoints(runBoat(c.seed, "naive")); }
+  else if (c.m === "fog") { you = fogPoints(g); ex = fogPoints(runFog(c.seed, "expert")); nv = fogPoints(runFog(c.seed, "naive")); }
   else { const e = runCry(c.seed, "expert"), n = runCry(c.seed, "naive"); you = cryPoints(g, c.answer).points; ex = cryPoints(e, e.answer).points; nv = cryPoints(n, n.answer).points; }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -589,7 +908,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; PLAN = []; KITS = []; save(); go("debrief");
 }
-const NAIVE = { wreck: "trust last year, search the hot spot", boat: "dip where it was", cry: "photo = yes, none = no" };
+const NAIVE = { wreck: "trust last year, search the hot spot", boat: "dip where it was", fog: "search where last seen", cry: "photo = yes, none = no" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -602,7 +921,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Scored on decision quality, not luck.</p>`;
-  ({ wreck: debWreck, boat: debBoat, cry: debCry })[L.m](g, L);
+  ({ wreck: debWreck, boat: debBoat, fog: debFog, cry: debCry })[L.m](g, L);
 }
 function debWreck(g) {
   const E = runWreck(g.seed, "expert"); wreckPoints(g); wreckPoints(E); const N = g.N, k = new Array(N * N).fill(0); g.plan.forEach(p => p.forEach((v, i) => k[i] += v));
@@ -647,7 +966,7 @@ function debCry(g, L) {
     <p class="sub">Your report doesn't get scored on whether the animal really exists: only on whether your number matched the evidence you had. A well-calibrated 20% that turns out wrong is still good science.</p>`;
   $("dLesson").innerHTML = `<p>The expert treats every piece of evidence for what it's worth. Weeks without photos lower the probability, but slowly, because a shy animal is rarely photographed even where it lives. A blurry photo raises it, but only a little, because cameras catch convincing false positives all the time. A hair-snare DNA result can move it a long way. The expert reports exactly what the evidence supports: not "no", not "yes", but a number.</p><p><b>Carry this out:</b> before arguing that something is or isn't real, ask two things about the evidence: how often would I see this if it were true, and how often would I see it if it weren't?</p>`;
 }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = []; KITS = []; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = []; KITS = []; FO = null; FSEL = 0; FWHO = -1; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====

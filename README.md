@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T04:13:04Z
+Generated (UTC): 2026-12-28T04:25:02Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -39,7 +39,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
 | [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261228-0019Z |
 | [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and a good clock, then find a hidden island by its birds and swells. | ARCD-20261228-0341Z |
-| [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261227-2249Z |
+| [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261228-0425Z |
 | [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261227-2249Z |
 | [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
 | [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261228-0331Z |
