@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Cauldron</title>
-<!-- BUILD: ARCD-20261228-0404Z | SHIPPED: 2026-12-28T04:04:29Z -->
-<meta name="build-id" content="ARCD-20261228-0404Z">
-<meta name="shipped-utc" content="2026-12-28T04:04:29Z">
+<!-- BUILD: ARCD-20261228-1613Z | SHIPPED: 2026-12-28T16:13:28Z -->
+<meta name="build-id" content="ARCD-20261228-1613Z">
+<meta name="shipped-utc" content="2026-12-28T16:13:28Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -144,6 +144,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .ci .z{position:absolute;top:-2px;width:1px;height:18px;background:var(--mute)}
 .jar{display:flex;gap:3px;flex-wrap:wrap;margin:4px 0}.jar i{width:10px;height:10px;border-radius:50%;background:var(--chip)}.jar i.y{background:var(--good)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
+.ruF{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px}.ruF.on{border-color:var(--acc)}.ruT{display:flex;justify-content:space-between;gap:10px;width:100%;min-height:44px;align-items:center;background:none;border:0;padding:0;color:var(--ink);font:inherit;text-align:left;cursor:pointer}.ruT .sub{white-space:nowrap;color:var(--acc)}.ruR{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:14px;margin-top:6px}.ruR i{grid-column:1/3;height:8px;border-radius:4px;background:var(--chip);overflow:hidden}.ruR u{display:block;height:100%;background:var(--bad)}.ruG{font-size:13px;font-weight:650;margin:10px 0 0}.ok{color:var(--good)}.no{color:var(--bad)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 .scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
@@ -198,6 +199,11 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Stopping on a high overstates the effect</summary><p>A trial that stops because the gap looked big has, by construction, stopped on a good run. A 2010 review in <i>JAMA</i> (Bassler and colleagues) compared 91 trials stopped early for benefit with 424 similar trials that ran their course. The early-stopped trials reported effects that were, on average, noticeably larger than the full-length ones, and the overstatement was worst in small trials with fewer than 500 events.</p></details>
     <details><summary>Looking is fine; the bar must match</summary><p>Real trials are watched while they run, because it would be wrong to keep giving patients a dummy once a remedy has clearly worked, or to keep giving a remedy that's clearly useless or harmful. The answer is a stopping rule set in advance. A simple one, from Haybittle (1971) and Peto and colleagues (1976), stops early only if p is under 0.001 and keeps the usual 0.05 for the final analysis. Others, like Pocock's and O'Brien and Fleming's, spread the bar across the looks. The perfect examiner in this game uses Bayes' rule at every look, which behaves in a similar way: it needs much stronger evidence to stop for "it works" after a few patients than after many, and it stops for "this isn't going anywhere" as readily as for success.</p></details>
   </div>
+  <div class="card"><h2>When you can't run a test</h2>
+    <details open><summary>Storks and babies</summary><p>In 2000 Robert Matthews compared 17 European countries. The ones with more breeding storks had more births, and the link was strong enough (r = 0.62, p = 0.008) to pass the usual test. Storks don't bring babies. He suggested something else behind both, such as the size of the country (<a href="https://www.Gwern.net/doc/statistics/causality/2000-matthews.pdf" target="_blank" rel="noopener">Matthews, 2000</a>). A small p-value says a link is probably more than luck. It can't say why it's there.</p></details>
+    <details><summary>Snow's lucky accident, 1854</summary><p>During London's cholera outbreak, two water companies served the same streets, sometimes neighboring houses. One drew its water from the Thames below the sewers, the other from further upriver. John Snow saw that nothing else separated their customers. The first company's houses had 315 deaths per 10,000, the other's 37 (<a href="https://www.cs.cornell.edu/courses/cs1380/2018sp/textbook/chapters/02/2/snow-s-grand-experiment.html" target="_blank" rel="noopener">figures and Snow's own words</a>). Nobody ran a test. The pipes had already done something close to drawing lots.</p></details>
+    <details><summary>The cart and the horse</summary><p>In 1965 the statistician Austin Bradford Hill set out nine things to weigh before calling a link a cause. One was time: which is the cart and which is the horse? He thought it mattered most for illnesses that come on slowly (<a href="https://cs.appstate.edu/sjg/class/1010/wc/stats/Bradford_Hill_Criteria.pdf" target="_blank" rel="noopener">a summary with quotations</a>). A slow illness can change what people do long before anyone gives it a name.</p></details>
+  </div>
   <div class="card"><h2>History</h2>
     <details open><summary>Lind and the scurvy trial, 1747</summary><p>James Lind, a naval surgeon, took twelve sailors with scurvy who were in similar condition and gave pairs of them six different treatments, including cider, vinegar, sea water and citrus fruit. The two given oranges and lemons recovered far faster than the others. It's often called the first controlled clinical trial. Even so, citrus didn't become standard Royal Navy issue until decades later.</p></details>
     <details><summary>The commission that tested magic, 1784</summary><p>Franz Mesmer claimed to heal with "animal magnetism", an invisible fluid. The French king appointed a commission that included Benjamin Franklin and Antoine Lavoisier. Its members tested the claim with blindfolds: patients reacted when they believed they were being magnetised and didn't when they weren't told. The commission concluded the effects came from imagination. It's among the first uses of blinding in a test.</p></details>
@@ -220,7 +226,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The trial: 3 in 10 claims are real. A real remedy raises the recovery rate by 15–27 points. The natural recovery rate is only roughly known (up to 25 points either side of the stated figure). Unblinded patients and judges add up to 30 points of apparent improvement for judged outcomes and up to 5 for measured ones. When the healer picks patients, they add up to 20 points. Results are drawn patient by patient from the seed, so the same patients appear whatever design you choose. Your verdict is scored by the probability, given your data, that it's right (Bayes' rule, averaging over the unknowns). Your design is scored by the accuracy it buys on average, above simply rejecting everything, minus its cost (0.15 per patient, 3 for dummy remedies). Each point of verdict accuracy is worth 2. The winner's curse: true potion effects average −2 points with a spread of 6; first trials are noisy (spread 14), replications are tighter (spread 4) and cost 2 each. Each adopted potion is valued at what both its trials together say about it, ×4 per point, so luck matters little. The expert replicates the five most promising by optimistic estimate, then adopts up to three whose shrunken estimate is positive. Stopping early: 3 in 10 remedies are real; a real one raises recovery by 15–27 points; the natural recovery rate is only roughly known (up to 12 points either side of the stated figure). Trials are fair (lots, blind, measured), so the only question is when to stop. Each batch adds 5 patients a group and costs 1.5 points; there are at most 12 batches. Adopting a real remedy is worth +300, adopting a useless one −300, rejecting 0. The perfect examiner works backwards through every possible result at every look (Bayes' rule plus dynamic programming). Each of your choices is scored by how much expected value it gave up compared with the best choice at that moment, so luck doesn't move the score. The apprentice's p-value is a standard two-sided test comparing two proportions. Real trials are far larger and their stopping rules are fixed before they start; batch size, costs and stakes are this game's simplification.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The rumor: 30% are true, 36% come from a third thing (the midwife's pick is three times as likely as either other group), 16% run backwards and 18% are luck. In the first three, the bare count looks nearly the same on purpose. People are drawn one by one from the seed, and every question visits new ones. Clear memories put the habit first 92% of the time if it's the cause, about 55% if the two are unrelated in time, and 10% if the sickness came first. Hazy ones make that 68, 53 and 36%. Real life can mix these stories, and this game never does. Your verdict is scored by how likely it is to be right given your findings, less the cost of asking. The expert always asks the question worth most for its price, judged one step ahead. The trial: 3 in 10 claims are real. A real remedy raises the recovery rate by 15–27 points. The natural recovery rate is only roughly known (up to 25 points either side of the stated figure). Unblinded patients and judges add up to 30 points of apparent improvement for judged outcomes and up to 5 for measured ones. When the healer picks patients, they add up to 20 points. Results are drawn patient by patient from the seed, so the same patients appear whatever design you choose. Your verdict is scored by the probability, given your data, that it's right (Bayes' rule, averaging over the unknowns). Your design is scored by the accuracy it buys on average, above simply rejecting everything, minus its cost (0.15 per patient, 3 for dummy remedies). Each point of verdict accuracy is worth 2. The winner's curse: true potion effects average −2 points with a spread of 6; first trials are noisy (spread 14), replications are tighter (spread 4) and cost 2 each. Each adopted potion is valued at what both its trials together say about it, ×4 per point, so luck matters little. The expert replicates the five most promising by optimistic estimate, then adopts up to three whose shrunken estimate is positive. Stopping early: 3 in 10 remedies are real; a real one raises recovery by 15–27 points; the natural recovery rate is only roughly known (up to 12 points either side of the stated figure). Trials are fair (lots, blind, measured), so the only question is when to stop. Each batch adds 5 patients a group and costs 1.5 points; there are at most 12 batches. Adopting a real remedy is worth +300, adopting a useless one −300, rejecting 0. The perfect examiner works backwards through every possible result at every look (Bayes' rule plus dynamic programming). Each of your choices is scored by how much expected value it gave up compared with the best choice at that moment, so luck doesn't move the score. The apprentice's p-value is a standard two-sided test comparing two proportions. Real trials are far larger and their stopping rules are fixed before they start; batch size, costs and stakes are this game's simplification.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -409,11 +415,70 @@ function seExpert(g) { return { t: seBestAct(seQ(g)) }; }
 function seNaive(g) { const n = g.j * SE.batch; if (n && g.k1 > g.k0 && seP(n, g.k1, g.k0) < 0.05) return { t: "adopt" }; return { t: g.j < SE.looks ? "go" : "reject" }; }   // look after every batch; adopt the moment p dips under 0.05
 function runSE(seed, bot) { const g = seNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? seExpert : seNaive; let k = 0; while (!g.over && k++ < SE.claims * (SE.looks + 2)) seStep(g, f(g)); return g; }
 
+// ---------- The rumor: cause and effect when you can't run a test ----------
+// Something and a sickness go together. Is it the cause, does a third thing drive both, does the sickness come first, or was it luck?
+const RU = { claims: 6, right: 100, blame: -40, miss: -40, n: { count: 80, sort: 40, first: 16, luck: 60 }, cost: { count: [4, 4], z: [6, 14], first: [5, 14], luck: [5, 12] }, pLuck: 0.65, hazy: 0.5, hint: [0.22, 0.07] };
+const RU_H = ["cause", "z0", "z1", "z2", "first", "chance"], RU_PRI = { cause: 0.3, first: 0.16, chance: 0.18 }, RU_ASK = ["count", "z0", "z1", "z2", "first", "luck"], RU_STR = [0.7, 1];
+const RU_POOL = [
+  { name: "The tannery well", say: "Water from the tannery well brings on marsh fever.", use: "drink from the well", ill: "marsh fever", z: ["sleep near the marsh", "are over sixty", "work at the tannery"], rev: "people with a fever walk to that well for its cold water", acc: "The pump on Hen Lane broke, so that lane had to use the tannery well. Pin Lane, just like it, kept its own." },
+  { name: "The black cats", say: "Keep a black cat and you'll get the lung cough.", use: "keep a black cat", ill: "a lung cough", z: ["live over a stable", "burn peat indoors", "have small children"], rev: "people stuck at home coughing take in a cat for company", acc: "A ship's litter was given out by drawing straws. Half the asking households got a cat and half didn't." },
+  { name: "The fainting tea", say: "The wise-woman's bitter tea makes people faint.", use: "drink the bitter tea", ill: "fainting spells", z: ["skip breakfast", "stand all day at work", "lace their coats tight"], rev: "people who already faint go to her for the tea", acc: "One winter the tea boat came to Upper Quay by mistake, and everyone there drank it. Lower Quay had none." },
+  { name: "Rye from the low mill", say: "Bread from the low mill gives you the shakes.", use: "eat the low mill's bread", ill: "the shakes", z: ["work with mercury", "drink spirits daily", "are very poor"], rev: "people with the shakes can't knead, so they buy the mill's loaves", acc: "The high mill burned down, and its customers were sent to the low mill. The next parish kept its own." },
+  { name: "Glow-oil lamps", say: "The new glow-oil gives people headaches.", use: "burn glow-oil", ill: "headaches", z: ["sew by lamplight", "keep a shop", "sleep badly"], rev: "people with headaches buy glow-oil because it's softer on the eyes", acc: "The council lit one side of Bell Street with glow-oil and ran out of money before the other side." },
+  { name: "The choir", say: "Singing in the choir ruins your throat.", use: "sing in the choir", ill: "a sore throat", z: ["shout for a living", "have children in school", "live by the kilns"], rev: "people with sore throats join because the choir gets free honey", acc: "The school picked one class for the choir by lot. The other class did sums." },
+  { name: "Goose-grease", say: "Goose-grease brings out the red rash.", use: "rub on goose-grease", ill: "a red rash", z: ["pick nettles", "wash linen", "sleep on straw"], rev: "people with a rash rub on the grease to soothe it", acc: "The market sold plain lard as goose-grease for a month, and only half the stalls were fooled." },
+  { name: "The red thread", say: "Wearing a red thread gives you night terrors.", use: "wear a red thread", ill: "night terrors", z: ["work the night watch", "eat late", "lost someone this year"], rev: "people with night terrors tie one on for protection", acc: "The mayor's wedding gave red threads to every guest on the east side. The west side wasn't invited." },
+  { name: "The hill baths", say: "The hill baths make your joints swell.", use: "bathe at the hill baths", ill: "swollen joints", z: ["carry loads for a living", "are over sixty", "live in damp cellars"], rev: "people with swollen joints go there to ease them", acc: "A rockfall shut the north road, so North End couldn't get to the baths all year. South End could." },
+  { name: "Blue candles", say: "Blue candles in the house bring on sneezing.", use: "burn blue candles", ill: "a sneezing sickness", z: ["keep hay indoors", "share a bedroom", "own a dog"], rev: "people who sneeze buy them because the pedlar says they clear the nose", acc: "A pedlar gave a free box to every other door on Long Row." }];
+// how likely each kind of household is, for each story. All four stories can show the same bare count.
+const ruMix = (s, hi, lo) => { const m = (hi + lo) / 2; return [m + (lo - m) * s, m + (hi - m) * s]; };
+function ruCell(H, s, ask) {   // chances of [z][x][y], the thing asked about, the habit, the sickness
+  const o = [[[0, 0], [0, 0]], [[0, 0], [0, 0]]], own = H === ask;
+  for (let z = 0; z < 2; z++) for (let x = 0; x < 2; x++) { let px, py;
+    if (own) { px = ruMix(s, 0.8, 0.2)[z]; py = ruMix(s, 0.6, 0.1)[z]; o[z][x][1] = 0.5 * (x ? px : 1 - px) * py; o[z][x][0] = 0.5 * (x ? px : 1 - px) * (1 - py); }
+    else { const p = ruPair(H, s); o[z][x][0] = 0.5 * p[x][0]; o[z][x][1] = 0.5 * p[x][1]; } }
+  return o;
+}
+function ruPair(H, s) { if (H === "chance") return [[0.325, 0.175], [0.325, 0.175]]; if (H === "cause") { const [a, b] = ruMix(s, 0.52, 0.18); return [[0.5 * (1 - a), 0.5 * a], [0.5 * (1 - b), 0.5 * b]]; } if (H === "first") { const [a, b] = ruMix(s, 0.74, 0.37); return [[0.65 * (1 - a), 0.35 * (1 - b)], [0.65 * a, 0.35 * b]]; }
+  const P = [[0, 0], [0, 0]], X = ruMix(s, 0.8, 0.2), Y = ruMix(s, 0.6, 0.1); for (let z = 0; z < 2; z++) for (let x = 0; x < 2; x++) for (let y = 0; y < 2; y++) P[x][y] += 0.5 * (x ? X[z] : 1 - X[z]) * (y ? Y[z] : 1 - Y[z]); return P; }
+const RU_BEFORE = [H => H === "cause" ? 0.92 : H === "first" ? 0.1 : 0.55, H => H === "cause" ? 0.68 : H === "first" ? 0.36 : 0.53];   // of the sick who have the habit, how many say the habit came before they fell ill; the second is for hazy memories
+const ruLuck = (H, s) => H === "cause" ? ruMix(s, 0.52, 0.18) : [0.3, 0.3];
+const ruFlat = {}; RU_H.forEach(H => RU_STR.forEach((s, i) => [...RU_ASK, "hazy"].forEach(q => { const k = H + i + q; ruFlat[k] = q === "count" ? ruPair(H, s).flat() : q[0] === "z" ? ruCell(H, s, q).flat(2) : q === "first" || q === "hazy" ? (p => [1 - p, p])(RU_BEFORE[q === "hazy" ? 1 : 0](H)) : ruLuck(H, s); })));
+function ruDraw(r, H, i, q) { const P = ruFlat[H + i + q]; if (q === "luck") { const h = RU.n.luck / 2; return P.map(p => { let k = 0; for (let j = 0; j < h; j++) if (r() < p) k++; return k; }); } const n = q[0] === "z" ? RU.n.sort : RU.n[q === "hazy" ? "first" : q], c = P.map(() => 0); for (let j = 0; j < n; j++) { let u = r(), a = 0; while (a < P.length - 1 && (u -= P[a]) > 0) a++; c[a]++; } return c; }
+function ruLog(H, i, q, d) { const P = ruFlat[H + i + q]; if (q === "luck") { const h = RU.n.luck / 2; return d.reduce((t, k, a) => t + k * Math.log(P[a]) + (h - k) * Math.log(1 - P[a]), 0); } return d.reduce((t, k, a) => t + k * Math.log(P[a]), 0); }
+const ruPri = (c, H) => H[0] === "z" ? RU.hint[+H[1] === c.hint ? 0 : 1] : RU_PRI[H], ruKey = (c, q) => q === "first" && c.hazy ? "hazy" : q;
+const ruL0 = c => RU_H.map(H => RU_STR.map(() => Math.log(ruPri(c, H) / 2)));
+const ruAdd = (L, q, d) => L.map((l, h) => l.map((x, i) => x + ruLog(RU_H[h], i, q, d)));
+function ruPost(L) { const m = Math.max(...L.flat()), w = L.map(l => l.reduce((t, x) => t + Math.exp(x - m), 0)), z = w.reduce((a, b) => a + b, 0); return w.map(x => x / z); }
+const ruEV = (P, v) => P.reduce((t, p, h) => t + p * (h === v ? RU.right : v === 0 ? RU.blame : h === 0 ? RU.miss : 0), 0), ruBestV = P => { let b = 0, bv = -1e9; for (let v = 0; v < 6; v++) { const e = ruEV(P, v); if (e > bv) { bv = e; b = v; } } return [b, bv]; };
+function ruNew(seed) {
+  const r = rng(seed * 89 + 31), pool = RU_POOL.slice(), g = { m: "ru", seed, t: 0, rec: [], over: false, claims: [] };
+  for (let i = 0; i < RU.claims; i++) { const c = { ...pool.splice(Math.floor(r() * pool.length), 1)[0] }; c.hint = Math.floor(r() * 3); c.hazy = r() < RU.hazy; let u = r(), h = 0; while (h < 5 && (u -= ruPri(c, RU_H[h])) > 0) h++; const H = RU_H[h], si = r() < 0.5 ? 0 : 1; c.cost = Object.fromEntries(RU_ASK.map(q => { const [a, b] = RU.cost[q[0] === "z" ? "z" : q]; return [q, a + Math.floor(r() * (b - a + 1))]; })); g.claims.push({ ...c, H, h, si, luck: r() < RU.pLuck, data: Object.fromEntries(RU_ASK.map(q => [q, ruDraw(r, H, si, ruKey(c, q))])) }); }
+  ruDeal(g); return g;
+}
+function ruDeal(g) { g.asked = []; if (!g.over) g.L = ruL0(g.claims[g.t]); }
+const ruOpen = g => RU_ASK.filter(q => !g.asked.includes(q) && (q !== "luck" || g.claims[g.t].luck));
+const ruSpent = (c, a) => a.reduce((t, q) => t + c.cost[q], 0);
+// actions: {t:"ask", q} or {t:"say", v}
+function ruStep(g, a) {
+  if (g.over) return; const c = g.claims[g.t];
+  if (a.t === "ask") { if (!ruOpen(g).includes(a.q)) return; g.asked.push(a.q); g.L = ruAdd(g.L, ruKey(c, a.q), c.data[a.q]); return; }
+  const P = ruPost(g.L), v = clamp(a.v | 0, 0, 5), [bv, be] = ruBestV(P); g.rec.push({ i: g.t, v, asked: g.asked.slice(), P, ev: ruEV(P, v), best: be, bestV: bv, cost: ruSpent(c, g.asked), right: v === c.h }); g.t++; if (g.t >= RU.claims) g.over = true; else ruDeal(g);
+}
+const ruPoints = g => g.rec.reduce((s, r) => s + r.ev - r.cost, 0);
+// The expert asks whatever is worth most for its price: imagine each answer, and see how much better the verdict would be.
+const RU_SIM = 40;
+function ruWorth(L, q, r) { const P = ruPost(L), W = L.map(l => { const m = Math.max(...l), w = l.map(x => Math.exp(x - m)); return w[0] / (w[0] + w[1]); }); let t = 0, n = 0; P.forEach((p, h) => { const k = Math.round(p * RU_SIM); for (let j = 0; j < k; j++) { const i = (j + 0.5) / k < W[h] ? 0 : 1; t += ruBestV(ruPost(ruAdd(L, q, ruDraw(r, RU_H[h], i, q))))[1]; n++; } }); return n ? t / n : 0; }
+const ruCache = new Map();
+function ruPlan(g) { const key = g.seed + ":" + g.t + ":" + g.asked.join(); if (ruCache.has(key)) return ruCache.get(key); const c = g.claims[g.t], P = ruPost(g.L), [v, e] = ruBestV(P), r = rng(g.seed * 7 + g.t * 13 + g.asked.length * 3 + 1), T = ruOpen(g).map(q => [q, ruWorth(g.L, ruKey(c, q), r) - c.cost[q]]).sort((a, b) => b[1] - a[1]); const o = T.length && T[0][1] > e + 0.5 ? { t: "ask", q: T[0][0], gain: T[0][1] - e } : { t: "say", v }; ruCache.set(key, o); return o; }
+const ruExpert = g => { const p = ruPlan(g); return p.t === "ask" ? { t: "ask", q: p.q } : { t: "say", v: p.v }; };
+const ruNaive = g => g.asked.length ? { t: "say", v: (() => { const d = g.claims[g.t].data.count; return d[3] / (d[2] + d[3]) > d[1] / (d[0] + d[1]) + 0.1 ? 0 : 5; })() } : { t: "ask", q: "count" };
+function runRU(seed, bot) { const g = ruNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? ruExpert : ruNaive; let k = 0; while (!g.over && k++ < 100) ruStep(g, f(g)); return g; }
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261228-0404Z", STAMP = "2026-12-28T04:04:29Z", KEY = "cauldron.v1";
+const BUILD = "ARCD-20261228-1613Z", STAMP = "2026-12-28T16:13:28Z", KEY = "cauldron.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -447,10 +512,11 @@ const ADV = { off: ["Off", "No hints. Judge alone."], nudge: ["Nudge", "Warns wh
 const MIS = {
   tr: { icon: "⚗️", name: "The trial", tag: "Eight claims. Design each test, then judge it." },
   wc: { icon: "🧪", name: "The winner's curse", tag: "Sixteen potions a season, five replications. Back the real ones." },
-  se: { icon: "⏳", name: "Stopping early", tag: "Six fair trials that grow batch by batch. Peek as often as you like; know when to stop." }
+  se: { icon: "⏳", name: "Stopping early", tag: "Six fair trials that grow batch by batch. Peek as often as you like; know when to stop." },
+  ru: { icon: "🗣️", name: "The rumor", tag: "Six rumors you can't test. Work out what's behind each one." }
 };
-const ORDER = ["tr", "wc", "se"];
-const NEWF = { tr: s => trNew(s), wc: s => wcNew(s), se: s => seNew(s) }, STEPF = { tr: (g, a) => trStep(g, a), wc: (g, a) => wcStep(g, a), se: (g, a) => seStep(g, a) };
+const ORDER = ["tr", "wc", "se", "ru"];
+const NEWF = { tr: s => trNew(s), wc: s => wcNew(s), se: s => seNew(s), ru: s => ruNew(s) }, STEPF = { tr: (g, a) => trStep(g, a), wc: (g, a) => wcStep(g, a), se: (g, a) => seStep(g, a), ru: (g, a) => ruStep(g, a) };
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -458,7 +524,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "tr" ? "claim " + Math.min(G.t + 1, TR.claims) + " of " + TR.claims : c.m === "se" ? "remedy " + Math.min(G.t + 1, SE.claims) + " of " + SE.claims + " · look " + G.j + " of " + SE.looks : "season " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "spells · trials · evidence"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "ru" ? "rumor " + Math.min(G.t + 1, RU.claims) + " of " + RU.claims : c.m === "tr" ? "claim " + Math.min(G.t + 1, TR.claims) + " of " + TR.claims : c.m === "se" ? "remedy " + Math.min(G.t + 1, SE.claims) + " of " + SE.claims + " · look " + G.j + " of " + SE.looks : "season " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "spells · trials · evidence"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -477,7 +543,7 @@ function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, ac
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ tr: playTR, wc: playWC, se: playSE })[store.cur.m](); hdr();
+  ({ tr: playTR, wc: playWC, se: playSE, ru: playRU })[store.cur.m](); hdr();
 }
 function act(a) { const c = store.cur; c.actions.push(a); STEPF[c.m](G, a); save(); if (G.over) return finish(); renderPlay(); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -585,6 +651,51 @@ function playSE() {
   wireQuit();
 }
 
+// ===== the rumor =====
+let RUQ = null, RUV = null;
+const ruTitle = (c, q) => q === "count" ? `Count ${RU.n.count} households` : q[0] === "z" ? `Sort by whether they ${c.z[+q[1]]}` : q === "first" ? "Ask which came first" : "Look at a lucky accident";
+const ruAsk = (c, q) => q === "count" ? "How many are ill among those who do it, and among those who don't?" : q[0] === "z" ? `Visit ${RU.n.sort} households, and split them into people who ${c.z[+q[1]]} and people who don't.` : q === "first" ? `Find ${RU.n.first} sick people who ${c.use}. Did that start before the sickness, or after?${c.hazy ? " It was long ago, so memories are hazy." : " It's recent, so they remember well."}` : c.acc + ` Count ${RU.n.luck / 2} people on each side.`;
+const ruStory = (c, v) => v === 0 ? `It's true: it brings on ${c.ill}` : v < 4 ? `Both come from this: they ${c.z[v - 1]}` : v === 4 ? "The sickness comes first" : "Just luck: there's no link";
+const ruTrue = (c, h) => h === 0 ? "the rumor was true. It really was the cause" : h < 4 ? `it was about people who ${c.z[h - 1]}. They were likelier to ${c.use}, and likelier to get ${c.ill}. One didn't cause the other` : h === 4 ? `it ran backwards: ${c.rev}` : "there was no link at all. A few cases close together had started the talk";
+const ruOf = (y, n) => n ? `<b>${y} of ${n}</b> <span class="sub">(${pct(y / n)})</span>` : `<span class="sub">nobody</span>`;
+const ruRow = (a, y, n) => `<div class="ruR"><span>${a}</span><span>${ruOf(y, n)}</span><i><u style="width:${n ? (y / n * 100).toFixed(0) : 0}%"></u></i></div>`;
+function ruFound(c, q) { const d = c.data[q]; if (q === "count") return ruRow(`Who ${c.use}`, d[3], d[2] + d[3]) + ruRow("Who don't", d[1], d[0] + d[1]);
+  if (q[0] === "z") { const Z = c.z[+q[1]]; return [1, 0].map(z => { const e = d.slice(z * 4, z * 4 + 4); return `<p class="ruG">${z ? `People who ${Z}` : "Everyone else"}</p>` + ruRow(`Who ${c.use}`, e[3], e[2] + e[3]) + ruRow("Who don't", e[1], e[0] + e[1]); }).join(""); }
+  if (q === "first") return `<div class="ruR"><span>Did it before they fell ill</span><span>${ruOf(d[1], RU.n.first)}</span><i><u style="width:${d[1] / RU.n.first * 100}%;background:var(--s1)"></u></i></div><p class="sub" style="margin:4px 0 0">${c.hazy ? "Many had to guess. With hazy memories even a clear order looks muddled." : "If the two had nothing to do with each other, you'd expect about half."}</p>`;
+  return ruRow("Thrown into it by accident", d[1], RU.n.luck / 2) + ruRow("Left as they were", d[0], RU.n.luck / 2); }
+function playRU() {
+  const g = G, c = g.claims[g.t], last = g.rec[g.rec.length - 1], lc = last ? g.claims[last.i] : null, new1 = !g.asked.length; if (new1) RUQ = null; else if (!g.asked.includes(RUQ)) RUQ = g.asked[g.asked.length - 1]; if (new1) RUV = null;
+  const fb = last && new1 && adv() !== "off" ? `<div class="card"><span class="act">The last rumor: ${esc(lc.name)}</span><p style="margin:6px 0">You said: ${esc(ruStory(lc, last.v))}. ${last.right ? '<b class="ok">Right.</b>' : '<b class="no">Not so.</b>'} In truth, ${esc(ruTrue(lc, lc.h))}.${!last.right && last.v === last.bestV ? " Your verdict was the best one for what you'd found out. That was bad luck." : ""}</p></div>` : "";
+  $("playBody").innerHTML = fb + `<div class="card"><span class="act">Rumor ${g.t + 1} of ${RU.claims}</span><h2 style="margin-top:4px">“${esc(c.say)}”</h2>
+      <p>You can't test this one. It would be wrong to give people something that might harm them. So go and ask, then say what's really going on.</p>
+      <p class="sub">The two do seem to go together, but that could be for four reasons. The rumor may be true. Something else may lead to both. The sickness may come first. Or it may be luck. About 3 in 10 rumors like this are true. The midwife would look first at people who <b>${esc(c.z[c.hint])}</b>, and she's a good judge, but not always right.</p></div>
+    <div class="card" id="ruSee"><h2>What you've found</h2>${sceneHTML("ru")}${new1 ? '<p class="sub">Nothing yet, only talk.</p>' : g.asked.slice().reverse().map((q, i) => `<div class="ruF${q === RUQ ? " on" : ""}"><button type="button" class="ruT" data-see="${q}" aria-label="Show in the picture: ${esc(ruTitle(c, q))}"><b>${esc(ruTitle(c, q))}</b><span class="sub">${q === RUQ ? "pictured" : "picture it"}</span></button>${ruFound(c, q)}</div>`).join("")}</div>
+    <div class="card"><h2>Ask around</h2>${ruOpen(g).map(q => `<button type="button" class="pot" data-ask="${q}"><span class="nm"><b>${esc(ruTitle(c, q))}</b><br><span class="sub">${esc(ruAsk(c, q))}</span></span><span style="white-space:nowrap">−${c.cost[q]}</span></button>`).join("") || '<p class="sub">You\'ve asked everything there is to ask.</p>'}${c.luck ? "" : '<p class="sub" style="margin-bottom:0">Nobody knows of a lucky accident for this one.</p>'}</div>
+    <div class="card"><h2>What's really going on?</h2>${RU_H.map((_, v) => `<button type="button" class="pot" data-say="${v}" aria-pressed="${RUV === v}"><span class="nm">${esc(ruStory(c, v))}${v === 4 ? `<br><span class="sub">${esc(c.rev[0].toUpperCase() + c.rev.slice(1))}</span>` : ""}</span></button>`).join("")}
+      <p class="sub">The right story is worth ${RU.right}. Blaming something harmless costs ${-RU.blame}, and so does missing a true cause. Asking so far has cost ${ruSpent(c, g.asked)}.</p><button class="big" id="ruGo" ${RUV == null ? "disabled" : ""}>${RUV == null ? "Pick a story first" : "Tell the court"}</button>
+      ${adv() === "coach" ? coachNote(ruCoach(g)) : ""}${adv() === "nudge" ? nudgeNote(ruNudge(g)) : ""}${pace(g.t, RU.claims, `${g.t} settled`, "")}</div>${quitHTML()}`;
+  sceneNow("ru", g, 700, true);
+  document.querySelectorAll("[data-see]").forEach(b => b.onclick = () => { RUQ = b.dataset.see; playRU(); $("ruSee").scrollIntoView({ block: "start" }); window.scrollBy(0, -70); });
+  document.querySelectorAll("[data-ask]").forEach(b => b.onclick = () => { RUQ = b.dataset.ask; act({ t: "ask", q: RUQ }); $("ruSee").scrollIntoView({ block: "start" }); window.scrollBy(0, -70); });
+  document.querySelectorAll("[data-say]").forEach(b => b.onclick = () => { RUV = +b.dataset.say; document.querySelectorAll("[data-say]").forEach(x => x.setAttribute("aria-pressed", x === b)); $("ruGo").disabled = false; $("ruGo").textContent = "Tell the court"; });
+  $("ruGo").onclick = () => { const v = RUV; if (v == null) return; RUV = null; act({ t: "say", v }); window.scrollTo({ top: 0, behavior: "smooth" }); }; wireQuit();
+}
+const ruCoach = g => { const c = g.claims[g.t], P = ruPost(g.L), p = ruPlan(g); return `On what you know: true ${pct(P[0])}, something else behind both ${pct(P[1] + P[2] + P[3])}, sickness first ${pct(P[4])}, luck ${pct(P[5])}. ${p.t === "ask" ? `The expert would next choose “<b>${esc(ruTitle(c, p.q))}</b>”. For its price, it's the likeliest to change the verdict.` : `The expert would stop asking and say “<b>${esc(ruStory(c, p.v))}</b>”.`}`; };
+const ruNudge = g => { const c = g.claims[g.t], A = g.asked, P = ruPost(g.L); if (!A.length) return "Before you ask, think what each story predicts. A question is only useful if the stories would answer it differently."; if (A.length === 1 && A[0] === "count") return "A gap here shows that the two go together, or don't. If they do, three of the four stories still fit."; if (ruSpent(c, A) > 34) return "You've spent a lot on this one. Could another answer still change your mind?"; const z = A.filter(q => q[0] === "z"); if (z.length && !A.includes("first") && P[4] > 0.2) return "Look inside each group. If the gap is still there, that group isn't the explanation. You still don't know which came first."; if (z.length) return "Look inside each group. If the gap between those who do it and those who don't has gone, the grouping explains it. If the gap is still there, it doesn't."; if (A.includes("first") && c.hazy) return "Hazy memories only lean one way or the other. Don't rest a verdict on them alone."; return null; };
+function debRU(g) {
+  const E = runRU(g.seed, "expert"), sp = mean(g.rec.map(r => r.cost)), es = mean(E.rec.map(r => r.cost)), right = g.rec.filter(r => r.right).length, er = E.rec.filter(r => r.right).length, bl = g.rec.filter(r => r.v === 0 && r.P[0] < 0.5).length, sf = mean(g.rec.map(r => r.best - r.ev));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Stories you got right", v: right, good: 5, ok: 4, hi: true, show: `${right} of ${RU.claims} (expert ${er})`, dir: "Ideally 5 or more.", why: "The score uses how likely you were to be right, so luck counts for less." },
+    { name: "Blamed without good reason", v: bl, good: 0, ok: 1, hi: false, show: bl, dir: "None.", why: "Times you called the rumor true when your own findings made it less likely than not." },
+    { name: "Verdict shortfall", v: sf, good: 3, ok: 15, hi: false, show: sf.toFixed(1) + " per rumor", dir: "Ideally near 0.", why: "How much better the best verdict on your own findings would have been." },
+    { name: "Spent on asking", v: sp, good: es * 1.25 + 1, ok: es * 1.8 + 2, hi: false, show: `${sp.toFixed(0)} per rumor (expert ${es.toFixed(0)})`, dir: "Enough, not more.", why: "Some questions can't change the verdict." }]);
+  $("dRevealH").textContent = "The rumors";
+  $("dReveal").innerHTML = g.rec.map((r, i) => { const c = g.claims[r.i], e = E.rec[i]; return `<div class="ruF"><b>${esc(c.name)}</b> <span class="${r.right ? "ok" : "no"}">${r.right ? "right" : "wrong"}</span><p style="margin:4px 0;font-size:14px">In truth, ${esc(ruTrue(c, c.h))}.</p><p class="sub" style="margin:4px 0">You said “${esc(ruStory(c, r.v))}”. ${r.asked.length ? `You asked: ${r.asked.map(q => esc(ruTitle(c, q).toLowerCase())).join("; ")}.` : "You asked nothing."} Your findings made it ${pct(r.P[r.v])} likely.</p><p class="sub" style="margin:4px 0">The expert asked: ${e.asked.map(q => esc(ruTitle(c, q).toLowerCase())).join("; ") || "nothing"}. Verdict: “${esc(ruStory(c, e.v))}”${e.right ? "" : ", which was wrong"}.</p></div>`; }).join("");
+  $("dLesson").innerHTML = `<p>When two things go together, there are always at least four stories. The first causes the second, the second causes the first, something else leads to both, or it's luck. A bare count can't tell the first three apart, however many people you count. So the expert looks for the question the stories would answer differently: who came first, what happens inside each group, and whether chance ever dealt the thing out by accident.</p>
+  <p>On average, counting once and blaming whatever stands out scores about 290 of 1000 here. Counting and asking which came first scores about 710. Asking every question gets nearly every story right but scores only about 660, because most of the answers didn't matter.</p>
+  <p><b>Carry this out:</b> when you hear that people who do X get more Y, don't start by asking how strong the link is. Say the other three stories out loud, then ask what you'd expect to see if each were true.</p>`;
+}
+
 // ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
 const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
 const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
@@ -623,7 +734,17 @@ const group = (c, x0, x1, y0, y1, n, k, cols, col, t, seed, rosy) => { const R =
 const trSt = (d, k1, k0, real) => ({ n: d.ctrl === "skip" ? 0 : d.n, m: d.ctrl === "skip" || d.ctrl === "none" ? 0 : d.n, h: d.assign === "healer" ? 1 : 0, b: d.ctrl === "blind" ? 1 : 0, k1, k0, r: real, s: d.ctrl === "skip" ? 1 : 0 });
 const wcSt = (R, lv, on, rp) => { const o = {}; R.forEach((p, i) => { o["l" + i] = lv(p, i); o["o" + i] = on.includes(i) ? 1 : 0; o["r" + i] = rp.includes(i) ? 1 : 0; }); return o; }, wcBoth = p => (p.y1 / 0.0196 + p.y2 / 0.0016) / (1 / 0.0196 + 1 / 0.0016);
 const seSt = (n, k1, k0, f) => ({ n, k1, k0, f: f ? 1 : 0 });
+const ruSt = (c, q, r) => { const o = { q: q ? RU_ASK.indexOf(q) + 1 : 0, r }, d = q ? c.data[q] : []; for (let i = 0; i < 8; i++) o["c" + i] = q === "luck" ? [RU.n.luck / 2 - d[0], d[0], RU.n.luck / 2 - d[1], d[1]][i] || 0 : d[i] || 0; return o; };
 const SCENE = {
+  ru: { note: "Talk in the village at first, then everyone you count. The sick are in bed and the well are up, in green.", back: "What each question showed you. The sign at the top is the truth, which you couldn't see.",
+    now: g => ruSt(g.claims[g.t], g.asked.length ? RUQ || g.asked[0] : null, 0), film: g => g.rec.flatMap(r => { const c = g.claims[r.i]; return (r.asked.length ? r.asked : [null]).map((q, j, L) => [`${c.name}: ${q ? ruTitle(c, q).toLowerCase() : "nothing asked"}${j === L.length - 1 ? `. You said ${r.right ? "the right story" : "the wrong story"}` : ""}`, ruSt(c, q, c.h + 1)]); }),
+    draw(c, w, v, t) { const q = Math.round(v.q), m = w / 2; wash(c, w, [[0, "#a9cfe4"], [0.2, "#d9e8df"], [0.21, "#8fb46b"], [1, "#6f9a52"]]); for (let i = 0; i < 9; i++) house(c, (i + 0.5) * w / 9 + 8 * (lh(i) - 0.5), 42 + 3 * lh(i + 5), 0.95, ["#efe3cd", "#e3cfae", "#d9c3a5"][i % 3], ["#a4553f", "#7d5a48", "#8e6b3f"][i % 3], lh(i + 2) > 0.5 ? "#ffe08a" : "");
+      const two = (y0, y1, a, b, L, R, cols) => { const n1 = a[0] + a[1], n2 = b[0] + b[1]; group(c, 6, m - 6, y0, y1, n1, a[0], cols, "#c0503f", t, 0, 0); group(c, m + 6, w - 6, y0, y1, n2, b[0], cols, "#c0503f", t, 50, 0); c.fillStyle = "rgba(40,60,25,.35)"; c.fillRect(m - 1, y0 - 12, 2, y1 - y0 + 12); if (L) plate(c, L, 6, y0 - 18, "left"); if (R) plate(c, R, w - 6, y0 - 18, "right"); };
+      if (q === 0) { for (let i = 0; i < 7; i++) { const x = w * (0.1 + 0.8 * i / 6), y = 150 + 26 * lh(i + 3); guy(c, x, y, 1.7, ["#8a5cc2", "#c9902f", "#3f7d9d", "#b5503f"][i % 4], t, i, false); const a = STILL ? 1 : clamp(Math.sin(t * 1.1 - i * 0.9) * 2, 0, 1); if (a > 0.02) { c.globalAlpha = a; c.fillStyle = "#fff"; c.beginPath(); c.roundRect(x - 13, y - 66, 26, 18, 7); c.fill(); tri(c, [[x - 4, y - 49], [x + 4, y - 49], [x, y - 42]]); sign(c, i % 3 ? "…" : "!", x, y - 53, "#4b3a55", 15); c.globalAlpha = 1; } } }
+      else if (q === 1 || q === 6) two(66, 197, [v.c2, v.c3], [v.c0, v.c1], q === 1 ? "do it" : "by accident", q === 1 ? "don't" : "left alone", q === 1 ? 9 : 8);
+      else if (q <= 4) { two(66, 124, [v.c6, v.c7], [v.c4, v.c5], "do it", "don't", 9); two(142, 198, [v.c2, v.c3], [v.c0, v.c1], "", "", 9); c.fillStyle = "rgba(40,60,25,.35)"; c.fillRect(0, 128, w, 2); plate(c, "the group", m, 48, "center"); plate(c, "everyone else", m, 126, "center"); }
+      else { c.fillStyle = "rgba(40,60,25,.35)"; c.fillRect(m - 1, 54, 2, 146); [[v.c1, 6, "did it first"], [v.c0, m + 6, "ill first"]].forEach(([n, x0, L], s) => { herd(n, 20, (i, a) => { c.globalAlpha = a; const x = x0 + (i % 5 + 0.5) * (m - 12) / 5, y = 96 + Math.floor(i / 5) * 31; bed(c, x, y, s ? "#c0503f" : "#4c7fc4"); }); c.globalAlpha = 1; plate(c, L, s ? w - 6 : 6, 50, s ? "right" : "left"); }); }
+      if (v.r > 0.6) { const h = Math.round(v.r) - 1; plate(c, `truth: ${h === 0 ? "the rumor was right" : h < 4 ? "something else led to both" : h === 4 ? "the sickness came first" : "only luck"}`, w / 2, 2, "center"); } } },
   tr: { note: "The remedy's patients are on the left and the comparison group is on the right. The ones who recovered are up, in green. The hat means lots were drawn, and the healer at the door means they're choosing.", back: "Everyone standing in green recovered. The seal at the top is the truth, which you couldn't see.",
     now: g => { SG = g; return g.phase === "verdict" ? trSt(g.design, g.data.k1, g.data.k0, 0) : trSt($("ctrl") ? { ctrl: $("ctrl").value, assign: $("assign").value, n: +$("n").value } : TPLAN, 0, 0, 0); }, film: g => { SG = g; return g.rec.map(r => [`${g.claims[r.i].name}: ${r.d.ctrl === "skip" ? "not tested" : `${r.k1} of ${r.d.n}${r.d.ctrl === "none" ? "" : ` against ${r.k0} of ${r.d.n}`}, ${r.verdict ? "adopted" : "rejected"}`}`, trSt(r.d, r.k1 || 0, r.k0 || 0, r.real ? 2 : 1)]); },
     draw(c, w, v, t) { hallIn(c, w); const m = w / 2; if (v.s > 0.5) { flask(c, m, 130, 1.7, "#8a5cc2", 0.7, t, 0); c.strokeStyle = "#c0392f"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(m - 28, 68); c.lineTo(m + 28, 134); c.stroke(); plate(c, "rejected without a test", m, 150, "center"); }
@@ -644,6 +765,7 @@ function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "tr") { const E = runTR(c.seed, "expert"); ex = Math.max(1, trBest(E)); you = trYou(g); nv = trYou(runTR(c.seed, "naive")); }
+  else if (c.m === "ru") { ex = Math.max(150, ruPoints(runRU(c.seed, "expert"))); you = ruPoints(g); nv = ruPoints(runRU(c.seed, "naive")); }
   else if (c.m === "se") { ex = Math.max(1, seBest(g)); you = seYou(g); nv = seYou(runSE(c.seed, "naive")); }
   else { ex = Math.max(40, wcPoints(runWC(c.seed, "expert"))); you = wcPoints(g); nv = wcPoints(runWC(c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
@@ -654,7 +776,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { tr: "try it on ten, believe it if most get better", wc: "back the three best first results", se: "peek every batch, adopt at the first p < 0.05" };
+const NAIVE = { tr: "try it on ten, believe it if most get better", wc: "back the three best first results", se: "peek every batch, adopt at the first p < 0.05", ru: "count once, blame what stands out" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -667,7 +789,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same patients and potions as the expert.${L.naiveS === 0 ? " (The naive examiner scored at or below zero.)" : ""}</p>`;
-  SG = g; lifeFilm(L.m, g); ({ tr: debTR, wc: debWC, se: debSE })[L.m](g);
+  SG = g; lifeFilm(L.m, g); ({ tr: debTR, wc: debWC, se: debSE, ru: debRU })[L.m](g);
 }
 function debTR(g) {
   const E = runTR(g.seed, "expert"), dq = mean(g.rec.map(r => r.best - r.ev)), vbad = g.rec.filter(r => r.vq < -1).length, flaws = g.rec.filter(r => r.d.ctrl === "none" || (r.d.ctrl !== "skip" && r.d.assign === "healer")).length, right = g.rec.filter(r => r.verdict === r.real).length;
