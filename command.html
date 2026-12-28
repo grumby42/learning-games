@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Command</title>
-<!-- BUILD: ARCD-20261228-0101Z | SHIPPED: 2026-12-28T01:01:31Z -->
-<meta name="build-id" content="ARCD-20261228-0101Z">
-<meta name="shipped-utc" content="2026-12-28T01:01:31Z">
+<!-- BUILD: ARCD-20261228-0320Z | SHIPPED: 2026-12-28T03:20:58Z -->
+<meta name="build-id" content="ARCD-20261228-0320Z">
+<meta name="shipped-utc" content="2026-12-28T03:20:58Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -125,6 +125,8 @@ ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
 .round{border-left:3px solid var(--acc);padding-left:10px}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -151,6 +153,7 @@ ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you led, not just how it ended.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="The scene, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
@@ -505,7 +508,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261228-0101Z", STAMP = "2026-12-28T01:01:31Z", KEY = "command.v1";
+const BUILD = "ARCD-20261228-0320Z", STAMP = "2026-12-28T03:20:58Z", KEY = "command.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -581,6 +584,68 @@ function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%"
 function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
 function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
 
+// ===== moving pictures: the scene follows the numbers; exactly where each crew stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200, GC = ["#e9b22f", "#3f8fd6", "#d95926", "#39a878", "#a06bd0", "#d8658f", "#7a8a99", "#c9a26b"];
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+function helper(c, x, y, col, t, i, busy) { const q = STILL || !busy ? 0 : Math.sin(t * 5 + i * 1.7); c.fillStyle = "#2c3444"; c.fillRect(x - 2.4, y - 5, 2, 5); c.fillRect(x + 0.4, y - 5, 2, 5); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3, y - 12, 6, 7.6, 2); c.fill(); c.fillStyle = "#e2ad83"; oval(c, x, y - 14.2, 2.4, 2.5); c.fillStyle = "#f0d23c"; oval(c, x, y - 15.6, 3, 1.7); if (busy) { c.strokeStyle = col; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y - 10); c.lineTo(x - 5, y - 7 + 2.6 * q); c.stroke(); } }
+function truck(c, x, y, col, t, i, wet, fx, fy, grey) { c.globalAlpha *= grey ? 0.6 : 1; c.fillStyle = "#c22f2a"; c.beginPath(); c.roundRect(x, y - 12, 25, 9.5, 2); c.fill(); c.fillStyle = "#cfe8f7"; c.fillRect(x + 2, y - 10.4, 4, 3.6); c.fillStyle = col; c.fillRect(x + 8, y - 9.6, 15, 3.4); c.fillStyle = "#1f2228"; oval(c, x + 6, y - 2.4, 2.7, 2.7); oval(c, x + 19, y - 2.4, 2.7, 2.7); if (!grey) { c.fillStyle = STILL || Math.sin(t * 9 + i) > 0 ? "#ff5a4a" : "#5aa0ff"; c.fillRect(x + 4, y - 14, 4, 2); } if (wet) { c.strokeStyle = "rgba(170,220,255,.85)"; c.lineWidth = 1.7; const p = STILL ? 0 : 3 * Math.sin(t * 3 + i); c.beginPath(); c.moveTo(x + 1, y - 12); c.quadraticCurveTo((x + fx) / 2, Math.min(y, fy) - 34 + p, fx, fy + p); c.stroke(); c.fillStyle = "rgba(235,245,255,.35)"; oval(c, fx, fy - 4, 7, 5); } }
+const fireV = (T, mx, n, gr, rest, st) => ({ T: Math.log(1 + T), M: Math.log(1 + mx), n, g: gr, r: rest, s: st });
+const orgNow = g => { const l = g.hist[g.hist.length - 1], mx = Math.max(g.S.T0, ...g.hist.map(h => h.T)); return g.S.track === "ics" ? fireV(g.T, mx, g.crews.length, l ? l.groups : 0, l ? l.rest : 0, l ? l.staffCount : 0) : { T: g.T, n: g.crews.length, g: l ? l.groups : 0, r: l ? l.rest : 0, j: l && l.jammed ? 1 : 0, p: g.t / g.S.turns }; };
+const fireDraw = (c, w, v, t) => {
+  const span = Math.log(620), fr = x => w * 0.08 + (w * 0.62) * clamp(x / span, 0, 1), Y = x => LH * 0.66 - 34 * Math.sin((x / w) * 2.4 + 0.5) + 5 * Math.sin(x / 26), edge = fr(v.T), burnt = fr(v.M), hot = v.T > 0.42;
+  wash(c, w, hot ? [[0, "#7b6a72"], [0.5, "#e2a06a"], [1, "#f6d9a0"]] : [[0, "#8fb9d6"], [0.6, "#dfe9e2"], [1, "#efe6c8"]]); c.fillStyle = "#8d8a86"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, LH * 0.44 - 20 * Math.abs(Math.sin(x / 83 + 1))); c.lineTo(w, LH); c.fill();
+  c.fillStyle = "#8a9a4e"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 8; x += 6) c.lineTo(x, Y(x)); c.lineTo(w + 8, LH); c.fill(); c.fillStyle = "#3b332e"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= burnt; x += 4) c.lineTo(x, Y(x) - 0.5); c.lineTo(burnt - 22, LH); c.fill();
+  for (let i = 0; i < 46; i++) { const x = lh(i) * w, y = Y(x) + 6 + (LH - Y(x) - 14) * lh(i + 60) * 0.8, dead = x < burnt - 10, z = 0.7 + 0.5 * lh(i + 9); if (x > w * 0.8 || (!dead && x < burnt + 48)) continue; c.strokeStyle = dead ? "#1d1815" : "#5a4630"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 15 * z); if (dead) { c.moveTo(x, y - 9 * z); c.lineTo(x + 4, y - 13 * z); } c.stroke(); if (!dead) { c.fillStyle = i % 2 ? "#4c7a3c" : "#5d8a45"; tri(c, [[x - 6 * z, y - 5 * z], [x + 6 * z, y - 5 * z], [x, y - 22 * z]]); } }
+  for (let i = 0; i < 3; i++) { const x = w - 16 - i * 21, y = LH - 16; c.fillStyle = "#e9dcc4"; c.fillRect(x - 7, y - 9, 14, 10); c.fillStyle = "#8f4a35"; tri(c, [[x - 9, y - 9], [x, y - 16], [x + 9, y - 9]]); c.fillStyle = "#5a4a3c"; c.fillRect(x - 1.5, y - 5, 3, 6); }
+  if (hot) { const N = 10 + Math.round(edge / 7); for (let i = 0; i < N; i++) { const x = edge * (i < 9 ? 1 - 0.07 * lh(i) : lh(i + 5)), y = Y(x) + (LH - Y(x) - 12) * (i < 9 ? i / 9 : lh(i + 31)), f = STILL ? 0.8 : 0.75 + 0.25 * Math.sin(t * 11 + i * 2.1), z = (i < 9 ? 1.35 : 0.7) * f, sw = STILL ? 0 : 2 * Math.sin(t * 6 + i); for (const [col, k] of [["rgba(224,72,28,.9)", 1], ["rgba(255,160,40,.95)", 0.66], ["#ffe98a", 0.33]]) { c.fillStyle = col; c.beginPath(); c.moveTo(x - 6 * z * k, y); c.quadraticCurveTo(x - 6 * z * k, y - 9 * z * k, x + sw, y - 21 * z * k); c.quadraticCurveTo(x + 6 * z * k, y - 9 * z * k, x + 6 * z * k, y); c.fill(); } } }
+  for (let i = 0; i < 12; i++) { const p = ((STILL ? 0 : t * 0.09) + i / 12) % 1, x = edge * lh(i + 70) + p * 34, a = hot ? 0.34 : 0.1; c.fillStyle = `rgba(70,60,60,${(a * (1 - p)).toFixed(2)})`; oval(c, x, Y(x) - 16 - 90 * p, 8 + 18 * p, 6 + 12 * p); }
+  const work = Math.max(0, v.n - v.r - v.g - v.s), G = Math.round(v.g); herd(work, 30, (i, a) => { const row = i % 5, col = Math.floor(i / 5), x = Math.min(w - 74, edge + 24 + col * 27 + (row % 2) * 8), y = Y(Math.min(edge + 20, w)) + 22 + row * (LH - Y(edge) - 32) / 5; c.globalAlpha = a; truck(c, x, y, G ? GC[i % G % 8] : "#8a8f98", t, i, hot && col === 0, edge - 2, y - 8, false); }); c.globalAlpha = 1;
+  herd(G, 8, (i, a) => { c.globalAlpha = a; helper(c, w - 96 + (i % 4) * 12, 100 + Math.floor(i / 4) * 20, GC[i], t, i, false); }); c.globalAlpha = 1; c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(w - 44, 82, 38, 22); c.fillStyle = "#c22f2a"; tri(c, [[w - 48, 82], [w - 25, 68], [w - 2, 82]]); sign(c, "IC", w - 25, 98, "#222", 13); herd(v.r, 6, (i, a) => { c.globalAlpha = a; truck(c, w - 34 - i * 5, 128, "#8a8f98", t, i, false, 0, 0, true); }); c.globalAlpha = 1; if (v.r > 0.5) sign(c, "resting", w - 6, 142, "#2a211c", 12, "right");
+};
+const SCENE = {
+  ics1: { now: orgNow, note: "Each engine is one company. Engines wear their division's color, and gray ones have no supervisor.", draw: fireDraw },
+  ics2: { now: orgNow, note: "Each engine is one crew. Crews wear their division's color, and gray ones have no supervisor.", draw: fireDraw },
+  mil2: { now: orgNow, note: "Each small light is a team, in its squad's color. Lit windows show how much the other side can still react.", draw(c, w, v, t) {
+    wash(c, w, [[0, "#0a1030"], [0.6, "#243058"], [1, "#2d3a3a"]]); for (let i = 0; i < 40; i++) { c.fillStyle = `rgba(255,255,255,${0.2 + 0.5 * lh(i)})`; c.fillRect(lh(i + 3) * w, lh(i + 9) * 80, 1.3, 1.3); } c.fillStyle = "#1a2238"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 8; x += 8) c.lineTo(x, 108 - 26 * Math.abs(Math.sin(x / 90 + 0.6))); c.lineTo(w, LH); c.fill(); c.fillStyle = "#1d2b27"; c.fillRect(0, 118, w, LH);
+    const lit = clamp(v.T / 3, 0, 26); c.fillStyle = "#39405a"; c.fillRect(14, 84, 104, 44); c.fillRect(26, 62, 36, 24); c.fillRect(126, 58, 15, 70); c.fillStyle = "#2a3048"; c.fillRect(6, 118, 146, 12); for (let i = 0; i < 26; i++) { const top = i > 20, x = top ? 31 + (i - 21) * 6 : 20 + (i % 7) * 14, y = top ? 69 : 89 + Math.floor(i / 7) * 12; c.fillStyle = lit > lh(i + 2) * 25 + 0.4 ? "#ffd98a" : "#20263c"; c.fillRect(x, y, top ? 4 : 7, 6); }
+    if (v.T > 8) { const q = STILL ? 0.2 : 0.5 * Math.sin(t * 0.5), a = Math.min(0.3, v.T / 130); c.fillStyle = `rgba(255,240,180,${a.toFixed(2)})`; tri(c, [[133, 62], [w, 128 + 60 * q - 20], [w, 190 + 60 * q - 10]]); } c.fillStyle = "#c9b98a"; c.fillRect(129, 60, 9, 5);
+    const G = Math.round(v.g), n = v.n - v.r, sp = w - 190, go = clamp(v.p * 0.9, 0, 0.8); herd(n, 12, (i, a) => { const k = G ? i % G : 0, x = w - 26 - (sp * go) - (i % 3) * 15 - (G ? k * 6 : 0), y = 134 + (G ? k * (50 / Math.max(1, G - 1 || 1)) : (i % 4) * 16) + (i % 3) * 5; c.globalAlpha = a; c.fillStyle = "#11182a"; oval(c, x, y, 5, 3); c.fillStyle = G ? GC[k % 8] : "#9aa3b2"; c.shadowColor = c.fillStyle; c.shadowBlur = 8; oval(c, x, y - 3, 2.4, 2.4); c.shadowBlur = 0; }); c.globalAlpha = 1;
+    const X = w - 24; c.strokeStyle = "#8f99b5"; c.lineWidth = 2; c.beginPath(); c.moveTo(X, 118); c.lineTo(X, 54); c.moveTo(X - 7, 118); c.lineTo(X, 80); c.lineTo(X + 7, 118); c.stroke(); for (let i = 0; i < 3; i++) { const p = STILL ? i / 3 : (t * 0.6 + i / 3) % 1; if (v.j > 0.5) { c.strokeStyle = `rgba(255,110,90,${1 - p})`; c.setLineDash([3, 4]); } else c.strokeStyle = `rgba(140,235,190,${1 - p})`; c.lineWidth = 2; c.beginPath(); c.arc(X, 54, 6 + 26 * p, 2.3, 4); c.stroke(); c.setLineDash([]); } sign(c, v.j > 0.5 ? "radios jammed" : "radios up", w - 8, 26, v.j > 0.5 ? "#ff9d8a" : "#a5efc8", 13, "right"); } },
+  hv: { note: "The three banks cut through the middle, with the river on the left of each. People on a bank are the crews you've put there. Dark windows mean everyone is out.",
+    now: g => { const am = g.phase === "am", p = !am && hvP && hvP.k === "pm" ? hvP : null, prev = g.w && !am ? g.W[g.w - 1] : g.W[Math.max(0, g.w - 1)]; return hvScene(am ? g.W[g.w - 1] : g.W[g.w], g.W[g.w] - prev, am ? 1 : 0, [0, 1, 2].map(i => hvLook(g, i)), p ? p.cr : [0, 0, 0], p ? p.out : g.out, g.gone); },
+    draw(c, w, v, t) {
+      const n = v.n; wash(c, w, [[0, n > 0.5 ? "#3a3f66" : "#7f93a5"], [0.6, n > 0.5 ? "#c98a7c" : "#c3ced2"], [1, "#d9d6c4"]]); const P = w / 3, y = m => LH - 34 - (m - 1.6) * 34;
+      for (let i = 0; i < 3; i++) { const x0 = i * P, b = HV_BANK[i], top = y(b.h), river = y(v.W) + (STILL ? 0 : 1.2 * Math.sin(t * 2 + i)), a = x0 + P * 0.3, d = x0 + P * 0.48, gone = v["x" + i] > 0.5, home = LH - 26, k = v["k" + i]; c.save(); c.beginPath(); c.rect(x0, 0, P - 2, LH); c.clip();
+        c.fillStyle = "#6f8a58"; c.fillRect(x0, home, P, 40); c.fillStyle = "#4f86a0"; c.fillRect(x0, river, gone ? P : a - x0 + 9, LH); c.fillStyle = "#5e4c38"; c.fillRect(x0, LH - 10, P, 10);
+        c.fillStyle = k > 60 ? "#7c8b52" : k > 35 ? "#93804c" : "#9a6545"; if (gone) { tri(c, [[a - 14, LH - 10], [a + 2, home - 6], [d + 16, LH - 10]]); } else { tri(c, [[x0 + P * 0.1, LH - 10], [a, top], [d, top], [x0 + P * 0.68, LH - 10]]); c.strokeStyle = "#3a2a1e"; c.lineWidth = 1.2; herd((75 - k) / 9, 8, (j, al) => { c.globalAlpha = al; const X = a + 3 + (d - a - 4) * lh(j + i * 9), Y0 = top + 4 + (LH - 24 - top) * lh(j + i * 9 + 40) * 0.8; c.beginPath(); c.moveTo(X, Y0); c.lineTo(X + 3, Y0 + 5); c.lineTo(X - 1, Y0 + 9); c.lineTo(X + 3, Y0 + 14); c.stroke(); }); c.globalAlpha = 1; }
+        c.fillStyle = "rgba(255,255,255,.35)"; for (let j = 0; j < 3; j++) { const X = x0 + ((lh(j + i) * 40 + (STILL ? 0 : t * 22)) % (P * 0.28)); if (!gone && X < a - 6) c.fillRect(X, river + 3 + j * 6, 7, 1.2); }
+        for (let j = 0; j < 3; j++) { const X = x0 + P * (0.73 + 0.12 * j), Y0 = home + (j % 2 ? 4 : 0), lit = v["o" + i] < 0.5 && !gone; c.fillStyle = "#e9dcc4"; c.fillRect(X - 6, Y0 - 11, 12, 11); c.fillStyle = "#7a4a3c"; tri(c, [[X - 8, Y0 - 11], [X, Y0 - 18], [X + 8, Y0 - 11]]); c.fillStyle = lit ? "#ffcf4d" : "#3b3a40"; c.fillRect(X - 2.5, Y0 - 8, 5, 4.5); } if (gone) { c.fillStyle = "rgba(79,134,160,.82)"; c.fillRect(x0, home - 7, P, 40); }
+        if (!gone) herd(v["c" + i], 12, (j, al) => { c.globalAlpha = al; const m = Math.max(3, Math.floor((d - a + 14) / 8)); helper(c, a - 1 + (j % m) * 8, top - Math.floor(j / m) * 3 + (j % m > (d - a) / 8 ? 8 : 0), ["#f07a2a", "#f0a02a"][j % 2], t, j + i, true); }); c.globalAlpha = 1; c.restore();
+        c.fillStyle = "rgba(255,255,255,.82)"; c.fillRect(x0 + 3, 4, P - 8, 33); sign(c, b.n, x0 + P / 2 - 1, 18, "#1d1a18", Math.min(12, P / 8.6)); sign(c, gone ? "failed" : Math.round(k) + " / 100", x0 + P / 2 - 1, 32, gone || k < 35 ? "#b3261e" : "#1d1a18", 12); }
+      const rain = clamp(v.up * 60 + 6, 0, 44); if (!STILL) { c.strokeStyle = "rgba(235,245,255,.5)"; c.lineWidth = 1; for (let i = 0; i < rain; i++) { const X = lh(i) * w, Y1 = 40 + ((lh(i + 50) * LH + t * 240) % (LH - 40)); c.beginPath(); c.moveTo(X, Y1); c.lineTo(X - 2, Y1 + 8); c.stroke(); } } } }
+};
+const hvScene = (W, up, n, k, cr, out, gone) => { const v = { W, up, n }; for (let i = 0; i < 3; i++) { v["k" + i] = k[i]; v["c" + i] = cr[i] || 0; v["o" + i] = out[i] ? 1 : 0; v["x" + i] = gone[i] ? 1 : 0; } return v; };
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+let LV = null;
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>`;
+let lifeT = 0;
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const on = !!SCENE[kind]; $("dFilm").classList.toggle("hide", !on); if (!on) return; let mx = g.S ? g.S.T0 : 0; const gone = [0, 0, 0];
+  const F = kind === "hv" ? g.log.map((l, j) => hvScene(l.W, j ? l.W - g.log[j - 1].W : 0.1, 0, l.k, l.a.cr, l.out, g.gone.map(x => x && x <= Math.min(9, 2 * j + 2)))) : g.hist.map(h => { mx = Math.max(mx, h.T); return g.S.track === "ics" ? fireV(h.T, mx, h.crews, h.groups, h.rest, h.staffCount) : { T: h.T, n: h.crews, g: h.groups, r: h.rest, j: h.jammed ? 1 : 0, p: h.t / g.S.turns }; });
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), word = kind === "hv" ? "day" : g.S.turnLabel; at.max = N; $("filmNote").textContent = kind === "hv" ? "This shows each bank's true strength at the start of the next day, after the night. The river is the day's level." : SCENE[kind].note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = `${word[0].toUpperCase() + word.slice(1)} ${i} of ${N}`; at.setAttribute("aria-valuetext", $("filmYr").textContent); lifeShow($("film"), kind, F[i - 1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); name(); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(+at.value + 1, 900); if (+at.value >= N) halt(); }, 950); }; show(1); name();
+}
+
 // ===== Time to plan =====
 function playTp() {
   const g = G, rd = g.rounds[g.t], l = g.hist[g.hist.length - 1];
@@ -615,7 +680,7 @@ function playOrg() {
   const staffOpts = S.staff;
   const special = S.special.includes("transfer") && g.t === g.transferAt ? "transfer" : S.special.includes("unified") && g.t >= g.agencyAt ? "unified" : null;
   $("playBody").innerHTML = `<div class="card"><span class="act">${S.track === "ics" ? "Incident command" : "Military"}</span><h2>${esc(S.name)}</h2><p>${esc(BRIEF[g.kind])}</p>${pace(g.t, S.turns, `${S.turnLabel[0].toUpperCase() + S.turnLabel.slice(1)} ${g.t + 1} of ${S.turns}`, `${S.problemWord.toLowerCase()}: ${fmt(g.T)}`)}</div>
-    <div class="card"><h2>Situation</h2>${tiles([
+    <div class="card"><h2>Situation</h2>${sceneHTML(g.kind)}${tiles([
       [S.problemWord, fmt(g.T) + (l ? ` <span class="sub">${l.T > l.before ? "▲ growing" : "▼ shrinking"}</span>` : "")],
       [S.unitsWord[0].toUpperCase() + S.unitsWord.slice(1) + " on scene", g.crews.length + (incoming ? ` <span class="sub">+${incoming} en route</span>` : "")],
       ["Longest time on the line", (l ? Math.round(l.maxFat) : 0) + " h"],
@@ -642,7 +707,7 @@ function playOrg() {
   document.querySelectorAll("#playBody input").forEach(i => i.addEventListener("input", upd)); upd();
   $("go").onclick = () => { const a = act(); store.cur.actions.push(a); orgStep(G, a); save(); if (G.over) return finish(); playOrg(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); };
   chart($("oc"), g.hist.length ? [{ name: S.problemWord, vals: g.hist.map(h => Math.round(h.T)), color: "var(--bad)" }, { name: "Work done", vals: g.hist.map(h => +(h.W * S.workK).toFixed(1)), color: "var(--s3)" }] : [], { xlabel: S.turnLabel.replace("2-hour ", "") });
-  wireQuit();
+  wireQuit(); lifeShow($("life"), g.kind, orgNow(g), !g.t);
 }
 function orgChart(l) {
   const S = G.S, staff = G.S.staff.filter(k => G.staff[k]);
@@ -689,6 +754,7 @@ const NAIVE = { tp: "keep 80%, no warning order", mil2: "wait for my orders", ic
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
   const g = build(L), m = MIS[L.m];
+  lifeFilm(L.m, g);
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
   $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = ${L.m === "tp" ? "best possible split" : "expert"}</div></div></div>
@@ -731,19 +797,19 @@ function playHv() {
   const top = `<div class="card"><span class="act">Incident command</span><h2>Two watches</h2>${g.t === 0 ? `<p>The river at Orrin Ford is rising, and it will take five days to go down again. You command from six in the morning to six at night. ${HV_NC} commands the nights. Each of you acts only on what you know, so anything you learn and don't pass on is lost when you go to bed. It works the other way, too: ${HV_NC.split(" ")[0]} will tell you what seems important, and you have to ask for the rest. You have ${min(HV.time)} a day for handovers, morning and evening together.</p>` : ""}${pace(g.w, 9, `Day ${day} of ${HV.days}, ${g.phase === "am" ? "morning handover" : "day watch"}`, `river ${hvM(g.W[g.phase === "am" ? g.w - 1 : g.w])}`)}</div>`;
   if (g.phase === "am") {
     if (!hvP || hvP.k !== "am") hvP = { k: "am", q: [] }; const tells = l.tells || [];
-    $("playBody").innerHTML = top + `<div class="card"><h2>What happened yesterday</h2><p class="sub">On your watch</p>${hvLog(l.day)}<p class="sub">Overnight</p>${hvLog(l.night)}${l.moved.length ? note(`Overnight, people were moved out of ${l.moved.map(i => HV_BANK[i].n).join(" and ")}.`) : ""}${l.call ? note("You were called in the night, so you start today with 30 minutes less.", "warn") : ""}</div>
+    $("playBody").innerHTML = top + `<div class="card"><h2>What happened yesterday</h2>${sceneHTML("hv")}<p class="sub">On your watch</p>${hvLog(l.day)}<p class="sub">Overnight</p>${hvLog(l.night)}${l.moved.length ? note(`Overnight, people were moved out of ${l.moved.map(i => HV_BANK[i].n).join(" and ")}.`) : ""}${l.call ? note("You were called in the night, so you start today with 30 minutes less.", "warn") : ""}</div>
       <div class="card"><h2>${HV_NC} hands over</h2>${tells.length ? `<p>“The main things from tonight:”</p><ul class="log">${tells.map(id => `<li>${HV_T[id][2]}</li>`).join("")}</ul>` : "<p>“Nothing much to add. It was a long night.”</p>"}
       <p class="sub">They may know more than they've thought to say. Each question takes ${min(C.q)}, out of the ${min(g.time)} you have today.</p><div class="chips" id="hvQ">${Object.keys(HV_ASK).map(q => `<button type="button" class="chip" data-q="${q}" aria-pressed="${hvP.q.includes(q)}">${HV_ASK[q]}</button>`).join("")}</div><p class="sub" id="hvL" aria-live="polite"></p>
       <button class="big" id="go">Take over the watch</button>${advHTML(hvCoach(g), hvNudge(g))}</div>${quitHTML()}`;
     const upd = () => { $("hvL").textContent = `${hvP.q.length} question${hvP.q.length === 1 ? "" : "s"}. That leaves ${min(g.time - hvP.q.length * C.q)} for tonight's handover.`; }; upd();
     document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q, on = hvP.q.includes(q); hvP.q = on ? hvP.q.filter(x => x !== q) : hvP.q.concat(q); b.setAttribute("aria-pressed", !on); upd(); });
-    $("go").onclick = () => hvAct({ q: hvP.q });
+    $("go").onclick = () => hvAct({ q: hvP.q }); lifeShow($("life"), "hv", SCENE.hv.now(g));
   } else {
     const last = g.w === 8, open = hvOpen(g, "day"), prev = l ? l.a.cr : [3, 3, 2];
     if (!hvP || hvP.k !== "pm") hvP = { k: "pm", cr: prev.map((v, i) => g.gone[i] ? 0 : v), out: g.out.slice(), pass: {}, trig: l ? l.a.trig : 0 };
     const learned = (g.learn || []).map(x => x[0]), fresh = open.filter(T => T.w === g.w && !learned.includes(T.id)).map(T => T.id);
     $("playBody").innerHTML = top + (learned.length ? `<div class="card"><h2>Because you asked</h2><ul class="log">${learned.map(id => `<li>${HV_T[id][2]}</li>`).join("")}</ul></div>` : g.w && g.asked.length ? `<div class="card"><h2>Because you asked</h2><p>Nothing new came up.</p></div>` : "") + `
-      <div class="card"><h2>The river and the banks</h2><div id="hvC"></div><p class="sub">Solid is measured, dashed is the forecast, which is less sure further ahead. Crews on a bank repair it. The river wears it down once it's within about 1.3 m of the top.</p>
+      <div class="card"><h2>The river and the banks</h2>${sceneHTML("hv")}<div id="hvC"></div><p class="sub">Solid is measured, dashed is the forecast, which is less sure further ahead. Crews on a bank repair it. The river wears it down once it's within about 1.3 m of the top.</p>
       ${HV_BANK.map((b, i) => g.gone[i] ? `<div class="ctl"><span class="lbl">${b.n}</span><p class="no" style="margin:4px 0">The bank here has failed.</p></div>` : `${stepper("hc" + i, `${b.n}: crews today`, hvP.cr[i], HV.crews, `Bank ${hvState(hvLook(g, i))}, about ${hvLook(g, i)} out of 100. River ${hvM(b.h - g.W[g.w])} below the top now. ${b.homes * 10} people behind it.`)}<div class="chips"><button type="button" class="chip" data-out="${i}" aria-pressed="${!!hvP.out[i]}">Move people out</button></div>`).join("")}<p class="sub" id="hvN" aria-live="polite"></p></div>
       <div class="card"><h2>${last ? "Loose ends" : "Tonight's handover"}</h2>${open.length ? open.map(T => `<div class="ctl"><span class="lbl">${HV_T[T.id][2]}</span><span class="sub">Matters ${hvWhen(g, T)}.${fresh.includes(T.id) ? " New today." : ""}${T.told ? ` You've already told ${HV_NC.split(" ")[0]}.` : ""}</span>${last ? "" : `<div class="chips" style="margin-top:6px" role="group" aria-label="Pass on">${[[0, "Leave it"], [1, "Write it down · 10 min"], [2, "Say it, hear it back · 20 min"]].map(([v, t]) => `<button type="button" class="chip" data-pass="${T.id}" data-v="${v}" aria-pressed="${(hvP.pass[T.id] || 0) === v}">${t}</button>`).join("")}</div>`}</div>`).join("") : "<p>You don't know of any.</p>"}
       ${last ? '<p class="sub">This is the last watch. Anything due today that you know about gets dealt with.</p>' : `<p class="sub">Anything due today that you know about gets dealt with. Written notes get missed or misread about three times in ten. More than ${HV.crowd} items makes each one easier to lose.</p>${choice("hvT", "If a bank gets worse overnight", [[0, "Your judgment"], [-1, "Call me"], [30, "Move people out below 30"], [40, "Below 40"], [50, "Below 50"], [60, "Below 60"]], hvP.trig, "A standing instruction for the night, based on the bank's score. A call costs you 30 minutes tomorrow.")}`}
@@ -751,13 +817,13 @@ function playHv() {
     const plan = () => { const p = hvP.pass, of = v => Object.keys(p).filter(k => p[k] === v).map(Number); return { cr: hvP.cr.slice(), out: hvP.out.slice(), wr: of(1), sy: of(2), trig: +hvP.trig }; };
     const upd = () => { const a = plan(), n = a.cr[0] + a.cr[1] + a.cr[2], c = hvCost(a), bad = n > HV.crews || c > g.time;
       $("hvN").innerHTML = n > HV.crews ? `<b class="no">That's ${n} crews. You have ${HV.crews}.</b>` : last ? `${n} of ${HV.crews} crews working.` : `${n} crews by day, which leaves <b>${HV.crews - n}</b> for the night.`;
-      $("hvL").innerHTML = last ? "" : c > g.time ? `<b class="no">This handover takes ${min(c)}, and you have ${min(g.time)}.</b>` : `This handover takes ${min(c)} of the ${min(g.time)} you have left.`; $("go").disabled = bad; };
+      $("hvL").innerHTML = last ? "" : c > g.time ? `<b class="no">This handover takes ${min(c)}, and you have ${min(g.time)}.</b>` : `This handover takes ${min(c)} of the ${min(g.time)} you have left.`; $("go").disabled = bad; if (LV) lifeShow($("life"), "hv", SCENE.hv.now(g), false, 450); };
     wire(); [0, 1, 2].forEach(i => { if ($("hc" + i)) $("hc" + i).addEventListener("input", () => { hvP.cr[i] = num("hc" + i); upd(); }); });
     if ($("hvT")) $("hvT").addEventListener("input", () => { hvP.trig = +$("hvT").value; });
-    document.querySelectorAll("[data-out]").forEach(b => b.onclick = () => { const i = +b.dataset.out; hvP.out[i] = hvP.out[i] ? 0 : 1; b.setAttribute("aria-pressed", !!hvP.out[i]); });
+    document.querySelectorAll("[data-out]").forEach(b => b.onclick = () => { const i = +b.dataset.out; hvP.out[i] = hvP.out[i] ? 0 : 1; b.setAttribute("aria-pressed", !!hvP.out[i]); lifeShow($("life"), "hv", SCENE.hv.now(g), false, 450); });
     document.querySelectorAll("[data-pass]").forEach(b => b.onclick = () => { hvP.pass[b.dataset.pass] = +b.dataset.v; document.querySelectorAll(`[data-pass="${b.dataset.pass}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
     const cm = x => Math.round(x * 100) / 100, seen = g.W.slice(0, g.w + 1).map(cm), fc = g.W.map((_, w) => w < g.w ? null : cm(hvCast(g, w)));
-    hvChart($("hvC"), seen, fc, g); upd(); $("go").onclick = () => hvAct(plan());
+    hvChart($("hvC"), seen, fc, g); lifeShow($("life"), "hv", SCENE.hv.now(g), !g.t); upd(); $("go").onclick = () => hvAct(plan());
   }
   wireQuit();
 }
