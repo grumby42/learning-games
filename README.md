@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T00:19:02Z
+Generated (UTC): 2026-12-28T00:31:01Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -8,7 +8,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 
 | Game | About | Build |
 |---|---|---|
-| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases and a final boss. | ARCD-20261227-2249Z |
+| [Clean Exit](clean-exit.html) | Mazes where every fork is a breach-response decision. Three training levels, five real cases, a final boss, and one where you play the intruder. | ARCD-20261228-0031Z |
 | [First Foothold](first-foothold.html) | Work out who broke in, how, and where first, before three rival teams do. Then try it when the clues may be planted, and when the same crew keeps coming back. | ARCD-20261227-2249Z |
 | [Short Border](short-border.html) | Take and hold ground on a network, then make deals with crews who remember. | ARCD-20261227-2212Z |
 | [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live, one move at a time, or direct two responders from above. | ARCD-20261227-2347Z |

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Clean Exit</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0031Z | SHIPPED: 2026-12-28T00:31:01Z -->
+<meta name="build-id" content="ARCD-20261228-0031Z">
+<meta name="shipped-utc" content="2026-12-28T00:31:01Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -115,6 +115,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.chip:disabled,.big:disabled{opacity:.45;cursor:default}
 </style>
 </head>
 <body>
@@ -125,7 +126,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>Find your way out of a breach</h2>
-    <p class="sub" style="margin:0">Every fork is a response decision. Three training levels, then six mazes built from published breach reports, from two floors deep to five, ending with a boss. Some corridors circle back, depending on who the attacker is and what you've missed. The way out is a network that's clean, closed and restored. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Every fork is a response decision. Three training levels, then six mazes built from published breach reports, from two floors deep to five, ending with a boss. In the last one, The other side, you play the intruder. Some corridors circle back, depending on who the attacker is and what you've missed. The way out is a network that's clean, closed and restored. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -206,6 +207,18 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>The US and allied agencies describe a Chinese state-sponsored group that gets in through routers, VPNs and firewalls, relies on real logins, and clears selected logs. They found it mainly in communications, energy, transportation and water. The advice for a compromised network starts with assuming every account is lost. The boss maze combines that advisory with the account of one small utility.</p></details>
   </div>
   <div class="card">
+    <h2>What hired intruders learn</h2>
+    <p>Organizations pay people to break in, with written permission, to find out what works. "The other side" is a small floor-plan version of that job. The rooms, hours and odds are invented.</p>
+    <details open><summary>Three months without being noticed</summary>
+      <p>In 2022, a large critical infrastructure organization asked CISA to test it. Over three months, it didn't detect the team, even when the team tried to set off a response. Some things did hold the team up: a multi-factor login kept it out of one sensitive system before the time ran out, and strong passwords on service accounts couldn't be cracked. CISA's first advice was to learn what normal activity looks like, so that the rest stands out.</p></details>
+    <details><summary>Layers have to work together</summary>
+      <p>In 2023, another CISA team worked inside a US federal agency for about five months before telling the defenders. Its report called the separation between parts of the network insufficient. It also found that looking for known bad tools missed most of what the team did, while looking for unusual behavior uncovered more. In the game, that's why locks do little until someone is watching.</p></details>
+    <details><summary>Tripwires</summary>
+      <p>A tripwire here stands for a decoy: a file, account or machine that nobody has a reason to touch. Britain's National Cyber Security Centre ran a year of trials of these tools with 121 organizations. As IT Pro reported it, decoys can slow attacks and give early warning, but they need planning, and badly set up ones can create a false sense of security.</p></details>
+    <details><summary>How long they stay</summary>
+      <p>Mandiant's 2026 report puts the middle value for how long intruders went unnoticed in 2025 at 14 days, up from 11. For spying cases it was 122 days. Organizations noticed the signs themselves 52% of the time.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>CISA, <a href="https://www.cisa.gov/stopransomware/ive-been-hit-ransomware" target="_blank" rel="noopener"><i>I've Been Hit By Ransomware!</i></a> Response checklist, cisa.gov/stopransomware.</li>
@@ -216,6 +229,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <li>British Library (March 8, 2024) <a href="https://www.bl.uk/home/british-library-cyber-incident-review-8-march-2024.pdf" target="_blank" rel="noopener"><i>Learning Lessons from the Cyber-Attack</i></a>.</li>
       <li>FireEye (December 13, 2020) on <a href="https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor" target="_blank" rel="noopener">the SUNBURST back door</a>; <a href="https://www.cisa.gov/news-events/alerts/2021/05/14/cisa-publishes-eviction-guidance-networks-affected-solarwinds-and" target="_blank" rel="noopener">CISA Analysis Report AR21-134A</a> on evicting the intruders.</li>
       <li>CISA and partners (February 7, 2024) <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a" target="_blank" rel="noopener">advisory AA24-038A on Volt Typhoon</a>; <a href="https://www.itpro.com/security/cyber-attacks/volt-typhoon-threat-group-electric-grid" target="_blank" rel="noopener">ITPro on Dragos's Littleton case study</a>.</li>
+      <li>CISA (February 28, 2023) <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-059a" target="_blank" rel="noopener">AA23-059A, red team findings on monitoring and hardening networks</a>.</li>
+      <li>CISA (July 2024) <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-193a" target="_blank" rel="noopener">AA24-193A, a red team inside a federal agency</a>.</li>
+      <li>IT Pro, <a href="https://www.itpro.com/uk/security/the-ncsc-touts-honeypots-and-cyber-deception-tactics-as-the-key-to-combating-hackers-but-they-could-lead-to-a-false-sense-of-security" target="_blank" rel="noopener">on the NCSC's cyber deception trials</a>.</li>
+      <li>Google Threat Intelligence (2026) <a href="https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026" target="_blank" rel="noopener"><i>M-Trends 2026</i></a>.</li>
     </ul>
     <p class="sub">This is a teaching game, not a response plan. In a real incident, follow your organization's plan and get qualified help.</p>
   </div>
@@ -237,6 +254,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0"><b>The other side.</b> Being inside makes 0.06 noise an hour, plus 0.13 for each step of watching. You're caught at 8, less 1.5 for each step of faster response. Reaching the records room earns 200 points, plus up to 60 each for being quiet and quick. If you don't get there, you earn up to 80 for how far you got. The plan earns up to 400, compared with the best plan the budget allows. Each of the 243 possible plans was tested ahead of time against 600 simulated break-ins by each kind of intruder, on random buildings of this size. All of these numbers are invented, and the percentages describe this game, not real networks. The expert sees only what you see. It scores against a minimum of 520 points.</p>
     <p class="sub" style="margin-top:0">Teaching model, simplified on purpose; every number is invented. You start from 1,000 points and lose 4 an hour, plus damage for each hour the attacker stays connected (7 an hour for the extortion crew, 3 for the spy, 4 for the insider), 180 if files are encrypted, 250 each time you're sent back to the alarm, 200 for leaving without restoring, 200 for running out of time, and 350 or more if something is still open at the end. A hunt finds each hidden foothold 60% of the time, 80% with evidence copied, 45% if the evidence was wiped. Tracing works 65%, 90% or 35% of the time. A guess at the way in is right 30% of the time. Backups are tampered with in 35% of cases, 60% for the spy. Declaring it over with something left behind sends you back 80% of the time, three times at most; watching first catches it 85% of the time. The expert is a fixed rule for each kind of attacker, using only what you can see; on level 3 it goes by the most common sign. If the expert does badly on a seed, scores are measured against a minimum of 350 points. Real cases: you start from 1,000 to 2,000 points depending on depth and lose 3 an hour, plus damage for each infected floor left open and a smaller amount for each sealed or wrecked floor not yet rebuilt. Leaving something behind costs 35% of the starting points plus 40 a foothold, and being sent back in costs 25%. A search finds each foothold 50% to 75% of the time depending on the case, 20 points better with evidence copied. Watching at the exit catches a leftover 92% of the time. The expert is one fixed rule per case.</p>
   </div>
 </section>
@@ -483,14 +501,92 @@ const CV_X = [{ pick: [0, 1], first: "all", hunts: 1, image: 1 }, { pick: [0, 0]
 const CL = i => ({ make: s => cvNew(s, i), step: cvStep, points: cvPoints, bots: { expert: g => cvRule(g, CV_X[i]), naive: cvNaive }, floor: Math.round(0.35 * CASES[i].base) });
 const LV = i => ({ make: s => ceNew(s, i), step: ceStep, points: cePoints, bots: ceBots, floor: 350 });
 
+// ===================== The other side: you're the hired test intruder, then the adviser =====================
+const OS = { W: 6, H: 4, limit: 60, cap: 8, look: 2, wait: 4, calm: 2, lockH: 4, chkH: 2, chkP: 0.4, chkN: 1.5, watchN: 2, tripN: 4, base: 0.06 };
+const OS_K = ["lock", "chk", "watch", "trip", "fast"];
+const osRate = D => OS.base + 0.13 * D.watch;      // noise an hour, just from being inside
+const osCap = D => OS.cap - 1.5 * D.fast;           // noise at which you're caught
+const osRC = i => [Math.floor(i / OS.W), i % OS.W], osKey = (a, b) => a < b ? a + "-" + b : b + "-" + a;
+function osBuilding(r, D, who) {   // a 6 by 4 floor plan: a random maze with some extra doorways, then the defenses
+  const n = OS.W * OS.H, R = k => Math.floor(r() * k), doors = {}, all = [], par = [...Array(n).keys()], fd = x => par[x] === x ? x : (par[x] = fd(par[x]));
+  for (let i = 0; i < n; i++) { const [y, x] = osRC(i); if (x < OS.W - 1) all.push([i, i + 1]); if (y < OS.H - 1) all.push([i, i + OS.W]); }
+  for (let i = all.length - 1; i > 0; i--) { const j = R(i + 1); [all[i], all[j]] = [all[j], all[i]]; }
+  all.forEach(([a, b]) => { const x = fd(a), y = fd(b); if (x !== y) { par[x] = y; doors[osKey(a, b)] = 0; } else if (r() < 0.45) doors[osKey(a, b)] = 0; });
+  const start = OS.W * R(OS.H), goal = OS.W * R(OS.H) + OS.W - 1;
+  for (const k in doors) { const [a, b] = k.split("-").map(Number), xa = a % OS.W, xb = b % OS.W; if (xa !== xb) { if ((D.lock >= 1 && xa === 3) || (D.lock >= 2 && xa === 1)) doors[k] |= 1; if (D.chk >= 2 && xa === 3) doors[k] |= 2; } if (D.chk >= 1 && (a === goal || b === goal)) doors[k] |= 2; }   // 1 = locked, 2 = second check
+  const free = [...Array(n).keys()].filter(i => i !== start && i !== goal && !(doors[osKey(i, start)] != null)); for (let i = free.length - 1; i > 0; i--) { const j = R(i + 1); [free[i], free[j]] = [free[j], free[i]]; }
+  const cams = free.slice(0, 2 + 3 * D.watch), trips = free.slice(2 + 3 * D.watch, 2 + 3 * D.watch + 2 * D.trip);
+  return { D, who, doors, start, goal, cams, trips, pos: start, hr: 0, noise: 0, seen: { [start]: 1 }, looked: {}, open: {}, hit: [], path: [start], out: null, luck: [...Array(80)].map(() => r()), li: 0 };
+}
+const osNb = (b, i) => { const [y, x] = osRC(i), o = []; if (y) o.push(i - OS.W); if (x < OS.W - 1) o.push(i + 1); if (y < OS.H - 1) o.push(i + OS.W); if (x) o.push(i - 1); return o.filter(j => b.doors[osKey(i, j)] != null); };
+const osDoor = (b, i, j) => { const k = osKey(i, j); return b.open[k] ? 0 : b.doors[k] & (b.who === 2 ? 1 : 3); };   // someone with a real badge passes the second check
+function osTime(b, h) { b.hr += h; b.noise += h * osRate(b.D); }
+function osAct(b, a) {   // a: ["go", room] | ["look"] | ["wait"] | ["quit"]
+  if (b.out) return; let say = ""; const c0 = osCap(b.D);
+  if (a[0] === "look") { osTime(b, OS.look); osNb(b, b.pos).forEach(j => b.looked[j] = 1); const T = osNb(b, b.pos).filter(j => b.trips.includes(j) && !b.hit.includes(j)).length; say = T ? `You find ${T === 1 ? "a tripwire" : T + " tripwires"} next door.` : "You look into the next rooms and find nothing hidden."; }
+  else if (a[0] === "wait") { osTime(b, OS.wait); b.noise = Math.max(0, b.noise - OS.calm); say = "You sit still and let things settle."; }
+  else if (a[0] === "quit") { b.out = "quit"; say = "You call it off."; }
+  else if (a[0] === "go" && osNb(b, b.pos).includes(a[1])) {
+    const j = a[1], d = osDoor(b, b.pos, j), k = osKey(b.pos, j); let ok = true;
+    if (d & 1 && !b["L" + k]) { osTime(b, OS.lockH); b["L" + k] = 1; say += "The lock takes a while. "; }
+    if (d & 2) { osTime(b, OS.chkH); ok = b.luck[b.li++ % 80] < OS.chkP; if (!ok) { b.noise += OS.chkN; say += "The second check says no, and someone gets a message about it. "; } else say += "The second check lets you by this time. "; }
+    if (ok) { b.open[k] = 1; osTime(b, 1); b.pos = j; b.path.push(j); b.seen[j] = 1;
+      if (b.cams.includes(j)) { b.noise += OS.watchN; say += "This room is watched. "; } if (b.trips.includes(j) && !b.hit.includes(j)) { b.hit.push(j); b.noise += OS.tripN; say += "You've walked into a tripwire. "; }
+      if (!say) say = "Nobody notices."; }
+  }
+  b.noise = Math.round(b.noise * 100) / 100; b.say = say.trim();
+  if (b.noise >= c0) b.out = "caught"; else if (!b.out && b.pos === b.goal) b.out = "in"; else if (!b.out && b.hr >= OS.limit) b.out = "time";
+}
+const osSeesCam = (b, j) => b.cams.includes(j) && (b.seen[j] || osNb(b, j).some(i => b.seen[i]));   // a watched room shows from next door
+const OS_BOT = [{ a: 1.4, b: 1, look: 0, wait: 0 }, { a: 0.25, b: 3, look: 1, wait: 1 }, { a: 0.5, b: 2, look: 1, wait: 1 }];   // hurried crew, patient spy, someone with a badge
+function osPlan(b, P) {   // cheapest route on what's known, with an allowance for what isn't
+  const n = OS.W * OS.H, dist = Array(n).fill(1e9), prev = Array(n).fill(-1), done = {}, D = b.D, hid = Math.max(0, 2 * D.trip - b.hit.length - Object.keys(b.looked).filter(j => b.trips.includes(+j) && !b.hit.includes(+j)).length), unk = [...Array(n).keys()].filter(j => !b.seen[j] && !b.looked[j] && j !== b.goal).length, pT = unk ? Math.min(0.6, hid / unk) : 0, camsLeft = Math.max(0, b.cams.length - b.cams.filter(j => osSeesCam(b, j)).length), dark = [...Array(n).keys()].filter(j => !b.seen[j] && !osNb(b, j).some(i => b.seen[i])).length, pC = dark ? Math.min(0.8, camsLeft / dark) : 0;
+  const near = j => b.seen[j] || osNb(b, j).some(i => b.seen[i]), H = P.a + P.b * osRate(D);
+  const cost = (i, j) => { const d = osDoor(b, i, j); let h = 1, x = 0; if (d & 1 && !b["L" + osKey(i, j)]) h += OS.lockH; if (d & 2) { h += OS.chkH / OS.chkP; x += OS.chkN * (1 / OS.chkP - 1); } if (j !== b.goal) { x += near(j) ? (b.cams.includes(j) ? OS.watchN : 0) : pC * OS.watchN; if (!b.hit.includes(j)) x += b.looked[j] ? (b.trips.includes(j) ? OS.tripN : 0) : b.seen[j] ? 0 : pT * OS.tripN; } return h * H + x * P.b; };
+  dist[b.pos] = 0; for (;;) { let u = -1; for (let i = 0; i < n; i++) if (!done[i] && dist[i] < 1e9 && (u < 0 || dist[i] < dist[u])) u = i; if (u < 0 || u === b.goal) break; done[u] = 1; osNb(b, u).forEach(j => { const c = dist[u] + cost(u, j); if (c < dist[j]) { dist[j] = c; prev[j] = u; } }); }
+  let j = b.goal; while (prev[j] !== b.pos && prev[j] >= 0) j = prev[j]; return { next: j, pT, unk };
+}
+function osBot(b, P) {
+  P = P || OS_BOT[b.who]; const pl = osPlan(b, P), j = pl.next, cap = osCap(b.D), rate = osRate(b.D), d = osDoor(b, b.pos, j);
+  if (P.look && pl.pT * OS.tripN > OS.look * rate + 0.25 && !b.looked[j] && !b.seen[j] && j !== b.goal) return ["look"];
+  const risk = (b.cams.includes(j) ? OS.watchN : 0) + (b.looked[j] && b.trips.includes(j) && !b.hit.includes(j) ? OS.tripN : 0) + (d & 2 ? OS.chkN : 0) + (1 + (d & 1 && !b["L" + osKey(b.pos, j)] ? OS.lockH : 0) + (d & 2 ? OS.chkH : 0)) * rate;
+  if (P.wait && b.noise + risk >= cap && b.noise > 0.5 && OS.calm > OS.wait * rate && b.hr + OS.wait < OS.limit - 8) return ["wait"];
+  return ["go", j];
+}
+const osGood = b => b.out === "in" ? 200 + 60 * (1 - b.noise / osCap(b.D)) + 60 * (1 - b.hr / OS.limit) : 0;
+const OS_N1 = ["00110", "10100", "01100", "10010"], OS_N2 = ["10210", "11110", "20110", "10120", "11200"], osD = s => Object.fromEntries(OS_K.map((k, i) => [k, +s[i]]));
+const OS_T = [[0,0,0,12,13,15,30,31,34,1,5,6,27,40,41,57,65,66,22,29,60,61,75,81,79,90,95,9,8,8,28,31,32,46,51,53,17,34,37,48,63,65,73,82,82,53,62,86,83,90,94,92,97,99,31,29,30,48,50,53,63,69,70,45,60,67,70,83,83,85,90,91,73,81,94,93,94,98,96,99,100,0,0,0,18,18,19,42,42,43,6,9,27,42,51,65,66,80,82,38,59,79,79,82,97,91,96,99,13,20,20,38,40,45,59,63,64,38,40,60,65,71,82,81,91,92,66,85,92,93,94,99,97,99,100,34,43,44,59,60,67,73,79,81,67,67,82,84,86,93,91,96,96,83,94,96,97,98,100,99,100,100,0,0,1,28,28,29,55,55,55,27,28,45,66,66,86,82,84,96,60,89,94,86,97,100,99,99,100,21,20,23,52,52,61,71,72,76,62,63,71,83,82,93,91,93,98,85,97,99,95,99,100,100,100,100,44,43,46,70,70,78,84,84,89,83,85,87,93,93,98,96,97,99,94,98,100,98,100,100,100,100,100],[0,0,0,1,1,1,4,5,7,0,0,0,3,4,6,13,16,20,0,0,2,13,19,29,38,48,60,3,3,3,5,5,6,13,16,18,10,12,15,13,17,22,28,35,40,19,23,31,32,44,58,58,68,77,3,3,4,7,10,13,20,22,28,20,22,30,32,38,48,48,57,65,46,50,61,58,65,78,74,81,88,0,0,0,1,1,1,4,7,8,0,0,0,3,5,7,16,20,24,0,1,3,18,26,39,46,56,69,5,5,5,7,8,10,17,19,23,22,22,27,25,27,33,38,43,48,28,32,41,44,56,69,67,75,84,3,4,5,9,14,17,23,27,33,36,38,47,44,50,64,57,66,76,56,61,74,68,78,88,80,87,92,0,0,0,1,1,2,5,7,9,0,0,0,5,7,11,20,24,29,0,2,7,24,35,53,54,64,78,7,9,13,10,13,18,21,24,29,27,30,43,32,36,50,45,50,58,37,39,53,57,66,79,76,82,92,18,16,15,24,25,27,32,37,43,45,45,52,57,61,72,67,77,83,68,73,86,79,85,92,87,92,97],[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,2,0,0,2,3,3,3,3,3,3,3,3,3,8,10,13,8,10,13,8,10,13,18,23,31,18,23,31,18,23,31,2,3,5,2,3,5,2,3,5,20,22,29,20,22,29,20,22,29,46,50,62,46,50,62,46,50,62,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,4,0,1,4,0,1,4,5,4,5,5,4,5,5,4,5,20,20,23,20,20,23,20,20,23,29,31,40,29,31,40,29,31,40,2,3,4,2,3,4,2,3,4,36,39,46,36,39,46,36,39,46,56,61,73,56,61,73,56,61,73,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,8,0,2,8,0,2,8,7,8,11,7,8,11,7,8,11,25,28,40,25,28,40,25,28,40,35,36,52,35,36,52,35,36,52,19,17,15,19,17,15,19,17,15,44,44,52,44,44,52,44,44,52,68,73,86,68,73,86,68,73,86]];   // share of 600 simulated break-ins stopped by each of the 243 plans, for each kind of intruder
+const osStop = (who, s) => OS_T[who][[...s].reduce((a, x, i) => a + +x * 3 ** i, 0)];
+const osCost = (g, s) => [...s].reduce((a, x, i) => a + +x * (i === g.dear ? 2 : 1), 0);
+const osPlans = g => { const o = []; for (let c = 0; c < 243; c++) { const s = OS_K.map((_, i) => Math.floor(c / 3 ** i) % 3).join(""); if (osCost(g, s) <= g.budget) o.push(s); } return o; };
+const osBest = g => osPlans(g).reduce((a, s) => osStop(g.who, s) > osStop(g.who, a) ? s : a, "00000");
+function osNew(seed) {
+  const r = rng(seed * 41 + 19), who = Math.floor(r() * 3), budget = 4 + Math.floor(r() * 2), dear = Math.floor(r() * 5), a = OS_N1[Math.floor(r() * OS_N1.length)], c = OS_N2[Math.floor(r() * OS_N2.length)];
+  const b1 = osBuilding(rng(seed * 101 + 7), osD(a), 1), b2 = osBuilding(rng(seed * 103 + 9), osD(c), who === 2 ? 2 : 1);
+  return { kind: "side", seed, who, budget, dear, b: [b1, b2], n: 0, t: 0, tests: [], hist: [], over: false };
+}
+const osNight = b => b.out === "in" ? osGood(b) : 80 * Math.max(...b.path.map(i => i % OS.W)) / (OS.W - 1);
+function osStep(g, a) {
+  if (g.over) return; g.t++;
+  if (g.n < 2) { const b = g.b[g.n]; osAct(b, a); if (b.out) g.n++; }
+  else if (a[0] === "plan") { if (osCost(g, a[1]) <= g.budget && g.tests.length < 3) g.tests.push(a[1]); if (g.tests.length >= 3) g.over = true; }
+  else if (a[0] === "sign" && g.tests.length) g.over = true;
+}
+const osTop = g => g.tests.length ? Math.max(...g.tests.map(s => osStop(g.who, s))) : 0;
+const osPoints = g => Math.round(osNight(g.b[0]) + osNight(g.b[1]) + 400 * osTop(g) / Math.max(1, osStop(g.who, osBest(g))));
+const osExpert = g => { if (g.n < 2) return osBot(g.b[g.n], OS_X); return g.tests.length ? ["sign"] : ["plan", osBest(g)]; };
+const OS_X = { a: 0.6, b: 2, look: 1, wait: 1 };
+const osNaive = g => { if (g.n < 2) return osBot(g.b[g.n], { a: 1, b: 0, look: 0, wait: 0 }); if (g.tests.length) return ["sign"]; let s = [0, 0, 0, 0, 0]; for (const i of [0, 0, 4, 4, 1]) { s[i]++; if (osCost(g, s.join("")) > g.budget) s[i]--; } return ["plan", s.join("")]; };   // straight through the building, then the strongest locks
+const OSM = { make: osNew, step: osStep, points: osPoints, bots: { expert: osExpert, naive: osNaive }, floor: 520 };
+
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { l0: LV(0), l1: LV(1), l2: LV(2), c0: CL(0), c1: CL(1), c2: CL(2), c3: CL(3), c4: CL(4), c5: CL(5) };
+const MKT = { l0: LV(0), l1: LV(1), l2: LV(2), c0: CL(0), c1: CL(1), c2: CL(2), c3: CL(3), c4: CL(4), c5: CL(5), v0: OSM };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "cleanexit.v1";
+const BUILD = "ARCD-20261228-0031Z", STAMP = "2026-12-28T00:31:01Z", KEY = "cleanexit.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -740,6 +836,56 @@ const lessonCe = g => `<p>${["Against a crew after money, time is the main cost.
 const LESSON = Object.fromEntries(ORDER.map(k => [k, lessonCe]));
 for (let i = 0; i < 6; i++) { const k = "c" + i; NAIVE[k] = "quickest way out"; GAUGES[k] = cvGauge; REVEAL[k] = cvReveal; LESSON[k] = cvLesson; }
 
+// ===== The other side =====
+const OSN = { lock: "Locked doors", chk: "Second checks", watch: "Someone watching", trip: "Tripwires", fast: "Faster response" };
+const OSX = { lock: ["none", "one line of locked doors", "two lines of locked doors"], chk: ["none", "at the records room", "at the records room and the last line of doors"], watch: ["barely anyone", "five watched rooms, and someone reads the alerts", "eight watched rooms, and alerts get read quickly"], trip: ["none", "two hidden", "four hidden"], fast: ["slow", "quicker", "practiced"] };
+const OSW = ["a crew in a hurry", "a patient spy", "someone with a real badge"], OSWT = ["They take the shortest way and don't stop to look.", "They check for traps and sit still when things get loud.", "They work here, so second checks let them through. They're careful, too."];
+M.v0 = { icon: "🕵️", name: "The other side", tag: "You're hired to break in, twice. Then you advise the owner.", unit: "move", brief: "The owner has hired you, in writing, to test the building. On two nights you play the intruder: reach the records room before the noise you make gets you caught. Then you change sides. The owner has a small budget, and you decide what it buys." };
+ORDER.push("v0");
+let osPick = null;
+function osMap(b, live, all) {
+  const C = 56, P = 4, cx = i => P + (i % OS.W) * C + C / 2, cy = i => P + Math.floor(i / OS.W) * C + C / 2, nb = live ? osNb(b, b.pos) : [];
+  let s = `<svg viewBox="0 0 ${OS.W * C + 2 * P} ${OS.H * C + 2 * P}" role="img" aria-label="Floor plan, ${OS.W} rooms by ${OS.H}. You are in row ${Math.floor(b.pos / OS.W) + 1}, room ${b.pos % OS.W + 1}. The records room is in row ${Math.floor(b.goal / OS.W) + 1}, at the far right.">`;
+  for (let i = 0; i < OS.W * OS.H; i++) { const go = nb.includes(i); s += `<rect ${go ? `data-room="${i}" style="cursor:pointer"` : ""} x="${cx(i) - 24}" y="${cy(i) - 24}" width="48" height="48" rx="7" fill="var(${i === b.pos ? "--card" : "--chip"})" stroke="var(${go ? "--acc" : "--line"})" stroke-width="${go ? 2 : 1}"/>`; }
+  for (const k in b.doors) { const [a, c] = k.split("-").map(Number), x = (cx(a) + cx(c)) / 2, y = (cy(a) + cy(c)) / 2, v = c - a !== 1, d = b.open[k] ? 0 : b.doors[k]; s += `<rect x="${x - (v ? 9 : 5)}" y="${y - (v ? 5 : 9)}" width="${v ? 18 : 10}" height="${v ? 10 : 18}" rx="2" fill="var(${d ? "--s2" : "--mute"})" pointer-events="none"/>${d ? `<text x="${x}" y="${y + 3.5}" font-size="9.5" font-weight="700" text-anchor="middle" fill="var(--card)" pointer-events="none">${d === 3 ? "L2" : d === 1 ? "L" : "2"}</text>` : ""}`; }
+  if (b.path.length > 1) s += `<polyline points="${b.path.map(i => cx(i) + "," + cy(i)).join(" ")}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity=".45" pointer-events="none"/>`;
+  for (let i = 0; i < OS.W * OS.H; i++) { const t = i === b.goal ? "records" : i === b.start ? "way in" : (all ? b.cams.includes(i) : osSeesCam(b, i)) ? "watched" : b.trips.includes(i) && (all || b.looked[i] || b.hit.includes(i)) ? "tripwire" : b.looked[i] && live ? "clear" : ""; if (t) s += `<text x="${cx(i)}" y="${cy(i) + 19}" font-size="10" text-anchor="middle" fill="var(${t === "watched" || t === "tripwire" ? "--bad" : "--ink2"})" ${t === "watched" || t === "tripwire" ? 'font-weight="700"' : ""} pointer-events="none">${t}</text>`; }
+  return `<div style="max-width:460px;margin:0 auto">${s}<circle cx="${cx(b.pos)}" cy="${cy(b.pos) - 4}" r="8" fill="var(--acc)" stroke="var(--card)" stroke-width="2" pointer-events="none"/></svg></div>`;
+}
+const osDesc = (D, w) => OS_K.filter(k => D[k]).map(k => `${OSN[k].toLowerCase()} (${OSX[k][D[k]]})`).join(", ") || "nothing special";
+const osDir = (b, j) => ({ [-OS.W]: "Up", 1: "Right", [OS.W]: "Down", [-1]: "Left" })[j - b.pos];
+const osEnd = b => ({ in: `You reached the records room after ${b.hr} hours, with noise at ${b.noise.toFixed(1)} of ${osCap(b.D)}.`, caught: `You were caught after ${b.hr} hours. ${b.say}`, time: `After ${b.hr} hours, the time in your contract ran out.`, quit: "You called it off." })[b.out];
+const playSide = () => {
+  const g = G; $("pGo").classList.add("hide"); $("pNote").innerHTML = ""; $("pBrief").classList.toggle("hide", g.t > 0);
+  if (g.n < 2) {
+    const b = g.b[g.n], cap = osCap(b.D), old = g.n && b.path.length === 1 && !b.hr ? g.b[0] : null, rate = osRate(b.D);
+    $("pPace").innerHTML = pace(b.noise, cap, `Night ${g.n + 1} of 2 · hour ${Math.round(b.hr)} of ${OS.limit}`, `noise ${b.noise.toFixed(1)}, caught at ${cap}`);
+    $("pState").innerHTML = (old ? note(`<b>Night 1:</b> ${osEnd(old)}`) : b.say ? note(b.say, /tripwire\. |watched|says no/.test(b.say + " ") ? "bad" : "") : "") + `<h2>${g.n ? "Night 2: another building" : "Night 1: the first building"}</h2><p class="sub" style="margin-top:0">The owner says it has ${osDesc(b.D)}.${b.who === 2 ? " Tonight you carry a real staff badge, so second checks let you through." : ""} Just being inside makes ${rate.toFixed(2)} noise an hour.</p>` + osMap(b, true) + `<p class="sub">Tap a room next to yours, or use the buttons. L is a locked door and 2 is a second check. Watched rooms show up from next door. Tripwires stay hidden until you look.</p>`;
+    const nx = osNb(b, b.pos).map(j => { const d = osDoor(b, b.pos, j), k = osKey(b.pos, j), lk = d & 1 && !b["L" + k], h = 1 + (lk ? OS.lockH : 0) + (d & 2 ? OS.chkH : 0), w = [j === b.goal ? "the records room" : b.path.includes(j) ? "back the way you came" : "", lk ? "locked" : "", d & 2 ? `second check, ${pct(OS.chkP)} chance` : "", osSeesCam(b, j) ? "watched" : "", b.trips.includes(j) && (b.looked[j] || b.hit.includes(j)) ? (b.hit.includes(j) ? "tripwire, already set off" : "tripwire") : "", b.looked[j] && !b.trips.includes(j) ? "nothing hidden" : ""].filter(Boolean).join(", "); return `<button type="button" class="fork" data-go2="${j}"><span>${osDir(b, j)}${w ? `: ${w}` : ""}</span><small>${h} h</small></button>`; }).join("");
+    $("pCtl").innerHTML = `<div style="font-weight:600;font-size:14px">Which way?</div>${nx}<button type="button" class="fork" data-os="look"><span>Look for tripwires in the next rooms</span><small>${OS.look} h</small></button><button type="button" class="fork" data-os="wait"><span>Sit still (${OS.calm} less noise, but the hours still count)</span><small>${OS.wait} h</small></button>`;
+    document.querySelectorAll("[data-go2],[data-room]").forEach(e => e.onclick = () => act(["go", +(e.dataset.go2 ?? e.dataset.room)])); document.querySelectorAll("[data-os]").forEach(e => e.onclick = () => act([e.dataset.os]));
+  } else {
+    const L = g.tests.length; if (!osPick || osPick.g !== g) osPick = { g, s: L ? g.tests[L - 1] : "00000" };
+    $("pPace").innerHTML = pace(L, 3, "The owner's budget", `${L} of 3 plans tested`);
+    $("pState").innerHTML = (L ? "" : note(`<b>Night 2:</b> ${osEnd(g.b[1])}`)) + `<h2>Now you advise the owner</h2><p style="margin-top:0">This owner worries most about <b>${OSW[g.who]}</b>. ${OSWT[g.who]}</p><p>You have <b>${g.budget} points</b> to spend. Each step costs 1, except ${OSN[OS_K[g.dear]].toLowerCase()}, which cost${/s$/.test(OSN[OS_K[g.dear]]) ? "" : "s"} 2 a step in this building. You can test up to three plans, each against 600 break-ins. Your best one counts.</p>` + (L ? `<table><tr><th>Plan</th><th>Stopped</th></tr>${g.tests.map(s => `<tr><td>${OS_K.map((k, i) => +s[i] ? `${OSN[k].toLowerCase()} ${s[i]}` : "").filter(Boolean).join(", ") || "nothing"}</td><td><b>${osStop(g.who, s)}%</b></td></tr>`).join("")}</table>` : "");
+    const cost = osCost(g, osPick.s), row = (k, i) => `<div class="ctl"><span class="lbl">${OSN[k]}</span><span class="sub">Now: ${OSX[k][+osPick.s[i]]}.</span><div class="chips" style="margin-top:6px" role="group" aria-label="${OSN[k]}">${[0, 1, 2].map(v => { const s = osPick.s.slice(0, i) + v + osPick.s.slice(i + 1); return `<button type="button" class="chip" data-lv="${s}" aria-pressed="${+osPick.s[i] === v}" ${osCost(g, s) > g.budget ? "disabled" : ""}>${v ? `Step ${v}` : "None"}</button>`; }).join("")}</div></div>`;
+    $("pCtl").innerHTML = OS_K.map(row).join("") + `<p><b>${cost} of ${g.budget}</b> points spent.</p><button type="button" class="big" id="osTest" ${g.tests.includes(osPick.s) ? "disabled" : ""}>${g.tests.includes(osPick.s) ? "You've tested this plan" : "Test this plan"}</button>${L ? '<div style="height:8px"></div><button type="button" class="ghost" id="osSign" style="width:100%">Go with my best plan</button>' : ""}`;
+    document.querySelectorAll("[data-lv]").forEach(e => e.onclick = () => { osPick.s = e.dataset.lv; const y = scrollY; playSide(); advise(); window.scrollTo(0, y); });
+    $("osTest").onclick = () => act(["plan", osPick.s]); if (L) $("osSign").onclick = () => act(["sign"]);
+  }
+  $("pChartH").textContent = g.n < 2 ? "Noise by hour" : "Where your nights went"; $("pChart").innerHTML = g.n < 2 ? `<p class="sub" style="margin:0">Watched rooms add ${OS.watchN} noise, a tripwire adds ${OS.tripN} and a failed second check adds ${OS.chkN}. A locked door makes no noise, but it takes ${OS.lockH} hours, and the hours add up when someone is listening.</p>` : g.b.map((b, i) => `<p class="sub"><b>Night ${i + 1}.</b> ${osEnd(b)}</p>${osMap(b, false, true)}`).join("");
+  if (g.n < 2) $("pChartH").textContent = "What makes noise";
+};
+PLAY.v0 = playSide; NAIVE.v0 = "straight in, then buy locks";
+COACH.v0 = g => { const a = osExpert(g); if (g.n < 2) { const b = g.b[g.n]; return a[0] === "look" ? "The expert would <b>look first</b>. There are hidden tripwires left, and one costs more noise than the time to check." : a[0] === "wait" ? "The expert would <b>sit still</b>. The next step could get you caught from here." : `The expert would go <b>${osDir(b, a[1]).toLowerCase()}</b>, on the quietest short route it can see.`; }
+  return a[0] === "sign" ? "The expert would <b>go with this plan</b>." : `The expert would buy <b>${osDesc(osD(a[1]))}</b>. Together they stop ${osStop(g.who, a[1])}% of break-ins by ${OSW[g.who]}.`; };
+NUDGE.v0 = g => { if (g.n < 2) { const b = g.b[g.n], c = osCap(b.D); return b.noise > c - 2.2 ? "One more loud room would get you caught." : b.hr > OS.limit - 12 ? "Your contract runs out soon." : null; }
+  const s = osPick && osPick.g === g ? osPick.s : "00000", v = OS_K.map((_, i) => +s[i]); if (g.who === 2 && v[1]) return "This intruder has a real badge. What does a second check do to them?"; if (v[0] && !v[2] && !v[3]) return "Locks buy time. Who would notice during that time?"; if (osCost(g, s) && osCost(g, s) < g.budget) return "You have points left to spend."; return null; };
+GAUGES.v0 = g => { const S = osStop(g.who, osBest(g)), N = (b, i) => ({ name: `Night ${i + 1}`, v: b.out === "in" ? 1 : 0, good: 1, ok: 1, hi: true, show: b.out === "in" ? `in after ${Math.round(b.hr)} hours, noise ${b.noise.toFixed(1)} of ${osCap(b.D)}` : b.out === "caught" ? `caught at hour ${Math.round(b.hr)}` : "ran out of time", dir: "Ideally in, quickly and quietly.", why: b.out === "in" ? "Each of those hours was a chance for someone to notice you." : "Good news for the owner: something here worked." });
+  return [N(g.b[0], 0), N(g.b[1], 1), { name: "Break-ins your plan stops", v: osTop(g) / Math.max(1, S), good: 0.95, ok: 0.7, hi: true, show: `${osTop(g)}% (best possible for this budget ${S}%)`, dir: "Higher is better.", why: "Tested against 600 simulated break-ins." }, { name: "Plans tested", v: g.tests.length, good: 3, ok: 2, hi: false, show: g.tests.length + " of 3", dir: "Any number is fine.", why: "Testing is how you find out which ideas only sounded good." }]; };
+REVEAL.v0 = g => { const s = osBest(g), w = g.who, T = [["Two lines of locks, nothing else", "20000"], ["Most watching, nothing else", "00200"], ["Both together", "20200"], ["Tripwires, nothing else", "00020"], ["Watching and tripwires", "00220"], ["Second checks, nothing else", "02000"], ["Fastest response, nothing else", "00002"]];
+  $("dRevealH").textContent = "What stops them, and what doesn't"; $("dReveal").innerHTML = `<p style="margin-top:0">Best plan for this budget: <b>${osDesc(osD(s))}</b>. It stops ${osStop(w, s)}%.</p><table><tr><th>Against ${OSW[w]}</th><th>Stopped</th></tr>${T.map(([n, k]) => `<tr><td>${n}</td><td>${osStop(w, k)}%</td></tr>`).join("")}</table>${g.b.map((b, i) => `<h2 style="margin-top:16px">Night ${i + 1}</h2><p class="sub">${osEnd(b)} The building had ${osDesc(b.D)}.</p>${osMap(b, false, true)}`).join("")}`; };
+LESSON.v0 = g => { const w = g.who, k = c => osStop(w, c); return `<p>${k("20000") < 5 ? "Locks alone stopped almost nobody. They made the job longer, and nobody was there to use the time. " : ""}Watching alone stopped ${k("00200")}% of break-ins by ${OSW[w]}, and watching with two lines of locks stopped ${k("20200")}%. ${w === 2 ? "Second checks did nothing here, because this person was supposed to have a badge. What catches an insider is noticing something that doesn't fit, such as a tripwire no one has a reason to touch." : w === 1 ? "A patient spy steps around what they can see, so the strongest pair is people watching and traps that can't be seen." : "A crew in a hurry doesn't stop to look, so every extra check and hidden trap costs them."}</p><p><b>Carry this out:</b> when you plan a defense, ask two questions about each part. How much time does it cost an intruder, and who will notice during that time? A delay that nobody is watching is only a delay.</p>`; };
 function chart(el, series, o) {
   o = o || {};
   if (!series.length || !series[0].vals.length) { el.innerHTML = '<p class="sub">The chart fills in as you play.</p>'; return; }
