@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T03:34:44Z
+Generated (UTC): 2026-12-28T03:41:55Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -38,7 +38,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Held Breath](held-breath.html) | Five dreams of flying, one thumb. Hold to be lifted, let go to sink, and learn how each one answers. | ARCD-20261228-0310Z |
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
 | [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261228-0019Z |
-| [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261227-2249Z |
+| [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and a good clock, then find a hidden island by its birds and swells. | ARCD-20261228-0341Z |
 | [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261227-2249Z |
 | [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261227-2249Z |
 | [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |

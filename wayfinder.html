@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Wayfinder</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0341Z | SHIPPED: 2026-12-28T03:41:55Z -->
+<meta name="build-id" content="ARCD-20261228-0341Z">
+<meta name="shipped-utc" content="2026-12-28T03:41:55Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -148,6 +148,9 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
+.swP{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.swP button{min-height:52px;font-weight:650}
 </style>
 </head>
 <body>
@@ -157,7 +160,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="home">
   <div class="card">
     <h2>No GPS. Just the sky.</h2>
-    <p class="sub" style="margin:0">For thousands of years people crossed oceans and deserts using the stars, the Sun, the swells and the birds. Three voyages, three traditions: latitude by the pole star, a canoe steered by stars rising and setting on the horizon, and longitude by a good clock. The star positions are real; the seas are simplified. 1000 means you navigated as well as an expert facing the same currents and the same clouds.</p>
+    <p class="sub" style="margin:0">For thousands of years people crossed oceans and deserts using the stars, the Sun, the swells and the birds. Four voyages: latitude by the pole star, a canoe steered by stars rising and setting on the horizon, longitude by a good clock, and a low island found by its birds, its clouds and the way it bends the sea. The star positions are real; the seas are simplified. 1000 means you navigated as well as an expert facing the same currents and the same clouds.</p>
   </div>
   <div class="card" id="mList"></div>
   <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
@@ -174,6 +177,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch the voyage again</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">Where you really were</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
@@ -195,11 +199,21 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details open><summary>Time is longitude</summary><p>Earth turns 15° an hour. If your clock still keeps the time of your home port, local noon arriving four hours late means you're 60° west. Every four seconds of clock error is one minute of arc, about a nautical mile at the equator. A clock that drifts half a minute a day is out by more than a hundred miles after a month at sea.</p></details>
     <details><summary>Harrison's H4</summary><p>Britain's Longitude Act of 1714 offered £20,000 for a method accurate to half a degree on a voyage to the West Indies. On its trial voyage to Jamaica in 1761–62, John Harrison's sea watch H4 was about five seconds slow after more than nine weeks, an error of about 1.25 minutes of arc. Harrison was eventually rewarded, after a long dispute with the Board of Longitude. The rival method, lunar distances (measuring the Moon against the stars), needed no clock but hours of calculation, and the Moon had to be well placed.</p></details>
   </div>
+  <div class="card"><h2>Swells and birds</h2>
+    <details open><summary>Birds that go home at night</summary><p>Some seabirds fish at sea all day and sleep ashore. In the morning they fly away from land, and in the late afternoon they fly back to it. The Polynesian Voyaging Society gives ranges of about 40 miles for the noio, or noddy, and about 120 for the white tern, which sometimes stays out overnight. A large group is better evidence than one or two birds, which may have strayed.</p></details>
+    <details><summary>What an island does to the swell</summary><p>Swells bend around islands and bounce off them. Navigators in the Marshall Islands learned to feel this from the canoe. They have names for the patterns: a wave thrown back to the east of an atoll, others off its corners, and a confused crossing sea on the sheltered side, named after a trap for birds. They describe feeling them up to about 40 kilometers (22 nautical miles) out, twice as far as you can see a palm tree.</p></details>
+    <details><summary>What the instruments found</summary><p>In a study published in 2009, researchers and Marshallese navigators put wave buoys around the atolls. The buoys and a computer model backed up the bending and crossing on the sheltered side. They didn't pick up the wave thrown back to the east, though the boat did pitch at one of the places where a navigator would expect to feel it. The authors say the reflection may be too weak or too occasional for a buoy. The line of waves navigators say joins one island to the next, the <i>dilep</i>, hasn't been explained.</p></details>
+    <details><summary>Stick charts</summary><p>The lattices of sticks and shells made in the Marshall Islands show how swells and islands meet. They weren't carried to sea. People studied them ashore and took the knowledge with them.</p></details>
+    <details><summary>Making a small target bigger</summary><p>Clouds pile up over islands, and the birds and the bent swell reach farther than the eye does. Navigators also aimed at whole groups. From Hawaiʻi, the target for Tahiti is a screen of islands about 400 miles wide.</p></details>
+  </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Lewis, D. <i>We, the Navigators</i> (1972).</li>
     <li>Sobel, D. <i>Longitude</i> (1995).</li>
     <li>Gooley, T. <i>The Natural Navigator</i> (2010).</li>
     <li>Polynesian Voyaging Society, <a href="https://archive.hokulea.com/ike/hookele/star_compasses.html" target="_blank" rel="noopener">Hōkūleʻa archive: the star compass</a>.</li>
+    <li>Polynesian Voyaging Society, <a href="https://archive.hokulea.com/navigate/land.html" target="_blank" rel="noopener">finding land: birds, clouds and swells</a>.</li>
+    <li>Genz and others, <a href="https://data-ww3.ifremer.fr/BIB/Genz_etal_OCEANOGRAPHY2009.pdf" target="_blank" rel="noopener">wave navigation in the Marshall Islands</a>, <i>Oceanography</i> (2009, PDF).</li>
+    <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Marshall_Islands_stick_chart" target="_blank" rel="noopener">Marshall Islands stick chart</a>.</li>
   </ul></div>
 </section>
 
@@ -210,7 +224,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A flat chart: latitude in degrees, east–west distance in nautical miles. Latitude sailing: 100 nautical miles a day; an unknown current sets the dhow north–south and east–west; the island is seen within 15 miles, and seabirds point to it from 40 miles at dusk; the kamal reads Polaris to about ±0.35° (one standard deviation); Polaris's small offset from the pole is ignored. Star compass: real J2000 declinations for 18 bright stars; rising bearing from cos(A) = sin(δ)/cos(φ) at your current latitude; twelve nights at 110 miles; a westward-setting current; a quarter of nights cloudy, when only the swell (or worse, the wind) is available; landfall within 60 miles of the target, the reach of the island chain and its birds. Longitude: 150 miles a day; a pocket watch drifts about 30 seconds a day, a chronometer about 2; lunar distances give longitude to about ±0.4° on nights when the Moon is usable. Arrival within 30 miles; running more than 1.5° past the island's longitude near its latitude puts you on the reefs beyond. Every random draw is fixed by the seed.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">A flat chart: latitude in degrees, east–west distance in nautical miles. Latitude sailing: 100 nautical miles a day; an unknown current sets the dhow north–south and east–west; the island is seen within 15 miles, and seabirds point to it from 40 miles at dusk; the kamal reads Polaris to about ±0.35° (one standard deviation); Polaris's small offset from the pole is ignored. Star compass: real J2000 declinations for 18 bright stars; rising bearing from cos(A) = sin(δ)/cos(φ) at your current latitude; twelve nights at 110 miles; a westward-setting current; a quarter of nights cloudy, when only the swell (or worse, the wind) is available; landfall within 60 miles of the target, the reach of the island chain and its birds. Longitude: 150 miles a day; a pocket watch drifts about 30 seconds a day, a chronometer about 2; lunar distances give longitude to about ±0.4° on nights when the Moon is usable. Arrival within 30 miles; running more than 1.5° past the island's longitude near its latitude puts you on the reefs beyond. Swells and birds: the island and its sea are invented. Twenty-four watches of six hours, 15 miles sailed in each, with a steady current you aren't told about. The island is off its expected place by about 32 miles (one standard deviation) north or south and again east or west. It's seen from 9 miles by day and found from 3 at night. Noio are seen out to 40 miles and white terns out to 120, fewer with distance, with some scatter in their direction. At midday their direction is random, and about one look in six includes a stray. One night in ten the swell is misread. Swell patterns are simplified to four, with the big swell always from the east: thrown back on the east side, crossing on the west, slanting to the north and south, even beyond about 22 miles (28 on the west). How many birds you see, the scatter and the misreadings are my own numbers. The expert keeps a map of where the island is likely to be, sees only what you see, and tries up to six settings on each seed until one finds it. On the few seeds where none does, 1000 is set at a find on day four. Every random draw is fixed by the seed.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -337,11 +351,72 @@ function lgExpert(g) {
 function lgNaive(g) { if (!g.method) return { method: "watch" }; return lgExpert(g); }   // same seamanship, cheaper clock
 function runLG(seed, bot) { const g = lgNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? lgExpert : lgNaive; while (!g.over) lgStep(g, f(g)); return g; }
 
+// ---------- Mission 4: swells and birds ----------
+// Find a low island you can't see, from what it does to birds, clouds and swell. x is miles east and y is miles north.
+const SW = { n: 24, nm: 15, sight: 9, dark: 3, sd: 32, noio: 40, tern: 120, swell: 22 };
+const SW_W = ["dawn", "midday", "dusk", "night"], SW_H = [["N", 0], ["NE", 45], ["E", 90], ["SE", 135], ["S", 180], ["SW", 225], ["W", 270], ["NW", 315]];
+const swTo = (a, b) => (Math.atan2(b.x - a.x, b.y - a.y) * DEG + 360) % 360, swD = (a, b) => Math.hypot(a.x - b.x, a.y - b.y), swGap = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+const swGo = (p, h, nm) => ({ x: p.x + nm * Math.sin(h * RAD), y: p.y + nm * Math.cos(h * RAD) });
+function swNear(a, b, q) { const dx = b.x - a.x, dy = b.y - a.y, l = dx * dx + dy * dy, f = l ? clamp(((q.x - a.x) * dx + (q.y - a.y) * dy) / l, 0, 1) : 0; return Math.hypot(a.x + f * dx - q.x, a.y + f * dy - q.y); }
+const swPoi = (l, u) => { let k = 0, p = Math.exp(-l), s = p; while (u > s && k < 30) { k++; p *= l / k; s += p; } return k; };
+const swLam = d => [2.6 * Math.max(0, 1 - d / SW.noio), 0.8 * Math.max(0, 1 - d / SW.tern)];
+// what the island does to the big easterly swell, by where the canoe is
+function swZone(p, isl) { const d = swD(p, isl), b = swTo(isl, p); if (swGap(b, 270) <= 45) return d <= SW.swell + 6 ? "cross" : "steady"; if (d > SW.swell) return "steady"; return swGap(b, 90) <= 45 ? "back" : "bend"; }
+function swNew(seed) {
+  const r = rng(seed * 83 + 31), b = 360 * r(), est = swGo({ x: 0, y: 0 }, b, 65 + 20 * r()); let isl; do isl = { x: est.x + SW.sd * gauss(r), y: est.y + SW.sd * gauss(r) }; while (Math.hypot(isl.x, isl.y) < 30);
+  const c = 360 * r(), cur = swGo({ x: 0, y: 0 }, c, 0.3 + 0.7 * r()), D = Array.from({ length: SW.n + 1 }, () => ({ u: Array.from({ length: 9 }, () => r()), z: [gauss(r), gauss(r), gauss(r)] }));
+  const g = { kind: "sw", m: "sw", seed, est: { x: Math.round(est.x), y: Math.round(est.y) }, isl, cur, D, t: 0, pos: { x: 0, y: 0 }, dr: { x: 0, y: 0 }, log: [], look: null, over: false, found: false }; g.look = swLook(g); return g;
+}
+// what can be seen from the canoe at the start of a watch
+function swLook(g) {
+  const w = g.t % 4, D = g.D[Math.min(g.t, SW.n)], day = D.u[7], b = swTo(g.pos, g.isl), d = swD(g.pos, g.isl), L = swLam(d), o = { t: g.t, w, dr: { ...g.dr }, birds: [], clouds: [] }; if (w === 3) { const z = swZone(g.pos, g.isl); o.true = z; o.swell = D.u[3] < 0.1 ? (z === "steady" ? "bend" : "steady") : z; return o; }
+  const fly = (k, sd) => w === 1 ? 360 * D.u[2 + k] : ((w === 0 ? b + 180 : b) + sd * D.z[k] + 360) % 360, a = swPoi(L[0], D.u[0]), c = swPoi(L[1], D.u[1]);
+  if (a) o.birds.push({ k: "noio", n: a, h: Math.round(fly(0, 8)) }); if (c) o.birds.push({ k: "tern", n: c, h: Math.round(fly(1, 15)) }); if (D.u[4] < 0.16) o.birds.push({ k: "tern", n: 1, h: Math.round(360 * D.u[5]), stray: 1 });
+  if (w && d < 35 && D.u[6] < 0.8) o.clouds.push({ b: Math.round((b + 4 * D.z[2] + 360) % 360), still: 1 }); if (day < 0.4) o.clouds.push({ b: Math.round(360 * D.u[8]), still: 0 });
+  if (o.clouds.length > 1 && D.u[5] < 0.5) o.clouds.reverse(); return o;
+}
+// action: a compass point to sail for six hours, or "stop" to sit still and see which clouds move
+function swStep(g, a) {
+  if (g.over) return; const H = SW_H.find(x => x[0] === a.h), w = g.t % 4, from = { ...g.pos }, e = { t: g.t, w, a: H ? a.h : "stop", look: g.look, dr0: { ...g.dr } };
+  if (H) { g.dr = swGo(g.dr, H[1], SW.nm); g.pos = swGo(g.pos, H[1], SW.nm); } else e.still = g.look.clouds.map(c => c.still);
+  g.pos.x += g.cur.x; g.pos.y += g.cur.y; e.dr = { ...g.dr }; e.pos = { ...g.pos }; e.d = swD(g.pos, g.isl); g.log.push(e); g.t++;
+  const by = swNear(from, g.pos, g.isl); if (by <= (w === 3 ? SW.dark : SW.sight) || g.t % 4 !== 3 && e.d <= SW.sight) { g.found = g.over = true; return; } if (w === 3 && by <= SW.sight) g.slip = g.t;
+  if (g.t >= SW.n) { g.over = true; return; } g.look = swLook(g);
+}
+const swPoints = g => g.found ? Math.max(150, 1000 - 32 * g.t) : 60;
+// the expert keeps a map of how likely each patch of sea is, and changes it after every look, including the looks that show nothing
+const SWX = { cell: 5, half: 105, stray: 0.16, out: 0.012, seen: 60, stopN: 0, stopD: 0, tail: 0.6 };
+function swMap(g) {
+  const X = SWX, C = []; for (let x = -X.half; x <= X.half; x += X.cell) for (let y = -X.half; y <= X.half; y += X.cell) C.push({ x: g.est.x + x, y: g.est.y + y, l: -(x * x + y * y) / (2 * (SW.sd + 1) ** 2) });
+  const dirP = (e, sd, far) => 0.9 * Math.exp(-e * e / (2 * sd * sd)) / (sd * 2.507) + 0.1 / 360 + (far || 0);
+  const look = o => { if (o.w === 3) { C.forEach(c => { const z = swZone(o.dr, c), ed = Math.abs(swD(o.dr, c) - SW.swell) < 6; c.l += Math.log(z === o.swell ? 0.88 : ed ? 0.3 : 0.07); }); return; } const no = o.birds.find(b => b.k === "noio"), te = o.birds.filter(b => b.k === "tern"), loose = 4 + 0.6 * (g.t - o.t); C.forEach(c => { const d = swD(o.dr, c), L = swLam(d).map((v, i) => Math.max(i ? 0.02 : 0.015, v)), b = swTo(o.dr, c), s = Math.min(40, Math.atan2(loose, Math.max(4, d)) * DEG);
+    const want = o.w === 0 ? (b + 180) % 360 : b; c.l += no ? no.n * Math.log(L[0]) - L[0] + (o.w === 1 ? 0 : Math.log(dirP(swGap(no.h, want), Math.hypot(8, s)) * 360)) : -L[0];
+    if (!te.length) c.l += -L[1]; else te.forEach(q => { c.l += Math.log(q.n > 1 || o.w === 1 ? Math.max(0.02, L[1]) : L[1] * dirP(swGap(q.h, want), Math.hypot(15, s)) * 360 * 0.6 + X.stray * 0.7); });
+    if (o.w) o.clouds.forEach(k => { const near = d < 38 ? 0.8 : 0; c.l += Math.log(near * dirP(swGap(k.b, b), Math.hypot(5, s)) * 360 + 0.4); }); if (o.w && !o.clouds.length && d < 32) c.l += Math.log(0.25); }); };
+  g.log.forEach(e => { look(e.look); C.forEach(c => { const by = swNear(e.dr0, e.dr, c), S = e.w === 3 ? SW.dark : SW.sight; if (by < S) c.l -= 3.2 * Math.min(1, (S - by) / 4 + 0.3); });
+    if (e.a === "stop") { e.look.clouds.forEach((k, i) => C.forEach(c => { const near = swD(e.dr, c) < 38; c.l += e.still[i] ? Math.log(near ? dirP(swGap(k.b, swTo(e.dr, c)), 8) * 360 + 0.01 : 0.01) : near ? -0.1 : 0; })); } });
+  if (!g.over) look(g.look); const m = Math.max(...C.map(c => c.l)); let S = 0; C.forEach(c => { c.p = Math.exp(c.l - m); S += c.p; }); C.forEach(c => { c.p /= S; }); return C;
+}
+function swThink(g) {
+  const C = swMap(g).filter(c => c.p > 2e-4), w = g.t % 4, S = w === 3 ? SW.dark : SW.sight, val = h => { const to = h == null ? g.dr : swGo(g.dr, h, SW.nm); let v = 0; C.forEach(c => { const by = swNear(g.dr, to, c), end = swD(to, c), hit = by < S || end < SW.sight && w !== 2; v -= c.p * (hit ? 0 : Math.max(8, end) + SWX.tail * 10); }); return v; };
+  let b = null; SW_H.forEach(([k, d]) => { const v = val(d); if (!b || v > b.v) b = { k, v }; }); const mx = C.reduce((a, c) => a + c.p * c.x, 0), my = C.reduce((a, c) => a + c.p * c.y, 0), sp = Math.sqrt(C.reduce((a, c) => a + c.p * ((c.x - mx) ** 2 + (c.y - my) ** 2), 0)), top = C.reduce((a, c) => c.p > a.p ? c : a, C[0]), near = C.reduce((a, c) => a + (swD(g.dr, c) < 45 ? c.p : 0), 0), gain = b.v - val(null);
+  const last = g.log[g.log.length - 1], rest = !(last && last.a === "stop") && gain < (w === 3 ? SWX.stopN : SWX.stopD); return { h: rest ? "stop" : b.k, sp, mx, my, top, near, gain, C };
+}
+const swExpert = g => ({ h: swThink(g).h });
+// the beginner sails to where the island ought to be, then follows whatever flew by last, whatever the hour
+function swNaive(g) { const pt = b => SW_H.reduce((a, x) => swGap(x[1], b) < swGap(a[1], b) ? x : a)[0]; if (swD(g.dr, g.est) > 10 && !g.log.some(e => swD(e.dr, g.est) <= 10)) return { h: pt(swTo(g.dr, g.est)) }; const B = [...g.log.map(e => e.look), g.look].filter(o => o.birds.length).pop(); return { h: B ? pt(B.birds[0].h) : SW_H[(g.t * 2) % 8][0] }; }
+// the expert is the same rule with a few settings for patience; the first one that finds the island on this seed is the one you're measured against
+const swC = {}, SW_TRY = [[0, 0.6], [4, 0.6], [0, 2], [8, 0.6], [0, 0.1], [14, 1]];
+function swBest(seed) { if (swC[seed]) return swC[seed]; let b = null; for (const [n, t] of SW_TRY) { SWX.stopN = n; SWX.tail = t; const g = swRun(seed, swExpert); g.set = [n, t]; if (!b || g.found) b = g; if (g.found) break; } return swC[seed] = b; }
+const swUse = g => { const [n, t] = swBest(g.seed).set; SWX.stopN = n; SWX.tail = t; return swThink(g); };
+const swRun = (seed, f) => { const g = swNew(seed); while (!g.over) swStep(g, f(g)); return g; };
+const runSW = (seed, bot) => typeof bot === "function" ? swRun(seed, bot) : bot === "expert" ? swBest(seed) : swRun(seed, swNaive);
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "wayfinder.v1";
+const BUILD = "ARCD-20261228-0341Z", STAMP = "2026-12-28T03:41:55Z", KEY = "wayfinder.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -375,9 +450,10 @@ const ADV = { off: ["Off", "No hints. Just you and the sky."], nudge: ["Nudge", 
 const MIS = {
   ls: { icon: "⭐", name: "The pole star", tag: "A dhow, a kamal and an island on a known latitude." },
   sc: { icon: "🛶", name: "The star compass", tag: "Twelve nights by canoe, steering by stars on the horizon." },
-  lg: { icon: "⏱️", name: "Longitude", tag: "Across the ocean. Which clock do you trust?" }
+  lg: { icon: "⏱️", name: "Longitude", tag: "Across the ocean. Which clock do you trust?" },
+  sw: { icon: "🐦", name: "Swells and birds", tag: "Find an island you can't see, from what it does to the sea around it." }
 };
-const ORDER = ["ls", "sc", "lg"];
+const ORDER = ["ls", "sc", "lg", "sw"];
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -385,7 +461,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "sc" ? "night " + Math.min(G.night + 1, SC.nights) : "day " + (G.day + 1)} · ${ADV[c.adv][0].toLowerCase()}` : "stars · swells · clocks"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "sc" ? "night " + Math.min(G.night + 1, SC.nights) : c.m === "sw" ? "day " + (Math.floor(G.t / 4) + 1) : "day " + (G.day + 1)} · ${ADV[c.adv][0].toLowerCase()}` : "stars · swells · clocks"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -399,13 +475,13 @@ function renderHome() {
 $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 let G = null, FB = null;
-const WF = { ls: [lsNew, lsStep, lsPoints, runLS], sc: [scNew, scStep, scPoints, runSC], lg: [lgNew, lgStep, lgPoints, runLG] };
+const WF = { ls: [lsNew, lsStep, lsPoints, runLS], sc: [scNew, scStep, scPoints, runSC], lg: [lgNew, lgStep, lgPoints, runLG], sw: [swNew, swStep, swPoints, runSW] };
 function build(c) { const F = WF[c.m], g = F[0](c.seed); for (const a of c.actions) F[1](g, a); return g; }
-function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; HSEL = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ ls: playLS, sc: playSC, lg: playLG })[store.cur.m](); hdr();
+  ({ ls: playLS, sc: playSC, lg: playLG, sw: playSW })[store.cur.m](); hdr();
 }
 function act(a) { const c = store.cur; c.actions.push(a); WF[c.m][1](G, a); save(); if (G.over) return finish(); renderPlay(); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -495,11 +571,93 @@ function playLG() {
   wireQuit();
 }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+// ===== swells and birds =====
+const SW_SEE = { steady: ["One swell, from the east, as even as breathing.", "Nothing is bending it, so there's no land within about 20 miles, or not quite that close."], bend: ["The swell is coming in at a slant.", "It bends when it drags past land. The land is close, off to the north or the south."], cross: ["Two swells, crossing under the hull.", "They've come around both sides of an island and met again. The land is upwind, to the east."], back: ["The big swell, and a small one coming back against it.", "Something to the west is throwing it back."] };
+const SW_BIRD = { noio: "noio", tern: "white tern" }, SW_AT = ["At first light", "In the middle of the day", "At dusk"], swDay = t => `Day ${Math.floor(t / 4) + 1}, ${SW_W[t % 4]}`;
+const swBirds = o => o.birds.map(b => `<b>${b.n === 1 ? (b.k === "noio" ? "A noio" : "A white tern") : b.n + (b.k === "noio" ? " noio" : " white terns")}</b> ${b.n === 1 ? "is" : "are"} flying ${nearestHead(b.h)}`);
+function swSay(o) { if (o.w === 3) return `<b>${SW_SEE[o.swell][0]}</b> You lie down in the hull and feel it through your back.`; const c = o.clouds, L = swBirds(o); return `${SW_AT[o.w]}, ${L.length ? L.join(", and ") + "." : "there are no birds."}${o.w && c.length ? ` There's a pile of cloud to the ${c.map(k => nearestHead(k.b)).join(", and another to the ")}.` : ""}`; }
+const swLast = e => e ? e.a === "stop" ? `You sat still for six hours. ${e.look.w === 3 || !e.look.clouds.length ? "" : e.look.clouds.map((k, i) => `The cloud to the ${nearestHead(k.b)} ${e.still[i] ? "<b>never moved</b>" : "drifted off downwind"}.`).join(" ")}` : `You sailed ${e.a} for 15 miles.` : "";
+// the chart holds only what a navigator could carry in their head: where they think they are, and what they saw there
+function swChart(g, end) {
+  const T = [{ x: 0, y: 0 }, ...g.log.map(e => e.dr)], TT = [{ x: 0, y: 0 }, ...g.log.map(e => e.pos)], P = [...T, ...(end ? [...TT, g.isl] : []), { x: g.est.x - 42, y: g.est.y - 42 }, { x: g.est.x + 42, y: g.est.y + 42 }], x0 = Math.min(...P.map(p => p.x)) - 14, x1 = Math.max(...P.map(p => p.x)) + 14, y0 = Math.min(...P.map(p => p.y)) - 14, y1 = Math.max(...P.map(p => p.y)) + 14, W = 340, s = Math.min(W / (x1 - x0), 300 / (y1 - y0)), H = Math.max(190, (y1 - y0) * s), ox = (W - (x1 - x0) * s) / 2, oy = (H - (y1 - y0) * s) / 2, X = p => +(ox + (p.x - x0) * s).toFixed(1), Y = p => +(H - oy - (p.y - y0) * s).toFixed(1), coach = !end && store.cur && adv() === "coach";
+  const looks = [...g.log.map(e => ({ ...e.look, still: e.still, at: end ? null : e.dr0, i: e.t })), ...(g.over ? [] : [{ ...g.look, at: g.dr, i: g.t }])].map(o => ({ ...o, at: o.at || TT[o.i] })), col = ["#ff9fc0", "#aab6cc", "#ffb454"], ar = (p, h, l, c, w) => { const q = swGo(p, h, l), a = swGo(q, h + 150, 4.5), b = swGo(q, h - 150, 4.5); return `<path d="M${X(p)} ${Y(p)}L${X(q)} ${Y(q)}M${X(a)} ${Y(a)}L${X(q)} ${Y(q)}L${X(b)} ${Y(b)}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`; };
+  const heat = coach ? (C => { const m = Math.max(...C.map(c => c.p)); return C.filter(c => c.p > m * 0.06).map(c => `<rect x="${(X(c) - SWX.cell * s / 2).toFixed(1)}" y="${(Y(c) - SWX.cell * s / 2).toFixed(1)}" width="${(SWX.cell * s).toFixed(1)}" height="${(SWX.cell * s).toFixed(1)}" fill="#4ade80" opacity="${(0.5 * c.p / m).toFixed(2)}"/>`).join(""); })(swUse(g).C) : "";
+  return `<svg class="sky" viewBox="0 0 ${W} ${H.toFixed(0)}" role="img" aria-label="${end ? "Where you sailed, and where the island was" : "Your chart: where you think you are and what you've seen"}">${heat}<circle cx="${X(g.est)}" cy="${Y(g.est)}" r="${(SW.sd * s).toFixed(1)}" fill="rgba(245,197,66,.08)" stroke="#f5c542" stroke-dasharray="4 4"/><text x="${X(g.est)}" y="${Y(g.est) - 4}" fill="#f5c542" font-size="11" text-anchor="middle">ought to be here</text>
+    ${end ? `<polyline fill="none" stroke="#7c8db5" stroke-dasharray="3 3" points="${T.map(p => X(p) + "," + Y(p)).join(" ")}"/>` : ""}<polyline fill="none" stroke="${end ? "#f5c542" : "#e8eefc"}" stroke-width="2" points="${(end ? TT : T).map(p => X(p) + "," + Y(p)).join(" ")}"/>
+    ${looks.map(o => o.w === 3 ? `<circle cx="${X(o.at)}" cy="${Y(o.at)}" r="8" fill="#0b1530" stroke="${o.swell === "steady" ? "#7c8db5" : "#5fd0ff"}"/><text x="${X(o.at)}" y="${Y(o.at) + 4}" fill="${o.swell === "steady" ? "#aab6cc" : "#5fd0ff"}" font-size="12" font-weight="700" text-anchor="middle">${{ steady: "=", bend: "⌒", cross: "×", back: "↔" }[o.swell]}</text>` : o.birds.map(b => ar(o.at, b.h, b.k === "noio" ? 16 : 11, col[o.w], b.k === "noio" ? 2.6 : 1.3)).join("") + (o.w ? o.clouds.map((k, i) => { const q = swGo(o.at, k.b, 20), st = o.still && o.still[i]; return o.still && !st ? "" : `<ellipse cx="${X(q)}" cy="${Y(q)}" rx="7" ry="4" fill="#fff" opacity="${st ? 0.95 : 0.4}"/>`; }).join("") : "")).join("")}
+    ${end ? `<circle cx="${X(g.isl)}" cy="${Y(g.isl)}" r="${(SW.sight * s).toFixed(1)}" fill="rgba(74,222,128,.16)"/><circle cx="${X(g.isl)}" cy="${Y(g.isl)}" r="5" fill="#4ade80"/>` : `<circle cx="${X(g.dr)}" cy="${Y(g.dr)}" r="5" fill="#fff"/><text x="${X(g.dr) + (X(g.dr) > W - 40 ? -8 : 8)}" y="${Y(g.dr) - 8}" fill="#fff" font-size="11" text-anchor="${X(g.dr) > W - 40 ? "end" : "start"}">you</text>`}<text x="${W - 10}" y="14" fill="#cbd5f5" font-size="11" text-anchor="end">N ↑</text><path d="M10 ${H - 10}h${(30 * s).toFixed(1)}" stroke="#cbd5f5" stroke-width="2"/><text x="10" y="${H - 15}" fill="#cbd5f5" font-size="10">30 miles</text></svg>`;
+}
+const swKey = end => `<p class="sub">Arrows show the way birds flew: <b style="color:#d4447a">pink</b> at dawn, <b style="color:#c47a10">orange</b> at dusk, gray at midday. Thick ones are noio, thin ones white terns. A circle is a night's swell: = even, ⌒ slanting, × crossing, ↔ thrown back. White smudges are cloud${end ? "" : ", brighter once you've watched one stand still"}.${end ? " Yellow is where you really sailed, and the dashed line is where you thought you were." : ""}</p>`;
+let SWG = null;
+const swObs = (g, i) => i < g.log.length ? g.log[i].look : g.look;
+function drawBird(c, x, y, h, dark, t, i) { const q = STILL ? 0.5 : Math.sin(t * (dark ? 11 : 8) + i * 2); c.save(); c.translate(x, y); c.rotate(h * RAD); c.fillStyle = "rgba(0,0,0,.16)"; oval(c, 7, 11, 8, 2.5); c.fillStyle = dark ? "#2a2320" : "#fff"; const s = 15 - 4 * Math.abs(q); tri(c, [[0, -5], [-s, 2 + 3 * q], [0, 2]]); tri(c, [[0, -5], [s, 2 + 3 * q], [0, 2]]); oval(c, 0, 0, 2.6, 7.5); tri(c, [[-1, 5], [-4, 12], [0, 9]]); tri(c, [[1, 5], [4, 12], [0, 9]]); if (dark) { c.fillStyle = "#d8d3cc"; oval(c, 0, -5.4, 2, 2.2); } c.restore(); }
+const SCENE = { sw: { note: "You're looking straight down, with north at the top. Dark birds are noio and white ones are terns, and they're flying the way you see them fly. The dashed line is the way you've picked.", back: "The same looks, one after another. Which way is home at dawn, and which at dusk?",
+  now: g => ({ i: g.t, h: HSEL && HSEL !== "stop" ? HEAD.find(x => x[0] === HSEL)[1] : -1 }), film: g => g.log.map((e, i) => [`${swDay(e.t)}: ${e.a === "stop" ? "you stopped" : "you sailed " + e.a}`, { i, h: e.a === "stop" ? -1 : HEAD.find(x => x[0] === e.a)[1] }]),
+  draw(c, w, v, t) { const g = SWG, o = swObs(g, Math.round(v.i)), n = o.w === 3, m = w / 2, M = LH / 2, z = o.swell || "steady"; wash(c, w, [[0, ["#5b7fa6", "#2f8fb5", "#7b6a93", "#0d1a38"][o.w]], [1, ["#8a7fa0", "#2a7fa8", "#a5654f", "#14264c"][o.w]]]);
+    const mv = STILL ? 0 : t * 9, crest = (ang, gap, al, wd, dir, cv) => { c.save(); c.translate(m, M); c.rotate(ang); c.strokeStyle = `rgba(215,235,255,${al})`; c.lineWidth = wd; for (let x = -w; x < w; x += gap) { const X = x + ((dir * mv) % gap); c.beginPath(); for (let y = -w * 0.7; y <= w * 0.7; y += 12) { const q = X + 2.5 * Math.sin(y / 23 + x) + (cv || 0) * y * y; y > -w * 0.7 ? c.lineTo(q, y) : c.moveTo(q, y); } c.stroke(); } c.restore(); }, A = n ? 0.42 : 0.13;
+    if (z === "cross") { crest(0.5, 30, A, 2.4, -1); crest(-0.5, 30, A, 2.4, -1); } else if (z === "bend") crest(0.34, 32, A, 2.6, -1, 0.0012); else crest(0, 34, A, 2.6, -1); if (z === "back") crest(0, 21, 0.3, 1.2, 1, -0.0022);
+    if (n) { for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(190,215,255,.5)"; oval(c, lh(i) * w, lh(i + 40) * LH, 0.8, 0.8); } } o.clouds.forEach((k, i) => { const a = k.b * RAD, R = Math.min(Math.abs((m - 34) / (Math.sin(a) || 1e-6)), Math.abs((M - 26) / (Math.cos(a) || 1e-6))), x = m + R * Math.sin(a), y = M - R * Math.cos(a); for (const [dx, dy, r] of [[-14, 3, 11], [0, -4, 15], [14, 3, 12], [3, 6, 13]]) { c.fillStyle = "rgba(0,0,0,.12)"; oval(c, x + dx + 5, y + dy + 7, r, r * 0.7); } for (const [dx, dy, r] of [[-14, 3, 11], [0, -4, 15], [14, 3, 12], [3, 6, 13]]) { c.fillStyle = o.w === 2 ? "#ffe3cf" : "#fff"; oval(c, x + dx, y + dy, r, r * 0.75); } });
+    if (v.h >= 0) { const a = v.h * RAD; c.strokeStyle = "#ffe08a"; c.lineWidth = 2.4; c.setLineDash([7, 6]); c.beginPath(); c.moveTo(m + 26 * Math.sin(a), M - 26 * Math.cos(a)); const q = Math.min(M - 18, 82); c.lineTo(m + q * Math.sin(a), M - q * Math.cos(a)); c.stroke(); c.setLineDash([]); }
+    const hd = (v.h >= 0 ? v.h : (e => e ? HEAD.find(x => x[0] === e.a)[1] : swTo({ x: 0, y: 0 }, g.est))(g.log.slice(0, Math.round(v.i)).reverse().find(e => e.a !== "stop"))) * RAD; c.save(); c.translate(m, M + (STILL ? 0 : 1.5 * Math.sin(t * 1.3))); c.rotate(hd + (STILL ? 0 : 0.04 * Math.sin(t * 1.1))); c.fillStyle = "rgba(255,255,255,.3)"; tri(c, [[-9, 20], [9, 20], [0, 40]]); c.fillStyle = "#6b4427"; oval(c, -7, 0, 3.4, 22); oval(c, 7, 0, 3.4, 22); c.fillStyle = "#b98a56"; c.fillRect(-8, -9, 16, 18); c.fillStyle = "#c9523a"; c.beginPath(); c.moveTo(0, -11); c.quadraticCurveTo(17, 2, 10, 17); c.quadraticCurveTo(5, 5, 0, -11); c.fill(); c.restore();
+    let k = 0; o.birds.forEach((b, j) => { for (let i = 0; i < b.n; i++, k++) { const a = b.h * RAD, L = LH * 0.62, f = STILL ? 0.62 + 0.1 * (i % 3) : (t * 0.16 + i * 0.09 + j * 0.31) % 1, s = (f - 0.5) * 2 * L, side = (i % 2 ? 1 : -1) * (15 + 13 * Math.floor(i / 2)) + j * 9, x = m + s * Math.sin(a) + side * Math.cos(a), y = M - s * Math.cos(a) + side * Math.sin(a); c.globalAlpha = STILL ? 1 : clamp(Math.min(f, 1 - f) * 9, 0, 1); drawBird(c, x, y, b.h, b.k === "noio", t, k); } }); c.globalAlpha = 1;
+    for (const [s, x, y] of [["N", m, 15], ["S", m, LH - 6], ["W", 11, M + 4], ["E", w - 11, M + 4]]) { c.fillStyle = "rgba(8,16,34,.45)"; oval(c, x, y - 4, 9, 9); sign(c, s, x, y, "#fff", 12); } plate(c, ["Dawn", "Midday", "Dusk", "Night"][o.w], 6, 6, "left"); } } };
+function playSW() {
+  const g = G, o = g.look, e = g.log[g.log.length - 1], coach = adv() === "coach", T = coach ? swUse(g) : null, first = !g.t, near = o.birds.some(b => b.k === "noio"); SWG = g;
+  $("playBody").innerHTML = `${first ? `<div class="card"><p style="margin-top:0">You're steering a canoe toward a low coral island with no compass and no chart but the one in your head. By your reckoning it lies about <b>${Math.round(swD(g.dr, g.est) / 5) * 5} miles ${nearestHead(swTo(g.dr, g.est))}</b>. It could easily be 30 miles from there. Its palms show from 9 miles away by day, and at night you'd have to be close enough to hear the surf. You have water for six days.</p></div>` : ""}<div class="card"><span class="act">${swDay(g.t)}</span>${sceneHTML("sw")}<div aria-live="polite">${g.slip === g.t ? note("<b>There's a smell of smoke and wet leaves,</b> gone again before anyone can say where from. You may have passed something in the dark.", "warn") : ""}${e ? `<p style="margin:0 0 6px" class="sub">${swLast(e)}</p>` : ""}<p style="margin:0">${swSay(o)}</p></div></div>
+    <div class="card"><h2>The next six hours</h2><div class="swP">${["NW", "N", "NE", "W", "stop", "E", "SW", "S", "SE"].map(k => `<button type="button" class="ghost hd" data-h="${k}" aria-pressed="${HSEL === k}">${k === "stop" ? "Stay put" : k}</button>`).join("")}</div>
+      <p class="sub">${o.w === 3 ? "Sail on and you cover 15 miles in the dark. Stay put and you can't slip past the island." : "Sailing covers 15 miles. Staying put shows you which clouds move and which don't."}</p><div id="pv"></div><button class="big" id="go" ${HSEL ? "" : "disabled"}>Go</button>
+      ${coach ? coachNote(`The expert would ${T.h === "stop" ? "<b>stay put</b>" : `sail <b>${T.h}</b>`}. ${o.w === 0 && near ? "At dawn the noio leave home, so the land is behind them." : o.w === 2 && near ? "At dusk the noio go home, so the land is in front of them." : o.w === 1 && near ? "Noio mean land within about 40 miles, but at midday they fly after fish, so their direction tells you nothing." : o.w === 3 ? SW_SEE[o.swell][1] : "It goes where the island is most likely to be, after everything seen and not seen so far."} The green patch on the chart is where it thinks the island is.`) : ""}
+      ${pace(g.t, SW.n, swDay(g.t), "water for six days")}</div><div class="card"><h2>The chart in your head</h2>${swChart(g)}${swKey()}</div>${quitHTML()}`;
+  wireH(() => { sceneNow("sw", g, 350, true); let n = ""; const h = HSEL && HSEL !== "stop" ? HEAD.find(x => x[0] === HSEL)[1] : null, b = o.birds.find(x => x.k === "noio") || o.birds.find(x => x.n > 1);
+    if (adv() !== "off" && !coach && h != null) { if (b && o.w === 0 && swGap(b.h, h) < 50) n = "It's dawn. Birds that sleep ashore are flying away from it."; else if (b && o.w === 1 && swGap(b.h, h) < 30) n = "At midday they're chasing fish. They'd go anywhere."; else if (b && o.w === 2 && swGap(b.h, h) > 100) n = "It's dusk, and those birds are on their way home. You'd be going the other way."; else if (o.w === 3 && o.swell !== "steady") n = "The swell says there's land close by. In the dark you could sail straight past it."; else if (!b && o.birds.length && o.birds[0].n === 1 && swGap(o.birds[0].h, h) < 30 && o.w !== 1) n = "One bird on its own might be lost. A flock is better evidence."; }
+    $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; });
+  $("go").onclick = () => { const h = HSEL; HSEL = null; act({ h }); window.scrollTo({ top: 0, behavior: "smooth" }); }; wireQuit();
+}
+function debSW(g) {
+  const E = runSW(g.seed, "expert"); SWG = g; lifeFilm("sw", g); const told = g.log.filter(e => e.look.w % 2 === 0 && e.look.birds.some(b => b.k === "noio") && e.a !== "stop"), good = told.filter(e => { const b = e.look.birds.find(q => q.k === "noio"), h = HEAD.find(x => x[0] === e.a)[1]; return swGap(h, e.look.w ? b.h : b.h + 180) <= 60; }).length, blind = g.log.filter(e => e.look.w === 3 && e.a !== "stop" && e.look.true !== "steady").length, off = swD(g.pos, g.dr);
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Landfall", v: g.found ? 1 : 0, good: 1, ok: 1, hi: true, show: g.found ? swDay(g.t - 1).toLowerCase() : "the water ran out", dir: "Found.", why: E.found ? `The expert found it on ${swDay(E.t - 1).toLowerCase()}.` : "The expert didn't find it on this seed either." },
+    { name: "Six-hour watches used", v: g.t, good: E.t + 1, ok: E.t + 5, hi: false, show: `${g.t} (expert ${E.t})`, dir: "Few.", why: "Each one costs 32 points and some of your water." },
+    { name: "Following the noio home", v: told.length ? good / told.length : null, good: 0.75, ok: 0.5, hi: true, show: told.length ? `${good} of ${told.length} times` : "you never saw any at dawn or dusk", dir: "Most of the time.", why: "Away from their flight at dawn, along it at dusk." },
+    { name: "Sailing in the dark close to land", v: blind, good: 0, ok: 1, hi: false, show: blind === 1 ? "1 night" : blind + " nights", dir: "None, unless you're sure of the direction.", why: "At night you only find an island from three miles away." }]);
+  $("dRevealH").textContent = "Where the island was"; $("dReveal").innerHTML = swChart(g, true) + `<p>The island was <b>${Math.round(swD(g.est, g.isl))} miles ${nearestHead(swTo(g.est, g.isl))}</b> of where it ought to have been. A current carried you ${Math.round(off)} miles ${nearestHead(swTo(g.dr, g.pos))} while you weren't counting it.${g.slip ? " One night you passed close enough to have seen it by day." : ""}</p>` + swKey(true);
+  $("dLesson").innerHTML = `<p>A low island is a dot 18 miles wide if you're looking for palm trees. If you're looking for what it does to the birds, the clouds and the swell, it's far bigger. Each sign has an hour when it's worth reading. Birds point away from land at dawn and toward it at dusk, and at midday they point at fish. The swell is easiest to feel at night, when there's nothing to look at.</p><p>Seeing nothing counts too. A dusk with no noio means the island probably isn't close, and that's a piece of sea you can cross off.</p><p><b>Carry this out:</b> when you can't see the thing itself, look for what it disturbs, and ask what each sign means at this hour before you follow it.</p>`;
+}
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
-  const F = WF[c.m]; ex = Math.max(1, F[2](F[3](c.seed, "expert"))); you = F[2](g); nv = F[2](F[3](c.seed, "naive"));
+  const F = WF[c.m]; ex = Math.max(1, F[2](F[3](c.seed, "expert"))); if (c.m === "sw" && ex <= 60) ex = 600; you = F[2](g); nv = F[2](F[3](c.seed, "naive"));
   const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
   if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
@@ -508,7 +666,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { ls: "aim straight at it", sc: "steer at the first bright star", lg: "a good pocket watch" };
+const NAIVE = { ls: "aim straight at it", sc: "steer at the first bright star", lg: "a good pocket watch", sw: "chase the last bird" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -521,7 +679,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same currents and the same skies as the expert.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
-  ({ ls: debLS, sc: debSC, lg: debLG })[L.m](g);
+  $("dFilm").classList.add("hide"); $("dRevealH").textContent = "Where you really were"; ({ ls: debLS, sc: debSC, lg: debLG, sw: debSW })[L.m](g);
 }
 function trackSVG(pts, dest, scaleLat) { const xs = pts.map(p => p.x).concat([dest.x]), ys = pts.map(p => p.y).concat([dest.y]), x0 = Math.min(...xs) - 20, x1 = Math.max(...xs) + 20, y0 = Math.min(...ys) - 20, y1 = Math.max(...ys) + 20, W = 320, H = 220, sx = W / (x1 - x0 || 1), sy = H / (y1 - y0 || 1), s = Math.min(sx, sy), X = x => (x - x0) * s, Y = y => H - (y - y0) * s;
   return `<svg class="sky" viewBox="0 0 ${W} ${H}" role="img" aria-label="Your true track"><polyline fill="none" stroke="#f5c542" stroke-width="2" points="${pts.map(p => X(p.x).toFixed(1) + "," + Y(p.y).toFixed(1)).join(" ")}"/><circle cx="${X(dest.x)}" cy="${Y(dest.y)}" r="6" fill="#4ade80"/><circle cx="${X(pts[0].x)}" cy="${Y(pts[0].y)}" r="4" fill="#fff"/></svg>`; }
@@ -543,7 +701,7 @@ function debLG(g) { const E = runLG(g.seed, "expert"), last = g.fixes[g.fixes.le
     { name: "Longitude error at the end", v: err, good: 0.3, ok: 1, hi: false, show: err.toFixed(1) + "°", dir: "Small.", why: `About ${Math.round(err * 60 * Math.cos(g.lat * Math.PI / 180))} miles at this latitude.` }]);
   $("dReveal").innerHTML = `<p>Your ${g.method === "lunar" ? "lunar fixes" : "clock"} ${g.method === "lunar" ? "were scattered by about ±0.4°" : `drifted to ${Math.round(Math.abs(g.clockErr))} seconds ${g.clockErr > 0 ? "fast" : "slow"}, which is ${(Math.abs(g.clockErr) / 240).toFixed(1)}° of longitude`}.</p>`;
   $("dLesson").innerHTML = `<p>Longitude is a measurement of time. Every four seconds your clock is wrong puts you a mile out, and the errors pile up day after day. The chronometer won the problem for practical navigation; lunars were the clever alternative when a clock couldn't be trusted. Either way, you approach a coast with an honest sense of how wrong you might be.</p><p><b>Carry this out:</b> know the drift rate of your instruments, not just their readings. Small daily errors become large ones by the end of a long passage.</p>`; }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; HSEL = null; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====
