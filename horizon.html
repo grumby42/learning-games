@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Horizon</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-1625Z | SHIPPED: 2026-12-28T16:25:28Z -->
+<meta name="build-id" content="ARCD-20261228-1625Z">
+<meta name="shipped-utc" content="2026-12-28T16:25:28Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -127,6 +127,8 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
 .seasons div.on{background:color-mix(in srgb,var(--s1) 22%,var(--chip))}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -153,6 +155,7 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
   <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+<div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
     <div class="card"><h2 id="dRevealH">Year by year</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
@@ -173,6 +176,9 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
     <details><summary>The ramp debate</summary><p>Nobody knows exactly how the blocks went up. A single straight ramp is fast to haul up but grows enormous near the top; ramps wrapping the faces are much smaller but slower to climb. Archaeologists still argue over the mix (including internal ramps and levering). The game models the trade-off, not a verdict.</p></details>
     <details><summary>Paid once, or paid forever</summary><p>Every Old Kingdom pyramid came with endowed estates whose produce fed the dead king's priests and offerings, in principle forever, and kings granted land and exemptions to temples and officials too. A decree of Pepi I found at Dahshur, about three centuries after Sneferu, still protects the people of Sneferu's pyramid towns from taxes and forced labour. The pyramids themselves shrank after Khafre: Menkaure's has about a tenth of the Great Pyramid's volume, and most Fifth and Sixth Dynasty pyramids only a few per cent. Whether the endowments really drained the crown is debated (Juan Carlos Moreno García argues exemptions were often temporary and revocable), but the general rule is not: a one-off cost ends, a recurring one keeps coming out of every future budget.</p></details>
     <details><summary>The dry centuries</summary><p>Around 2200–2150 BCE, the end of the Old Kingdom coincided with a run of low Nile floods, part of a wider drought often called the 4.2-kiloyear event. Barbara Bell argued in 1971 that failed floods helped bring the state down. Others, such as Nadine Moeller, doubt a direct link, and power drifting to hereditary provincial governors and the long reign of Pepi II are also blamed. The game borrows the shape of the story, not a verdict: fixed commitments sized for good decades meet the bad ones.</p></details>
+    <details><summary>The first strike on record</summary><p>In the 29th year of Ramesses III, around 1157 BCE, the men who cut the royal tombs walked out past the guard posts and sat down behind a temple. "We are hungry," they said. Eighteen days of the month had gone by without pay. Officials shouted at them to come back and swore they had word from Pharaoh. The men stayed out, moved from temple to temple over the next days, and asked for Pharaoh and the vizier to be told. A month's grain was handed over, and later ones came short, so they walked out again (<a href="https://libcom.org/article/records-strike-egypt-under-ramses-iii-c1157bce" target="_blank" rel="noopener">a translation of the record</a>; <a href="https://papyrus-stories.com/2022/03/15/the-first-recorded-strike-in-history/" target="_blank" rel="noopener">Papyrus Stories</a>). A scribe of the tomb, Amennakhte, wrote it down. The papyrus is in Turin, and the museum calls it the first documented strike in history (<a href="https://collezionepapiri.museoegizio.it/en-GB/section/Papyrus-Collection/History-and-content/Highlights-Turin-Strike-Papyrus/" target="_blank" rel="noopener">Museo Egizio</a>).</p></details>
+    <details><summary>What the vizier answered</summary><p>The vizier didn't come. He sent word that the granaries were nearly empty, along with half of what was due. In the last strike on the papyrus, the mayor of Thebes offered 50 sacks to keep the crew going until Pharaoh paid. Each payment only bought some time, and strikes went on, off and on, for the rest of the dynasty (<a href="https://papyrus-stories.com/2022/03/15/the-first-recorded-strike-in-history/" target="_blank" rel="noopener">Papyrus Stories</a>). A list on the same papyrus gives eight men 5 sacks and 2 oipe each, about five and a half sacks, and the chief workman 7 sacks and 2 oipe (<a href="https://scholarlypublications.universiteitleiden.nl/access/item%3A2976998/view" target="_blank" rel="noopener">Leiden University study</a>). That's where the game's 330 sacks for 60 workers comes from.</p></details>
+    <details><summary>"Something bad has been done in this place"</summary><p>The crew said hunger wasn't the only reason they were out. Something bad had been done in this place of Pharaoh (<a href="https://libcom.org/article/records-strike-egypt-under-ramses-iii-c1157bce" target="_blank" rel="noopener">translation</a>). Historians still argue over what caused the shortages. Costly wars, big royal gifts to temples and dishonest officials have all been blamed. In The hungry crew, theft is behind the shortfall in about half of the games, so you have to look at the numbers. The temple loans, the letters' answers and the theft itself are invented.</p></details>
     <details><summary>The flood was the schedule</summary><p>Egypt's year had three seasons: Akhet (the flood), Peret (growing) and Shemu (harvest). During the flood, fields were underwater and farmers were free, and the high water carried boats to the building site. The rest of the year, the same people were needed in the fields, and the size of the flood decided how much grain there would be. A big draft in a low-flood year could empty the granaries.</p></details>
   </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
@@ -193,7 +199,7 @@ canvas.side{width:100%;aspect-ratio:16/9;display:block;border-radius:10px;border
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models with illustrative rates. The bottleneck: a 146 m pyramid of 2.3 million blocks; a workforce of 15,000–22,000 (seeded); 300 working days a year; per worker-day, quarrying 0.058 blocks, setting 0.062 blocks, ramp building 0.35 m³; hauling teams of 24 walk the ramp at 260 m an hour on a 1-in-10 grade (wrapping ramps 38% slower); a straight ramp 15 m wide needs 150 m³ per metre of rise for every 1 m of height already reached, a wrapping ramp about 1,300 m³ plus 6 m³ per metre; no stone can be set above the top of the ramp; the king's reign is 19–26 years (seeded, unknown to you). Score: share of the stone placed when the reign ends, plus a bonus for each year to spare. The flood: 120,000 able workers; a 15% tax on the harvest fills the state granary, which feeds everyone you draft; drafting in the growing season shrinks the harvest more than in proportion; each drafted worker-year sets 6 core blocks; casing comes from Tura only by boat during the flood, 30 blocks a trip, two or three trips every ten days of navigable water; floods are low (harvest ×0.62, 45 navigable days), good, high, or destructive (harvest ×0.82); the Nilometer forecast is right about three times in four. Score: core and casing progress against targets, minus 300 for every famine year. The estates: seven reigns of one dynasty (a game simplification; real reigns varied widely); a reign's harvest tax is 1,000 measures with all land taxed and a normal flood (one measure feeds a thousand people for a year), scaled by the share of land still taxed and the flood (normal reigns 0.86–1.12; the river may fail from the fourth reign, seeded and unknown, and then stays at 0.50–0.65 for the rest of the dynasty); the court, officials and army cost 400 measures a reign; a pyramid the size of Khufu's costs 600 more; each pyramid's estate removes 3% of the land per full Khufu from the tax rolls for good; charters remove 1–10% a reign and give 3 prestige per 1%; a pyramid gives 1 prestige per 1% of Khufu's volume; the granary starts with 150 measures and unspent grain carries over; if the granary can't cover the works, they stop where the grain runs out and the reign counts as a famine (−200), and a second famine ends the dynasty. Real volumes for the presets: Khufu about 2.58 million m³, the Red Pyramid 1.69 million (66%), Menkaure 0.24 million (9%), Userkaf 0.09 million (3%). Score: prestige minus famine penalties.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models with illustrative rates. The hungry crew: 60 workers are due 330 sacks a month. Loads vary by month, with one three-month dip. A normal load loses 2 to 11%, and one trip in seven loses 20 to 35%. In half of the games theft takes another 24 to 40%. A strike becomes more likely with hunger and pay owed, and less likely with trust. A striking month gets 12% of the work done. Points: work done, minus 90 for each month of pay owed at the end, minus part of any loan, plus or minus trust. The bottleneck: a 146 m pyramid of 2.3 million blocks; a workforce of 15,000–22,000 (seeded); 300 working days a year; per worker-day, quarrying 0.058 blocks, setting 0.062 blocks, ramp building 0.35 m³; hauling teams of 24 walk the ramp at 260 m an hour on a 1-in-10 grade (wrapping ramps 38% slower); a straight ramp 15 m wide needs 150 m³ per metre of rise for every 1 m of height already reached, a wrapping ramp about 1,300 m³ plus 6 m³ per metre; no stone can be set above the top of the ramp; the king's reign is 19–26 years (seeded, unknown to you). Score: share of the stone placed when the reign ends, plus a bonus for each year to spare. The flood: 120,000 able workers; a 15% tax on the harvest fills the state granary, which feeds everyone you draft; drafting in the growing season shrinks the harvest more than in proportion; each drafted worker-year sets 6 core blocks; casing comes from Tura only by boat during the flood, 30 blocks a trip, two or three trips every ten days of navigable water; floods are low (harvest ×0.62, 45 navigable days), good, high, or destructive (harvest ×0.82); the Nilometer forecast is right about three times in four. Score: core and casing progress against targets, minus 300 for every famine year. The estates: seven reigns of one dynasty (a game simplification; real reigns varied widely); a reign's harvest tax is 1,000 measures with all land taxed and a normal flood (one measure feeds a thousand people for a year), scaled by the share of land still taxed and the flood (normal reigns 0.86–1.12; the river may fail from the fourth reign, seeded and unknown, and then stays at 0.50–0.65 for the rest of the dynasty); the court, officials and army cost 400 measures a reign; a pyramid the size of Khufu's costs 600 more; each pyramid's estate removes 3% of the land per full Khufu from the tax rolls for good; charters remove 1–10% a reign and give 3 prestige per 1%; a pyramid gives 1 prestige per 1% of Khufu's volume; the granary starts with 150 measures and unspent grain carries over; if the granary can't cover the works, they stop where the grain runs out and the reign counts as a famine (−200), and a second famine ends the dynasty. Real volumes for the presets: Khufu about 2.58 million m³, the Red Pyramid 1.69 million (66%), Menkaure 0.24 million (9%), Userkaf 0.09 million (3%). Score: prestige minus famine penalties.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -362,11 +368,73 @@ function esExpert(g) { return esPlan(g); }
 function esNaive(g) { return { size: 60, grant: 4 }; }   // every king a Red-Pyramid-sized monument and a few charters to keep the nobles happy
 function runES(seed, bot) { const g = esNew(seed), f = bot === "expert" ? esExpert : esNaive; while (!g.over) esYear(g, f(g)); return g; }
 
+// ---------- Mission 4: the hungry crew ----------
+// You keep the books for the crew that cuts the royal tomb, for one year. Grain comes late and short. Each month you choose how much
+// to hand out, what to tell them, and where to spend your own month. Whether grain is being stolen on the way is hidden; only its traces show.
+// Sacks and the crew of 60 are close to the records; every other rate is the game's invention.
+const HC = { months: 12, due: 330, start: 260, a0: 0.6, t0: 0.6, loan: 330, repay: 60, loans: 2, field: 210, slight: 0.12, fine: 90 };
+const HC_SAY = { quiet: "say nothing", truth: "show them the count", vow: "promise full pay next month", threat: "threaten them with the court" };
+const HC_DO = { site: "stay at the tomb", write: "write to the vizier", borrow: "borrow from a temple", audit: "follow the grain", field: "let a third go and earn food" };
+function hcNew(seed) {
+  const r = rng(seed * 71 + 9), theft = r() < 0.5 ? 0.24 + 0.16 * r() : 0, lean = 0.92 + 0.22 * r(), dip = 2 + Math.floor(r() * 7), sent = [], loss = [], luck = [], viz = [], tip = [];
+  for (let i = 0; i < HC.months + 1; i++) {
+    const low = i >= dip && i < dip + 3 ? 0.55 : 1;
+    sent.push(Math.round(HC.due * lean * low * (0.85 + 0.3 * r()))); loss.push(r() < 0.14 ? 0.2 + 0.15 * r() : 0.02 + 0.09 * r()); luck.push(r()); viz.push(0.45 + 0.5 * r()); tip.push(r());
+  }
+  const g = { kind: "hc", m: "hc", seed, theft, sent, loss, luck, viz, tip, y: 0, S: HC.start, A: HC.a0, h: 0.35, T: HC.t0, debt: 0, loans: 0, asked: 0, due2: [], vow: false, audit: 0, clean: false, stolen: 0, told: false, sour: 0, strike: false, strikes: 0, work: 0, fed: 0, hist: [], log: [], over: false };
+  return g;
+}
+// what the crew's mood adds up to; over 0 is likely to be a strike
+function hcHeat(g, share, say, A, h, T) { return 1.7 * h + 0.75 * A - 2.6 * T + 0.35 - (say === "threat" ? 1 : say === "vow" ? 0.6 : say === "truth" ? 0.2 : 0) - 0.7 * Math.min(1, share); }
+const hcProb = x => 1 / (1 + Math.exp(-5 * x));
+const hcMax = g => Math.min(Math.floor(g.S), Math.round(HC.due * (1 + g.A)));
+function hcLegal(g, a) { return a && a.p >= 0 && a.p <= hcMax(g) && HC_SAY[a.say] && HC_DO[a.do] && !(a.do === "borrow" && g.loans >= HC.loans) && !(a.do === "audit" && (g.audit || g.clean)); }
+function hcAfter(g, a) {   // the part of a month you can work out in advance
+  const p = clamp(Math.round(a.p || 0), 0, hcMax(g)), fld = a.do === "field" ? HC.field : 0, share = p / HC.due, eat = Math.min(1.25, share + fld / HC.due), A = Math.max(0, g.A + 1 - share), h = clamp(0.5 * g.h + 0.62 * Math.max(0, 1 - eat) - (eat > 1 ? 0.2 : 0), 0, 1);
+  let T = g.T; const kept = g.vow ? share >= 0.97 : null;
+  if (kept === true) T += 0.3 * (1 - T); if (kept === false) T -= 0.2 * Math.min(1, 1.4 - share);
+  if (share < 0.97) T -= (a.say === "truth" ? 0.12 : 0.22) * (1 - share); else T += 0.07 * (1 - T); if (a.say === "truth") T += 0.06 * (1 - T); if (a.say === "threat") T -= g.A > 0.3 || share < 0.97 ? 0.16 : 0.09;
+  T = clamp(T, 0.02, 1); return { p, share, eat, A, h, T, kept, heat: hcHeat(g, share, a.say, A, h, T) };
+}
+const hcWork = (o, a, struck) => 100 * (1 - 0.65 * o.h) * (1 - 0.1 * Math.min(3, o.A)) * (0.6 + 0.4 * o.T) * (a.do === "field" ? 0.85 : a.do === "site" ? 1.18 : 1) * (struck ? 0.12 : 1);
+function hcStep(g, a) {
+  const o = hcAfter(g, a), i = g.y, rec = { y: i + 1, a: { p: o.p, say: a.say, do: a.do }, S0: Math.round(g.S), kept: o.kept, ev: [] };
+  g.S -= o.p; const pr = hcProb(o.heat), struck = g.luck[i] < pr; rec.pr = pr; rec.struck = struck;
+  g.A = o.A; g.h = o.h; g.T = o.T; const w = hcWork(o, a, struck); g.work += w; g.fed += Math.min(1, o.eat); g.vow = a.say === "vow"; g.strike = struck; if (struck) g.strikes++;
+  if (struck) { g.due2.push({ at: i + 1, n: Math.round(HC.due * 0.5 * (g.strikes > 2 ? 0.5 : 1)), why: "strike" }); }
+  if (a.do === "write") { g.asked++; g.due2.push({ at: i + 2, n: Math.round(HC.due * g.viz[i] * [1, 0.6, 0.35, 0.2, 0.1][Math.min(4, g.asked - 1)] * (a.say === "truth" || g.A > 0.8 ? 1 : 0.75)), why: "vizier" }); }
+  if (a.do === "borrow" && g.loans < HC.loans) { g.loans++; g.S += HC.loan; g.debt += HC.loan + 30; rec.ev.push(["loan", HC.loan]); }
+  if (g.audit > 0) { g.audit--; if (!g.audit) { g.clean = true; rec.found = g.theft > 0; if (g.theft > 0) { const back = Math.round(g.stolen * 0.45); g.S += back; g.T = clamp(g.T + 0.08, 0, 1); rec.ev.push(["found", back]); } else { g.sour = 1; rec.ev.push(["honest", 0]); } } }
+  if (a.do === "audit" && !g.audit && !g.clean) g.audit = 1;
+  // people who are told the truth talk back
+  if (a.say === "truth" && !g.told && !g.clean && g.tip[i] < 0.45 + 0.4 * g.T) { g.told = true; rec.ev.push([g.theft > 0 ? "tip" : "notip", 0]); }
+  const sent = Math.round(g.sent[i] * (g.sour ? 1 - HC.slight : 1)), loss = clamp(g.loss[i] + (g.clean ? 0 : g.theft), 0, 0.7), took = g.clean ? 0 : Math.round(sent * g.theft), came = Math.round(sent * (1 - loss)); g.stolen += took;
+  let net = came; if (g.debt > 0) { const r = Math.min(HC.repay, g.debt, came); g.debt -= r; net -= r; rec.repaid = r; }
+  g.S += net; g.due2.filter(d => d.at === i + 1).forEach(d => { g.S += d.n; rec.ev.push([d.why, d.n]); }); g.due2 = g.due2.filter(d => d.at > i + 1);
+  Object.assign(rec, { sent, came, took, work: w, S: Math.round(g.S), A: g.A, h: g.h, T: g.T, debt: g.debt }); g.hist.push(rec); g.y++; if (g.y >= HC.months) g.over = true; return rec;
+}
+function hcPoints(g) { return Math.max(1, Math.round(g.work - HC.fine * g.A - 0.3 * g.debt + 200 * (g.T - 0.4) + 0.25 * Math.min(g.S, HC.due))); }
+// expert: only uses what the player can see
+const hcShort = g => { const H = g.hist; return H.length ? 1 - sum(H.map(h => h.came)) / sum(H.map(h => h.sent)) : 0; };
+const HC_X = { sus: 0.2, sus1: 0.25, keep: 0.3, wr: 4, lo: 0.75, low2: 150, bl: 1, fl: 0.5, sm: 0, vs: 0.7, vm: 1, ba: 1 };
+function hcExpert(g, X) {
+  X = X || HC_X; const left = HC.months - g.y, sh = hcShort(g), n = g.hist.length, tip = g.hist.some(h => h.ev.some(e => e[0] === "tip")), no = g.hist.some(h => h.ev.some(e => e[0] === "notip"));
+  const open = !g.clean && !g.audit && left > 2, sus = open && !no && (tip || (n >= 2 && sh > X.sus) || (n === 1 && sh > X.sus1));
+  const coming = sum(g.due2.map(d => d.n)), cand = g.S;
+  let p = Math.min(hcMax(g), cand); if (left > 1) { const full = HC.due * (1 + (g.A > 0 ? Math.min(g.A, 0.35) : 0)); p = Math.min(p, full); if (g.S > HC.due * 1.5) p = Math.min(hcMax(g), g.S - HC.due * X.keep); }
+  p = Math.round(Math.max(0, p)); if (g.S - p >= 0 && g.S < HC.due * 1.5 && left > 1 && X.sm) p = Math.min(p, Math.max(Math.round(HC.due * X.sm), Math.round(g.S * 0.9)));
+  let d;
+  const lack = g.S - p + coming < X.low2;
+  if (sus) d = "audit"; else if (left > 2 && lack && g.asked < X.wr && !g.due2.some(q => q.why === "vizier")) d = "write"; else if ((p < HC.due * X.lo || g.A > X.ba) && g.S - p < HC.due * 0.8 && g.loans < HC.loans && left > X.bl) d = "borrow"; else if (p < HC.due * X.fl) d = "field"; else d = "site";
+  const sure = left > 1 && g.S - p + 0.9 * sum(g.due2.filter(q => q.at === g.y + 1).map(q => q.n)) + (X.vs || 0) * HC.due * (1 - Math.max(0.06, sh)) >= HC.due * X.vm; return { p, say: sure ? "vow" : "truth", do: d };
+}
+const hcNaive = g => ({ p: Math.min(hcMax(g), HC.due), say: "vow", do: "site" });
+function runHC(seed, bot, X) { const g = hcNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? h => hcExpert(h, X) : hcNaive; while (!g.over) { const a = f(g); hcStep(g, hcLegal(g, a) ? a : { ...a, do: "site", p: Math.min(a.p, hcMax(g)) }); } return g; }
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "horizon.v1";
+const BUILD = "ARCD-20261228-1625Z", STAMP = "2026-12-28T16:25:28Z", KEY = "horizon.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -401,9 +469,10 @@ const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Points at growing sto
 const MIS = {
   bn: { icon: "🔺", name: "The bottleneck", tag: "Quarry, haul, set, ramp. Finish before the king dies." },
   fl: { icon: "🌊", name: "The flood", tag: "Labour, boats and grain, season by season." },
-  es: { icon: "🌾", name: "The estates", tag: "Seven kings, one tax base. Every gift of land is forever." }
+  es: { icon: "🌾", name: "The estates", tag: "Seven kings, one tax base. Every gift of land is forever." },
+  hc: { icon: "🍞", name: "The hungry crew", tag: "Late grain, 60 tomb workers, and the first strike on record." }
 };
-const ORDER = ["bn", "fl", "es"];
+const ORDER = ["bn", "fl", "es", "hc"];
 
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
@@ -412,7 +481,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "es" ? "reign" : "year"} ${G.y + 1} · ${ADV[c.adv][0].toLowerCase()}` : "stone · river · grain"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "es" ? "reign" : c.m === "hc" ? "month" : "year"} ${G.y + 1} · ${ADV[c.adv][0].toLowerCase()}` : "stone · river · grain"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(kk => { const m = MIS[kk], pb = store.pb[pbKey(kk, false)], pa = store.pb[pbKey(kk, true)];
@@ -427,13 +496,13 @@ $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome();
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 
 let G = null, PLAN = null;
-const STEP = { bn: bnYear, fl: flYear, es: esYear }, NEW = { bn: bnNew, fl: flNew, es: esNew };
+const STEP = { bn: bnYear, fl: flYear, es: esYear, hc: hcStep }, NEW = { bn: bnNew, fl: flNew, es: esNew, hc: hcNew };
 function build(c) { const g = NEW[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
-function start(kk) { store.cur = { m: kk, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); }
+function start(kk) { store.cur = { m: kk, seed: store.seed, adv: store.advisor, actions: [] }; PLAN = null; HCP = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ bn: playBN, fl: playFL, es: playES })[store.cur.m](); hdr();
+  ({ bn: playBN, fl: playFL, es: playES, hc: playHC })[store.cur.m](); hdr();
 }
 function act(a, times) { for (let i = 0; i < (times || 1) && !G.over; i++) { store.cur.actions.push(a); STEP[store.cur.m](G, a); } save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -552,12 +621,114 @@ function playES() {
   wireQuit();
 }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+
+const SCENE = {
+  hc: { note: "Pots and sacks in the store are your grain. The crew works at the cliff, or sits behind the temple when they walk out. The tomb mouth gets deeper as the work goes on.",
+    now: g => { const l = g.hist[g.hist.length - 1]; return { S: g.S, k: l && l.struck ? 1 : 0, h: g.h, T: g.T, w: g.work / 1000, y: g.y, c: l ? l.came : 0, s: l ? l.sent : 0 }; },
+    film: g => { let w = 0; return g.hist.map(h => { w += h.work; return [`Month ${h.y}: ${h.a.p} sacks paid${h.struck ? ", and the crew walks out" : ""}`, { S: h.S, k: h.struck ? 1 : 0, h: h.h, T: h.T, w: w / 1000, y: h.y, c: h.came, s: h.sent }]; }); },
+    draw(c, w, v, t) { wash(c, w, [[0, "#f3c98b"], [0.45, "#fbe6bd"], [1, "#e2bd83"]]); c.fillStyle = "#fff3cf"; oval(c, w * 0.2 + v.y * w * 0.035, 34, 13, 13);
+      c.fillStyle = "#c68f58"; c.beginPath(); c.moveTo(0, 96); for (let x = 0; x <= w; x += 6) c.lineTo(x, 82 - 22 * Math.sin(x / w * 3.1) - 5 * Math.sin(x / 13)); c.lineTo(w, 200); c.lineTo(0, 200); c.fill();
+      c.fillStyle = "#b27a48"; tri(c, [[w * 0.5, 118], [w * 0.62, 34], [w * 0.8, 20], [w, 40], [w, 126], [w * 0.5, 126]]); c.fillStyle = "#a16b3d"; for (let i = 0; i < 6; i++) c.fillRect(w * (0.62 + i * 0.06), 48 + (i % 3) * 7, 3, 50);
+      const tx = w * 0.8, d = clamp(v.w, 0, 1.2); c.fillStyle = "#e6cfa0"; c.fillRect(tx - 19, 78, 38, 46); c.fillStyle = "#3b2618"; c.fillRect(tx - 13, 86, 26, 38); c.fillStyle = `rgba(255,190,90,${(0.25 + 0.5 * Math.min(1, d)).toFixed(2)})`; const q = 11 * Math.min(1, d); for (let i = 0; i < 3; i++) c.fillRect(tx - q + i * 3, 90 + i * 6, 2 * q - i * 6 > 0 ? 2 * q - i * 6 : 0, 2);
+      c.fillStyle = "#e0b877"; c.fillRect(0, 122, w, 40);
+      // the temple they sit behind
+      c.fillStyle = "#d9b27a"; c.fillRect(w * 0.36, 78, 62, 46); c.fillStyle = "#c79c62"; c.fillRect(w * 0.36 - 4, 73, 70, 7); c.fillStyle = "#8f6538"; for (let i = 0; i < 4; i++) c.fillRect(w * 0.36 + 6 + i * 15, 84, 6, 40);
+      // the store
+      c.fillStyle = "#efe0bd"; c.fillRect(8, 92, 74, 34); c.fillStyle = "#cdb689"; c.fillRect(5, 88, 80, 5); const n = v.S / 45; herd(n, 16, (i, a) => { c.globalAlpha = a; c.fillStyle = i % 2 ? "#b9824a" : "#a87240"; oval(c, 15 + (i % 8) * 8.4, 121 - Math.floor(i / 8) * 11, 4, 5.4); }); c.globalAlpha = 1; plate(c, `${Math.round(v.S)} sacks`, 8, 66);
+      // the crew
+      const cols = ["#f3ead6", "#e9dcc0", "#fbf5e6"]; for (let i = 0; i < 16; i++) { const wx = tx - 62 + (i % 8) * 14 + (STILL ? 0 : 2 * Math.sin(t * 1.3 + i)), wy = 142 + Math.floor(i / 8) * 13, sx = w * 0.36 - 12 + (i % 8) * 11.5, sy = 142 + Math.floor(i / 8) * 13, k = clamp(v.k, 0, 1), x = wx + (sx - wx) * k, y = wy + (sy - wy) * k; if (k > 0.6) { c.fillStyle = cols[i % 3]; oval(c, x, y - 4, 4, 5); c.fillStyle = ["#a9714b", "#7d5136"][i % 2]; oval(c, x, y - 11, 2.7, 2.9); } else { guy(c, x, y, 0.95, cols[i % 3], t, i, true); if (i % 3 === 0) { const r = STILL ? 0 : 0.7 * Math.sin(t * 5 + i); c.strokeStyle = "#5b3c22"; c.lineWidth = 1.6; c.beginPath(); c.moveTo(x + 3, y - 11); c.lineTo(x + 10, y - 16 + 5 * r); c.stroke(); } } }
+      if (v.k > 0.6) plate(c, "“We are hungry.”", w * 0.36 + 30, 50, "center"); else if (v.h > 0.3) plate(c, "hungry", tx, 56, "center");
+      // the river and the boat
+      c.fillStyle = "#5f9fb0"; c.fillRect(0, 170, w, 30); c.strokeStyle = "rgba(255,255,255,.4)"; c.lineWidth = 1.2; for (let i = 0; i < 7; i++) { const x = ((i * 0.17 + (STILL ? 0 : t * 0.02)) % 1) * w; c.beginPath(); c.moveTo(x, 178 + (i % 3) * 7); c.lineTo(x + 18, 178 + (i % 3) * 7); c.stroke(); }
+      if (v.s > 1) { const bx = 74, by = 184 + (STILL ? 0 : Math.sin(t * 1.4)); c.fillStyle = "#7a5230"; c.beginPath(); c.moveTo(bx - 44, by - 5); c.quadraticCurveTo(bx, by + 14, bx + 44, by - 5); c.lineTo(bx + 36, by + 1); c.lineTo(bx - 36, by + 1); c.fill(); herd(v.c / 40, 10, (i, a) => { c.globalAlpha = a; c.fillStyle = "#c79858"; oval(c, bx - 27 + i * 6, by - 4, 3.6, 4.6); }); c.globalAlpha = 1; plate(c, `${Math.round(v.c)} of ${Math.round(v.s)} arrived`, bx + 52, by - 11); } } }
+};
+// ===== The hungry crew =====
+let HCP = null;
+const hcMood = x => { const p = hcProb(x); return p < 0.08 ? ["calm", "ok"] : p < 0.3 ? ["grumbling", ""] : p < 0.6 ? ["close to walking out", "no"] : ["ready to walk out", "no"]; };
+const hcTrust = t => t > 0.8 ? "firm" : t > 0.6 ? "good" : t > 0.4 ? "shaky" : t > 0.2 ? "poor" : "gone", hcHunger = h => h < 0.12 ? "fed" : h < 0.3 ? "going short" : h < 0.5 ? "hungry" : "very hungry";
+const hcOwed = a => a < 0.05 ? "nothing" : a < 0.95 ? `${Math.round(a * 30)} days` : `${a.toFixed(1)} months`;
+const HC_EV = { strike: n => `Word of the strike reached the vizier, and <b>${n} sacks</b> came at once.`, vizier: n => `The vizier answered your letter with <b>${n} sacks</b>.`, loan: n => `The temple lent you <b>${n} sacks</b>.`, found: n => `<b>You found the theft.</b> Boatmen and a granary scribe had been splitting the crew's grain. You got ${n} sacks back, and it stops now.`, honest: () => `You followed the grain all the way and found nobody stealing. The granary scribes are insulted, and will send a little less.`, tip: () => `A stonecutter stayed behind and told you: "We've seen our sacks carried off at the landing by night."`, notip: () => `The crew talked it over with you. Their own cousins load the boats, and none of them has seen a sack go missing.` };
+function hcStory(l) { const o = []; if (l.struck) o.push(`<b class="no">The crew put down their tools, walked out past the guard posts and sat behind the temple.</b> Hardly any work was done.`); if (l.kept === true) o.push("You kept your promise, and they noticed."); if (l.kept === false) o.push(`<b class="no">You promised full pay and didn't deliver it.</b>`); l.ev.forEach(e => o.push(HC_EV[e[0]](e[1]))); return o.join(" "); }
+function playHC() {
+  const g = G, l = g.hist[g.hist.length - 1], left = HC.months - g.y, mx = hcMax(g), first = !HCP;
+  if (!HCP) HCP = { p: Math.min(mx, HC.due), say: "quiet", do: "site" };
+  const w = g.due2.filter(d => d.why === "vizier");
+  $("playBody").innerHTML = `<div class="card"><span class="act">The royal tomb</span><h2>The hungry crew</h2>
+      ${sceneHTML("hc")}
+      <p>${l ? `Month ${l.y}: the granary's letter said ${l.sent} sacks were sent. <b>${l.came}</b> arrived${l.repaid ? `, and ${l.repaid} of those went back to the temple you borrowed from` : ""}. ${hcStory(l)}` : `You keep the books for 60 workers who cut and paint the king's tomb. They live in a desert village with no fields, so everything they eat comes from the state. The crew is due ${HC.due} sacks of grain a month, and pay is already ${Math.round(HC.a0 * 30)} days behind. You have ${HC.start} sacks and a year to get the tomb cut.`}</p>
+      ${pace(g.y, HC.months, `Month ${g.y + 1} of ${HC.months}`, `${Math.round(g.work)} points of work done`)}
+      ${tiles([["Grain in your store", Math.round(g.S) + " sacks"], ["Pay owed to the crew", hcOwed(g.A)], ["The crew is", hcHunger(g.h)], ["Their trust in you", hcTrust(g.T)]])}
+      ${g.vow ? note(`<b>You promised full pay this month:</b> ${HC.due} sacks. ${mx < HC.due ? "You don't have it." : ""}`) : ""}${w.length ? `<p class="sub">A letter to the vizier is on its way. Answers take two months.</p>` : ""}${g.debt > 0 ? `<p class="sub">You owe the temple ${Math.round(g.debt)} sacks. It takes ${HC.repay} from each load.</p>` : ""}${g.audit ? `<p class="sub">You've been following the grain. You'll know by the end of this month.</p>` : ""}</div>
+    ${g.hist.length ? `<div class="card"><h2>What was sent, what arrived</h2>${hcLedger(g)}<p class="sub" style="margin-bottom:0">Mice, damp and spills always cost something, and now and then a boat has a bad trip.</p></div>` : ""}
+    <div class="card"><h2>Hand out grain</h2>
+      ${stepper("hp", "Sacks for the crew this month", Math.min(HCP.p, mx), mx, `A full month is ${HC.due}. You can hand out more to pay off what's owed.`, [["Half", Math.min(mx, HC.due / 2)], ["Full month", Math.min(mx, HC.due)], ["All I can", mx]], 0)}
+      ${choice("hs", "What do you tell them?", Object.entries(HC_SAY).map(([a, b]) => [a, b[0].toUpperCase() + b.slice(1)]), HCP.say)}<p class="sub" id="hsW"></p>
+      ${choice("hd", "How do you spend the month?", Object.entries(HC_DO).filter(([a]) => hcLegal(g, { p: 0, say: "quiet", do: a })).map(([a, b]) => [a, b[0].toUpperCase() + b.slice(1)]), HCP.do)}<p class="sub" id="hdW"></p>
+      <div id="pv"></div><button class="big" id="go">Finish the month</button>
+      ${advHTML(hcCoach(g), null)}</div>${quitHTML()}`;
+  wire({ hp: 10 });
+  const upd = () => { HCP = { p: num("hp"), say: $("hs").value, do: $("hd").value }; const o = hcAfter(g, HCP), m = hcMood(o.heat);
+    $("hsW").textContent = { quiet: "They'll draw their own conclusions.", truth: "Open the books to them. Short pay hurts trust less, and they may tell you what they've seen.", vow: `Calms them now. Next month they'll expect ${HC.due} sacks, and a broken promise costs a lot of trust.`, threat: "Keeps most of them at work this month. They won't forget it." }[HCP.say];
+    $("hdW").textContent = { site: "With you there, the work goes faster.", write: `Ask for the back pay. An answer takes two months, and each letter gets less than the last.${g.asked ? ` You've written ${g.asked}.` : ""}`, borrow: `${HC.loan} sacks now, ${HC.loan + 30} back, taken from your loads. ${HC.loans - g.loans} loan${HC.loans - g.loans === 1 ? "" : "s"} left.`, audit: "Walk the grain from granary to landing to store. Takes this month and next. If nobody's stealing, you'll have insulted the people who send your grain.", field: `They'll fish and bake for the rest, worth about ${HC.field} sacks this month. The tomb goes slower.` }[HCP.do];
+    $("pv").innerHTML = `<p class="sub">After this you'd have <b>${Math.round(g.S - o.p)}</b> sacks before the next load. The crew would be owed <b>${hcOwed(o.A)}</b>, and would be <b class="${m[1]}">${m[0]}</b>.</p>` + (store.cur.adv === "off" ? "" : (n => n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : "")(hcNudge(g, HCP, o))); };
+  ["hp", "hs", "hd"].forEach(id => $(id).addEventListener("input", upd)); upd(); sceneNow("hc", g, 1100, first && !g.hist.length);
+  $("go").onclick = () => { if (hcLegal(g, HCP)) { const a = HCP; HCP = null; act(a); } }; wireQuit();
+}
+const hcLedger = g => g.hist.map(h => `<div style="display:flex;align-items:center;gap:8px;font-size:13px;margin:3px 0"><span style="width:62px">Month ${h.y}</span><span style="flex:1;height:12px;border-radius:6px;background:var(--chip);position:relative;overflow:hidden"><i style="position:absolute;inset:0 auto 0 0;width:${Math.min(100, h.sent / 4.6).toFixed(0)}%;background:color-mix(in srgb,var(--bad) 45%,var(--chip))"></i><i style="position:absolute;inset:0 auto 0 0;width:${Math.min(100, h.came / 4.6).toFixed(0)}%;background:var(--good)"></i></span><span style="width:104px;text-align:right">${h.came} of ${h.sent}</span></div>`).join("");
+const hcNudge = (g, a, o) => { const sh = hcShort(g), n = g.hist.length; if (a.say === "vow" && g.S - o.p < HC.due * 0.5) return "You'd be promising grain you don't have. It would all have to come from the next load."; if (g.vow && o.share < 0.97 && hcMax(g) >= HC.due) return "You have enough to keep your promise. Breaking it costs far more than the sacks are worth."; if (!g.clean && !g.audit && n >= 2 && sh > 0.2 && a.do !== "audit") return `About ${Math.round(sh * 100)}% of what was sent hasn't arrived. That's a lot of mice.`; if (hcProb(o.heat) > 0.4 && g.S - o.p > 60) return "You're holding grain back from people who are about to walk out."; if (g.S - o.p + sum(g.due2.map(d => d.n)) < 100 && !g.due2.length && a.do === "site" && g.y < 10) return "Your store will be nearly empty, and nothing extra is on its way."; return null; };
+const hcCoach = g => { const a = hcExpert(g); return `The expert would hand out <b>${a.p} sacks</b>, <b>${HC_SAY[a.say]}</b>, and <b>${HC_DO[a.do]}</b>. ${{ audit: "Too much goes missing between the granary and here to be bad luck.", write: "Letters are slow, so the time to write is before the store is empty.", borrow: "A loan costs a little grain. Hunger and arrears cost more.", field: "There isn't enough to feed them this month any other way.", site: "Nothing needs chasing right now, so the time is best spent on the work." }[a.do]} ${a.say === "vow" ? "There's enough in sight to keep the promise." : "It wouldn't promise what it can't see."}`; };
+function debHC(g) {
+  const E = runHC(g.seed, "expert"), br = g.hist.filter(h => h.kept === false).length, vows = g.hist.filter(h => h.kept != null).length, fa = g.hist.findIndex(h => h.a.do === "audit");
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Months lost to strikes", v: g.strikes, good: 0, ok: 2, hi: false, show: `${g.strikes} (expert ${E.strikes})`, dir: "None, if you can.", why: "A strike does bring grain. It's the most expensive way to ask." },
+    { name: "Pay still owed at the end", v: g.A, good: 0.5, ok: 1.5, hi: false, show: `${hcOwed(g.A)} (expert: ${hcOwed(E.A)})`, dir: "Under half a month.", why: `Each month owed costs ${HC.fine} points.` },
+    { name: "Promises broken", v: vows ? br : null, good: 0, ok: 1, hi: false, show: vows ? `${br} of ${vows}` : "none made", dir: "None.", why: "A kept promise builds trust quickly. A broken one loses more." },
+    { name: "Trust at the end", v: g.T, good: 0.7, ok: 0.45, hi: true, show: `${hcTrust(g.T)} (expert: ${hcTrust(E.T)})`, dir: "Good or better.", why: "People who trust you will wait out a bad month." }]);
+  $("dRevealH").textContent = "Where the grain went";
+  $("dReveal").innerHTML = `<p style="margin-top:0">${g.theft ? `<b>Somebody was stealing.</b> About ${Math.round(g.theft * 100)}% of every load was taken on the way, ${g.stolen} sacks in all${g.clean ? `, until you stopped it` : ""}. ${g.clean ? `You began following the grain in month ${fa + 1}.` : fa >= 0 ? "You started following the grain too late to finish." : "You never followed the grain."}` : `<b>Nobody was stealing.</b> What went missing was mice, damp and bad trips.${g.clean ? " Following the grain cost you a month and some goodwill." : ""}`}</p>${hcLedger(g)}<div style="overflow-x:auto;max-width:100%;margin-top:10px"><table><tr><th>Month</th><th>Paid</th><th>You said</th><th>You did</th><th>Work</th></tr>${g.hist.map(h => `<tr><td>${h.y}${h.struck ? ' <b class="no">strike</b>' : ""}</td><td>${h.a.p}</td><td>${{ quiet: "nothing", truth: "the count", vow: "a promise", threat: "a threat" }[h.a.say]}</td><td>${{ site: "at the tomb", write: "wrote", borrow: "borrowed", audit: "followed grain", field: "sent some out" }[h.a.do]}</td><td>${Math.round(h.work)}</td></tr>`).join("")}</table></div><div id="c1"></div><div id="c2"></div>`;
+  chart($("c1"), [{ name: "Your work per month", vals: g.hist.map(h => Math.round(h.work)), color: "var(--s1)" }, { name: "Expert's", vals: E.hist.map(h => Math.round(h.work)), color: "var(--s4)" }], { xlabel: "month", h: 160 });
+  chart($("c2"), [{ name: "Trust in you (%)", vals: g.hist.map(h => Math.round(h.T * 100)), color: "var(--s1)" }, { name: "Expert's (%)", vals: E.hist.map(h => Math.round(h.T * 100)), color: "var(--s4)" }], { xlabel: "month", h: 150 });
+  $("dLesson").innerHTML = `<p>${br > 1 ? "<b>The promises did the damage.</b> " : g.theft && !g.clean ? "<b>The crew paid for somebody else's theft.</b> " : ""}You couldn't make the grain come on time. You could decide what people heard about it, and how soon you went looking for more. Hungry people who've seen the count will often wait. People who've been promised three times won't.</p>
+  <p>On average, handing out what's there and promising full pay every month scores about 320 of 1000 here. Doing the same but showing the count instead scores about 400. Threatening them every month scores about 160. Playing like the expert but never checking where the grain goes scores about 640.</p>
+  <p><b>Carry this out:</b> when you can't pay or deliver on time, say so early, show the numbers, and only promise what's already in hand. Then compare what was sent with what arrived, every time.</p>`;
+}
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "bn") { you = bnPoints(g); ex = bnPoints(runBN(c.seed, "expert")); nv = bnPoints(runBN(c.seed, "naive")); }
   else if (c.m === "fl") { you = flPoints(g); ex = flPoints(runFL(c.seed, "expert")); nv = flPoints(runFL(c.seed, "naive")); }
+  else if (c.m === "hc") { you = hcPoints(g); ex = hcPoints(runHC(c.seed, "expert")); nv = hcPoints(runHC(c.seed, "naive")); }
   else { you = esPoints(g); ex = esPoints(runES(c.seed, "expert")); nv = esPoints(runES(c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -567,7 +738,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; PLAN = null; save(); go("debrief");
 }
-const NAIVE = { bn: "equal crews, straight ramp", fl: "same big draft every year", es: "same pyramid and charters every reign" };
+const NAIVE = { bn: "equal crews, straight ramp", fl: "same big draft every year", es: "same pyramid and charters every reign", hc: "promise full pay every month" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -580,7 +751,8 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:${crowd ? 48 : 30}px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:${crowd ? 52 : 34}px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
-  ({ bn: debBN, fl: debFL, es: debES })[L.m](g);
+  ({ bn: debBN, fl: debFL, es: debES, hc: debHC })[L.m](g);
+  lifeFilm(L.m, g);
 }
 function debBN(g) {
   const E = runBN(g.seed, "expert"), idle = mean(g.hist.map(h => (h.pileQ + h.pileH))), eIdle = mean(E.hist.map(h => h.pileQ + h.pileH));
@@ -622,7 +794,7 @@ function debES(g) {
   chart($("c2"), [{ name: "Your granary", vals: pad(g.hist, h => Math.round(h.granary)), color: "var(--s1)" }, { name: "Expert's", vals: pad(E.hist, h => Math.round(h.granary)), color: "var(--s4)" }], { xlabel: "reign", h: 150 });
   $("dLesson").innerHTML = `<p>A pyramid is paid for once. A charter of land is paid for in every reign after it, by kings who never agreed to it, and the bill arrives whether the river rises or not. The expert builds while the river is reliable, banks grain before the reigns the records warn about, and saves its charters for the end, when few successors are left to pay. A steady "same as last time" policy looks affordable in good decades because the fixed costs are hidden in a shrinking tax base, then breaks when income falls and the obligations don't.</p><p><b>Carry this out:</b> before taking on a recurring commitment, multiply it by every year it will run, and test your budget against the bad years, not the average.</p>`;
 }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = null; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; PLAN = null; HCP = null; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====
