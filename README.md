@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T03:33:52Z
+Generated (UTC): 2026-12-28T03:34:44Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -21,7 +21,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Nothing Found](nothing-found.html) | Hunt an intruder through a ferry company's network, and learn what an empty search is really worth. | ARCD-20261227-2032Z |
 | [The Soft Side](soft-side.html) | Defend a small bank against people who change what they do. Close one door and they try the next. | ARCD-20261227-2106Z |
 | [Eleven Lines](eleven-lines.html) | Find the small free packages your software stands on, work out who pays for them, and decide which updates to trust. | ARCD-20261227-2120Z |
-| [Tuesday at Ten](tuesday-at-ten.html) | Break a tram ticket system on purpose, get it out of a pile-up, and send changes out a few readers at a time. | ARCD-20261227-2138Z |
+| [Tuesday at Ten](tuesday-at-ten.html) | Break a tram ticket system on purpose, get it out of a pile-up, and send changes out a few readers at a time. | ARCD-20261228-0334Z |
 | [Square Law: Six Battles](square-law-campaign.html) | Six short battles from Square Law, one hard question each. | ARCD-20261227-2203Z |
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-2257Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, keep a town's water safe, then ship the freight. | ARCD-20261227-2314Z |
