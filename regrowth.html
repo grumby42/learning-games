@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Regrowth</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0503Z | SHIPPED: 2026-12-28T05:03:13Z -->
+<meta name="build-id" content="ARCD-20261228-0503Z">
+<meta name="shipped-utc" content="2026-12-28T05:03:13Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -152,6 +152,9 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.rvP{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}.rvP .chip{border-radius:10px;padding:6px 0;font-size:12px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:1px}.do:disabled{opacity:.75}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -161,12 +164,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="home">
   <div class="card">
     <h2>Are people the problem, or the cure?</h2>
-    <p class="sub" style="margin:0">Both. Changing how land and sea are used is the biggest driver of nature's decline, and people who live on the land are also the ones who can bring it back. Here you get a budget, a scattered landscape of wild patches, an island, or a district of dry fields, and the people who live there. Bring species back, and don't lose the people while you do it. Calm, turn-based, a year at a time. 1000 means you matched an expert restorer on the same landscape and the same luck.</p>
+    <p class="sub" style="margin:0">Both. Changing how land and sea are used is the biggest driver of nature's decline, and people who live on the land are also the ones who can bring it back. Here you get a budget, a scattered landscape of wild patches, an island, a district of dry fields or a whole river, and the people who live there. Bring species back, and don't lose the people while you do it. Calm, turn-based, a year at a time. 1000 means you matched an expert restorer on the same landscape and the same luck.</p>
   </div>
   <div class="card" id="mList"></div>
   <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
   <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
-  <p class="sub" style="text-align:center">An imagined landscape, island and farming district. The ecology and the real-world cases in Learn are real; the numbers are illustrations.</p>
+  <p class="sub" style="text-align:center">An imagined landscape, island, farming district and river. The ecology and the real-world cases in Learn are real; the numbers are illustrations.</p>
 </section>
 
 <section data-tab="play" class="hide">
@@ -179,6 +182,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+<div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">The years</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
@@ -203,6 +207,14 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Niger: the regreening of the Sahel</summary><p>After the droughts of the 1970s, large tree-planting programmes in Niger mostly failed: of an estimated 60 million trees planted, reports put survival at well under half, by some accounts under a fifth. In 1983 the agronomist Tony Rinaudo, working with the mission group SIM in the Maradi region, began trying a different idea with about ten farmers: protect and prune the stumps already in the fields. During the 1984 famine a food-for-work programme brought tens of thousands of people into contact with the practice, and it spread farmer to farmer through exchange visits and training days. From the mid-1980s the forestry service eased enforcement, and the 1993 Rural Code and a 2004 forestry law moved toward recognising farmers' rights to the trees on their land. By the mid-2000s satellite and field studies (Reij, Tappan and Smale) estimated about 5 million hectares under farmer-managed regeneration, later revised to around 7 million, with roughly 200 million more trees, all regrown rather than planted. When the food-for-work programme ended, farmers cut down more than two thirds of the roughly half a million trees it had protected; the practice is not self-protecting.</p></details>
     <details><summary>Costa Rica</summary><p>Forest cover fell to about a quarter of the country by the mid-1990s. A 1996 forestry law banned clearing established forest and created payments to private landowners for protecting and restoring it, funded mainly by a fuel tax and run from 1997 by the national forestry fund, FONAFIFO. By 2005 forest covered about half the country; how much of that was due to the payments is still debated.</p></details>
   </div>
+  <div class="card"><h2>Source to sea: the river mission</h2>
+    <details open><summary>Room for the river</summary><p>At Nijmegen in the Netherlands the river Waal bends and narrows, and floods in 1993 and 1995 showed the danger. Instead of only building higher, the city moved the dike 350 meters inland. High water there dropped by 35 centimeters (<a href="https://climate-adapt.eea.europa.eu/en/metadata/case-studies/room-for-the-river-waal-2013-protecting-the-city-of-nijmegen" target="_blank" rel="noopener">European Environment Agency case study</a>).</p></details>
+    <details><summary>What walls do to everyone else</summary><p>Mud from three old river bends holds about 500 years of Mississippi flood history. Researchers who read it found that the kind of flood with a 1% chance each year has grown about 20% larger in the past 150 years, and put about three quarters of that down to changes people made to the river and its basin (<a href="https://www.whoi.edu/press-room/news-release/human-engineered-changes-on-mississippi-river-increased-extreme-floods" target="_blank" rel="noopener">Woods Hole Oceanographic Institution, 2018</a>).</p></details>
+    <details><summary>Why deltas sink</summary><p>Deltas are made of silt the river brings. A study of 33 major deltas found 24 were sinking, mainly because of people: dams hold the silt back, straightened channels and levees shoot it out to sea, and pumping out groundwater and gas makes the ground settle (<a href="https://phys.org/news/2009-09-world-river-deltas-due-human.pdf" target="_blank" rel="noopener">2009 summary</a>).</p></details>
+    <details><summary>When a dam comes down</summary><p>Two dams on the Elwha River in Washington State had 33 million tons of silt and gravel behind them. Removal began in 2011. The main pulse passed in about two years, the worst disturbance lasted about five months, and the river built a bigger delta at its mouth (<a href="https://www.usgs.gov/news/moving-mountains-elwha-river-still-changing-five-years-after-world-s-largest-dam-removal" target="_blank" rel="noopener">US Geological Survey, 2018</a>). That's why the river in the game runs brown for two years.</p></details>
+    <details><summary>Fish and power both</summary><p>On Maine's Penobscot River, two dams were removed and a channel was dug around a third. The deal kept the total power by making more at other dams in the basin (<a href="https://www.fisheries.noaa.gov/feature-story/what-happens-after-dam-removals" target="_blank" rel="noopener">NOAA Fisheries</a>). More than 3 million river herring have come back (<a href="https://www.fws.gov/story/2023-05/open-penobscot" target="_blank" rel="noopener">US Fish and Wildlife Service, 2023</a>).</p></details>
+    <details><summary>Paying the people upstream</summary><p>About 90% of New York City's tap water comes from the Catskill and Delaware basins, unfiltered. The city has spent about $2.5 billion since 1997 protecting them, including working with farmers who join by choice. A 2020 review found the program has largely worked, and suggested spending less on buying land and more on farms, septic systems and forestry (<a href="https://nap.nationalacademies.org/resource/25851/NYC%20Watershed%20-%204%20Pager.pdf" target="_blank" rel="noopener">National Academies</a>).</p></details>
+  </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>IPBES (2019). <a href="https://zenodo.org/record/3553459" target="_blank" rel="noopener"><i>Global Assessment Report on Biodiversity and Ecosystem Services</i>: summary for policymakers</a>.</li>
     <li>Tree, I. <i>Wilding</i> (2018), on Knepp.</li>
@@ -219,7 +231,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The patchwork: eight habitat patches on a 10 km square of farmland, twenty years. Each species in each patch can die out each year, with a chance that falls with the patch's effective area (area × quality); an empty patch is recolonised with a chance that grows with nearby occupied patches, weighted by distance relative to how far the species disperses. A grown hedgerow makes two patches effectively four times closer. The marten also needs at least 45 ha of connected habitat. Frogs need wetland; they hang on poorly in ditches. Unprotected, unpaid patches may be cleared each year, with a chance that falls steeply as community goodwill rises. Buying land costs goodwill; payments to farmers cost money every year and raise goodwill; planting days raise goodwill. Every random draw is fixed by the seed, so you and the expert face the same luck. Score: each year, up to six occupied patches per species, plus community goodwill. The island: sixteen years. Eradication succeeds 90% of the time with biosecurity in place and 65% without; without biosecurity rats can return. Birds released while rats remain, or before the forest they need, usually fail. Volunteers grow with visitors and with each bird that settles. Score: established birds, forest cover and a rat-free island, each year. The living stumps: twenty years, forty fields, a budget of 6 a year. The share of farmers protecting stumps grows like an idea spreading through a community: training adds a few directly, and each year more copy their neighbours, faster once farmers own their trees (twice as fast, after three seasons of lobbying) and in a year with an exchange visit. Without tree rights about 7% give up each year. Regrown stems follow the farmers who protect them, closing about 30% of the gap each year; without a village committee some are stolen for firewood. Roughly one year in five is a drought (the second year almost always is); in a drought, unless food-for-work carries families through, many cut and sell their trees. Planted seedlings lose 38% a year for their first three years, 75% in a drought year, which leaves about a fifth alive in an average run; surviving woodlots add a little cover. Harvest rises with trees in the fields and falls less in droughts where there are trees. Score: fields with trees plus harvest, each year. All these rates are the game's illustrations, chosen to match the direction of the real story, not measured values.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The patchwork: eight habitat patches on a 10 km square of farmland, twenty years. Each species in each patch can die out each year, with a chance that falls with the patch's effective area (area × quality); an empty patch is recolonised with a chance that grows with nearby occupied patches, weighted by distance relative to how far the species disperses. A grown hedgerow makes two patches effectively four times closer. The marten also needs at least 45 ha of connected habitat. Frogs need wetland; they hang on poorly in ditches. Unprotected, unpaid patches may be cleared each year, with a chance that falls steeply as community goodwill rises. Buying land costs goodwill; payments to farmers cost money every year and raise goodwill; planting days raise goodwill. Every random draw is fixed by the seed, so you and the expert face the same luck. Score: each year, up to six occupied patches per species, plus community goodwill. The island: sixteen years. Eradication succeeds 90% of the time with biosecurity in place and 65% without; without biosecurity rats can return. Birds released while rats remain, or before the forest they need, usually fail. Volunteers grow with visitors and with each bird that settles. Score: established birds, forest cover and a rat-free island, each year. Source to sea: twenty years, a budget of 7 a year, one invented river. Rain sets the flood, hill woods shrink it, farm levees add 10% to it downstream for each raise and room for the river takes 22% off. The dam holds back most of the silt and nearly all the fish. The delta sinks a little every year and is built up by silt and marsh work. Fish near the sea and above the dam move about a quarter of the way each year toward what the barriers, water, woods and marsh allow. Goodwill in each place moves halfway each year toward how life there is going, and two of the works need 60%. A year scores the average of the five places, the lowest of them, and fish; a neglected river earns about nothing. The expert is a fixed set of rules that sees only what you see. The living stumps: twenty years, forty fields, a budget of 6 a year. The share of farmers protecting stumps grows like an idea spreading through a community: training adds a few directly, and each year more copy their neighbours, faster once farmers own their trees (twice as fast, after three seasons of lobbying) and in a year with an exchange visit. Without tree rights about 7% give up each year. Regrown stems follow the farmers who protect them, closing about 30% of the gap each year; without a village committee some are stolen for firewood. Roughly one year in five is a drought (the second year almost always is); in a drought, unless food-for-work carries families through, many cut and sell their trees. Planted seedlings lose 38% a year for their first three years, 75% in a drought year, which leaves about a fifth alive in an average run; surviving woodlots add a little cover. Harvest rises with trees in the fields and falls less in droughts where there are trees. Score: fields with trees plus harvest, each year. All these rates are the game's illustrations, chosen to match the direction of the real story, not measured values.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -421,11 +433,77 @@ function shExpert(g) { const acts = [], D = g.draws[g.t]; let b = SH.budget; con
 function shNaive(g) { return { acts: [{ k: "plant" }, { k: "plant" }] }; }   // plant trees, lots of them
 function runSH(seed, bot) { const g = shNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? shExpert : shNaive; while (!g.over) shStep(g, f(g)); return g; }
 
+// ---------- Mission 4: source to sea ----------
+// One river, five places. What each place does travels down with the water: silt, floods, dirt. What comes up from the sea is fish,
+// and they stop at the first barrier. Big works need the people beside them to agree.
+const RV = { years: 20, budget: 7, yes: 0.6 };
+const RV_AT = ["The hills", "The dam", "The farms", "The city", "The delta"];
+const RV_ACT = {
+  pay: { at: 0, cost: 2, yearly: true, name: "Pay hill farmers to keep trees by the streams", what: "Every year you pay, woods spread and hold back rain and mud. Stop paying and some are cleared again." },
+  buy: { at: 0, cost: 3, yearly: true, name: "Buy hill land and plant it", what: "Woods grow faster and stay. The hill villages lose farms, and they won't thank you." },
+  ladder: { at: 1, cost: 4, once: true, name: "Dig a fish channel around the dam", what: "A little over half the fish that reach the dam get past it. Silt stays stuck." },
+  flush: { at: 1, cost: 1, yearly: true, name: "Let the silt through in spring", what: "Open the low gates for a few weeks. Some silt moves on to the delta, and the dam makes a bit less power that year." },
+  solar: { at: 1, cost: 4, once: true, name: "Build solar to match the dam's power", what: "The valley's jobs and power no longer hang on the dam." },
+  meetV: { at: 1, cost: 1, yearly: true, name: "Sit down with the valley", what: "Town meetings, jobs promises in writing, a seat at the table. Raises goodwill here for a while." },
+  down: { at: 1, cost: 7, once: true, yes: true, name: "Take the dam down", what: "Fish and silt pass freely. A muddy year or two, and no more power from the dam." },
+  meetF: { at: 2, cost: 1, yearly: true, name: "Walk the fields with the farmers", what: "Hear what they need before you ask for land. Raises goodwill here for a while." },
+  levee: { at: 2, cost: 2, max: 2, name: "Raise the farm levees", what: "Keeps floods off the fields. The water has to go somewhere, and that's downstream. Silt rushes past the delta too." },
+  room: { at: 2, cost: 6, once: true, yes: true, name: "Give the river room", what: "Move the levees back and pay for the land. Floods spread out here and settle, instead of reaching the city. Wet meadows clean the water." },
+  strips: { at: 2, cost: 2, once: true, name: "Fence off strips along the ditches", what: "Less fertilizer and manure in the river." },
+  weir: { at: 3, cost: 3, once: true, name: "Take out the old mill weir", what: "The first barrier fish meet on the way up from the sea." },
+  wall: { at: 3, cost: 3, max: 2, name: "Raise the city flood wall", what: "Keeps more floods out of the streets, and sends them on faster." },
+  sewer: { at: 3, cost: 4, max: 2, name: "Improve the sewage works", what: "Cleaner water from here to the sea." },
+  marsh: { at: 4, cost: 3, yearly: true, name: "Rebuild salt marsh", what: "New marsh softens storms and shelters young fish. Without silt coming down the river, it sinks again." }
+};
+function rvNew(seed) { const r = rng(seed * 67 + 41); return { kind: "rv", m: "rv", seed, t: 0, over: false, score: 0, hist: [], done: {}, wood: 0.26 + 0.06 * r(), bought: 0, land: 0.52 + 0.06 * r(), fish: 0.06, up: 0.02, mud: 0,
+  H: [0.42, 0.55, 0.52, 0.5, 0.36].map(x => x + 0.06 * (r() - 0.5)), draws: Array.from({ length: RV.years }, (_, t) => { const u = r(), wet = u < 0.13 + 0.010 * t ? 1.35 + 0.45 * r() : u < 0.42 ? 1.02 + 0.28 * r() : 0.6 + 0.35 * r(); return { rain: wet, storm: r() < 0.2 ? 0.5 + 0.5 * r() : 0 }; }) }; }
+const rvN = (g, k) => g.done[k] || 0;
+function rvWhy(g, k, plan) {   // why an action can't be added now, or ""
+  const A = RV_ACT[k], n = rvN(g, k), p = (plan || []).filter(x => x === k).length, left = RV.budget - (plan || []).reduce((t, x) => t + RV_ACT[x].cost, 0);
+  if (A.once && n + p > 0) return "done"; if (A.max && n + p >= A.max) return "done"; if (A.yearly && p) return "planned"; if (k === "flush" && rvN(g, "down") || k === "ladder" && rvN(g, "down")) return "done";
+  if (k === "levee" && (rvN(g, "room") || plan && plan.includes("room"))) return "done";
+  if (A.yes && g.H[A.at] < RV.yes) return "no"; if (A.cost > left) return "cost"; return "";
+}
+function rvStep(g, a) {
+  if (g.over) return; const D = g.draws[g.t], plan = [], n = k => rvN(g, k);
+  for (const k of a.acts || []) if (RV_ACT[k] && !rvWhy(g, k, plan)) plan.push(k);
+  const now = k => plan.includes(k); for (const k of plan) { if (!RV_ACT[k].yearly) g.done[k] = n(k) + 1; }
+  if (now("down")) g.mud = 2; const H0 = g.H.slice(), dam = !n("down"), room = n("room"), lev = room ? 0 : n("levee"), wall = n("wall");
+  // the hills: woods grow while they're paid for or owned
+  g.bought += now("buy") ? 1 : 0; g.wood = clamp(g.wood + (now("pay") ? 0.035 : -0.03) + (now("buy") ? 0.05 : 0), 0.1 + 0.05 * g.bought, 0.9);
+  // the flood wave, from the top down
+  const crest = D.rain * (1.08 - 0.34 * g.wood) * (dam ? 0.96 : 1), farmHold = 0.98 + 0.2 * lev, farm = room ? clamp((crest - 1.45) * 1.2, 0, 0.5) : clamp((crest - farmHold) * 2.2, 0, 1);
+  const cityCrest = room ? crest * 0.78 : crest * (1 + 0.10 * lev), city = clamp((cityCrest - (1.0 + 0.14 * wall)) * 2.4, 0, 1), low = cityCrest * (1 + 0.06 * wall);
+  // silt and dirt
+  const silt = (0.45 + 0.4 * D.rain) * (dam ? (now("flush") ? 0.5 : 0.14) : 1.05) * (room ? 1 : 1 - 0.2 * lev), mud = g.mud > 0 ? 0.25 : 0; if (g.mud) g.mud--;
+  const clean = clamp(0.34 + 0.25 * g.wood + (n("strips") ? 0.13 : 0) + (room ? 0.1 : 0) + 0.14 * n("sewer") - mud, 0, 1);
+  const sd = D.storm * (1 - 0.75 * g.land), keep = clamp(g.land + 0.052 * silt - 0.052 - 0.05 * D.storm * (1 - g.land) + (now("marsh") ? 0.05 : 0), 0.05, 1); g.land = keep;
+  // fish: up from the sea, past the weir, past the dam
+  const p1 = n("weir") ? 1 : 0.15, p2 = dam ? (n("ladder") ? 0.55 : 0.03) : 1, room4 = clamp((0.3 + 0.5 * p1 + 0.0) * (0.35 + 0.65 * clean) * (0.5 + 0.5 * g.land), 0, 1), roomUp = clamp(p1 * p2 * (0.3 + 0.7 * g.wood) * (0.35 + 0.65 * clean), 0, 1);
+  g.fish += 0.28 * (clamp(0.45 * room4 + 0.5 * roomUp, 0, 1) - g.fish); g.up += 0.28 * (roomUp - g.up);
+  const power = (dam ? (now("flush") ? 0.88 : 1) : 0) + (n("solar") ? (dam ? 0.15 : 0.95) : 0);
+  const want = [0.40 + (now("pay") ? 0.3 : 0) + 0.12 * g.wood - 0.09 * Math.min(4, g.bought) + 0.15 * g.up, 0.20 + 0.30 * Math.min(1.15, power) + 0.36 * g.up + (now("meetV") ? 0.16 : 0), 0.58 - 0.75 * farm + (room ? 0.10 : 0) + 0.05 * g.up - (n("strips") ? 0.02 : 0) + (now("meetF") ? 0.14 : 0), 0.52 - 0.85 * city + 0.3 * (clean - 0.4) + 0.2 * g.fish, 0.05 + 0.5 * g.land + 0.5 * g.fish + 0.2 * (clean - 0.4) - 0.5 * sd - 0.1 * clamp(low - 1.3, 0, 1)];
+  g.H = g.H.map((h, i) => clamp(h + 0.5 * (clamp(want[i], 0, 1) - h), 0, 1));
+  const val = 60 * (mean(g.H) - 0.36) + 40 * (Math.min(...g.H) - 0.2) + 20 * g.fish; g.score += val;
+  g.hist.push({ t: g.t, acts: plan, H: g.H.slice(), dH: g.H.map((h, i) => h - H0[i]), rain: D.rain, storm: D.storm, farm, city, sd, silt, clean, wood: g.wood, land: g.land, fish: g.fish, up: g.up, power, dam, room, lev, wall, weir: n("weir") ? 0 : 1, ladder: n("ladder"), val }); g.t++;
+  if (g.t >= RV.years) g.over = true;
+}
+// expert: open the river from the sea upward, win the neighbors over before asking them for anything, then keep up the yearly care
+const RV_X = { q: ["weir", "room", "down", "sewer", "solar", "strips"], z: ["pay", "marsh", "meetV", "meetF"] };
+function rvExpert(g) {
+  const p = [], add = k => { if (!rvWhy(g, k, p)) p.push(k); }, nx = RV_X.q.find(k => !rvN(g, k) && RV_ACT[k].yes);
+  if (nx && g.H[RV_ACT[nx].at] < RV.yes) add(nx === "down" ? "meetV" : "meetF");
+  for (const k of RV_X.q) if (rvN(g, k) < (RV_ACT[k].max || 1)) add(k);
+  RV_X.z.forEach(add); return { acts: p };
+}
+function rvNaive(g) { const p = []; for (const k of ["wall", "wall", "levee", "levee", "sewer", "sewer"]) if (!rvWhy(g, k, p)) p.push(k); return { acts: p }; }   // walls everywhere
+function runRV(seed, bot) { const g = rvNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? rvExpert : rvNaive; while (!g.over) rvStep(g, f(g)); return g; }
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "regrowth.v1";
+const BUILD = "ARCD-20261228-0503Z", STAMP = "2026-12-28T05:03:13Z", KEY = "regrowth.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -459,11 +537,12 @@ const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up when goodwi
 const MIS = {
   pw: { icon: "🌳", name: "The patchwork", tag: "Twenty years, eight wild patches, the farms around them." },
   is: { icon: "🏝️", name: "The island", tag: "Rats, bare hills and a boatload of volunteers. In what order?" },
-  sh: { icon: "🌱", name: "The living stumps", tag: "Dry fields, dying seedlings, and roots still alive underground. Plant, or let them grow?" }
+  sh: { icon: "🌱", name: "The living stumps", tag: "Dry fields, dying seedlings, and roots still alive underground. Plant, or let them grow?" },
+  rv: { icon: "🏞️", name: "Source to sea", tag: "One river, five places. What each one does lands on the next." }
 };
-const ORDER = ["pw", "is", "sh"];
-const YRS = m => m === "pw" ? PW.years : m === "is" ? IS.years : SH.years;
-const STEP = { pw: (g, a) => pwStepB(g, a), is: (g, a) => isStep(g, a), sh: (g, a) => shStep(g, a) };
+const ORDER = ["pw", "is", "sh", "rv"];
+const YRS = m => m === "pw" ? PW.years : m === "is" ? IS.years : m === "rv" ? RV.years : SH.years;
+const STEP = { pw: (g, a) => pwStepB(g, a), is: (g, a) => isStep(g, a), sh: (g, a) => shStep(g, a), rv: (g, a) => rvStep(g, a) };
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -485,12 +564,12 @@ function renderHome() {
 $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 let G = null, FB = null;
-function build(c) { const g = c.m === "pw" ? pwNew(c.seed) : c.m === "is" ? isNew(c.seed) : shNew(c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function build(c) { const g = c.m === "pw" ? pwNew(c.seed) : c.m === "is" ? isNew(c.seed) : c.m === "rv" ? rvNew(c.seed) : shNew(c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
 function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ pw: playPW, is: playIS, sh: playSH })[store.cur.m](); hdr();
+  ({ pw: playPW, is: playIS, sh: playSH, rv: playRV })[store.cur.m](); hdr();
 }
 function act(a) { const c = store.cur; c.actions.push(a); STEP[c.m](G, a); PLAN = []; save(); if (G.over) return finish(); renderPlay(); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -590,12 +669,157 @@ function playSH() {
   wireQuit();
 }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+
+// ===== source to sea =====
+let RVP = 0;
+const rvView = (g, l) => { const n = k => rvN(g, k); return l ? { wood: l.wood, land: l.land, fish: l.fish, up: l.up, dam: l.dam ? 1 : 0, clean: l.clean, rain: l.rain, farm: l.farm, city: l.city, storm: l.storm, lev: l.lev, wall: l.wall, weir: l.weir, room: l.room ? 1 : 0, lad: l.ladder && l.dam ? 1 : 0, sun: l.power > 0.94 && !l.dam || l.power > 1.01 ? 1 : 0, H0: l.H[0], H1: l.H[1], H2: l.H[2], H3: l.H[3], H4: l.H[4] }
+  : { wood: g.wood, land: g.land, fish: g.fish, up: g.up, dam: 1, clean: 0.4, rain: 0.9, farm: 0, city: 0, storm: 0, lev: 0, wall: 0, weir: 1, room: 0, lad: 0, sun: 0, H0: g.H[0], H1: g.H[1], H2: g.H[2], H3: g.H[3], H4: g.H[4] }; };
+const SCENE = {
+  rv: {
+    now: g => rvView(g, g.hist[g.hist.length - 1]), film: g => g.hist.map(h => ["Year " + (h.t + 1), rvView(g, h)]),
+    note: "The river runs left to right: hills, dam, farms, city, delta. Tap a place to see what you can do there. Lit windows are people who are on your side.", back: "Watch the fish work their way up, and where the floods land. Lit windows are people on your side.",
+    draw(c, w, v, t) {
+      const wet = clamp((v.rain - 0.9) / 0.7, 0, 1), W = w / 5, X = (i, f) => (i + f) * W, T = STILL ? 0 : t;
+      wash(c, w, [[0, wet > 0.3 ? "#9fb0bd" : "#b9dcec"], [0.6, "#eef0dc"], [1, "#dfe3c0"]]);
+      if (wet > 0.15) { c.fillStyle = "#8896a3"; for (let i = 0; i < 5; i++) oval(c, (lh(i + 3) * w + T * 5) % (w + 60) - 30, 16 + 8 * lh(i), 26, 8); c.strokeStyle = "rgba(90,120,150,.5)"; c.lineWidth = 1; for (let i = 0; i < 46 * wet; i++) { const x = lh(i + 9) * w, y = (lh(i + 60) * 110 + T * 170) % 110; c.beginPath(); c.moveTo(x, 20 + y); c.lineTo(x - 2, 28 + y); c.stroke(); } }
+      // the ground steps down from hills to sea
+      const G = x => { const f = x / W; return f < 1 ? 84 + 24 * f + 6 * Math.sin(f * 5) : f < 1.62 ? 110 : f < 2 ? 110 + 24 * (f - 1.62) / 0.38 : f < 4 ? 134 + 4 * (f - 2) : 142 + 3 * (f - 4); };
+      c.fillStyle = "#93a98a"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= W * 2.2; x += 5) c.lineTo(x, 138 - 104 * Math.pow(Math.max(0, 1 - x / (W * 2.2)), 0.75) + 5 * Math.sin(x / 15)); c.lineTo(W * 2.2, LH); c.fill();
+      c.fillStyle = "#a9bf78"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 5; x += 5) c.lineTo(x, G(x)); c.lineTo(w, LH); c.fill();
+      // sea and marsh
+      const sx = X(4, 0.18 + 0.62 * v.land); c.fillStyle = "#5b9fc4"; c.beginPath(); c.moveTo(sx - 5, LH); for (let x = sx; x <= w + 5; x += 5) c.lineTo(x, 143 + (1.6 + 5 * v.storm) * Math.sin(x / 9 - T * 2)); c.lineTo(w, LH); c.fill();
+      // things that stand on the bank
+      const win = (i, k) => v["H" + i] > (k + 1) * 0.22 ? "#ffd564" : "#56606b";
+      herd(v.wood * 34, 32, (i, a) => { const x = lh(i + 11) * W * 1.05, y = G(x) - 2 + 18 * lh(i + 51) - 12, s = 0.8 + 0.5 * lh(i + 7); c.globalAlpha = a; c.fillStyle = "#6b4c30"; c.fillRect(x - 0.8, y - 3, 1.6, 5); c.fillStyle = i % 3 ? "#3f7f46" : "#5a9a4c"; tri(c, [[x - 5 * s, y - 2], [x, y - 16 * s], [x + 5 * s, y - 2]]); }); c.globalAlpha = 1;
+      for (let k = 0; k < 2; k++) house(c, X(0, 0.3 + 0.42 * k), G(X(0, 0.3 + 0.42 * k)) + 12, 0.8, "#efe2c8", "#8a4a34", win(0, k + 1));
+      for (let k = 0; k < 2; k++) house(c, X(1, 0.2 + 0.24 * k), 108, 0.85, "#e7e2da", "#59738a", win(1, k + 1));
+      if (v.sun > 0.05) { c.globalAlpha = clamp(v.sun, 0, 1); for (let k = 0; k < 3; k++) { const x = X(1, 0.12 + 0.17 * k), y = 86; c.fillStyle = "#24508a"; tri(c, [[x, y + 8], [x + 9, y + 8], [x + 12, y]]); tri(c, [[x, y + 8], [x + 3, y], [x + 12, y]]); } c.globalAlpha = 1; }
+      for (let k = 0; k < 6; k++) { c.fillStyle = k % 2 ? "#d9c25a" : "#b8c95e"; c.beginPath(); c.moveTo(X(2, 0.02 + k * 0.16), 146); c.lineTo(X(2, 0.1 + k * 0.15), 128); c.lineTo(X(2, 0.23 + k * 0.15), 128); c.lineTo(X(2, 0.18 + k * 0.16), 146); c.fill(); }
+      for (let k = 0; k < 2; k++) house(c, X(2, 0.28 + 0.46 * k), 132, 0.85, "#f0e6d4", "#a03e2c", win(2, k + 1));
+      for (let k = 0; k < 6; k++) { const h = 26 + 26 * lh(k + 81), x = X(3, 0.05 + k * 0.15), b = W * 0.13; c.fillStyle = ["#8f97a6", "#a7a094", "#7d8797"][k % 3]; c.fillRect(x, 146 - h, b, h); for (let q = 0; q < Math.floor(h / 9) - 1; q++) { c.fillStyle = lh(k * 7 + q) < v.H3 ? "#ffd564" : "#56606b"; c.fillRect(x + b * 0.22, 150 - h + q * 9, b * 0.2, 4); c.fillRect(x + b * 0.6, 150 - h + q * 9, b * 0.2, 4); } }
+      for (let k = 0; k < 2; k++) house(c, X(4, 0.1 + 0.2 * k), 144, 0.75, "#f2ead8", "#3f7a86", win(4, k + 1));
+      herd(v.land * 18, 18, (i, a) => { const x = X(4, 0.02) + lh(i + 31) * (sx - X(4, 0)), y = 150 + 9 * lh(i + 91), q = STILL ? 0 : Math.sin(T * 1.5 + i); c.globalAlpha = a; c.strokeStyle = "#6f8f3c"; c.lineWidth = 1.4; for (const e of [-3, 0, 3]) { c.beginPath(); c.moveTo(x + e, y); c.lineTo(x + e * 1.5 + q, y - 9); c.stroke(); } }); c.globalAlpha = 1;
+      // the river
+      const mix = (a, b, q) => `rgb(${a.map((z, i) => Math.round(z + (b[i] - z) * clamp(q, 0, 1))).join()})`, col = mix([139, 121, 78], [70, 150, 196], (v.clean - 0.15) * 1.5), th = 9 + 7 * wet, Y = x => { const f = x / W; return f < 1 ? 106 + 14 * f + 3 * Math.sin(f * 7) : f < 1.62 ? 120 + (1 - v.dam) * 14 * (f - 1) : f < 1.8 ? 120 + (1 - v.dam) * 8.7 + (38 - (1 - v.dam) * 8.7) * (f - 1.62) / 0.18 * 1 : 158 + 2 * (f - 1.8); };
+      c.fillStyle = "#8fa765"; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= Math.min(w, sx + 4); x += 4) c.lineTo(x, Y(x) - 3); c.lineTo(sx, LH); c.fill();
+      c.fillStyle = col; c.beginPath(); for (let x = 0; x <= sx + 8; x += 4) x ? c.lineTo(x, Y(x)) : c.moveTo(x, Y(x)); for (let x = sx + 8; x >= 0; x -= 4) { const f = x / W; c.lineTo(x, Y(x) + th + (f > 1 && f < 1.62 ? 16 * v.dam : 0) + (f > 3.9 ? 14 * (f - 3.9) : 0)); } c.fill();
+      if (v.room > 0.03) { c.globalAlpha = v.room; c.fillStyle = col; oval(c, X(2, 0.52), 158, W * 0.44, 9 + 5 * wet); c.strokeStyle = "#5e8f45"; c.lineWidth = 1.5; for (let i = 0; i < 9; i++) { const x = X(2, 0.12 + 0.8 * lh(i + 140)), y = 152 + 12 * lh(i + 150); c.beginPath(); c.moveTo(x, y); c.lineTo(x, y - 7); c.moveTo(x + 3, y); c.lineTo(x + 4, y - 6); c.stroke(); } c.globalAlpha = 1; }
+      if (v.farm > 0.03) { c.globalAlpha = 0.45 + 0.4 * v.farm; c.fillStyle = col; c.fillRect(X(2, 0), 156 - 30 * v.farm, W, 6 + 30 * v.farm); c.globalAlpha = 1; }
+      if (v.city > 0.03) { c.globalAlpha = 0.5 + 0.4 * v.city; c.fillStyle = col; c.fillRect(X(3, 0), 156 - 34 * v.city, W, 6 + 34 * v.city); c.globalAlpha = 1; }
+      c.strokeStyle = "rgba(255,255,255,.55)"; c.lineWidth = 1; for (let i = 0; i < 16; i++) { const x = (lh(i + 200) * sx + T * (14 + 16 * wet)) % sx; c.beginPath(); c.moveTo(x, Y(x) + 3 + 5 * lh(i + 210)); c.lineTo(x + 7, Y(x + 7) + 3 + 5 * lh(i + 210)); c.stroke(); }
+      if (v.lev > 0.05) { c.fillStyle = "#7d6b45"; const h = 5 * v.lev + 3; c.beginPath(); c.moveTo(X(2, 0), 158); c.lineTo(X(2, 0.04), 158 - h); c.lineTo(X(2, 0.96), 158 - h); c.lineTo(X(2, 1), 158); c.fill(); }
+      if (v.wall > 0.05) { c.fillStyle = "#6c7078"; c.fillRect(X(3, 0), 158 - 6 * v.wall, W, 6 * v.wall); }
+      if (v.dam > 0.03) { const x = X(1, 0.62); c.fillStyle = "#c9c7c0"; c.globalAlpha = clamp(v.dam * 1.5, 0, 1); c.beginPath(); c.moveTo(x - 3, 113 + 40 * (1 - v.dam)); c.lineTo(x + 5, 113 + 40 * (1 - v.dam)); c.lineTo(x + 15, 172); c.lineTo(x - 3, 172); c.fill(); c.fillStyle = "rgba(255,255,255,.85)"; for (let i = 0; i < 4; i++) { const f = STILL ? i / 4 : (T * 0.9 + i / 4) % 1; oval(c, x + 7 + 9 * f, 122 + 38 * f, 1.8, 3); } c.globalAlpha = 1; }
+      if (v.lad > 0.05) { c.globalAlpha = v.lad; c.strokeStyle = "#5fb3d8"; c.lineWidth = 3; c.beginPath(); c.moveTo(X(1, 0.5), 138); for (let i = 0; i < 6; i++) c.lineTo(X(1, 0.56 + 0.07 * i), 140 + 5 * i + (i % 2 ? 3 : 0)); c.stroke(); c.globalAlpha = 1; }
+      if (v.weir > 0.03) { c.globalAlpha = v.weir; c.fillStyle = "#77604a"; c.fillRect(X(3, 0.9), 154, 5, 18); c.fillStyle = "#fff"; oval(c, X(3, 0.9) + 8, 166, 3, 2); c.globalAlpha = 1; }
+      const fsh = (x, y, s) => { c.fillStyle = "#f1f4f6"; oval(c, x, y, 4.6 * s, 1.9 * s); tri(c, [[x + 4 * s, y], [x + 7.4 * s, y - 2.4 * s], [x + 7.4 * s, y + 2.4 * s]]); c.fillStyle = "#d3604a"; oval(c, x, y + 0.3, 2.4 * s, 0.8 * s); };
+      herd(v.fish * 16, 16, (i, a) => { const up = (lh(i + 300) * W * 1.1 + T * 9) % (W * 1.1), x = w - 4 - up; c.globalAlpha = a * (x < X(4, 0) ? 0.5 : 1); fsh(x, 160 + 20 * lh(i + 310), 0.95); });
+      herd(v.up * 14, 14, (i, a) => { const L = X(4, 0) - 6, x = L - (lh(i + 330) * L + T * 8) % L; c.globalAlpha = a; fsh(x, Y(x) + 5 + 3 * lh(i + 340), 0.8); }); c.globalAlpha = 1;
+      if (v.storm > 0.1) { c.strokeStyle = "rgba(255,255,255,.8)"; c.lineWidth = 2; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(X(4, 0.55 + 0.2 * i), 150 + 8 * i, 6 + 5 * v.storm, Math.PI, 5.4); c.stroke(); } }
+      const s = Math.floor(clamp(v.sel ?? -1, -1, 4)); ["hills", "dam", "farms", "city", "delta"].forEach((n, i) => { const x = X(i, 0.5); c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(n).width + 10; c.fillStyle = i === s ? "#1f5f3a" : "rgba(255,255,255,.82)"; c.beginPath(); c.roundRect(x - q / 2, 181, q, 17, 5); c.fill(); sign(c, n, x, 194, i === s ? "#fff" : "#1d1a18", 12); });
+    }
+  }
+};
+const rvFace = h => h >= 0.7 ? "🙂" : h >= 0.45 ? "😐" : "🙁";
+function rvSay(g, i) {
+  const l = g.hist[g.hist.length - 1], n = k => rvN(g, k);
+  return [
+    () => l && l.acts.includes("pay") ? "The woods along the streams pay better than another thin hayfield did." : g.bought >= 2 ? "Every year there are fewer of us up here." : "We'd keep the trees if keeping them paid. Clearing is what pays now.",
+    () => n("down") ? (g.up > 0.3 ? "There are fish at the bridge again. My grandfather used to talk about that." : "It's strange, seeing the river move. Now what do we live on?") : n("solar") ? "The lights don't hang on the dam any more. We could talk about it." : "The dam is our power and our jobs. Don't come here with a wrecking ball.",
+    () => n("room") ? "The meadows flood, that was the deal, and the house stays dry." : l && l.farm > 0.1 ? "We lost the field again. Somebody has to do something." : l && l.lev ? "The levee held. Whatever happened downstream isn't our doing." : "Good soil, if the river stays off it.",
+    () => l && l.city > 0.1 ? "The water was in the shops again. It comes down faster than it used to." : g.done.sewer ? "People are swimming off the steps. Nobody did that before." : "We drink it, we flush into it, and we pray when it rains upstream.",
+    () => g.land < 0.35 ? "The marsh is going. My yard is where the sea wall was." : g.fish > 0.45 ? "Full nets, and the marsh is holding." : "No silt, no marsh. No marsh, no young fish. It all comes down the river, or it doesn't."
+  ][i]();
+}
+function rvNews(l) {
+  const s = [l.rain > 1.3 ? "A flood year." : l.rain > 1 ? "A wet year." : "A quiet year on the water."], dn = l.H.map((h, i) => [l.dH[i], i]).sort((a, b) => a[0] - b[0]);
+  if (l.farm > 0.05) s.push(l.farm > 0.4 ? "The farms went under." : "Some fields flooded."); if (l.city > 0.05) s.push(l.city > 0.4 ? "The city was badly flooded." : "Water got into the city's low streets."); if (l.storm > 0) s.push(l.sd > 0.4 ? "A sea storm battered the delta." : "The marsh took the force of a sea storm.");
+  if (l.acts.includes("down")) s.push("The dam is gone. The river is running brown for now."); if (dn[4][0] > 0.04) s.push(`Best news: ${RV_AT[dn[4][1]].toLowerCase()}.`); if (dn[0][0] < -0.04) s.push(`Worst: ${RV_AT[dn[0][1]].toLowerCase()}.`); return s.join(" ");
+}
+const rvShort = { pay: "Pay hill farmers", buy: "Buy hill land", ladder: "Fish channel", flush: "Let silt through", solar: "Solar", meetV: "Sit down with the valley", down: "Take the dam down", meetF: "Walk the fields", levee: "Farm levees", room: "Room for the river", strips: "Ditch strips", weir: "Take out the weir", wall: "City wall", sewer: "Sewage works", marsh: "Salt marsh" };
+function playRV(keep) {
+  const g = G, l = g.hist[g.hist.length - 1], left = RV.budget - PLAN.reduce((t, k) => t + RV_ACT[k].cost, 0), ex = rvExpert(g).acts, i = RVP, seen = l ? l.acts.filter(k => RV_ACT[k].yearly) : [];
+  const btn = k => { const A = RV_ACT[k], y = rvWhy(g, k, PLAN), n = rvN(g, k), end = y === "done" || y === "planned"; return `<button class="ghost do" data-a="${k}" ${y ? "disabled" : ""}><b>${A.name}</b> · ${A.cost}${A.yearly ? " a year" : ""}${A.max ? ` · ${n} of ${A.max} done` : ""}<br><span class="sub">${y === "done" ? (k === "levee" && (rvN(g, "room") || PLAN.includes("room")) ? "The levees are moving back instead." : n ? "Done." : "Not needed now.") : end ? "In this year's plan." : A.what}${y === "no" ? ` <b class="no">They won't agree yet: this needs goodwill of ${pct(RV.yes)}, and it's ${pct(g.H[A.at])}.</b>` : ""}</span></button>`; };
+  $("playBody").innerHTML = `<div class="card"><span class="act">Year ${g.t + 1} of ${RV.years}</span>
+      <p style="margin:6px 0">${l ? rvNews(l) : "One river, five places, and nobody has ever had the job of looking at all of it. That's you now. What you do in one place travels down with the water, and fish have to travel up."}</p>
+      ${sceneHTML("rv")}
+      <div class="rvP" role="group" aria-label="Places along the river">${RV_AT.map((n, j) => `<button type="button" class="chip" data-p="${j}" aria-pressed="${j === i}" aria-label="${n}, goodwill ${pct(g.H[j])}">${rvFace(g.H[j])}<b>${pct(g.H[j])}</b>${l && Math.abs(l.dH[j]) > 0.015 ? (l.dH[j] > 0 ? "▲" : "▼") : "·"}</button>`).join("")}</div>
+      <p class="sub" style="margin:6px 0 0">Goodwill in each place. Every year scores how all five are doing, and the worst-off place counts extra. Fish count too.</p></div>
+    <div class="card"><h2>${RV_AT[i]}</h2><p style="margin:0 0 10px"><i>“${rvSay(g, i)}”</i></p>${Object.keys(RV_ACT).filter(k => RV_ACT[k].at === i).map(btn).join("")}</div>
+    <div class="card" id="rvPlan"><h2>This year's plan · ${left} of ${RV.budget} left</h2>
+      <div class="plan">${PLAN.map((k, n) => `<span>${rvShort[k]} · ${RV_ACT[k].cost}<button class="ghost" data-rm="${n}" aria-label="Remove ${rvShort[k]}">✕</button></span>`).join("") || '<span class="sub">Nothing planned yet. Tap a place above. Money doesn\'t carry over.</span>'}</div>
+      ${seen.length && !PLAN.length ? `<button class="ghost" id="rvSame" style="width:100%;margin:0 0 8px">Repeat last year's yearly work: ${seen.map(k => rvShort[k].toLowerCase()).join(", ")}</button>` : ""}
+      <div id="pv"></div><button class="big" id="go">End the year</button>
+      ${coachNote(`The expert: ${ex.map(k => rvShort[k].toLowerCase()).join("; ") || "nothing"}. ${!rvN(g, "room") && g.H[2] < RV.yes ? "The farmers have to agree before the river gets room, so win them over first." : !rvN(g, "down") && g.H[1] < RV.yes ? "The dam comes down only when the valley says yes." : rvN(g, "down") && !rvN(g, "solar") ? "The valley gave up its power, so replace it." : "Open the way for fish and silt, then keep paying for the yearly care that holds it all together."}`)}
+      ${pace(g.t, RV.years, `year ${g.t}`, `year ${RV.years}`)}</div>
+    <div class="card"><h2>How the river is doing</h2>${tiles([["Woods in the hills", pct(g.wood)], ["Water quality", l ? pct(l.clean) : "poor"], ["Fish near the sea", pct(g.fish)], ["Fish above the dam", pct(g.up)], ["Delta marsh", pct(g.land)], ["Silt reaching the sea", l ? (l.silt > 0.8 ? "plenty" : l.silt > 0.3 ? "some" : "almost none") : "almost none"]])}</div>${quitHTML()}`;
+  let n = ""; const L2 = g.hist.slice(-3);
+  if (PLAN.includes("levee") && !rvN(g, "room")) n = "That levee keeps the farms dry by sending the flood on to the city.";
+  else if (PLAN.includes("ladder") && rvN(g, "weir") === 0 && !PLAN.includes("weir")) n = "Fish can't reach the dam while the old weir in the city still stops them.";
+  else if (g.t >= 2 && g.land < 0.35 && !rvN(g, "down") && !(l && l.acts.includes("flush"))) n = "The delta is sinking. It's built from silt, and the silt is stuck behind the dam.";
+  else if (L2.length === 3 && L2.filter(h => h.city > 0.05).length >= 2) n = "The city keeps flooding. The answer may be upstream: woods that hold the rain, and fields that can take the water.";
+  else if (g.t >= 3 && Math.min(...g.H) < 0.3) n = `${RV_AT[g.H.indexOf(Math.min(...g.H))]} is far behind the rest, and the worst-off place counts extra.`;
+  $("pv").innerHTML = nudgeNote(n);
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { RVP = +b.dataset.p; playRV(); });
+  document.querySelectorAll("[data-a]").forEach(b => b.onclick = () => { PLAN.push(b.dataset.a); playRV(); });
+  document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { PLAN.splice(+b.dataset.rm, 1); PLAN = PLAN.reduce((p, k) => (rvWhy(g, k, p) ? p : [...p, k]), []); playRV(); });
+  if ($("rvSame")) $("rvSame").onclick = () => { for (const k of seen) if (!rvWhy(g, k, PLAN)) PLAN.push(k); playRV(); };
+  $("go").onclick = () => { act({ acts: PLAN.slice() }); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  $("life").onclick = e => { const r = $("life").getBoundingClientRect(); RVP = clamp(Math.floor((e.clientX - r.left) / r.width * 5), 0, 4); playRV(); };
+  wireQuit(); const v = SCENE.rv.now(g); v.sel = RVP; if (LV && LV.v) LV.v.sel = RVP; lifeShow($("life"), "rv", v, !g.t);
+}
+function debRV(g) {
+  const E = runRV(g.seed, "expert"), l = g.hist[g.hist.length - 1], e = E.hist[E.hist.length - 1], worst = l.H.indexOf(Math.min(...l.H)), fl = h => h.filter(x => x.city > 0.05).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Worst-off place at the end", v: l.H[worst] * 100, good: 65, ok: 45, hi: true, show: `${RV_AT[worst].toLowerCase()}, ${pct(l.H[worst])}`, dir: "65% or more.", why: "A plan that works for four places by hurting the fifth isn't finished." },
+    { name: "Fish above the dam", v: l.up * 100, good: 45, ok: 20, hi: true, show: `${pct(l.up)} (expert ${pct(e.up)})`, dir: "45% or more.", why: "They only get there if every barrier on the way lets them through." },
+    { name: "Years the city flooded", v: fl(g.hist), good: 4, ok: 7, hi: false, show: `${fl(g.hist)} (expert ${fl(E.hist)})`, dir: "4 or fewer.", why: "City floods start with what happens in the hills and on the farms." },
+    { name: "Delta marsh at the end", v: l.land * 100, good: 75, ok: 45, hi: true, show: `${pct(l.land)} (expert ${pct(e.land)})`, dir: "75% or more.", why: "The last place on the river depends on all the others." },
+    { name: "Yearly care kept up", v: 100 * mean(g.hist.map(h => h.acts.includes("pay") ? 1 : 0)), good: 60, ok: 30, hi: true, show: `hill farmers paid in ${g.hist.filter(h => h.acts.includes("pay")).length} of ${RV.years} years`, dir: "Most years.", why: "The people who do the holding back upstream aren't the ones who gain from it, unless someone pays them." }]);
+  $("dRevealH").textContent = "The five places, you and the expert";
+  $("dReveal").innerHTML = RV_AT.map((n, i) => `<div class="sub" style="margin-top:${i ? 10 : 0}px"><b style="color:var(--ink)">${n}</b></div><div id="rvc${i}" class="chart"></div>`).join("");
+  RV_AT.forEach((n, i) => chart($("rvc" + i), [{ name: "You", vals: g.hist.map(h => Math.round(h.H[i] * 100)), color: "var(--s1)" }, { name: "Expert", vals: E.hist.map(h => Math.round(h.H[i] * 100)), color: "var(--s3)", dash: true }], { xlabel: "year", h: 120 }));
+  $("dLesson").innerHTML = `<p>${l.lev ? "<b>Your farm levees stayed up.</b> They kept the fields dry and handed the flood to the city. " : ""}${l.dam && !l.ladder ? "<b>The dam kept its fish and its silt</b>, so the hills got no salmon and the delta got no mud to stand on. " : ""}${!l.acts.includes("pay") ? "Nobody was paying the hill farmers at the end, so the woods were shrinking again. " : ""}On a river, the person who pays and the person who gains usually live in different places. In this model, building walls everywhere scores about 70. Paying the hills and doing nothing else scores about 150. Keeping the dam, with a fish channel and the silt let through, reaches about 810. Skipping the talks with the farmers and the valley reaches about 500, because the big works need their yes.</p>
+    <p><b>Is taking the dam down always right?</b> No. Here the valley's power can be replaced and the silt is badly needed. On another river, with more people depending on the reservoir, a good fish channel and spring releases could be the better deal.</p>
+    <p><b>Carry this out:</b> when a problem keeps showing up in one place, look upstream for the cause. Then ask who would have to change, what it would cost them, and how the people downstream could pay for it.</p>`;
+}
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "pw") { ex = runPW(c.seed, "expert").score; you = g.score; nv = runPW(c.seed, "naive").score; }
   else if (c.m === "is") { ex = runIS(c.seed, "expert").score; you = g.score; nv = runIS(c.seed, "naive").score; }
+  else if (c.m === "rv") { ex = runRV(c.seed, "expert").score; you = g.score; nv = runRV(c.seed, "naive").score; }
   else { ex = runSH(c.seed, "expert").score; you = g.score; nv = runSH(c.seed, "naive").score; }
   const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -605,7 +829,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { pw: "fence off the best land", is: "bring the birds home now", sh: "plant lots of seedlings" };
+const NAIVE = { pw: "fence off the best land", is: "bring the birds home now", sh: "plant lots of seedlings", rv: "walls everywhere" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -618,7 +842,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same landscape and the same luck as the expert.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
-  ({ pw: debPW, is: debIS, sh: debSH })[L.m](g);
+  ({ pw: debPW, is: debIS, sh: debSH, rv: debRV })[L.m](g); lifeFilm(L.m, g);
 }
 function debPW(g) {
   const E = runPW(g.seed, "expert"), last = g.hist[g.hist.length - 1], el = E.hist[E.hist.length - 1], sp = last.pres.filter(n => n > 0).length, esp = el.pres.filter(n => n > 0).length;

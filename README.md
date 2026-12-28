@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T04:57:05Z
+Generated (UTC): 2026-12-28T05:03:13Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -44,7 +44,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
 | [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261228-0449Z |
 | [Keystone](keystone.html) | Fisheries, kelp, invasions, returning wolves, a warming reef and food webs. | ARCD-20261228-0457Z |
-| [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261227-2249Z |
+| [Regrowth](regrowth.html) | Restore a landscape, an island or a whole river on a budget, with the people who live there. | ARCD-20261228-0503Z |
 | [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261227-2249Z |
 | [Far Water](far-water.html) | Explore unknown routes, turn for home in time, and stake your money without going broke. | ARCD-20261227-1957Z |
 | [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers. | ARCD-20261227-1957Z |
