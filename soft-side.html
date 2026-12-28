@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>The Soft Side</title>
-<!-- BUILD: ARCD-20261227-2106Z | SHIPPED: 2026-12-27T21:06:54Z -->
-<meta name="build-id" content="ARCD-20261227-2106Z">
-<meta name="shipped-utc" content="2026-12-27T21:06:54Z">
+<!-- BUILD: ARCD-20261228-0405Z | SHIPPED: 2026-12-28T04:05:22Z -->
+<meta name="build-id" content="ARCD-20261228-0405Z">
+<meta name="shipped-utc" content="2026-12-28T04:05:22Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -111,6 +111,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 .nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.swV{display:block;width:100%;border-radius:10px;margin-bottom:10px}.swB{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}.swL{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 6px;font-size:12px;color:var(--ink2)}.swL b{color:var(--ink)}.swT{height:7px;border-radius:4px;background:var(--chip);overflow:hidden;margin-top:3px}.swT i{display:block;height:100%}.swG{display:grid;grid-template-columns:1fr 1fr;gap:8px}.swP{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:52px;margin:0}.swP+.swP{margin-top:8px}.swG .swP{margin:0}.swP[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);background:var(--chip)}.swG .swP:last-child:nth-child(odd){grid-column:1/-1}.swP:disabled,.swQ:disabled{opacity:.5}.swQ{display:block;width:100%;text-align:left;margin-top:8px;min-height:48px}.swQ.on{border-left:3px solid var(--acc);background:var(--chip);border-radius:0 10px 10px 0;padding:8px 12px}.swQ.on p{margin:4px 0 0;font-size:14px}.chip,button.ghost{min-height:44px}.lwM{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:12px 0}.lwS{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;display:flex;flex-direction:column}.lwS span{font-size:12px;color:var(--ink2)}.lwS.up{border-left:4px solid var(--good)}.lwS.dn{border-left:4px solid var(--bad);background:var(--chip)}.lwS i{position:absolute;left:0;bottom:0;height:3px;background:var(--good)}.lwK{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 4px}.lwK div{display:flex;flex-direction:column}.lwH{display:flex;flex-wrap:wrap;gap:4px}.lwR{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}.lwR>div:first-child{display:flex;flex-direction:column}.lwR .stepper{flex:none;display:flex;align-items:center;gap:4px}.lwR .stepper button{min-width:44px;min-height:44px}.lwR output{min-width:26px;text-align:center;font-weight:700;font-size:18px}.lwT{font-weight:650;margin:14px 0 6px}.lwI{border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-top:8px}.lwI.on{border-color:var(--acc)}.lwI p{margin:0 0 8px;font-size:15px}.lwO{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.lwO .chip{padding:4px 6px}.ssR>div{margin:9px 0;font-size:14px}.ssB{position:relative;height:12px;border-radius:4px;background:var(--chip);overflow:hidden;margin:3px 0}.ssB i,.ssB u{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.ssB i{background:var(--s1);opacity:.35}.ssB u{background:var(--bad)}.ssS{height:5px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:5px;max-width:170px}.ssS i{display:block;height:100%;background:var(--good)}.lwR>div:first-child{flex:1;min-width:0}.ssD{display:flex;gap:4px;margin-top:5px}.ssD i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}.ssD i.on{background:var(--ink2);border-color:var(--ink2)}.ssD i.at{box-shadow:0 0 0 2px var(--bad)}.ssO{opacity:.75}.lwI.ssO p{margin-bottom:3px}.lwI p.sub{font-size:13.5px;margin-bottom:4px}.ssL{padding:5px 0}.ssL:last-child{border:0}#pCtl h2{margin-top:20px}#pCtl h2:first-child{margin-top:0}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
   <div id="playBody" class="hide">
     <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
-    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pScene"></div><div id="pState"></div></div>
     <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
     <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
     <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
@@ -157,6 +159,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
@@ -283,7 +286,7 @@ const MKT = { c0: ssMk("c0"), c1: ssMk("c1"), c2: ssMk("c2") };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2106Z", STAMP = "2026-12-27T21:06:54Z", KEY = "softside.v1";
+const BUILD = "ARCD-20261228-0405Z", STAMP = "2026-12-28T04:05:22Z", KEY = "softside.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -332,7 +335,7 @@ const WS = { lure: "fake messages", pass: "stolen passwords", hole: "unfixed hol
 const cash = x => x < .05 ? "nothing" : (Math.round(x * 10) * 1000).toLocaleString("en-US"), btn = (t, s, d, on, off) => `<button type="button" class="ghost swP" ${d} aria-pressed="${!!on}" ${off ? "disabled" : ""}><b>${t}</b>${s ? `<span class="sub">${s}</span>` : ""}</button>`;
 const stp = (d, v, up, dn, name) => `<div class="stepper"><button type="button" ${d} data-d="-1" aria-label="${name}: one less" ${dn ? "" : "disabled"}>−</button><output>${v}</output><button type="button" ${d} data-d="1" aria-label="${name}: one more" ${up ? "" : "disabled"}>+</button></div>`;
 const stay = f => { const y = window.scrollY; f(); renderBody(); renderAdvice(); window.scrollTo(0, y); };
-const renderBody = () => PLAY[store.cur.m](), begin = g => { const key = g.m + g.seed + ":" + g.t; if (!sel || sel.key !== key) { sel = { key }; return true; } return false; };
+const renderBody = () => { PLAY[store.cur.m](); sceneNow(store.cur.m, G, 450); }, begin = g => { const key = g.m + g.seed + ":" + g.t; if (!sel || sel.key !== key) { sel = { key }; return true; } return false; };
 const topBar = (g, u, x) => { $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, g.n, `${u} ${Math.min(g.t + 1, g.n)} of ${g.n}`, x); $("pGo").classList.remove("hide"); };
 const setGo = (t, ok, a) => { $("pGo").textContent = t; $("pGo").disabled = !ok; $("pGo").onclick = () => act(a()); };
 const wearW = w => w < .08 ? "" : w < .25 ? "They're getting used to this." : w < .5 ? "They know this one well." : "They walk around this now.";
@@ -425,7 +428,9 @@ function renderPlay() {
   const m = M[store.cur.m];
   $("pTitle").textContent = m.icon + " " + m.name;
   $("pBrief").textContent = m.brief;
+  $("pScene").innerHTML = sceneHTML(store.cur.m);
   PLAY[store.cur.m]();
+  sceneNow(store.cur.m, G, 0, !G.t);
   advise();
   hdr();
 }
@@ -440,6 +445,59 @@ function advise() {
   const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
   $("pAdv").innerHTML = parts.join("");
 }
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LIVE = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LIVE && LIVE.kind === kind && !fresh ? LIVE.v : v; if (LIVE) cancelAnimationFrame(LIVE.raf); const me = LIVE = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LIVE !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+const SHORT = { lure: "Messages", pass: "Passwords", hole: "Holes", supp: "Suppliers", call: "Phones" }, blend = (a, b, f) => { const h = (s, k) => parseInt(s.slice(1 + 2 * k, 3 + 2 * k), 16); return `rgb(${[0, 1, 2].map(k => Math.round(h(a, k) + (h(b, k) - h(a, k)) * clamp(f, 0, 1))).join()})`; };
+const hood = (c, x, y, z, col, t, i, walk) => { guy(c, x, y, z, col, t, i, walk); c.fillStyle = "#23232b"; c.beginPath(); c.arc(x, y - 18.4 * z, 3.7 * z, Math.PI * 0.95, Math.PI * 2.05); c.fill(); };
+const saSt = (rep, b, a) => { const o = { rd: a.ready }; WY.forEach(k => { o["n" + k] = rep ? rep[k][0] / 5 : 0; o["g" + k] = rep ? rep[k][1] / 5 : 0; o["b" + k] = b[k]; o["a" + k] = a[k]; }); return o; };
+const nwXY = i => [(i % 3 + 0.5) / 3, i < 3 ? 0 : 1], nwSt = (C, i, hit, v) => { const o = { x: i < 0 ? 0.5 : nwXY(i)[0], y: i < 0 ? 0 : nwXY(i)[1], s: i < 0 ? 0 : 1, h: hit ? 1 : 0 }; RM.forEach((_, j) => { o["c" + j] = C.includes(j) ? 1 : 0; o["v" + j] = v[j]; }); return o; };
+const whSt = (f, D) => { const o = {}; for (let i = 0; i < 4; i++) { const [busy, out, gone, w, m] = f(i); o["u" + i] = busy; o["o" + i] = out; o["q" + i] = gone; o["m" + i] = m; o["d" + i] = D[i]; w.forEach((x, l) => { o["w" + i + l] = x; }); } return o; };
+const SCENE = {
+  c0: { note: "Five ways into the bank. Each hooded figure is about 5 attempts last month, and the red ones got in. The shutter shows how well each defense works today, and each guard is a point you've put there this month.", back: "Watch the crowd move. Each hooded figure is about 5 attempts, and the red ones got in.",
+    now: g => { const h = g.hist[g.t - 1], b = {}; WY.forEach(k => { b[k] = grip(g.s[k], g.w[k]); }); return saSt(h && h.rep, b, sel && sel.a || Object.fromEntries(DF.map(k => [k, 0]))); }, film: g => g.hist.map((h, i) => [`Month ${i + 1}: ${cash(h.loss)} lost`, saSt(h.rep, h.b, h.a)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#9fc3d8"], [0.3, "#e9e2cc"], [1, "#b9b2a2"]]); c.fillStyle = "#e3d8c0"; c.fillRect(4, 26, w - 8, 84); c.fillStyle = "#c9b998"; tri(c, [[0, 27], [w, 27], [w / 2, 2]]); sign(c, "LARKFIELD", w / 2, 22, "#6b5a3c", 10); c.fillStyle = "#a59d8d"; c.fillRect(0, 110, w, 90); const s = (w - 8) / 5; WY.forEach((k, i) => { const x = 4 + (i + 0.5) * s, dw = s * 0.52; sign(c, SHORT[k], x, 40, "#3a3226", Math.min(11, s / 6.2)); c.fillStyle = "#3b2d22"; c.fillRect(x - dw / 2, 46, dw, 64); c.fillStyle = "#f4c95c"; c.fillRect(x - dw / 2 + 3, 49, dw - 6, 61); const H = 61 * v["b" + k]; c.fillStyle = "#5f7f94"; c.fillRect(x - dw / 2 + 3, 49, dw - 6, H); c.strokeStyle = "rgba(20,35,45,.35)"; c.lineWidth = 1; for (let y = 53; y < 49 + H; y += 5) { c.beginPath(); c.moveTo(x - dw / 2 + 3, y); c.lineTo(x + dw / 2 - 3, y); c.stroke(); }
+        herd(v["a" + k], 6, (j, a) => { c.globalAlpha = a; guy(c, x + (j % 2 ? 1 : -1) * (dw / 2 + 4) + (j > 3 ? 0 : 0), 90 + Math.floor(j / 2) * 13, 0.72, "#2f73b8", t, j + i, false); }); c.globalAlpha = 1; const cols = Math.max(3, Math.floor(s / 13)), n = Math.min(cols * 5, v["n" + k]); herd(n, cols * 5, (j, a) => { c.globalAlpha = a; const got = j < v["g" + k] * n / Math.max(0.01, v["n" + k]) - 0.3; hood(c, x - s / 2 + 7 + (j % cols) * (s - 8) / cols + (STILL ? 0 : 1.2 * Math.sin(t * 2 + j + i)), 138 + Math.floor(j / cols) * 14.5, 0.78, got ? "#cf3b2c" : "#565a66", t, j, true); }); c.globalAlpha = 1; });
+      herd(v.rd, 6, (i, a) => { c.globalAlpha = a; const x = w - 14 - i * 12; c.fillStyle = "#c0392f"; tri(c, [[x - 5, 4], [x + 5, 4], [x + 3.4, 14]]); tri(c, [[x - 5, 4], [x - 3.4, 14], [x + 3.4, 14]]); }); c.globalAlpha = 1; if (v.rd > 0.4) sign(c, "ready", w - 14 - Math.ceil(v.rd) * 12, 13, "#5b2018", 10, "right"); } },
+  c1: { note: "The bank at night. A lit room is one you've picked for tonight, and gold bars show what each is worth. The hooded figure stands where they went last night.", back: "Each night. Lit rooms were checked. A red hood means you caught them.",
+    now: g => { const h = g.hist[g.t - 1]; return nwSt(sel && sel.c || [], h ? h.i : -1, h && h.hit, g.v); }, film: g => g.hist.map((h, i) => [`Night ${i + 1}: ${h.hit ? "caught in" : "missed them in"} ${rm(h.i)}`, nwSt(h.C, h.i, h.hit, g.v)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#0f1730"], [1, "#1b2442"]]); const cw = (w - 10) / 3, rh = 92, S = ["Accounts", "Cards", "Email", "Loans", "Website", "Staff"]; for (let i = 0; i < 6; i++) { const x = 5 + (i % 3) * cw, y = 5 + Math.floor(i / 3) * (rh + 6), L = v["c" + i]; c.fillStyle = blend("#26304f", "#f0d79a", L); c.fillRect(x + 2, y, cw - 4, rh); c.fillStyle = blend("#1e2742", "#c9a869", L); c.fillRect(x + 2, y + rh - 15, cw - 4, 15); if (L > 0.05) { c.globalAlpha = L; c.fillStyle = "#fff6d6"; tri(c, [[x + cw / 2, y], [x + cw * 0.16, y + rh - 8], [x + cw * 0.84, y + rh - 8]]); guy(c, x + cw * 0.27, y + rh - 7, 1.25, "#2f73b8", t, i, false); c.globalAlpha = 1; } sign(c, S[i], x + 9, y + 15, L > 0.5 ? "#3a2c12" : "#c3cde8", 11, "left"); c.fillStyle = L > 0.5 ? "#c98a10" : "#8d7a3a"; for (let k = 0; k < Math.round(v["v" + i]); k++) c.fillRect(x + cw - 12 - Math.floor(k / 7) * 13, y + rh - 21 - (k % 7) * 5, 11, 3.6); }
+      if (v.s > 0.05) { const x = 5 + v.x * (w - 10) + 2, y = 5 + v.y * (rh + 6) + rh - 8; c.globalAlpha = v.s; if (v.h > 0.5) { const f = STILL ? 1 : 0.6 + 0.4 * Math.sin(t * 8); c.fillStyle = `rgba(230,60,40,${0.35 * f})`; oval(c, x, y - 16, 26, 26); } hood(c, x, y, 1.4, v.h > 0.5 ? "#cf3b2c" : "#0b0f1d", t, 0, false); if (v.h <= 0.5) { c.fillStyle = "#ffe08a"; oval(c, x - 1.7, y - 25, 0.9, 0.9); oval(c, x + 1.7, y - 25, 0.9, 0.9); } c.globalAlpha = 1; } } },
+  c2: { note: "Four hideouts. The signs are the exact file, the address, the tool and the habits, and they fill as you study them. Sacks are the damage a crew does each month. A dark hideout is out of action.", back: "Each month. The signs show the hours you spent that month. Dark hideouts were out of action, and boarded-up ones gave up.",
+    now: g => { const w = sel && sel.w || whZero(); return whSt(i => { const c = g.C[i]; return [whBusy(c) ? 1 : 0, c.out, c.gone ? 1 : 0, LV.map((_, l) => c.gone ? 0 : Math.min(1, (c.work[l] + w[i][l]) / HR[l])), c.gone ? 0 : c.purse > 20 ? 4 : c.purse > 11 ? 3 : c.purse > 5 ? 2 : 1]; }, g.C.map(c => c.d)); }, film: g => g.hist.map((h, n) => [`Month ${n + 1}: ${h.hits % 1 ? h.hits.toFixed(1) : h.hits} damage of ${whMax(g)}`, whSt(i => [h.st[i] === "hit" || h.st[i] === "dent" ? 1 : 0, 0, h.st[i] === "gone" || h.st[i] === "quit" ? 1 : 0, LV.map((_, l) => h.a[i][l] / HR[l]), 0], g.C.map((c, i) => h.st[i] === "hit" ? c.d : h.st[i] === "dent" ? c.d / 2 : 0))]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#2a2f4a"], [0.6, "#6d5a72"], [1, "#4d4a42"]]); for (let i = 0; i < 16; i++) { c.fillStyle = "rgba(255,255,255,.6)"; oval(c, lh(i) * w, 34 * lh(i + 9), 0.8, 0.8); } c.fillStyle = "#4a463d"; c.fillRect(0, 148, w, 52); const s = w / 4; for (let i = 0; i < 4; i++) { const x = (i + 0.5) * s, on = v["u" + i], gone = v["q" + i]; const hw = Math.min(34, s * 0.4); c.fillStyle = blend("#34333c", "#8a6248", on); c.fillRect(x - hw, 92, hw * 2, 62); c.fillStyle = blend("#26252d", "#5b3b2c", on); tri(c, [[x - hw - 5, 93], [x, 70], [x + hw + 5, 93]]); const f = STILL ? 1 : 0.9 + 0.1 * Math.sin(t * 5 + i * 2); c.fillStyle = on > 0.4 ? `rgba(255,206,96,${f})` : "#1d1c23"; c.fillRect(x - hw + 6, 101, 15, 14); c.fillRect(x + hw - 21, 101, 15, 14); c.fillStyle = "#241c18"; c.fillRect(x - 6, 124, 12, 30); if (gone > 0.05) { c.globalAlpha = gone; c.strokeStyle = "#c39a63"; c.lineWidth = 5; for (const [a, b] of [[104, 116], [116, 104], [128, 140]]) { c.beginPath(); c.moveTo(x - hw, a); c.lineTo(x + hw, b); c.stroke(); } c.globalAlpha = 1; }
+        if (on > 0.4) hood(c, x + 12 + (STILL ? 0 : 3 * Math.sin(t * 0.9 + i)), 158, 1.2, ["#7a4fb0", "#3f7f9d", "#b0662f", "#4d8b57"][i], t, i, true); else if (gone < 0.5 && v["o" + i] > 0.4) plate(c, `back in ${Math.round(v["o" + i])}`, x, 158, "center"); if (on > 0.4) herd(v["d" + i], 10, (k, a) => { c.globalAlpha = a; const X = x - s * 0.4 + (k % 5) * s * 0.2, Y = 180 + Math.floor(k / 5) * 13; c.fillStyle = "#c9a45c"; oval(c, X, Y, 5, 5.4); c.fillStyle = "#8a6a30"; c.fillRect(X - 1.8, Y - 7.6, 3.6, 3); }); c.globalAlpha = 1;
+        for (let l = 0; l < 4; l++) { const q = Math.min(17, s * 0.215), X = x + (l - 1.5) * (q + 2) - q / 2, Y = 40, p = v["w" + i + l]; c.fillStyle = "rgba(255,255,255,.2)"; c.fillRect(X, Y, q, q + 4); c.fillStyle = p > 0.99 ? "#58c27a" : "#f2b631"; c.fillRect(X, Y + (q + 4) * (1 - p), q, (q + 4) * p); c.strokeStyle = "rgba(255,255,255,.6)"; c.lineWidth = 1; c.strokeRect(X, Y, q, q + 4); const cx = X + q / 2, cy = Y + q / 2 + 2; c.strokeStyle = c.fillStyle = "#fff"; c.lineWidth = 1.5; c.beginPath(); if (l === 0) { c.rect(cx - 3, cy - 4, 6, 8); c.moveTo(cx - 1, cy - 1); c.lineTo(cx + 1, cy - 1); } else if (l === 1) { c.moveTo(cx - 4.5, cy); c.lineTo(cx, cy - 4.5); c.lineTo(cx + 4.5, cy); c.moveTo(cx - 3, cy); c.lineTo(cx - 3, cy + 4); c.lineTo(cx + 3, cy + 4); c.lineTo(cx + 3, cy); } else if (l === 2) { c.moveTo(cx - 4, cy + 4); c.lineTo(cx + 2, cy - 2); c.moveTo(cx + 5, cy - 2); c.arc(cx + 2.4, cy - 2.4, 2.6, 0.2, 4.4); } else { c.arc(cx, cy, 4.4, 0, 6.3); c.moveTo(cx, cy - 2.6); c.lineTo(cx, cy); c.lineTo(cx + 2, cy + 1); } c.stroke(); }
+        sign(c, CN[i], x, 33, "#f1ead9", Math.min(11, s / 7)); if (v["m" + i] > 0.5) for (let k = 0; k < Math.round(v["m" + i]); k++) { c.fillStyle = "#f2c94c"; oval(c, x - hw + 5 + k * 7, 148, 3, 3); } } } }
+};
+
+// ===== finish + scorecard =====
 function finish() {
   const cur = store.cur, E = MKT[cur.m], g = G;
   const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
@@ -458,6 +516,7 @@ function renderDebrief() {
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  lifeFilm(L.m, g);
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
   const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;

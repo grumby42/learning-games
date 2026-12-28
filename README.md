@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T04:04:30Z
+Generated (UTC): 2026-12-28T04:05:22Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -19,7 +19,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. With five opponents to read and 102 puzzles. | ARCD-20261228-0002Z |
 | [The Long Weekend](long-weekend.html) | Run the incident room while ransomware locks a hospital group. Who works, who sleeps, what comes back first, and what the next shift needs to know. | ARCD-20261227-2021Z |
 | [Nothing Found](nothing-found.html) | Hunt an intruder through a ferry company's network, and learn what an empty search is really worth. | ARCD-20261227-2032Z |
-| [The Soft Side](soft-side.html) | Defend a small bank against people who change what they do. Close one door and they try the next. | ARCD-20261227-2106Z |
+| [The Soft Side](soft-side.html) | Defend a small bank against people who change what they do. Close one door and they try the next. | ARCD-20261228-0405Z |
 | [Eleven Lines](eleven-lines.html) | Find the small free packages your software stands on, work out who pays for them, and decide which updates to trust. | ARCD-20261227-2120Z |
 | [Tuesday at Ten](tuesday-at-ten.html) | Break a tram ticket system on purpose, get it out of a pile-up, and send changes out a few readers at a time. | ARCD-20261228-0334Z |
 | [Square Law: Six Battles](square-law-campaign.html) | Six short battles from Square Law, one hard question each. | ARCD-20261227-2203Z |
