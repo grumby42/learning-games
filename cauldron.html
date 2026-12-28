@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Cauldron</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0404Z | SHIPPED: 2026-12-28T04:04:29Z -->
+<meta name="build-id" content="ARCD-20261228-0404Z">
+<meta name="shipped-utc" content="2026-12-28T04:04:29Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -146,6 +146,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -173,6 +175,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
@@ -410,7 +413,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "cauldron.v1";
+const BUILD = "ARCD-20261228-0404Z", STAMP = "2026-12-28T04:04:29Z", KEY = "cauldron.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -496,7 +499,7 @@ function playTR() {
     <p class="sub">Roughly ${pct(c.b0)} of patients recover on their own, but nobody's counted carefully. This outcome is ${c.subj ? "<b>a judgement</b> (patients and examiners can talk themselves into it)" : "<b>measured</b> (hard to fool yourself about)"}. In your experience about 3 claims in 10 hold up.</p></div>`;
   if (g.phase === "design") {
     const evs = trEVs(g, g.t), bi = evs.indexOf(Math.max(...evs)), bd = TR_DESIGNS[bi];
-    $("playBody").innerHTML = fb + head + `<div class="card"><h2>Design the test</h2>
+    $("playBody").innerHTML = fb + head + `<div class="card"><h2>Design the test</h2>${sceneHTML("tr")}
       ${choice("ctrl", "Comparison", Object.entries(CTRL_TXT).map(([k, v]) => [k, v]), TPLAN.ctrl)}
       ${choice("assign", "Who gets the remedy", [["lots", "Draw lots"], ["healer", "Let the healer choose"]], TPLAN.assign)}
       ${choice("n", "Patients per group", TR.sizes.map(n => [n, String(n)]), TPLAN.n)}
@@ -506,20 +509,21 @@ function playTR() {
       ${pace(g.t, TR.claims, `${g.t} judged`, "")}</div>${quitHTML()}`;
     wire();
     const read = () => ({ ctrl: $("ctrl").value, assign: $("assign").value, n: +$("n").value });
-    const upd = () => { TPLAN = read(); const d = TPLAN; let w = "";
+    const upd = () => { TPLAN = read(); sceneNow("tr", g, 500); const d = TPLAN; let w = "";
       if (adv() !== "off") { if (d.ctrl === "none") w = "With no comparison group, you can't tell the remedy from people getting better on their own."; else if (d.assign === "healer" && d.ctrl !== "skip") w = "If the healer picks who gets it, they'll tend to pick the patients most likely to recover anyway."; else if (d.ctrl === "open" && c.subj) w = "This outcome is a judgement. People who know they got the remedy tend to report feeling better."; else if (d.ctrl !== "skip" && d.n === 10) w = "Ten a group is small: chance alone can swing the result by 20 points or more."; }
       $("pv").innerHTML = `<p class="sub">Cost: ${trCost(d).toFixed(1)} points (${d.ctrl === "skip" ? 0 : d.ctrl === "none" ? d.n : 2 * d.n} patients${d.ctrl === "blind" ? ", plus dummy remedies" : ""}).</p>` + (w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""); };
     ["ctrl", "assign", "n"].forEach(id => $(id).addEventListener("input", upd)); upd();
     $("go").onclick = () => { act({ t: "design", ...read() }); window.scrollTo({ top: 0, behavior: "smooth" }); };
   } else {
     const d = g.design, D = g.data, post = D.post;
-    $("playBody").innerHTML = head + `<div class="card"><h2>Results</h2><p class="sub">${esc(dTxt(d))}</p>
+    $("playBody").innerHTML = head + `<div class="card"><h2>Results</h2>${sceneHTML("tr")}<p class="sub">${esc(dTxt(d))}</p>
       <p style="margin:6px 0 2px">Given the remedy: <b>${D.k1} of ${d.n}</b> recovered (${pct(D.k1 / d.n)})</p>${jar(D.k1, d.n)}
       ${d.ctrl === "none" ? "" : `<p style="margin:10px 0 2px">${d.ctrl === "blind" ? "Given the dummy" : "Untreated"}: <b>${D.k0} of ${d.n}</b> recovered (${pct(D.k0 / d.n)})</p>${jar(D.k0, d.n)}`}
       <h2 style="margin-top:14px">Your verdict</h2>
       <div class="row"><button class="big" id="vY">It works: adopt it</button><button class="big" id="vN" style="background:var(--chip);color:var(--ink)">It doesn't: reject it</button></div>
       ${coachNote(`Weighing this result against how often claims are real, and against everything this design can't rule out, the chance it's real is <b>${pct(post)}</b>.`)}
       ${adv() === "nudge" ? note(`<b class="tag">Advisor</b>Before deciding, ask: how likely is this result if the remedy does nothing? ${d.ctrl === "none" ? "Here, with no comparison, quite likely." : d.ctrl === "open" && c.subj ? "Here, with patients knowing who's treated, a gap could just be belief." : d.assign === "healer" ? "Here the healer's choice of patients could explain a gap." : "And remember only about 3 claims in 10 are real."}`, "adv") : ""}</div>${quitHTML()}`;
+    sceneNow("tr", g, 1600);
     $("vY").onclick = () => { act({ t: "verdict", v: true }); window.scrollTo({ top: 0, behavior: "smooth" }); };
     $("vN").onclick = () => { act({ t: "verdict", v: false }); window.scrollTo({ top: 0, behavior: "smooth" }); };
   }
@@ -537,12 +541,12 @@ function playWC() {
   $("playBody").innerHTML = (last && adv() !== "off" && rep ? `<div class="card"><span class="act">Last season</span><p style="margin:6px 0">You adopted ${last.ids.length ? last.ids.map(i => esc(g.rounds[last.k][i].name)).join(", ") : "nothing"}. Everything the realm learned says they're worth <b>${eff(last.ids.reduce((s, i) => s + wcPost(g.rounds[last.k][i], true).m, 0))}</b> points of recovery together.</p></div>` : "")
     + `<div class="card"><span class="act">Season ${g.k + 1} of ${WC.rounds}</span><h2 style="margin-top:4px">${rep ? "Choose up to 5 potions to test again" : "Choose up to 3 potions to adopt"}</h2>
       <p class="sub">${rep ? "Each apprentice ran one small trial. Numbers are extra recoveries per 100 patients compared with no potion; the bar shows the plausible range. A second, larger trial costs 2 points." : "Adopted potions are given across the realm. A potion that does nothing wastes the effort; one that harms does harm."}</p>
-      <div id="pl">${R.map((p, i) => { const r2 = g.reps.includes(i), po = wcPost(p, r2); return `<button class="pot" data-i="${i}" aria-pressed="${SEL.includes(i)}"><div class="nm"><b>${esc(p.name)}</b> <span class="sub">first trial ${eff(p.y1)}${r2 ? ` · <b>second ${eff(p.y2)}</b>` : ""}</span>${ciBar(r2 ? (p.y1 / 0.0196 + p.y2 / 0.0016) / (1 / 0.0196 + 1 / 0.0016) : p.y1, r2 ? Math.sqrt(1 / (1 / 0.0196 + 1 / 0.0016)) : WC.s1, r2 ? "var(--s3)" : "var(--s1)")}${adv() === "coach" ? `<span class="sub">best estimate ${eff(po.m)}</span>` : ""}</div></button>`; }).join("")}</div>
+      ${sceneHTML("wc")}<div id="pl">${R.map((p, i) => { const r2 = g.reps.includes(i), po = wcPost(p, r2); return `<button class="pot" data-i="${i}" aria-pressed="${SEL.includes(i)}"><div class="nm"><b>${esc(p.name)}</b> <span class="sub">first trial ${eff(p.y1)}${r2 ? ` · <b>second ${eff(p.y2)}</b>` : ""}</span>${ciBar(r2 ? (p.y1 / 0.0196 + p.y2 / 0.0016) / (1 / 0.0196 + 1 / 0.0016) : p.y1, r2 ? Math.sqrt(1 / (1 / 0.0196 + 1 / 0.0016)) : WC.s1, r2 ? "var(--s3)" : "var(--s1)")}${adv() === "coach" ? `<span class="sub">best estimate ${eff(po.m)}</span>` : ""}</div></button>`; }).join("")}</div>
       <p class="sub" id="cnt"></p><div id="pv"></div>
       <button class="big" id="go">${rep ? "Run the second trials" : "Adopt and end the season"}</button>
       ${coachNote(rep ? `The expert retests: ${ex.ids.map(i => esc(R[i].name)).join(", ")}. It retests where a second look could change the decision: the potions that might be good, not only the top one.` : `The expert adopts: ${ex.ids.length ? ex.ids.map(i => esc(R[i].name)).join(", ") : "nothing"}. It shrinks every result toward the typical potion (slightly worse than nothing), trusting second trials far more than first ones.`)}
       ${pace(g.k, WC.rounds, `${g.k} season${g.k === 1 ? "" : "s"} done`, `${Math.round(wcPoints(g))} points so far`)}</div>${quitHTML()}`;
-  const upd = () => { $("cnt").textContent = `${SEL.length} of ${lim} chosen` + (rep ? ` · cost ${SEL.length * WC.repCost} points` : "");
+  const upd = () => { sceneNow("wc", g, 500); $("cnt").textContent = `${SEL.length} of ${lim} chosen` + (rep ? ` · cost ${SEL.length * WC.repCost} points` : "");
     let w = ""; if (adv() !== "off") { if (!rep) { const unrep = SEL.filter(i => !g.reps.includes(i) && R[i].y1 > 0.1); if (unrep.length) w = "A big result from one small trial is mostly luck until it's repeated. The top first results are where luck piles up."; else if (SEL.some(i => g.reps.includes(i) && R[i].y2 < 0)) w = "One of your picks did worse than nothing in its second trial. Trust the bigger trial."; } else if (!SEL.length) w = "Testing nothing again means betting the realm on small, noisy trials."; }
     $("pv").innerHTML = w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""; };
   document.querySelectorAll(".pot").forEach(b => b.onclick = () => { const i = +b.dataset.i; if (SEL.includes(i)) SEL.splice(SEL.indexOf(i), 1); else if (SEL.length < lim) SEL.push(i); b.setAttribute("aria-pressed", SEL.includes(i)); upd(); });
@@ -565,7 +569,7 @@ function playSE() {
   $("playBody").innerHTML = fb + `<div class="card"><span class="act">Remedy ${g.t + 1} of ${SE.claims}</span><h2 style="margin-top:4px">${esc(c.name)}</h2>
     <p>${esc(c.who[0].toUpperCase() + c.who.slice(1))} swears it cures <b>${esc(c.ail)}</b>. A patient counts as recovered if <i>${esc(c.out)}</i>.</p>
     <p class="sub">This trial is fair: lots drawn, a dummy remedy, nobody told who got which, and the outcome is measured. Roughly ${pct(c.b0)} recover on their own. About 3 claims in 10 hold up. Each batch adds ${SE.batch} patients to each group and costs ${SE.cost} points; you may stop after any batch, up to ${SE.looks}.</p></div>
-    <div class="card"><h2>The trial so far</h2>
+    <div class="card"><h2>The trial so far</h2>${sceneHTML("se")}
       <div class="bar16" aria-label="${g.j} of ${SE.looks} batches run">${Array.from({ length: SE.looks }, (_, i) => `<i style="${i < g.j ? "background:var(--acc)" : ""}"></i>`).join("")}</div>
       ${n ? `<p style="margin:8px 0 2px">Given the remedy: <b>${g.k1} of ${n}</b> recovered (${pct(g.k1 / n)})</p>${jar(g.k1, n)}
       <p style="margin:10px 0 2px">Given the dummy: <b>${g.k0} of ${n}</b> recovered (${pct(g.k0 / n)})</p>${jar(g.k0, n)}
@@ -576,9 +580,64 @@ function playSE() {
       ${coachNote(`Weighing everything so far against how rare real remedies are, the chance it's real is <b>${pct(q.post)}</b>. The perfect examiner would <b>${ACT_TXT[bestT]}</b>${bestT === "go" ? ": another batch could still change the decision, and that's worth its cost" : ""}.`)}
       ${w ? note(`<b class="tag">Advisor</b>${w}`, "adv") : ""}
       ${pace(g.t, SE.claims, `${g.t} decided`, "")}</div>${quitHTML()}`;
+  sceneNow("se", g, 900, !g.j);
   for (const t of ["go", "adopt", "reject"]) { const b = $("b_" + t); if (b) b.onclick = () => { act({ t }); window.scrollTo({ top: 0, behavior: "smooth" }); }; }
   wireQuit();
 }
+
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+let SG = null;
+const flask = (c, x, y, z, col, lvl, t, i) => { c.save(); c.translate(x, y); c.scale(z, z); c.fillStyle = "rgba(255,255,255,.35)"; c.beginPath(); c.moveTo(-4, -34); c.lineTo(-4, -24); c.lineTo(-12, -4); c.quadraticCurveTo(-13, 0, -9, 0); c.lineTo(9, 0); c.quadraticCurveTo(13, 0, 12, -4); c.lineTo(4, -24); c.lineTo(4, -34); c.closePath(); c.fill(); c.save(); c.clip(); c.fillStyle = col; const h = 30 * clamp(lvl, 0, 1); c.beginPath(); c.moveTo(-14, 1); for (let q = -14; q <= 14; q += 2) c.lineTo(q, -h + (STILL ? 0 : 0.9 * Math.sin(t * 2.4 + q / 3 + i))); c.lineTo(14, 1); c.fill(); c.restore(); c.strokeStyle = "rgba(255,255,255,.75)"; c.lineWidth = 1.1; c.stroke(); c.fillStyle = "#9a6b40"; c.fillRect(-4.5, -39, 9, 6); c.restore(); };
+const bed = (c, x, y, col) => { c.fillStyle = "#7b5b3d"; c.fillRect(x - 8, y - 3, 1.6, 4); c.fillRect(x + 6.4, y - 3, 1.6, 4); c.fillStyle = "#f4efe4"; c.fillRect(x - 8, y - 7, 16, 4.4); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.5, y - 9.5, 11.5, 6.6, 2.5); c.fill(); c.fillStyle = "#d9b08e"; oval(c, x - 5.6, y - 8, 2.4, 2.4); };
+const hallIn = (c, w) => { wash(c, w, [[0, "#6d5f7c"], [0.24, "#8c7a8e"], [0.25, "#b89d7c"], [1, "#9b7f5e"]]); for (let i = 0; i < 4; i++) { const x = w * (i + 0.5) / 4; c.fillStyle = "#cfe3ee"; c.beginPath(); c.roundRect(x - 9, 6, 18, 30, [9, 9, 0, 0]); c.fill(); c.strokeStyle = "#54485f"; c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, 6); c.lineTo(x, 36); c.moveTo(x - 9, 22); c.lineTo(x + 9, 22); c.stroke(); } c.strokeStyle = "rgba(70,50,30,.16)"; c.lineWidth = 1; for (let y = 62; y < LH; y += 17) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } };
+// one group of patients: the ones who got better are up and about
+const group = (c, x0, x1, y0, y1, n, k, cols, col, t, seed, rosy) => { const R = Math.ceil(Math.max(1, n) / cols - 1e-6), dy = Math.min(29, (y1 - y0) / Math.max(1, R)), dx = (x1 - x0) / cols; herd(n, 60, (i, a) => { const x = x0 + (i % cols + 0.5) * dx, y = y0 + (Math.floor(i / cols) + 1) * dy - 3, up = i < k - 0.4; c.globalAlpha = a; if (up) { guy(c, x, y + (STILL ? 0 : -1.4 * Math.abs(Math.sin(t * 3 + i + seed))), 0.98, "#3f9d63", t, i + seed, false); } else bed(c, x, y, col); if (rosy > 0.5 && !up) { c.fillStyle = "rgba(230,90,90,.75)"; oval(c, x - 4.8, y - 7.4, 1, 1); } }); c.globalAlpha = 1; };
+const trSt = (d, k1, k0, real) => ({ n: d.ctrl === "skip" ? 0 : d.n, m: d.ctrl === "skip" || d.ctrl === "none" ? 0 : d.n, h: d.assign === "healer" ? 1 : 0, b: d.ctrl === "blind" ? 1 : 0, k1, k0, r: real, s: d.ctrl === "skip" ? 1 : 0 });
+const wcSt = (R, lv, on, rp) => { const o = {}; R.forEach((p, i) => { o["l" + i] = lv(p, i); o["o" + i] = on.includes(i) ? 1 : 0; o["r" + i] = rp.includes(i) ? 1 : 0; }); return o; }, wcBoth = p => (p.y1 / 0.0196 + p.y2 / 0.0016) / (1 / 0.0196 + 1 / 0.0016);
+const seSt = (n, k1, k0, f) => ({ n, k1, k0, f: f ? 1 : 0 });
+const SCENE = {
+  tr: { note: "The remedy's patients are on the left and the comparison group is on the right. The ones who recovered are up, in green. The hat means lots were drawn, and the healer at the door means they're choosing.", back: "Everyone standing in green recovered. The seal at the top is the truth, which you couldn't see.",
+    now: g => { SG = g; return g.phase === "verdict" ? trSt(g.design, g.data.k1, g.data.k0, 0) : trSt($("ctrl") ? { ctrl: $("ctrl").value, assign: $("assign").value, n: +$("n").value } : TPLAN, 0, 0, 0); }, film: g => { SG = g; return g.rec.map(r => [`${g.claims[r.i].name}: ${r.d.ctrl === "skip" ? "not tested" : `${r.k1} of ${r.d.n}${r.d.ctrl === "none" ? "" : ` against ${r.k0} of ${r.d.n}`}, ${r.verdict ? "adopted" : "rejected"}`}`, trSt(r.d, r.k1 || 0, r.k0 || 0, r.real ? 2 : 1)]); },
+    draw(c, w, v, t) { hallIn(c, w); const m = w / 2; if (v.s > 0.5) { flask(c, m, 130, 1.7, "#8a5cc2", 0.7, t, 0); c.strokeStyle = "#c0392f"; c.lineWidth = 6; c.lineCap = "round"; c.beginPath(); c.moveTo(m - 28, 68); c.lineTo(m + 28, 134); c.stroke(); plate(c, "rejected without a test", m, 150, "center"); }
+      else { const cols = 8; group(c, 4, m - 5, 50, 198, v.n, v.k1, cols, "#8a5cc2", t, 0, v.h); if (v.m > 0.5) { c.fillStyle = "rgba(60,45,30,.3)"; c.fillRect(m - 1.5, 50, 3, 150); group(c, m + 5, w - 4, 50, 198, v.m, v.k0, cols, v.b > 0.5 ? "#8a5cc2" : "#9aa3ab", t, 50, 0); } else { c.fillStyle = "rgba(45,35,28,.35)"; c.fillRect(m, 48, m, 152); plate(c, "nobody to compare with", m * 1.5, 112, "center"); }
+        flask(c, m * 0.5, 46, 0.82, "#8a5cc2", 0.75, t, 1); if (v.m > 0.5) { if (v.b > 0.5) flask(c, m * 1.5, 46, 0.82, "#8a5cc2", 0.75, t, 4); plate(c, v.b > 0.5 ? "dummy" : "untreated", w - 6, 26, "right"); } plate(c, "remedy", m * 0.5 + 14, 26, "left");
+        if (v.h > 0.5) { guy(c, 20, 46, 1.55, "#5b3a86", t, 1, false); c.fillStyle = "#38235a"; tri(c, [[13, 16], [27, 16], [21, 0]]); c.fillRect(10, 15, 20, 2.6); } else { c.fillStyle = "#2e2a35"; c.fillRect(11, 24, 19, 19); c.fillRect(5, 42, 31, 4); for (let i = 0; i < 4; i++) { c.fillStyle = "#fff8e6"; c.save(); c.translate(14 + i * 5, 20 + (STILL ? 0 : 2 * Math.sin(t * 3 + i * 2))); c.rotate(0.5 * (i - 1.5)); c.fillRect(-3, -5, 6, 9); c.restore(); } } }
+      if (v.r > 0.6) { const ok = v.r > 1.5; plate(c, ok ? "truth: it worked" : "truth: it did nothing", w - 6, 3, "right"); } } },
+  wc: { note: "The liquid stands at the level the trials say, and the dashed mark is a potion that does nothing. Bottles from one small trial are cloudy. A gold seal means it had a second, larger one.", back: "Each season twice: first as the small trials made them look, then as everything the realm learned says they are. Glowing bottles are the ones you adopted.",
+    now: g => { SG = { g, k: g.k }; return wcSt(g.rounds[g.k], (p, i) => g.reps.includes(i) ? wcBoth(p) : p.y1, SEL || [], g.reps); }, film: g => g.rec.flatMap(r => { const R = g.rounds[r.k]; return [[`Season ${r.k + 1}, first trials`, { ...wcSt(R, p => p.y1, r.ids, r.reps), q: r.k }], [`Season ${r.k + 1}, what they're really worth`, { ...wcSt(R, p => wcPost(p, true).m, r.ids, R.map((_, i) => i)), q: r.k }]]; }),
+    draw(c, w, v, t) { wash(c, w, [[0, "#3c2f3f"], [1, "#5a4350"]]); const R = (store.cur && G && G.m === "wc" ? G.rounds[G.k] : (SG.g || SG).rounds[Math.round(v.q || 0)]); for (const y of [92, 184]) { c.fillStyle = "#7d5737"; c.fillRect(0, y, w, 8); c.fillStyle = "#5d3f27"; c.fillRect(0, y + 8, w, 3); } const F = y => clamp((y + 0.3) / 0.7, 0.03, 1); R.forEach((p, i) => { const s = w / 8, x = (i % 8 + 0.5) * s, on = v["o" + i], y = (i < 8 ? 92 : 184) - 13 - 5 * on, z = Math.min(1.42, s / 29), rp = v["r" + i]; if (on > 0.05) { const gl = c.createRadialGradient(x, y - 22, 3, x, y - 22, 32); gl.addColorStop(0, `rgba(255,214,110,${0.8 * on})`); gl.addColorStop(1, "rgba(255,214,110,0)"); c.fillStyle = gl; c.fillRect(x - 32, y - 56, 64, 66); } flask(c, x, y, z, ["#8a5cc2", "#3f9d8a", "#c25a72", "#c9902f", "#4c7fc4"][i % 5], F(v["l" + i]), t, i); if (rp < 0.95) { c.fillStyle = `rgba(226,222,232,${0.26 * (1 - rp)})`; for (let k = 0; k < 4; k++) oval(c, x + 7 * (lh(i * 5 + k) - 0.5) * z, y - 6 - 16 * lh(i * 7 + k + 9) + (STILL ? 0 : Math.sin(t + k + i)), 6, 5); } c.strokeStyle = "rgba(255,255,255,.85)"; c.lineWidth = 1; c.setLineDash([3, 2]); c.beginPath(); c.moveTo(x - 13 * z, y - 30 * z * F(0)); c.lineTo(x + 13 * z, y - 30 * z * F(0)); c.stroke(); c.setLineDash([]); if (rp > 0.05) { c.globalAlpha = rp; c.fillStyle = "#f0b93a"; oval(c, x + 8 * z, y - 3, 4.4, 4.4); c.globalAlpha = 1; } sign(c, p.name.split(/[ -]/)[0], x, (i < 8 ? 92 : 184) - 3, "#f3e9dc", Math.min(8.5, s / 5.7)); }); } },
+  se: { note: "The remedy's patients are in the top half and the dummy's are below. Green ones recovered. The apprentice's flag goes up whenever the p-value dips under 0.05, which isn't the same as proof.", back: "Every look you took. Watch how often the flag goes up for a remedy that did nothing.",
+    now: g => { const n = g.j * SE.batch; return seSt(n, g.k1, g.k0, n && g.k1 > g.k0 && seP(n, g.k1, g.k0) < 0.05); }, film: g => g.rec.flatMap(r => { const c = g.claims[r.i], tr = c.real ? clamp(c.b + c.delta, 0.01, 0.99) : c.b; return Array.from({ length: r.j }, (_, j) => { const n = (j + 1) * SE.batch, a = c.u1.slice(0, n).filter(u => u < tr).length, b = c.u0.slice(0, n).filter(u => u < c.b).length; return [`${c.name} (${c.real ? "it works" : "it does nothing"}), look ${j + 1}: ${a} against ${b} of ${n}${j + 1 === r.j ? `. You ${r.verdict ? "adopted" : "rejected"} it` : ""}`, seSt(n, a, b, a > b && seP(n, a, b) < 0.05)]; }); }),
+    draw(c, w, v, t) { wash(c, w, [[0, "#c2a582"], [1, "#9b7f5e"]]); c.strokeStyle = "rgba(70,50,30,.16)"; c.lineWidth = 1; for (let y = 16; y < LH; y += 17) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); } c.fillStyle = "rgba(70,50,30,.35)"; c.fillRect(0, 99, w, 3); const cols = 15, x1 = w - 34; [[v.k1, "#8a5cc2", 20], [v.k0, "#9aa3ab", 121]].forEach(([k, col, y], i) => { if (v.n < 0.5) { c.globalAlpha = 0.4; for (let q = 0; q < 10; q++) bed(c, 12 + (q + 0.5) * (x1 - 12) / 15, y + 26, "#e6dcc8"); c.globalAlpha = 1; } group(c, 4, x1, y, y + 79, v.n, k, cols, col, t, i * 60, 0); }); plate(c, "remedy", 4, 2, "left"); plate(c, "dummy", 4, 103, "left"); const px = w - 25, up = v.f; c.fillStyle = "#5d4630"; c.fillRect(px, 24, 3, 150); const y = 146 - 118 * up; c.fillStyle = up > 0.5 ? "#e2452f" : "#8b8f94"; c.beginPath(); c.moveTo(px + 3, y); for (let q = 0; q <= 20; q += 4) c.lineTo(px + 3 + q, y + (STILL ? 0 : 1.8 * Math.sin(t * 6 + q / 4))); for (let q = 20; q >= 0; q -= 4) c.lineTo(px + 3 + q, y + 14 + (STILL ? 0 : 1.8 * Math.sin(t * 6 + q / 4))); c.fill(); guy(c, px - 5, 192, 1.1, "#c9902f", t, 2, false); } }
+};
 
 // ===== finish & debrief =====
 function finish() {
@@ -608,7 +667,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same patients and potions as the expert.${L.naiveS === 0 ? " (The naive examiner scored at or below zero.)" : ""}</p>`;
-  ({ tr: debTR, wc: debWC, se: debSE })[L.m](g);
+  SG = g; lifeFilm(L.m, g); ({ tr: debTR, wc: debWC, se: debSE })[L.m](g);
 }
 function debTR(g) {
   const E = runTR(g.seed, "expert"), dq = mean(g.rec.map(r => r.best - r.ev)), vbad = g.rec.filter(r => r.vq < -1).length, flaws = g.rec.filter(r => r.d.ctrl === "none" || (r.d.ctrl !== "skip" && r.d.assign === "healer")).length, right = g.rec.filter(r => r.verdict === r.real).length;
