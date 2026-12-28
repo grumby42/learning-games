@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Red Queen</title>
-<!-- BUILD: ARCD-20261228-0331Z | SHIPPED: 2026-12-28T03:31:51Z -->
-<meta name="build-id" content="ARCD-20261228-0331Z">
-<meta name="shipped-utc" content="2026-12-28T03:31:51Z">
+<!-- BUILD: ARCD-20261228-0449Z | SHIPPED: 2026-12-28T04:49:55Z -->
+<meta name="build-id" content="ARCD-20261228-0449Z">
+<meta name="shipped-utc" content="2026-12-28T04:49:55Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -123,7 +123,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <!-- ============ MISSIONS ============ -->
 <section data-tab="home">
   <div class="card">
-    <h2>Five missions about how living things change</h2>
+    <h2>Six missions about how living things change</h2>
     <p class="sub" style="margin:0">Each mission puts you where human choices meet evolution: breeding, medicine, conservation, behavior. Your score is your result divided by an expert benchmark playing the same seed: <b>1000 means you matched the expert</b>. The debrief shows what was really going on underneath.</p>
   </div>
   <div class="card" id="missionList"></div>
@@ -233,6 +233,16 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>The crop's defense and the disease keep changing to answer each other, so standing still means falling behind. Growing several defenses at once means that a strain that beats one still fails on the plant next door.</p></details>
   </div>
   <div class="card">
+    <h2>Mission 6: Room to grow</h2>
+    <p class="sub">About ideas in research, not advice. Anyone facing cancer should talk to their own care team.</p>
+    <details open><summary>Treating to hold, not to erase</summary>
+      <p>Adaptive therapy stops a drug once a tumor has shrunk by a set amount and restarts it when the tumor grows back, so that sensitive cells stay around to compete with resistant ones. In a small pilot study at the Moffitt Cancer Center, 17 men with advanced prostate cancer took abiraterone this way. Their median time before the cancer progressed was 33.5 months, against 14.3 months for 16 similar men on the usual continuous dosing, and they took about 54% as much of the drug (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9239688" target="_blank" rel="noopener">Zhang and colleagues, 2022</a>). It wasn't randomized: the comparison group had chosen standard treatment. The authors say larger trials are needed.</p></details>
+    <details><summary>When does crowding help?</summary>
+      <p>Modeling by Maximilian Strobl and colleagues found that holding works best when a tumor is close to filling its space and resistant cells are rare. Resistance doesn't have to carry a cost for it to work, but for tumors with plenty of free room, or many resistant cells already, a cost may be needed (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8455086" target="_blank" rel="noopener">Strobl and colleagues, 2020</a>).</p></details>
+    <details><summary>The case against waiting</summary>
+      <p>A larger tumor has more cells that can mutate, and may spread. Frank Alvarez and Yannick Viossat, who study containment mathematically, warn that their own results shouldn't be read as unambiguous support for it (<a href="https://www.arxiv.org/pdf/2211.17041" target="_blank" rel="noopener">2022</a>). Many cancers are treated to cure, and for those the aim is to finish the job. That's why this mission has both kinds of patient.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>Dugatkin, L. &amp; Trut, L. <i>How to Tame a Fox (and Build a Dog)</i> (2017).</li>
@@ -261,7 +271,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Breeder: 60 animals each generation, 24 additive tameness genes (starting frequency 25%), 6 of which also change coat pattern, about 35% heritability, and 30 genes with rare recessive defects that cut survival when an animal inherits two copies. Superbug: four strains (sensitive, resistant to the first-line drug, to the reserve drug, to both) with a small fitness cost for resistance, selection by the share of patients on each drug, extra mutation under short courses, and imported cases that keep sensitive strains around. The last thirty: logistic growth with survival and births lowered by inbreeding, diversity lost each generation in proportion to 1/(2·effective size), habitat that takes 3 years to matter, translocations that sometimes fail, and a corridor that, once complete, brings a wanderer about every 3 years. Hawks and doves: replicator dynamics from the classic payoff table with a little noise. The moving rust: the varieties, yields, prices and rust speeds are invented; matching rust grows with a variety's share of the fields and fades when it isn't grown, and real rust can also carry several of these abilities at once, which this model leaves out. The income score counts what you earn above 58 a season. Expert benchmarks are rules found by searching over strategies; you can beat them.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Breeder: 60 animals each generation, 24 additive tameness genes (starting frequency 25%), 6 of which also change coat pattern, about 35% heritability, and 30 genes with rare recessive defects that cut survival when an animal inherits two copies. Superbug: four strains (sensitive, resistant to the first-line drug, to the reserve drug, to both) with a small fitness cost for resistance, selection by the share of patients on each drug, extra mutation under short courses, and imported cases that keep sensitive strains around. The last thirty: logistic growth with survival and births lowered by inbreeding, diversity lost each generation in proportion to 1/(2·effective size), habitat that takes 3 years to matter, translocations that sometimes fail, and a corridor that, once complete, brings a wanderer about every 3 years. Hawks and doves: replicator dynamics from the classic payoff table with a little noise. The moving rust: the varieties, yields, prices and rust speeds are invented; matching rust grows with a variety's share of the fields and fades when it isn't grown, and real rust can also carry several of these abilities at once, which this model leaves out. The income score counts what you earn above 58 a season. Room to grow: four kinds of cell share one space and grow into what's free; resistance slows growth a little; full drug A or B kills nearly everything that doesn't resist it; new resistant cells appear at a tiny rate; a kind of cell dies out when it falls below one cell in a billion; a tumor fails at 80% of its space. Each two months scores 10, less for a bigger tumor and for side effects, with extra for clearing it and for leaving a drug that still works. The expert sees only what you see and plans ahead on guesses about the rest. All numbers are invented. Expert benchmarks are rules found by searching over strategies; you can beat them.</p>
   </div>
 </section>
 
@@ -538,17 +548,71 @@ const WH_BOTS = {
   expert: g => whBest(g, WH_X)
 };
 
+// ===================== Mission 6: Room to grow =====================
+// Three tumors, one after the other. Four kinds of cell compete for the same room: sensitive (S), resistant to drug A, to drug B, to both.
+// Killing the sensitive ones frees room for the rest. Sizes are shares of the most the tissue could hold. Invented numbers, not medicine.
+const TU = { steps: 12, cases: 3, sub: 24, limit: 0.8, cure: 90, keep: 15, one: 1e-9, mu: 4e-8, grow: 0.75, turn: 0.07, killA: 2.1, killB: 1.8, leak: 0.004, tox: [0, 0.9, 2, 2.6, 5], heavy: 2.5, good: 10 };
+const TU_ACT = [[0, 0], [0.5, 0], [1, 0], [0, 1], [1, 1]];   // nothing, half A, full A, full B, both
+function tuCase(r, kind) {   // 0: crowded, resistant cells already there. 1: small, almost none. 2: anywhere in between
+  const lg = (a, b) => a * Math.pow(b / a, r()), n = [0.6 + 0.12 * r(), 0.28 + 0.14 * r(), 0.32 + 0.35 * r()][kind], fa = kind === 0 ? lg(0.01, 0.035) : kind === 1 ? lg(2e-7, 9e-7) : lg(2e-6, 2e-2), fb = kind === 0 ? lg(0.005, 0.018) : kind === 1 ? lg(2e-7, 9e-7) : lg(2e-6, 1e-2);
+  return { kind, c: 0.08 + 0.25 * r(), grow: TU.grow * (0.88 + 0.24 * r()), x: [n, n * fa, n * fb, n * fa * fb * (0.3 + r())] };
+}
+function tuNew(seed) {
+  const r = rng(seed * 29 + 17); for (let i = 0; i < 6; i++) r(); const ord = [0, 1, 2].map(i => [r(), i]).sort((a, b) => a[0] - b[0]).map(q => q[1]);
+  const g = { kind: "tu", seed, r, t: 0, k: 0, s: 0, cs: ord.map(i => tuCase(r, i)), hist: [], over: false, total: 0, ends: [] }; tuOpen(g); return g;
+}
+function tuOpen(g) { g.x = g.cs[g.k].x.slice(); g.s = 0; g.n0 = tuSize(g.x); g.lab = tuLab(g); }
+const tuSize = x => x[0] + x[1] + x[2] + x[3];
+// a blood test: share of cells carrying each kind of resistance; under 0.1% it finds nothing
+function tuLab(g) { const n = tuSize(g.x), q = f => { const v = f * Math.exp(0.15 * gauss(g.r)); return v < 0.001 ? 0 : Math.min(1, v); }; return n > 0 ? { a: q((g.x[1] + g.x[3]) / n), b: q((g.x[2] + g.x[3]) / n) } : { a: 0, b: 0 }; }
+function tuRun(x, q, act) {   // two months
+  const c = q.c, [A, B] = TU_ACT[act], h = 2 / TU.sub, cost = [1, 1 - c, 1 - c, 1 - 1.7 * c], sa = [1, TU.leak, 1, TU.leak], sb = [1, 1, TU.leak, TU.leak]; let y = x.slice();
+  for (let k = 0; k < TU.sub; k++) { const room = Math.max(0, 1 - tuSize(y)), z = y.map((v, i) => v * Math.exp(h * (q.grow * cost[i] * room - TU.turn - TU.killA * A * sa[i] - TU.killB * B * sb[i])));
+    const m = TU.mu * h; z[1] += m * y[0]; z[2] += m * y[0]; z[3] += m * (y[1] + y[2]); y = z; }
+  return y.map(v => v < TU.one ? 0 : v);
+}
+function tuGain(n, act, heavyBefore) { return TU.good * (1 - 0.3 * clamp(n, 0, 1)) - TU.tox[act] - (act === 4 && heavyBefore >= 3 ? TU.heavy : 0); }
+// what is left for the years after: a drug that most of the tumor still answers to is worth something, and so is a small tumor
+const tuKeep = x => { const n = tuSize(x); return TU.keep * 1.4 * (1 - n) * (2 - (x[1] + x[2] + 2 * x[3]) / n); };
+// action: [0..4]
+function tuStep(g, act) {
+  const a = clamp(act[0] | 0, 0, 4), c = g.cs[g.k], x0 = g.x.slice(); g.x = tuRun(g.x, c, a); const n = tuSize(g.x), hv = g.hist.slice(-3).filter(h => h.k === g.k && h.a === 4).length;
+  const gain = tuGain(n, a, hv); g.total += Math.max(0, gain); g.s++; const h = { t: g.t + 1, k: g.k, s: g.s, a, n, x: g.x.slice(), x0, gain: Math.max(0, gain), lab0: g.lab, lab: null, end: null }; g.hist.push(h); g.t++;
+  if (n === 0) { h.end = "clear"; g.total += (TU.steps - g.s) * TU.good + TU.cure; } else if (n >= TU.limit) h.end = "grew"; else if (g.s >= TU.steps) { h.end = "held"; h.keep = tuKeep(g.x); g.total += h.keep; }
+  if (h.end) { g.ends.push({ end: h.end, s: g.s, x: g.x.slice() }); if (g.k === TU.cases - 1) { g.over = true; return h; } g.k++; tuOpen(g); } else g.lab = tuLab(g);
+  h.lab = g.lab; return h;
+}
+const tuPoints = g => Math.round(10 * g.total);
+// expert: uses only what the clinic can see. It guesses what the blood test could have missed, tries a set of plans on those guesses
+// for the rest of the two years, and takes the first step of the plan that does best on average.
+const TU_PLANS = [[4, 0, 0, 0]]; for (const hi of [0.45, 0.55, 0.65]) for (const lo of [0.25, 0.4]) for (const d of [1, 2, 3]) for (const e of [1, 3]) if (d !== e) TU_PLANS.push([d, hi, lo, e]);
+function tuPlanAct(p, n, on, xa, xb) { if (p[0] === 4) return 4; return n > p[1] || (on && n > p[2]) ? (p[0] === 3 ? (xb > 0.5 ? p[3] : 3) : xa > 0.5 ? 3 : p[0]) : 0; }
+function tuGuess(g) {
+  const n = tuSize(g.x), a = g.lab.a, b = g.lab.b, lo = [2e-7, 2e-5, 5e-4], me = g.hist.filter(h => h.k === g.k).length; return (a && b ? [0] : lo).map(q => { const fa = Math.min(0.98, a || q), fb = Math.min(0.98, b || q), ab = Math.min(fa, fb, a + b > 0.9 ? Math.max(0, a + b - 1) + fa * fb * 0.3 : fa * fb * 0.8); const x = [Math.max(0, n * (1 - fa - fb + ab)), n * (fa - ab), n * (fb - ab), n * ab]; return x.map(v => v < TU.one ? 0 : v); });
+}
+function tuExpert(g) {
+  if (g._x && g._x.t === g.t) return [g._x.a];
+  const me = g.hist.filter(h => h.k === g.k), last = me[me.length - 1], X = tuGuess(g).flatMap(x => [[x, { c: 0.2, grow: TU.grow * 0.97 }], [x, { c: 0.12, grow: TU.grow * 1.12 }]]); let bv = -1, ba = 0, bp = null;
+  for (const p of TU_PLANS) { let V = 0, first = 0;
+    for (const [x0, c] of X) { let x = x0, on = last && last.a > 0, hv = me.slice(-3).filter(h => h.a === 4).length, done = false, run4 = 0;
+      for (let s = g.s; s < TU.steps && !done; s++) { let n = tuSize(x), q = p; if (p[0] === 4 && run4 >= 5) q = [2, 0.55, 0.4, 1]; const a = tuPlanAct(q, n, on, (x[1] + x[3]) / n, (x[2] + x[3]) / n); if (s === g.s) first = a; x = tuRun(x, c, a); n = tuSize(x); V += Math.max(0, tuGain(n, a, hv)); run4 = a === 4 ? run4 + 1 : run4; hv = a === 4 ? Math.min(3, hv + 1) : 0; on = a > 0; if (n === 0) { V += (TU.steps - s - 1) * TU.good + TU.cure; done = true; } else if (n >= TU.limit) done = true; else if (s === TU.steps - 1) V += tuKeep(x); } }
+    V /= X.length; if (V > bv + 1e-9) { bv = V; ba = first; bp = p; } }
+  g._x = { t: g.t, a: ba, p: bp }; return [ba];
+}
+const TU_BOTS = { naive: g => [2], expert: tuExpert };
+
 const EVO = {
   br: { make: brNew, step: brStep, points: brPoints, bots: BR_BOTS },
   sb: { make: sbNew, step: sbStep, points: sbPoints, bots: SB_BOTS },
   lt: { make: ltNew, step: ltStep, points: ltPoints, bots: LT_BOTS },
   hd: { make: hdNew, step: hdStep, points: hdPoints, bots: HD_BOTS },
-  wh: { make: whNew, step: whStep, points: whPoints, bots: WH_BOTS }
+  wh: { make: whNew, step: whStep, points: whPoints, bots: WH_BOTS },
+  tu: { make: tuNew, step: tuStep, points: tuPoints, bots: TU_BOTS }
 };
 function runBot(kind, seed, bot) { const E = EVO[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261228-0331Z", STAMP = "2026-12-28T03:31:51Z", KEY = "redqueen.v1";
+const BUILD = "ARCD-20261228-0449Z", STAMP = "2026-12-28T04:49:55Z", KEY = "redqueen.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -589,9 +653,16 @@ const M = {
   hd: { icon: "🕊️", name: "Hawks and doves", tag: "Predict where a population settles.", unit: "round",
     brief: "Five rounds. Each round gives you a contest: the value of the prize and the cost of losing a fight. Hawks always fight; doves always back down. Predict what share of the population will be hawks once things settle, then watch evolution run. Scored on how close you get." },
   wh: { icon: "🌾", name: "The moving rust", tag: "Feed a valley while the disease adapts.", unit: "season",
-    brief: "You choose the wheat for a valley of 8 fields over 16 seasons. Each of the four varieties resists rust in its own way, and the rust evolves to beat whichever one you grow most. The best yielder looks like the obvious choice, until it isn't. Seed is limited, so at most 3 fields can switch variety each season. Goal: the most income over all 16 seasons." }
+    brief: "You choose the wheat for a valley of 8 fields over 16 seasons. Each of the four varieties resists rust in its own way, and the rust evolves to beat whichever one you grow most. The best yielder looks like the obvious choice, until it isn't. Seed is limited, so at most 3 fields can switch variety each season. Goal: the most income over all 16 seasons." },
+  tu: { icon: "🔬", name: "Room to grow", tag: "Treat a tumor whose cells compete for space.", unit: "check-up",
+    brief: "Three patients, one after another, for up to two years each. Drug A kills most of the cells in a tumor, and drug B kills most of the rest, but a few cells may resist one or both. Resistant cells are held back by the others crowding them. Every two months, choose what to give. Keep each tumor under 80% of the space it has, keep the patient well, and clear it completely if that's possible. This is an invented model, not medical advice." }
 };
-const ORDER = ["br", "sb", "lt", "hd", "wh"];
+const ORDER = ["br", "sb", "lt", "hd", "wh", "tu"];
+const TU_NAME = ["Nothing", "Half dose A", "Full dose A", "Full dose B", "Both, full"], TU_END = { clear: "no cancer cells left", grew: "the tumor outgrew treatment", held: "still held at two years" };
+const tuLow = i => TU_NAME[i][0].toLowerCase() + TU_NAME[i].slice(1), tuPct = n => n > 0 && n < 0.01 ? "under 1%" : pct(n);
+const TU_SAY = ["No side effects. The tumor grows, mostly the cells that respond to drugs.", "Mild side effects. Shrinks the tumor slowly.", "Moderate side effects. Clears out nearly everything that answers to drug A, and leaves its room empty.", "Harder on the body than drug A. The only thing that reaches cells resistant to A.", "Very hard on the body, and harder still after six months in a row. Only cells that resist both survive."];
+const TU_COL = { s: "#4f8fd6", a: "#e2822d", b: "#8e5bd0", ab: "#8f1d2c" };
+
 const WHN = ["Amber", "Birch", "Copper", "Dune"], WHC = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 const ADV = {
   off: ["Off", "No hints. Just you and the numbers."],
@@ -674,7 +745,8 @@ const COACH = {
   sb: g => `The expert rule: <b>test first</b>, <b>full course</b>, infection control <b>4</b>. Why: testing means most patients get the cheap first-line drug, the reserve drug is only used on bugs that need it, and full courses don't leave half-killed survivors.`,
   lt: g => { const [h, c, m] = LT_BOTS.expert(g); return `The expert rule this year: habitat <b>${h}</b>, corridor <b>${c}</b>, translocate <b>${m}</b>. Why: ${(g.corridor || 0) < LT.corridor ? "finish the corridor first, because once it's done, gene flow is free forever." : g.H < 0.7 ? "diversity is under 70% of healthy, so bring in new genes." : "genetics are fine, so grow the room they have."}`; },
   hd: g => g.t < HD_ROUNDS.length ? `Think about where a hawk and a dove would earn exactly the same. That happens when the hawk share equals prize ÷ cost${HD_ROUNDS[g.t].V >= HD_ROUNDS[g.t].C ? ", unless the prize is worth at least as much as a lost fight costs" : ""}.` : "",
-  wh: g => { const a = WH_BOTS.expert(g); return `The expert rule this season: ${WHN.map((n, i) => `${n} <b>${a[i]}</b>`).join(", ")}, ${a[4] ? "<b>mixed</b> within fields" : "in <b>separate</b> fields"}, <b>${a[5]}</b> spray${a[5] === 1 ? "" : "s"}. Why: it adds up this season's income and takes off a price for how much matching rust the plan leaves behind. The price fades in the last few seasons, when there's no future left to protect.`; }
+  wh: g => { const a = WH_BOTS.expert(g); return `The expert rule this season: ${WHN.map((n, i) => `${n} <b>${a[i]}</b>`).join(", ")}, ${a[4] ? "<b>mixed</b> within fields" : "in <b>separate</b> fields"}, <b>${a[5]}</b> spray${a[5] === 1 ? "" : "s"}. Why: it adds up this season's income and takes off a price for how much matching rust the plan leaves behind. The price fades in the last few seasons, when there's no future left to protect.`; },
+  tu: g => { const a = TU_BOTS.expert(g)[0], p = g._x.p; return `The expert rule: <b>${tuLow(a)}</b>. Why: ${p[0] === 4 ? "no resistant cells show up and the tumor is small enough, so it's worth trying to remove every last cell with both drugs at once, before anything resistant to both turns up." : a === 0 ? "the tumor is under control, so it leaves the drug-sensitive cells in place. They crowd out the resistant ones for free." : `the tumor is getting too big, so it knocks it back, and it will stop again well before it's gone.${a === 3 ? " Drug B now, because it reaches more of what's left or keeps drug A useful for longer." : ""}`}`; }
 };
 const NUDGE = {
   br: g => { const h = g.hist, l = h[h.length - 1], p = h[h.length - 4];
@@ -695,6 +767,12 @@ const NUDGE = {
   wh: g => { const l = g.hist[g.hist.length - 1], i = g.s.indexOf(Math.max(...g.s)); if (!l) return `${WHN[i]} covers ${g.s[i]} of 8 fields and looks healthy. What does that much of one variety do to the rust?`;
     if (g.v[i] > 0.25 && g.s[i] >= 4) return `${pct(g.v[i])} of the rust can now beat ${WHN[i]}, your most planted variety. You can only move 3 fields a season, so start before it collapses.`;
     if (g.wet === "wet" && !l.a[4]) return `A wet season is coming, and rust spreads fastest in the wet. Mixing varieties within a field slows it between plants.`;
+    return null; },
+  tu: g => { const me = g.hist.filter(h => h.k === g.k), l = me[me.length - 1], n = tuSize(g.x); if (!l) return g.lab.a || g.lab.b ? "Resistant cells are already here. What happens to them when everything around them is killed?" : "No resistant cells showed up. Is this one to hold, or one to finish?";
+    if (n > 0.6 && !l.a) return `The tumor is at ${pct(n)} and growing. It fails at 80%, and two months is a long time.`;
+    if (l.a === 2 && me.length > 1 && me[me.length - 2].a === 2 && g.lab.a > 0.2) return `${pct(g.lab.a)} of the tumor now resists drug A, and you are still clearing out its rivals.`;
+    if (l.a === 4 && me.filter(h => h.a === 4).length >= 4 && n > 0) return "Both drugs for this long, and the tumor is still there. Something in it resists both.";
+    if (n < 0.02 && l.a !== 4 && !g.lab.a) return "It's tiny now. Stop here and it grows back, perhaps from the cells you couldn't see.";
     return null; }
 };
 
@@ -811,6 +889,17 @@ const PLAY = {
     $("pNote").innerHTML = "";
     $("pChartH").textContent = "Rust that beats each variety";
     chart($("pChart"), l ? WHN.map((n, i) => ({ name: n, vals: g.hist.map(h => Math.round(h.v[i] * 100)).concat([Math.round(g.v[i] * 100)]), color: WHC[i] })) : [], { xlabel: "season", unit: "%" });
+  },
+  tu: () => {
+    const g = G, n = tuSize(g.x), me = g.hist.filter(h => h.k === g.k), prev = g.ends[g.k - 1], l = me[me.length - 1], sh = v => v ? (v < 0.01 ? (100 * v).toFixed(1) + "%" : pct(v)) : "none found";
+    $("pPace").innerHTML = pace(g.s, TU.steps, `Patient ${g.k + 1} of ${TU.cases}, month ${g.s * 2}`, `24 months at most`);
+    $("pState").innerHTML = (prev && !l ? note(`<b>Patient ${g.k}:</b> ${TU_END[prev.end]}. ${prev.end === "clear" ? "Treatment can stop." : ""} Now meet patient ${g.k + 1}. This tumor may not behave like the last one.`) : "") +
+      tiles([["Tumor size", `${tuPct(n)} <span class="sub">of its space</span>`], ["Fails at", "80%"], ["Resist drug A", sh(g.lab.a)], ["Resist drug B", sh(g.lab.b)]]) + `<p class="sub">Resistance comes from a blood test. It can't see less than 0.1% of the tumor, so "none found" isn't the same as none.${l ? ` Two months ago the tumor was at ${tuPct(tuSize(l.x0))}.` : ""}</p>`;
+    $("pCtl").innerHTML = choice("tuD", "Treatment for the next two months", TU_NAME.map((t, i) => [i, t]), l ? l.a : 0, "Untreated, the tumor grows into whatever room is free.") + `<p class="sub" id="tuSay" aria-live="polite"></p>`;
+    wire(); const upd = () => { const a = +$("tuD").value; $("tuSay").innerHTML = TU_SAY[a]; sceneNow("tu", G, 400); }; $("tuD").addEventListener("input", upd); $("tuSay").innerHTML = TU_SAY[+$("tuD").value];
+    $("pGo").textContent = "Go to the next check-up"; $("pGo").onclick = () => act([+$("tuD").value]); $("pNote").innerHTML = "";
+    $("pChartH").textContent = `Patient ${g.k + 1} so far`;
+    chart($("pChart"), l ? [{ name: "Tumor size", vals: [tuSize(me[0].x0)].concat(me.map(h => tuSize(h.x))).map(v => Math.round(v * 100)), color: "var(--s1)" }, { name: "Resists A", vals: me.map(h => h.lab0.a).concat(g.lab.a).map(v => Math.round(v * 100)), color: "var(--s2)" }, { name: "Resists B", vals: me.map(h => h.lab0.b).concat(g.lab.b).map(v => Math.round(v * 100)), color: "var(--s4)" }] : [], { xlabel: "check-up", unit: "%" });
   }
 };
 
@@ -878,7 +967,19 @@ const SCENE = {
     draw(c, w, v, t) { const wet = clamp((v.wet - 0.55) / 0.95, 0, 1); wash(c, w, [[0, blend("#8ccbea", "#75848f", wet)], [0.45, blend("#fbf0cf", "#c3cbca", wet)], [1, "#cbbf83"]]); c.fillStyle = `rgba(255,240,170,${1 - wet})`; oval(c, w - 34, 28, 15, 15); ridge(c, w, 70, 14, 0.6, "#93ab7b"); c.fillStyle = "#93ab7b"; c.fillRect(0, 70, w, LH); for (let i = 0; i < 4; i++) { c.fillStyle = `rgba(${wet > 0.6 ? "90,100,110" : "255,255,255"},${0.3 + 0.4 * wet})`; const x = ((lh(i) * w + (STILL ? 0 : t * 5)) % (w + 80)) - 40; oval(c, x, 24 + 14 * lh(i + 3), 26, 9); oval(c, x + 14, 18 + 14 * lh(i + 3), 16, 9); }
       const tot = Math.max(1, v.s0 + v.s1 + v.s2 + v.s3), kind = f => { let q = f * tot; for (let i = 0; i < 4; i++) { q -= v["s" + i]; if (q < 0) return i; } return 3; }, step = 5, rows = 5; for (let r = 0; r < rows; r++) { const y = 92 + r * 25, n = Math.floor(w / step); for (let i = 0; i < n; i++) { const f = (i + 0.5) / n, k = kind(v.mix > 0.5 ? (i * 0.618034 + r * 0.37) % 1 : f), x = i * step + 2 + (r % 2) * 2, sick = lh(i * 3 + r * 91) < v["r" + k], sw = STILL ? 1 : 2.4 * Math.sin(t * 1.6 + x / 30 + r), hh = 21 + 5 * lh(i + r * 7); c.strokeStyle = sick ? "#8a3f20" : blend(WCOL[k], "#6b7a34", 0.35); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + 8); c.quadraticCurveTo(x, y - hh / 2, x + sw, y - hh + 8); c.stroke(); c.fillStyle = sick ? "#a24a22" : WCOL[k]; oval(c, x + sw, y - hh + 6, 1.9, 4.8, 0.15); } }
       if (v.mix < 0.5) { let q = 0; for (let i = 0; i < 4; i++) { const s = v["s" + i]; if (s > 0.6) plate(c, "ABCD"[i], w * (q + s / 2) / tot, 74, "center"); q += s; } } herd(v.k, 2, (i, a) => { const x = STILL ? w * (0.3 + 0.4 * i) : ((t * 26 + i * w * 0.5) % (w + 70)) - 35, y = 122 + i * 50; c.globalAlpha = a; c.fillStyle = "#2f7d4a"; c.beginPath(); c.roundRect(x - 11, y - 17, 22, 11, 2); c.fill(); c.fillRect(x - 11, y - 27, 11, 11); c.fillStyle = "#cfe8f7"; c.fillRect(x - 8, y - 25, 6, 6); c.fillStyle = "#22262c"; oval(c, x - 6, y - 5, 6, 6); oval(c, x + 9, y - 3, 4, 4); c.fillStyle = "rgba(235,250,255,.5)"; for (let j = 0; j < 5; j++) oval(c, x - 18 - j * 6, y - 8 + 3 * Math.sin(j + t * 5), 4 + j, 3 + j * 0.6); }); c.globalAlpha = 1;
-      if (wet > 0.75 && !STILL) { c.strokeStyle = "rgba(225,240,250,.6)"; c.lineWidth = 1; for (let i = 0; i < 40; i++) { const x = lh(i) * w, y = (lh(i + 50) * LH + t * 260) % LH; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 2, y + 9); c.stroke(); } } } }
+      if (wet > 0.75 && !STILL) { c.strokeStyle = "rgba(225,240,250,.6)"; c.lineWidth = 1; for (let i = 0; i < 40; i++) { const x = lh(i) * w, y = (lh(i + 50) * LH + t * 260) % LH; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 2, y + 9); c.stroke(); } } } },
+  tu: { note: "Each dot stands for many cells. Blue answers to both drugs. Orange resists A, purple resists B, and dark red resists both. The dashed ring is where treatment fails.", back: "Now with the true mix of cells, including the ones the blood test missed. Very rare cells are drawn as one dot.",
+    now: g => { const s = $("tuD") ? TU_ACT[+$("tuD").value] : [0, 0], ab = g.lab.a && g.lab.b ? Math.min(g.lab.a * g.lab.b, Math.min(g.lab.a, g.lab.b)) + Math.max(0, g.lab.a + g.lab.b - 1) * 0.5 : 0; return { n: tuSize(g.x), a: g.lab.a - ab, b: g.lab.b - ab, ab, A: s[0], B: s[1], one: 0 }; },
+    st: h => { const n = tuSize(h.x) || 1; return { n: tuSize(h.x), a: h.x[1] / n, b: h.x[2] / n, ab: h.x[3] / n, A: TU_ACT[h.a][0], B: TU_ACT[h.a][1], one: 1 }; },
+    film: g => g.hist.map(h => [`Patient ${h.k + 1}, month ${h.s * 2}: ${tuLow(h.a)}`, SCENE.tu.st(h)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#f6e3dc"], [1, "#eecfc6"]]); for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(214,150,140,.25)"; oval(c, lh(i) * w, lh(i + 40) * LH, 16 + 22 * lh(i + 9), 9 + 10 * lh(i + 3), lh(i) * 3); }
+      const R = Math.min(92, (w - 138) / 2), cx = w > 420 ? w * 0.36 : R + 8, cy = 100, M = 190; c.fillStyle = "#fbf1ec"; oval(c, cx, cy, R, R); c.strokeStyle = "#c98f84"; c.lineWidth = 3; c.stroke(); c.setLineDash([6, 5]); c.strokeStyle = "#8f1d2c"; c.lineWidth = 1.6; c.beginPath(); c.arc(cx, cy, R * Math.sqrt(0.8), 0, 7); c.stroke(); c.setLineDash([]);
+      const N = v.n * M, put = (i, al) => { const q = lh(i * 1.7 + 5), r = (R - 5) * Math.sqrt((i + 0.5) / M), th = i * 2.39996, b = STILL ? 0 : Math.sin(t * 1.6 + i) * 0.9, x = cx + r * Math.cos(th) + b, y = cy + r * Math.sin(th); let k = q < v.ab ? "ab" : q < v.ab + v.a ? "a" : q < v.ab + v.a + v.b ? "b" : "s"; if (v.one && k === "s") { if (i === 3 && v.a > 1e-9) k = "a"; else if (i === 5 && v.b > 1e-9) k = "b"; else if (i === 8 && v.ab > 1e-9) k = "ab"; }
+        c.globalAlpha = al; c.fillStyle = TU_COL[k]; if (k === "s") oval(c, x, y, 5.4, 5.4); else if (k === "a") tri(c, [[x, y - 6.6], [x + 6.2, y + 4.6], [x - 6.2, y + 4.6]]); else if (k === "b") c.fillRect(x - 4.9, y - 4.9, 9.8, 9.8); else tri(c, [[x, y - 7], [x + 6.4, y], [x, y + 7], [x - 6.4, y]].slice(0, 4)); c.fillStyle = "rgba(255,255,255,.5)"; oval(c, x - 1, y - 1, 1.7, 1.7); c.globalAlpha = 1; };
+      if (v.n > 0) herd(Math.max(v.n > 0 ? 1 : 0, N), M, (i, al) => put(i, al));
+      const drops = (d, col, off) => { for (let i = 0; i < Math.round(d * 16); i++) { const f = STILL ? lh(i + off) : (t * (0.28 + 0.2 * lh(i)) + lh(i + off)) % 1, x = cx + (lh(i * 3 + off) - 0.5) * 2 * R, y = f * LH; c.globalAlpha = 0.8; c.fillStyle = col; c.beginPath(); c.roundRect(x - 2.5, y - 6, 5, 12, 2.5); c.fill(); } c.globalAlpha = 1; }; drops(v.A, "#19764f", 11); drops(v.B, "#b3257a", 70);
+      const x0 = Math.min(w - 114, cx + R + 22), bar = (y, s, f, col) => { sign(c, s, x0, y, "#4a2b26", 13, "left"); c.fillStyle = "rgba(255,255,255,.75)"; c.beginPath(); c.roundRect(x0, y + 5, 108, 11, 5); c.fill(); c.fillStyle = col; c.beginPath(); c.roundRect(x0, y + 5, Math.max(f > 0.001 ? 4 : 0, 108 * clamp(f, 0, 1)), 11, 5); c.fill(); };
+      bar(26, "Size " + (v.n === 0 ? "0" : v.n < 0.01 ? "<1" : Math.round(v.n * 100)) + "%", v.n, v.n > 0.65 ? "#c81e1e" : "#4f8fd6"); bar(72, "Drug A reaches", v.n ? 1 - v.a - v.ab : 0, "#19764f"); bar(118, "Drug B reaches", v.n ? 1 - v.b - v.ab : 0, "#b3257a"); if (v.A > 0.05) plate(c, v.A > 0.75 ? "drug A" : "half A", x0, 172); if (v.B > 0.5) plate(c, "drug B", x0 + 60, 172); } }
 };
 
 // ===== finish + scorecard =====
@@ -894,7 +995,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { br: "breed the top 4", sb: "reserve drug, short courses", lt: "habitat only", hd: "always guess 50%", wh: "chase the best yielder" };
+const NAIVE = { br: "breed the top 4", sb: "reserve drug, short courses", lt: "habitat only", hd: "always guess 50%", wh: "chase the best yielder", tu: "full drug A every time" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -942,7 +1043,12 @@ const GAUGES = {
     { name: "Worst season", v: Math.min(...inc), good: 67, ok: 50, hi: true, show: fmt(Math.min(...inc)), dir: "Ideally 67 or more.", why: "People eat every year, not on average. One collapse can undo years of good harvests." },
     { name: "Biggest variety's share", v: top, good: 0.45, ok: 0.65, hi: false, show: pct(top) + " on average", dir: "Ideally 45% or less.", why: "The more of one variety there is, the more it pays the rust to beat it." },
     { name: "Peak matching rust", v: pk, good: 0.55, ok: 0.75, hi: false, show: pct(pk), dir: "Ideally 55% or less.", why: "Well past this point a variety's resistance is failing and takes years to recover." },
-    { name: "Sprays used", v: sp, good: 6, ok: 12, hi: false, show: sp + " in 16 seasons", dir: "Ideally 6 or fewer.", why: "Sprays buy time. Variety does the lasting work." }]; }
+    { name: "Sprays used", v: sp, good: 6, ok: 12, hi: false, show: sp + " in 16 seasons", dir: "Ideally 6 or fewer.", why: "Sprays buy time. Variety does the lasting work." }]; },
+  tu: g => { const E = runBot("tu", g.seed, "expert"), cnt = (q, e) => q.ends.filter(x => x.end === e).length, us = q => { const v = q.ends.filter(x => x.end !== "clear").map(x => { const n = tuSize(x.x); return n ? 1 - Math.min(x.x[1] + x.x[3], x.x[2] + x.x[3]) / n : 1; }); return v.length ? mean(v) : null; }, dose = q => mean(q.hist.map(h => TU.tox[h.a])) / 2, u = us(g), eu = us(E); return [
+    { name: "Patients whose tumor outgrew treatment", v: cnt(g, "grew"), good: 0, ok: 1, hi: false, show: `${cnt(g, "grew")} of 3 (expert ${cnt(E, "grew")})`, dir: "Ideally none.", why: "Usually too little too late, or so much that only resistant cells were left." },
+    { name: "Tumors cleared completely", v: cnt(g, "clear"), good: Math.max(1, cnt(E, "clear")), ok: 0.5, hi: true, show: `${cnt(g, "clear")} of 3 (expert ${cnt(E, "clear")})`, dir: "At least the small one.", why: "Holding a tumor you could have removed is a mistake too." },
+    { name: "Treatment load", v: dose(g), good: dose(E) * 1.25, ok: dose(E) * 1.7, hi: false, show: `${dose(g).toFixed(2)} (expert ${dose(E).toFixed(2)}; 1 = full drug A all the time)`, dir: "Lower is better.", why: "Side effects count against every month." },
+    { name: "How much of what was left a drug could still reach", v: u, good: 0.8, ok: 0.5, hi: true, show: u == null ? "nothing left" : `${pct(u)} (expert ${eu == null ? "nothing left" : pct(eu)})`, dir: "Higher is better.", why: "A drug that still works is worth having in year three." }]; }
 };
 const REVEAL = {
   br: g => { $("dRevealH").textContent = "What selection did to the herd";
@@ -962,7 +1068,10 @@ const REVEAL = {
   wh: g => { $("dRevealH").textContent = "Your fields and the rust that chased them"; const x = runBot("wh", g.seed, "expert"), n = runBot("wh", g.seed, "naive");
     $("dReveal").innerHTML = `<div class="chart" id="whA"></div><h3 style="margin:14px 0 4px">Income each season</h3><div class="chart" id="whB"></div>`;
     chart($("whA"), WHN.map((nm, i) => ({ name: "Beats " + nm, vals: g.hist.map(h => Math.round(h.v[i] * 100)), color: WHC[i] })), { xlabel: "season", unit: "%" });
-    chart($("whB"), [{ name: "You", vals: g.hist.map(h => Math.round(h.inc)), color: "var(--s1)" }, { name: "Expert", vals: x.hist.map(h => Math.round(h.inc)), color: "var(--good)" }, { name: "Best yielder", vals: n.hist.map(h => Math.round(h.inc)), color: "var(--bad)", dash: true }], { xlabel: "season" }); }
+    chart($("whB"), [{ name: "You", vals: g.hist.map(h => Math.round(h.inc)), color: "var(--s1)" }, { name: "Expert", vals: x.hist.map(h => Math.round(h.inc)), color: "var(--good)" }, { name: "Best yielder", vals: n.hist.map(h => Math.round(h.inc)), color: "var(--bad)", dash: true }], { xlabel: "season" }); },
+  tu: g => { $("dRevealH").textContent = "What each tumor was made of"; const E = runBot("tu", g.seed, "expert"), odds = f => f > 0.0005 ? (f * 100).toFixed(f > 0.01 ? 1 : 2) + "%" : "1 in " + fmt(Number((1 / f).toPrecision(1))), what = ["Big and crowded, with resistant cells already settled in. Every drug at once can't clear it, so it has to be held.", "Small, with almost no resistant cells. This one could be cleared.", "Somewhere in between."];
+    $("dReveal").innerHTML = g.cs.map((c, k) => { const n = tuSize(c.x), e = g.ends[k], q = E.ends[k]; return `<h3 style="margin:14px 0 4px">Patient ${k + 1}</h3><p style="margin:0 0 4px">${what[c.kind]} At the start, ${odds((c.x[1] + c.x[3]) / n)} of cells resisted drug A and ${odds((c.x[2] + c.x[3]) / n)} resisted drug B.</p><p style="margin:0 0 4px"><b>You:</b> ${TU_END[e.end]}${e.end !== "held" ? ` in month ${e.s * 2}` : ""}. <b>Expert:</b> ${TU_END[q.end]}${q.end !== "held" ? ` in month ${q.s * 2}` : ""}.</p><div class="chart" id="tuc${k}"></div>`; }).join("");
+    g.cs.forEach((c, k) => { const V = q => [Math.round(100 * tuSize(c.x))].concat(q.hist.filter(h => h.k === k).map(h => Math.round(100 * tuSize(h.x)))); chart($("tuc" + k), [{ name: "Your tumor size", vals: V(g), color: "var(--s1)" }, { name: "Expert", vals: V(E), color: "var(--good)" }], { xlabel: "check-up", unit: "%", h: 150, x0: 0 }); }); }
 };
 const LESSON = {
   br: g => { const l = g.hist[g.hist.length - 1]; return `<p>${l.lost > 3 ? `<b>You lost ${l.lost} tame gene versions for good.</b> That's the hidden cost of a tiny breeding pool: the line can never get as tame as it could have. ` : ""}${l.health < 0.8 ? "<b>Inbreeding hurt the herd.</b> " : ""}The expert rule breeds about 14 of 60, close to the under-20% share Belyaev used, and adds one outside fox whenever diversity dips. Fast progress and a healthy, improvable herd pull against each other; the skill is in the balance.</p>
@@ -974,7 +1083,9 @@ const LESSON = {
   hd: g => `<p>The rule: if the prize is worth less than a lost fight costs, hawks settle at <b>V ÷ C</b> of the population, where hawks and doves earn the same. If the prize is worth at least as much as a lost fight costs, hawks take over. Round 5 starts with 90% hawks and lands in the same place, which is what "stable" means: the end point doesn't depend on where you start.</p>
     <p><b>Carry this out:</b> when you see a market, an office or a negotiation with a steady mix of aggressive and accommodating players, ask what the prize is and what fighting costs. To get less aggression, raise the cost of fighting or shrink the prize.</p>`,
   wh: g => { const top = mean(g.hist.map(h => Math.max(...h.a.slice(0, 4)))) / 8, mx = g.hist.filter(h => h.a[4]).length; return `<p>${top > 0.6 ? "<b>One variety carried most of your valley.</b> It paid well at first, and it also taught the rust exactly what to beat. " : ""}${mx < 6 ? "You rarely mixed varieties within fields, which is the cheapest protection here. " : ""}The expert spreads its bets, moves away from a variety before it fails, and mixes when the rust is building. Even a plain rule of two fields each, mixed, with no sprays at all, earns about 910 of the expert's 1000.</p>
-    <p><b>Carry this out:</b> a defense that everyone relies on is the one worth beating. The same goes for one vendor's security product on every machine, one password rule, or one supplier. Variety costs a little every year and saves you in the year that matters.</p>`; }
+    <p><b>Carry this out:</b> a defense that everyone relies on is the one worth beating. The same goes for one vendor's security product on every machine, one password rule, or one supplier. Variety costs a little every year and saves you in the year that matters.</p>`; },
+  tu: g => { const i = g.cs.findIndex(c => c.kind === 1), held = g.ends[i].end !== "clear", j = g.cs.findIndex(c => c.kind === 0); return `<p>${held ? `<b>Patient ${i + 1}'s tumor could have been cleared.</b> It was small, with almost nothing resistant in it. ` : ""}${g.ends[j].end === "grew" ? `<b>Patient ${j + 1}'s tumor got away.</b> ` : ""}In a crowded tumor, the cells a drug can kill are also what holds back the cells it can't. Kill them all and you hand the empty room to the resistant ones, which ecologists call competitive release. So the expert treats just enough, stops, and lets the sensitive cells do some of the work. In the small, clean tumor it does the opposite: both drugs at once, right away, until nothing is left.</p>
+    <p><b>Carry this out:</b> before you hit a problem as hard as you can, ask whether you can truly finish it. If you can, finish it fast. If you can't, ask what will grow into the space you clear. Wiping out one group of rivals, weeds or scammers often makes room for tougher ones.</p>`; }
 };
 
 // ===== ARCD kit: charts =====

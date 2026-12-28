@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T04:35:34Z
+Generated (UTC): 2026-12-28T04:49:55Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -42,7 +42,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261228-0425Z |
 | [Underground](underground.html) | A cave diver's gas, a mine's ore and a mine's air: how much to spend and how much to keep. | ARCD-20261228-0435Z |
 | [The Slow Country](slow-country.html) | Calm open world: mend a sleeping land, walk by the stars, and come back to see what grew. Chapter one. | ARCD-20261227-1947Z |
-| [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261228-0331Z |
+| [Red Queen](red-queen.html) | Breeding, superbugs, conservation, behavior and crop disease, where human choices meet evolution. | ARCD-20261228-0449Z |
 | [Keystone](keystone.html) | Fisheries, kelp, invasions, returning wolves and food webs. | ARCD-20261228-0317Z |
 | [Regrowth](regrowth.html) | Restore a scattered landscape on a budget, with the people who live there. | ARCD-20261227-2249Z |
 | [Kindling](kindling.html) | Growth, brittleness and release in forests, farms and fisheries. | ARCD-20261227-2249Z |
