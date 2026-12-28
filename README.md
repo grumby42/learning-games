@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T16:32:39Z
+Generated (UTC): 2026-12-28T16:42:52Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -52,4 +52,4 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261228-1619Z |
 | [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261228-1625Z |
 | [Timeline](timeline.html) | Compounding and chaos, with a time machine. | ARCD-20261228-1632Z |
-| [Rosette](rosette.html) | Ancient dice and race games as a lesson in odds. | ARCD-20261227-2249Z |
+| [Rosette](rosette.html) | The oldest board games, their odds, and rules that had to be guessed. | ARCD-20261228-1642Z |
