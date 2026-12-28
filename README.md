@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T16:13:28Z
+Generated (UTC): 2026-12-28T16:19:21Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -49,7 +49,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Far Water](far-water.html) | Explore unknown routes, turn for home in time, stake your money without going broke, then do all three on one long voyage. | ARCD-20261228-1607Z |
 | [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, learn to count in someone else's numbers, and teach them your words. | ARCD-20261228-1601Z |
 | [Cauldron](cauldron.html) | Design fair tests for a court full of potions, and get to the bottom of rumors you can't test. | ARCD-20261228-1613Z |
-| [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261228-0332Z |
+| [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261228-1619Z |
 | [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261227-2249Z |
 | [Timeline](timeline.html) | Compounding and chaos, with a time machine. | ARCD-20261227-2249Z |
 | [Rosette](rosette.html) | Ancient dice and race games as a lesson in odds. | ARCD-20261227-2249Z |
