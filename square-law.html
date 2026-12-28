@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1311">
 <title>Square Law</title>
-<!-- BUILD: ARCD-20261228-0406Z | SHIPPED: 2026-12-28T04:06:05Z -->
-<meta name="build-id" content="ARCD-20261228-0406Z">
-<meta name="shipped-utc" content="2026-12-28T04:06:05Z">
+<!-- BUILD: ARCD-20261228-0413Z | SHIPPED: 2026-12-28T04:13:03Z -->
+<meta name="build-id" content="ARCD-20261228-0413Z">
+<meta name="shipped-utc" content="2026-12-28T04:13:03Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -127,7 +127,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
-.grid>*{min-width:0}.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.row3>*{min-width:0}.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
 .filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
@@ -487,7 +487,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261228-0406Z", STAMP = "2026-12-28T04:06:05Z", KEY = "squarelaw.v1";
+const BUILD = "ARCD-20261228-0413Z", STAMP = "2026-12-28T04:13:03Z", KEY = "squarelaw.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
