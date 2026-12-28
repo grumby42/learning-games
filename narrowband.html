@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Narrowband</title>
-<!-- BUILD: ARCD-20261227-1957Z | SHIPPED: 2026-12-27T19:57:40Z -->
-<meta name="build-id" content="ARCD-20261227-1957Z">
-<meta name="shipped-utc" content="2026-12-27T19:57:40Z">
+<!-- BUILD: ARCD-20261228-1601Z | SHIPPED: 2026-12-28T16:01:13Z -->
+<meta name="build-id" content="ARCD-20261228-1601Z">
+<meta name="shipped-utc" content="2026-12-28T16:01:13Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -111,6 +111,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
 .nbT{display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;text-align:left;margin-top:8px;font-weight:400}.nbR{white-space:nowrap}.nbS{padding:9px 0;border-bottom:1px solid var(--line)}.nbG{display:inline-flex;align-items:center;gap:6px;min-height:48px}.nbD{min-width:46px;min-height:44px}.chip svg{color:inherit!important}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.rpG,.rpM{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.rpM{min-height:62px;align-items:center;margin:8px 0}.rpC{width:56px;padding:4px 0 3px;border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;font-size:12px;line-height:1.2}.rpC.yes,.rpC.good{border-color:var(--good)}.rpC.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,transparent)}.rpP{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}.rpP>*{border:2px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:5px 0;min-height:48px;display:flex;align-items:center;justify-content:center}.rpP .yes{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,transparent)}.rpP .bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}.rpP button:disabled{opacity:.5}.rpP.small{grid-template-columns:repeat(12,1fr);gap:2px}.rpP.small>*{min-height:0;padding:1px 0;border-width:1.5px;border-radius:5px}.rpP.small svg{width:100%;height:auto}
 /* tap */.chip,button.ghost{min-height:44px}
 </style>
 </head>
@@ -122,7 +123,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>Something is out there. Or is it?</h2>
-    <p class="sub" style="margin:0">Sort real signals from false alarms, turn a string of pulses into a picture, then learn to count in someone else's numbers. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Sort real signals from false alarms, turn a string of pulses into a picture, learn to count in someone else's numbers, then write back. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -192,6 +193,15 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>We count in tens, so 23 means two tens and three. With only four digits, 23 would mean two fours and three, which is eleven. Numbers are a natural place to start with a stranger, because sums are true everywhere, whatever the symbols look like.</p></details>
   </div>
   <div class="card">
+    <h2>Writing back</h2>
+    <details open><summary>Examples are a kind of argument</summary>
+      <p>Researchers modeled what happens when a teacher picks examples to help a learner, and a learner knows they were picked on purpose. The model predicted quite well which examples people chose and what others took from them (<a href="https://collaborate.princeton.edu/en/publications/a-rational-account-of-pedagogical-reasoning-teaching-by-and-learn/">Shafto, Goodman and Griffiths, 2014</a>). The stranger in this game is less generous. It doesn't assume you chose anything on purpose.</p></details>
+    <details><summary>Ask them to say it back</summary>
+      <p>US health officials recommend a habit called teach-back. "Do you understand?" doesn't count, because people tend to say yes either way. Instead you ask patients to explain in their own words what they'll do, or to show you (<a href="https://www.ahrq.gov/health-literacy/improve/precautions/tool5.html">Agency for Healthcare Research and Quality</a>). The page says the evidence for it is still mostly anecdotal. The stranger's eight sorted pictures are a teach-back.</p></details>
+    <details><summary>Should anyone reply at all?</summary>
+      <p>The search community's declaration of principles says that once a signal is confirmed, there should be international consultations first, and "no reply should be sent" until they're done (<a href="https://www.seti.org/protocols-eti-signal-detection">SETI Institute</a>). Sending messages when nobody has called is argued over too. A group of scientists and others has said a few people with big transmitters shouldn't decide that for everyone (<a href="https://setiathome.berkeley.edu/meti_statement_0.html">their statement</a>). In this mission the world has already talked it over and said yes.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>Sheikh, S. et al. (2021) Analysis of the Breakthrough Listen signal of interest blc1. <i>Nature Astronomy</i> 5.</li>
@@ -216,7 +226,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
-    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Is anyone there: each run has one to three real signals, at least three satellites and at least two natural sources, and the odds for each check are invented round figures. Real checks aren't independent the way these are, and real searches see far fewer promising signals than this. Find the picture: every pulse has a fixed chance of being flipped on each listen, separately. Each right answer is worth 30, all three add 10, and each extra listen costs 3. The width is always one of two prime factors. Learn to count: numbers read left to right, biggest place first, with no leading zeros. Each round gives up to 50 for the share of signs you get right and another 50 for getting them all, less 6 for each extra statement. The equals sign, the reading order and the number of digits are given to you, which a real stranger wouldn't do. The expert plays several versions of the same sound method, from hasty to careful, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 90 points in the first mission and 150 in the others.</p>
+    <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. The reply: the stranger weighs every rule made of one, two or three features, and the six "anything but" rules. It starts out favoring simple ones, favoring one kind of feature strongly and mostly overlooking another. Static flips each mark with a 7% chance, and it allows for that. A word is worth 100 times the square of how much better than guessing it would sort all 36 pictures. The expert knows the rules it might hold but not which feature it favors, and it works that out from the answers. Is anyone there: each run has one to three real signals, at least three satellites and at least two natural sources, and the odds for each check are invented round figures. Real checks aren't independent the way these are, and real searches see far fewer promising signals than this. Find the picture: every pulse has a fixed chance of being flipped on each listen, separately. Each right answer is worth 30, all three add 10, and each extra listen costs 3. The width is always one of two prime factors. Learn to count: numbers read left to right, biggest place first, with no leading zeros. Each round gives up to 50 for the share of signs you get right and another 50 for getting them all, less 6 for each extra statement. The equals sign, the reading order and the number of digits are given to you, which a real stranger wouldn't do. The expert plays several versions of the same sound method, from hasty to careful, and keeps whichever did best on your seed, so it's a high bar. If the expert does badly on a seed, scores are measured against a minimum of 90 points in the first mission and 150 in the others.</p>
   </div>
 </section>
 
@@ -318,11 +328,50 @@ function nlStep(g, a) {
 function nlRead(g) { const L = g.L, F = nlFit(g.S.slice(0, g.m), L), n = L.B + (L.ops > 1 ? 1 : 0), cd = Array.from({ length: L.B }, () => Array(L.B).fill(0)), cf = [0, 0]; F.forEach(q => { q.d.forEach((d, i) => cd[i][d]++); cf[q.f]++; }); let best = F[0], bs = -1; for (const q of F) { const s = q.d.reduce((t, d, i) => t + cd[i][d], 0) + (L.ops > 1 ? cf[q.f] : 0); if (s > bs) { bs = s; best = q; } } return { a: ["a", best.d.slice(), best.f], loss: 50 * (1 - bs / F.length / n) + 50 * (1 - 1 / F.length), n: F.length }; }
 const nlPlay = th => g => { const R = nlRead(g); return R.loss > th && g.m < NLM ? ["l"] : R.a; };
 
+// ===================== 4. the reply =====================
+// Now you teach them. A word of ours stands for a simple rule about pictures; all you can send is pictures marked "yes" or "no".
+// The stranger weighs every simple rule that could fit, notices some things more than others, and static flips a mark now and then.
+const RP = { words: 4, ex: 2, trip: 9, most: 10, trips: 6, flip: 0.07, worth: 100 };
+const RPA = [["ring", "triangle", "square"], ["one dot", "two dots", "three dots"], ["small", "big"], ["open", "filled"]], RPN = ["shape", "dots", "size", "filling"], RPNAMES = ["miru", "sota", "kelo", "vand", "tesk", "oru", "pim", "dola"];
+const RPX = []; for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) for (let c = 0; c < 2; c++) for (let d = 0; d < 2; d++) RPX.push([a, b, c, d]);   // the 36 pictures
+const RPH = []; RPA.forEach((A, i) => A.forEach((_, v) => { RPH.push([[i, v]]); for (let j = i + 1; j < 4; j++) RPA[j].forEach((_, w) => RPH.push([[i, v], [j, w]])); }));
+[[0, 1, 2], [0, 1, 3], [0, 2, 3], [1, 2, 3]].forEach(([i, j, k]) => RPA[i].forEach((_, u) => RPA[j].forEach((_, v) => RPA[k].forEach((_, w) => RPH.push([[i, u], [j, v], [k, w]])))));
+[0, 1].forEach(i => RPA[i].forEach((_, v) => { const h = [[i, v]]; h.not = true; RPH.push(h); }));   // every rule made of one, two or three features, and the six "anything but" rules
+const RPT = RPH.map(h => RPX.map(x => h.not ? x[h[0][0]] !== h[0][1] : h.every(([i, v]) => x[i] === v)));   // which pictures each rule says yes to
+const rpPrior = sal => { const w = RPH.map(h => h.reduce((t, [i]) => t * sal[i], 1) * (h.not ? 0.3 : [0, 1, 0.35, 0.15][h.length])), z = w.reduce((a, b) => a + b, 0); return w.map(x => x / z); };
+const RPQ = []; for (let a = 0; a < 4; a++) for (let b = 0; b < 4; b++) if (a !== b) { const s = [1, 1, 1, 1]; s[a] = 4; s[b] = 0.25; RPQ.push({ hi: a, lo: b, sal: s, prior: rpPrior(s) }); }   // what a stranger might notice most and least
+function rpMind(prior, ex) { const w = prior.map((p, h) => { let v = p; for (const e of ex) v *= RPT[h][e.x] === e.y ? 1 - RP.flip : RP.flip; return v; }), z = w.reduce((a, b) => a + b, 0) || 1; return w.map(x => x / z); }
+const rpMarks = mind => { const m = RPX.map(() => 0); mind.forEach((p, h) => { if (p > 1e-4) for (let x = 0; x < 36; x++) if (RPT[h][x]) m[x] += p; }); return m; };   // how sure it is that each picture belongs
+function rpAcc(marks, h) { let y = 0, n = 0, Y = 0; RPT[h].forEach((t, x) => { if (t) { Y++; if (marks[x] > 0.5) y++; } else if (marks[x] <= 0.5) n++; }); return clamp(y / Y + n / (36 - Y) - 1, 0, 1); }   // 0 is no better than guessing, 1 is perfect
+function rpNew(seed) { const r = rng(seed * 71 + 13), q = RPQ[Math.floor(r() * 12)], g = { kind: "rp", seed, r, q, t: 0, k: 0, pts: 0, hist: [], over: false, out: null, years: 0 }, of = f => RPH.map((h, i) => f(h) ? i : -1).filter(i => i >= 0), pick = (L, no) => { let h; do h = L[Math.floor(r() * L.length)]; while (no.includes(h)); return h; };
+  const a = pick(of(h => h.length === 1 && !h.not), []), b = pick(of(h => h.length === 2), []), c = pick(of(h => h.not), []), d = pick(of(h => h.length === 3), []); g.W = [a, b, c, d]; const nm = RPNAMES.slice(); g.names = g.W.map(() => nm.splice(Math.floor(r() * nm.length), 1)[0]); g.fl = g.W.map(() => Array.from({ length: RP.most * RP.trips }, () => r() < RP.flip)); rpDeal(g); return g; }
+function rpDeal(g) { g.sent = []; g.trips = 0; g.echo = []; g.paid = 0; }
+// action: ["s", [pictures]] send a message and wait for the answer, or ["a"] move on to the next word
+function rpStep(g, a) {
+  if (g.over) return; g.t++; const h = g.W[g.k];
+  if (a[0] === "s" && g.trips < RP.trips && a[1].length) {
+    const n0 = g.sent.flat().length, r = rng(g.seed * 97 + g.k * 11 + g.trips * 3 + 5), got = a[1].slice(0, RP.most).map((x, i) => { const y = RPT[h][x], f = g.fl[g.k][n0 + i]; return { x, y: f ? !y : y, f }; }); g.sent.push(got); g.trips++; g.paid += got.length * RP.ex + RP.trip; g.years += 18;
+    const m = rpMarks(rpMind(g.q.prior, g.sent.flat())), yes = RPX.map((_, x) => x).filter(x => RPT[h][x]), no = RPX.map((_, x) => x).filter(x => !RPT[h][x]), dr = (L, n) => { const c = L.slice(), o = []; while (o.length < n && c.length) o.push(c.splice(Math.floor(r() * c.length), 1)[0]); return o; };
+    g.echo.push([...dr(yes, 3), ...dr(no, 5)].sort((p, q) => p - q).map(x => ({ x, y: m[x] > 0.5 }))); return;
+  }
+  const m = rpMarks(rpMind(g.q.prior, g.sent.flat())), acc = g.trips ? rpAcc(m, h) : 0, pts = Math.round(RP.worth * acc * acc) - g.paid; g.pts += pts;
+  g.hist.push({ k: g.k + 1, h, name: g.names[g.k], acc, pts, trips: g.trips, n: g.sent.flat().length, sent: g.sent, echo: g.echo }); g.k++; if (g.k >= RP.words) g.over = true; else rpDeal(g);
+}
+// what you can tell about the stranger from its answers so far
+function rpKnow(g) { const w = RPQ.map(q => { let v = 1; const look = (sent, echo, h) => echo.forEach((E, i) => { const m = rpMarks(rpMind(q.prior, sent.slice(0, i + 1).flat().map(e => ({ x: e.x, y: RPT[h][e.x] })))); E.forEach(e => v *= (m[e.x] > 0.5) === e.y ? 0.88 : 0.12); }); g.hist.forEach(H => look(H.sent, H.echo, H.h)); if (!g.over) look(g.sent, g.echo, g.W[g.k]); return v; }), z = w.reduce((a, b) => a + b, 0); return w.map(x => x / z); }
+// how well it would do on average after these examples, over what we don't know about it
+function rpGuess(K, ex, h) { let s = 0; K.forEach((p, i) => { if (p > 0.05) { const m = rpMarks(rpMind(RPQ[i].prior, ex)); let t = 0, y = 0, Y = 0, n = 0; RPT[h].forEach((T, x) => { const c = clamp((m[x] - 0.5) * 5 + 0.5, 0, 1); if (T) { Y++; y += c; } else n += 1 - c; }); s += p * clamp(y / Y + n / (36 - Y) - 1, 0, 1) ** 2; } }); return s / K.reduce((t, p) => t + (p > 0.05 ? p : 0), 0); }
+function rpPlan(g, first, later, tol) { const h = g.W[g.k], K = rpKnow(g), base = g.sent.flat().map(e => ({ x: e.x, y: RPT[h][e.x] })), E = g.echo[g.echo.length - 1], miss = E ? E.filter(e => e.y !== RPT[h][e.x]) : []; if (g.trips && miss.length <= tol || g.trips >= RP.trips - 2) return ["a"];
+  const add = []; miss.slice(0, later).forEach(e => add.push(e.x)); const n = g.trips ? later : first; while (add.length < n) { let b = -1, bv = -1; const ex = [...base, ...add.map(x => ({ x, y: RPT[h][x] }))]; for (let x = 0; x < 36; x++) { const v = rpGuess(K, [...ex, { x, y: RPT[h][x] }], h) - 0.004 * add.filter(z => z === x).length; if (v > bv + 1e-9) { bv = v; b = x; } } add.push(b); } return ["s", add]; }
+const RPSTY = [[4, 2, 0], [6, 2, 0], [8, 2, 0]].map(([a, b, c]) => g => rpPlan(g, a, b, c));
+const rpNaive = g => { const h = g.W[g.k], y = RPX.map((_, x) => x).filter(x => RPT[h][x]); return g.trips ? ["a"] : ["s", y.slice(0, 5)]; };   // five things it is, and nothing it isn't
+
 // The expert plays several sound styles, from hasty to careful, and keeps whichever did best on this seed.
 const NBK = {
   c0: { make: sfNew, step: sfStep, styles: LAMS.map(sfPlay), naive: sfNaive, floor: 90 },
   c1: { make: pfNew, step: pfStep, styles: [2, 4, 7, 12, 20].map(pfPlay), naive: g => pfRead(g).a, floor: 150 },
-  c2: { make: nlNew, step: nlStep, styles: [2, 6, 10, 16, 25].map(nlPlay), naive: g => { const q = nlFit(g.S.slice(0, g.m), g.L)[0]; return ["a", q.d.slice(), q.f]; }, floor: 150 } };
+  c2: { make: nlNew, step: nlStep, styles: [2, 6, 10, 16, 25].map(nlPlay), naive: g => { const q = nlFit(g.S.slice(0, g.m), g.L)[0]; return ["a", q.d.slice(), q.f]; }, floor: 150 },
+  c3: { make: rpNew, step: rpStep, styles: RPSTY, naive: rpNaive, floor: 190 } };
 const nbBest = {};
 function nbStyle(m, seed) { const K = NBK[m], key = m + ":" + seed; if (nbBest[key] == null) { let b = 0, bv = -1e9; K.styles.forEach((f, i) => { const g = K.make(seed); while (!g.over) K.step(g, f(g)); if (g.pts > bv) { bv = g.pts; b = i; } }); nbBest[key] = b; } return K.styles[nbBest[key]]; }
 const NBM = k => ({ make: NBK[k].make, step: NBK[k].step, points: g => g.pts, bots: { expert: g => nbStyle(k, g.seed)(g), naive: NBK[k].naive }, floor: NBK[k].floor });
@@ -330,11 +379,11 @@ const NBM = k => ({ make: NBK[k].make, step: NBK[k].step, points: g => g.pts, bo
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { c0: NBM("c0"), c1: NBM("c1"), c2: NBM("c2") };
+const MKT = { c0: NBM("c0"), c1: NBM("c1"), c2: NBM("c2"), c3: NBM("c3") };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-1957Z", STAMP = "2026-12-27T19:57:40Z", KEY = "narrowband.v1";
+const BUILD = "ARCD-20261228-1601Z", STAMP = "2026-12-28T16:01:13Z", KEY = "narrowband.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -368,9 +417,10 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 const M = {
   c0: { icon: "📡", name: "Is anyone there?", tag: "Twelve strange signals. Most of them are us.", unit: "step", brief: "Twelve signals have come through the filter. Most are our own radio noise, some are satellites, a few are natural objects, and one to three are really from someone else. You have 44 hours of telescope time to share between checks. No single check is proof. Call each signal interference, natural, or the real thing. Announcing a false alarm costs as much as a true find earns." },
   c1: { icon: "🖼️", name: "Find the picture", tag: "A string of pulses that hides a drawing.", unit: "step", brief: "Someone is sending the same string of pulses over and over. Laid out in rows of the right width, it becomes a picture: their star, their worlds, and a mark under their home. Static flips some of the pulses. Every extra listen costs 3 points and averages out more of the static. Find the width, read the picture, and answer three questions." },
-  c2: { icon: "🔢", name: "Learn to count", tag: "Sums in digits nobody has seen before.", unit: "step", brief: "Now they're sending arithmetic. Every statement is true, but the digits are theirs, and they may not count in tens. Work out what each digit means. Every extra statement costs 6 points, and getting all of it right is worth half of each round." }
+  c2: { icon: "🔢", name: "Learn to count", tag: "Sums in digits nobody has seen before.", unit: "step", brief: "Now they're sending arithmetic. Every statement is true, but the digits are theirs, and they may not count in tens. Work out what each digit means. Every extra statement costs 6 points, and getting all of it right is worth half of each round." },
+  c3: { icon: "✉️", name: "The reply", tag: "Teach a stranger four words. They only see pictures.", unit: "step", brief: "The world has talked it over, and we're writing back. You have four words to teach, and no shared language. You can only send pictures marked yes or no. Each picture costs 2 points, and each message costs 9 and takes 18 years there and back. Then they sort eight pictures the way they now understand the word. Stop when you think they've really got it: each word is worth up to 100." }
 };
-const ORDER = ["c0", "c1", "c2"];
+const ORDER = ["c0", "c1", "c2", "c3"];
 let sel = null;
 const TT_ = { width: ["Is the tone narrow?", "Nature smears radio across many channels. Transmitters don't."], drift: ["Does its pitch slide as the Earth turns?", "A tone from the sky should. One from the building next door usually doesn't."], away: ["Does it vanish when we point away?", "If it's still there, it's leaking in from nearby."], back: ["Is it there again tomorrow, in the same place?", "Satellites move on. Stars don't."], other: ["Can a second observatory see it?", "Slow to arrange, and hard to fool."] };
 const YN = { width: ["Narrow", "Broad"], drift: ["It slides", "It stays put"], away: ["Vanishes", "Still there"], back: ["Back again", "Gone"], other: ["They see it", "They don't"] };
@@ -411,13 +461,61 @@ const playNl = () => { const g = G, L = g.L, h = g.hist[g.hist.length - 1]; if (
   document.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { sel.pick = +b.dataset.g; playNl(); }); document.querySelectorAll(".nbD").forEach(b => b.onclick = () => { const v = +b.dataset.v, o = sel.d.indexOf(v); if (o === sel.pick) sel.d[o] = null; else { if (o >= 0) sel.d[o] = null; sel.d[sel.pick] = v; const n = sel.d.indexOf(null); if (n >= 0) sel.pick = n; } playNl(); }); document.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { sel.f = +b.dataset.f; playNl(); });
   $("nbL").onclick = () => act(["l"]); $("pGo").classList.remove("hide"); $("pGo").disabled = !full; $("pGo").textContent = "Send this answer"; $("pGo").onclick = () => act(["a", sel.d.slice(), sel.f]);
   $("pChartH").textContent = "Rounds so far"; $("pChart").innerHTML = g.hist.length ? g.hist.map(h => `<p style="font-size:14px;margin:6px 0">${nlTell(h)}</p>`).join("") : '<p class="sub">Each finished round is listed here.</p>'; };
-const PLAY = { c0: playSf, c1: playPf, c2: playNl };
+// ===== the reply =====
+const rpPic = (i, z) => { const [a, b, c, d] = RPX[i], r = c ? 13 : 7.5, f = d ? "currentColor" : "none", s = `fill="${f}" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"`, cy = 16; return `<svg viewBox="0 0 40 40" width="${z || 40}" height="${z || 40}" aria-hidden="true">${a === 0 ? `<circle cx="20" cy="${cy}" r="${r}" ${s}/>` : a === 1 ? `<path d="M20 ${cy - r}L${20 + r} ${cy + r * 0.8}H${20 - r}Z" ${s}/>` : `<rect x="${20 - r * 0.9}" y="${cy - r * 0.9}" width="${r * 1.8}" height="${r * 1.8}" ${s}/>`}${Array.from({ length: b + 1 }, (_, k) => `<circle cx="${20 + (k - b / 2) * 8}" cy="35.5" r="2.3" fill="currentColor"/>`).join("")}</svg>`; };
+const rpSaid = i => { const [a, b, c, d] = RPX[i]; return `${RPA[2][c]} ${RPA[3][d]} ${RPA[0][a]}, ${RPA[1][b]}`; };
+const rpRule = h => { const R = RPH[h], g = i => { const q = R.find(x => x[0] === i); return q ? RPA[i][q[1]] : ""; }; if (R.not) return `anything but ${R[0][0] ? RPA[1][R[0][1]] : "a " + RPA[0][R[0][1]]}`; const adj = [g(2), g(3)].filter(x => x).join(" and "); return [adj && g(0) ? `a ${adj.replace(" and ", " ")} ${g(0)}` : g(0) ? `a ${g(0)}` : adj ? adj : "", g(1) ? (R.length > 1 ? "with " : "") + g(1) : ""].filter(x => x).join(" ").replace(/^a open/, "an open"); };
+const rpCard = (x, y, cls, tag) => `<div class="rpC ${cls || ""}" role="img" aria-label="${rpSaid(x)}: ${y ? "yes" : "no"}${tag ? ", " + tag : ""}">${rpPic(x, 38)}<b>${y ? "yes" : "no"}</b></div>`;
+const rpRivals = g => { const h = g.W[g.k], S = [...new Set(g.sent.flat().map(e => e.x).concat(sel && sel.key === g.k ? sel.msg : []))], w = rpPrior([1, 1, 1, 1]); return RPH.map((_, i) => i).filter(i => i !== h && S.every(x => RPT[i][x] === RPT[h][x])).sort((a, b) => w[b] - w[a]); };
+const rpTell = h => `“${h.name}”: it would sort ${pct(0.5 + h.acc / 2)} of pictures the way you do, after ${h.n} picture${h.n === 1 ? "" : "s"} and ${h.trips} message${h.trips === 1 ? "" : "s"}. ${h.pts >= 0 ? "+" : "−"}${Math.abs(h.pts)} points.`;
+// the gap between us and them: a dish, a lot of dark, and somebody else's sky. Messages cross it; nothing here gives away what they think.
+const RSTILL = matchMedia("(prefers-reduced-motion: reduce)").matches; let RSKY = 0, RFLY = null;
+function rpSky(cv, g) {
+  cancelAnimationFrame(RSKY); const H = 130, rn = rng(g.seed * 5 + 3), st = Array.from({ length: 70 }, () => [rn(), rn(), rn()]), hue = Math.floor(rn() * 360), last = [0]; const f = n => { if (!cv.isConnected || !cv.clientWidth) return; RSKY = RSTILL ? 0 : requestAnimationFrame(f); if (n - last[0] < 30 && !RSTILL) return; last[0] = n;
+    const w = cv.clientWidth, d = Math.min(2, window.devicePixelRatio || 1), t = RSTILL ? 0 : n / 1000; if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(H * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); const G2 = c.createLinearGradient(0, 0, w, 0); G2.addColorStop(0, "#101b34"); G2.addColorStop(0.5, "#070a16"); G2.addColorStop(1, `hsl(${hue},45%,15%)`); c.fillStyle = G2; c.fillRect(0, 0, w, H);
+    st.forEach(([x, y, z]) => { c.fillStyle = `rgba(255,255,255,${(0.35 + 0.5 * z * (0.7 + 0.3 * Math.sin(t * 2 * z + x * 40))).toFixed(2)})`; c.fillRect(x * w, y * H, 1 + z, 1 + z); });
+    c.fillStyle = "#26364f"; c.beginPath(); c.ellipse(30, H + 26, 92, 52, 0, 0, 7); c.fill(); c.strokeStyle = "#d8e0ee"; c.lineWidth = 2.5; c.beginPath(); c.moveTo(38, H - 24); c.lineTo(32, H - 6); c.moveTo(38, H - 24); c.lineTo(46, H - 6); c.stroke(); c.save(); c.translate(40, H - 31); c.rotate(-0.75); c.fillStyle = "#eef2f8"; c.beginPath(); c.moveTo(0, -17); c.quadraticCurveTo(-15, 0, 0, 17); c.closePath(); c.fill(); c.lineWidth = 1.5; c.beginPath(); c.moveTo(0, -17); c.lineTo(13, 0); c.lineTo(0, 17); c.stroke(); c.fillStyle = "#ffb35a"; c.beginPath(); c.arc(13, 0, 2.6, 0, 7); c.fill(); c.restore();
+    c.fillStyle = `hsl(${hue},38%,30%)`; c.beginPath(); c.ellipse(w - 24, H + 30, 100, 60, 0, 0, 7); c.fill(); c.fillStyle = `hsl(${(hue + 40) % 360},60%,72%)`; c.beginPath(); c.arc(w - 26, 24, 9, 0, 7); c.fill(); c.fillStyle = `hsl(${(hue + 80) % 360},40%,60%)`; c.beginPath(); c.arc(w - 58, 15, 4, 0, 7); c.fill();
+    for (let i = 0; i < 5; i++) { const x = w - 78 + i * 13, h = 16 + 13 * st[i][0]; c.fillStyle = `hsl(${hue},25%,${50 + 8 * (i % 2)}%)`; c.beginPath(); c.moveTo(x - 4, H - 12); c.quadraticCurveTo(x - 3, H - 14 - h, x, H - 16 - h); c.quadraticCurveTo(x + 3, H - 14 - h, x + 4, H - 12); c.fill(); c.fillStyle = `rgba(255,240,170,${(0.55 + 0.45 * Math.sin(t * 1.3 + i * 2)).toFixed(2)})`; c.beginPath(); c.arc(x, H - 15 - h * 0.7, 1.8, 0, 7); c.fill(); }
+    if (RFLY) { const q = (n - RFLY.t0) / 2600; if (q >= 1) RFLY = null; else { const back = q > 0.5, u = back ? (q - 0.5) * 2 : q * 2, N = back ? 8 : RFLY.n; for (let i = 0; i < N; i++) { const s = clamp(u * 1.5 - i * 0.5 / N, 0, 1); if (s <= 0 || s >= 1) continue; const p = back ? 1 - s : s, x = 54 + (w - 130) * p, y = H - 40 - 52 * Math.sin(Math.PI * p); c.fillStyle = back ? `hsl(${(hue + 40) % 360},80%,76%)` : "#ffd58a"; c.fillRect(x - 3.5, y - 3.5, 7, 7); c.globalAlpha = 0.3; c.fillRect(x - (back ? -7 : 11), y - 1, 8, 2); c.globalAlpha = 1; } } }
+    c.font = "600 12px system-ui,sans-serif"; c.fillStyle = "#e8edf7"; c.textAlign = "center"; c.fillText(g.years ? `${g.years} years since your first word` : "9 light-years apart", w / 2 - 14, 20); }; f(performance.now());
+}
+function playRp() {
+  const g = G, h = g.W[g.k], T = RPT[h], last = g.hist[g.hist.length - 1]; if (!sel || sel.key !== g.k) sel = { key: g.k, msg: [] };
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.k, RP.words, `Word ${g.k + 1} of ${RP.words}`, `${g.pts} points`);
+  $("pState").innerHTML = (!g.trips && last ? note(rpTell(last), last.acc > 0.95 ? "" : "warn") : "") + `<canvas id="rpSky" style="display:block;width:100%;height:130px;border-radius:10px" role="img" aria-label="Your dish on the left, their world on the right"></canvas><p style="margin:10px 0 4px;font-size:17px"><b>${g.names[g.k]}</b> means <b>${rpRule(h)}</b>.</p><p class="sub" style="margin:0">They don't know that. All you can send is pictures marked yes or no.</p>` +
+    g.echo.map((E, i) => { const bad = E.filter(e => e.y !== T[e.x]).length; return `<div style="margin-top:12px"><b>Their answer${g.echo.length > 1 ? " " + (i + 1) : ""}</b> <span class="sub">Eight pictures, sorted the way they now understand “${g.names[g.k]}”. ${bad ? `<b class="no">${bad} wrong.</b>` : `<b class="ok">All right.</b>`}</span><div class="rpG">${E.map(e => rpCard(e.x, e.y, e.y === T[e.x] ? "good" : "bad", e.y === T[e.x] ? "right" : "wrong")).join("")}</div></div>`; }).join("");
+  const n = sel.msg.length, cost = n * RP.ex + RP.trip, can = g.trips < RP.trips;
+  $("pCtl").innerHTML = `<b>${g.trips ? "Send more?" : "Your message"}</b><p class="sub" style="margin:4px 0 0">Tap pictures to add them. The mark goes with them: a green edge means yes, plain means no. Twice is fine, since static flips a mark now and then.</p>
+    <div class="rpM" aria-live="polite">${n ? sel.msg.map((x, i) => `<button type="button" class="rpC ${T[x] ? "yes" : ""}" data-rm="${i}" aria-label="Remove ${rpSaid(x)}">${rpPic(x, 34)}<b>${T[x] ? "yes" : "no"}</b></button>`).join("") : '<span class="sub">Nothing in it yet.</span>'}</div>
+    <div class="rpP" role="group" aria-label="Pictures">${RPX.map((_, x) => `<button type="button" class="${T[x] ? "yes" : ""}" data-x="${x}" aria-label="Add ${rpSaid(x)}, ${T[x] ? "yes" : "no"}" ${n >= RP.most || !can ? "disabled" : ""}>${rpPic(x, 36)}</button>`).join("")}</div>
+    ${g.trips ? `<button type="button" class="big" id="rpDone" style="margin-top:12px">${g.k + 1 < RP.words ? "They've got it: next word" : "They've got it: finish"}</button>` : ""}`;
+  const go = $("pGo"); go.classList.toggle("hide", !can); go.disabled = !n; go.textContent = n ? `Send ${n} picture${n > 1 ? "s" : ""} · costs ${cost} points, 18 years` : "Pick some pictures to send"; go.style.cssText = g.trips ? "background:var(--chip);color:var(--ink)" : "";
+  go.onclick = () => { const m = sel.msg.slice(); sel.msg = []; if (!RSTILL) RFLY = { t0: performance.now(), n: m.length }; act(["s", m]); const p = $("pState").getBoundingClientRect(); if (p.top < 0) window.scrollTo({ top: scrollY + p.top - 80, behavior: "smooth" }); };
+  if ($("rpDone")) $("rpDone").onclick = () => { sel = null; act(["a"]); };
+  document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sel.msg.push(+b.dataset.x); playRp(); advise(); }); document.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { sel.msg.splice(+b.dataset.rm, 1); playRp(); advise(); });
+  rpSky($("rpSky"), g); $("pChartH").textContent = "Words so far"; $("pChart").innerHTML = g.hist.length ? g.hist.map(h => `<p style="font-size:14px;margin:6px 0">${rpTell(h)}</p>`).join("") : '<p class="sub">Each word you finish is listed here.</p>';
+}
+const rpCoach = g => { const a = exA(g); if (a[0] === "a") return "Their answer matches yours closely enough. The expert would <b>move on</b>: another round trip costs more than it's likely to add."; const n = {}; a[1].forEach(x => n[x] = (n[x] || 0) + 1); return `The expert would send: ${Object.keys(n).map(x => `<b>${rpSaid(+x)}</b> (${RPT[g.W[g.k]][x] ? "yes" : "no"}${n[x] > 1 ? ", twice" : ""})`).join("; ")}. ${g.trips ? "It goes back to what they got wrong." : "The yes pictures differ in everything that doesn't matter. The no pictures are near misses, one feature away."}`; };
+const rpNudge = g => { const S = [...g.sent.flat().map(e => e.x), ...sel.msg], T = RPT[g.W[g.k]], R = rpRivals(g); if (S.length >= 2 && S.every(x => T[x])) return `Everything so far is a yes. They could still think “${g.names[g.k]}” means ${rpRule(R[0])}, or even any picture at all. What would show them where it stops?`; if (S.length >= 3 && R.length) return `${R.length} other simple meaning${R.length > 1 ? "s fit" : " fits"} what you've picked. One of them is “${rpRule(R[0])}”.`; const E = g.echo[g.echo.length - 1]; if (E && !R.length && E.some(e => e.y !== T[e.x])) return "Only your meaning fits what you sent, so static may have flipped a mark, or they're overlooking something. Send the pictures that matter most again."; return null; };
+const rpGauge = g => { const ex = g.hist.reduce((t, h) => t + h.n, 0), tr = g.hist.reduce((t, h) => t + h.trips, 0), got = g.hist.filter(h => h.acc > 0.95).length, no = g.hist.flatMap(h => h.sent.flat().map(e => RPT[h.h][e.x])).filter(y => !y).length; return [
+  { name: "Words they really got", v: got, good: 4, ok: 3, hi: true, show: `${got} of ${RP.words}`, dir: "Ideally all 4.", why: "Got means they'd sort nearly every picture the way you do." },
+  { name: "Share of your pictures that were a no", v: ex ? no / ex : null, good: 0.4, ok: 0.2, hi: true, show: pct(ex ? no / ex : 0), dir: "Ideally 40% or more.", why: "Yes shows what a word covers. Only no shows where it stops." },
+  { name: "Pictures sent", v: ex, good: 34, ok: 44, hi: false, show: ex, dir: "Ideally 34 or fewer in all.", why: "Each costs 2 points." },
+  { name: "Messages sent", v: tr, good: 8, ok: 11, hi: false, show: `${tr}, over ${g.years} years`, dir: "Ideally 8 or fewer.", why: "Each round trip costs 9 points, and is the only way to find out if you were understood." }]; };
+const rpReveal = g => { $("dRevealH").textContent = "What they thought you meant"; $("dReveal").innerHTML = `<p style="margin-top:0">This stranger notices <b>${RPN[g.q.hi]}</b> first and mostly overlooks <b>${RPN[g.q.lo]}</b>. Everybody has something like that, and nobody mentions it.</p>` + g.hist.map(h => { const all = [], T = RPT[h.h]; return `<div style="margin-top:16px"><b>“${h.name}”, ${rpRule(h.h)}</b><p class="sub" style="margin:2px 0 6px">${rpTell(h)}</p>` + h.sent.map((s, i) => { all.push(...s); const m = rpMind(g.q.prior, all), b = m.indexOf(Math.max(...m)), f = s.filter(e => e.f).length; return `<p style="font-size:14px;margin:4px 0">After message ${i + 1} (${s.length} picture${s.length > 1 ? "s" : ""}${f ? `, ${f} flipped by static` : ""}): most likely “<b class="${b === h.h ? "ok" : "no"}">${rpRule(b)}</b>”, ${pct(m[b])} sure.</p>`; }).join("") + (() => { const m = rpMarks(rpMind(g.q.prior, all)); return `<div class="rpP small">${RPX.map((_, x) => { const y = m[x] > 0.5, r = y === T[x]; return `<div class="${r ? T[x] ? "yes" : "" : "bad"}" role="img" aria-label="${rpSaid(x)}: they say ${y ? "yes" : "no"}, ${r ? "right" : "wrong"}">${rpPic(x, 26)}</div>`; }).join("")}</div>`; })() + `</div>`; }).join("") + '<p class="sub">All 36 pictures for each word. Green edge: they say yes, and so do you. Red: they have it wrong. Plain: both say no.</p>'; };
+const rpLesson = g => { const y = g.hist.filter(h => h.sent.flat().every(e => RPT[h.h][e.x])).length; return `<p>${y ? `<b>For ${y === 1 ? "one word" : y + " words"} you sent only yes pictures.</b> That shows what fits and says nothing about what doesn't. ` : ""}You knew what each word meant, so your examples looked clear to you. The stranger had to pick between ninety or so simple rules, with different things catching its eye. The expert sends a few yes pictures that differ in everything that doesn't matter, and a few near misses that differ in just the one thing that does. Then it reads the answer and fixes only what came back wrong.</p>
+  <p>Five yes pictures and no check scores about 310 of 1000 here. Three of each, without reading the answer, scores about 530. The same three of each, plus fixing what came back wrong, scores about 890.</p>
+  <p><b>Carry this out:</b> when you explain a rule to someone new, give an example, a near miss, and the reason they differ. Then don't ask “does that make sense?” Ask them to sort a few cases themselves.</p>`; };
+const PLAY = { c0: playSf, c1: playPf, c2: playNl, c3: playRp };
 const exA = g => NBM(store.cur.m).bots.expert(g);
 const COACH = {
+  c3: rpCoach,
   c0: g => { const a = exA(g), P = sfPost(g.C[g.i].res), top = SK.slice().sort((x, y) => P[y] - P[x])[0]; return `${a[0] === "t" ? `The expert would check next: <b>${TT_[TST[a[1]].k][0].replace("?", "").toLowerCase()}</b>.` : `The expert would call it: <b>${CALLN[a[1]].toLowerCase()}</b>.`} On the answers so far there's a ${pct(P.R)} chance it's real${top === "R" ? "" : `, and it's most likely ${KN[top]}`}.`; },
   c1: g => { const a = exA(g); return `The right width divides the length exactly, and here it's <b>${g.L.W}</b>. ${a[0] === "l" ? "The expert would <b>listen again</b>: the picture is still too uncertain." : `The expert would stop here and answer <b>${a[1]}</b> worlds, number <b>${a[2]}</b> marked, <b>${a[3]}</b> dots.`}`; },
   c2: g => { const a = exA(g), n = nlFit(g.S.slice(0, g.m), g.L).length; return `${n === 1 ? "Only one set of meanings fits every statement." : `${n} different sets of meanings still fit.`} The expert would ${a[0] === "l" ? "<b>ask for another statement</b>" : `<b>answer</b>: ${a[1].map((d, i) => `${gl(g.look[i], 20)} is ${d}`).join(", ")}${g.L.ops > 1 ? `, ${sg(0, 20)} is ${OPN[a[2]]}` : ""}`}.`; } };
 const NUDGE = {
+  c3: rpNudge,
   c0: g => { const c = g.C[g.i], n = c.res.filter(x => x != null).length; if (c.res[0] && c.res[1] && c.res[2] == null && c.res[3] == null && c.res[4] == null) return "A narrow tone that slides looks exciting, but satellites do that too. What would tell them apart?"; if (g.left < 6 && g.i < SF.n - 3) return "You're nearly out of hours, with several signals to go. One cheap check each will do more than a full workup on one."; if (n && sfPost(c.res).L > 0.93) return "This one looks settled. Save the hours for the next."; return null; },
   c1: g => { const N = g.bits.length; if (N % (sel ? sel.w : 10)) return `Which numbers divide ${N} exactly? Only those widths can fill a rectangle.`; if (g.m < 3 && g.k > 1) return "With this much static, single dots are hard to trust. The blocks are easier to read than the dots."; return null; },
   c2: g => { if (g.k === 0 && g.m === 1) return "Look for a digit that changes nothing when it's added."; if (g.L.ops > 1 && g.m <= 2) return "Times usually makes bigger numbers than plus. Which circled sign has the longer answers?"; const n = nlFit(g.S.slice(0, g.m), g.L).length; return n > 4 ? "Several different sets of meanings still fit everything you've heard." : null; } };
@@ -507,7 +605,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { c0: "trust two checks", c1: "one listen, then guess", c2: "first thing that fits" };
+const NAIVE = { c0: "trust two checks", c1: "one listen, then guess", c2: "first thing that fits", c3: "five yeses, no check" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -530,6 +628,7 @@ $("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.ad
 $("dHome").onclick = () => go("home");
 
 const GAUGES = {
+  c3: rpGauge,
   c0: g => { const fa = g.hist.filter(c => c.call === 2 && c.kind !== "R").length, R = g.hist.filter(c => c.kind === "R"), hit = R.filter(c => c.call === 2).length, right = g.hist.filter(c => c.pts > 0).length; return [
     { name: "Real signals found", v: hit / R.length, good: 1, ok: 0.5, hi: true, show: `${hit} of ${R.length}`, dir: "Ideally all of them.", why: "They're why the telescope is there." },
     { name: "False alarms announced", v: fa, good: 0, ok: 1, hi: false, show: fa, dir: "Ideally none.", why: "Each one makes the next announcement harder to believe." },
@@ -544,10 +643,12 @@ const GAUGES = {
     { name: "Extra statements", v: ex, good: 6, ok: 10, hi: false, show: ex, dir: "Ideally 6 or fewer.", why: "Each costs 6 points." },
     { name: "Answers sent while others still fit", v: gs, good: 0, ok: 1, hi: false, show: gs, dir: "Ideally none.", why: "If two readings fit, you're guessing, even if you don't feel like you are." }]; } };
 const REVEAL = {
+  c3: rpReveal,
   c0: g => { $("dRevealH").textContent = "What they really were"; $("dReveal").innerHTML = sfTable(g) + g.hist.filter(c => c.pts < 0).map(c => `<p class="sub">${c.mhz.toFixed(1)} MHz: on the answers you had, there was a ${pct(c.P.R)} chance it was real and a ${pct(c.P[c.kind])} chance it was ${KN[c.kind]}.</p>`).join(""); },
   c1: g => { $("dRevealH").textContent = "The pictures without static"; $("dReveal").innerHTML = g.hist.map((h, i) => `<p style="font-size:14px;margin:14px 0 6px"><b>${pfTell(h)}</b> Rows of ${h.L.W}.</p><div><canvas id="rv${i}" role="img" aria-label="Clean picture for round ${h.k}"></canvas></div>`).join(""); g.hist.forEach((h, i) => pfPaint($("rv" + i), h.bits, h.L.W, 1)); },
   c2: g => { $("dRevealH").textContent = "Their digits"; $("dReveal").innerHTML = g.hist.map(h => `<p style="font-size:14px;margin:14px 0 6px"><b>${nlTell(h)}</b>${h.fits > 1 ? ` When you answered, ${h.fits} sets of meanings still fit.` : ""}</p><p>${h.dig.map((d, i) => `<span style="white-space:nowrap;margin-right:14px">${gl(h.look[i])} = ${d}${h.a[0][i] === d ? "" : ` <span class="no">(you said ${h.a[0][i]})</span>`}</span>`).join("")}${h.L.ops > 1 ? `<span style="white-space:nowrap">${sg(0)} = ${OPN[h.flip]}</span>` : ""}</p>${h.S.slice(0, h.m).map(s => nlLine(s, h.look, h.dig, h.flip, h.L.B)).join("")}`).join(""); } };
 const LESSON = {
+  c3: rpLesson,
   c0: g => `<p>A narrow, drifting tone feels like the answer, and that's the trap. When real signals are rare, a check that's usually right still flags mostly false ones. The expert starts with cheap checks, drops anything that fails, and saves the slow, hard-to-fool ones for what's left.</p><p><b>Carry this out:</b> it's the same with security alerts. Before you believe one, ask how common the real thing is, and which single check would be hardest to fool.</p>`,
   c1: g => `<p>The pulses never changed. Only the width did, and at the right one the noise turned into a picture. Listening again helps too, but each repeat adds less than the last: to halve the leftover static you need about four times as many listens.</p><p><b>Carry this out:</b> when data looks like garbage, try arranging it differently before you collect more. And decide how sure you need to be before you start, so you know when to stop.</p>`,
   c2: g => `<p>Finding an answer that fits is easy. The skill is knowing whether it's the <i>only</i> one that fits. The expert keeps asking until every other reading has been ruled out, then stops at once.</p><p><b>Carry this out:</b> when your explanation fits all the facts, try to build a second one that fits them too. If you can, look for the one fact that would separate them.</p>` };

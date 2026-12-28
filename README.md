@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T15:55:30Z
+Generated (UTC): 2026-12-28T16:01:14Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -47,7 +47,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Regrowth](regrowth.html) | Restore a landscape, an island or a whole river on a budget, with the people who live there. | ARCD-20261228-0503Z |
 | [Kindling](kindling.html) | Growth, brittleness and release in forests, farms, fisheries and power grids. | ARCD-20261228-1555Z |
 | [Far Water](far-water.html) | Explore unknown routes, turn for home in time, and stake your money without going broke. | ARCD-20261227-1957Z |
-| [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, and learn to count in someone else's numbers. | ARCD-20261227-1957Z |
+| [Narrowband](narrowband.html) | Find a real signal among false alarms, turn it into a picture, learn to count in someone else's numbers, and teach them your words. | ARCD-20261228-1601Z |
 | [Cauldron](cauldron.html) | Design fair tests for a court full of potions. | ARCD-20261228-0404Z |
 | [Dynasty](dynasty.html) | Why ruling houses rise and fall, by two rival theories. | ARCD-20261228-0332Z |
 | [Horizon](horizon.html) | Build a pyramid: bottlenecks, floods and estates. | ARCD-20261227-2249Z |
