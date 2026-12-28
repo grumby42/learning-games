@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T00:31:01Z
+Generated (UTC): 2026-12-28T00:39:42Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -14,7 +14,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Hemmed In](hemmed-in.html) | Leave a wall behind you, cut the intruder off, and keep the bigger pocket. Play it live, one move at a time, or direct two responders from above. | ARCD-20261227-2347Z |
 | [Paid Passage](paid-passage.html) | Bid for sites on a busy loop, finish districts, upgrade them, and keep enough cash to survive everyone else's. Then make deals with rivals who want something they won't tell you. | ARCD-20261227-2321Z |
 | [Last Good Copy](last-good-copy.html) | Race three updates to release. Rivals can send you back, but only as far as your last good copy. Run one race, or a whole season on a budget. | ARCD-20261227-2355Z |
-| [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. | ARCD-20261227-2249Z |
+| [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. Or lead a night team. | ARCD-20261228-0039Z |
 | [Set and Sprung](set-and-sprung.html) | Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails. | ARCD-20261227-2249Z |
 | [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. With five opponents to read and 102 puzzles. | ARCD-20261228-0002Z |
 | [The Long Weekend](long-weekend.html) | Run the incident room while ransomware locks a hospital group. Who works, who sleeps, what comes back first, and what the next shift needs to know. | ARCD-20261227-2021Z |

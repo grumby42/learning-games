@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Years on Call</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0039Z | SHIPPED: 2026-12-28T00:39:42Z -->
+<meta name="build-id" content="ARCD-20261228-0039Z">
+<meta name="shipped-utc" content="2026-12-28T00:39:42Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -113,6 +113,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.tP{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.tP .tI{flex:1;min-width:0}.tP i{display:block;height:8px;border-radius:4px;background:var(--chip);overflow:hidden;margin:5px 0 3px}.tP i b{display:block;height:100%;border-radius:4px}.tP .chip{flex:none;min-width:84px}.chip:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
@@ -123,7 +124,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 <section data-tab="home">
   <div class="card">
     <h2>Spend a working life well</h2>
-    <p class="sub" style="margin:0">Split your time between work, learning, people and health, three years at a go, and see where it leads. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
+    <p class="sub" style="margin:0">Split your time between work, learning, people and health, three years at a go, and see where it leads. Or lead a team of five for two years in The night desk. Your score is your result against an expert rule on the same seed: 1000 means you matched it.</p>
   </div>
   <div class="card" id="missionList"></div>
   <div class="card">
@@ -184,12 +185,28 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>The US Bureau of Labor Statistics put the median pay of information security analysts at $129,180 in May 2025. The lowest-paid tenth earned under $75,090 and the highest-paid tenth over $199,850. It projects 21% more of these jobs from 2025 to 2035. Pay in this game is invented, and only roughly in that range.</p></details>
   </div>
   <div class="card">
+    <h2>Leading a team that never closes</h2>
+    <p>These ideas are behind "The night desk." The people, energy scores and odds in it are invented.</p>
+    <details open><summary>Enough people to share it</summary>
+      <p>Google's book on running reliable services says a team at a single site needs at least eight people to share round-the-clock on-call duty, or six at each of two sites. It says no more than a quarter of someone's time should go to being on call, and plans for at most two incidents in a 12-hour shift. In the game you start with five and can grow to seven, so nights are always a strain.</p></details>
+    <details><summary>What nights cost</summary>
+      <p>The US safety agency OSHA reports that accident and injury rates are 30% higher on night shifts than on days, and that 12-hour days go with a 37% higher risk of injury. The National Safety Council says the risk on a fourth night in a row is 36% higher than on the first, and advises limiting nights in a row. In the game, a second quarter of nights in a row costs extra energy.</p></details>
+    <details><summary>What burnout is</summary>
+      <p>The World Health Organization describes burn-out as the result of chronic workplace stress that hasn't been successfully managed. It has three parts: exhaustion, growing distance or cynicism about the job, and getting less done. WHO calls it an occupational phenomenon, not a medical condition. The wording matters to a manager, because it points at the work and not at the person.</p></details>
+    <details><summary>Why people stay</summary>
+      <p>In the 2026 SANS survey of security operations teams, the most common answers about what keeps people were meaningful work (26%), career progression (24%) and training (16%). Money came next at 14%. A lack of skilled staff was the most cited challenge.</p></details>
+  </div>
+  <div class="card">
     <h2>Further reading</h2>
     <ul class="sub">
       <li>Harvard Gazette (April 2017) <a href="https://news.harvard.edu/gazette/story/2017/04/over-nearly-80-years-harvard-study-has-been-showing-how-to-live-a-healthy-and-happy-life/" target="_blank" rel="noopener">Good genes are nice, but joy is better</a>.</li>
       <li>Federal Reserve (May 2026) <a href="https://www.federalreserve.gov/publications/files/2025-report-economic-well-being-us-households-202605.pdf" target="_blank" rel="noopener"><i>Economic Well-Being of U.S. Households in 2025</i></a>.</li>
       <li>US Bureau of Labor Statistics, <i>Occupational Outlook Handbook</i>: <a href="https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm" target="_blank" rel="noopener">Information Security Analysts</a>.</li>
       <li>Smithsonian, National Museum of American History: <a href="https://www.si.edu/object/nmah_321475" target="_blank" rel="noopener">The Checkered Game of Life</a>.</li>
+      <li>Google, <i>Site Reliability Engineering</i>: <a href="https://sre.google/sre-book/being-on-call/" target="_blank" rel="noopener">Being On-Call</a>.</li>
+      <li>OSHA, <a href="https://www.osha.gov/worker-fatigue/hazards" target="_blank" rel="noopener">Long work hours, irregular shifts and worker fatigue</a>; National Safety Council, <a href="https://nsc.org/getmedia/606abdbb-1dfb-4192-9707-23e8399b956d/fact-sheet-shift-work.pdf" target="_blank" rel="noopener">shift work fact sheet</a>.</li>
+      <li>World Health Organization, <a href="https://www.who.int/standards/classifications/frequently-asked-questions/burn-out-an-occupational-phenomenon" target="_blank" rel="noopener">Burn-out: an occupational phenomenon</a>.</li>
+      <li>SANS (2026) <a href="https://horizon3.ai/wp-content/uploads/2026/07/SANS_2026_SOCSurvey_Horizon3ai.pdf" target="_blank" rel="noopener">SOC survey</a>.</li>
     </ul>
   </div>
 </section>
@@ -210,6 +227,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0"><b>The night desk.</b> A quarter earns up to 100 points for alerts covered, less pay of 5 or 8 a person, 6 for overtime, 26 for an outside firm, and 6 or 12 to hire. A quarter with a real break-in at night costs 110 times the chance that your night shift would miss it, whether or not it did. Each person who leaves costs 20 and takes 4 energy from everyone else. A quarter of nights costs 14 energy, 7 for someone who likes nights and 24 for someone with small children, plus 8 if they did nights the quarter before. Below about 42 energy, people start to leave. Alerts grow by 1.4 a quarter, and cutting the noise takes away 3.4. At the end you get points for the skill and energy of the team you leave, plus 300 for a desk that's still open. All of it is invented. The expert weighs every possible plan each quarter and can't see the luck. It scores against a minimum of 600 points.</p>
     <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. All the numbers inside the game are invented. A chapter's score is 30% what you had to live on, 28% people, 20% health and 22% standing, each out of 100, and only what's above 32 counts toward your total. The score for life after work swaps living money for savings. Skill, standing, people and health all fade a little every chapter, health fades faster with age, and more time on the same thing helps less as the score rises. Savings grow 9% a chapter, and debt grows 20%. Tax is a flat 28%. More than seven blocks of work and learning together builds strain, and above 5 strain can burn you out. Real lives have limits this model leaves out, like caring duties, illness, discrimination and plain bad luck. The expert lives the whole life in six styles and keeps the one that scored best on that seed, so it has some hindsight that you don't. If the expert does badly on a seed, scores are measured against a minimum of 200 points.</p>
   </div>
 </section>
@@ -313,13 +331,85 @@ const ycBots = { expert: g => ycPick(g, ycStyle(g.seed, g.lvl)), naive: g => ["y
 const YM = i => ({ make: s => ycNew(s, i), step: ycStep, points: ycPoints, bots: ycBots, floor: 200 });
 
 // ===================== shared =====================
+// ===================== The night desk: lead a small team that never closes =====================
+const TD = { q: 8, max: 7, firm: 26, jr: 6, sr: 12, payJr: 5, paySr: 8, over: 6, quit: 42, end: 0.22, gap: 20, big: 110 };
+const TNAME = ["Adela", "Bram", "Chioma", "Dario", "Esra", "Finn", "Gita", "Hugo", "Ines", "Jonas", "Kaya", "Lior", "Mina", "Nils", "Oona", "Pavel"], TTRAIT = { owl: "likes nights", home: "small children at home", hungry: "wants to learn", steady: "steady", "": "" };
+const TFOC = ["queue", "noise", "teach", "rest"];
+// each event: text with NAME for the person it's about, and two or three options. e: energy for that person; a: energy for everyone; p: points; l: alerts; s: skill for that person; off: can't do nights; q: chance they leave now
+const TEV = [
+  { q: "NAME asks for no nights this quarter. A parent is having surgery.", o: [{ t: "Of course. We'll cover it", off: 1, e: 8 }, { t: "Nights are part of the job", e: -14 }] },
+  { q: "Another company has offered NAME a job at a third more pay.", best: 1, o: [{ t: "Match it", p: -14, e: 6 }, { t: "Give them a better role, and real time to learn", p: -5, e: 4, s: 0.4, q: 0.15 }, { t: "Wish them well", q: 0.55 }] },
+  { q: "NAME closed an alert that turned out to be real, and came to tell you.", o: [{ t: "Thank them, and fix the alert together", e: 8, l: -1, p: -4 }, { t: "Put it in their file", e: -12, a: -5 }] },
+  { q: "The board wants a forty-page report by Friday.", o: [{ t: "Have the team write it", a: -7 }, { t: "Send two honest pages yourself", p: -4 }] },
+  { q: "A new tool promises to replace half the team. It needs a quarter to set up.", o: [{ t: "Try it on one kind of alert first", l: -1, a: -2 }, { t: "Switch everything on now", l: 3, a: -4, p: 6 }, { t: "Leave it for now" }] },
+  { q: "Another department wants its alerts watched too, starting on Monday.", o: [{ t: "Say yes", l: 3, p: 14 }, { t: "Say yes, once its false alarms are cleaned up", l: 1, p: 4 }, { t: "Say no", p: -3 }] },
+  { q: "NAME has taken no holiday in a year, and says it's fine.", tired: 1, o: [{ t: "Send them home for two weeks", e: 24, p: -8 }, { t: "Take them at their word", e: -6 }] },
+  { q: "It's a holiday weekend, and somebody has to be on.", o: [{ t: "Take the shift yourself", a: 5, p: -4 }, { t: "Draw names", e: -10 }, { t: "Pay double and ask who wants it", e: 2, p: -9 }] }];
+const tNew = (g, sk, trait, en) => ({ id: g.nid++, n: TNAME[(g.n0 + g.nid * 3) % TNAME.length], sk, tr: trait, en, last: 0, nights: 0, joined: g.t });
+function tmNew(seed) {
+  const r = rng(seed * 53 + 17), g = { kind: "team", seed, t: 0, rounds: TD.q, age: 0, n0: Math.floor(r() * 16), nid: 0, people: [], load: 12.5, coming: [], hist: [], log: [], left: [], pts: 0, over: false, luck: [], ev: [] };
+  const tr = ["owl", "home", "hungry", "steady", "", ""]; for (let i = tr.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [tr[i], tr[j]] = [tr[j], tr[i]]; }
+  [4, 3, 3, 2, 2].forEach((s, i) => g.people.push(tNew(g, s + Math.round(r() * 5) / 10, tr[i], 66 + Math.floor(12 * r()))));
+  const E = TEV.map((_, i) => i); for (let i = E.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [E[i], E[j]] = [E[j], E[i]]; }
+  for (let q = 0; q < TD.q; q++) g.luck.push({ ev: E[q], who: r(), quit: Array.from({ length: 9 }, () => r()), big: r() < 0.5 ? 1 : 0, bigL: r(), hire: r(), tr: ["owl", "home", "hungry", "steady", ""][Math.floor(r() * 5)] });
+  g.luck[2 + Math.floor(5 * r())].big = 1; tmWho(g); return g;
+}
+function tmWho(g) { if (!g.people.length) { g.who = null; return; } const L = g.luck[g.t], E = TEV[L.ev], P = g.people; g.who = E.best ? P.reduce((a, b) => b.sk > a.sk ? b : a).id : E.tired ? P.reduce((a, b) => b.en < a.en ? b : a).id : P[Math.floor(L.who * P.length)].id; }
+const tCap = p => p.sk * (0.35 + 0.65 * Math.min(1, p.en / 70));   // what someone gets through, given how tired they are
+const tNight = p => p.tr === "owl" ? 7 : p.tr === "home" ? 24 : 14;
+// one quarter before any luck. a: ["q", [night ids] or [], focus, overtime, hire 0-2, option]. No night ids means the outside firm.
+function tmPlan(g, a) {
+  const [, ids, foc, ot, hire, op] = a, E = TEV[g.luck[g.t].ev].o[op], P = g.people.map(p => ({ ...p })), W = P.find(p => p.id === g.who), firm = !ids.length;
+  const share = foc === "queue" ? 1 : foc === "teach" ? 0.76 : 0.8, load = Math.max(4, g.load + (E.l || 0)), day = P.reduce((s, p) => s + tCap(p) * (ids.includes(p.id) ? 0.55 : 1), 0) * share * (ot ? 1.22 : 1) + (firm ? 1.5 : 0), cover = Math.min(1, day / load), press = Math.max(0, load / Math.max(0.5, day) - 0.9);
+  const N = P.filter(p => ids.includes(p.id)), catchP = firm ? 0.42 : N.length ? cl(0.08 + 0.11 * mean(N.map(p => p.sk)) + 0.0045 * mean(N.map(p => p.en)) - (N.length < 2 ? 0.2 : 0), 0.05, 0.95) : 0.1;
+  for (const p of P) {
+    const on = ids.includes(p.id); let d = 6 - 20 * Math.min(1, press) - (ot ? 13 : 0) + (foc === "rest" ? 13 : 0) + (E.a || 0) - 4; if (on) { d -= tNight(p) + (p.last ? 8 : 0); p.nights++; } p.last = on ? 1 : 0;
+    if (foc === "teach") { p.sk += p.tr === "hungry" ? 0.45 : 0.25; d += p.tr === "hungry" ? 7 : 3; } p.sk = Math.min(6, p.sk + 0.08);
+    if (p === W) { d += E.e || 0; p.sk = Math.min(6, p.sk + (E.s || 0)); } p.en = cl(p.en + d); p.q = cl((TD.quit - p.en) / 75 * (p.tr === "steady" ? 0.6 : 1) + (p === W ? E.q || 0 : 0), 0, 0.95);
+  }
+  const pay = P.reduce((s, p) => s + (p.sk >= 3.5 ? TD.paySr : TD.payJr), 0);
+  const pts = 100 * cover - pay - (firm ? TD.firm : 0) - (ot ? TD.over : 0) - (hire === 2 ? TD.sr : hire ? TD.jr : 0) + (E.p || 0) - (N.length === 1 ? 10 : 0), load2 = Math.max(6, load + 1.4 - (foc === "noise" ? 3.4 : 0));
+  return { P, cover, catchP, pts, load2, pay, day, load, firm };
+}
+function tmOk(g, a) {
+  if (g.over || !Array.isArray(a) || a[0] !== "q") return false; const E = TEV[g.luck[g.t].ev].o[a[5]]; if (!E || !TFOC.includes(a[2]) || ![0, 1].includes(a[3]) || ![0, 1, 2].includes(a[4])) return false;
+  if (!Array.isArray(a[1]) || a[1].length > 2 || new Set(a[1]).size !== a[1].length || a[1].some(i => !g.people.find(p => p.id === i)) || (E.off && a[1].includes(g.who))) return false; return !a[4] || g.people.length + g.coming.length < TD.max;
+}
+const tmWorth = P => P.reduce((s, p) => s + p.sk * p.en, 0) * TD.end;
+function tmStep(g, a) {
+  if (!tmOk(g, a)) return; const L = g.luck[g.t], R = tmPlan(g, a), gone = [], W = g.people.find(p => p.id === g.who); let pts = R.pts; const big = L.big, caught = L.bigL < R.catchP;
+  if (big) pts -= TD.big * (1 - R.catchP);   // scored on the odds you set up, not on how the night went
+  g.people = R.P.filter((p, i) => { if (L.quit[p.id % 9] < p.q) { gone.push({ n: p.n, en: p.en, nights: p.nights, q: p.q, best: p.sk >= 3.5 }); return false; } return true; });
+  g.people.forEach(p => { p.en = cl(p.en - 4 * gone.length); }); pts -= TD.gap * gone.length; g.left.push(...gone.map(x => ({ ...x, t: g.t })));
+  const inn = g.coming.map(k => tNew(g, k === 2 ? 3.6 + Math.round(L.hire * 8) / 10 : 1.6 + Math.round(L.hire * 8) / 10, L.tr, 74)); g.people.push(...inn); g.coming = a[4] ? [a[4]] : [];
+  g.pts += pts; g.load = R.load2; g.log.push({ t: g.t, a: JSON.parse(JSON.stringify(a)), ev: L.ev, who: W ? W.n : "", cover: R.cover, catchP: R.catchP, big, caught, gone, inn: inn.map(p => p.n), pts, firm: R.firm, nights: a[1].map(i => { const p = R.P.find(x => x.id === i); return p.n; }) });
+  g.hist.push({ cover: 100 * R.cover, en: g.people.length ? mean(g.people.map(p => p.en)) : 0, n: g.people.length }); g.t++; if (g.t >= g.rounds) { g.over = true; g.end = tmWorth(g.people); g.pts += g.end; } else tmWho(g);
+}
+const tmPoints = g => Math.max(0, Math.round(g.pts + 300));
+function tmActs(g) {
+  const ids = g.people.map(p => p.id), pairs = [[]]; for (let i = 0; i < ids.length; i++) for (let j = i + 1; j < ids.length; j++) pairs.push([ids[i], ids[j]]); if (ids.length === 1) pairs.push([ids[0]]);
+  const o = [], E = TEV[g.luck[g.t].ev].o, H = g.people.length + g.coming.length < TD.max ? [0, 1, 2] : [0]; for (const p of pairs) for (const f of TFOC) for (const x of [0, 1]) for (const h of H) for (let e = 0; e < E.length; e++) { const a = ["q", p, f, x, h, e]; if (!(E[e].off && p.includes(g.who))) o.push(a); } return o;
+}
+// the expert weighs each plan by the quarter it gives plus what the team it leaves behind is worth. It never looks at the luck.
+const TMX = { en: 0.7, sk: 5, ld: 4, q: 30, hj: 14, hs: 35, big: 0.57, want: 7 };
+function tmPick(g, o) {
+  const left = g.rounds - g.t - 1; let best = null, bv = -1e9;
+  for (const a of tmActs(g)) {
+    const R = tmPlan(g, a), size = R.P.reduce((s, p) => s + 1 - p.q, 0) + g.coming.length; let v = R.pts - TD.big * o.big * (1 - R.catchP);
+    for (const p of R.P) { const stay = 1 - p.q; v += stay * ((left ? o.en * Math.min(p.en, 85) * 0.16 * Math.min(3, left) : 0) + p.sk * p.en * TD.end * (left ? 0.5 : 1) + left * o.sk * p.sk) - p.q * (o.q + TD.gap); }
+    v -= left * o.ld * Math.min(4, left) * 0.25 * R.load2 / 3; if (a[4] && left) v += (size < o.want ? 1 : 0.2) * (a[4] === 2 ? o.hs : o.hj) * Math.min(4, left) * 0.5; if (v > bv) { bv = v; best = a; }
+  } return best;
+}
+const tmNaive = g => { const E = TEV[g.luck[g.t].ev].o, S = g.people.slice().sort((a, b) => b.sk - a.sk), op = E.length - 1; const L = S.filter(p => !(E[op].off && p.id === g.who)).slice(0, 2).map(p => p.id); return ["q", L, "queue", 1, g.people.length < 4 && g.people.length + g.coming.length < TD.max ? 1 : 0, op]; };   // the two best people on nights every quarter, and overtime
+const TMM = { make: tmNew, step: tmStep, points: tmPoints, bots: { expert: g => tmPick(g, TMX), naive: tmNaive }, floor: 600 };
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { y0: YM(0), y1: YM(1), y2: YM(2) };
+const MKT = { y0: YM(0), y1: YM(1), y2: YM(2), tm: TMM };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "yearsoncall.v1";
+const BUILD = "ARCD-20261228-0039Z", STAMP = "2026-12-28T00:39:42Z", KEY = "yearsoncall.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -508,6 +598,45 @@ const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealY]));
 const LESSON = { y0: g => `<p>All work looks sensible one chapter at a time. Over fifteen of them it leaves you with a strong career, few people and poor health. The expert learns hard in the first few chapters, when skill has decades to pay back, never lets people slide for long, and moves time from learning to health as the years go by.</p><p><b>Carry this out:</b> ask of each block of time, "How many years will this keep paying me?" Learning pays longest early on. People pay all the way through.</p>`,
   y1: g => `<p>With nine chapters instead of fifteen, the first ones matter even more. The expert goes back to being a beginner, puts four blocks into learning straight away, and saves hard to clear the debt before it grows. After that it stops studying so much and lets the skill earn.</p><p><b>Carry this out:</b> starting late doesn't change what works. It shortens the time you have to put it off.</p>`,
   y2: g => `<p>You already had the career. What you were short of was people and health, and the job would happily have taken those too. The expert gives it the minimum, and accepts a slightly smaller career for a much better life.</p><p><b>Carry this out:</b> when you're already good at something, more of it adds less each time. Look at whatever you're lowest on instead.</p>` };
+
+// ===== The night desk =====
+const TFN = { queue: "Clear the queue", noise: "Cut the noise", teach: "Teach", rest: "Give time back" }, TFX = { queue: "Everyone works alerts. The most gets done, and nothing gets better.", noise: "Fix the alerts that are always wrong. Fewer arrive from next quarter on.", teach: "Pair people up. Skill grows, and people like it.", rest: "Shorter days and real breaks. Energy recovers." };
+const tSk = p => ["", "new", "junior", "solid", "strong", "expert", "expert"][Math.min(6, Math.round(p.sk))], tEn = e => e >= 70 ? "good" : e >= 45 ? "s4" : "bad";
+M.tm = { icon: "🌙", name: "The night desk", tag: "Lead a team of five that never closes, for two years.", unit: "quarter", brief: "You've been promoted. Five people watch a hospital network's alerts around the clock, and now they're yours. Each quarter, choose who works nights, what the spare time goes to, whether to push for overtime and whether to hire. Someone will also need an answer from you. People who run out of energy leave, and everyone else picks up their share. You're scored on alerts covered, on how ready the night shift is for a bad night, on what it costs, and on the team you leave behind." };
+ORDER.push("tm");
+const tSel = g => { if (!sel || sel.t !== g.t || !sel.ids) sel = { t: g.t, ids: [], firm: 0, foc: "queue", ot: 0, hire: 0, o: null }; return sel; };
+const tName = (g, s) => s.replace(/NAME/g, (g.people.find(p => p.id === g.who) || { n: "Someone" }).n);
+const tEff = (g, o) => { const who = (g.people.find(p => p.id === g.who) || { n: "them" }).n, L = []; if (o.off) L.push(`${who} can't work nights`); if (o.e) L.push(`${who} ${sg(o.e)} energy`); if (o.s) L.push(`${who} learns`); if (o.a) L.push(`everyone ${sg(o.a)} energy`); if (o.l) L.push(`${sg(o.l)} alerts`); if (o.p) L.push(`${sg(o.p)} points`); if (o.q) L.push(`${pct(o.q)} more chance ${who} leaves`); return L.join(", ") || "no change"; };
+const tNews = l => `<b>Quarter ${l.t + 1}: ${Math.round(100 * l.cover)}% of alerts covered.</b> ${l.big ? `There was a real break-in at 3 am. ${l.firm ? "The outside firm" : l.nights.length ? l.nights.join(" and ") : "Nobody"} ${l.caught ? "caught it" : "missed it until morning"}. The odds you'd set up were ${pct(l.catchP)}.` : "No serious break-ins at night."}${l.gone.map(x => `<br><b class="no">${x.n} left.</b> ${x.nights >= 3 ? `That was after ${x.nights} quarters of nights.` : x.en < 42 ? "They were worn out." : "They got a better offer."}`).join("")}${l.inn.length ? `<br>${l.inn.join(" and ")} joined the team.` : ""}`;
+const playTm = () => {
+  const g = G, s = tSel(g), E = TEV[g.luck[g.t].ev], l = g.log[g.log.length - 1], op = s.o == null ? 0 : s.o, offId = E.o[op].off && s.o != null ? g.who : null; s.ids = s.ids.filter(i => i !== offId && g.people.some(p => p.id === i));
+  const a = ["q", s.firm ? [] : s.ids, s.foc, s.ot, s.hire, op], R = tmPlan(g, a), need = Math.min(2, g.people.filter(p => p.id !== offId).length), ready = s.o != null && (s.firm || s.ids.length === need || !need), room = g.people.length + g.coming.length < TD.max; if (!room) s.hire = a[4] = 0;
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
+  $("pPace").innerHTML = pace(g.t, g.rounds, `Quarter ${g.t + 1} of ${g.rounds}`, `${g.people.length} ${g.people.length === 1 ? "person" : "people"}${g.coming.length ? ", one starting next quarter" : ""}`);
+  $("pState").innerHTML = (l ? note(tNews(l), l.gone.length || (l.big && !l.caught) ? "warn" : "") : "") + `<h3 style="margin:0 0 6px">${tName(g, E.q)}</h3>${E.o.map((o, i) => `<button type="button" class="ghost yO" data-o="${i}" aria-pressed="${s.o === i}"><b>${o.t}</b><span class="sub">${tEff(g, o)}</span></button>`).join("")}`;
+  const row = p => { const r = R.P.find(x => x.id === p.id), on = !s.firm && s.ids.includes(p.id), d = Math.round(r.en) - Math.round(p.en), off = p.id === offId; return `<div class="tP"><div class="tI"><b>${p.n}</b> <span class="sub">${tSk(p)}${TTRAIT[p.tr] ? `, ${TTRAIT[p.tr]}` : ""}</span><i role="img" aria-label="energy ${Math.round(p.en)} of 100"><b style="width:${Math.round(p.en)}%;background:var(--${tEn(p.en)})"></b></i><span class="sub">Energy ${Math.round(p.en)}, ${ready ? `then about ${Math.round(r.en)}. ${r.q > 0.005 ? `<b class="no">${pct(r.q)} chance of leaving</b>` : "Likely to stay"}` : p.last ? "nights last quarter" : "days last quarter"}</span></div><button type="button" class="chip" data-n="${p.id}" aria-pressed="${on}" ${off || (!on && (s.ids.length >= 2) && !s.firm) ? "disabled" : ""}>${off ? "No nights" : on ? "Nights" : "Days"}</button></div>`; };
+  $("pCtl").innerHTML = `<h3 style="margin:0 0 2px">Who works nights? <span class="sub" aria-live="polite">${s.firm ? "the outside firm" : `${s.ids.length} of ${need} chosen`}</span></h3>${g.people.map(row).join("")}<button type="button" class="ghost yO" data-firm aria-pressed="${!!s.firm}"><b>Pay an outside firm for nights</b><span class="sub">−${TD.firm} points. Nobody loses sleep, but they don't know your network.</span></button>
+    <div style="height:8px"></div>${choice("tF", "Spare time goes to", TFOC.map(k => [k, TFN[k]]), s.foc, TFX[s.foc])}${choice("tO", "Overtime", [[0, "No"], [1, "Yes"]], s.ot, `Gets 22% more done. Costs ${TD.over} points and tires everyone.`)}${room ? choice("tH", "Hire", [[0, "Nobody"], [1, "A junior"], [2, "A senior"]], s.hire, `They start next quarter. Finding one costs ${TD.jr} or ${TD.sr} points, and pay is ${TD.payJr} or ${TD.paySr} a quarter.`) : `<p class="sub">The team is at its limit of ${TD.max}.</p>`}
+    <div style="height:10px"></div>${tiles([["Alerts covered", pct(R.cover)], ["Chance nights catch a break-in", s.firm || s.ids.length ? pct(R.catchP) : "–"], ["Alerts coming in", R.load.toFixed(1)], ["Work you can get through", R.day.toFixed(1)]])}`;
+  wire(); [["tF", "foc"], ["tO", "ot"], ["tH", "hire"]].forEach(([i, k]) => $(i) && $(i).addEventListener("input", () => { s[k] = k === "foc" ? $(i).value : +$(i).value; const y = scrollY; playTm(); advise(); window.scrollTo(0, y); }));
+  const re = f => () => { const y = scrollY; f(); playTm(); advise(); window.scrollTo(0, y); };
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = re(() => { s.o = +b.dataset.o; })); document.querySelector("[data-firm]").onclick = re(() => { s.firm = s.firm ? 0 : 1; });
+  document.querySelectorAll("[data-n]").forEach(b => b.onclick = re(() => { const i = +b.dataset.n; if (s.firm) { s.firm = 0; s.ids = [i]; } else s.ids = s.ids.includes(i) ? s.ids.filter(x => x !== i) : [...s.ids, i].slice(0, 2); }));
+  $("pGo").disabled = !ready; $("pGo").textContent = s.o == null ? (E.q.includes("NAME") ? `Answer ${tName(g, "NAME")} first` : "Answer the question first") : ready ? "Run the quarter" : "Choose who works nights"; $("pGo").onclick = () => act(["q", s.firm ? [] : s.ids.slice(), s.foc, s.ot, s.hire, s.o]);
+  $("pChartH").textContent = "Your team so far"; chart($("pChart"), g.hist.length > 1 ? [{ name: "Alerts covered (%)", vals: g.hist.map(h => Math.round(h.cover)), color: "var(--s1)" }, { name: "Average energy", vals: g.hist.map(h => Math.round(h.en)), color: "var(--s3)" }] : [], { xlabel: "quarter" });
+};
+PLAY.tm = playTm;
+COACH.tm = g => { const a = tmPick(g, TMX), N = a[1].map(i => g.people.find(p => p.id === i).n), E = TEV[g.luck[g.t].ev]; return `The expert would choose <b>${E.o[a[5]].t}</b>, put <b>${N.length ? N.join(" and ") : "the outside firm"}</b> on nights and <b>${TFN[a[2]].toLowerCase()}</b>${a[4] ? `, and hire <b>${a[4] === 2 ? "a senior" : "a junior"}</b>` : ""}${a[3] ? ", with <b>overtime</b>" : ""}. ${a[2] === "noise" ? "Every alert you fix now stays fixed for the rest of the two years." : a[2] === "teach" ? "Skill bought early pays back every quarter that's left." : a[2] === "rest" ? "A rested team gets through more next quarter, and it stays." : "There's more work than people this quarter."}`; };
+NUDGE.tm = g => { const w = g.people.filter(p => p.en < 42), s = sel && sel.t === g.t && sel.ids ? sel : null; if (g.people.length < 4 && !g.coming.length) return "You're short of people, and a new hire takes a quarter to arrive."; if (s && !s.firm && s.ids.some(i => { const p = g.people.find(x => x.id === i); return p && p.last; })) return "Someone you've chosen worked nights last quarter too. A second one in a row costs more."; if (w.length) return `${w.map(p => p.n).join(" and ")} ${w.length > 1 ? "are" : "is"} worn out and may leave.`; if (s && s.ot) return "Overtime borrows from next quarter."; return null; };
+NAIVE.tm = "same two, overtime";
+GAUGES.tm = g => { const H = g.hist, W = g.log.filter(l => l.a[3]).length, C = mean(g.log.map(l => l.catchP)); return [
+  { name: "Alerts covered", v: mean(H.map(h => h.cover)), good: 92, ok: 75, hi: true, show: Math.round(mean(H.map(h => h.cover))) + "%", dir: "Ideally above 92%.", why: "The part your boss sees." },
+  { name: "People who left", v: g.left.length, good: 0, ok: 2, hi: false, show: g.left.length + (g.left.length ? `: ${g.left.map(x => x.n).join(", ")}` : ""), dir: "Ideally 0.", why: "Each one leaves work and worry for the rest." },
+  { name: "Average energy at the end", v: H[H.length - 1].en, good: 70, ok: 50, hi: true, show: Math.round(H[H.length - 1].en) + " of 100", dir: "Ideally 70 or more.", why: "It decides how much work gets done, and who stays." },
+  { name: "Night shift's chance of catching a break-in", v: C, good: 0.7, ok: 0.55, hi: true, show: pct(C), dir: "Ideally 70% or more.", why: "Skill and sleep both count at 3 am." },
+  { name: "Quarters of overtime", v: W, good: 0, ok: 2, hi: false, show: `${W} of ${g.rounds}`, dir: "Ideally few.", why: "It works for one quarter and costs you in the next." }]; };
+REVEAL.tm = g => { const X = runBot("tm", g.seed, "expert"); $("dRevealH").textContent = "Two years on the desk"; $("dReveal").innerHTML = `<p style="margin-top:0">${g.people.length ? `You leave behind ${g.people.map(p => `${p.n} (${tSk(p)}, energy ${Math.round(p.en)})`).join(", ")}.` : "Nobody was left at the end."}</p><div id="dTm" class="chart"></div><p class="sub">Average energy, yours and the expert's. The expert lost ${X.left.length || "nobody"}${X.left.length ? (X.left.length === 1 ? " person" : " people") : ""} on this seed and finished with a team of ${X.people.length}.</p><details open><summary>Quarter by quarter</summary>${g.log.map((l, i) => { const x = X.log[i]; return `<p style="font-size:13px;margin:8px 0"><b>Quarter ${i + 1}.</b> “${tName({ people: [{ id: 1, n: l.who || "Someone" }], who: 1 }, TEV[l.ev].q)}” You chose: ${TEV[l.ev].o[l.a[5]].t.toLowerCase()}. Nights: ${l.firm ? "the outside firm" : l.nights.join(" and ")}. Spare time: ${TFN[l.a[2]].toLowerCase()}.${l.gone.length ? ` <span class="no">${l.gone.map(z => z.n).join(" and ")} left.</span>` : ""}<br><span class="mute">Expert: ${x.firm ? "the outside firm" : x.nights.join(" and ")} on nights, ${TFN[x.a[2]].toLowerCase()}${x.a[4] ? ", one hire" : ""}.</span></p>`; }).join("")}</details>`; chart($("dTm"), [{ name: "You", vals: g.hist.map(h => Math.round(h.en)), color: "var(--s1)" }, { name: "Expert", vals: X.hist.map(h => Math.round(h.en)), color: "var(--s4)" }], { xlabel: "quarter" }); };
+LESSON.tm = g => `<p>${g.left.length > 2 ? `<b>${g.left.length} people left.</b> ` : ""}Teams like this rarely fail all at once. One tired person leaves, the others cover, they get tired, and the next one goes. Putting your best people on nights every quarter starts it fastest, because they're the ones you can least afford to lose. The expert shares nights out, hires before it needs to, and spends early quarters making the work smaller and the people better.</p><p><b>Carry this out:</b> for each person you lead, know when they last had a hard stretch and when the next one is. If you're using the same two people for everything difficult, fix that first.</p>`;
 
 function chart(el, series, o) {
   o = o || {};
