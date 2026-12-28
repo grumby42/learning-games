@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Underground</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0435Z | SHIPPED: 2026-12-28T04:35:34Z -->
+<meta name="build-id" content="ARCD-20261228-0435Z">
+<meta name="shipped-utc" content="2026-12-28T04:35:34Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -120,6 +120,7 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
 .gauge2 b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink)}
 .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:12px;height:12px;vertical-align:middle;margin-right:4px;border-radius:3px}
+#vc,#vr{max-width:560px;margin-left:auto;margin-right:auto}@media (max-width:560px) and (min-height:600px){#vc{position:sticky;top:62px;z-index:2}}.vchip{padding:8px 0;flex:1 1 auto;min-width:46px;text-align:center;padding:8px 9px}.vtabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.vtabs .chip{padding:8px 0;border-radius:10px;min-width:0;font-size:13px}.chip:disabled{opacity:.45}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
 </style>
@@ -169,7 +170,18 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
     <details><summary>Stockpiles</summary><p>Rock between the break-even grade and today's higher cutoff doesn't have to be thrown away. Many mines stockpile it and process it when the mill has spare capacity, often at the end of the mine's life.</p></details>
     <details><summary>Grade control and the value of information</summary><p>Before a bench is blasted, geologists drill closely spaced holes to decide which blocks go to the mill and which to the waste dump. Sending waste to the mill (dilution) and dumping ore (ore loss) both cost money. Drilling costs money too, so the right density depends on how erratic the grades are: a smooth bench needs little drilling; a nuggety one needs a lot. Mining geologists study this with simulations of exactly the kind the expert runs here.</p></details>
   </div>
+  <div class="card"><h2>Mine air: everyone shares one breath</h2>
+    <details open><summary>The square law</summary><p>Air moving through a tunnel loses pressure in proportion to the <i>square</i> of the airflow: H = R × Q². Engineers draw the mine as a network of resistances and balance it, much like an electrical circuit. Two things follow. Pushing twice the air through the same airway takes four times the pressure. And air splits itself by resistance, so easing one road pulls air off all the others.</p></details>
+    <details><summary>The cube law, and why fans cost so much</summary><p>A fan's power rises roughly with the cube of its speed. A University of Pretoria study cites figures of up to 40% of a mine's electricity going to ventilation, depending on the mine. In its one worked example, slowing a fan from about 300 to 225 rpm cut its power from about 125 to 50 kW. The authors call their 60% energy saving the most possible for that case, not a typical one. Sending air only where people are working is called ventilation on demand.</p></details>
+    <details><summary>The 1% and 1.5% lines</summary><p>The game's two limits follow US coal rules (30 CFR 75.323). When the return air of a working section reaches 1.0% methane, the ventilation must be changed at once to bring it down. At 1.5%, people are withdrawn, apart from those allowed to stay and fix it, and power to the area is cut. The game simplifies both into lost shifts. Methane explodes at roughly 5 to 15% in air, so the limits leave a wide margin on purpose.</p></details>
+    <details><summary>Booster fans: help or hazard</summary><p>A booster fan underground lifts air to a hard-to-reach district. If it pulls harder than its surroundings can supply, used air is drawn back through leaks and goes round again. A NIOSH review calls uncontrolled recirculation the most prominent drawback. The UK, South Africa, Australia and Canada use booster fans in mines. A 1992 US rule bars them from underground bituminous and lignite coal mines.</p></details>
+    <details><summary>Falls, barometers and Upper Big Branch</summary><p>West Virginia's report on the 2010 explosion at the Upper Big Branch mine, which killed 29 miners, calls ventilation "the most important of the defenses to prevent mine explosions". It says that shortly before the blast, airflow had been restricted by a recent roof fall. It also notes that gas can escape around sealed areas when the barometer trends downward. The mission's falls and low-pressure shifts come from there. Its mine, people and numbers don't.</p></details>
+  </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
+    <li><a href="https://www.law.cornell.edu/cfr/text/30/75.323" target="_blank" rel="noopener">30 CFR 75.323</a>, actions for excessive methane (US coal mines).</li>
+    <li>Martikainen, A. L. &amp; Taylor, C. D. "<a href="https://cdc.gov/NIOSH/Mining/UserFiles/works/pdfs/btiot.pdf" target="_blank" rel="noopener">Breaking the ice on the booster fan dilemma in US underground coal mines</a>" (NIOSH, 2010).</li>
+    <li>Chatterjee, A., Zhang, L., Xia, X. "<a href="https://repository.up.ac.za/bitstream/2263/44129/1/Chatterjee_Optimization_2015.pdf" target="_blank" rel="noopener">Optimization of mine ventilation fan speeds according to ventilation on demand and time of use tariff</a>." <i>Applied Energy</i> (2015).</li>
+    <li>West Virginia Office of Miners' Health, Safety and Training. <a href="https://minesafety.wv.gov/PDFs/Performance/FINAL%20REPORT.pdf" target="_blank" rel="noopener"><i>Report of Investigation into the Mine Explosion at the Upper Big Branch Mine</i></a> (2012).</li>
     <li>Exley, S. <a href="https://nsscds.org/?p=1960" target="_blank" rel="noopener"><i>Basic Cave Diving: A Blueprint for Survival</i></a> (NSS Cave Diving Section, 1979).</li>
     <li>Lane, K. F. <i>The Economic Definition of Ore: Cut-off Grades in Theory and Practice</i> (1988).</li>
     <li>Rendu, J.-M. <i>An Introduction to Cut-off Grade Estimation</i> (SME).</li>
@@ -185,7 +197,7 @@ canvas.grid{width:100%;aspect-ratio:1/1;display:block;border-radius:10px;border:
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models; not dive training. Thirds: twin 11.1 L cylinders at 207 bar (about 4,600 L); breathing 18 L/min at the surface, ×1.25 against the flow, ×1.5 when stressed, × absolute pressure (1 + depth/10); swimming 12 m/min plus or minus the flow, at 60% speed while laying and surveying new line; a silt-out (or no working light) cuts exit speed to 40%; restrictions can cost 3 minutes. A silt-out in new passage without a line is fatal in the game. Events are fixed per segment, so each seed is a repeatable cave. Score: metres of new passage surveyed, reduced if your gas at the turn didn't cover a worst-case exit (every silty segment silting out, stressed the whole way), if you used more than a third going in, or if you laid no line; drowning scores 1. Cutoff: 120 Mt of rock with lognormal grades (mean 1 g/t); mine 14 Mt and mill 3 Mt a year; costs $3/t mined, $18/t milled, $25M a year fixed, $2/g refining, 90% recovery, $1/t to rehandle stockpile, 10% discount rate; price drifts around $60/g. Years with only stockpile left run automatically. Score: NPV + $300M. Grade control: 10 × 10 blocks of 20,000 t; the exploration model is a blurred, noisy guess; drill holes assay the true grade within ±12%; estimates between holes are inverse-distance weighted; holes cost $40,000; break-even 0.33 g/t at $60/g. Score: value captured minus drilling, as a share of the perfect-information value.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models; not dive training. Thirds: twin 11.1 L cylinders at 207 bar (about 4,600 L); breathing 18 L/min at the surface, ×1.25 against the flow, ×1.5 when stressed, × absolute pressure (1 + depth/10); swimming 12 m/min plus or minus the flow, at 60% speed while laying and surveying new line; a silt-out (or no working light) cuts exit speed to 40%; restrictions can cost 3 minutes. A silt-out in new passage without a line is fatal in the game. Events are fixed per segment, so each seed is a repeatable cave. Score: metres of new passage surveyed, reduced if your gas at the turn didn't cover a worst-case exit (every silty segment silting out, stressed the whole way), if you used more than a third going in, or if you laid no line; drowning scores 1. Cutoff: 120 Mt of rock with lognormal grades (mean 1 g/t); mine 14 Mt and mill 3 Mt a year; costs $3/t mined, $18/t milled, $25M a year fixed, $2/g refining, 90% recovery, $1/t to rehandle stockpile, 10% discount rate; price drifts around $60/g. Years with only stockpile left run automatically. Score: NPV + $300M. Grade control: 10 × 10 blocks of 20,000 t; the exploration model is a blurred, noisy guess; drill holes assay the true grade within ±12%; estimates between holes are inverse-distance weighted; holes cost $40,000; break-even 0.33 g/t at $60/g. Score: value captured minus drilling, as a share of the perfect-information value. Borrowed air: four districts between a fresh airway and a return airway; pressure loss = resistance × airflow² in every airway; fan pressure falls as airflow rises and grows with the square of speed; every door leaks a little and a propped one leaks a lot; a booster adds pressure in one district. Gas in a district is what the rock and the work release, divided by its air, plus anything that leaks back to the fresh side; the true reading varies by about 12% around the forecast. At 1% a crew loses 80% of its shift and the stop costs $6k; at 1.5% the district is emptied at a further $25k. Low barometer adds 35% more gas. All numbers, districts and prices are invented. Score: the average worth of your settings over ten shifts, compared with the expert's, so a lucky or unlucky reading doesn't count. $120k is added to both sides so that a poor plan still scores above zero. This is not mine-safety guidance, and rules differ by country.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -379,11 +391,83 @@ function gcExpert(g) { if (g.phase === "drill") return { spacing: gcBestSpacing(
 function gcNaive(g) { if (g.phase === "drill") return { spacing: 0 }; return { ore: g.est.map(v => v >= gcBE()) }; }
 function runGC(seed, bot) { const g = gcNew(seed), f = bot === "expert" ? gcExpert : gcNaive; while (!g.over) gcStep(g, f(g)); return g; }
 
+// ---------- Mission 4: Borrowed air (one fan, four districts, one shared airway) ----------
+// Square law: pressure = resistance × airflow². Air takes the easy road, so every change in one district moves the air in all the others.
+const VN = { shifts: 10, n: 4, speeds: [0.6, 0.7, 0.8, 0.9, 1], P0: 3400, fanR: 0.09, shaft: 0.11, trunk: 0.14, leak: 420, door: 14, reg: [260, 14, 4.5, 1.3, 0], boost: [0, 550, 1200],
+  need: [0, 7, 12, 4], out: [0, 10, 16, 0], doorGain: 1.3, noise: 0.12, power: 0.000072, late: 0.8, stop: 6, pull: 25, gasWork: [0, 0.055, 0.1, 0.025], low: 1.35 };
+const VNAME = ["Alder", "Birch", "Cedar", "Dogwood"], VWORK = ["Resting", "Steady", "Hard", "Clearing"], VREG = ["Shut", "Nearly shut", "Half", "Mostly open", "Open"];
+function ventNew(seed) {
+  const r = rng(seed * 43 + 19), ord = [0, 1, 2, 3].map(i => [r(), i]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const D = [0, 1, 2, 3].map(i => ({ R0: 0.9 + 0.7 * r(), worth: [0.85, 0.95, 1.1, 1.3][ord[i]] * (0.95 + 0.1 * r()), gas0: 0.025 + 0.03 * r(), k: 0.75 + 0.6 * r() }));
+  const gassy = Math.floor(r() * 4); D[gassy].gas0 += 0.03; D[gassy].k += 0.3; D.forEach(d => { d.R = d.R0; d.gas = d.gas0; });
+  const baro = []; let low = 0; for (let t = 0; t <= VN.shifts; t++) { if (low) low--; else if (t > 1 && r() < 0.28) low = 2; baro.push(low ? 1 : 0); }
+  const falls = {}; const f1 = 2 + Math.floor(r() * 2), f2 = 5 + Math.floor(r() * 2); falls[f1] = Math.floor(r() * 4); falls[f2] = (falls[f1] + 1 + Math.floor(r() * 3)) % 4;
+  return { kind: "vent", m: "vent", seed, D, gassy, baro, falls, t: 0, set: { fan: 2, reg: [4, 4, 4, 4], work: [1, 1, 1, 1], bAt: -1, bLv: 0, door: -1 }, bAt: -1, hist: [], news: [], over: false, value: 0 };
+}
+// solve the network from the far end back to the fan: one unknown, found by halving
+function ventSolve(D, set, bLive) {
+  const n = VN.n, R = D.map((d, i) => d.R + VN.reg[set.reg[i]]), Rl = D.map((_, i) => set.door === i ? 1 / Math.pow(1 / Math.sqrt(VN.leak) + 1 / Math.sqrt(VN.door), 2) : VN.leak), B = D.map((_, i) => bLive && set.bAt === i ? VN.boost[set.bLv] : 0);
+  const sq = x => x < 0 ? -Math.sqrt(-x) : Math.sqrt(x), s = VN.speeds[set.fan], run = p => { const dp = [], q = [], lk = [], tr = []; let Q = 0; for (let i = n - 1; i >= 0; i--) { dp[i] = p; q[i] = sq((p + B[i]) / R[i]); lk[i] = sq(p / Rl[i]); Q += q[i] + lk[i]; tr[i] = Q; p += (i ? 2 * VN.trunk : VN.shaft) * Q * Math.abs(Q); } return { dp, q, lk, tr, Q, miss: p - (VN.P0 * s * s - VN.fanR * Q * Math.abs(Q)) }; };
+  let lo = -1500, hi = 3600; for (let k = 0; k < 34; k++) { const m = (lo + hi) / 2; if (run(m).miss > 0) hi = m; else lo = m; }
+  const o = run((lo + hi) / 2); o.fanP = Math.max(0, VN.P0 * s * s - VN.fanR * o.Q * o.Q); o.kw = o.fanP * Math.max(0, o.Q) + B.reduce((a, b, i) => a + b * Math.max(0, o.q[i]), 0); return o;
+}
+// gas in each district for these settings: fresh air in, gas added, and any used air that leaks back into the fresh side
+function ventGas(D, set, o, baro) {
+  const n = VN.n, add = D.map((d, i) => (d.gas + d.k * VN.gasWork[set.work[i]]) * (baro ? VN.low : 1)), inC = new Array(n).fill(0), ret = new Array(n).fill(0); let re = 0;
+  for (let it = 0; it < 6; it++) { let F = 0, G2 = 0; for (let i = n - 1; i >= 0; i--) { const q = Math.max(0.5, o.q[i]); F += q; G2 += q * inC[i] + add[i]; if (o.lk[i] > 0) F += o.lk[i], G2 += o.lk[i] * inC[i]; ret[i] = G2 / Math.max(0.5, F); }
+    let c = 0, f = Math.max(0.5, o.Q); re = 0; for (let i = 0; i < n; i++) { if (o.lk[i] < 0) { const b = -o.lk[i]; c = (c * f + b * ret[i]) / (f + b); re += b; f += b; } inC[i] = c; f = Math.max(0.5, f - Math.max(0, o.q[i]) - Math.max(0, o.lk[i])); } }
+  return { pc: D.map((_, i) => 100 * (inC[i] + add[i] / Math.max(0.5, o.q[i]))), back: re, inC };
+}
+// what a shift is worth on average: output, less gas stoppages, less power
+function ventWorth(g, set, D, baro, bLive) {
+  const o = ventSolve(D, set, bLive), G2 = ventGas(D, set, o, baro), per = D.map((d, i) => { const w = set.work[i], c = G2.pc[i], hi = Phi(Math.log(Math.max(1e-6, c) / 1) / VN.noise), top = Phi(Math.log(Math.max(1e-6, c) / 1.5) / VN.noise);
+    const full = VN.out[w] * d.worth * (set.door === i ? VN.doorGain : 1) * clamp(o.q[i] / Math.max(1, VN.need[w]), 0, 1); return { full, hi, top, exp: full * (1 - VN.late * (hi - top) - top) - VN.stop * hi - VN.pull * top }; });
+  const pw = o.kw * VN.power; return { o, gas: G2, per, power: pw, v: sum(per.map(p => p.exp)) - pw };
+}
+const ventCopy = s => ({ fan: s.fan, reg: s.reg.slice(), work: s.work.slice(), bAt: s.bAt, bLv: s.bLv, door: s.door });
+const ventLive = (g, set) => set.bAt >= 0 && set.bAt === g.bAt;   // a booster that has just been moved is still being set up
+function ventAfter(D, set) { return D.map((d, i) => { const w = set.work[i]; return w === 3 ? { ...d, R: Math.min(d.R, d.R0) } : { ...d, R: d.R + 0.05 * w, R0: d.R0 + 0.05 * w, gas: d.gas + 0.0035 * w }; }); }
+function ventStep(g, a) {
+  const set = ventCopy(a), D = g.D.map(d => ({ ...d })), live = ventLive(g, set), W = ventWorth(g, set, D, g.baro[g.t], live), out = [], ev = [];
+  W.per.forEach((p, i) => { const u = rng(g.seed * 211 + g.t * 13 + i * 577 + 1), c = W.gas.pc[i] * Math.exp(VN.noise * gauss(u)), w = set.work[i]; let got = w ? p.full : 0, st = "ok"; if (c >= 1.5) { got = 0; st = "out"; } else if (w && c >= 1) { got *= 1 - VN.late; st = "stop"; } out.push({ gas: c, got, st, q: W.o.q[i] }); });
+  g.value += W.v; g.D = ventAfter(D, set);
+  g.hist.push({ t: g.t, set, D, live, W, out, low: g.baro[g.t], cash: sum(out.map(x => x.got)) - W.power - VN.stop * out.filter(x => x.st !== "ok").length - VN.pull * out.filter(x => x.st === "out").length });
+  g.bAt = set.bAt; g.set = ventCopy(set); g.t++; g.news = [];
+  if (g.falls[g.t] != null && g.t < VN.shifts) { const i = g.falls[g.t]; g.D[i] = { ...g.D[i], R: g.D[i].R * 2.6 }; g.news.push(i); }
+  if (g.t >= VN.shifts) g.over = true; return g.hist[g.hist.length - 1];
+}
+// best settings by improving one control at a time from several starts
+function ventClimb(g, D, baro, start, opt) {
+  const live = s => opt.free || ventLive(g, s), val = s => ventWorth(g, s, D, baro, live(s)).v; let s = ventCopy(start), b = val(s);
+  for (let k = 0; k < 7; k++) { const b0 = b, tryIt = f => { const z = ventCopy(s); f(z); const v = val(z); if (v > b + 1e-9) { b = v; s = z; } };
+    for (let f = 0; f < 5; f++) tryIt(z => z.fan = f);
+    for (let i = 0; i < 4; i++) { const keep = opt.clear === i; for (let r = 0; r < 5; r++) for (let w = keep ? 3 : 0; w < (keep ? 4 : 3); w++) tryIt(z => { z.reg[i] = r; z.work[i] = w; }); }
+    for (let r = -1; r < 4; r++) tryIt(z => z.door = r); for (let l = 0; l < 3; l++) tryIt(z => z.bLv = l); if (opt.free) for (let i = 0; i < 4; i++) for (let l = 1; l < 3; l++) tryIt(z => { z.bAt = i; z.bLv = l; });
+    for (let i = 0; i < 4; i++) for (let f = 0; f < 5; f++) tryIt(z => { z.fan = f; z.reg[i] = Math.max(0, z.reg[i] - 1); });
+    if (b - b0 < 1e-6) break; }
+  return { s, v: b };
+}
+function ventExpert(g) {
+  if (g._x && g._x.t === g.t) return g._x.s;
+  const left = VN.shifts - g.t - 1, best = (D, baro, opt, bAt) => { let B = null; for (const st of [{ fan: 2, w: 1 }, { fan: 4, w: 2 }, { fan: 3, w: 0 }]) { const s = { fan: st.fan, reg: [4, 4, 4, 4], work: [st.w, st.w, st.w, st.w], bAt: bAt != null ? bAt : g.bAt, bLv: 0, door: -1 }; if (opt.clear != null) s.work[opt.clear] = 3; const r = ventClimb(g, D, baro, s, opt); if (!B || r.v > B.v) B = r; } return B; };
+  const base = best(g.D, g.baro[g.t], {}); let pick = base, top = base.v; const later = left > 0 ? best(g.D, 0, {}).v : 0;
+  if (left > 0) {   // is a shift of clearing, or of moving the booster, repaid over the shifts that are left?
+    g.D.forEach((d, i) => { if (d.R < d.R0 * 1.25) return; const now = best(g.D, g.baro[g.t], { clear: i }), D2 = g.D.map((e, j) => j === i ? { ...e, R: e.R0 } : e), v = now.v + left * (best(D2, 0, {}).v - later); if (v > top) { top = v; pick = now; } });
+    for (let i = 0; i < 4; i++) { if (i === g.bAt) continue; const save = g.bAt; g.bAt = i; const f = best(g.D, 0, {}, i).v; g.bAt = save; const now = best(g.D, g.baro[g.t], {}, i), v = now.v + left * (f - later); if (v > top + 0.2) { top = v; pick = now; } } }
+  g._x = { t: g.t, s: pick.s }; return pick.s;
+}
+// naive: everything open, fan flat out, everyone hard at it, booster to whoever complains (the far end)
+function ventNaive(g) { return { fan: 4, reg: [4, 4, 4, 4], work: [2, 2, 2, 2], bAt: 3, bLv: 2, door: -1 }; }
+// the offset keeps a poor plan above zero, as in Cutoff
+function ventPoints(g) { return Math.max(1, Math.round(10 * (g.value + 120))); }
+const ventMemo = {};
+function runVent(seed, bot) { if (bot === "expert" && ventMemo[seed]) return ventMemo[seed]; const g = ventNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? ventExpert : ventNaive; while (!g.over) ventStep(g, f(g)); if (bot === "expert") ventMemo[seed] = g; return g; }
+
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "underground.v1";
+const BUILD = "ARCD-20261228-0435Z", STAMP = "2026-12-28T04:35:34Z", KEY = "underground.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -414,13 +498,14 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 
 
 
-const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Speaks up at the classic mistakes: passing thirds, siphons, skipping the line, break-even cutoffs, drilling blind."], coach: ["Coach", "Shows the expert's choice and its reasoning. Saved as an assisted run."] };
+const ADV = { off: ["Off", "No hints, and no gas forecast in Borrowed air."], nudge: ["Nudge", "Speaks up at the classic mistakes: passing thirds, siphons, skipping the line, break-even cutoffs, drilling blind, starving the far end of air."], coach: ["Coach", "Shows the expert's choice and its reasoning. Saved as an assisted run."] };
 const MIS = {
   cave: { icon: "🤿", name: "Thirds", tag: "Push a flooded cave further. Get out again." },
   pit: { icon: "⛏️", name: "Cutoff", tag: "Which rock is ore? It depends on time." },
-  gc: { icon: "🧭", name: "Grade control", tag: "Pay for drilling, or guess which blocks are ore." }
+  gc: { icon: "🧭", name: "Grade control", tag: "Pay for drilling, or guess which blocks are ore." },
+  vent: { icon: "🌬️", name: "Borrowed air", tag: "One fan, four crews and gas in the rock. Air for one comes from the others." }
 };
-const ORDER = ["cave", "pit", "gc"];
+const ORDER = ["cave", "pit", "gc", "vent"];
 
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
@@ -429,7 +514,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "cave" ? (G.phase === "pre" ? "planning" : "segment " + (G.pos + 1)) : c.m === "pit" ? "year " + (G.y + 1) : "bench " + Math.min(GC.benches, G.t + 1) + " of " + GC.benches} · ${ADV[c.adv][0].toLowerCase()}` : "caves · ore · margins"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "cave" ? (G.phase === "pre" ? "planning" : "segment " + (G.pos + 1)) : c.m === "vent" ? "shift " + Math.min(VN.shifts, G.t + 1) + " of " + VN.shifts : c.m === "pit" ? "year " + (G.y + 1) : "bench " + Math.min(GC.benches, G.t + 1) + " of " + GC.benches} · ${ADV[c.adv][0].toLowerCase()}` : "caves · ore · margins"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -447,21 +532,145 @@ let G = null, ORE = null;
 function build(c) {
   if (c.m === "cave") { const g = caveNew(c.seed); for (const a of c.actions) caveStep(g, a); return g; }
   if (c.m === "pit") { const g = pitNew(c.seed); for (const a of c.actions) pitYear(g, a); autoTail(g); return g; }
+  if (c.m === "vent") { const g = ventNew(c.seed); for (const a of c.actions) ventStep(g, a); return g; }
   const g = gcNew(c.seed); for (const a of c.actions) gcStep(g, a); return g;
 }
 function autoTail(g) { while (!g.over && g.left <= 1e-6) pitYear(g, { cut: 0, stockpile: false }); }
-function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; ORE = null; save(); G = build(store.cur); go("play"); }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; ORE = null; VSET = null; VSEL = 0; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ cave: playCave, pit: playPit, gc: playGC })[store.cur.m]();
+  ({ cave: playCave, pit: playPit, gc: playGC, vent: playVent })[store.cur.m]();
   hdr();
 }
-function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "cave") caveStep(G, a); else if (m === "pit") { pitYear(G, a); autoTail(G); } else gcStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function act(a) { store.cur.actions.push(a); const m = store.cur.m; if (m === "cave") caveStep(G, a); else if (m === "vent") ventStep(G, a); else if (m === "pit") { pitYear(G, a); autoTail(G); } else gcStep(G, a); save(); if (G.over) return finish(); renderPlay(); window.scrollTo({ top: 0, behavior: "smooth" }); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
 function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
 function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
 function cssv(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim() || "#888"; }
+
+// ===== Borrowed air =====
+let VSET = null, VSEL = 0, VRAF = null, VNOTE = "";
+const VX = [238, 370, 502, 634], VT = 178, VB = 452, VW = 720, VH = 540;
+const vk = x => (x < 0 ? "−$" : "$") + Math.abs(Math.round(x)) + "k", vStill = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
+const vDark = () => { const t = store.theme; return t === "dark" || (t === "auto" && matchMedia("(prefers-color-scheme:dark)").matches); };
+const vHue = c => c >= 1.5 ? "#c81e1e" : c >= 1 ? "#e2543a" : c >= 0.8 ? "#d99213" : "#3f8fd0";
+const vRisk = p => p.top > 0.1 ? ["no", `${pct(p.top)} chance everyone is pulled out`] : p.hi > 0.5 ? ["no", `${pct(p.hi)} chance work stops`] : p.hi > 0.1 ? ["", `${pct(p.hi)} chance work stops`] : ["ok", "gas looks fine"];
+function ventPathOf(i, door) {   // the way one parcel of air goes: down the fresh shaft, along, through a district or a door, and back out
+  const x = door ? VX[i] - 62 : VX[i]; return [[54, 60], [54, VT], [x, VT], [x, VB], [118, VB], [118, 40]];
+}
+function ventFlowAt(o, x) { let k = 0; while (k < 3 && x > VX[k]) k++; return o.tr[k]; }
+function ventParts(n) { const r = rng(77), P = []; for (let i = 0; i < n; i++) P.push({ u: r(), a: r(), b: r(), d: -1 }); return P; }
+function ventMove(P, sc, dt) {   // each dot picks a road in proportion to the air on it
+  const o = sc.W.o, w = [], tot = []; let s = 0; for (let i = 0; i < 4; i++) { s += Math.max(0, o.q[i]); w.push([s, i, 0]); s += Math.max(0, o.lk[i]); w.push([s, i, 1]); }
+  P.forEach(p => { if (p.d < 0) { const u = p.u * s; const e = w.find(z => u <= z[0]) || w[0]; p.i = e[1]; p.l = e[2]; p.path = ventPathOf(p.i, p.l); p.len = 0; for (let k = 1; k < 6; k++) p.len += Math.abs(p.path[k][0] - p.path[k - 1][0]) + Math.abs(p.path[k][1] - p.path[k - 1][1]); if (p.d === -1) p.d = p.a * p.len; else p.d = 0; }
+    let k = 1, d = p.d; while (k < 5) { const L = Math.abs(p.path[k][0] - p.path[k - 1][0]) + Math.abs(p.path[k][1] - p.path[k - 1][1]); if (d <= L) break; d -= L; k++; }
+    const a = p.path[k - 1], b = p.path[k], L = Math.abs(b[0] - a[0]) + Math.abs(b[1] - a[1]) || 1, f = clamp(d / L, 0, 1); p.x = a[0] + (b[0] - a[0]) * f; p.y = a[1] + (b[1] - a[1]) * f; p.k = k;
+    const q = k === 3 ? (p.l ? Math.max(1.5, o.lk[p.i]) * 1.6 : Math.max(0.5, o.q[p.i]) * 2.1) : k === 1 || k === 5 ? o.Q : ventFlowAt(o, p.x);
+    p.d += dt * (18 + 3.1 * Math.max(0, q)); if (p.d >= p.len) { p.d = -2; p.u = (p.u * 7.31 + 0.137) % 1; p.b = (p.b * 5.77 + 0.31) % 1; } });
+}
+function ventDraw(cv, sc, P, ms) {   // sc: { set, D, W, bAt, sel, off, res }
+  const x = cv.getContext("2d"), dk = vDark(), set = sc.set, o = sc.W.o, gas = sc.W.gas.pc, rock = dk ? "#2d2723" : "#b8a58f", rock2 = dk ? "#37302b" : "#a99580", air = dk ? "#12181d" : "#f5f0e6", ink = dk ? "#f0ece9" : "#1c1712";
+  x.clearRect(0, 0, VW, VH); x.fillStyle = dk ? "#17212b" : "#d9ebf5"; x.fillRect(0, 0, VW, 96); x.fillStyle = rock; x.fillRect(0, 96, VW, VH - 96); x.fillStyle = dk ? "#3a4a2c" : "#8fae6a"; x.fillRect(0, 90, VW, 10);
+  const r = rng(5); x.fillStyle = rock2; for (let i = 0; i < 90; i++) { x.beginPath(); x.ellipse(r() * VW, 112 + r() * (VH - 120), 8 + r() * 22, 3 + r() * 6, r(), 0, 7); x.fill(); }
+  const tube = (a, b, c, d, w) => { x.strokeStyle = air; x.lineWidth = w; x.lineCap = "round"; x.beginPath(); x.moveTo(a, b); x.lineTo(c, d); x.stroke(); };
+  tube(54, 60, 54, VT, 34); tube(118, 60, 118, VB, 34); tube(54, VT, 100, VT, 34); tube(136, VT, VX[3], VT, 34); x.fillStyle = air; x.fillRect(96, VT - 17, 46, 34); tube(118, VB, VX[3], VB, 34);
+  // the fresh airway crosses the return shaft on a sealed bridge
+  x.fillStyle = dk ? "#5b6570" : "#7d8791"; x.fillRect(96, VT - 21, 44, 5); x.fillRect(96, VT + 16, 44, 5);
+  VX.forEach((X, i) => { const d = sc.D[i], w = clamp(30 / Math.sqrt(d.R / 1.1), 13, 34); tube(X, VT, X, VB, w); if (d.R > d.R0 * 1.25) { x.fillStyle = rock2; for (let k = 0; k < 7; k++) { x.beginPath(); x.arc(X - 17 + (k * 13) % 34, 232 + (k * 7) % 22, 7 + k % 3 * 2, 0, 7); x.fill(); } }
+    x.fillStyle = air; x.beginPath(); x.roundRect(X - 36, 286, 72, 74, 10); x.fill(); tube(X - 62, VT, X - 62, VB, 13); });
+  // surface: fresh-air shaft head and the fan house
+  x.fillStyle = dk ? "#76808a" : "#59636d"; x.beginPath(); x.moveTo(34, 92); x.lineTo(47, 28); x.lineTo(61, 28); x.lineTo(74, 92); x.lineTo(67, 92); x.lineTo(57, 38); x.lineTo(51, 38); x.lineTo(41, 92); x.fill();
+  x.fillStyle = dk ? "#8a5136" : "#a55a37"; x.fillRect(96, 32, 78, 60); x.fillStyle = dk ? "#111" : "#2b2622"; x.beginPath(); x.arc(135, 62, 24, 0, 7); x.fill(); x.save(); x.translate(135, 62); x.rotate(ms / 1000 * 11 * Math.pow(VN.speeds[set.fan], 2)); x.fillStyle = "#e8e2d8"; for (let k = 0; k < 4; k++) { x.rotate(Math.PI / 2); x.beginPath(); x.ellipse(11, 0, 11, 5, 0.5, 0, 7); x.fill(); } x.restore();
+  x.fillStyle = ink; x.textBaseline = "middle"; x.textAlign = "left"; x.font = "700 25px system-ui"; x.fillText(`Fan ${Math.round(100 * VN.speeds[set.fan])}%`, 184, 45); x.font = "22px system-ui"; x.fillText(`${Math.round(o.Q)} m³ of air a second · power ${vk(sc.W.power)}`, 184, 74);
+  // air
+  if (P) for (const p of P) { const c = p.k < 3 || (p.k === 3 && (p.l || p.y < 320)) ? (p.k < 3 ? sc.W.gas.inC[p.i] * 100 : p.l ? 0 : sc.W.gas.inC[p.i] * 100) : p.l ? 0.2 : gas[p.i], j = (p.b - 0.5) * (p.k === 3 ? (p.l ? 6 : 12) : 24), v = p.k === 1 || p.k === 3 || p.k === 5; x.fillStyle = sc.off && p.k > 2 ? "#8b8580" : vHue(c); x.globalAlpha = 0.85; x.beginPath(); x.arc(p.x + (v ? j : 0), p.y + (v ? 0 : j), 3.6, 0, 7); x.fill(); } x.globalAlpha = 1;
+  VX.forEach((X, i) => { const w = set.work[i], on = sc.sel === i, c = gas[i], out = sc.res && sc.res[i].st;
+    // door in the cross-cut
+    x.strokeStyle = set.door === i ? "#e2543a" : dk ? "#c9a36b" : "#6b4a22"; x.lineWidth = 6; x.lineCap = "butt"; x.beginPath(); if (set.door === i) { x.moveTo(X - 69, 262); x.lineTo(X - 69, 284); } else { x.moveTo(X - 71, 262); x.lineTo(X - 53, 262); } x.stroke();
+    // booster fan
+    if (sc.bShow === i) { x.save(); x.translate(X, 262); x.fillStyle = "#0f766e"; x.beginPath(); x.arc(0, 0, 16, 0, 7); x.fill(); x.rotate(sc.live && set.bLv ? ms / 1000 * 9 * set.bLv : 0); x.fillStyle = "#fff"; for (let k = 0; k < 3; k++) { x.rotate(Math.PI * 2 / 3); x.beginPath(); x.ellipse(7, 0, 7, 3.4, 0.5, 0, 7); x.fill(); } x.restore(); }
+    // crew
+    if (w) for (let k = 0; k < (w === 2 ? 3 : 2); k++) { const mx = X - 20 + k * 20 - (w === 2 ? 0 : -10), b = vStill() ? 0 : Math.sin(ms / (w === 2 ? 130 : 240) + k * 2 + i) * 2.4; x.fillStyle = w === 3 ? "#7c3aed" : "#d97706"; x.beginPath(); x.roundRect(mx - 6, 330 + b, 12, 20, 4); x.fill(); x.fillStyle = "#f3c9a5"; x.beginPath(); x.arc(mx, 324 + b, 6, 0, 7); x.fill(); x.fillStyle = "#facc15"; x.beginPath(); x.arc(mx, 321 + b, 6.5, Math.PI, 0); x.fill(); }
+    else { x.fillStyle = dk ? "#8b8580" : "#8d8378"; x.font = "600 19px system-ui"; x.textAlign = "center"; x.fillText("resting", X, 336); }
+    // regulator: a shutter across the way out
+    const gap = [0, 4, 9, 14, 20][set.reg[i]]; x.fillStyle = dk ? "#aab4bd" : "#4a545d"; x.fillRect(X - 20, 392, 20 - gap, 9); x.fillRect(X + gap, 392, 20 - gap, 9);
+    // label
+    x.textAlign = "center"; x.font = "700 24px system-ui"; x.fillStyle = ink; x.fillText(VNAME[i], X, VT - 57); x.font = "21px system-ui"; x.fillText(`${Math.max(0, Math.round(o.q[i]))} m³/s`, X, VT - 32);
+    if (!sc.off) { const t = c.toFixed(2) + "%"; x.font = "800 22px system-ui"; x.fillStyle = vHue(c); x.beginPath(); x.roundRect(X - 50, VB + 21, 100, 32, 16); x.fill(); x.fillStyle = "#fff"; x.fillText((c >= 1 ? "! " : "") + t, X, VB + 38); }
+    if (out && out !== "ok") { x.fillStyle = "#c81e1e"; x.font = "800 20px system-ui"; x.fillText(out === "out" ? "pulled out" : "stopped", X, VB + 69); }
+    if (on) { x.strokeStyle = "#facc15"; x.lineWidth = 5; x.beginPath(); x.roundRect(X - 56, VT - 74, 112, VB - VT + 134, 14); x.stroke(); } });
+  x.textAlign = "left"; x.fillStyle = ink; x.font = "600 18px system-ui"; x.fillText("fresh in", 20, 14); x.fillText("used out", 100, 14);
+  if (!sc.off) { x.textAlign = "right"; x.font = "600 20px system-ui"; x.fillText("gas", 176, VB + 38); }
+}
+function ventScene(id, get) {   // keeps one picture moving; stops by itself when the canvas goes away
+  if (VRAF) cancelAnimationFrame(VRAF); VRAF = null; const cv = $(id); if (!cv) return; const P = ventParts(190); let last = null; const warm = () => ventMove(P, get(), 0);
+  warm(); if (vStill()) { ventDraw(cv, get(), P, 0); return; }
+  const tick = t => { if ($(id) !== cv) return; if (cv.offsetParent) { const dt = last == null ? 0 : Math.min(0.05, (t - last) / 1000), sc = get(); ventMove(P, sc, dt); ventDraw(cv, sc, P, t); } last = t; VRAF = requestAnimationFrame(tick); }; VRAF = requestAnimationFrame(tick);
+}
+const ventChips = (name, opts, val, dis) => `<div class="chips" role="group" aria-label="${name}" style="margin-top:4px">${opts.map(([v, t]) => `<button type="button" class="chip vchip" data-vc="${name}" data-v="${v}" aria-pressed="${v === val}" ${dis && dis(v) ? "disabled" : ""}>${t}</button>`).join("")}</div>`;
+function ventNews(g, l) {
+  if (!l) return `Four crews dig along one pair of airways, and one fan on the surface pulls air through all of them. Rock here gives off gas. At <b>1%</b> a crew must stop and fix its air. At <b>1.5%</b> everyone comes out of that district. The air you give one crew comes from the others.`;
+  const s = l.out.map((x, i) => x.st === "ok" ? null : `${VNAME[i]} ${x.st === "out" ? "was pulled out" : "stopped work"} at ${x.gas.toFixed(2)}% gas`).filter(Boolean), f = g.news.map(i => `<b>A roof fall has narrowed the airway in ${VNAME[i]}.</b> It carries much less air until a crew spends a shift clearing it.`);
+  return `Shift ${l.t + 1} made <b>${vk(l.cash)}</b> after power. ${s.length ? s.join("; ") + "." : "No crew had to stop."} ${f.join(" ")}`;
+}
+function playVent() {
+  const g = G, l = g.hist[g.hist.length - 1], adv = store.cur.adv; if (!VSET || VSET.t !== g.t) { VSET = ventCopy(g.set); VSET.t = g.t; if (VSET.work.includes(3)) VSET.work = VSET.work.map(w => w === 3 ? 1 : w); VNOTE = ""; }
+  let W; const S = VSET, solve = () => { W = ventWorth(g, S, g.D, g.baro[g.t], ventLive(g, S)); }; solve();
+  $("playBody").innerHTML = `<div class="card"><span class="act">Ventilation officer</span><h2>Borrowed air</h2><p aria-live="polite">${ventNews(g, l)}</p>${pace(g.t, VN.shifts, `Shift ${g.t + 1} of ${VN.shifts}`, `${vk(sum(g.hist.map(h => h.cash)))} so far`)}
+      <p class="sub" style="margin-bottom:0">Barometer: <b>${g.baro[g.t] ? "low, so a third more gas comes out of the rock this shift" : "steady"}</b>. Next shift: ${g.t + 1 >= VN.shifts ? "none, this is the last" : g.baro[g.t + 1] ? "<b>low</b>" : "steady"}.</p></div>
+    <div class="card"><canvas id="vc" width="${VW}" height="${VH}" style="width:100%;aspect-ratio:${VW}/${VH};display:block;border-radius:10px;border:1px solid var(--line);cursor:pointer;touch-action:manipulation" role="img" aria-label="The mine from the side, with air moving through four districts"></canvas>
+      <div class="legend"><span><i style="background:#3f8fd0"></i>under 0.8% gas</span><span><i style="background:#d99213"></i>0.8 to 1%</span><span><i style="background:#e2543a"></i>over 1%</span></div>
+      <div id="vp"></div><div style="height:8px"></div><button class="big" id="go">Run shift ${g.t + 1}</button><div id="vadv"></div></div>${quitHTML()}`;
+  const scene = () => ({ set: S, D: g.D, W, sel: VSEL, bShow: S.bAt, live: ventLive(g, S), off: adv === "off" });
+  const panel = () => { const i = VSEL, d = g.D[i], p = W.per[i], [cls, risk] = vRisk(p), ex = adv === "coach" ? ventExpert(g) : null, fell = d.R > d.R0 * 1.25, lastGas = l ? l.out[i].gas : null;
+    $("vp").innerHTML = `<div class="ctl" style="padding-top:10px"><span class="lbl">Surface fan</span>${ventChips("fan", VN.speeds.map((s, k) => [k, Math.round(s * 100) + "%"]), S.fan)}</div>
+      <div class="ctl"><div class="vtabs" role="group" aria-label="District">${VNAME.map((n, k) => `<button type="button" class="chip" data-vd="${k}" aria-pressed="${k === i}">${n}</button>`).join("")}</div>
+      <p class="sub" style="margin:8px 0 4px;min-height:3.8em">Ore worth ${d.worth.toFixed(2)}×${g.gassy === i ? " · <b>the gassy one</b>" : ""}${fell ? " · <b class=\"no\">airway blocked by a fall</b>" : ""}<br>${adv === "off" ? (lastGas != null ? `Gas last shift: ${lastGas.toFixed(2)}%` : "No gas reading yet") : `<b class="${cls}">${W.gas.pc[i].toFixed(2)}% gas expected</b>: ${risk}`}.${S.work[i] && W.o.q[i] < VN.need[S.work[i]] ? ` <b class="no">Too little air for the machines</b> (${Math.round(W.o.q[i])} of ${VN.need[S.work[i]]} m³/s).` : ""}</p>
+      <span class="lbl">Crew</span>${ventChips("work", [[0, "Rest"], [1, "Steady"], [2, "Hard"], [3, "Clear airway"]], S.work[i], v => v === 3 && !fell)}
+      <span class="lbl" style="margin-top:8px">Regulator <span class="sub">(shutter on the way out)</span></span>${ventChips("reg", [[0, "Shut"], [1, "¼"], [2, "½"], [3, "¾"], [4, "Open"]], S.reg[i])}
+      <span class="lbl" style="margin-top:8px">Extras</span><div class="chips" style="margin-top:4px"><button type="button" class="chip" id="vdoor" aria-pressed="${S.door === i}">Prop the door open</button><button type="button" class="chip" id="vboo" aria-pressed="${S.bAt === i}">Booster fan here</button></div>
+      ${S.bAt === i ? (g.bAt === i ? ventChips("blv", [[0, "Booster off"], [1, "Low"], [2, "High"]], S.bLv) : '<p class="sub" style="margin:6px 0 0">The booster takes this shift to set up. It runs from the next one.</p>') : ""}
+      <p class="sub" id="vnote" style="margin:6px 0 0">${VNOTE}</p></div>`;
+    document.querySelectorAll("[data-vd]").forEach(b => b.onclick = () => { VSEL = +b.dataset.vd; VNOTE = ""; panel(); redraw(); });
+    document.querySelectorAll("[data-vc]").forEach(b => b.onclick = () => { const v = +b.dataset.v, k = b.dataset.vc, before = W.o.q.slice(); if (k === "fan") S.fan = v; else if (k === "work") S.work[VSEL] = v; else if (k === "reg") S.reg[VSEL] = v; else S.bLv = v; change(before); });
+    $("vdoor").onclick = () => { const b = W.o.q.slice(); S.door = S.door === VSEL ? -1 : VSEL; change(b, S.door >= 0 ? `The short way out gives ${VNAME[VSEL]} 30% more ore. ` : ""); };
+    $("vboo").onclick = () => { const b = W.o.q.slice(); if (S.bAt === VSEL) S.bAt = g.bAt === VSEL ? VSEL : g.bAt; else { S.bAt = VSEL; } if (S.bAt !== g.bAt) S.bLv = 0; else if (!S.bLv) S.bLv = 1; change(b); };
+    const thin = W.gas.pc.map((c, k) => [c, k]).sort((a, b) => b[0] - a[0])[0], rest = [0, 1, 2, 3].find(k => !S.work[k] && S.reg[k] === 4), falls = [0, 1, 2, 3].find(k => g.D[k].R > g.D[k].R0 * 1.25 && S.work[k] !== 3);
+    const nudge = W.gas.back > 0.5 ? "Used air is leaking back into the fresh side. That's the danger with a strong booster fan." : falls != null && g.t < VN.shifts - 2 ? `${VNAME[falls]}'s airway is blocked. A shift of clearing costs one crew's ore once. Leaving it costs air every shift.` : rest != null ? `${VNAME[rest]} is resting, but its regulator is wide open. Who else could use that air?` : adv !== "off" && thin[0] > 0.95 && S.reg.every(q => q === 4) ? `${VNAME[thin[1]]} is short of air. Before you turn up the fan, which district has more air than it needs?` : S.door >= 0 && S.door < 3 && W.gas.pc.slice(S.door + 1).some(c => c > 0.95) ? `The open door at ${VNAME[S.door]} lets fresh air slip straight to the way out. The crews beyond it pay for that.` : g.baro[g.t + 1] && g.t + 1 < VN.shifts ? "The barometer falls next shift. A crew that is fine at 0.8% today won't be then." : g.t === 0 ? "Change one thing and watch all four numbers. Nothing here moves on its own." : null;
+    const say = ex ? `Fan ${Math.round(100 * VN.speeds[ex.fan])}%. ${VNAME.map((n, k) => `${n}: ${VWORK[ex.work[k]].toLowerCase()}, regulator ${VREG[ex.reg[k]].toLowerCase()}`).join(". ")}. ${ex.door >= 0 ? `Door propped at ${VNAME[ex.door]}. ` : "All doors shut. "}${ex.bAt >= 0 ? `Booster ${ex.bAt !== g.bAt ? "moving to" : ["off", "low", "high"][ex.bLv] + " in"} ${VNAME[ex.bAt]}.` : ""} <button type="button" class="ghost" id="vuse" style="display:block;margin-top:6px">Use these settings</button>` : "";
+    $("vadv").innerHTML = advHTML(say, nudge); if ($("vuse")) $("vuse").onclick = () => { const t = S.t; Object.assign(S, ventCopy(ex)); S.t = t; VNOTE = ""; change(null); }; };
+  const redraw = () => { if (vStill()) ventScene("vc", scene); };
+  const change = (before, pre) => { solve(); if (before) { const d = W.o.q.map((q, k) => [Math.round(q) - Math.round(before[k]), k]).filter(e => e[0]); VNOTE = (pre || "") + (d.length ? "Air changed: " + d.map(([v, k]) => `${VNAME[k]} ${v > 0 ? "+" : "−"}${Math.abs(v)}`).join(", ") + " m³/s." : ""); } panel(); redraw(); };
+  panel(); ventScene("vc", scene);
+  $("vc").onclick = e => { const b = $("vc").getBoundingClientRect(), X = (e.clientX - b.left) / b.width * VW; if (X < 160) { VNOTE = "The fan's speed is set just below the picture."; } else { let k = 0; VX.forEach((c, i) => { if (Math.abs(X - c + 14) < Math.abs(X - VX[k] + 14)) k = i; }); VSEL = k; VNOTE = ""; } panel(); redraw(); };
+  $("go").onclick = () => { const a = ventCopy(S); VSET = null; act(a); };
+  wireQuit();
+}
+function debVent(g) {
+  const E = runVent(g.seed, "expert"), H = g.hist, stops = g2 => g2.hist.reduce((s, h) => s + h.W.per.reduce((a, p) => a + p.hi, 0), 0), stopsN = H.reduce((s, h) => s + h.out.filter(x => x.st !== "ok").length, 0), pulled = H.reduce((s, h) => s + h.out.filter(x => x.st === "out").length, 0);
+  const pw = g2 => sum(g2.hist.map(h => h.W.power)) / Math.max(1, sum(g2.hist.map(h => sum(h.W.per.map(p => p.full))))), clr = g2 => Object.entries(g2.falls).map(([t, i]) => { const h = g2.hist.find(h => h.t >= +t && h.set.work[i] === 3); return h ? h.t - t : null; }), wait = a => mean(a.map(x => x == null ? 6 : x)), say = a => a.map(x => x == null ? "never" : x).join(" and "), fallsAt = clr(g), efalls = clr(E), waste = mean(H.map(h => sum(h.W.o.q.map((q, i) => h.set.work[i] ? 0 : Math.max(0, q))) / h.W.o.Q));
+  const uneven = g2 => mean(g2.hist.map(h => { const w = h.W.gas.pc.filter((_, i) => h.set.work[i]); return w.length > 1 ? Math.max(...w) - Math.min(...w) : 0; }));
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Gas stops you should expect from your settings", v: stops(g), good: stops(E) + 1.5, ok: stops(E) + 5, hi: false, show: `${stops(g).toFixed(1)} (expert ${stops(E).toFixed(1)}); it happened ${stopsN} time${stopsN === 1 ? "" : "s"}${pulled ? `, with ${pulled} pulled out` : ""}`, dir: "Lower is better.", why: "Each one costs most of a crew's shift." },
+    { name: "Gap between the gassiest and the cleanest working district", v: uneven(g), good: uneven(E) + 0.08, ok: uneven(E) + 0.3, hi: false, show: `${uneven(g).toFixed(2)} points (expert ${uneven(E).toFixed(2)})`, dir: "Lower is better.", why: "A wide gap means one crew has air another one needs." },
+    { name: "Power bill as a share of the ore you set out to dig", v: pw(g), good: pw(E) * 1.15, ok: pw(E) * 1.5, hi: false, show: `${pct(pw(g))} (expert ${pct(pw(E))})`, dir: "Lower is better.", why: "Fan power grows with the cube of its speed." },
+    { name: "Air sent through districts at rest", v: waste, good: 0.06, ok: 0.14, hi: false, show: pct(waste), dir: "Low, but never zero.", why: "Gas still seeps out where nobody works." },
+    { name: "Shifts before a roof fall was cleared", v: wait(fallsAt), good: wait(efalls) + 1, ok: wait(efalls) + 2.5, hi: false, show: `${say(fallsAt)} (expert ${say(efalls)})`, dir: "Soon, unless the end is near.", why: "A narrow airway costs air every shift." }]);
+  $("dRevealH").textContent = `Ten shifts, ${vk(sum(H.map(h => h.cash)))} after power`;
+  let show = "you"; const ev = E.hist.map(h => h.W.v), yv = H.map(h => h.W.v), gap = yv.map((v, i) => [ev[i] - v, i]).sort((a, b) => b[0] - a[0])[0];
+  $("dReveal").innerHTML = `<div class="chips" role="group" aria-label="Whose settings"><button type="button" class="chip" data-vw="you">Your settings</button><button type="button" class="chip" data-vw="ex">The expert's</button></div>
+    <canvas id="vr" width="${VW}" height="${VH}" style="margin-top:8px;width:100%;aspect-ratio:${VW}/${VH};display:block;border-radius:10px;border:1px solid var(--line)" role="img" aria-label="Replay of the mine, shift by shift"></canvas><div class="row" style="margin-top:8px;align-items:center"><button class="ghost" id="vplay" style="flex:none">Play</button><input type="range" id="vat" min="0" max="9" value="${gap[1]}" step="1" aria-label="Shift" style="width:100%;accent-color:var(--acc)"></div><p class="sub" id="vcap" style="min-height:4.2em"></p>
+    ${gap[0] > 3 ? note(`<b>Your widest gap was shift ${gap[1] + 1}</b>: your settings were worth ${vk(yv[gap[1]])} on average and the expert's ${vk(ev[gap[1]])}. Switch between the two above to see why.`) : ""}<div id="cv2"></div>`;
+  const cur = () => (show === "you" ? g : E).hist[+$("vat").value], sc = () => { const h = cur(); return { set: h.set, D: h.D, W: h.W, bShow: h.set.bAt, live: h.live, res: h.out }; };
+  const cap = () => { const h = cur(), s = h.set; document.querySelectorAll("[data-vw]").forEach(b => b.setAttribute("aria-pressed", b.dataset.vw === show)); $("vcap").innerHTML = `<b>Shift ${h.t + 1}</b>${h.low ? " (low barometer)" : ""}: worth ${vk(h.W.v)} on average, made ${vk(h.cash)}. ${VNAME.map((n, i) => `${n} ${VWORK[s.work[i]].toLowerCase()}${s.reg[i] < 4 ? `, regulator ${VREG[s.reg[i]].toLowerCase()}` : ""}`).join("; ")}.${s.door >= 0 ? ` Door open at ${VNAME[s.door]}.` : ""}`; if (vStill()) ventScene("vr", sc); };
+  let tm = null; const halt = () => { clearInterval(tm); tm = null; if ($("vplay")) $("vplay").textContent = "Play"; };
+  document.querySelectorAll("[data-vw]").forEach(b => b.onclick = () => { show = b.dataset.vw; cap(); }); $("vat").oninput = () => { halt(); cap(); };
+  $("vplay").onclick = () => { if (tm) return halt(); const a = $("vat"); if (+a.value >= 9) a.value = 0; cap(); $("vplay").textContent = "Pause"; tm = setInterval(() => { if ($("vat") !== a) return clearInterval(tm); if (+a.value >= 9) return halt(); a.value = +a.value + 1; cap(); }, 2200); };
+  cap(); ventScene("vr", sc);
+  chart($("cv2"), [{ name: "You (average worth, $k)", vals: yv.map(Math.round), color: "var(--s1)" }, { name: "Expert", vals: ev.map(Math.round), color: "var(--s4)" }], { xlabel: "shift", h: 170 });
+  $("dLesson").innerHTML = `<p>Air takes the easiest road. The districts near the shaft have short, easy roads, so with everything open they take more than they need and the far end goes short. Turning up the fan helps, but it feeds the greedy ones too, and power rises with the cube of speed. The cheaper fix looks backwards: <i>close</i> a shutter where there's plenty, and air appears where there's none.</p><p>The same goes for shortcuts. A propped door is good for one crew, and every crew beyond it pays. The expert props one only where the air behind it can be spared, and leans on that less when the barometer is low. It usually clears a fall quickly, unless few shifts are left, because a narrow road costs something every shift while clearing costs once.</p><p><b>Carry this out:</b> when several teams draw on one shared supply (a network link, a support desk, a budget), don't start by adding more. Find who has more than they need, and ask what every local shortcut takes from the people further down the line.</p>`;
+}
 
 // ===== Thirds =====
 const bar = L => Math.round(L / CV.perBar);
@@ -577,6 +786,7 @@ function finish() {
   let you, ex, nv;
   if (c.m === "cave") { you = cavePoints(g); ex = cavePoints(runCave(c.seed, "expert")); nv = cavePoints(runCave(c.seed, "naive")); }
   else if (c.m === "pit") { you = pitPoints(g); ex = pitPoints(runPit(c.seed, "expert")); nv = pitPoints(runPit(c.seed, "naive")); }
+  else if (c.m === "vent") { you = ventPoints(g); ex = ventPoints(runVent(c.seed, "expert")); nv = ventPoints(runVent(c.seed, "naive")); }
   else { you = gcPoints(g); ex = gcPoints(runGC(c.seed, "expert")); nv = gcPoints(runGC(c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -586,7 +796,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; CUT = null; ORE = null; save(); go("debrief");
 }
-const NAIVE = { cave: "one light, no line, half the gas", pit: "pays-its-own-milling cutoff", gc: "trust the model" };
+const NAIVE = { cave: "one light, no line, half the gas", pit: "pays-its-own-milling cutoff", gc: "trust the model", vent: "all open, fan flat out" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -599,7 +809,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
-  ({ cave: debCave, pit: debPit, gc: debGC })[L.m](g);
+  ({ cave: debCave, pit: debPit, vent: debVent, gc: debGC })[L.m](g);
 }
 function debCave(g) {
   const E = runCave(g.seed, "expert"), died = g.outcome !== "out";
@@ -634,7 +844,7 @@ function debGC(g) {
   g.hist.forEach((h, i) => drawBlocks($("rv" + i), g.benches[i].truth, { ore: h.ore, wrong: g.benches[i].truth.map((v, k) => h.ore[k] !== (blockValue(v) > 0)) }));
   $("dLesson").innerHTML = `<p>Information has a price and a value, and the value depends on how unpredictable the thing is. On the smooth bench, the model and a few holes were nearly as good as drilling everything. On the erratic bench, a blurred model sent waste to the mill and ore to the dump, and dense drilling paid for itself. The expert decided how much to drill by simulating benches like each one, before spending anything.</p><p><b>Carry this out:</b> before you pay for more data (a survey, a test, a pentest, a market study), ask how often it would change your decision, and what a wrong decision costs. Buy information where the uncertainty is expensive.</p>`;
 }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; CUT = null; ORE = null; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; CUT = null; ORE = null; VSET = null; VSEL = 0; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====
