@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Set and Sprung</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0045Z | SHIPPED: 2026-12-28T00:45:55Z -->
+<meta name="build-id" content="ARCD-20261228-0045Z">
+<meta name="shipped-utc" content="2026-12-28T00:45:55Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -180,6 +180,10 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <p>If either of two parts will do, you multiply the chances of failure instead. Two gates that each fail 10% of the time both fail only 1% of the time, as long as the same problem can't knock out both.</p></details>
     <details><summary>The intruder has a chain too</summary>
       <p>In 2011 three Lockheed Martin researchers described an intrusion as seven steps, from scouting the target to acting on its goal. The attacker needs every one. In their words, "just one mitigation disrupts the chain and the adversary."</p></details>
+    <details><summary>Every way in, in time</summary>
+      <p>People who design protection for nuclear sites think in three jobs: detection, delay and response. A Sandia National Laboratories course describes the last point on an intruder's path where noticing them still leaves enough time to respond. It asks for protection along all the paths, not just the likely one, and for several different devices in a row that an intruder has to defeat or avoid. "The blueprint" is a small version of that: a sensor near the vault is useless if the gate can't shut in time.</p></details>
+    <details><summary>Don't hold still</summary>
+      <p>NIST's guide to cyber resiliency lists ways to keep working while someone is attacking you. Three of them are in "The blueprint." Redundancy means having more than one protected copy of what matters. Dynamic positioning means spreading things out and moving them. Unpredictability means making changes at random or in ways that are hard to guess. In this game's test runs, spare paths and new parts mattered a lot and moving parts only a little. That's a result of how this intruder was built, not a finding about real ones.</p></details>
     <details><summary>Chain reactions you don't want</summary>
       <p>Google's reliability engineers define a cascading failure as "a failure that grows over time as a result of positive feedback." One overloaded server fails, its work lands on the others, and then they fail. A trap that shuts doors by itself can start one too, which is why false alarms cost you here.</p></details>
   </div>
@@ -189,6 +193,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <li>Hutchins, Cloppert and Amin (2011) <a href="https://securityandtechnology.org/wp-content/uploads/2020/07/lm-white-paper-intel-driven-defense.pdf" target="_blank" rel="noopener">Intelligence-driven computer network defense informed by analysis of adversary campaigns and intrusion kill chains</a>. Lockheed Martin.</li>
       <li>Google, <i>Site Reliability Engineering</i>, <a href="https://sre.google/sre-book/addressing-cascading-failures/" target="_blank" rel="noopener">chapter 22: Addressing Cascading Failures</a>.</li>
       <li><a href="https://en.wikipedia.org/wiki/Lusser%27s_law" target="_blank" rel="noopener">Wikipedia, Lusser's law</a>.</li>
+      <li>T. Aragon, Sandia National Laboratories (2013) <a href="https://www.osti.gov/servlets/purl/1658122" target="_blank" rel="noopener"><i>Nuclear Security: Physical Protection System Design</i></a>.</li>
+      <li>NIST SP 800-160 Volume 2 Revision 1, <a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-160v2r1.pdf" target="_blank" rel="noopener"><i>Developing Cyber-Resilient Systems</i></a>.</li>
     </ul>
   </div>
 </section>
@@ -209,6 +215,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card"><h2>History</h2><div id="hist"></div></div>
   <div class="card">
     <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0"><b>The blueprint.</b> Each night the intruder takes the path that looks cheapest: one point a room, plus a random amount up to 1.7, plus 7 for a gate they remember and 3.5 for a sensor. Memories fade by a quarter each night, and walking through a room updates them. From night three they cut the seen sensor or relay that has the most connections, for that night only. The chances shown come from the same 180 sample nights for every plan. Each sensor has a 6% chance of going off for nothing. A night is worth 70 points times your chance of a catch, plus 30 for a real one, less up to 60 for false alarms. The expert adds the part or small chain that does the most for its price tonight, then tries moving parts. It doesn't plan ahead, so you can beat it. It scores against a minimum of 300 points.</p>
     <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Parts fail independently each night and are working again the next. A sensor in the room where the intruder is goes off at once; the signal takes a tick to reach each next part, and a gate shuts one tick after the signal arrives. Distances are counted across plus down. The chances shown come from playing the same 240 sample nights for every plan, so they can be off by a few points. A night is worth 70 points times your chance of a catch, plus 30 if you actually caught them. A false alarm that shuts a gate costs up to 40 points in the first mission and 90 in the others, mostly according to its chance. In the first mission a sensor has a 3% chance of going off for nothing. Taking a part out gives back half its price, rounded down. The numbers are invented. The expert adds whichever part or small chain does the most for its price tonight, without planning further ahead, so you can beat it. If the expert does badly on a seed, scores are measured against a minimum of 200 points.</p>
   </div>
 </section>
@@ -287,14 +294,66 @@ const ssNaive = g => { const R = g.R[g.w.indexOf(Math.max(...g.w))], n = Object.
 const ssBots = { expert: ssPick, naive: ssNaive };
 const SM = i => ({ make: s => ssNew(s, i), step: ssStep, points: ssPoints, bots: ssBots, floor: 200 });
 
+// ===================== The blueprint: a big budget, no fixed routes, and an intruder who remembers =====================
+const BP = { nights: 6, start: 26, pay: 3, N: 180, wall: 5, fade: 0.75, gate: 7, sens: 3.5, jit: 1.7, cutFrom: 2, moves: 2, fcost: 60, fp: 0.06 };
+const BLUCK = (() => { const r = rng(77003), T = []; for (let k = 0; k < BP.N; k++) T.push(Array.from({ length: SR }, () => r())); return T; })();
+const NB = Array.from({ length: SR }, (_, i) => [sy(i) ? i - SS.w : -1, sx(i) < SS.w - 1 ? i + 1 : -1, sy(i) < SS.h - 1 ? i + SS.w : -1, sx(i) ? i - 1 : -1].filter(j => j >= 0));
+function bpPath(g, J, know) {   // the way in that looks cheapest to the intruder tonight. J is that night's whim, one number a room
+  const D = Array(SR).fill(1e9), P = Array(SR).fill(-1), done = []; const c = i => 1 + BP.jit * J[i] + (know[i] || 0);
+  for (let y = 0; y < SS.h; y++) { const i = y * SS.w; if (!g.X.includes(i)) D[i] = c(i); }
+  for (;;) { let u = -1; for (let i = 0; i < SR; i++) if (!done[i] && D[i] < 1e9 && (u < 0 || D[i] < D[u])) u = i; if (u < 0 || u === g.V) break; done[u] = 1; for (const j of NB[u]) if (!g.X.includes(j) && !done[j]) { const d = D[u] + c(j); if (d < D[j]) { D[j] = d; P[j] = u; } } }
+  if (D[g.V] >= 1e9) return null; const L = [g.V]; while (P[L[0]] >= 0) L.unshift(P[L[0]]); return L;
+}
+function bpNew(seed) {
+  const r = rng(seed * 89 + 31), g = { kind: "bp", seed, lvl: 3, r, t: 0, rounds: BP.nights, over: false, out: null, b: {}, cash: BP.start, know: {}, seen: {}, moved: 0, hist: [], log: [], pts: 0 };
+  let k = 0; do { g.V = SS.w - 1 + SS.w * Math.floor(r() * SS.h); g.X = []; while (g.X.length < BP.wall) { const i = Math.floor(r() * SR); if (i !== g.V && !g.X.includes(i)) g.X.push(i); } } while (!bpPath(g, BLUCK[0], {}) || bpPath(g, Array(SR).fill(0), {}).length > 9 || g.X.filter(i => !sx(i)).length > 2 || (bpEve(g), k++ < 60 && g.heat.some((h, i) => i !== g.V && h > 0.75)));
+  return g;
+}
+const bpDeg = (g, i) => { const n = +i; return Object.keys(g.b).filter(j => +j !== n && ((g.b[j] !== "s" && hop(n, +j) <= PART[g.b[n]].reach) || (g.b[n] !== "g" && g.b[n] !== "s" && hop(n, +j) <= PART[g.b[j]].reach))).length; };
+// from the third night on they cut one part before they come in: the best-connected sensor or relay they've seen that's still where they saw it
+const bpCut = g => { if (g.t < BP.cutFrom) return -1; let m = -1, v = 0; for (const i of Object.keys(g.seen)) if (g.b[i] && g.b[i] !== "g" && g.b[i] === g.seen[i]) { const d = 1 + bpDeg(g, i); if (d > v) { v = d; m = +i; } } return m; };
+function bpEve(g) { g.paths = BLUCK.map(J => bpPath(g, J, g.know)); g.heat = Array(SR).fill(0); for (const P of g.paths) for (const i of P) g.heat[i] += 1 / BP.N; }
+const bpLive = g => { const c = bpCut(g), b = { ...g.b }; if (c >= 0) delete b[c]; return b; };
+function bpChance(g, b, step) { step = step || 1; const ids = Object.keys(b).map(Number); if (!ids.some(i => b[i] === "g") || !ids.some(i => b[i] === "s")) return { all: 0, f: 0 }; let h = 0, f = 0, n = 0; for (let k = 0; k < BP.N; k += step) { n++; if (walk(b, ids, g.paths[k], LUCK[k]) >= 0) h++; if (falseShut(b, ids, LUCK[k], BP.fp)) f++; } return { all: h / n, f: f / n }; }
+const bpPts = (q, hit, fa) => 70 * q.all + 30 * hit - BP.fcost * (0.8 * q.f + 0.2 * fa);
+const bpBack = (g, i) => g.moved < BP.moves || !g.t ? PART[g.b[i]].c : Math.floor(PART[g.b[i]].c * SS.sell);
+function bpStep(g, a) {
+  if (g.over) return;
+  if (a[0] === "p" && PART[a[1]] && Number.isInteger(a[2]) && a[2] >= 0 && a[2] < SR && !g.b[a[2]] && !g.X.includes(a[2]) && a[2] !== g.V && g.cash >= PART[a[1]].c) { g.b[a[2]] = a[1]; g.cash -= PART[a[1]].c; return; }
+  if (a[0] === "d" && g.b[a[1]]) { g.cash += bpBack(g, a[1]); g.moved++; delete g.b[a[1]]; return; }
+  if (a[0] !== "n") return;
+  const cut = bpCut(g), b = bpLive(g), q = bpChance(g, b), ids = Object.keys(b).map(Number), L = Array.from({ length: SR }, () => [g.r(), g.r(), g.r()]), P = bpPath(g, Array.from({ length: SR }, () => g.r()), g.know), rec = [], at = walk(b, ids, P, L, rec), hit = at >= 0 ? 1 : 0, fa = falseShut(b, ids, L, BP.fp) ? 1 : 0, p = bpPts(q, hit, fa);
+  g.pts += p; const W = hit ? P.slice(0, at + 1) : P, nw = []; for (const i in g.know) { g.know[i] *= BP.fade; if (g.know[i] < 0.4) delete g.know[i]; }
+  for (const i of W) { if (g.b[i]) { if (g.seen[i] !== g.b[i]) nw.push(i); g.seen[i] = g.b[i]; if (g.b[i] !== "r") g.know[i] = g.b[i] === "g" ? BP.gate : BP.sens; } else { delete g.seen[i]; delete g.know[i]; } }
+  g.log.push({ t: g.t + 1, P, at, hit, fa, q, p, rec, b: { ...g.b }, cut, nw }); g.hist.push({ c: 100 * q.all, f: 100 * q.f, hit }); g.cash += BP.pay; g.moved = 0; g.t++; if (g.t >= BP.nights) { g.over = true; g.out = "done"; } else bpEve(g);
+}
+const bpPoints = g => Math.max(0, Math.round(g.pts));
+let bpMemo = new Map();
+function bpPick(g) {   // adds the small chain or single part that raises tonight's chance most for its price, then moves a part they've already seen if that helps
+  const key = [g.seed, g.t, g.cash, g.moved, JSON.stringify(g.b)].join("/"); if (bpMemo.has(key)) return bpMemo.get(key); if (bpMemo.size > 4000) bpMemo.clear();
+  const S = 4, val = b => { const c = bpCut({ ...g, b }), z = { ...b }; if (c >= 0) delete z[c]; const q = bpChance(g, z, S); return 100 * q.all - BP.fcost * q.f; }, base = val(g.b), C = [], free = i => !g.b[i] && !g.X.includes(i) && i !== g.V, ord = [...Array(SR).keys()].filter(free);
+  const hot = ord.filter(i => g.heat[i] > 0.12).sort((a, b) => g.heat[b] - g.heat[a]), add = L => { const c = L.reduce((s, [p]) => s + PART[p].c, 0); if (c <= g.cash && new Set(L.map(x => x[1])).size === L.length) C.push([L, c]); };
+  for (const i of ord) add([["r", i]]); for (const i of hot) { add([["s", i]]); add([["g", i]]); }
+  const S1 = hot.filter(i => sx(i) < 3).slice(0, 6), G1 = hot.filter(i => sx(i) > 1).slice(0, 7);
+  if (C.length) for (const s of S1) for (const m of G1) { if (sx(m) - sx(s) < 2) continue; const J = ord.filter(j => hop(s, j) === 1 && hop(j, m) <= 3 && j !== m).slice(0, 3); for (const j of J) add([["s", s], ["r", j], ["g", m]]); }
+  if (base < 95) { for (let x = 0; x < ord.length; x++) { for (let y = x + 1; y < ord.length; y++) if (hop(ord[x], ord[y]) <= 3) add([["r", ord[x]], ["r", ord[y]]]); for (const i of S1) if (hop(ord[x], i) === 1) add([["s", i], ["r", ord[x]]]); } }
+  let best = null, bv = 0.1; for (const [L, c] of C) { const b = { ...g.b }; for (const [p, i] of L) b[i] = p; const v = (val(b) - base) / Math.pow(c, 0.7); if (v > bv) { bv = v; best = L; } }
+  let a; if (best) { a = ["p", best[0][0], best[0][1]]; let b = { ...g.b }, cash = g.cash; best.forEach(([p, i]) => { bpMemo.set([g.seed, g.t, cash, g.moved, JSON.stringify(b)].join("/"), ["p", p, i]); b = { ...b, [i]: p }; cash -= PART[p].c; }); return a; }
+  a = ["n"]; if (g.t && g.moved < BP.moves) { let mv = 1, to = null; for (const i of Object.keys(g.b).map(Number)) { const p = g.b[i], b0 = { ...g.b }; delete b0[i]; for (const j of p === "r" ? ord : hot) { const v = val({ ...b0, [j]: p }) - base; if (v > mv) { mv = v; to = [i, j, p]; } } } if (to) { const b0 = { ...g.b }; delete b0[to[0]]; bpMemo.set([g.seed, g.t, g.cash + PART[to[2]].c, g.moved + 1, JSON.stringify(b0)].join("/"), ["p", to[2], to[1]]); a = ["d", to[0]]; } }
+  bpMemo.set(key, a); return a;
+}
+// the naive builder spends it all on the first night, one chain after another along the straight way in, and never touches it again
+function bpNaive(g) { if (g.t) return ["n"]; const P = bpPath(g, Array(SR).fill(0), {}), n = Object.keys(g.b).length, W = [["s", P[0]], ["r", NB[P[0]].find(j => !g.X.includes(j) && !P.includes(j)) ?? P[1]], ["g", P[Math.min(4, P.length - 2)]]]; if (n < 3) { const x = W[n]; if (!g.b[x[1]]) return ["p", ...x]; } const c = [...Array(SR).keys()].find(i => !g.b[i] && !g.X.includes(i) && i !== g.V && sx(i) < 5); return g.cash >= 2 && c != null ? ["p", "s", c] : ["n"]; }
+const BPM = { make: bpNew, step: bpStep, points: bpPoints, bots: { expert: bpPick, naive: bpNaive }, floor: 300 };
+
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { s0: SM(0), s1: SM(1), s2: SM(2) };
+const MKT = { s0: SM(0), s1: SM(1), s2: SM(2), bp: BPM };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "setandsprung.v1";
+const BUILD = "ARCD-20261228-0045Z", STAMP = "2026-12-28T00:45:55Z", KEY = "setandsprung.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -382,7 +441,7 @@ document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.data
 function hdr() {
   if (!store.cur) { $("hdr").textContent = "chain reaction"; return; }
   const m = M[store.cur.m];
-  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, SS.nights) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
+  $("hdr").innerHTML = esc(m.name) + "<br>" + m.unit + " " + (G ? Math.min(G.t + 1, G.rounds || SS.nights) : 1) + " · " + ADV[store.cur.adv][0].toLowerCase();
 }
 
 // ===== home =====
@@ -484,6 +543,43 @@ const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealS]));
 const LESSON = { s0: g => `<p>A single chain of sensor, relay and gate works only when all three do: 80% of 90% of 90%, or about 65%. Better parts would help a little. A second way through helps a lot, because now both have to fail. The expert builds one chain that's fast enough, then adds the part whose failure would hurt most.</p><p><b>Carry this out:</b> write down every step between "something happens" and "someone acts on it", and guess how often each works. Multiply them. The answer is usually lower than people expect.</p>`,
   s1: g => `<p>Every sensor you add catches a bit more and cries wolf a bit more. Past a point the second effect wins. The expert uses only a few sensors, in rooms that several routes share where it can, and spends the rest on relays and gates.</p><p><b>Carry this out:</b> before adding an alert, ask what it will cost each time it's wrong, and how often that will be. An alert nobody trusts isn't protection.</p>`,
   s2: g => `<p>Against someone who studies you, a superb trap on one route is just a sign pointing at the others. The expert spreads its chances, so the weakest route is never very weak.</p><p><b>Carry this out:</b> don't ask how strong your best defense is. Ask where you'd go if you'd seen all of them.</p>` };
+
+// ===== The blueprint =====
+M.bp = { icon: "📐", name: "The blueprint", tag: "A big budget, no fixed routes, and an intruder who remembers.", unit: "night", brief: "This time you design the whole building. You have $26 at once and $3 more each night, for six nights. An intruder can come in through any open room on the left and takes whichever way to the vault looks easiest. They remember the gates and sensors they walk past, and steer around them for a few nights. From night three, they also cut one part before they come in. Sensors, relays and gates work as before: a sensor reaches the next room, a relay reaches three rooms, each hop takes a tick, and a gate needs one more to shut. Before the first night you can change your mind for free. After that, two moves a night give you the full price back." };
+ORDER.push("bp");
+function bpMap(g, b, o) {
+  const Z = 60, X = i => 12 + sx(i) * Z + Z / 2, Y = i => 8 + sy(i) * Z + Z / 2, e = o.e, T = {}, cut = e ? e.cut : bpCut(g); if (e) for (const x of e.rec) T[x.i] = x;
+  let s = `<svg viewBox="0 0 384 256" role="group" aria-label="The building" style="display:block;width:100%;max-width:520px;margin:0 auto;touch-action:manipulation">`;
+  for (let i = 0; i < SR; i++) { const p = b[i], wall = g.X.includes(i), v = i === g.V, live = o.live && !wall && !v, h = e ? 0 : g.heat[i], pick = o.live && sel && sel.i === i; s += `<g ${live ? `data-n="${i}" role="button" tabindex="0" style="cursor:pointer"` : ""} aria-label="Room ${RN(i)}, ${wall ? "solid wall" : v ? "the vault" : `${p ? PART[p].n : "empty"}, ${pct(h)} chance they come through`}"><rect x="${X(i) - 28}" y="${Y(i) - 28}" width="56" height="56" rx="6" fill="var(${wall ? "--mute" : "--chip"})" ${wall ? 'opacity=".45"' : ""} stroke="var(${pick ? "--ink" : "--line"})" stroke-width="${pick ? 3 : 1}"/>${!wall && !e && h > 0.01 ? `<rect x="${X(i) - 28}" y="${Y(i) - 28}" width="56" height="56" rx="6" fill="var(--s2)" opacity="${(0.62 * h).toFixed(2)}" pointer-events="none"/>` : ""}${wall ? "" : `<text x="${X(i) - 24}" y="${Y(i) - 16}" font-size="10.5" fill="var(--ink2)">${RN(i)}</text>${!e && !v && h >= 0.05 ? `<text x="${X(i) + 24}" y="${Y(i) - 16}" text-anchor="end" font-size="10" fill="var(--ink2)">${pct(h)}</text>` : ""}`}${v ? `<text x="${X(i)}" y="${Y(i) + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">vault</text>` : ""}</g>`; }
+  if (e) { const n = e.hit ? e.at + 1 : e.P.length; s += `<path d="M2 ${Y(e.P[0])}L${e.P.slice(0, n).map(i => `${X(i)} ${Y(i)}`).join("L")}" fill="none" stroke="var(--s2)" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".8" pointer-events="none"/>`; for (const x of e.rec) if (x.from >= 0) s += `<line x1="${X(x.from)}" y1="${Y(x.from)}" x2="${X(x.i)}" y2="${Y(x.i)}" stroke="var(${x.dud ? "--bad" : "--ink"})" stroke-width="2" ${x.dud ? 'stroke-dasharray="3 3"' : ""} pointer-events="none"/>`; }
+  for (const i of Object.keys(b).map(Number)) { const p = b[i], x = X(i), y = Y(i), t = T[i], c = i === cut, st = `fill="var(--acc)" stroke="var(--ink)" stroke-width="1.5"`; s += `<g pointer-events="none"${(e && !(t && !t.dud)) || c ? ' opacity=".5"' : ""}>${p === "s" ? `<circle cx="${x}" cy="${y}" r="13" ${st}/>` : p === "r" ? `<path d="M${x} ${y - 15}L${x + 15} ${y}L${x} ${y + 15}L${x - 15} ${y}Z" ${st}/>` : `<rect x="${x - 13}" y="${y - 13}" width="26" height="26" rx="2" ${st}/>`}<text x="${x}" y="${y + 4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--acc-ink)">${p.toUpperCase()}</text></g>`;
+    const L = c ? "cut" : e ? (t ? (t.dud ? "failed" : "tick " + (p === "g" ? t.t + 1 : t.t)) : "") : g.seen[i] === p ? "seen" : ""; if (L) s += `<text x="${x + 24}" y="${y + 25}" text-anchor="end" font-size="11" font-weight="700" fill="var(${c || L === "failed" ? "--bad" : "--ink"})" stroke="var(--chip)" stroke-width="3" paint-order="stroke" pointer-events="none">${L}</text>`; }
+  if (e && e.hit) { const i = e.P[e.at]; s += `<rect x="${X(i) - 28}" y="${Y(i) - 28}" width="56" height="56" rx="6" fill="none" stroke="var(--good)" stroke-width="4" pointer-events="none"/>`; }
+  return s + "</svg>";
+}
+const bpTell = (g, e) => { const d = e.rec.filter(x => x.dud).length, gs = e.rec.some(x => e.b[x.i] === "g" && !x.dud); return `<b>Night ${e.t}: ${e.hit ? `caught in ${RN(e.P[e.at])}.` : "they reached the vault."}</b> Your chance was ${pct(e.q.all)}.${e.cut >= 0 ? ` They cut the ${PART[e.b[e.cut]].n.toLowerCase()} in ${RN(e.cut)} first.` : ""}${e.hit ? "" : !e.rec.length ? (e.P.some(i => e.b[i] === "s" && i !== e.cut) ? " No sensor went off." : " They didn't pass a working sensor.") : gs ? " A gate shut, but too late or in the wrong place." : d ? ` ${d === 1 ? "A part" : d + " parts"} failed along the chain.` : " The signal never reached a gate."}${e.nw.length ? ` They now know about ${e.nw.map(i => `the ${PART[e.b[i]].n.toLowerCase()} in ${RN(i)}`).join(" and ")}.` : ""}${e.fa ? " <b>There was also a false alarm that shut a gate.</b>" : ""} ${e.p < 0 ? "−" : "+"}${Math.abs(Math.round(e.p))} points.`; };
+const playBp = () => {
+  const g = G, e = g.log[g.log.length - 1]; if (!sel || sel.t !== g.t || !sel.bp) sel = { t: g.t, p: "s", i: null, bp: 1 }; const live = bpLive(g), q = bpChance(g, live), cut = bpCut(g), see = e && sel.see, i = sel.i != null && g.b[sel.i] ? sel.i : null;
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.t, BP.nights, `Night ${g.t + 1} of ${BP.nights}`, `$${g.cash} to spend`);
+  $("pState").innerHTML = (e ? note(bpTell(g, e) + ` <button type="button" class="chip" id="ssSee" style="margin-top:6px">${see ? "Back to tonight" : "Show last night on the map"}</button>`, e.hit ? "" : "warn") : "") + bpMap(g, see ? e.b : g.b, see ? { e } : { live: true }) + (see ? "" : `<p class="sub" style="margin:6px 0 8px">The darker a room, the likelier they come through it tonight.${g.t ? " Parts marked “seen” are ones they know about." : ""}</p>${tiles([["Chance you catch them", pct(q.all)], ["False alarm shuts a gate", pct(q.f)]])}${cut >= 0 ? note(`Tonight they'll cut the <b>${PART[g.b[cut]].n.toLowerCase()} in ${RN(cut)}</b>, the best-connected part they've seen. The chance above allows for it.`, "warn") : ""}`);
+  if ($("ssSee")) $("ssSee").onclick = () => { sel.see = !sel.see; playBp(); };
+  $("pCtl").innerHTML = see ? "" : (i != null ? `<div class="note"><p style="margin:0 0 8px">${PART[g.b[i]].n} in ${RN(i)}. Take it out and get $${bpBack(g, i)} back?</p><div class="row"><button class="ghost" id="ssD">Take it out</button><button class="ghost" id="ssK">Keep it</button></div></div>` : "") + `<p style="margin:0 0 6px;font-weight:600;font-size:15px">Pick a part, then tap a room.</p><div class="chips">${Object.keys(PART).map(p => `<button type="button" class="chip" data-p="${p}" aria-pressed="${sel.p === p}">${PART[p].n} $${PART[p].c}</button>`).join("")}</div><p class="sub" style="margin:6px 0 0" aria-live="polite">${sel.m || { s: "Works 80% of the time. Its signal reaches rooms right next to it.", r: "Works 90% of the time. Its signal reaches up to three rooms away, counted across and down.", g: "Works 90% of the time, and takes one extra tick to shut. It only catches someone who hasn't passed it yet." }[sel.p]}</p>${g.t ? `<p class="sub">Full-price moves left tonight: ${Math.max(0, BP.moves - g.moved)}. After those, taking a part out gives half back.</p>` : ""}`;
+  if ($("ssD")) { $("ssD").onclick = () => { sel.i = null; act(["d", i]); }; $("ssK").onclick = () => { sel.i = null; playBp(); }; }
+  document.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { sel.p = b.dataset.p; sel.m = null; playBp(); });
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const j = +b.dataset.n; sel.m = null; if (g.b[j]) { sel.i = sel.i === j ? null : j; playBp(); return; } sel.i = null; if (g.cash < PART[sel.p].c) { sel.m = `A ${PART[sel.p].n.toLowerCase()} costs $${PART[sel.p].c}, and you have $${g.cash}.`; playBp(); return; } act(["p", sel.p, j]); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  $("pGo").textContent = "Run the night"; $("pGo").onclick = () => act(["n"]);
+  $("pChartH").textContent = "Your chance of catching them"; chart($("pChart"), g.hist.length > 1 ? [{ name: "Catch them", vals: g.hist.map(h => Math.round(h.c)), color: "var(--s1)" }, { name: "False alarm", vals: g.hist.map(h => Math.round(h.f)), color: "var(--s2)" }] : [], { xlabel: "night" });
+};
+PLAY.bp = playBp; NAIVE.bp = "build once";
+COACH.bp = g => { const a = bpPick(g); return a[0] === "n" ? "The expert would <b>run the night</b>. Nothing it can afford or move adds enough." : a[0] === "d" ? `The expert would <b>take out the ${PART[g.b[a[1]]].n.toLowerCase()} in ${RN(a[1])}</b> and put it somewhere better. They already know where things were, and an old memory can send them the wrong way.` : `The expert would put a <b>${PART[a[1]].n.toLowerCase()}</b> in <b>${RN(a[2])}</b>. ${{ s: "A chain can't start until something notices them, and any room they're likely to use is a good place.", r: "A second path for the signal keeps the chain alive when a part fails or gets cut.", g: "It's far enough along for the signal to get there first." }[a[1]]}`; };
+NUDGE.bp = g => { const B = Object.values(g.b), n = p => B.filter(x => x === p).length; if (!B.length) return "Start where they're likely to walk. The numbers in the rooms show it."; const q = bpChance(g, bpLive(g)), cut = bpCut(g); if (cut >= 0 && bpChance(g, g.b).all > q.all + 0.25) return "Tonight's cut takes out most of your trap. Is there a second path for the signal?"; if (n("s") && n("g") && q.all < 0.02) return "Your chain never shuts a gate in time. Move the gate further along, or get a relay closer to the sensor."; if (q.f > 0.2) return `Your chance of a false alarm is ${pct(q.f)}. Each extra sensor adds to it.`; if (n("g") === 1) return "Everything depends on one gate, and they'll remember where it is."; return null; };
+GAUGES.bp = g => { const H = g.hist, a = mean(H.slice(0, 2).map(h => h.c)), z = mean(H.slice(-2).map(h => h.c)); return [
+  { name: "Average chance of a catch", v: mean(H.map(h => h.c)), good: 78, ok: 55, hi: true, show: Math.round(mean(H.map(h => h.c))) + "%", dir: "Ideally above 78%.", why: "The trap you built, whatever the luck." },
+  { name: "Last two nights against the first two", v: z - a, good: -8, ok: -25, hi: true, show: `${Math.round(a)}% at first, ${Math.round(z)}% at the end`, dir: "Ideally it holds up.", why: "They learn every night. A trap that never changes gets worse." },
+  { name: "Worst night", v: Math.min(...H.map(h => h.c)), good: 65, ok: 35, hi: true, show: Math.round(Math.min(...H.map(h => h.c))) + "%", dir: "Ideally above 65%.", why: "Usually the night they cut a part everything depended on." },
+  { name: "Chance of a false alarm, on average", v: mean(H.map(h => h.f)), good: 14, ok: 25, hi: false, show: Math.round(mean(H.map(h => h.f))) + "%", dir: "Ideally under 14%.", why: "Shutting the building for nothing costs points, too." }]; };
+REVEAL.bp = g => { const X = runBot("bp", g.seed, "expert"), l = g.log[g.log.length - 1], x = X.log[X.log.length - 1]; $("dRevealH").textContent = "Your building and the expert's"; $("dReveal").innerHTML = `<p style="margin-top:0">You caught them on <b>${g.log.filter(e => e.hit).length} of ${BP.nights}</b> nights. The traps you built should have caught them about ${g.log.reduce((s, e) => s + e.q.all, 0).toFixed(1)} times.</p><div id="dBp" class="chart"></div><h3>Your last night</h3>${bpMap(g, l.b, { e: l })}<h3>The expert's last night</h3>${bpMap(X, x.b, { e: x })}<details><summary>Every night</summary><ul>${g.log.map(e => `<li>${bpTell(g, e)}</li>`).join("")}</ul></details>`; chart($("dBp"), [{ name: "You", vals: g.hist.map(q => Math.round(q.c)), color: "var(--s1)" }, { name: "Expert", vals: X.hist.map(q => Math.round(q.c)), color: "var(--s4)" }], { xlabel: "night" }); };
+LESSON.bp = g => { const w = g.log.filter(e => e.cut >= 0).length; return `<p>${w ? `They cut a part on ${w === 1 ? "one night" : w + " nights"}. ` : ""}On the first night, almost any quick chain works. After that, the building is being studied. The expert gives the signal more than one way through, so that losing one part doesn't sink the trap, and spreads its gates over several ways in. It also keeps adding parts as they learn. Moving parts helps much less here: over 40 test buildings, an expert that never moved anything did almost as well.</p><p><b>Carry this out:</b> look at a defense you rely on and ask which one part you'd remove if you wanted it to fail. Then ask what would still work without it.</p>`; };
 
 function chart(el, series, o) {
   o = o || {};
