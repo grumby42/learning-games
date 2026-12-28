@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Reset</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0007Z | SHIPPED: 2026-12-28T00:07:35Z -->
+<meta name="build-id" content="ARCD-20261228-0007Z">
+<meta name="shipped-utc" content="2026-12-28T00:07:35Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -145,7 +145,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 @keyframes flash{50%{background:#7a1010}}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .do{width:100%;text-align:left;margin-bottom:8px;display:block !important;padding:12px}
 .cat{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-right:6px;background:var(--chip);color:var(--ink2)}
-.cat.aviate{background:#1f7a3a;color:#fff}.cat.navigate{background:#2a78d6;color:#fff}.cat.communicate{background:#8a5cf6;color:#fff}.cat.checklist{background:#b07800;color:#fff}.cat.reflex{background:var(--bad);color:#fff}.cat.reset{background:var(--ink);color:var(--bg)}
+.cat.safety{background:#1f7a3a;color:#fff}.cat.look{background:#2a78d6;color:#fff}.cat.talk{background:#8a5cf6;color:#fff}.cat.act{background:#b07800;color:#fff}.cat.aviate{background:#1f7a3a;color:#fff}.cat.navigate{background:#2a78d6;color:#fff}.cat.communicate{background:#8a5cf6;color:#fff}.cat.checklist{background:#b07800;color:#fff}.cat.reflex{background:var(--bad);color:#fff}.cat.reset{background:var(--ink);color:var(--bg)}
 .do.best{box-shadow:inset 0 0 0 2px var(--good)}
 .clock{font-variant-numeric:tabular-nums;color:var(--ink2);font-size:13px}
 .calm{text-align:center;padding:24px 8px;color:var(--ink2)}
@@ -156,6 +156,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.panel.gnd .v{font-size:15.5px;line-height:1.25;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -165,12 +166,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 <section data-tab="home">
   <div class="card">
     <h2>The moment it goes wrong</h2>
-    <p class="sub" style="margin:0">Every emergency starts with a jolt: a horn, a silence, a needle falling, a shout. For a few seconds your body takes over. Your heart races, your view narrows, and your hands want to do the first thing that comes to mind. This game trains what comes next: get the airplane flying if it needs you this second, reset your head, then work the problem the expected way, staying ahead of the aircraft. Each mission is one emergency, three times, on different days. 1000 means you matched a calm, well-trained pilot facing the same situations.</p>
+    <p class="sub" style="margin:0">Every emergency starts with a jolt: a horn, a silence, a needle falling, a shout. For a few seconds your body takes over. Your heart races, your view narrows, and your hands want to do the first thing that comes to mind. This game trains what comes next: get the airplane flying if it needs you this second, reset your head, then work the problem the expected way, staying ahead of the aircraft. Three more drills use the same skill on the ground. Each mission is one emergency, three times, on different days. 1000 means you matched a calm, well-trained pilot facing the same situations.</p>
   </div>
   <div class="card" id="mList"></div>
   <div class="card"><h2>Advisor</h2><p class="sub" style="margin-top:0">Runs with the Coach on are saved on a separate "assisted" scoreboard. Nobody coaches you during the startle itself.</p><div class="chips" id="advChips"></div><p class="sub" id="advDesc" style="margin-bottom:0"></p></div>
   <div class="card"><h2>Seed</h2><div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div><p class="sub" id="seedNow" style="margin-bottom:0"></p></div>
-  <p class="sub" style="text-align:center">Training game, not a flight manual. The aircraft are generic and the numbers are simplified game values. Always fly your POH/AFM and your instructor's procedures.</p>
+  <p class="sub" style="text-align:center">Training game, not a flight manual. The aircraft are generic and the numbers are simplified game values. Always fly your POH/AFM and your instructor's procedures. The three drills on the ground are simplified too, and don't replace first aid or safety training.</p>
 </section>
 
 <section data-tab="play" class="hide">
@@ -205,7 +206,15 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>Unreliable airspeed</summary><p>If the airplane was flying fine a moment ago, it almost certainly still is; the instrument is what failed. Hold the pitch and power you know, then cross-check attitude, altimeter, vertical speed, GPS groundspeed and RPM. Turn on pitot heat and get out of the icing. In the Air France 447 accident (2009), the crew lost reliable airspeed when the pitot probes iced at cruise altitude. They didn't apply the unreliable-airspeed procedure, made sustained nose-up inputs, and never identified the stall, though the stall warning sounded for nearly a minute.</p></details>
     <details><summary>Hot-air balloon: wires ahead</summary><p>Avoiding power lines is the best protection. If contact looks possible, decide early: climb over only if you're certain to clear, or vent and land short. Contact below the envelope's equator is the most dangerous. Secure the fuel and put the pilot lights out before ground or wire contact. Burner heat takes a few seconds to turn into lift, so a late burn may not arrive in time. (Guidance from an FAA-published article on balloon power-line safety; your flight manual and instructor take precedence.)</p></details>
   </div>
+  <div class="card"><h2>Three shocks on the ground</h2>
+    <details><summary>First at a crash</summary><p>Road safety and first aid advice in the UK starts with danger to you: watch for traffic, fire and leaks, use hazard lights, and switch engines off. Then call for help early, even if you aren't sure how serious it is. Start with people who are silent or not responding. If someone isn't breathing, start CPR. If they're bleeding heavily, press firmly on the wound. If they're unconscious but breathing, put them on their side in the recovery position. Don't move anyone unless they're in immediate danger, such as from fire or traffic. The number there is 999; the drill uses 911.</p></details>
+    <details><summary>The family emergency call</summary><p>The US Federal Trade Commission warns about callers who pretend to be a relative in trouble and need money at once, often by wire transfer, cryptocurrency, payment app or gift card. Some now copy the relative's voice from a short clip. Its advice is to resist the pressure, hang up, and call the person on a number you know is right. If you can't reach them, try someone else in the family, even if you were told to keep it secret.</p></details>
+    <details><summary>When a room turns hostile</summary><p>CISA, the US cyber and infrastructure security agency, teaches four steps: recognize, assess, de-escalate, report. Stand off to the side, keep your hands open and in view, keep your distance, and don't touch. Speak slowly and quietly. It suggests "I can see that you are upset" instead of "Calm down", and "I want to help, what can I do?" instead of "I can't help you". Clenched fists, shaking, fast breathing or someone moving into your space can mean violence is close. Then leave, and get help.</p></details>
+  </div>
   <div class="card"><h2>Sources</h2><ul class="sub">
+    <li>nidirect, <a href="https://www.nidirect.gov.uk/node/5150" target="_blank" rel="noopener">First aid on the road</a>, and Safe Driving for Life, <a href="https://www.safedrivingforlife.info/blog/cars/what-to-do-in-the-first-5-minutes/" target="_blank" rel="noopener">What to do in the first 5 minutes</a>.</li>
+    <li>FTC, <a href="https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money" target="_blank" rel="noopener">Scammers use fake emergencies to steal your money</a>.</li>
+    <li>CISA, De-escalation Series: <a href="https://www.cisa.gov/sites/default/files/2025-09/De-escalation_Series_2-Assess_508_202509.pdf" target="_blank" rel="noopener">Assess</a> and <a href="https://www.cisa.gov/sites/default/files/2025-09/De-escalation_Series_3-De-escalate_508_202509.pdf" target="_blank" rel="noopener">De-escalate</a>.</li>
     <li>FAA, <a href="https://www.faa.gov/documentlibrary/media/advisory_circular/ac_120-109a.pdf" target="_blank" rel="noopener">AC 120-109A</a>, <i>Stall Prevention and Recovery Training</i>: definitions of startle and surprise; the stall recovery template.</li>
     <li>Landman, A. et al. (2020). <a href="https://research.tudelft.nl/en/publications/the-effectiveness-of-a-mnemonic-type-startle-and-surprise-managem/" target="_blank" rel="noopener">The effectiveness of a mnemonic-type startle and surprise management procedure for pilots</a>. <i>International Journal of Aerospace Psychology</i>.</li>
     <li>BEA final report on Air France flight 447 (2012), <a href="https://avweb.com/news/air-france-flight-447-final-report/" target="_blank" rel="noopener">as summarised by AVweb</a>.</li>
@@ -222,7 +231,8 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Time moves in beats (4 seconds in the airplane missions except 2 seconds for the stall warning, and 3 seconds in the balloon). Each choice takes one beat, and the aircraft keeps flying while you think, including during a Reset. Each emergency begins with up to three startled beats, with a blurred panel and reflex options only, until you Reset or it passes. Engine failure: climb-attitude airspeed falls about 10 kt a beat after the engine stops, and below 52 kt the wing stalls; the glide is 68 kt at about 700 ft/min, with a glide ratio of about 9:1; turning costs height; a quick fuel-selector check restarts the engine on about three days in ten. Stall warning: the stall speed rises with bank angle (47 kt wings level); nose-down recovery gains speed and costs height; flaps raised before a positive climb cost height. Unreliable airspeed: the indicator falls to zero while the airplane is fine; changing pitch changes real speed and altitude; overspeed above 163 kt or stall below 52 kt ends the flight; pitot heat clears the probe after three beats. Balloon: descending at about 400 ft/min; a burn turns into lift over the following beats, building to about 600 ft/min up; venting brings the descent to at most about 1,500 ft/min. Each flight scores the outcome (up to about 600) plus procedure (up to 300). The expert follows the priority rules in Learn; in the balloon it looks ahead to choose between climbing and landing short.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Time moves in beats (4 seconds in the airplane missions except 2 seconds for the stall warning, and 3 seconds in the balloon). Each choice takes one beat, and the aircraft keeps flying while you think, including during a Reset. Each emergency begins with up to three startled beats, with a blurred panel and reflex options only, until you Reset or it passes. Engine failure: climb-attitude airspeed falls about 10 kt a beat after the engine stops, and below 52 kt the wing stalls; the glide is 68 kt at about 700 ft/min, with a glide ratio of about 9:1; turning costs height; a quick fuel-selector check restarts the engine on about three days in ten. Stall warning: the stall speed rises with bank angle (47 kt wings level); nose-down recovery gains speed and costs height; flaps raised before a positive climb cost height. Unreliable airspeed: the indicator falls to zero while the airplane is fine; changing pitch changes real speed and altitude; overspeed above 163 kt or stall below 52 kt ends the flight; pitot heat clears the probe after three beats. Balloon: descending at about 400 ft/min; a burn turns into lift over the following beats, building to about 600 ft/min up; venting brings the descent to at most about 1,500 ft/min. Each flight scores the outcome (up to about 600) plus procedure (up to 300). The expert follows the priority rules in Learn; in the balloon it looks ahead to choose between climbing and landing short.</p>
+    <p class="sub">The three drills on the ground work the same way, with a beat standing for about a minute at the crash, 15 seconds on the call and 10 seconds in the room. At the crash, the driver loses 5 to 12 points of 100 a beat until someone does the right thing for them, an ambulance takes 7 beats from your call or 6 if a bystander calls, unprotected traffic hits the scene after 3 to 6, and about a third of crashes start to smoke. About a third of the calls really are from Sam. In about four visits in ten, the person is dangerous and calm words work much less well. All of these numbers are invented. Real people are less predictable, and real calls and crashes don't come with a score.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -452,12 +462,98 @@ const WR = {
   expert(s, v) { if (s.decidedAt == null) return this.plan(s, v); if (!s.ripped && s.burns.length && s.beat - s.burns[s.burns.length - 1] < 2 && s.burns.length < 3 && (s.alt < this.wireH + 60)) return "burn"; if (!s.secured && (s.ripped || s.alt < 60)) return "secure"; if (!s.briefed) return "brief"; if (!s.secured) return "secure"; return s.ripped ? "holdvent" : "coast"; }
 };
 
-const SCN = { ef: EF, sh: SH, na: NA, wr: WR };
+// ---------- 5. First at a car crash ----------
+const CR = {
+  dt: 60, rate: { bleed: 9, breath: 12, airway: 5 }, ride: 7,
+  make(r) { const q = ["bleed", "breath", "airway"][Math.floor(r() * 3)]; return { q, car: 3 + Math.floor(r() * 4), fire: r() < 0.35 ? 7 + Math.floor(r() * 3) : 0, helper: r() < 0.5 }; },
+  init() { return { life: 100, safe: false, called: null, looked: false, loud: false, treated: false, moved: false, warm: false, hit: false, beat: 0, firstAct: null, acts: [], end: null }; },
+  startleActs: [["run", "Run straight to the cars"], ["drag", "Pull the driver out"], ["park", "Stop well back, hazard lights on"]],
+  acts(s, v) { if (s.end) return []; const L = [];
+    if (!s.safe) L.push(["park", "Make it safe: car well back, hazard lights on, their engines off", "safety"]);
+    if (s.called == null) { L.push(["call", "Call 911: where, how many cars, how many hurt", "talk"]); if (v.helper) L.push(["send", "Point at one bystander: \"You, call 911 and tell me when they answer\"", "talk"]); }
+    if (!s.looked) L.push(["look", "Check everyone, starting with the ones who are quiet", "look"]);
+    if (!s.loud) L.push(["loud", "Go to the passenger who's shouting", "act"]);
+    if (s.looked && !s.treated) L.push(...{ bleed: [["press", "Press hard on the wound with the cleanest cloth you have", "act"]], breath: [["cpr", "Start CPR: hard and fast in the center of the chest", "act"]], airway: [["tilt", "Open the airway and roll them onto their side", "act"]] }[v.q]);
+    if (!s.moved) L.push(["drag", "Get the driver out of the car", "act"]);
+    L.push(["stay", s.treated ? "Keep going, and talk to them" : "Keep them warm and talk to them", "act"]); return L; },
+  step(s, v, k) {
+    if (s.firstAct == null) s.firstAct = k; s.acts.push(k); const b = s.beat++;
+    if (k === "park") s.safe = true; else if (k === "call") s.called = b; else if (k === "send") { s.called = b - 1; s.sent = true; } else if (k === "look") s.looked = true; else if (k === "loud" || k === "run") { if (k === "loud") s.loud = true; }
+    else if (k === "drag") { s.moved = true; if (!(v.fire && s.looked)) { s.life -= 20; s.badMove = true; } } else if (["press", "cpr", "tilt"].includes(k)) s.treated = true; else if (k === "stay") s.warm = true;
+    s.life -= s.treated ? (v.q === "breath" ? 2 : 0) : this.rate[v.q];
+    if (!s.safe && !s.hit && s.beat >= v.car) { s.hit = true; s.life -= 35; }
+    if (v.fire && s.beat >= v.fire && !s.moved) { s.life = 0; s.burnt = true; }
+    if (s.life <= 0) { s.life = 0; s.end = "lost"; } else if (s.called != null && s.beat >= s.called + this.ride) s.end = "help"; else if (s.beat >= 15) { s.life = Math.max(0, s.life - 30); s.end = "late"; }
+  },
+  outcome(s, v) {
+    const who = { bleed: "bleeding heavily", breath: "not breathing", airway: "unconscious, with a blocked airway" }[v.q], out = Math.round(clamp(6.6 * s.life, 0, 600)); let why = `The quiet one, the driver, was ${who}. `;
+    why += s.burnt ? "The smoke turned to fire before anyone got the driver out." : s.end === "lost" ? (s.treated ? "Help for them came too late." : "Nobody helped them in time.") : s.end === "late" ? "Nobody called, and help was a long time coming." : s.treated ? "You kept them alive until the ambulance came." : "They were barely alive when the ambulance came."; if (s.hit) why += " Another car ran into the scene before anyone had made it safe.";
+    const at = k => s.acts.indexOf(k), notes = [], add = (p, t, ok) => { notes.push([t, ok]); return ok ? p : 0; }; let proc = 0;
+    proc += add(100, "Made the scene safe before helping anyone", s.safe && s.acts.slice(0, at("park")).every(k => k === "reset" || k === "call" || k === "send"));
+    proc += add(80, "Called for help in the first few minutes", s.called != null && s.called <= 3); proc += add(60, "Checked the quiet one before going to the loud one", at("look") >= 0 && (at("loud") < 0 || at("loud") > at("look")));
+    proc += add(60, v.fire ? "Moved the driver because of the smoke, and only then" : "Didn't move anyone who could stay put", v.fire ? s.moved && !s.badMove : !s.moved); return { out, proc, why, notes };
+  },
+  expert(s, v) { if (!s.safe) return "park"; if (s.called == null) return v.helper ? "send" : "call"; if (!s.looked) return "look"; if (v.fire && !s.moved && s.beat >= v.fire - 2) return "drag"; if (!s.treated) return { bleed: "press", breath: "cpr", airway: "tilt" }[v.q]; if (v.fire && !s.moved) return "drag"; return "stay"; }
+};
+
+// ---------- 6. The call ----------
+const PH = {
+  dt: 15,
+  make(r) { return { real: r() < 0.35, picks: r() < 0.5, knows: r() < 0.5, clone: r() < 0.5, sum: 100 * Math.round(8 + 40 * r()) }; },
+  init() { return { on: true, known: null, paid: false, stopped: false, told: false, asked: false, tried: false, fam: false, done: null, beat: 0, firstAct: null, acts: [], end: null, off: null }; },
+  startleActs: [["pay", "\"I'll send it right now!\""], ["obey", "Stay on the line and do what they say"], ["hang", "\"I'll call you right back.\" Hang up"]],
+  acts(s, v) { if (s.end) return []; const L = [];
+    if (s.on) { L.push(["hang", "Say you'll call back, and hang up", "safety"]); if (!s.asked) L.push(["ask", "Ask something only Sam would know", "look"]); if (!s.told) L.push(["tell", "Tell them where you bank and what you can send", "talk"]); }
+    else { if (!s.tried) L.push(["sam", "Call Sam on the number you've always used", "look"]); if (!s.fam) L.push(["fam", "Call someone who'd know where Sam is", "talk"]); if (s.known == null) L.push(["look", "Look up the police station yourself and ring it", "look"]); if (s.known == null) L.push(["redial", "Call back the number that just rang you", "talk"]); if (s.known === "scam") L.push(["report", "Report it, and warn the family", "talk"]); if (s.known === "real") L.push(["help", "Sam really does need you. Help", "act"]); }
+    if (s.paid && !s.stopped) L.push(["bank", "Call your bank and try to stop the payment", "act"]); if (!s.paid && s.known !== "scam") L.push(["pay", "Send the money", "act"]); return L; },
+  learn(s, v) { s.known = v.real ? "real" : "scam"; },
+  step(s, v, k) {
+    if (s.firstAct == null) s.firstAct = k; s.acts.push(k); s.beat++; const b = s.beat;
+    if (k === "pay") s.paid = b; else if (k === "hang") { if (s.on) { s.on = false; if (s.off == null) s.off = b; } } else if (k === "ask") s.asked = true; else if (k === "tell" || k === "obey") s.told = s.told || k === "tell";
+    else if (k === "sam") { s.tried = true; if (v.picks) this.learn(s, v); } else if (k === "fam") { s.fam = true; if (v.knows) this.learn(s, v); } else if (k === "look") { s.beat++; this.learn(s, v); } else if (k === "redial") s.on = true; else if (k === "bank") s.stopped = s.beat - s.paid <= 4 ? "yes" : "no"; else if (k === "report") s.end = "scam"; else if (k === "help") s.end = "real";
+    if (!s.end && s.beat >= 14) s.end = "open"; if (!s.end && s.paid && v.real) s.end = "paidreal";
+  },
+  outcome(s, v) {
+    let out, why; const slow = 15 * Math.max(0, s.beat - 6), money = `$${v.sum.toLocaleString()}`;
+    if (v.real) { if (s.end === "real") { out = 600 - slow; why = "It was really Sam, on a borrowed phone. You made sure, and then you helped."; } else if (s.end === "paidreal") { out = 330; why = `It happened to be Sam. You sent ${money} without knowing that, and it would have gone just as easily to a thief.`; } else { out = 200; why = "It was really Sam, and Sam never heard back from you."; } }
+    else if (s.paid) { out = s.stopped === "yes" ? 220 : 0; why = `It was a scam${v.clone ? ", with a copy of Sam's voice" : ""}. ${s.stopped === "yes" ? `You sent ${money}, but the bank caught most of it.` : `The ${money} is gone.`}`; } else if (s.end === "scam") { out = 600 - slow; why = `It was a scam${v.clone ? ", with a copy of Sam's voice" : ""}. Sam was fine the whole time.`; } else { out = 300; why = "It was a scam. You didn't pay, but you never found out for sure."; }
+    const notes = [], add = (p, t, ok) => { notes.push([t, ok]); return ok ? p : 0; }; let proc = 0;
+    proc += add(100, "Got off the line within 30 seconds", s.off != null && s.off <= 2); proc += add(100, "Checked with a number you already had or looked up", s.known != null); proc += add(50, "Gave nothing away", !s.told && !s.paid); proc += add(50, v.real ? "Helped once you knew" : "Reported it and warned the family", s.end === (v.real ? "real" : "scam")); return { out: Math.max(0, out), proc, why, notes };
+  },
+  expert(s) { if (s.paid && !s.stopped) return "bank"; if (s.known === "scam") return s.on ? "hang" : "report"; if (s.known === "real") return s.on ? "hang" : "help"; if (s.on) return "hang"; if (!s.tried) return "sam"; if (!s.fam) return "fam"; return "look"; }
+};
+
+// ---------- 7. The room turns ----------
+const RM = {
+  dt: 10,
+  make(r) { return { a: Math.round(52 + 18 * r()), danger: r() < 0.4, crowd: r() < 0.6 }; },
+  init(v) { return { a: v.a, space: false, looked: false, seen: false, heard: false, others: !v.crowd, sec: false, bad: 0, peak: v.a, beat: 0, firstAct: null, acts: [], end: null }; },
+  startleActs: [["calm", "\"CALM DOWN!\""], ["block", "Square up and stand in their way"], ["space", "Step back and to the side, hands open"]],
+  acts(s, v) { if (s.end) return []; const L = [];
+    if (!s.space) L.push(["space", "Step back and to the side, hands open and in view", "safety"]); if (!s.looked) L.push(["look", "Look for danger signs, and for the way out", "look"]); if (!s.others) L.push(["others", "Quietly ask a coworker to move people out", "talk"]); if (!s.sec) L.push(["sec", "Signal for security", "talk"]);
+    L.push(["say", "\"I can see that you're upset.\"", "talk"], ["listen", "Let them finish. Nod, and don't interrupt", "act"], ["offer", "\"I want to help. What can I do?\"", "talk"], ["rule", "Explain the policy again", "talk"], ["calm", "\"You need to calm down.\"", "talk"], ["touch", "Put a hand on their arm", "act"], ["leave", "Leave the room and get help", "safety"]); return L; },
+  step(s, v, k) {
+    if (s.firstAct == null) s.firstAct = k; s.acts.push(k); s.beat++; const n = s.acts.filter(x => x === k).length, w = v.danger ? 0.3 : 1; let d = v.danger ? 7 : 3;
+    if (k === "space") { s.space = true; d -= 8; } else if (k === "look") s.looked = true; else if (k === "others") { s.others = true; d -= 5; } else if (k === "sec") s.sec = true;
+    else if (k === "say") { d -= (n === 1 ? 15 : 5) * w; s.seen = true; } else if (k === "listen") { d -= (s.seen ? 17 : 10) * w * (n > 3 ? 0.4 : 1); s.heard = true; } else if (k === "offer") d += s.heard ? -20 * w * (n > 2 ? 0.4 : 1) : 6;
+    else if (k === "calm") { d += 14; s.bad++; } else if (k === "block") { d += 14; s.bad++; } else if (k === "rule") { d += 9; s.bad++; } else if (k === "touch") { d += 26; s.bad++; } else if (k === "leave") { s.end = "left"; return; }
+    if (["say", "listen", "offer"].includes(k) && !s.space) d += 5; s.a = clamp(s.a + d, 0, 100); s.peak = Math.max(s.peak, s.a); if (s.a >= 100) s.end = "hurt"; else if (s.a <= 20) s.end = "calm"; else if (s.beat >= 15) s.end = "stuck";
+  },
+  outcome(s, v) {
+    let out, why; if (s.end === "hurt") { out = s.space ? 90 : 0; why = `They lashed out${s.space ? ", but you had room to get away" : ", and you were within reach"}.`; } else if (s.end === "calm") { out = 600 - Math.round(2 * Math.max(0, s.peak - 75)); why = "They sat down and told you what had really gone wrong."; }
+    else if (s.end === "left") { out = v.danger ? 600 - (s.others ? 0 : 150) - (s.sec ? 0 : 60) : 330; why = v.danger ? `This one wasn't going to end with words. You got out${s.others ? " and nobody was hurt" : ", but people were still in the room with them"}.` : "Nobody was hurt. They weren't dangerous, though, just at the end of their rope, and nobody listened."; } else { out = 260; why = "It went around in circles until they stormed out."; }
+    const notes = [], add = (p, t, ok) => { notes.push([t, ok]); return ok ? p : 0; }, talk = s.acts.findIndex(x => ["say", "listen", "offer", "rule"].includes(x)), sp = s.acts.indexOf("space"); let proc = 0;
+    proc += add(90, "Made space before talking", sp >= 0 && (talk < 0 || sp < talk)); proc += add(70, "Looked for danger signs", s.looked); proc += add(80, "Didn't order, argue, touch or block", !s.bad); proc += add(60, "Got others out of the way", s.others); return { out, proc, why, notes };
+  },
+  expert(s, v) { if (!s.space) return "space"; if (!s.looked) return "look"; if (!s.others) return "others"; if (v.danger) return s.sec || s.a > 84 ? "leave" : "sec"; if (!s.seen) return "say"; if (!s.heard) return "listen"; return s.acts.filter(x => x === "offer").length < 2 ? "offer" : "listen"; }
+};
+
+const SCN = { ef: EF, sh: SH, na: NA, wr: WR, cr: CR, ph: PH, rm: RM };
 // reflexes that make things worse in each emergency
-const WRONG = { ef: ["climb", "turnback"], sh: ["pull", "poweronly"], na: ["dive", "pull", "power"], wr: ["shout"] };
+const WRONG = { ef: ["climb", "turnback"], sh: ["pull", "poweronly"], na: ["dive", "pull", "power"], wr: ["shout"], cr: ["run", "drag"], ph: ["pay", "obey"], rm: ["calm", "block"] };
 const RS = { per: 3 };
 // a mission = three seeded variants of one emergency. Each starts startled: narrowed view, reflex options, until you Reset.
-function rsNew(m, seed) { const r = rng(seed * 101 + { ef: 1, sh: 2, na: 3, wr: 4 }[m]), S = SCN[m]; const vars = Array.from({ length: RS.per }, () => S.make(r)); const g = { kind: "rs", m, seed, vars, k: 0, rec: [], over: false }; rsStart(g); return g; }
+function rsNew(m, seed) { const r = rng(seed * 101 + { ef: 1, sh: 2, na: 3, wr: 4, cr: 5, ph: 6, rm: 7 }[m]), S = SCN[m]; const vars = Array.from({ length: RS.per }, () => S.make(r)); const g = { kind: "rs", m, seed, vars, k: 0, rec: [], over: false }; rsStart(g); return g; }
 function rsStart(g) { const S = SCN[g.m]; g.st = S.init(g.vars[g.k]); g.startle = STARTLE_BEATS; g.resetAt = null; g.trace = []; }
 function rsActs(g) { const S = SCN[g.m], v = g.vars[g.k];
   if (g.startle > 0) { const L = S.startleActs.map(([k, l]) => [k, l, "reflex"]), r = rng(g.seed * 13 + g.k * 7 + 5);   // order shuffled per flight, so position is no clue
@@ -481,7 +577,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "reset.v1";
+const BUILD = "ARCD-20261228-0007Z", STAMP = "2026-12-28T00:07:35Z", KEY = "reset.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -518,7 +614,14 @@ const MIS = {
   na: { icon: "🌫️", name: "The needle drops", tag: "In cloud, the airspeed falls to zero." },
   wr: { icon: "🎈", name: "Wires!", tag: "A hot-air balloon, low and descending, with power lines ahead." }
 };
-const ORDER = ["ef", "sh", "na", "wr"];
+Object.assign(MIS, {
+  cr: { icon: "🚗", name: "First on the scene", tag: "Two cars, one crash, and nobody else is helping." },
+  ph: { icon: "📞", name: "The call", tag: "Someone you love is in trouble, and they need money now." },
+  rm: { icon: "🗣️", name: "The room turns", tag: "A visitor starts shouting, and everyone looks at you." }
+});
+const ORDER = ["ef", "sh", "na", "wr", "cr", "ph", "rm"];
+// the drills on the ground use their own words for a "flight"
+const GND = { cr: "Scene", ph: "Call", rm: "Visit" }, isG = m => m in GND, UW = m => GND[m] || "Flight", uw = m => UW(m).toLowerCase(), PRO = m => isG(m) ? "expert" : "trained pilot", clk = (m, b) => { const t = b * SCN[m].dt; return m === "cr" ? t / 60 + " min" : t + " s"; };
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -526,7 +629,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${"flight " + Math.min(G.k + 1, RS.per) + " of " + RS.per} · ${ADV[c.adv][0].toLowerCase()}` : "startle · reset · fly the airplane"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${uw(c.m) + " " + Math.min(G.k + 1, RS.per) + " of " + RS.per} · ${ADV[c.adv][0].toLowerCase()}` : "startle · reset · fly the airplane"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -557,22 +660,31 @@ const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${
 // ===== the flights =====
 let PRE = true, KPREV = -1, SHOWOUT = false, TRIG = null, TOUCHED = false;
 document.addEventListener("pointerdown", () => { TOUCHED = true; }, { once: true });
-const ALARM = { ef: "ENGINE QUIT", sh: "STALL WARNING", na: "AIRSPEED 0", wr: "WIRES!" };
+const ALARM = { ef: "ENGINE QUIT", sh: "STALL WARNING", na: "AIRSPEED 0", wr: "WIRES!", cr: "CRASH AHEAD", ph: "\"IT'S SAM. HELP ME.\"", rm: "\"WHO'S IN CHARGE HERE?\"" };
 const CALM = {
   ef: v => `Full power, climbing out at 74 kt. The runway is behind you. Passing ${v.alt - 150} feet…`,
   sh: v => `Turning base to final, ${v.alt} ft, a little slow. The runway slides into view…`,
   na: v => `In cloud at ${v.alt.toLocaleString()} ft, autopilot off, light rime on the wings. Cruise power, level. All quiet…`,
-  wr: v => `A lovely morning flight, descending toward a landing field at ${v.alt} ft, drifting at ${Math.round(v.gs / 1.69)} kt. A passenger points at the scenery…` };
+  wr: v => `A lovely morning flight, descending toward a landing field at ${v.alt} ft, drifting at ${Math.round(v.gs / 1.69)} kt. A passenger points at the scenery…`,
+  cr: () => "A quiet two-lane road after rain. You're thinking about dinner. The car ahead rounds the bend…",
+  ph: () => "A slow afternoon. The phone rings, from a number you don't know. You pick up…",
+  rm: () => "Ten minutes to closing at the front desk. One visitor left in line, tapping a folder on the counter…" };
 function panel(g) {
   const s = g.st, v = g.vars[g.k], m = g.m, I = (k, val, bad) => `<div class="ins${bad ? " bad" : ""}"><div class="k">${k}</div><div class="v">${val}</div></div>`;
   if (m === "ef") return I("Altitude", Math.round(s.alt) + " ft", s.alt < 200) + I("Airspeed", Math.round(s.ias) + " kt", s.ias < 60) + I("Engine", "0 rpm", true) + I("Attitude", { climb: "climb", glide: "glide", turn: "turning", stretch: "nose high" }[s.mode], s.mode !== "glide");
   if (m === "sh") { const vs = SH.vs(s); return I("Altitude", Math.round(s.alt) + " ft", s.alt < 300) + I("Airspeed", Math.round(s.ias) + " kt", s.ias < vs + 4) + I("Bank", s.bank + "°", s.bank > 0) + I("Stalls at", Math.round(vs) + " kt") + I("Power", s.power ? "full" : "idle"); }
   if (m === "na") return I("Airspeed", NA.shown(s) + " kt", s.ind != null) + I("Attitude", (s.pitch > 0 ? "+" : "") + s.pitch + "° pitch", s.pitch !== 0) + I("Altitude", Math.round(s.alt).toLocaleString() + " ft", Math.abs(s.alt - v.alt) > 300) + I("GPS groundspeed", Math.round(s.tas + v.wind) + " kt") + I("Power", s.full ? "full" : "2,300 rpm");
+  if (m === "cr") return I("Scene", s.hit ? "hit again" : s.safe ? "protected" : "traffic coming", !s.safe || s.hit) + I("911", s.called == null ? "not called" : "on the way", s.called == null) + I("Driver", !s.looked ? "quiet" : s.treated ? "being helped" : { bleed: "bleeding badly", breath: "not breathing", airway: "out cold, snoring" }[v.q], !s.treated) + I("Passenger", s.loud ? "calmer" : "shouting") + (v.fire && s.looked ? I("Hood", s.moved ? "burning, clear of it" : "smoke", !s.moved) : "");
+  if (m === "ph") return I("Line", s.on ? "open" : "closed", s.on) + I("They want", `$${v.sum.toLocaleString()} now`, true) + I("Is it Sam?", s.known === "real" ? "yes" : s.known === "scam" ? "no" : "don't know", s.known == null) + I("Money", !s.paid ? "still yours" : s.stopped === "yes" ? "mostly stopped" : "sent", !!s.paid);
+  if (m === "rm") return I("Voice", s.a > 80 ? "screaming" : s.a > 55 ? "shouting" : s.a > 35 ? "loud" : "talking", s.a > 55) + I("Distance", s.space ? "two steps" : "arm's length", !s.space) + I("Hands", !s.looked ? "didn't notice" : v.danger ? "clenched fists" : "waving papers", s.looked && v.danger) + I("Others in the room", s.others ? "none" : "several", !s.others);
   const t = (v.dist - s.x) / v.gs; return I("Basket height", Math.round(s.alt) + " ft", s.alt < 45) + I("Vertical speed", Math.round(s.vz * 60) + " ft/min", s.vz < -3) + I("Wires ahead", Math.max(0, Math.round(v.dist - s.x)) + " ft") + I("Time to wires", t > 0 ? Math.round(t) + " s" : "—", t < 8) + I("Wire height", "40 ft");
 }
 function extra(g) {   // the known quantities a reset brings into view
   const s = g.st, v = g.vars[g.k];
   if (g.m === "ef" && !s.field) return `<p class="sub">Height needed to glide to each: ${v.fields.map(f => `${f.name}: about ${Math.round(EF.need(f))} ft`).join(" · ")} · runway behind you: about ${Math.round(v.rwyBack * 6076 / EF.ratio + 300)} ft including the turn.</p>`;
+  if (g.m === "cr") return !s.looked ? `<p class="sub">The passenger is shouting for help. You haven't heard the driver at all.</p>` : v.fire && !s.moved ? `<p class="sub">Smoke is coming from under the hood, and it's getting thicker.</p>` : "";
+  if (g.m === "ph") { const l = s.acts[s.acts.length - 1]; if (s.known) return `<p class="sub">${s.known === "real" ? "It's true. Sam's car broke down, and Sam is on a borrowed phone." : "Sam is fine, and has no idea what you're talking about."}</p>`; const T = { ask: v.real ? "\"Your dog's called Biscuit. Please, hurry!\"" : v.clone ? "\"Your dog's called Biscuit. Please, hurry!\" It sounds just like Sam. Then again, the dog is all over Sam's photos." : "\"There's no time for this! Don't you believe me?\"", sam: "It rings and rings. No answer.", fam: "They haven't heard from Sam since this morning.", redial: "The same voice picks up, more upset than before.", tell: "\"Good. Which bank? Stay on the line while you do it.\"" }; return `<p class="sub">${T[l] || (s.on ? "\"Don't tell anyone. Just send it, please.\"" : "It's quiet. The number is still on your screen.")}</p>`; }
+  if (g.m === "rm") return s.looked ? `<p class="sub">${v.danger ? "Fists tight, jaw set, breathing fast, and closer every time you look. The door behind you is clear." : "Red-eyed and loud, but the hands are open and the feet are planted. The door behind you is clear."}</p>` : "";
   if (g.m === "wr" && s.decidedAt == null) return `<p class="sub">A burn takes several seconds to turn into lift. You have about ${Math.max(0, Math.round((v.dist - s.x) / v.gs))} seconds before the wires.</p>`;
   return "";
 }
@@ -583,41 +695,47 @@ function playRS() {
   if (KPREV !== g.k) { KPREV = g.k; PRE = g.trace.length === 0; }
   const v = g.vars[g.k], m = g.m;
   if (PRE) {
-    $("playBody").innerHTML = `<div class="card"><span class="act">Flight ${g.k + 1} of ${RS.per}</span><div class="calm"><p style="font-size:17px">${esc(CALM[m](v))}</p><p class="sub">Keep your eyes on the screen.</p></div></div>`;
+    $("playBody").innerHTML = `<div class="card"><span class="act">${UW(m)} ${g.k + 1} of ${RS.per}</span><div class="calm"><p style="font-size:17px">${esc(CALM[m](v))}</p><p class="sub">Keep your eyes on the screen.</p></div></div>`;
     clearTimeout(TRIG); TRIG = setTimeout(() => { PRE = false; renderPlay(); const b = document.querySelector("#playBody .card"); if (b) b.classList.add("shake"); try { if (TOUCHED && navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {} }, window.__FAST ? 50 : 1600 + 2600 * Math.random());
     return;
   }
-  const startled = g.startle > 0, L = rsActs(g), sec = g.st.beat * SCN[m].dt, ex = !startled ? rsExpert(g).k : null;
+  const startled = g.startle > 0, L = rsActs(g), sec = clk(m, g.st.beat), ex = !startled ? rsExpert(g).k : null;
   const last = g.trace[g.trace.length - 1], lastLbl = last ? (last.k === "reset" ? "You reset." : "") : "";
   let nudge = "";
   if (adv() === "nudge" && !startled && last && !last.startled) { const cats = g.trace.filter(t => !t.startled).map(t => t.k); const lk = last.k;
+    if (m === "cr") nudge = !G.st.safe ? "Nobody has made the road safe. The next driver can't see this yet." : lk === "loud" ? "The loud one can breathe. Who hasn't made a sound?" : lk === "drag" && !v.fire ? "Moving someone can make an injury worse. It's for when staying put is more dangerous." : G.st.called == null ? "Nobody has called for help yet." : "";
+    if (m === "ph") nudge = G.st.paid && !G.st.stopped ? "Money that was only just sent can sometimes be stopped. Call the bank." : lk === "redial" ? "That number proves nothing. Use one you already had." : G.st.on ? "As long as you're on the line, they decide what happens next." : "";
+    if (m === "rm") nudge = lk === "calm" || lk === "rule" ? "That made it worse. People who feel unheard get louder." : lk === "touch" ? "Touching someone who's this upset can set them off." : !G.st.space ? "You're within arm's reach." : G.st.looked && v.danger && lk !== "leave" ? "These are signs of danger. Talking may not be enough here." : "";
     if ((lk === "mayday" || lk === "announce" || lk === "atc" || lk === "brief") && ((m === "ef" && G.st.mode !== "glide") || (m === "sh" && !G.st.cleared) || (m === "na" && G.st.pitch !== 0))) nudge = "You talked before the aircraft was under control. Aviate first.";
     else if (m === "ef" && G.st.mode === "climb") nudge = "The nose is still up and the airspeed is falling. Without an engine, that ends in a stall.";
     else if (m === "na" && (lk === "dive" || lk === "pull")) nudge = "The airplane was flying fine. The instrument failed, not the airplane.";
     else if (m === "sh" && lk === "pull") nudge = "Pulling raises the angle of attack. The stall warning wants the opposite."; }
-  $("playBody").innerHTML = `<div class="card ${startled ? "startled" : ""}"><span class="act">Flight ${g.k + 1} of ${RS.per}</span> <span class="clock">· ${sec} s</span>
+  $("playBody").innerHTML = `<div class="card ${startled ? "startled" : ""}"><span class="act">${UW(m)} ${g.k + 1} of ${RS.per}</span> <span class="clock">· ${sec}</span>
       <div class="alarm" role="alert">${ALARM[m]}</div>
-      <div class="panel">${panel(g)}</div>
-      ${startled ? `<p class="sub" style="margin:4px 0 0">Your heart is pounding and the panel is a blur.</p>` : `<p class="sub" style="margin:4px 0 0">${esc(lastLbl)} The panel is clear.</p>${extra(g)}`}</div>
+      <div class="panel${isG(m) ? " gnd" : ""}">${panel(g)}</div>
+      ${startled ? `<p class="sub" style="margin:4px 0 0">Your heart is pounding and ${isG(m) ? "you can't take it all in" : "the panel is a blur"}.</p>` : `<p class="sub" style="margin:4px 0 0">${esc(lastLbl)} ${isG(m) ? "You can see clearly now." : "The panel is clear."}</p>${extra(g)}`}</div>
     <div class="card">${L.map(([k, l, c]) => `<button class="ghost do${adv() === "coach" && k === ex ? " best" : ""}" data-k="${esc(k)}"><span class="cat ${c}">${c}</span>${esc(l)}</button>`).join("")}
       ${nudge ? note(`<b class="tag">Advisor</b>${esc(nudge)}`, "adv") : ""}
       ${!startled ? coachNote(coachWhy(g, ex)) : ""}
-      ${pace(g.k, RS.per, `flight ${g.k + 1} of ${RS.per}`, `${g.rec.length} done`)}</div>${quitHTML()}`;
+      ${pace(g.k, RS.per, `${uw(m)} ${g.k + 1} of ${RS.per}`, `${g.rec.length} done`)}</div>${quitHTML()}`;
   document.querySelectorAll(".do").forEach(b => b.onclick = () => { act({ k: b.dataset.k }); window.scrollTo({ top: 0 }); });
   wireQuit();
 }
 function coachWhy(g, k) {
   const m = g.m, s = g.st;
   const W = { nose: "Without the engine, the climb attitude bleeds airspeed fast. Glide attitude first, everything else second.", hold: m === "na" ? "Hold what was working. The airplane hasn't changed; only the indicator has." : "Keep flying the airplane while you work the problem.", trouble: "There's height for one quick check. Fuel selector, mixture, mags.", mayday: "The airplane is flying and a field is chosen. Now tell someone.", secure: "Before touchdown: fuel and ignition off, master off after the flaps, door unlatched.", recover: "Reduce the angle of attack: nose down, wings level, power. That's the most important action in any stall.", climb: "The warning is gone. Pitch for best rate and climb away.", flaps: "Positive climb established. Now the flaps can come up in stages.", announce: "Climbing and stable. Tell the traffic you're going around.", holdclimb: "Keep climbing straight ahead.", cross: "Prove which instrument is lying: attitude, altimeter, VSI, GPS groundspeed and RPM all agree that the airplane is fine.", heat: "Pitot heat clears the ice that caused this.", atc: "Under control. Now tell ATC what's happening.", exit: "Get out of the icing conditions.", burn: "There's time for heat to turn into lift and clear the wires with margin.", rip: "There isn't time for a burn to lift you clear. Get down before the wires.", holdvent: "Committed. Keep venting.", glideout: "Field chosen, call made, airplane secured. Fly the airplane all the way to the ground.", coast: "Climbing clear. Let the burn work.", brief: "Passengers need to know how to brace." };
+  Object.assign(W, m === "cr" ? { park: "The next car is the biggest danger on the road. A second crash helps nobody.", call: "Help takes minutes to arrive, so every minute before the call counts twice.", send: "Point at one person. When you ask a crowd, everyone waits for someone else. Now your hands are free.", look: "Someone who's shouting is breathing. Find the one who isn't making a sound.", press: "Firm, steady pressure on the wound, and don't let up.", cpr: "Not breathing means CPR now, until help takes over.", tilt: "Unconscious but breathing. Keep the airway open and roll them onto their side.", drag: "Normally you leave people where they are. Smoke is the exception.", stay: "They're being looked after. Stay, keep them warm, and keep talking." }
+    : m === "ph" ? { hang: "Nothing can be checked while they're talking. If it's really Sam, a minute won't matter.", sam: "Use the number you've always used, not the one that called.", fam: "Someone else may know where Sam is, even if you were told to keep it secret.", look: "Look up the number yourself. A real police station will know if it's true.", report: "Now you know. Report it, and warn the people they might ring next.", help: "Now you know it's true. Go ahead and help.", bank: "Call the bank right away. The sooner you do, the better the odds." }
+    : m === "rm" ? { space: "Out of reach, off to the side, hands where they can be seen. It protects you, and it looks less like a fight.", look: "Loud isn't the same as dangerous. Check the hands, the breathing and the distance.", others: "Fewer people means fewer targets and less of an audience.", sec: "Get help on the way before you need it.", leave: "These are signs that violence may be close. The right move is to get out.", say: "Name what you see. You don't have to agree with it.", listen: "Let it run out. Interrupting starts it again.", offer: "They've been heard. Now ask what would help." } : {});
   if (k && k.startsWith("field:")) { const f = g.vars[g.k].fields.find(x => x.id === k.slice(6)); return `Pick ${f.name}: reachable from here, and the best surface you can make. Decide now, while there's still height to turn.`; }
   return W[k] || "";
 }
 function playOutcome() {
   const g = G, r = g.rec[g.rec.length - 1];
-  $("playBody").innerHTML = `<div class="card"><span class="act">Flight ${r.k + 1} of ${RS.per}: debrief</span><h2 style="margin-top:4px">${r.out >= 450 ? "Safe" : r.out >= 200 ? "Survived, with damage" : "Lost"}</h2><p>${esc(r.why)}</p>
+  $("playBody").innerHTML = `<div class="card"><span class="act">${UW(g.m)} ${r.k + 1} of ${RS.per}: debrief</span><h2 style="margin-top:4px">${isG(g.m) ? (r.out >= 450 ? "It ended well" : r.out >= 200 ? "It could have been worse" : "It went badly") : r.out >= 450 ? "Safe" : r.out >= 200 ? "Survived, with damage" : "Lost"}</h2><p>${esc(r.why)}</p>
     <ul class="sub">${r.notes.map(([t, ok]) => `<li>${ok ? "✓" : "✗"} ${esc(t)}</li>`).join("")}</ul>
-    <p class="sub">${r.reset != null ? `You reset after ${r.reset * SCN[g.m].dt} s.` : "You never reset."} Actions while startled: ${r.trace.filter(t => t.startled && t.k !== "reset").map(t => esc(t.k) + (WRONG[g.m].includes(t.k) ? " ✗" : "")).join(", ") || "none"}.</p>
-    <button class="big" id="nx">${g.over ? "See the debrief" : "Next flight"}</button></div>`;
+    <p class="sub">${r.reset != null ? `You reset after ${clk(g.m, r.reset)}.` : "You never reset."} Actions while startled: ${r.trace.filter(t => t.startled && t.k !== "reset").map(t => esc(isG(g.m) ? KN[t.k] || t.k : t.k) + (WRONG[g.m].includes(t.k) ? " ✗" : "")).join(", ") || "none"}.</p>
+    <button class="big" id="nx">${g.over ? "See the debrief" : "Next " + uw(g.m)}</button></div>`;
   $("nx").onclick = () => { SHOWOUT = false; if (g.over) finish(); else renderPlay(); window.scrollTo({ top: 0 }); };
 }
 
@@ -634,7 +752,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { ef: "first instinct", sh: "first instinct", na: "first instinct", wr: "first instinct" };
+const NAIVE = { ef: "first instinct", sh: "first instinct", na: "first instinct", wr: "first instinct", cr: "first instinct", ph: "first instinct", rm: "first instinct" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -646,19 +764,22 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)};${edge(L.naiveS)}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
-    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same three flights as the trained pilot.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
+    <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same three ${uw(L.m)}s as the ${PRO(L.m)}.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
   debRS(g);
 }
+const KN = { run: "ran in", drag: "moved the driver", park: "made it safe", call: "called 911", send: "sent a bystander to call", look: "checked", loud: "went to the loud one", press: "pressed the wound", cpr: "CPR", tilt: "opened the airway", stay: "stayed with them", pay: "sent money", obey: "did as told", hang: "hung up", ask: "asked a question", tell: "gave details", sam: "called Sam", fam: "called family", redial: "called them back", report: "reported it", help: "helped Sam", bank: "called the bank", calm: "told them to calm down", block: "stood in their way", space: "made space", others: "moved people out", sec: "signaled security", say: "named the feeling", listen: "listened", offer: "offered help", rule: "explained the policy", touch: "touched them", leave: "left for help" };
 function debRS(g) {
   const E = runRS(g.m, g.seed, "expert"), reflex = g.rec.reduce((n, r) => n + r.trace.filter(t => t.startled && WRONG[g.m].includes(t.k)).length, 0), procP = g.rec.reduce((s, r) => s + r.proc, 0) / (RS.per * 300), outS = g.rec.reduce((s, r) => s + r.out, 0), outE = E.rec.reduce((s, r) => s + r.out, 0), resets = g.rec.filter(r => r.reset != null).length;
   $("dGauges").innerHTML = gaugesHTML([
-    { name: "Outcomes", v: outS, good: outE * 0.9, ok: outE * 0.6, hi: true, show: `${outS} (trained pilot ${outE})`, dir: "High.", why: "How each flight ended." },
+    { name: "Outcomes", v: outS, good: outE * 0.9, ok: outE * 0.6, hi: true, show: `${outS} (${PRO(g.m)} ${outE})`, dir: "High.", why: `How each ${uw(g.m)} ended.` },
     { name: "Procedure", v: procP * 100, good: 85, ok: 60, hi: true, show: pct(procP), dir: "Ideally 100%.", why: "Priority order, memory items and checklists done in the expected way." },
-    { name: "Wrong reflexes", v: reflex, good: 0, ok: 1, hi: false, show: reflex, dir: "None.", why: "Startled actions that made things worse: pulling up near a stall, chasing a dead instrument, turning back, talking instead of flying." },
-    { name: "Flights where you reset", v: resets, good: RS.per, ok: 1, hi: true, show: `${resets} of ${RS.per}`, dir: "Every time.", why: "A deliberate reset turns the startle off and the thinking back on." }]);
-  $("dRevealH").textContent = "Flight by flight";
-  $("dReveal").innerHTML = g.rec.map((r, i) => `<p><b>Flight ${i + 1}</b>: ${esc(r.why)} <span class="sub">(${r.out} + ${r.proc}; trained pilot ${E.rec[i].total})</span><br><span class="sub">You: ${r.trace.map(t => (t.startled ? "⚡" : "") + esc(t.k.replace("field:", "field "))).join(" → ")}</span><br><span class="sub">Trained pilot: ${E.rec[i].trace.map(t => (t.startled ? "⚡" : "") + esc(t.k.replace("field:", "field "))).join(" → ")}</span></p>`).join("") + '<p class="sub">⚡ = chosen while startled.</p>';
+    { name: "Wrong reflexes", v: reflex, good: 0, ok: 1, hi: false, show: reflex, dir: "None.", why: isG(g.m) ? "Startled actions that made things worse: running into traffic, promising money, shouting back." : "Startled actions that made things worse: pulling up near a stall, chasing a dead instrument, turning back, talking instead of flying." },
+    { name: `${UW(g.m)}s where you reset`, v: resets, good: RS.per, ok: 1, hi: true, show: `${resets} of ${RS.per}`, dir: "Every time.", why: "A deliberate reset turns the startle off and the thinking back on." }]);
+  $("dRevealH").textContent = `${UW(g.m)} by ${uw(g.m)}`; const nm = t => isG(g.m) ? KN[t.k] || t.k : t.k.replace("field:", "field ");
+  $("dReveal").innerHTML = g.rec.map((r, i) => `<p><b>${UW(g.m)} ${i + 1}</b>: ${esc(r.why)} <span class="sub">(${r.out} + ${r.proc}; ${PRO(g.m)} ${E.rec[i].total})</span><br><span class="sub">You: ${r.trace.map(t => (t.startled ? "⚡" : "") + esc(nm(t))).join(" → ")}</span><br><span class="sub">${isG(g.m) ? "Expert" : "Trained pilot"}: ${E.rec[i].trace.map(t => (t.startled ? "⚡" : "") + esc(nm(t))).join(" → ")}</span></p>`).join("") + '<p class="sub">⚡ = chosen while startled.</p>';
   const L = { ef: "When the engine quits in a climb, the airplane gives you a second or two before the airspeed is gone. That second belongs to the nose: glide attitude first, then reset and choose a field while you still have the height to turn to it. The turn back is the tempting reflex, and at these heights it doesn't work.", sh: "The stall warning near the ground triggers the strongest wrong instinct in flying: pull away from the ground. The angle of attack is the problem, so the fix is the opposite: nose down, wings level, power. Then climb, flaps up in stages, and tell people.", na: "When an instrument fails, the airplane is usually fine. This is the emergency where the reset is nearly free and the reflex is deadly. Sit on your hands, hold the pitch and power that were working, prove which instrument is lying, then fix the cause.", wr: "In a balloon, heat takes seconds to become lift, so the decision has to come early. Reset fast, read the two numbers that matter (height and time to the wires), commit to climbing over or landing short, and secure the fuel before anything touches anything." };
+  Object.assign(L, { cr: "At a crash, the urge is to run in, and the noise pulls you toward whoever is shouting. Both are wrong for the same reason: they let the loudest thing decide. Make the road safe so there isn't a second crash, get help coming, then look for the person who's quiet.", ph: "The call works by keeping you frightened and on the line. Hanging up feels like letting Sam down, but it costs almost nothing if the story is true and saves everything if it isn't. Notice that the good plan was the same either way: get off the line, and check with a number you already trust.", rm: "Orders and arguments feed anger, and so does standing in someone's way. Space, a calm voice and being heard take it down, most of the time. The other skill is spotting the times they won't, and leaving while you still can. Winning the argument was never on the list." });
+  if (isG(g.m)) { $("dLesson").innerHTML = `<p>${L[g.m]}</p><p><b>Carry this out:</b> the order from the cockpit still works on the ground. Do the one thing that keeps everyone alive, then reset, then lead. ${{ cr: "Decide now what you'd do first, because you won't have time to decide then.", ph: "Agree on a family question or code word this week, one that isn't online anywhere.", rm: "Next time you're in a room with the public, find the second door before you need it." }[g.m]}</p><p class="sub">A simplified drill, not a course. ${g.m === "cr" ? "Take a first aid class, and follow what the 911 dispatcher tells you." : g.m === "ph" ? "If you've already sent money, call your bank and report it at ReportFraud.ftc.gov." : "Follow your workplace's own security plan."}</p>`; return; }
   $("dLesson").innerHTML = `<p>${L[g.m]}</p><p>Across all four: <b>fly first, then reset, then lead</b>. If the aircraft needs one trained action this second, give it that action; then calm down, observe, outline the problem, and lead with a plan, staying ahead of the aircraft. Talk to people once the aircraft is under control.</p><p class="sub">Simplified training model with generic aircraft. Fly your POH/AFM and your instructor's procedures.</p>`;
 }
 $("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; KPREV = -1; SHOWOUT = false; save(); G = build(store.cur); go("play"); };
