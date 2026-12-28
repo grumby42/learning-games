@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14161a">
 <title>Bullwhip</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
+<!-- BUILD: ARCD-20261228-0314Z | SHIPPED: 2026-12-28T03:14:02Z -->
 <!-- Original game and text. Mechanics modeled on the Beer Distribution Game (MIT System Dynamics Group, 1960s) as studied by J. Sterman (1989). -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<meta name="build-id" content="ARCD-20261228-0314Z">
+<meta name="shipped-utc" content="2026-12-28T03:14:02Z">
 <style>
 :root{
   --bg:#f4f2ee;--card:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mute:#7a7873;--line:#e2ded6;--chip:#ece8e1;
@@ -105,6 +105,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 /* tap */.chip,button.ghost{min-height:44px}
 #pnGame .chip,#pnSetup .chip{min-height:44px;text-align:left}#pnGame .chip:disabled{opacity:.45}
 .learn a{color:color-mix(in srgb,var(--acc) 80%,var(--ink));text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;border-radius:10px;margin:8px 0}
+.whipctl{display:flex;gap:10px;align-items:center}.whipctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.whipctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -268,6 +270,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <h2 id="wkTitle">Week 1</h2>
       <div id="wkPace"></div>
       <div id="custLine" class="sub hide"></div>
+      <canvas class="scene" id="dock" role="img"></canvas>
       <div class="grid" style="margin-top:8px">
         <div class="tile"><div class="k">Beer arrived from <span class="supName"></span></div><div class="v" id="vArr">0</div></div>
         <div class="tile"><div class="k" id="kInc">New order from below</div><div class="v" id="vInc">0</div></div>
@@ -330,6 +333,13 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
       <h2 id="resTitle">Debrief</h2>
       <div id="resScore"></div>
       <div id="resSummary"></div>
+    </div>
+    <div class="card">
+      <h2>Watch the whip travel</h2>
+      <p class="sub" style="margin-top:0">Your whole game with every company in view. Order slips fly up the chain and trucks bring beer back down. Dashed red boxes are cases owed.</p>
+      <canvas class="scene" id="whip" role="img" aria-label="All four companies, week by week"></canvas>
+      <div class="whipctl"><button class="ghost" id="whipGo">Play</button><input type="range" id="whipAt" min="1" max="36" value="1" aria-label="Week"></div>
+      <p class="sub" id="whipNote" style="margin-bottom:0"></p>
     </div>
     <div class="card">
       <h2>Gauges</h2>
@@ -839,7 +849,7 @@ const pnScore = (g, ex) => Math.max(0, Math.round(1000 * g.profit / Math.max(500
 
 
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z";
+const BUILD = "ARCD-20261228-0314Z", STAMP = "2026-12-28T03:14:02Z";
 const KEY = "bullwhip.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -848,6 +858,53 @@ const SERIES = ["var(--s1)", "var(--s2)", "var(--s3)", "var(--s4)"];
 
 let store = { setup: { role: 0, scen: "step", share: false, fast: false, team: false, peek: false, assist: false, coach: false, adv: "nudge" }, game: null, orders: [], last: null, runs: [], theme: "auto" };
 let G = null, SG = null;
+
+// ---------- moving pictures: trucks, crates and order slips, drawn from the game's own numbers ----------
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, ROOF = ["#2a78d6", "#d95926", "#199e70", "#c98500"];
+let dayRAF = 0, whipRAF = 0;
+const ease = f => f < 0 ? 0 : f > 1 ? 1 : f * f * (3 - 2 * f);
+function canvas(cv, h) { const w = Math.max(260, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); } cv.style.height = h + "px"; const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); return [c, w]; }
+function pal() { const dark = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim().toLowerCase(), n = parseInt(dark.slice(1, 3), 16) < 80; return n ? { sky: "#17203a", low: "#2b3557", hill: "#22304a", road: "#3a3f4b", line: "#8a8f9c", ink: "#f0ece9", wall: "#4a5068", owe: "#ff8a7a" } : { sky: "#cfe6f5", low: "#f7efdc", hill: "#b9d3b0", road: "#8b8f98", line: "#f2f2f2", ink: "#141110", wall: "#f4e9d8", owe: "#c22e2e" }; }
+function land(c, w, h, base, P) { const g = c.createLinearGradient(0, 0, 0, base); g.addColorStop(0, P.sky); g.addColorStop(1, P.low); c.fillStyle = g; c.fillRect(0, 0, w, h); c.fillStyle = P.hill; c.beginPath(); c.moveTo(0, base); for (let x = 0; x <= w; x += 8) c.lineTo(x, base - 16 - 9 * Math.sin(x / 47) - 5 * Math.sin(x / 19 + 1)); c.lineTo(w, base); c.fill(); c.fillStyle = P.road; c.fillRect(0, base, w, h - base); }
+// one box is one case; past the top of the pile the number has to do the talking
+function crates(c, x, base, n, cols, s, owed, P, max) { const m = Math.min(Math.round(n), cols * max); for (let i = 0; i < m; i++) { const X = x + (i % cols) * s, Y = base - (Math.floor(i / cols) + 1) * s; if (owed) { c.strokeStyle = P.owe; c.lineWidth = 1.2; c.setLineDash([2, 1.5]); c.strokeRect(X + 1, Y + 1, s - 2, s - 2); c.setLineDash([]); } else { c.fillStyle = i % 3 ? "#c98d4a" : "#b97c3b"; c.fillRect(X + 0.5, Y + 0.5, s - 1, s - 1); c.fillStyle = "rgba(255,255,255,.28)"; c.fillRect(X + 0.5, Y + 0.5, s - 1, Math.max(1, s * 0.18)); } } }
+function lorry(c, x, y, n, z, col, t) { const L = 26 * z, H = 11 * z, b = y - 4 * z; c.fillStyle = col; c.beginPath(); c.roundRect(x + L / 2 - 1, b - 9 * z, 8 * z, 9 * z, 2 * z); c.fill(); c.fillStyle = "#cfe8f7"; c.fillRect(x + L / 2 + 3.4 * z, b - 7.6 * z, 3 * z, 3.4 * z); c.fillStyle = "#6a6f7a"; c.fillRect(x - L / 2, b - 1.6 * z, L, 1.6 * z); const s = 3.4 * z, k = Math.min(28, Math.round(n)); for (let i = 0; i < k; i++) { c.fillStyle = i % 3 ? "#c98d4a" : "#b97c3b"; c.fillRect(x - L / 2 + 1 + (i % 7) * s, b - 1.6 * z - (Math.floor(i / 7) + 1) * s, s - 0.6, s - 0.6); } for (const d of [-8, 6, 17]) { c.fillStyle = "#23262d"; c.beginPath(); c.arc(x + d * z, y - 2.4 * z, 2.6 * z, 0, 7); c.fill(); c.strokeStyle = "#9aa0ab"; c.lineWidth = 0.8 * z; c.beginPath(); c.moveTo(x + d * z, y - 2.4 * z); c.lineTo(x + d * z + 2 * z * Math.cos(t * 9), y - 2.4 * z + 2 * z * Math.sin(t * 9)); c.stroke(); } }
+function shed(c, x, base, w, h, col, P, chimney, t) { if (chimney) { c.fillStyle = P.wall; c.fillRect(x + w * 0.68, base - h - 14, 7, 16); c.fillStyle = "rgba(255,255,255,.5)"; for (let i = 0; i < 3; i++) { const f = ((t * 0.5 + i / 3) % 1); c.beginPath(); c.arc(x + w * 0.68 + 3.5 + 7 * f, base - h - 16 - 16 * f, 2.5 + 4 * f, 0, 7); c.fill(); } } c.fillStyle = P.wall; c.fillRect(x, base - h, w, h); c.fillStyle = col; c.beginPath(); c.moveTo(x - 3, base - h); c.lineTo(x + w / 2, base - h - Math.min(20, w * 0.2)); c.lineTo(x + w + 3, base - h); c.fill(); }
+function person(c, x, base, col, up, t) { c.fillStyle = col; c.beginPath(); c.roundRect(x - 2.6, base - 11, 5.2, 11, 2); c.fill(); c.fillStyle = "#e2ad83"; c.beginPath(); c.arc(x, base - 13.6, 2.7, 0, 7); c.fill(); if (up) { c.strokeStyle = "#e2ad83"; c.lineWidth = 1.5; c.beginPath(); c.moveTo(x - 2, base - 9); c.lineTo(x - 5, base - 14 - Math.sin(t * 9 + x)); c.moveTo(x + 2, base - 9); c.lineTo(x + 5, base - 14 + Math.sin(t * 9 + x)); c.stroke(); } }
+function label(c, s, x, y, P, size, col, align) { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = align || "center"; c.lineWidth = 3; c.strokeStyle = P.sky; c.lineJoin = "round"; c.strokeText(s, x, y); c.fillStyle = col || P.ink; c.fillText(s, x, y); }
+function slip(c, x, y, n, P) { const r = 9 + Math.min(9, n * 0.22); c.fillStyle = "#fffdf3"; c.strokeStyle = "#7c7672"; c.lineWidth = 1; c.beginPath(); c.roundRect(x - r, y - r * 0.7, 2 * r, 1.4 * r, 2); c.fill(); c.stroke(); c.fillStyle = "#141110"; c.font = "700 11px system-ui,sans-serif"; c.textAlign = "center"; c.fillText(n, x, y + 4); }
+
+// this week at your own dock: what came in, what went out, what's left and what you still owe
+function dockScene() {
+  cancelAnimationFrame(dayRAF); const cv = $("dock"); if (!cv || !G) return; const k = G.opt.role, s = G.st[k], cu = G.cur[k], H = 184, before = s.inv + cu.out - cu.arr, owed0 = s.back + cu.out - cu.inc; let t0 = 0; const T = 3.2;
+  cv.setAttribute("aria-label", `${cu.arr} cases arrived, ${cu.out} went out. ${s.inv} in the storeroom, ${s.back} owed.`);
+  const draw = t => { const [c, w] = canvas(cv, H), P = pal(), base = H - 34, mid = w * 0.36, bw = w * 0.3; land(c, w, H, base, P); c.fillStyle = P.line; for (let x = 6; x < w; x += 26) c.fillRect(x, base + 25, 12, 2);
+    const a = ease(t / 1.1), un = t >= 1.1, b = ease((t - 1.7) / 1.3), load = t >= 1.6, inv = Math.max(0, before + (un ? cu.arr : 0) - (load ? cu.out : 0)), owe = Math.max(0, load ? s.back : owed0);
+    shed(c, mid, base, bw, 88, ROOF[k], P, k === 3, STILL ? 0 : t); c.fillStyle = "rgba(0,0,0,.13)"; c.fillRect(mid + 4, base - 80, bw - 8, 80); const cols = Math.floor((bw - 12) / 8); crates(c, mid + 6, base, inv, cols, 8, false, P, 10); label(c, inv + " in stock", mid + bw / 2, base - 116, P, 13);
+    if (k === 0) { const n = Math.min(12, Math.max(1, cu.inc)); for (let i = 0; i < n; i++) person(c, w * 0.76 + (i % 6) * 13, base - (i > 5 ? 12 : 0), ["#3b6fb5", "#c9567f", "#4d8b57", "#b9782f"][i % 4], i >= cu.out, STILL ? 0 : t); } else { shed(c, w - 46, base, 40, 46, ROOF[k - 1], P); }
+    label(c, k ? ROLES[k - 1] : "Customers", w - 6, base - (k ? 66 : 36), P, 12, null, "right"); if (owe) { const ox = mid + bw + 8; crates(c, ox, base - 34, Math.min(owe, 24), 6, 7, true, P, 4); label(c, "owe " + owe, ox, base - 40 - 7 * Math.ceil(Math.min(owe, 24) / 6), P, 13, P.owe, "left"); }
+    if (k < 3) shed(c, 6, base, 40, 46, ROOF[k + 1], P, k === 2, STILL ? 0 : t); label(c, k < 3 ? ROLES[k + 1] : "Brewing floor", 6, base - 66, P, 12, null, "left");
+    if (!un) lorry(c, 30 + (mid - 58) * a, base + 20, cu.arr, 1.15, "#5d6b86", STILL ? 0 : t); else label(c, "+" + cu.arr + " in", mid - 8, base - 14, P, 13, null, "right"); if (load && cu.out) { if (b < 1) lorry(c, mid + bw + (w - 34 - mid - bw) * b, base + 20, cu.out, 1.15, ROOF[k], STILL ? 0 : t); } if (t > 2.9) label(c, cu.out + " out", mid + bw + 8, base - 14, P, 13, null, "left"); };
+  if (STILL) return draw(9); const step = n => { if (!G || !$("dock").clientWidth) return; t0 = t0 || n; const t = (n - t0) / 1000; draw(t); if (t < T) dayRAF = requestAnimationFrame(step); }; draw(0); dayRAF = requestAnimationFrame(step);
+}
+
+// the whole game again, all four companies at once: slips fly up the chain, trucks roll down it
+function whipScene(g) {
+  cancelAnimationFrame(whipRAF); const cv = $("whip"), N = g.st[0].hist.length, H = 262, k0 = g.opt.role; let t = STILL ? N : 1, on = false, last = 0;
+  const peak = g.st.map(s => Math.max(...s.hist.map(h => h.order)));
+  const draw = () => { const [c, w] = canvas(cv, H), P = pal(), base = H - 60, cw = w / 5, X = i => (3 - i) * cw + cw / 2, wk = Math.max(1, Math.min(N, Math.floor(t + 1e-6))), f = t - Math.floor(t); land(c, w, H, base, P);
+    for (let i = 3; i >= 0; i--) { const h = g.st[i].hist[wk - 1], x = X(i), bw = Math.min(64, cw - 10); shed(c, x - bw / 2, base, bw, 66, ROOF[i], P, i === 3, STILL ? 0 : t * 1.4); c.fillStyle = "rgba(0,0,0,.13)"; c.fillRect(x - bw / 2 + 3, base - 62, bw - 6, 62); const cols = Math.floor((bw - 8) / 5); crates(c, x - bw / 2 + 4, base, h.back ? h.back : h.inv, cols, 5, !!h.back, P, 12); label(c, h.back ? "owes " + h.back : String(h.inv), x, base - 84, P, 13, h.back ? P.owe : null); }
+    const cust = g.cust[wk], n = Math.min(12, cust); for (let i = 0; i < n; i++) person(c, w - cw + 8 + (i % 4) * Math.min(14, (cw - 14) / 4), base - Math.floor(i / 4) * 13, ["#3b6fb5", "#c9567f", "#4d8b57", "#b9782f"][i % 4], false, 0); label(c, "want " + cust, w - cw / 2, base - 84, P, 13);
+    // trucks between companies, each carrying what really left that week
+    for (let i = 0; i < 4; i++) for (let q = Math.max(1, wk - 3); q <= wk; q++) { const from = i === 0 ? X(0) : X(i), h = g.st[i].hist[q - 1], life = i === 0 ? 1 : g.Ls, p = (t - q) / life; if (!h || !h.out || p < 0 || p >= 1) continue; lorry(c, from + 12 + (cw - 12) * p, base + 24, h.out, Math.min(0.82, cw / 84), ROOF[i], STILL ? 0 : t * 2); }
+    for (let i = 0; i < 3; i++) for (let q = Math.max(1, wk - 3); q <= wk; q++) { const h = g.st[i].hist[q - 1], p = (t - q) / g.Lo; if (!h || p < 0 || p >= 1) continue; slip(c, X(i) - cw * p, base - 112 - 26 * Math.sin(Math.PI * p), h.order, P); }
+    ROLES.forEach((r, i) => label(c, w < 460 ? ["Retail", "Whole.", "Distrib.", "Factory"][i] : r, X(i), H - 22, P, 12)); label(c, w < 460 ? "Buyers" : "Customers", w - cw / 2, H - 22, P, 12); label(c, k0 >= 0 ? "you" : "", X(k0), H - 7, P, 12, P.ink); label(c, "Week " + wk, 8, 20, P, 14, null, "left"); label(c, "orders go up the chain ←", w - 8, 20, P, 12, null, "right");
+    $("whipAt").value = wk; $("whipAt").setAttribute("aria-valuetext", "week " + wk); $("whipGo").textContent = on ? "Pause" : t >= N ? "Play again" : "Play"; };
+  const step = n => { if (!on || !cv.clientWidth) { on = false; return; } const d = last ? Math.min(0.1, (n - last) / 1000) : 0; last = n; t = Math.min(N, t + d * 1.25); if (t >= N) on = false; draw(); if (on) whipRAF = requestAnimationFrame(step); };
+  $("whipAt").max = N; $("whipAt").oninput = () => { on = false; cancelAnimationFrame(whipRAF); t = +$("whipAt").value; draw(); };
+  $("whipGo").onclick = () => { if (on) { on = false; draw(); return; } if (t >= N) t = 1; on = true; last = 0; whipRAF = requestAnimationFrame(step); };
+  $("whipNote").textContent = `Customers never wanted more than ${Math.max(...g.cust.slice(1, N + 1))} a week. The biggest single order from each company, going up the chain: ${peak.join(", ")}.`; if (!STILL) t = 1; draw();
+}
 
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
 function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
@@ -945,6 +1002,7 @@ function showGame() {
   if (G.opt.peek) renderFlow();
   drawMine();
   hdr();
+  dockScene();
 }
 // advisor: the coach shows the disciplined policy's order for this exact state; nudges watch for the two classic errors
 function advise() {
@@ -1104,6 +1162,7 @@ function renderResults() {
     </div>
     <p>Customers never bought more than <b>${maxCust}</b> cases in a week, but the factory was asked for <b>${peakF}</b> in week ${peakFw}. ${worstBack > 0 ? `At the worst point, one company owed <b>${worstBack}</b> cases it didn't have.` : "Nobody ever fell behind, which is rare."}</p>
     <p>Your chain cost ${ratio >= 1.05 ? `<b>${ratio.toFixed(1)}×</b> what a disciplined chain costs on the same demand` : "about the same as a disciplined chain on the same demand. Well played"} (${money(chainCost(dis))}). A chain of typical players costs ${money(chainCost(typ))}.</p>`;
+  whipScene(g);
   lineChart($("chOrders"), [{ name: "Customers", vals: cust, color: "var(--mute)", dash: true }].concat(g.st.map((s, i) => ({ name: ROLES[i] + (i === k ? " (you)" : ""), vals: s.hist.map(h => h.order), color: SERIES[i], w: i === k ? 3 : 2 }))), { label: "Orders by company" });
   lineChart($("chNet"), g.st.map((s, i) => ({ name: ROLES[i] + (i === k ? " (you)" : ""), vals: s.hist.map(h => h.inv - h.back), color: SERIES[i], w: i === k ? 3 : 2 })), { label: "Stock minus owed by company" });
   $("resTable").innerHTML = `<table><tr><th>Company</th><th>Cost</th><th>Peak order</th><th>Bullwhip</th></tr>` +
@@ -1154,7 +1213,7 @@ $("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
 $("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
 
 let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => {
-  if (G && !$("game").classList.contains("hide")) drawMine();
+  if (G && !$("game").classList.contains("hide")) { drawMine(); dockScene(); }
   if (SG) shDraw();
   if (PG) pnDraw();
   if (!document.querySelector('section[data-tab="results"]').classList.contains("hide")) renderResults(); }, 200); });
