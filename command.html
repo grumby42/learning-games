@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Command</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0101Z | SHIPPED: 2026-12-28T01:01:31Z -->
+<meta name="build-id" content="ARCD-20261228-0101Z">
+<meta name="shipped-utc" content="2026-12-28T01:01:31Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -172,10 +172,16 @@ ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
     <details><summary>Unified command</summary><p>When several agencies or jurisdictions each have legal responsibility, their commanders share command: one set of objectives, one incident action plan, one Operations Section Chief. Without it, agencies work to different objectives on the same ground.</p></details>
     <details><summary>Fatigue</summary><p>Wildland fire agencies use a 2:1 work-to-rest standard, one hour of rest for every two hours of work, and treat shifts over 16 hours as exceptions that need justification. Initial attack is a recognized exception, which is why rest barely matters in the first-on-scene mission and matters more as an incident runs long.</p></details>
   </div>
+  <div class="card"><span class="act">Incident command track</span><h2>Handing over</h2>
+    <details open><summary>Why handovers matter</summary><p>Britain's Health and Safety Executive links poor handovers to real disasters. In 1983, highly radioactive waste was released into the sea at Sellafield after a communication failure between shifts. The Cullen report on the Piper Alpha oil platform disaster counted a failure to pass on information at shift handover among the causes. The HSE says handovers should be face to face and two-way, use both talking and writing, cover what the incoming person needs, and get as much time as they need.</p></details>
+    <details><summary>Saying it back</summary><p>Nine hospitals taught staff a structured handover that covers how serious things are, what to do, what to do if something changes, and a summary said back by the person taking over. Across 10,740 admissions, medical errors fell 23% and preventable harm fell 30%. The numbers in "Two watches" are invented, but the shape of the lesson comes from there.</p></details>
+    <details><summary>If this, then that</summary><p>A standing instruction moves a decision to the person who will be awake for it. In "Two watches," you can name the point at which people should be moved out. Set it too high, and people are moved for nothing. Leave it out, and the night commander has to judge alone.</p></details></div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>US Army, <a href="https://irp.fas.org/doddir/army/adp6_0.pdf" target="_blank" rel="noopener">ADP 6-0 <i>Mission Command</i></a> (2019) and FM 5-0 <i>Planning and Orders Production</i>.</li>
     <li>FEMA, <a href="https://training.fema.gov/EMIWeb/IS/IS700b/Handouts/National_Incident_Management%20System_Third%20Edition_October_2017.pdf" target="_blank" rel="noopener"><i>National Incident Management System</i></a>, 3rd ed. (2017), and ICS-100/200 courses.</li>
     <li>NWCG, <a href="https://www.nwcg.gov/publications/902" target="_blank" rel="noopener"><i>Standards for Interagency Incident Business Management</i></a>, work/rest guidelines.</li>
+    <li>Health and Safety Executive, <a href="https://www.hse.gov.uk/humanfactors/topics/shift-handover.htm" target="_blank" rel="noopener">Shift handover</a>.</li>
+    <li>Starmer, A. and colleagues (2014) <a href="https://pubmed.ncbi.nlm.nih.gov/25372088/" target="_blank" rel="noopener">Changes in medical errors after implementation of a handoff program</a>. <i>New England Journal of Medicine</i>.</li>
     <li>Marquet, D. <i>Turn the Ship Around!</i> (2012): intent-based leadership on a submarine.</li>
   </ul></div>
 </section>
@@ -187,7 +193,7 @@ ul.log{margin:8px 0 0;padding-left:18px;font-size:13px;color:var(--mute)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Time to plan: plan quality and subordinate readiness each rise with their share of the time, with diminishing returns; subordinates need about five times as much time per unit of complexity, and a warning order lets them use 60% of your planning time too. Organization missions: the problem grows a fixed percentage each turn and is worked down by units; each unit's output depends on fatigue (it drops past 16 hours on the line) and on coordination, which falls as spans of control pass 5–7; urgent situations each turn are handled by leaders acting on intent, or by you if you have attention left; jammed radios stop units that are waiting for orders; agencies outside unified command coordinate less well; a rushed transfer of command halves the new IC's attention for three turns. Expert benchmarks are simple rules that follow doctrine; you can beat them.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Time to plan: plan quality and subordinate readiness each rise with their share of the time, with diminishing returns; subordinates need about five times as much time per unit of complexity, and a warning order lets them use 60% of your planning time too. Organization missions: the problem grows a fixed percentage each turn and is worked down by units; each unit's output depends on fatigue (it drops past 16 hours on the line) and on coordination, which falls as spans of control pass 5–7; urgent situations each turn are handled by leaders acting on intent, or by you if you have attention left; jammed radios stop units that are waiting for orders; agencies outside unified command coordinate less well; a rushed transfer of command halves the new IC's attention for three turns. Two watches: the town, people, river and all numbers are invented. Each of about 23 loose ends becomes known to one commander and matters at a set time or river level; if the person on duty doesn't know, there's a 20% chance they catch it anyway. A written item gets through 70% of the time and a spoken one 97%, less 7 points for each item past five. The night commander volunteers 20% to 50% of what you don't know, depending on how serious it is, and answers a direct question 95% of the time. Banks lose strength as the river nears the top, crews add it back, and some nights a bank slumps without warning. The score falls smoothly as harm adds up. Expert benchmarks are simple rules that follow doctrine; you can beat them.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -380,13 +386,126 @@ function orgNaive(g) {
   if (S.special.includes("unified") && g.t >= g.agencyAt) a.choice = "single";
   return a;
 }
+// =====================================================================
+// MISSION · TWO WATCHES  (a five-day flood, one commander by day and another by night)
+// Each of you acts only on what you know. Loose ends carry from watch to watch, and the river doesn't wait.
+// =====================================================================
+const HV = { crews: 14, time: 11, days: 5, cost: { q: 1, write: 1, say: 2, trig: 0 }, write: 0.7, say: 0.97, crowd: 5, own: 0.2, night: 1, harm: [0, 4, 10, 20] };
+const HV_BANK = [{ n: "Low Quay", homes: 40, h: 4.3 }, { n: "Mill Bank", homes: 25, h: 4.05 }, { n: "Station Road", homes: 60, h: 4.55 }];
+const HV_ASK = { changed: "What changed on your watch?", half: "What's half-finished?", promise: "What did you promise anyone?", people: "Who's hurt, worn out or at risk?", unsure: "What are you unsure about?" };
+// [kind, how serious 1-3, what it is, what happens if whoever is on duty doesn't know, river level that sets it off (optional)]
+const HV_T = [
+  ["half", 3, "The pump behind Mill Bank keeps cutting out and has to be restarted by hand.", "Nobody restarted the pump behind Mill Bank, and the clinic's power room flooded."],
+  ["half", 3, "A drain valve was shut for a repair and has to be opened again before the next heavy rain.", "The drain valve was still shut when the rain came. Water backed up into a street of homes."],
+  ["half", 2, "The generators at the pumping station need a fuel delivery let in at the back gate.", "The fuel truck found the back gate locked and left. The generators ran dry."],
+  ["half", 1, "The spare radio batteries are on charge in the fire station and need collecting.", "The radios died one by one. The batteries were charged, in a room nobody had been told about."],
+  ["half", 2, "Sandbags for the clinic are filled but still on the wrong side of the river.", "The clinic waited for sandbags that everyone thought had been delivered."],
+  ["promise", 3, "A driver is bringing insulin for the school shelter and has to be let through the roadblock.", "The insulin driver was turned back at the roadblock. Two people from the shelter went to hospital."],
+  ["promise", 2, "The care home has been promised a bus.", "The bus never came. Staff carried residents out through water.", 3.3],
+  ["promise", 1, "Forty volunteers are coming to fill sandbags and need someone to meet them.", "Forty volunteers stood in a parking lot for an hour, then went home."],
+  ["promise", 2, "A crew from the next county is coming to help. Their radios won't work here, so they need two of ours.", "The visiting crew worked for hours with no radio, and nobody could call them back from a bad spot."],
+  ["promise", 1, "The local radio station was promised an update people can act on.", "The radio station had no update, so it read out rumors."],
+  ["people", 3, "A man in his eighties at Low Quay said he'd leave later. Nobody has checked on him.", "He hadn't left. A boat crew got him out of an upstairs window, badly chilled."],
+  ["people", 2, "A crew leader has hurt his hand and is hiding it.", "The crew leader's grip gave way, and a second person was hurt with him."],
+  ["people", 2, "The school shelter is nearly full. The next families have to go to the chapel.", "Six families were sent to a full shelter, then sent out again into the rain."],
+  ["people", 1, "A farmer says he's going back through the cordon for his cows.", "The farmer went back for his cows, and a crew had to be sent after him."],
+  ["unsure", 3, "There's a wet patch behind the bank at Station Road. It may be nothing.", "The wet patch was a leak through the bank. It took every spare crew to plug it."],
+  ["unsure", 3, "The power company wants a call before water reaches the substation wall.", "Nobody called the power company. The substation went out, and the pumps with it.", 3.5],
+  ["unsure", 2, "The tap water at Low Quay may not be safe. The test result is due.", "The bad test result sat in an inbox while people drank the water."],
+  ["unsure", 2, "The river gauge at the weir seems to read low.", "Decisions were made on a gauge that read low, and a crew was caught by the water."],
+  ["changed", 3, "The reservoir upstream has moved the time it will let water go.", "The reservoir let water go at the new time. The crews were there at the old one, down by the water."],
+  ["changed", 2, "The bridge is now shut to trucks. They have to go round by the quarry.", "Three loads of sandbags drove to a shut bridge."],
+  ["changed", 2, "The chapel's heating has failed, so it can't take families any more.", "Families spent the watch in an unheated chapel."],
+  ["changed", 3, "The boatyard flood gate has jammed and now has to be shut by hand, which takes an hour.", "The boatyard gate was left to close by itself. It didn't.", 3.4],
+  ["changed", 1, "The food delivery now goes to the rail yard.", "The food went to the old address, and a whole watch worked hungry."]
+];
+const hvDay = w => w % 2 === 0;
+function hvNew(seed) {
+  const r = rng(seed * 17 + 5), W = [], pk = 3.8 + 2.6 * r(), top = 3.75 + 0.65 * r(), wd = 2.3 + 0.8 * r();
+  for (let w = 0; w < 9; w++) W.push(2.1 + (top - 2.1) * Math.exp(-((w - pk) ** 2) / (2 * wd * wd)) + 0.05 * (r() - 0.5));
+  const ord = HV_T.map((_, i) => i).sort(() => r() - 0.5), T = [];
+  for (let w = 0; w < 8; w++) for (let k = 0; k < (hvDay(w) ? 4 : 2); k++) { const id = ord.pop(); if (id == null) break; const x = r(), L = HV_T[id][4]; let due = x < 0.66 ? w + 1 : x < 0.8 ? w + 2 : w + 3; if (due > 8) due = w + 1; if (L) { const at = W.findIndex((v, i) => i > w && v >= L); if (W[w] >= L) due = w + 1; else due = at < 0 ? 99 : at; } T.push({ id, w, due, lvl: L && W[w] < L ? L : 0, day: w ? 0 : 1, night: 0, st: "" }); }
+  const soft = [1, 3, 5, 7].map(w => ({ w, i: Math.floor(3 * r()), d: r() < 0.65 ? 24 + Math.round(26 * r()) : 0 }));
+  return { kind: "hv", soft, seed, r, t: 0, w: 0, phase: "pm", W, T, k: [62, 55, 66].map(v => v + Math.round(12 * (r() - 0.5))), out: [0, 0, 0], gone: [0, 0, 0], u: Array.from({ length: 200 }, () => r()), ui: 0, time: HV.time, U: 0, log: [], hist: [], asked: [], told: [], over: false, used: 0, seenErr: [0, 0, 0].map(() => 14 * (r() - 0.5)), fcErr: Array.from({ length: 9 }, () => r() - 0.5) };
+}
+const hvU = g => g.u[g.ui++ % g.u.length];
+const hvCast = (g, w) => g.W[w] + 0.4 * g.fcErr[0] * Math.sqrt(Math.max(0, w - g.w));      // forecast: worse the further ahead
+const hvLook = (g, i) => Math.round(clamp(g.k[i] + g.seenErr[i], 0, 100));
+const hvLoss = (h, W) => 4 + 18 * Math.max(0, W - (h - 1.3));
+const hvRisk = (k, h, W) => W < h - 1.4 ? 0 : clamp(0.5 / (1 + Math.exp((k - 38) / 7)) + 1.2 * Math.max(0, W - h), 0, 0.95);
+function hvWatch(g, crews, day, ev) {      // one twelve-hour watch: the river, the banks, the loose ends
+  const w = g.w, W = g.W[w];
+  HV_BANK.forEach((b, i) => {
+    if (g.gone[i]) return;
+    g.k[i] = clamp(g.k[i] + 9 * crews[i] * (day ? 1 : HV.night) - hvLoss(b.h, W), 0, 100);
+    if (hvU(g) < hvRisk(g.k[i], b.h, W)) { g.gone[i] = w + 1; const u = b.homes * (g.out[i] ? 0.2 : 1.3); g.U += u; ev.push({ bad: 1, x: `<b>The bank at ${b.n} gave way.</b> ${g.out[i] ? "The homes behind it were already empty." : "People were still in the homes behind it."}`, u }); }
+    if (g.out[i]) g.U += 0.07 * b.homes;
+  });
+  for (const T of g.T) if (T.due === w && !T.st) { const D = HV_T[T.id], who = day ? "day" : "night"; if (T[who]) { T.st = "ok"; ev.push({ x: `Dealt with in time: ${D[2]}`, id: T.id, ok: 1 }); } else if (hvU(g) < HV.own) { T.st = "luck"; ev.push({ x: `Caught by luck: ${D[2]}`, id: T.id, ok: 1 }); } else { T.st = "hit"; T.hit = w; const u = HV.harm[D[1]]; g.U += u; ev.push({ bad: 1, x: D[3], u, id: T.id, knew: !!T[day ? "night" : "day"] }); } }
+}
+const hvBad = (i, k, W) => hvRisk(k, HV_BANK[i].h, W) * HV_BANK[i].homes + 0.02 * HV_BANK[i].homes * Math.max(0, 70 - k) / 70 * (W > HV_BANK[i].h - 1.6 ? 1 : 0.2);
+const hvNext = (up, k, W) => { let b = up[0], bv = -1; for (const i of up) { const v = hvBad(i, k[i], W) - hvBad(i, k[i] + 9, W); if (v > bv) { bv = v; b = i; } } return b; };
+const hvFind = (g, who) => g.T.filter(T => T.w === g.w).forEach(T => { T[who] = 1; });
+const hvOpen = (g, who) => g.T.filter(T => !T.st && T[who]);
+// what a day plan costs in blocks of time
+const hvCost = a => { const C = HV.cost; return C.write * a.wr.length + C.say * a.sy.length + (a.trig ? C.trig : 0); };
+function hvStep(g, act) {
+  if (g.phase === "am") {        // the night commander reports, and you ask
+    const qs = (act.q || []).filter(q => HV_ASK[q]).slice(0, 5); g.time = HV.time - g.used - qs.length * HV.cost.q; g.asked = qs; g.learn = [];
+    for (const T of g.T) if (T.night && !T.day && !T.st) { const c = HV_T[T.id][0], x = hvU(g); if (qs.includes(c) && x < 0.95) { T.day = 1; g.learn.push([T.id, 1]); } }
+    g.qs = (g.qs || 0) + qs.length; g.phase = "pm"; return;
+  }
+  const last = g.w === 8, a = { cr: (act.cr || [0, 0, 0]).map(x => clamp(x | 0, 0, HV.crews)), out: act.out || [0, 0, 0], wr: last ? [] : act.wr || [], sy: last ? [] : act.sy || [], trig: last ? 0 : act.trig || 0 };
+  while (a.cr[0] + a.cr[1] + a.cr[2] > HV.crews) a.cr[a.cr.indexOf(Math.max(...a.cr))]--;
+  const known = id => g.T.find(T => T.id === id && T.day && !T.st); a.wr = a.wr.filter(known); a.sy = a.sy.filter(x => known(x) && !a.wr.includes(x));
+  while (hvCost(a) > g.time) { if (a.wr.length) a.wr.pop(); else if (a.sy.length) a.sy.pop(); else break; }
+  const day = [], night = [], W0 = g.W[g.w], k0 = g.k.slice(), U0 = g.U; g.used = 0;
+  HV_BANK.forEach((b, i) => { if (!g.gone[i]) g.out[i] = a.out[i] ? 1 : 0; });
+  hvWatch(g, a.cr, true, day);
+  const n0 = a.wr.length + a.sy.length, over = Math.max(0, n0 - HV.crowd), kept = [], lost = [];
+  for (const [L, p] of [[a.sy, HV.say], [a.wr, HV.write]]) for (const id of L) { const T = g.T.find(x => x.id === id); if (T.st) continue; T.told = 1; if (hvU(g) < p - 0.07 * over) { T.night = 1; kept.push(id); } else { lost.push(id); T.fum = 1; } }
+  const rec = { d: g.w / 2 + 1, a, day, night, W: W0, k0, over, kept, lost, time: g.time, asked: g.asked, learn: g.learn || [] };
+  if (!last) {
+    g.w++; hvFind(g, "night"); const W = g.W[g.w], N = HV.crews - a.cr[0] - a.cr[1] - a.cr[2], up = [0, 1, 2].filter(i => !g.gone[i]), cr = [0, 0, 0];
+    const kk = g.k.map((v, i) => v - hvLoss(HV_BANK[i].h, W)); for (let j = 0; j < N && up.length; j++) { const b = hvNext(up, kk, W); cr[b]++; kk[b] += 9; }      // the night commander can see the banks, and puts crews where they help most
+    rec.ncr = cr; rec.moved = [];
+    const sf = g.soft.find(x => x.w === g.w); if (sf.d && !g.gone[sf.i] && W > HV_BANK[sf.i].h - 1.6) { g.k[sf.i] = Math.max(0, g.k[sf.i] - sf.d); night.push({ x: `Part of the bank at ${HV_BANK[sf.i].n} slumped in the dark.`, slump: sf.i }); }
+    HV_BANK.forEach((b, i) => { if (g.gone[i] || g.out[i]) return; const m = clamp(g.k[i] + 9 * cr[i] * HV.night - hvLoss(b.h, W), 0, 100), wet = W > b.h - 1.4; let go = false; if (a.trig > 0) go = wet && m < a.trig; else if (a.trig < 0) { if (wet && m < 65) { rec.call = 1; go = hvRisk(m, b.h, W) > 0.04; } } else go = wet && m < 30 && hvU(g) < 0.5; if (go) { g.out[i] = 1; rec.moved.push(i); } });
+    if (rec.call) g.used = 3;
+    hvWatch(g, cr, false, night); rec.nW = W;
+    g.w++; g.seenErr = g.seenErr.map(() => 14 * (hvU(g) - 0.5));
+    rec.tells = []; for (const T of g.T) if (T.night && !T.day && !T.st && hvU(g) < [0, 0.2, 0.35, 0.5][HV_T[T.id][1]]) { T.day = 1; rec.tells.push(T.id); }
+    g.phase = "am"; g.time = HV.time - g.used; hvFind(g, "day");
+  } else g.over = true;
+  g.asked = []; rec.U = g.U - U0; rec.k = g.k.slice(); rec.out = g.out.slice(); g.log.push(rec); g.hist.push(rec); g.t++;
+}
+const hvPoints = g => Math.round(1000 * Math.exp(-g.U / 80));
+const HVX = { ask: 4, askH: 5, say: 1, wr: 1, max: 6, trig: 40, out: 0.25, day: 0.58 };
+const HV_Q = ["changed", "unsure", "half", "promise", "people"];
+function hvRule(g, X) {
+  if (g.phase === "am") return { q: HV_Q.slice(0, g.w === 8 ? Math.max(X.ask, X.askH) : X.ask) };
+  const last = g.w === 8, W = g.W[g.w], W2 = last ? W : hvCast(g, g.w + 1), k = [0, 1, 2].map(i => hvLook(g, i)), up = [0, 1, 2].filter(i => !g.gone[i]), a = { cr: [0, 0, 0], out: g.out.slice(), wr: [], sy: [], trig: 0 };
+  const D = last ? HV.crews : Math.round(HV.crews * X.day);
+  const kk = k.map((v, i) => v - hvLoss(HV_BANK[i].h, W) - (last ? 0 : hvLoss(HV_BANK[i].h, W2)));
+  for (let j = 0; j < D && up.length; j++) { const b = hvNext(up, kk, Math.max(W, W2)); a.cr[b]++; kk[b] += 9; }
+  for (const i of [0, 1, 2]) if (!g.gone[i]) a.out[i] = Math.max(hvRisk(k[i] + 9 * a.cr[i] - hvLoss(HV_BANK[i].h, W), HV_BANK[i].h, W), last ? 0 : hvRisk(kk[i] + 4, HV_BANK[i].h, W2)) > X.out ? 1 : 0;
+  let left = g.time; if (last) return a;
+  if (X.trig && up.length && W2 > 2.9) { a.trig = X.trig; }
+  const need = hvOpen(g, "day").filter(T => !T.told && (T.lvl ? hvCast(g, g.w + 1) > T.lvl - 0.25 : T.due > g.w && T.due % 2 === 1)).sort((x, y) => HV_T[y.id][1] - HV_T[x.id][1]);
+  let n = 0; for (const T of need) { const h = HV_T[T.id][1]; if (n >= X.max) break; if (h >= X.say && left >= 2) { a.sy.push(T.id); left -= 2; n++; } else if (h >= X.wr && left >= 1) { a.wr.push(T.id); left--; n++; } }
+  for (const id of a.wr.slice()) if (left >= 1) { a.wr = a.wr.filter(x => x !== id); a.sy.push(id); left--; }
+  return a;
+}
+// naive: work hard all day, write a long note at the end, ask nothing, set no trigger
+function hvNaive(g) { if (g.phase === "am") return { q: [] }; const last = g.w === 8; return { cr: last ? [4, 4, 4] : [2, 2, 2], out: g.out, wr: last ? [] : hvOpen(g, "day").filter(T => !T.told).map(T => T.id), sy: [], trig: 0 }; }
+function runHv(seed, bot) { const g = hvNew(seed); while (!g.over) hvStep(g, bot === "expert" ? hvRule(g, HVX) : hvNaive(g)); return g; }
 function runOrg(kind, seed, bot) { const g = orgNew(kind, seed); while (!g.over) orgStep(g, (bot === "expert" ? orgExpert : orgNaive)(g)); return g; }
 function runTp(seed, bot) { const g = tpNew(seed); while (!g.over) tpStep(g, TP_BOTS[bot](g)); return g; }
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "command.v1";
+const BUILD = "ARCD-20261228-0101Z", STAMP = "2026-12-28T01:01:31Z", KEY = "command.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -433,7 +552,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "tp" ? "order " + (G.t + 1) + " of 5" : SC[c.m].turnLabel + " " + (G.t + 1) + " of " + SC[c.m].turns} · ${ADV[c.adv][0].toLowerCase()}` : "leadership · structure · intent"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "tp" ? "order " + (G.t + 1) + " of 5" : c.m === "hv" ? "day " + (Math.floor(G.w / 2) + 1) + " of 5" : SC[c.m].turnLabel + " " + (G.t + 1) + " of " + SC[c.m].turns} · ${ADV[c.adv][0].toLowerCase()}` : "leadership · structure · intent"; }
 
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
@@ -450,12 +569,12 @@ $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome();
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 
 let G = null;
-function build(c) { if (c.m === "tp") { const g = tpNew(c.seed); for (const a of c.actions) tpStep(g, a); return g; } const g = orgNew(c.m, c.seed); for (const a of c.actions) orgStep(g, a); return g; }
-function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); go("play"); }
+function build(c) { if (c.m === "tp") { const g = tpNew(c.seed); for (const a of c.actions) tpStep(g, a); return g; } if (c.m === "hv") { const g = hvNew(c.seed); for (const a of c.actions) hvStep(g, a); return g; } const g = orgNew(c.m, c.seed); for (const a of c.actions) orgStep(g, a); return g; }
+function start(k) { hvP = null; store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  if (store.cur.m === "tp") playTp(); else playOrg();
+  if (store.cur.m === "tp") playTp(); else if (store.cur.m === "hv") playHv(); else playOrg();
   hdr();
 }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
@@ -556,6 +675,7 @@ function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "tp") { you = tpPoints(g); ex = 1000; nv = tpPoints(runTp(c.seed, "naive")); }
+  else if (c.m === "hv") { you = hvPoints(g); ex = Math.max(250, hvPoints(runHv(c.seed, "expert"))); nv = hvPoints(runHv(c.seed, "naive")); }
   else { you = orgPoints(g); ex = orgPoints(runOrg(c.m, c.seed, "expert")); nv = orgPoints(runOrg(c.m, c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / Math.max(1, ex))), naiveS = Math.round(1000 * nv / Math.max(1, ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -578,6 +698,7 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`}</p>`;
   if (L.m === "tp") return debriefTp(g);
+  if (L.m === "hv") return debriefHv(g);
   const S = g.S, h = g.hist, maxSpan = Math.max(...h.map(x => x.groups ? x.grpSpan : x.icSpan)), overTurns = h.filter(x => (x.groups ? x.grpSpan : x.icSpan) > 7).length;
   const missed = g.eventsMissed, total = g.eventsMissed + g.eventsHandled, firstReq = L.actions.findIndex(a => a.req > 0);
   const gauges = [
@@ -597,6 +718,80 @@ function renderDebrief() {
     ics2: `<p>${g.transfer === "keep" ? "<b>You kept command</b> when a more qualified chief arrived. " : g.transfer === "rush" ? "<b>The transfer skipped the briefing</b>, and the new IC spent periods rebuilding the picture. " : ""}${g.agencies && !g.uc ? "<b>Police and EMS worked to their own objectives</b> without unified command. " : ""}The expert keeps every span near five, transfers command with a full briefing, forms unified command when other agencies arrive, adds logistics and planning as the incident passes about a dozen crews, and rotates crews before they pass 16 hours. In this run most crews never got near 16 hours before containment, so rest mattered little; on a longer incident it would.</p><p><b>Carry this out:</b> the organization has to grow at least as fast as the problem. That's what ICS's modular structure is for.</p>`
   })[L.m];
 }
+// ===== Two watches =====
+MIS.hv = { track: "Incident command", icon: "🌊", name: "Two watches", tag: "A five-day flood. You have the days, someone else has the nights." };
+ORDER.push("hv"); NAIVE.hv = "long note, no questions";
+const HV_NC = "Wren Adair", hvM = x => (x < 0 ? "−" : "") + Math.abs(x).toFixed(1) + " m", hvState = k => k >= 70 ? "sound" : k >= 50 ? "holding" : k >= 35 ? "weak" : "close to failing";
+const hvWhen = (g, T) => T.lvl ? `when the river passes ${T.lvl.toFixed(1)} m` : T.due === g.w ? "today" : T.due === g.w + 1 ? "tonight" : T.due === g.w + 2 ? "tomorrow" : T.due === g.w + 3 ? "tomorrow night" : "later";
+const hvLog = L => L.length ? `<ul class="log">${L.map(e => `<li>${e.bad ? '<b class="no">✗</b> ' : e.ok ? '<b class="ok">✓</b> ' : ""}${e.x}</li>`).join("")}</ul>` : '<p class="sub">Nothing to report.</p>';
+let hvP = null;      // the plan being put together, not yet sent
+function hvAct(a) { store.cur.actions.push(a); hvStep(G, a); hvP = null; save(); if (G.over) return finish(); playHv(); hdr(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+function playHv() {
+  const g = G, day = Math.floor(g.w / 2) + 1, l = g.log[g.log.length - 1], C = HV.cost, min = b => b * 10 + " minutes";
+  const top = `<div class="card"><span class="act">Incident command</span><h2>Two watches</h2>${g.t === 0 ? `<p>The river at Orrin Ford is rising, and it will take five days to go down again. You command from six in the morning to six at night. ${HV_NC} commands the nights. Each of you acts only on what you know, so anything you learn and don't pass on is lost when you go to bed. It works the other way, too: ${HV_NC.split(" ")[0]} will tell you what seems important, and you have to ask for the rest. You have ${min(HV.time)} a day for handovers, morning and evening together.</p>` : ""}${pace(g.w, 9, `Day ${day} of ${HV.days}, ${g.phase === "am" ? "morning handover" : "day watch"}`, `river ${hvM(g.W[g.phase === "am" ? g.w - 1 : g.w])}`)}</div>`;
+  if (g.phase === "am") {
+    if (!hvP || hvP.k !== "am") hvP = { k: "am", q: [] }; const tells = l.tells || [];
+    $("playBody").innerHTML = top + `<div class="card"><h2>What happened yesterday</h2><p class="sub">On your watch</p>${hvLog(l.day)}<p class="sub">Overnight</p>${hvLog(l.night)}${l.moved.length ? note(`Overnight, people were moved out of ${l.moved.map(i => HV_BANK[i].n).join(" and ")}.`) : ""}${l.call ? note("You were called in the night, so you start today with 30 minutes less.", "warn") : ""}</div>
+      <div class="card"><h2>${HV_NC} hands over</h2>${tells.length ? `<p>“The main things from tonight:”</p><ul class="log">${tells.map(id => `<li>${HV_T[id][2]}</li>`).join("")}</ul>` : "<p>“Nothing much to add. It was a long night.”</p>"}
+      <p class="sub">They may know more than they've thought to say. Each question takes ${min(C.q)}, out of the ${min(g.time)} you have today.</p><div class="chips" id="hvQ">${Object.keys(HV_ASK).map(q => `<button type="button" class="chip" data-q="${q}" aria-pressed="${hvP.q.includes(q)}">${HV_ASK[q]}</button>`).join("")}</div><p class="sub" id="hvL" aria-live="polite"></p>
+      <button class="big" id="go">Take over the watch</button>${advHTML(hvCoach(g), hvNudge(g))}</div>${quitHTML()}`;
+    const upd = () => { $("hvL").textContent = `${hvP.q.length} question${hvP.q.length === 1 ? "" : "s"}. That leaves ${min(g.time - hvP.q.length * C.q)} for tonight's handover.`; }; upd();
+    document.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { const q = b.dataset.q, on = hvP.q.includes(q); hvP.q = on ? hvP.q.filter(x => x !== q) : hvP.q.concat(q); b.setAttribute("aria-pressed", !on); upd(); });
+    $("go").onclick = () => hvAct({ q: hvP.q });
+  } else {
+    const last = g.w === 8, open = hvOpen(g, "day"), prev = l ? l.a.cr : [3, 3, 2];
+    if (!hvP || hvP.k !== "pm") hvP = { k: "pm", cr: prev.map((v, i) => g.gone[i] ? 0 : v), out: g.out.slice(), pass: {}, trig: l ? l.a.trig : 0 };
+    const learned = (g.learn || []).map(x => x[0]), fresh = open.filter(T => T.w === g.w && !learned.includes(T.id)).map(T => T.id);
+    $("playBody").innerHTML = top + (learned.length ? `<div class="card"><h2>Because you asked</h2><ul class="log">${learned.map(id => `<li>${HV_T[id][2]}</li>`).join("")}</ul></div>` : g.w && g.asked.length ? `<div class="card"><h2>Because you asked</h2><p>Nothing new came up.</p></div>` : "") + `
+      <div class="card"><h2>The river and the banks</h2><div id="hvC"></div><p class="sub">Solid is measured, dashed is the forecast, which is less sure further ahead. Crews on a bank repair it. The river wears it down once it's within about 1.3 m of the top.</p>
+      ${HV_BANK.map((b, i) => g.gone[i] ? `<div class="ctl"><span class="lbl">${b.n}</span><p class="no" style="margin:4px 0">The bank here has failed.</p></div>` : `${stepper("hc" + i, `${b.n}: crews today`, hvP.cr[i], HV.crews, `Bank ${hvState(hvLook(g, i))}, about ${hvLook(g, i)} out of 100. River ${hvM(b.h - g.W[g.w])} below the top now. ${b.homes * 10} people behind it.`)}<div class="chips"><button type="button" class="chip" data-out="${i}" aria-pressed="${!!hvP.out[i]}">Move people out</button></div>`).join("")}<p class="sub" id="hvN" aria-live="polite"></p></div>
+      <div class="card"><h2>${last ? "Loose ends" : "Tonight's handover"}</h2>${open.length ? open.map(T => `<div class="ctl"><span class="lbl">${HV_T[T.id][2]}</span><span class="sub">Matters ${hvWhen(g, T)}.${fresh.includes(T.id) ? " New today." : ""}${T.told ? ` You've already told ${HV_NC.split(" ")[0]}.` : ""}</span>${last ? "" : `<div class="chips" style="margin-top:6px" role="group" aria-label="Pass on">${[[0, "Leave it"], [1, "Write it down · 10 min"], [2, "Say it, hear it back · 20 min"]].map(([v, t]) => `<button type="button" class="chip" data-pass="${T.id}" data-v="${v}" aria-pressed="${(hvP.pass[T.id] || 0) === v}">${t}</button>`).join("")}</div>`}</div>`).join("") : "<p>You don't know of any.</p>"}
+      ${last ? '<p class="sub">This is the last watch. Anything due today that you know about gets dealt with.</p>' : `<p class="sub">Anything due today that you know about gets dealt with. Written notes get missed or misread about three times in ten. More than ${HV.crowd} items makes each one easier to lose.</p>${choice("hvT", "If a bank gets worse overnight", [[0, "Your judgment"], [-1, "Call me"], [30, "Move people out below 30"], [40, "Below 40"], [50, "Below 50"], [60, "Below 60"]], hvP.trig, "A standing instruction for the night, based on the bank's score. A call costs you 30 minutes tomorrow.")}`}
+      <p class="sub" id="hvL" aria-live="polite"></p><button class="big" id="go">${last ? "Finish the last watch" : "Hand over"}</button>${advHTML(hvCoach(g), hvNudge(g))}</div>${quitHTML()}`;
+    const plan = () => { const p = hvP.pass, of = v => Object.keys(p).filter(k => p[k] === v).map(Number); return { cr: hvP.cr.slice(), out: hvP.out.slice(), wr: of(1), sy: of(2), trig: +hvP.trig }; };
+    const upd = () => { const a = plan(), n = a.cr[0] + a.cr[1] + a.cr[2], c = hvCost(a), bad = n > HV.crews || c > g.time;
+      $("hvN").innerHTML = n > HV.crews ? `<b class="no">That's ${n} crews. You have ${HV.crews}.</b>` : last ? `${n} of ${HV.crews} crews working.` : `${n} crews by day, which leaves <b>${HV.crews - n}</b> for the night.`;
+      $("hvL").innerHTML = last ? "" : c > g.time ? `<b class="no">This handover takes ${min(c)}, and you have ${min(g.time)}.</b>` : `This handover takes ${min(c)} of the ${min(g.time)} you have left.`; $("go").disabled = bad; };
+    wire(); [0, 1, 2].forEach(i => { if ($("hc" + i)) $("hc" + i).addEventListener("input", () => { hvP.cr[i] = num("hc" + i); upd(); }); });
+    if ($("hvT")) $("hvT").addEventListener("input", () => { hvP.trig = +$("hvT").value; });
+    document.querySelectorAll("[data-out]").forEach(b => b.onclick = () => { const i = +b.dataset.out; hvP.out[i] = hvP.out[i] ? 0 : 1; b.setAttribute("aria-pressed", !!hvP.out[i]); });
+    document.querySelectorAll("[data-pass]").forEach(b => b.onclick = () => { hvP.pass[b.dataset.pass] = +b.dataset.v; document.querySelectorAll(`[data-pass="${b.dataset.pass}"]`).forEach(x => x.setAttribute("aria-pressed", x === b)); upd(); });
+    const cm = x => Math.round(x * 100) / 100, seen = g.W.slice(0, g.w + 1).map(cm), fc = g.W.map((_, w) => w < g.w ? null : cm(hvCast(g, w)));
+    hvChart($("hvC"), seen, fc, g); upd(); $("go").onclick = () => hvAct(plan());
+  }
+  wireQuit();
+}
+function hvChart(el, seen, fc, g) {
+  const W = Math.max(280, Math.round(el.clientWidth || 340)), H = 190, L = 34, R = 74, T = 10, B = 26, x = i => L + (W - L - R) * i / 8, y = v => T + (H - T - B) * (1 - (v - 2) / 3), P = a => a.map((v, i) => v == null ? "" : `${i && a[i - 1] != null ? "L" : "M"}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+  el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="River level and forecast against the top of each bank" style="display:block;width:100%">${[2, 3, 4, 5].map(v => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${L - 5}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--ink2)">${v} m</text>`).join("")}${[0, 2, 4, 6, 8].map(w => `<text x="${x(w)}" y="${H - 8}" text-anchor="middle" font-size="11" fill="var(--ink2)">${w ? w / 2 + 1 : "day 1"}</text>`).join("")}${HV_BANK.map(b => `<line x1="${L}" x2="${W - R}" y1="${y(b.h)}" y2="${y(b.h)}" stroke="var(--mute)" stroke-dasharray="2 3"/><text x="${W - R + 4}" y="${y(b.h) + 4}" font-size="11" fill="var(--ink2)">${b.n}</text>`).join("")}<path d="${P(fc)}" fill="none" stroke="var(--s1)" stroke-width="2" stroke-dasharray="5 4"/><path d="${P(seen)}" fill="none" stroke="var(--s1)" stroke-width="2.5"/><circle cx="${x(seen.length - 1)}" cy="${y(seen[seen.length - 1])}" r="4" fill="var(--s1)"/></svg>`;
+}
+function hvCoach(g) {
+  const a = hvRule(g, HVX);
+  if (g.phase === "am") return `The expert would ask <b>${a.q.length}</b> questions: ${a.q.map(q => `“${HV_ASK[q]}”`).join(" ")} What ${HV_NC.split(" ")[0]} volunteers is only what seemed important at four in the morning.`;
+  const nm = id => `<li>${HV_T[id][2]}</li>`, o = [0, 1, 2].filter(i => a.out[i] && !g.gone[i]).map(i => HV_BANK[i].n);
+  return `The expert would put <b>${a.cr.join(", ")}</b> crews on ${HV_BANK.map(b => b.n).join(", ")}${o.length ? `, and have people out of <b>${o.join(" and ")}</b>` : ", and leave everyone at home for now"}. ${a.sy.length ? `Say these and hear them back:<ul>${a.sy.map(nm).join("")}</ul>` : ""}${a.wr.length ? `Write these down:<ul>${a.wr.map(nm).join("")}</ul>` : ""}${g.w < 8 ? `${a.sy.length + a.wr.length ? "They could matter tonight, when you won't be there. " : "Nothing known needs passing on tonight. "}${a.trig > 0 ? `Tell ${HV_NC.split(" ")[0]} to move people out if a bank drops below <b>${a.trig}</b>.` : ""}` : ""}`;
+}
+function hvNudge(g) {
+  const l = g.log[g.log.length - 1]; if (!l) return "Look at when each loose end matters. The ones that matter tonight need to be with the person who's awake tonight.";
+  if (g.phase === "am") { const m = l.night.filter(e => e.u && e.knew).length; return m ? `${m === 1 ? "One thing" : m + " things"} went wrong overnight that you knew about.` : l.night.some(e => e.slump != null) ? "A bank slumped in the night. Look at its score before you send crews." : null; }
+  const m = l.day.filter(e => e.u && e.knew).length; if (m && !g.asked.length) return "Yesterday something went wrong on your watch that the night commander knew about. You didn't ask any questions this morning.";
+  if (l.over) return `Last night's handover had ${l.a.wr.length + l.a.sy.length} items. Past ${HV.crowd}, each one is easier to lose.`; return null;
+}
+const hvMiss = g => g.log.flatMap(l => [...l.day.filter(e => e.u && e.id != null).map(e => ({ ...e, d: l.d, n: 0 })), ...l.night.filter(e => e.u && e.id != null).map(e => ({ ...e, d: l.d, n: 1 }))]);
+function debriefHv(g) {
+  const X = runHv(g.seed, "expert"), M = hvMiss(g), MX = hvMiss(X), kn = M.filter(e => e.knew), gone = g.gone.filter(Boolean).length, qs = (g.qs || 0) / 4, wr = g.log.reduce((a, l) => a + l.lost.length, 0), told = g.log.reduce((a, l) => a + l.a.wr.length + l.a.sy.length, 0);
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Loose ends that came back", v: M.length, good: 2, ok: 5, hi: false, show: `${M.length} of ${g.T.length}`, dir: "Ideally two or fewer.", why: "Every one of them was known to somebody. They were asleep at the time." },
+    { name: "Of those, ones you knew about", v: M.filter(e => e.n).length, good: 1, ok: 3, hi: false, show: M.filter(e => e.n).length, dir: "Ideally one or none.", why: "The rest were things the night commander knew and you never heard." },
+    { name: "Questions a morning", v: qs, good: 3.5, ok: 2, hi: true, show: qs.toFixed(1), dir: "Ideally about four.", why: "The person leaving is tired, and can't tell what you don't know." },
+    { name: "Items lost on the way", v: told ? wr / told : null, good: 0.15, ok: 0.3, hi: false, show: told ? `${wr} of ${told}` : "you passed nothing on", dir: "Ideally under 15%.", why: "Hearing it said back catches most mistakes. Long lists make more of them." },
+    { name: "Banks that failed", v: gone, good: 0, ok: 1, hi: false, show: gone + " of 3", dir: "Ideally none.", why: "Some seeds bring more water than the crews can hold back." }]);
+  $("dRevealH").textContent = "What fell between the watches";
+  $("dReveal").innerHTML = `<p style="margin-top:0">${M.length} loose ends came back on you. For the expert on this seed it was ${MX.length}.</p>${M.length ? `<ul class="log">${M.map(e => `<li><b>${e.n ? "Night" : "Day"} ${e.d}.</b> ${e.x}<br><span class="sub">${e.knew ? (e.n ? (g.log[e.d - 1].lost.includes(e.id) || g.T.find(T => T.id === e.id).fum ? "You passed it on, and it didn't get through." : "You knew, and didn't pass it on.") : `${HV_NC.split(" ")[0]} knew, and it never reached you.`) : "Nobody knew in time."}</span></li>`).join("")}</ul>` : ""}<div id="hvR"></div><p class="sub">Harm so far at the end of each day. Lower is better.</p>`;
+  const cum = L => { let u = 0; return L.map(l => Math.round(u += l.U)); };
+  chart($("hvR"), [{ name: "You", vals: cum(g.log), color: "var(--s1)" }, { name: "Expert", vals: cum(X.log), color: "var(--s4)" }], { xlabel: "day" });
+  $("dLesson").innerHTML = `<p>${kn.length ? `<b>${kn.length === 1 ? "The one loose end that came back was" : `${kn.length === 2 ? "Both" : "All " + kn.length} loose ends that came back were`} known to one of you.</b> ` : "<b>Nothing fell between the watches.</b> "}In 150 test runs of this mission, asking no questions in the morning raised the number of loose ends that came back from about two to about three. Writing everything down, asking nothing and leaving no instructions raised it to more than six. The expert asks before taking over, passes on what will matter while it's away, and leaves alone what can wait until it's back.</p><p>It also leaves one clear instruction for the thing it can't predict: if this happens, do that.</p><p><b>Carry this out:</b> at your next handover, whichever side you're on, use three questions. What's half-finished? What did you promise anyone? What are you unsure about? Then say the answers back.</p>`;
+}
 function debriefTp(g) {
   const h = g.hist, avgKeep = mean(h.map(x => x.keep)), warnos = h.filter(x => x.warno).length;
   $("dGauges").innerHTML = gaugesHTML([
@@ -608,7 +803,7 @@ function debriefTp(g) {
   $("dLesson").innerHTML = `<p>Send the warning order at once and keep about a third of the time. In this model your teams need roughly five times as much preparation as you need for planning, because each echelon below you has its own planning, rehearsals and logistics to do. That assumption is built into the model, and it's the reasoning behind the doctrine's rule of thumb. When time is very short, keeping a little more can be right; keeping most of it rarely is.</p><p><b>Carry this out:</b> the moment you get a task, tell your team what's coming. A rough heads-up now is worth more than a perfect plan they get too late to use.</p>`;
 }
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; hvP = null; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====

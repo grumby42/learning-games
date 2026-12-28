@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T00:53:41Z
+Generated (UTC): 2026-12-28T01:01:31Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -33,7 +33,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
 | [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261227-2249Z |
 | [Say the Word](say-the-word.html) | Captain a patrol ship you can't touch the controls of. Ask your officers, work out who's out there, and give the word. | ARCD-20261227-2009Z |
-| [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261227-2249Z |
+| [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows, and hand it over without losing anything. | ARCD-20261228-0101Z |
 | [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back, in the air and on the ground. | ARCD-20261228-0007Z |
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
 | [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261228-0019Z |
