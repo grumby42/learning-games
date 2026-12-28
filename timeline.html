@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Timeline</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-1632Z | SHIPPED: 2026-12-28T16:32:39Z -->
+<meta name="build-id" content="ARCD-20261228-1632Z">
+<meta name="shipped-utc" content="2026-12-28T16:32:39Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -142,6 +142,9 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.pxE{display:flex;gap:9px;align-items:flex-start;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 9px;margin-bottom:6px;min-height:48px;cursor:pointer}.pxE i{flex:none;width:24px;height:24px;border-radius:50%;background:#ffc857;color:#3b2408;font:700 12px/24px system-ui;text-align:center}.pxE.off i{background:var(--chip);color:var(--ink2);box-shadow:inset 0 0 0 1px var(--mute)}.pxE>span{flex:1;min-width:0;font-size:14px}.pxE .pxr{display:block}.pxE em{flex:none;max-width:84px;font:600 12px system-ui;color:var(--acc);text-align:right}.pxE[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}.pxE:disabled{cursor:default}.pxE:disabled[aria-pressed="false"]{opacity:.55}.pxL{padding-left:18px;margin:8px 0;font-size:14px}.pxL li{margin-bottom:6px}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -168,6 +171,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
   <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the debrief appears here.</p></div>
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+<div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
     <div class="card"><h2 id="dRevealH">The record</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
@@ -193,6 +197,12 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <details><summary>The incentive trap</summary><p>In 2006 Andrew Kennedy applied the same sum to starships. If world energy use grows about 1.4% a year, so ship speeds grow about half as fast, and a ship today could reach Barnard's Star, six light years away, at a twenty-thousandth of light speed, his worked example puts the earliest arrival after a wait of nearly a thousand years and a trip of about 145 years (his summary gives a shorter wait, about 635 years). He called the temptation to keep waiting for a better ship the incentive trap: there is always a faster ship coming, but past the best moment, waiting only makes you later.</p></details>
     <details><summary>When the rule breaks</summary><p>The rule assumes improvement keeps its pace, that you can't move a job to a new machine once it's started, and that nothing is gained by starting. Real progress slows and speeds up (Moore's own forecast changed from doubling every year to every two), work can often be checkpointed and moved, and starting early teaches you things. Use the rule to ask the question, not to excuse waiting forever.</p></details>
   </div>
+  <div class="card"><h2>What would have happened anyway</h2>
+    <details open><summary>The second rock</summary><p>Suzy and Billy both throw rocks at a bottle. Suzy's gets there first and breaks it. If she hadn't thrown, the bottle would still have broken, because Billy's rock was right behind. Philosophers call this preemption, and it's a problem for the simple idea that a cause is whatever the effect wouldn't have happened without (<a href="https://plato.stanford.edu/ENTRIES/causation-counterfactual/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy</a>). In The paradox, most wrong answers come from missing Billy's rock.</p></details>
+    <details><summary>Change one thing, keep the rest</summary><p>The same article describes how to work out a "what if". Write down what each event depends on. Force the one you're changing to its new value, cut it off from its own causes, leave every other rule alone, and work forward. Judea Pearl calls it a surgical intervention (<a href="https://plato.stanford.edu/ENTRIES/causation-counterfactual/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy</a>). That's exactly how the game works out its answers.</p></details>
+    <details><summary>Would somebody else have invented it?</summary><p>Newton and Leibniz each worked out calculus. Darwin and Alfred Russel Wallace each arrived at natural selection, and their papers were presented together in 1858. The sociologist Robert Merton argued that discoveries made more than once are the usual pattern in science, not the exception (<a href="https://en.wikipedia.org/wiki/Multiple_discovery" target="_blank" rel="noopener">Wikipedia, multiple discovery</a>). That's the rival's same idea in The machine loom.</p></details>
+    <details><summary>Your grandfather is safe</summary><p>If you went back and stopped your own grandparents from meeting, who made the trip? David Lewis's answer was that there's only one past, so you'd simply fail, for some ordinary reason such as slipping on a banana peel. You can take part in the past, but you can't change it. Other writers let history split into separate universes instead (<a href="https://plato.stanford.edu/entries/time-travel/" target="_blank" rel="noopener">Stanford Encyclopedia of Philosophy, time travel</a>). The game uses the second idea, or there'd be nothing to play. Its towns, dates and rules are all invented.</p></details>
+  </div>
   <div class="card"><h2>Further reading</h2><ul class="sub">
     <li>Gleick, J. <i>Chaos: Making a New Science</i> (1987).</li>
     <li>Lorenz, E. <i>The Essence of Chaos</i> (1993).</li>
@@ -210,7 +220,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
     <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
     <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div></div>
   <div class="card"><h2>History</h2><div id="hist"></div></div>
-  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The long bequest: ten 20-year eras. Each era gives each of four assets an average yearly return and a yearly swing, independent of each other. Your mix is scored by its expected typical-path growth rate: the log of one plus the average return, minus half the variance, minus any fee. That's luck-free, so you and the expert are compared on choices alone. The fortune shown follows actual yearly draws fixed by the seed, so you can see luck at work. The expert picks the growth-maximising mix (in 5% steps) every era: the Kelly mix. The butterfly: the Lorenz-63 equations (σ 10, ρ 28, β 8/3), with one time unit called two days. The storm hits the harbour if the system is on the positive-x side on storm day. You measure the state with error 0.05 in each variable and can nudge one variable by 0.3 (the wind and air labels on the nudges are flavour for the three Lorenz variables). Each option is scored by the share of 96 ensemble members, consistent with your measurements, that it keeps safe. The expert chooses the jump time and nudge with the best ensemble chance. The wait calculation: six jobs whose tools get faster at a fixed doubling time (18 or 24 months for computers, 50 or 99 years for ships). A job's length at today's speed is drawn by the seed; one computing job each game is short enough that starting now is best. You choose a wait from a fixed list of multiples of the doubling time; the job then runs at the speed of the day it starts and can't switch machines. Each job is scored as the fastest finish on the list divided by yours, using the forecast doubling time; the expert picks the fastest. The actual doubling time differs from the forecast by a seeded random amount (about ±20%), which is shown as luck and not scored. The doubling times come from Gottbrath and colleagues, Moore and Kennedy; the job sizes, the ship speeds, and the smooth, never-slowing growth are the game's simplifications.</p></div>
+  <div class="card"><h2>Model notes</h2><p class="sub" style="margin-top:0">The paradox: eight invented histories of 9 to 15 events, five per game. Each event either has a rule or is decided by chance when the history is made. A prediction is worth 60 points times the events you marked correctly, divided by all the events that were marked or should have been. A fix is worth 80, minus 12 for each extra event it moves compared with the gentlest fix, but never under 30 if it works. It's worth 10 if it stops the sorrow but erases you, and 0 if the sorrow still comes. You can't change anything less than two years before the sorrow. The long bequest: ten 20-year eras. Each era gives each of four assets an average yearly return and a yearly swing, independent of each other. Your mix is scored by its expected typical-path growth rate: the log of one plus the average return, minus half the variance, minus any fee. That's luck-free, so you and the expert are compared on choices alone. The fortune shown follows actual yearly draws fixed by the seed, so you can see luck at work. The expert picks the growth-maximising mix (in 5% steps) every era: the Kelly mix. The butterfly: the Lorenz-63 equations (σ 10, ρ 28, β 8/3), with one time unit called two days. The storm hits the harbour if the system is on the positive-x side on storm day. You measure the state with error 0.05 in each variable and can nudge one variable by 0.3 (the wind and air labels on the nudges are flavour for the three Lorenz variables). Each option is scored by the share of 96 ensemble members, consistent with your measurements, that it keeps safe. The expert chooses the jump time and nudge with the best ensemble chance. The wait calculation: six jobs whose tools get faster at a fixed doubling time (18 or 24 months for computers, 50 or 99 years for ships). A job's length at today's speed is drawn by the seed; one computing job each game is short enough that starting now is best. You choose a wait from a fixed list of multiples of the doubling time; the job then runs at the speed of the day it starts and can't switch machines. Each job is scored as the fastest finish on the list divided by yours, using the forecast doubling time; the expert picks the fastest. The actual doubling time differs from the forecast by a seeded random amount (about ±20%), which is shown as luck and not scored. The doubling times come from Gottbrath and colleagues, Moore and Kennedy; the job sizes, the ship speeds, and the smooth, never-slowing growth are the game's simplifications.</p></div>
 </section>
 
 <div class="badge" id="badge"></div>
@@ -347,11 +357,63 @@ function wcExpert(g) { return { t: "wait", i: wcBest(g.rounds[g.k]).i }; }
 function wcNaive(g) { return { t: "wait", i: 0 }; }   // start now: every day you wait is a day lost
 function runWC(seed, bot) { const g = wcNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? wcExpert : wcNaive; let n = 0; while (!g.over && n++ < 40) wcStep(g, f(g)); return g; }
 
+const sum = a => a.reduce((x, y) => x + y, 0);
+// ---------- Mission 4: the paradox ----------
+// Eight invented histories. Every event says what it needs, so its fate can be worked out: "a&b|!c" means it needs a and b, or else no c.
+// A number instead of a rule is an event nothing earlier decides, and the chance that it's in this version of the history.
+const PX = { rounds: 5, ask: 60, fix: 80 };
+const PX_ST = [
+  { n: "The river town", y: 1890, D: "fire", Y: "you", say: "a mill town on a river that floods", ev: [["flood", "the great flood", 0, 0.6], ["gold", "the gold find", 1, 0.6], ["bridge", "the iron bridge", 4, "flood|gold"], ["levee", "the levee", 5, "flood"], ["mill", "the paper mill", 7, "bridge"], ["dance", "the harvest dance", 9, "mill|gold"], ["dry", "the dry summer", 12, 0.75], ["fire", "the mill fire", 12, "mill&dry"], ["you", "your grandparents' wedding", 14, "dance"]] },
+  { n: "The lighthouse island", y: 1861, D: "sink", Y: "you", say: "a fishing island with a bad reef", ev: [["old", "the old lamp's repair", 0, 0.35], ["storm", "the November storm", 1, 0.75], ["insp", "the strict inspector's visit", 2, 0.4], ["wreck", "the shipwreck", 1, "storm&!old"], ["light", "the new lighthouse", 5, "wreck|insp"], ["can", "the cannery", 6, 0.6], ["keep", "the keeper's family arriving", 7, "light"], ["school", "the island school", 9, "keep|can"], ["ferry", "the daily ferry", 11, "can&light"], ["fog", "the week of fog", 15, 0.8], ["sink", "the ferry sinking", 15, "ferry&fog"], ["you", "your grandparents' wedding", 18, "keep&school"]].sort((a, b) => a[2] - b[2]) },
+  { n: "The valley junction", y: 1878, D: "run", Y: "you", say: "a market town waiting for a railway", ev: [["val", "the valley railway", 0, 0.6], ["ridge", "the ridge railway", 1, "!val"], ["spring", "the hot spring", 2, 0.5], ["silver", "the silver strike", 3, 0.5], ["market", "the cattle market", 5, "val|ridge"], ["hotel", "the grand hotel", 6, "val|spring"], ["bank", "the savings bank", 8, "market&hotel|silver"], ["paper", "the town newspaper", 9, "bank|silver"], ["teach", "the new schoolteacher", 10, "hotel|silver"], ["crash", "the crash in the capital", 15, 0.85], ["run", "the run on the bank", 15, "bank&crash"], ["you", "your grandparents' wedding", 17, "teach&market"]] },
+  { n: "The spice port", y: 1832, D: "riot", Y: "you", say: "a harbor city with one doctor, or none", ev: [["trade", "the spice trade", 0, 0.6], ["doc", "the doctor settling in", 2, 0.55], ["ship", "the sick ship", 4, 0.8], ["quar", "the quarantine", 4, "ship&doc"], ["fever", "the harbor fever", 5, "ship&!quar"], ["hosp", "the hospital", 7, "fever|doc"], ["bad", "the bad harvest", 8, 0.85], ["riot", "the bread riot", 8, "fever&bad|quar&bad"], ["nurse", "the head nurse arriving", 10, "hosp"], ["crew", "the sailors' inn", 11, "trade|ship"], ["you", "your grandparents' wedding", 13, "nurse&crew"], ["grave", "the hilltop cemetery", 14, "fever|riot"]] },
+  { n: "The machine loom", y: 1804, D: "boil", Y: "you", say: "a weaving town on the edge of a new idea", ev: [["pat", "the clockmaker's invention", 0, 0.7], ["riv", "the rival's same idea", 1, 0.55], ["rich", "the rich backer's offer", 2, 0.5], ["fair", "the loom at the trade fair", 3, "pat|riv"], ["loan", "the town loan", 3, "!rich"], ["fac", "the weaving factory", 5, "fair&rich|fair&loan"], ["un", "the early union", 6, 0.45], ["cheap", "the secondhand boiler", 6, "loan"], ["insp", "the safety inspector's visit", 7, 0.35], ["move", "the new workers' houses", 8, "fac"], ["strike", "the long strike", 11, "fac&!un"], ["school", "the night school", 13, "un|strike"], ["boil", "the boiler explosion", 14, "fac&cheap|fac&!insp"], ["you", "your grandparents' wedding", 16, "move&school"]] },
+  { n: "The theater district", y: 1871, D: "burn", Y: "you", say: "a city rebuilding itself", ev: [["blaze", "the city fire", 0, 0.65], ["plan", "the mayor's street plan", 1, 0.55], ["patr", "the widow's big gift", 2, 0.5], ["law", "the brick building law", 2, "blaze"], ["ave", "the wide avenue", 4, "blaze|plan"], ["coal", "the coal gasworks", 5, 0.75], ["tram", "the steam tram", 7, "ave&coal"], ["th", "the opera house", 8, "ave|patr"], ["elec", "the electric lamps", 9, 0.35], ["gas", "the gas stage lights", 10, "coal&!elec"], ["cafe", "the all-night cafe", 11, "th|tram"], ["burn", "the opera house fire", 13, "th&gas"], ["you", "your grandparents' wedding", 15, "cafe&tram|cafe&patr"]] },
+  { n: "The year without a summer", y: 1816, D: "wave", Y: "you", say: "farm country under a gray sky", ev: [["volc", "the faraway eruption", 0, 0.8], ["sun", "the weak sun", 0, 0.35], ["cold", "the cold summer", 1, "volc|sun"], ["store", "the full grain stores", 1, 0.35], ["fail", "the hungry winter", 2, "cold&!store"], ["horse", "the horse shortage", 2, "fail"], ["bike", "the two-wheeled running machine", 3, "horse"], ["ghost", "the ghost story contest", 3, "cold"], ["press", "the village printer", 4, 0.55], ["book", "the famous monster novel", 5, "ghost&press"], ["fish", "the herring boom", 6, 0.55], ["coast", "the new coast village", 7, "fail|fish"], ["tide", "the spring tide", 12, 0.85], ["wave", "the village flood", 12, "coast&tide"], ["you", "your grandparents' wedding", 14, "coast&press|book"]] },
+  { n: "The radio valley", y: 1936, D: "out", Y: "you", say: "a mountain valley that learned to listen", ev: [["cable", "the undersea cable", 0, 0.55], ["ham", "the radio hobbyists", 1, 0.6], ["war", "the war", 4, 0.65], ["tower", "the radio tower", 5, "war|ham"], ["code", "the codebreaking office", 6, "war&cable"], ["uni", "the university", 9, 0.5], ["comp", "the first computer", 11, "code|uni"], ["club", "the listeners' club", 12, "tower"], ["chip", "the electronics plant", 15, "comp&tower"], ["plant", "the second power station", 16, 0.35], ["storm", "the ice storm", 18, 0.6], ["out", "the week-long blackout", 18, "chip&!plant|chip&storm"], ["park", "the clean air law", 20, "chip&!plant"], ["you", "your parents' first date", 21, "club&comp"]] }];
+// p: the event being forced, to: what it's forced to
+function pxRun(S, root, p, to) { const v = {}; S.ev.forEach((e, i) => { v[e[0]] = e[0] === p ? to : typeof e[3] === "number" ? root[i] : e[3].split("|").some(c => c.split("&").every(q => q[0] === "!" ? !v[q.slice(1)] : v[q])); }); return v; }
+const pxIds = S => S.ev.map(e => e[0]);
+const pxMoved = (S, a, b, p) => pxIds(S).filter(i => i !== p && a[i] !== b[i]);
+const pxKids = (S, i) => S.ev.filter(e => typeof e[3] === "string" && e[3].split(/[|&]/).some(q => q.replace("!", "") === i)).map(e => e[0]);
+function pxDown(S, p) { const o = new Set(), q = [p]; while (q.length) pxKids(S, q.pop()).forEach(k => { if (!o.has(k)) { o.add(k); q.push(k); } }); return pxIds(S).filter(i => o.has(i)); }
+// every single change you could make early enough: what it moves, and whether it stops the sorrow without erasing you
+function pxFixes(S, root, base) { const last = S.ev.find(e => e[0] === S.D)[2] - 2; return S.ev.filter(e => e[2] <= last && e[0] !== S.D && e[0] !== S.Y).map(e => { const v = pxRun(S, root, e[0], !base[e[0]]); return { i: e[0], ok: !v[S.D], you: v[S.Y], n: pxMoved(S, base, v, e[0]).filter(q => q !== S.D).length }; }); }
+const pxFixPts = (F, f) => { const best = Math.min(...F.filter(q => q.ok && q.you).map(q => q.n)); return !f.ok ? 0 : !f.you ? 10 : Math.max(30, PX.fix - 12 * (f.n - best)); };
+function pxNew(seed) {
+  const r = rng(seed * 83 + 11), pick = PX_ST.map((s, i) => [r(), i]).sort((a, b) => a[0] - b[0]).slice(0, PX.rounds).map(q => q[1]).sort((a, b) => PX_ST[a].ev.length - PX_ST[b].ev.length), rounds = pick.map(si => {
+    const S = PX_ST[si]; let best = null, ok = 0;
+    for (let t = 0; t < 400 && ok < 3; t++) {
+      const root = S.ev.map(e => typeof e[3] === "number" ? r() < e[3] : null), base = pxRun(S, root); if (!base[S.D] || !base[S.Y]) continue;
+      const F = pxFixes(S, root, base), good = F.filter(f => f.ok && f.you); if (!good.length || good.length > F.length - 2) continue;
+      const Q = S.ev.filter(e => e[0] !== S.D && e[0] !== S.Y && pxDown(S, e[0]).length > 1).map(e => { const m = pxMoved(S, base, pxRun(S, root, e[0], !base[e[0]]), e[0]), d = pxDown(S, e[0]); return { i: e[0], m, trap: Math.min(3, d.length - m.length) + (m.length ? 1 : 0) + m.filter(k => !base[k]).length + 0.5 * Math.min(4, m.length) + 5 * r() }; }).sort((a, b) => b.trap - a.trap);
+      const q1 = Q[0], q2 = Q.slice(1).find(q => q.m.join() !== q1.m.join() && (q.m.length || q1.m.length)); if (!q2) continue;
+      const sc = q1.trap + q2.trap + (F.length - good.length) * 0.3 + 3 * r(); ok++; if (!best || sc > best.sc) best = { sc, root, base, ask: [q1, q2].sort((a, b) => a.m.length - b.m.length).map(q => ({ i: q.i, m: q.m })), F };
+    }
+    return { si, root: best.root, base: best.base, ask: best.ask, F: best.F };
+  });
+  return { kind: "px", m: "px", seed, rounds, k: 0, q: 0, rec: [], over: false };
+}
+const pxScore = (T, P) => { const hit = P.filter(p => T.includes(p)).length, all = T.length + P.length - hit; return all ? hit / all : 1; };
+// action: { t: "say", p: [ids that change] } for the first two questions of a history, { t: "fix", i } for the third
+function pxStep(g, a) {
+  const R = g.rounds[g.k], S = PX_ST[R.si];
+  if (g.q < 2) { if (a.t !== "say") return; const A = R.ask[g.q], P = (a.p || []).filter(i => i !== A.i), f = pxScore(A.m, P); g.rec.push({ k: g.k, q: g.q, i: A.i, m: A.m, p: P, f, pts: PX.ask * f }); }
+  else { const f = R.F.find(q => q.i === a.i); if (a.t !== "fix" || !f) return; g.rec.push({ k: g.k, q: 2, i: a.i, m: pxMoved(S, R.base, pxRun(S, R.root, a.i, !R.base[a.i]), a.i), fix: f, pts: pxFixPts(R.F, f) }); }
+  g.q++; if (g.q > 2) { g.q = 0; g.k++; if (g.k >= PX.rounds) g.over = true; }
+}
+const pxYou = g => sum(g.rec.map(r => r.pts));
+const pxBestFix = R => R.F.slice().sort((a, b) => pxFixPts(R.F, b) - pxFixPts(R.F, a))[0].i;
+const pxExpert = g => { const R = g.rounds[g.k]; return g.q < 2 ? { t: "say", p: R.ask[g.q].m } : { t: "fix", i: pxBestFix(R) }; };
+// everything downstream changes, and the sorrow is stopped at its nearest cause
+const pxNear = R => { const S = PX_ST[R.si], up = S.ev.find(e => e[0] === S.D)[3].split(/[|&]/).map(q => q.replace("!", "")); return (R.F.filter(f => up.includes(f.i)).pop() || R.F[R.F.length - 1]).i; };
+const pxNaive = g => { const R = g.rounds[g.k], S = PX_ST[R.si]; return g.q < 2 ? { t: "say", p: pxDown(S, R.ask[g.q].i) } : { t: "fix", i: pxNear(R) }; };
+function runPX(seed, bot) { const g = pxNew(seed), f = typeof bot === "function" ? bot : bot === "expert" ? pxExpert : pxNaive; let n = 0; while (!g.over && n++ < 40) pxStep(g, f(g)); return g; }
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "timeline.v1";
+const BUILD = "ARCD-20261228-1632Z", STAMP = "2026-12-28T16:32:39Z", KEY = "timeline.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -381,14 +443,15 @@ function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done
 
 
 
-const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Warns about volatility drag, fees, the edges of predictability, and starting too early or too late."], coach: ["Coach", "Shows the expert's choice. Saved as an assisted run."] };
+const ADV = { off: ["Off", "No hints."], nudge: ["Nudge", "Warns about volatility drag, fees, the edges of predictability, starting too early or too late, and causes with a backup."], coach: ["Coach", "Shows the expert's choice. Saved as an assisted run."] };
 const MIS = {
   lb: { icon: "⏳", name: "The long bequest", tag: "Leave £1,000 to grow for two hundred years. Pick the mix, era by era." },
   bf: { icon: "🦋", name: "The butterfly", tag: "Six storms. Go back in time and nudge the weather. But how far back?" },
-  wc: { icon: "🚀", name: "The wait calculation", tag: "Six huge jobs, and the machines keep getting faster. Start now, or wait for a better one?" }
+  wc: { icon: "🚀", name: "The wait calculation", tag: "Six huge jobs, and the machines keep getting faster. Start now, or wait for a better one?" },
+  px: { icon: "🏮", name: "The paradox", tag: "Change one event in the past. What else moves, and are you still born?" }
 };
-const ORDER = ["lb", "bf", "wc"];
-const STEP = { lb: (g, a) => lbStep(g, a), bf: (g, a) => bfStep(g, a), wc: (g, a) => wcStep(g, a) };
+const ORDER = ["lb", "bf", "wc", "px"];
+const STEP = { lb: (g, a) => lbStep(g, a), bf: (g, a) => bfStep(g, a), wc: (g, a) => wcStep(g, a), px: (g, a) => pxStep(g, a) };
 function go(tab) {
   document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
   document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
@@ -396,7 +459,7 @@ function go(tab) {
   hdr(); window.scrollTo(0, 0);
 }
 document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
-function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "lb" ? "era " + Math.min(G.t + 1, LB.eras) + " of " + LB.eras : c.m === "bf" ? "storm " + Math.min(G.k + 1, BF.rounds) + " of " + BF.rounds : "job " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "compounding · chaos · progress"; }
+function hdr() { const c = store.cur; $("hdr").innerHTML = c && G ? `${esc(MIS[c.m].name)}<br>${c.m === "lb" ? "era " + Math.min(G.t + 1, LB.eras) + " of " + LB.eras : c.m === "bf" ? "storm " + Math.min(G.k + 1, BF.rounds) + " of " + BF.rounds : c.m === "px" ? "history " + Math.min(G.k + 1, PX.rounds) + " of " + PX.rounds : "job " + Math.min(G.k + 1, WC.rounds) + " of " + WC.rounds} · ${ADV[c.adv][0].toLowerCase()}` : "compounding · chaos · progress"; }
 function pbKey(m, a) { return m + (a ? "+coach" : ""); }
 function renderHome() {
   $("mList").innerHTML = ORDER.map(k => { const m = MIS[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
@@ -410,16 +473,16 @@ function renderHome() {
 $("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
 $("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
 let G = null, FB = null;
-function build(c) { const g = ({ lb: lbNew, bf: bfNew, wc: wcNew })[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
-function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); }
+function build(c) { const g = ({ lb: lbNew, bf: bfNew, wc: wcNew, px: pxNew })[c.m](c.seed); for (const a of c.actions) STEP[c.m](g, a); return g; }
+function start(k) { store.cur = { m: k, seed: store.seed, adv: store.advisor, actions: [] }; FB = null; PXR = null; PXT = null; save(); G = build(store.cur); go("play"); }
 function renderPlay() {
   const has = !!store.cur; $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has); if (!has) return;
   if (!G) G = build(store.cur);
-  ({ lb: playLB, bf: playBF, wc: playWC })[store.cur.m](); hdr();
+  ({ lb: playLB, bf: playBF, wc: playWC, px: playPX })[store.cur.m](); hdr();
 }
 function act(a) { const c = store.cur; c.actions.push(a); STEP[c.m](G, a); save(); if (G.over) return finish(); renderPlay(); }
 function quitHTML() { return `<button class="ghost" id="qBtn" style="width:100%">Leave this mission</button><div class="card hide" id="qBox" style="margin-top:12px"><p style="margin-top:0">Leave? Unfinished missions aren't scored.</p><div class="row"><button class="ghost" id="qYes">Leave</button><button class="ghost" id="qNo">Stay</button></div></div>`; }
-function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; save(); go("home"); }; }
+function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide"); $("qNo").onclick = () => $("qBox").classList.add("hide"); $("qYes").onclick = () => { store.cur = null; G = null; PXR = null; save(); go("home"); }; }
 const adv = () => store.cur.adv;
 const coachNote = h => adv() === "coach" ? note(`<b class="tag">Coach</b>${h}`, "adv") : "";
 const nudgeNote = h => adv() !== "off" && h ? note(`<b class="tag">Advisor</b>${h}`, "adv") : "";
@@ -525,12 +588,113 @@ function debWC(g) {
   $("dLesson").innerHTML = `<p>When your tools improve exponentially, a long job started today can be overtaken by the same job started later on a faster machine. The total time, waiting plus running, has a minimum: start at once if the job is shorter than about 1.44 doubling times; otherwise wait until it will take about that long on the machine you start with. Astronomers worked this out for computers in 1999; Andrew Kennedy did the same for starships in 2006 and called the urge to keep waiting the incentive trap, because past the best moment, waiting only makes you later.</p><p><b>Carry this out:</b> before a long project on fast-moving technology, ask how quickly the tools are improving. If the job outlasts one or two doubling times, prepare now and start later, or build it so it can move to new tools mid-way. If it's shorter, stop waiting for the next version and begin.</p>`;
 }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+
+const SCENE = {
+  px: { note: "Each lantern is an event, in order, with its number from the list. Lit means it happened. Lines run from causes to effects, and a dashed red line means “only without”.", back: "Watch each change run down the line. Lanterns that switch get a ring.",
+    now: () => ({ r: 0 }), film: g => { PXF = g.rec.map(r => { const R = g.rounds[r.k], S = PX_ST[R.si]; return { si: R.si, base: R.base, after: pxRun(S, R.root, r.i, !R.base[r.i]), p: r.i, mk: r.p || [] }; }); return g.rec.map((r, i) => { const R = g.rounds[r.k], S = PX_ST[R.si]; return [`${S.n}: ${pxDo(S, R, r.i)}`, { r: i }]; }); },
+    draw(c, w, v, t) { const j = clamp(Math.ceil(v.r - 1e-6), 0, PXF.length - 1), f = PXF[j]; if (!f) return; const wave = f.ask ? 0 : clamp(v.r - j + 1, 0, 1), S = PX_ST[f.si], n = S.ev.length; wash(c, w, [[0, "#1b2147"], [0.7, "#3a2f5e"], [1, "#5a3f63"]]); for (let i = 0; i < 26; i++) { c.fillStyle = `rgba(255,255,255,${(0.15 + 0.3 * lh(i)).toFixed(2)})`; c.fillRect(lh(i + 3) * w, lh(i + 40) * 150, 1.4, 1.4); }
+      const X = i => 17 + i * (w - 34) / (n - 1), Y = i => 40 + [0, 74, 34, 116, 56, 14, 96][i % 7] * 1.05, id = pxIds(S), pi = f.p ? id.indexOf(f.p) : -1, front = pi + wave * (n + 0.5 - pi), dn = f.p ? new Set(pxDown(S, f.p)) : new Set(), st = i => f.after && (i === pi ? wave > 0.02 : i <= front) ? f.after[id[i]] : f.base[id[i]];
+      S.ev.forEach((e, b) => { if (typeof e[3] !== "string") return; [...new Set(e[3].split(/[|&]/))].forEach(q => { const no = q[0] === "!", a = id.indexOf(q.replace("!", "")), hot = f.p && (a === pi || dn.has(id[a])), x1 = X(a), y1 = Y(a), x2 = X(b), y2 = Y(b), mx = (x1 + x2) / 2, my = (y1 + y2) / 2 - 12; c.strokeStyle = no ? `rgba(255,120,110,${hot ? 0.95 : 0.4})` : hot ? "rgba(255,214,120,.9)" : "rgba(200,205,240,.32)"; c.lineWidth = hot ? 2 : 1.2; c.setLineDash(no ? [4, 4] : []); c.beginPath(); c.moveTo(x1, y1); c.quadraticCurveTo(mx, my, x2, y2); c.stroke(); c.setLineDash([]);
+        if (hot && wave > 0 && wave < 1) { const u = clamp((front - a) / Math.max(1, b - a), 0, 1); if (u > 0 && u < 1) { const z = 1 - u; c.fillStyle = "#fff3c4"; oval(c, z * z * x1 + 2 * z * u * mx + u * u * x2, z * z * y1 + 2 * z * u * my + u * u * y2, 3, 3); } } }); });
+      const R0 = Math.min(11, (w - 34) / (n - 1) * 0.62); S.ev.forEach((e, i) => { const x = X(i), y = Y(i) + (STILL ? 0 : 1.2 * Math.sin(t * 1.2 + i)), on = st(i), mv = f.after && i !== pi && i <= front && f.after[id[i]] !== f.base[id[i]]; if (on) { const g = c.createRadialGradient(x, y, 2, x, y, 24); g.addColorStop(0, "rgba(255,205,100,.55)"); g.addColorStop(1, "rgba(255,205,100,0)"); c.fillStyle = g; c.fillRect(x - 24, y - 24, 48, 48); } c.fillStyle = on ? "#ffc857" : "#39406b"; oval(c, x, y, R0, R0 * 1.12); c.lineWidth = 1.4; c.strokeStyle = on ? "#7a4a12" : "#8d95c9"; c.beginPath(); c.ellipse(x, y, R0, R0 * 1.12, 0, 0, 6.2832); c.stroke(); c.fillStyle = "#7a4a12"; c.fillRect(x - 4, y - R0 * 1.12 - 3, 8, 3); sign(c, i + 1, x, y + 4, on ? "#3b2408" : "#d6daf5", 11);
+        const ring = (col, r) => { c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.stroke(); }; if (i === pi) ring("#ffffff", R0 + 5); else if (mv) ring("#5fe0c0", R0 + 5); else if (f.ask && f.mk.includes(id[i])) ring("#5fe0c0", R0 + 4); }); 
+      const lab = (i, s, col) => { c.font = "600 11px system-ui,sans-serif"; const q = c.measureText(s).width / 2 + 5; sign(c, s, clamp(X(i), q, w - q), Y(i) - R0 - 10, col, 11); }; if (pi >= 0) lab(pi, "your change", "#fff"); const di = id.indexOf(S.D); sign(c, `${S.y + S.ev[0][2]}`, 8, 194, "#cfd3f5", 11, "left"); sign(c, `${S.y + S.ev[n - 1][2]}`, w - 8, 194, "#cfd3f5", 11, "right"); } }
+};
+// ===== The paradox =====
+let PXM = new Set(), PXR = null, PXF = [], PXT = null;
+const pxE = (S, i) => S.ev.find(e => e[0] === i), pxN = (S, i) => pxE(S, i)[1], pxNo = (S, i) => pxIds(S).indexOf(i) + 1, cap1 = s => s[0].toUpperCase() + s.slice(1), pxAnd = a => a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1];
+const pxCl = (S, c) => { const q = c.split("&"), a = q.filter(x => x[0] !== "!").map(x => pxN(S, x)), b = q.filter(x => x[0] === "!").map(x => pxN(S, x.slice(1))); return [a, b]; };
+function pxRule(S, e) { if (typeof e[3] === "number") return "Nothing earlier in this history decides it."; const C = e[3].split("|").map(c => pxCl(S, c)); if (C.length === 1 && !C[0][0].length) return `Happens only without ${pxAnd(C[0][1])}.`; return "Needs " + C.map(([a, b]) => (a.length > 1 ? "both " : "") + pxAnd(a) + (b.length ? ` without ${pxAnd(b)}` : "")).join(", or ") + "."; }
+// why an event did or didn't move, read off its own rule
+function pxWhy(S, a, b, i) {
+  const e = pxE(S, i), hold = (c, v) => c.split("&").every(q => q[0] === "!" ? !v[q.slice(1)] : v[q]), C = e[3].split("|"), good = C.find(c => hold(c, b)), say = c => { const [x, y] = pxCl(S, c); return [x.length ? pxAnd(x) : "", y.length ? `no sign of ${pxAnd(y)}` : ""].filter(Boolean).join(" and "); };
+  if (a[i] && b[i]) return `still happens. ${cap1(say(good))} ${C.length > 1 ? (good.includes("&") ? "are enough" : "is enough") : good.includes("&") ? "are still in place" : "is still in place"}.`; if (!a[i] && b[i]) return `now happens, because there's ${say(good)}.`;
+  const was = C.filter(c => hold(c, a)), lost = [...new Set((was.length ? was : C).flatMap(c => c.split("&")).filter(q => q[0] === "!" ? b[q.slice(1)] : !b[q]))].map(q => q[0] === "!" ? `${pxN(S, q.slice(1))} gets in the way` : `${pxN(S, q)} ${was.length ? "is gone" : "is missing"}`);
+  return (a[i] ? "no longer happens: " : "still doesn't happen: ") + pxAnd(lost) + ".";
+}
+const pxDo = (S, R, i) => R.base[i] ? `stop ${pxN(S, i)}` : `make ${pxN(S, i)} happen`;
+function pxRow(S, R, e, k, tag, on, dis, act) { const h = R.base[e[0]]; return `<button type="button" class="pxE${h ? "" : " off"}" data-px="${e[0]}" aria-pressed="${on}"${dis ? " disabled" : ""}><i>${k + 1}</i><span><b>${cap1(esc(e[1]))}</b> <span class="sub">${S.y + e[2]}, ${h ? "happened" : "didn't happen"}</span><span class="sub pxr">${esc(pxRule(S, e))}</span></span><em>${on ? tag : ""}</em></button>`; }
+function pxResult() {
+  const r = PXR.r, R = G.rounds[r.k], S = PX_ST[R.si], after = pxRun(S, R.root, r.i, !R.base[r.i]), li = (i, c, w) => `<li><b class="${c}">${w}</b> <b>${cap1(esc(pxN(S, i)))}</b> ${esc(pxWhy(S, R.base, after, i))}</li>`;
+  let h; if (r.q < 2) { const hit = r.m.filter(i => r.p.includes(i)), miss = r.m.filter(i => !r.p.includes(i)), extra = r.p.filter(i => !r.m.includes(i)), held = pxDown(S, r.i).filter(i => !r.m.includes(i) && !extra.includes(i));
+    h = `<h2 style="margin-top:4px">${r.f === 1 ? (r.m.length ? "Exactly right" : "Right: nothing else moves") : hit.length ? `${hit.length} of ${r.m.length} found${extra.length ? `, ${extra.length} too many` : ""}` : r.m.length ? "It went another way" : "Nothing else moves"}</h2><p>If you ${esc(pxDo(S, R, r.i))}:</p><ul class="pxL">${hit.map(i => li(i, "ok", "✓")).join("")}${miss.map(i => li(i, "no", "Missed.")).join("")}${extra.map(i => { const d = pxDown(S, r.i).includes(i); return d ? li(i, "no", "Not this one.") : `<li><b class="no">Not this one.</b> <b>${cap1(esc(pxN(S, i)))}</b> doesn't depend on ${esc(pxN(S, r.i))} at all.</li>`; }).join("")}${held.map(i => li(i, "mute", "Held.")).join("")}</ul>`; }
+  else { const f = r.fix; h = `<h2 style="margin-top:4px">${!f.ok ? "The sorrow still comes" : !f.you ? "You erased yourself" : "It worked"}</h2><p>You ${esc(pxDo(S, R, r.i))}. ${cap1(esc(pxN(S, S.D)))} ${esc(pxWhy2(S, R, after, S.D))} ${!f.you ? `But ${esc(pxN(S, S.Y))} ${esc(pxWhy2(S, R, after, S.Y))} Nobody is left to make the trip.` : f.ok ? `${f.n ? `${f.n} other thing${f.n > 1 ? "s" : ""} moved too.` : "Nothing else moved."} And now there's no reason to have come.${r.k ? "" : " That's the paradox: in one single past, this trip can't happen. The game lets history branch, and you remember the old one."}` : ""}</p>${pxFixPts(R.F, f) < PX.fix ? `<p class="sub">The gentlest fix: ${esc(pxDo(S, R, pxBestFix(R)))}.</p>` : ""}`; }
+  $("playBody").innerHTML = `<div class="card"><span class="act">History ${r.k + 1}: ${esc(S.n.replace(/^The /, "the "))}</span>${sceneHTML("px")}${h}<p class="sub">${Math.round(r.pts)} of ${r.q < 2 ? PX.ask : PX.fix} points</p><button class="big" id="go">Next</button></div>${quitHTML()}`;
+  PXF = [{ si: R.si, base: R.base, after, p: r.i, mk: r.q < 2 ? r.p : [] }]; lifeShow($("life"), "px", { r: STILL ? 0 : -1 }, true); if (!STILL) lifeShow($("life"), "px", { r: 0 }, false, 3400);
+  $("go").onclick = () => { PXR = null; renderPlay(); window.scrollTo(0, 0); }; wireQuit();
+}
+const pxWhy2 = (S, R, after, i) => pxWhy(S, R.base, after, i);
+function playPX() {
+  if (PXR) return pxResult();
+  const g = G, R = g.rounds[g.k], S = PX_ST[R.si], fix = g.q === 2, A = fix ? null : R.ask[g.q], el = new Set(R.F.map(f => f.i)), at = A && pxE(S, A.i);
+  const T = g.k + "." + g.q; if (PXT !== T) { PXT = T; PXM = new Set(); }
+  $("playBody").innerHTML = `<div class="card"><span class="act">History ${g.k + 1} of ${PX.rounds}, question ${g.q + 1} of 3</span><h2 style="margin-top:4px">${esc(S.n)}</h2>${sceneHTML("px")}
+      <p>${!g.k && !g.q ? "You can go back and change exactly one event. Before you do, work out what else would move. Every event below says what it needs. Things that nothing earlier decides stay the way they were. " : ""}${g.q ? "" : `This is ${esc(S.say)}. `}${fix ? `The sorrow in this history is <b>${esc(pxN(S, S.D))}</b>. Pick one change that stops it. ${cap1(esc(pxN(S, S.Y)))} must still happen, or you're never born. The fewer other things you move, the better.` : `<b>You go back to ${S.y + at[2]} and ${esc(pxDo(S, R, A.i))}.</b> Tap every other event that would turn out differently.`}</p>
+      ${pace(g.k * 3 + g.q, PX.rounds * 3, `${Math.round(pxYou(g))} points`, `${PX.rounds * 3 - g.k * 3 - g.q} questions left`)}</div>
+    <div class="card"><div id="pxl"></div><div id="pv"></div><button class="big" id="go"></button>
+      ${coachNote(fix ? `The expert would <b>${esc(pxDo(S, R, pxBestFix(R)))}</b>.` : A.m.length ? `The expert would mark <b>${esc(pxAnd(A.m.map(i => pxN(S, i))))}</b>.` : "The expert would mark <b>nothing</b>. Every effect has another cause ready.")}</div>${quitHTML()}`;
+  const draw = () => {
+    $("pxl").innerHTML = S.ev.map((e, k) => { const i = e[0], me = !fix && i === A.i; return pxRow(S, R, e, k, me ? "your change" : fix ? (R.base[i] ? "stop it" : "make it happen") : R.base[i] ? "wouldn't happen" : "would happen", me || PXM.has(i), me || (fix && !el.has(i))); }).join("");
+    document.querySelectorAll("[data-px]").forEach(b => b.onclick = () => { const i = b.dataset.px; if (fix) PXM = new Set([i]); else PXM.has(i) ? PXM.delete(i) : PXM.add(i); draw(); const n = document.querySelector(`[data-px="${i}"]`); n && n.focus({ preventScroll: true }); });
+    $("go").disabled = fix && !PXM.size; $("go").textContent = fix ? (PXM.size ? cap1(pxDo(S, R, [...PXM][0])) : "Pick one change") : PXM.size ? `${PXM.size} thing${PXM.size > 1 ? "s" : ""} would change` : "Nothing else would change";
+    const d = fix ? [] : pxDown(S, A.i), early = fix ? null : [...PXM].find(i => pxE(S, i)[2] < at[2]);
+    $("pv").innerHTML = nudgeNote(early ? `${cap1(pxN(S, early))} came first. A change can't reach backwards.` : fix ? "Check both ends: does the sorrow have another cause, and does the change touch your family?" : d.some(i => pxE(S, i)[3].includes("!")) ? "Somewhere down the line, a rule works backwards: something happens only if another thing doesn't." : d.length > A.m.length ? "Something down the line has a second cause. If the first goes, the second may be enough." : "");
+    PXF = [{ si: R.si, base: R.base, p: fix ? [...PXM][0] : A.i, mk: fix ? [] : [...PXM], ask: 1 }];
+  };
+  PXF = [{ si: R.si, base: R.base, mk: [], ask: 1 }]; draw(); lifeShow($("life"), "px", { r: 0 }, true);
+  $("go").onclick = () => { const a = fix ? { t: "fix", i: [...PXM][0] } : { t: "say", p: pxIds(S).filter(i => PXM.has(i)) }; if (fix && !a.i) return; PXR = {}; const n = g.rec.length; pxStep(g, a); store.cur.actions.push(a); save(); if (g.over) { PXR = null; return finish(); } PXR = { r: g.rec[n] }; renderPlay(); window.scrollTo(0, 0); };
+  wireQuit();
+}
+function debPX(g) {
+  const Q = g.rec.filter(r => r.q < 2), F = g.rec.filter(r => r.q === 2), right = Q.filter(r => r.f === 1).length, miss = sum(Q.map(r => r.m.filter(i => !r.p.includes(i)).length)), extra = sum(Q.map(r => r.p.filter(i => !r.m.includes(i)).length)), fx = F.filter(r => r.fix.ok && r.fix.you).length;
+  $("dGauges").innerHTML = gaugesHTML([
+    { name: "Predictions exactly right", v: right, good: 8, ok: 5, hi: true, show: `${right} of ${Q.length}`, dir: "Eight or more.", why: "The rules on screen are enough to get every one." },
+    { name: "Effects you missed", v: miss, good: 2, ok: 6, hi: false, show: miss, dir: "Few.", why: "Usually the second or third step down the line." },
+    { name: "Things that didn't move after all", v: extra, good: 2, ok: 6, hi: false, show: extra, dir: "Few.", why: "Usually an event with another cause ready." },
+    { name: "Sorrows stopped, with you still here", v: fx, good: 5, ok: 3, hi: true, show: `${fx} of ${F.length}`, dir: "All.", why: "Both ends have to be checked." }]);
+  $("dRevealH").textContent = "Your five histories";
+  $("dReveal").innerHTML = g.rounds.map((R, k) => { const S = PX_ST[R.si]; return `<div style="margin-bottom:14px"><b>${esc(S.n)}</b><ul class="pxL">${g.rec.filter(r => r.k === k).map(r => { const v = pxRun(S, R.root, r.i, !R.base[r.i]); return `<li><b>${cap1(esc(pxDo(S, R, r.i)))}.</b> ${r.q < 2 ? `${r.m.length ? `${cap1(esc(pxAnd(r.m.map(i => pxN(S, i)))))} would change.` : "Nothing else would change."} You got ${Math.round(r.pts)} of ${PX.ask}.` : `${!r.fix.ok ? `${cap1(esc(pxN(S, S.D)))} ${esc(pxWhy(S, R.base, v, S.D))}` : !r.fix.you ? "It stopped the sorrow, and you were never born." : "It stopped the sorrow, and you're still here."} You got ${Math.round(r.pts)} of ${PX.fix}.${pxFixPts(R.F, r.fix) < PX.fix ? ` Gentlest: ${esc(pxDo(S, R, pxBestFix(R)))}.` : ""}`}</li>`; }).join("")}</ul></div>`; }).join("");
+  $("dLesson").innerHTML = `<p>${extra > miss + 2 ? "<b>You mostly expected too much to change.</b> " : miss > extra + 2 ? "<b>You mostly missed effects further down the line.</b> " : ""}Coming after something isn't the same as being caused by it. And being caused by it isn't the same as needing it. When an event has two causes ready, taking one away changes nothing, and it's easy to give one cause credit for something that was going to happen anyway.</p>
+  <p>On average, marking everything that comes later scores about 160 of 1000 here. Marking only the direct effects scores about 260. Following every link but ignoring second causes scores about 540.</p>
+  <p><b>Carry this out:</b> when somebody says "it only happened because of X", take X away in your head and ask what else would have done the job. Before you remove a cause of a problem, look for the next one in line.</p>`;
+}
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G;
   let you, ex, nv;
   if (c.m === "lb") { ex = lbExp(runLB(c.seed, "expert")); you = lbYou(g); nv = lbYou(runLB(c.seed, "naive")); }
   else if (c.m === "bf") { ex = bfExp(g); you = bfYou(g); nv = bfYou(runBF(c.seed, "naive")); }
+  else if (c.m === "px") { ex = 1000; you = pxYou(g); nv = pxYou(runPX(c.seed, "naive")); }
   else { ex = wcExp(g); you = wcYou(g); nv = wcYou(runWC(c.seed, "naive")); }
   const score = Math.max(0, Math.round(1000 * you / ex)), naiveS = Math.max(0, Math.round(1000 * nv / ex)), gr = grade(score);
   const key = pbKey(c.m, c.adv === "coach"), sk = key + ":" + c.seed, prev = store.pb[sk] ? store.pb[sk].score : null;
@@ -540,7 +704,7 @@ function finish() {
   store.last = { ...c, score, grade: gr, naiveS, prev };
   store.cur = null; G = null; FB = null; save(); go("debrief");
 }
-const NAIVE = { lb: "all in on the highest average return", bf: "go back as far as possible", wc: "always start now" };
+const NAIVE = { lb: "all in on the highest average return", bf: "go back as far as possible", wc: "always start now", px: "ignore second causes" };
 function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join(""); }
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
@@ -553,7 +717,8 @@ function renderDebrief() {
       <div class="pt" style="left:${pos(1000)};background:var(--good)"></div><div class="lb" style="left:${pos(1000)};${Math.abs(L.naiveS - 1000) < 250 ? "top:30px" : ""}">expert 1000</div>
       <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;${edge(L.score)}${near ? `margin-left:${L.score < 1000 ? -36 : 36}px` : ""}">you ${L.score}</div></div>
     <p class="sub" style="margin-top:34px">${L.prev == null ? "First run on this seed." : L.score > L.prev ? `<b class="ok">New best on this seed</b> (was ${L.prev}).` : `Best on this seed: ${L.prev}.`} Same seed as the expert; luck isn't scored.${L.naiveS === 0 ? " (The naive strategy scored at or below zero.)" : ""}</p>`;
-  ({ lb: debLB, bf: debBF, wc: debWC })[L.m](g);
+  ({ lb: debLB, bf: debBF, wc: debWC, px: debPX })[L.m](g);
+  lifeFilm(L.m, g);
 }
 function debLB(g) {
   const E = runLB(g.seed, "expert"), feeEras = g.hist.filter(h => h.fee).length, spec = mean(g.hist.map(h => h.w[3])), gy = lbYou(g) / LB.eras, ge = lbExp(E) / LB.eras;
@@ -578,7 +743,7 @@ function debBF(g) {
   $("dReveal").innerHTML = `<div style="overflow-x:auto;max-width:100%"><table style="min-width:420px"><tr><th>Storm</th><th>You went back</th><th>Chance safe</th><th>Best</th><th>Harbour</th></tr>${g.rec.map(r => `<tr><td>${r.k + 1}</td><td>${r.b * BF.unitDays} days</td><td>${pct(r.p)}</td><td>${pct(r.best)} at ${r.bestB * BF.unitDays} days</td><td>${r.safe ? "spared" : "hit"}</td></tr>`).join("")}</table></div>`;
   $("dLesson").innerHTML = `<p>In a chaotic system, influence and ignorance grow at the same exponential pace. Arrive too early and your nudge certainly changes the future, but nobody, including you, can say how. Arrive too late and you know exactly what will happen, and can't change it. The useful window is where your nudge has had time to grow but the forecast hasn't yet lost the thread.</p><p><b>Carry this out:</b> the same window exists in projects, markets and careers. Very early interventions are powerful but unpredictable; very late ones are predictable but weak. Act when you can still see where your push will go, and keep re-forecasting as you get closer.</p>`;
 }
-$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; save(); G = build(store.cur); go("play"); };
+$("dSame").onclick = () => { const L = store.last; if (!L) return; store.advisor = L.adv; store.cur = { m: L.m, seed: L.seed, adv: L.adv, actions: [] }; FB = null; PXR = null; PXT = null; save(); G = build(store.cur); go("play"); };
 $("dHome").onclick = () => go("home");
 
 // ===== ARCD kit: charts =====

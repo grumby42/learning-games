@@ -48,7 +48,7 @@
    {"file": "cauldron.html", "name": "Cauldron", "about": "Design fair tests for a court full of potions, and get to the bottom of rumors you can't test.", "skills": ["evidence"], "missions": {"tr": "The trial", "wc": "The winner's curse", "se": "Stopping early", "ru": "The rumor"}},
    {"file": "dynasty.html", "name": "Dynasty", "about": "Why ruling houses rise and fall, by two rival theories.", "skills": ["systems", "people"], "missions": {"sc": "The secular cycle", "fg": "Four generations", "ll": "The long line", "su": "The succession"}},
    {"file": "horizon.html", "name": "Horizon", "about": "Build a pyramid: bottlenecks, floods and estates.", "skills": ["plan", "systems"], "missions": {"bn": "The bottleneck", "fl": "The flood", "es": "The estates", "hc": "The hungry crew"}},
-   {"file": "timeline.html", "name": "Timeline", "about": "Compounding and chaos, with a time machine.", "skills": ["risk", "systems"], "missions": {"lb": "The long bequest", "bf": "The butterfly", "wc": "The wait calculation"}},
+   {"file": "timeline.html", "name": "Timeline", "about": "Compounding and chaos, with a time machine.", "skills": ["risk", "systems"], "missions": {"lb": "The long bequest", "bf": "The butterfly", "wc": "The wait calculation", "px": "The paradox"}},
    {"file": "rosette.html", "name": "Rosette", "about": "Ancient dice and race games as a lesson in odds.", "skills": ["risk", "opponent"], "missions": {"qd": "The four dice", "ur": "The Royal Game of Ur", "ow": "Oware"}}]}
  ]
 }
