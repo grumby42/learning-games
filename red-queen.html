@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Red Queen</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0331Z | SHIPPED: 2026-12-28T03:31:51Z -->
+<meta name="build-id" content="ARCD-20261228-0331Z">
+<meta name="shipped-utc" content="2026-12-28T03:31:51Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -112,6 +112,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -144,7 +146,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
   <div id="playBody" class="hide">
     <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
-    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pScene"></div><div id="pState"></div></div>
     <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
     <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
     <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
@@ -158,6 +160,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
@@ -545,7 +548,7 @@ const EVO = {
 function runBot(kind, seed, bot) { const E = EVO[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "redqueen.v1";
+const BUILD = "ARCD-20261228-0331Z", STAMP = "2026-12-28T03:31:51Z", KEY = "redqueen.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -649,7 +652,9 @@ function renderPlay() {
   const m = M[store.cur.m];
   $("pTitle").textContent = m.icon + " " + m.name;
   $("pBrief").textContent = m.brief;
+  $("pScene").innerHTML = sceneHTML(store.cur.m);
   PLAY[store.cur.m]();
+  sceneNow(store.cur.m, G, 0, !G.t);
   advise();
   hdr();
 }
@@ -800,13 +805,80 @@ const PLAY = {
     const get = () => [0, 1, 2, 3].map(i => num("w" + i)).concat(+$("wm").value, +$("wk").value);
     const upd = () => { const a = get(), n = a[0] + a[1] + a[2] + a[3], mv = whMoves(g.s, a), ok = n === 8 && mv <= WH.move; $("pGo").disabled = !ok;
       $("whSum").innerHTML = n !== 8 ? `<span class="no">${n} of 8 fields planted. ${n < 8 ? `Add ${8 - n}.` : `Remove ${n - 8}.`}</span>` : mv > WH.move ? `<span class="no">That switches ${mv} fields. There's seed for 3.</span>` : `Switching <b>${mv}</b> field${mv === 1 ? "" : "s"}. Expected income this season: <b>${fmt(whPlan(g.v, a, g.wet).inc)}</b>.`; };
-    ["w0", "w1", "w2", "w3", "wm", "wk"].forEach(id => $(id).addEventListener("input", upd)); upd();
+    ["w0", "w1", "w2", "w3", "wm", "wk"].forEach(id => $(id).addEventListener("input", () => { upd(); sceneNow("wh", G, 450); })); upd();
     $("pGo").textContent = "Plant and harvest";
     $("pGo").onclick = () => { $("pGo").disabled = false; act(get()); };
     $("pNote").innerHTML = "";
     $("pChartH").textContent = "Rust that beats each variety";
     chart($("pChart"), l ? WHN.map((n, i) => ({ name: n, vals: g.hist.map(h => Math.round(h.v[i] * 100)).concat([Math.round(g.v[i] * 100)]), color: WHC[i] })) : [], { xlabel: "season", unit: "%" });
   }
+};
+
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+const fox = (c, x, y, z, dir, tame, coat, t, i) => { c.save(); c.translate(x, y); c.scale(dir * z, z); const wag = STILL ? 0.3 : Math.sin(t * (3 + 9 * tame) + i) * (0.1 + 0.7 * tame), O = "#c9652c"; c.save(); c.translate(-9, -8); c.rotate(-0.5 - 0.5 * tame + wag * 0.6); c.fillStyle = O; oval(c, -8, 0, 9, 3.6); c.fillStyle = "#fff6ea"; oval(c, -15, 0, 3, 2.6); c.restore(); c.fillStyle = "#4a2c1c"; for (const q of [-7, -4, 5, 8]) c.fillRect(q, -6, 1.8, 6); c.fillStyle = O; oval(c, 0, -8, 10, 4.4); const hy = tame > 0.5 ? -14 : -12; oval(c, 11, hy, 4.6, 4); tri(c, [[13, hy - 2], [19.5, hy + 1.4], [13, hy + 3]]); c.fillStyle = "#fff6ea"; oval(c, 13, hy + 2, 2.8, 1.5); if (coat > 0.25) { c.globalAlpha *= clamp(coat * 1.3, 0, 1); oval(c, -2, -9.4, 4.4 * coat + 1, 2.4); oval(c, 5, -6.6, 2.8 * coat, 1.8); oval(c, 11.4, hy - 2.4, 1.5, 1.6); c.globalAlpha = 1; } c.fillStyle = "#7b3a18"; if (coat > 0.55 && i % 2) { tri(c, [[8, hy - 3], [5.4, hy + 2.4], [10.4, hy - 1]]); } else { tri(c, [[7.4, hy - 2.6], [8.6, hy - 8], [11, hy - 3.6]]); tri(c, [[11, hy - 3.4], [13, hy - 8], [14, hy - 2.6]]); } c.fillStyle = "#1c1410"; oval(c, 13, hy - 0.6, 0.8, 0.9); oval(c, 19.4, hy + 1.3, 0.9, 0.8); c.restore(); };
+const cat = (c, x, y, z, dir, col, kink, t, i) => { c.save(); c.translate(x, y); c.scale(dir * z, z); const q = STILL ? 0 : Math.sin(t * 2.6 + i); c.strokeStyle = col; c.lineCap = "round"; c.lineWidth = 2.2; c.beginPath(); c.moveTo(-10, -9); c.quadraticCurveTo(-17, -5, -20, -9 + q); if (kink) c.lineTo(-18, -14); c.stroke(); for (const [a, s] of [[-7, 1], [-4, -1], [5, -1], [8, 1]]) { c.beginPath(); c.moveTo(a, -7); c.lineTo(a + 2 * q * s, 0); c.stroke(); } c.fillStyle = col; oval(c, 0, -9, 11, 4.4); oval(c, 12, -12, 4.2, 3.8); oval(c, 10, -15.4, 1.5, 1.6); oval(c, 14, -15.2, 1.4, 1.5); c.fillStyle = "#fff3df"; oval(c, 15, -10.6, 1.7, 1.3); c.fillStyle = "#1c1410"; oval(c, 13.6, -12.6, 0.7, 0.8); c.restore(); };
+const WCOL = ["#e0a92f", "#b9c25a", "#c97b3a", "#e6d29a"], hex = (h, k) => Math.round(parseInt(h.slice(1 + 2 * k, 3 + 2 * k), 16)), blend = (a, b, f) => `rgb(${[0, 1, 2].map(k => Math.round(hex(a, k) + (hex(b, k) - hex(a, k)) * f)).join()})`;
+const whState = (g, a, wet, v) => { const P = whPlan(v, a, wet), o = { mix: a[4], k: a[5], wet: WH_WET[wet] }; [0, 1, 2, 3].forEach(i => { o["s" + i] = a[i]; o["r" + i] = P.sev[i]; }); return o; };
+const whNow = g => { let a = g.s.concat(0, 0); if ($("w0") && $("wk")) { const q = [0, 1, 2, 3].map(i => num("w" + i)).concat(+$("wm").value, +$("wk").value); if (q[0] + q[1] + q[2] + q[3] > 0) a = q; } return whState(g, a, g.wet, g.v); };
+const SCENE = {
+  br: { note: "Each fox stands for about 5. The tamer the line gets, the closer they come and the harder their tails wag.",
+    now: g => SCENE.br.st(g.hist[g.hist.length - 1]), st: h => ({ m: clamp((h.mean - 11) / 18, 0, 1.1), n: h.n / 5, c: clamp((h.coat - 2.4) / 7, 0, 1), h: h.health }), film: g => g.hist.map(h => ["Generation " + h.t, SCENE.br.st(h)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#c6dcea"], [0.5, "#f3ead2"], [1, "#e2e6c4"]]); ridge(c, w, 92, 22, 1, "#9db392"); c.fillStyle = "#a9bd72"; c.fillRect(0, 96, w, LH); for (let i = 0; i < 9; i++) { const x = (i + lh(i)) * w / 9; c.fillStyle = "#4f7a4c"; tri(c, [[x - 9, 97], [x + 9, 97], [x, 64 - 14 * lh(i + 4)]]); }
+      c.strokeStyle = "#8a6a45"; c.lineWidth = 2; for (let x = 4; x < w; x += 24) { c.beginPath(); c.moveTo(x, 90); c.lineTo(x, 108); c.stroke(); } c.beginPath(); c.moveTo(0, 95); c.lineTo(w, 95); c.moveTo(0, 102); c.lineTo(w, 102); c.stroke();
+      const kx = w - 34, ky = LH - 24, F = []; c.fillStyle = "#33425c"; c.fillRect(kx - 5, ky - 20, 5, 20); c.fillRect(kx + 2, ky - 20, 5, 20); c.fillStyle = "#3f8f8a"; c.beginPath(); c.roundRect(kx - 8, ky - 45, 18, 27, 5); c.fill(); c.fillStyle = "#e2ad83"; oval(c, kx + 1, ky - 52, 7, 7.4); c.fillStyle = "#6a4326"; oval(c, kx + 2, ky - 57, 7.4, 4.4); c.strokeStyle = "#3f8f8a"; c.lineWidth = 5; c.lineCap = "round"; c.beginPath(); c.moveTo(kx - 4, ky - 38); c.lineTo(kx - 18, ky - 26); c.stroke(); c.fillStyle = "#e2ad83"; oval(c, kx - 20, ky - 25, 3, 3);
+      herd(v.n, 14, (i, a) => { const m = clamp(v.m * 1.05 + 0.28 * (lh(i + 21) - 0.5), 0, 1), x = 24 + (w - 112) * (0.62 * m + 0.38 * ((i * 0.5698 + 0.1) % 1)), y = 116 + 78 * ((i * 0.7549 + 0.05) % 1); F.push([y, a, x, m, i]); }); F.sort((p, q) => p[0] - q[0]).forEach(([y, a, x, m, i]) => { c.globalAlpha = a * (0.45 + 0.55 * clamp(v.h, 0, 1)); fox(c, x + (STILL ? 0 : 2 * Math.sin(t * 0.7 + i)), y, 0.66 + (y - 116) / 300, m > 0.3 || i % 2 ? 1 : -1, m, clamp(v.c * 1.4 - 0.5 * lh(i + 33), 0, 1), t, i); }); c.globalAlpha = 1; } },
+  sb: { note: "Two lab dishes, each with a drug in the middle. Red colonies resist it, so they grow right up to the disc. Below, each bed is about 5 infections, and red beds are treatments that failed.",
+    now: g => { const h = g.hist[g.hist.length - 1], L = sbLab(g); return { A: L.A, B: L.B, n: h ? h.n / 5 : 0, f: h ? h.failed / 5 : 0 }; }, film: g => g.hist.map(h => ["Month " + h.t, { A: h.pA, B: h.pB, n: h.n / 5, f: h.failed / 5 }]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#dbe7ea"], [1, "#c4d5da"]]); c.fillStyle = "#9fb4ba"; c.fillRect(0, 140, w, 60); const R = Math.min(56, w / 5); [["First-line drug", v.A, w * 0.27], ["Reserve drug", v.B, w * 0.73]].forEach(([nm, p, x], k) => { const y = 74; c.fillStyle = "rgba(60,80,90,.2)"; oval(c, x + 3, y + 5, R + 4, R + 4); c.fillStyle = "#fff"; oval(c, x, y, R + 4, R + 4); c.fillStyle = "#eddcae"; oval(c, x, y, R, R);
+        for (let i = 0; i < 90; i++) { const re = lh(i + 7 + 100 * k) < p, a = 6.283 * lh(i + 200 * k), q = R * (re ? 0.22 + 0.72 * Math.sqrt(lh(i + 300)) : 0.6 + 0.34 * lh(i + 300)), pu = STILL ? 1 : 1 + 0.08 * Math.sin(t * 2 + i); c.fillStyle = re ? "#c8322b" : "#7d9a55"; oval(c, x + q * Math.cos(a), y + q * Math.sin(a), (2 + 1.7 * lh(i + 400)) * pu, (2 + 1.7 * lh(i + 400)) * pu); }
+        c.fillStyle = "#fff"; oval(c, x, y, 6.5, 6.5); c.strokeStyle = "#7c8a90"; c.lineWidth = 1; c.stroke(); plate(c, `${nm} ${Math.round(p * 100)}%`, x, 0, "center"); });
+      const st = Math.min(26, (w - 16) / 14); herd(v.n, 14, (i, a) => { c.globalAlpha = a; const x = 8 + i * st, y = 162, bad = i < v.f - 0.3; c.fillStyle = "#6d7f86"; c.fillRect(x, y + 13, 2, 8); c.fillRect(x + st - 7, y + 13, 2, 8); c.fillStyle = "#fff"; c.fillRect(x, y + 5, st - 5, 8); c.fillStyle = bad ? "#d9534a" : "#7fb6c9"; c.beginPath(); c.roundRect(x + 6, y + 1, st - 11, 9, 3); c.fill(); c.fillStyle = "#e2ad83"; oval(c, x + 4, y + 3, 3, 3); }); c.globalAlpha = 1; } },
+  lt: { note: "Each cat stands for 2, and more trees mean more room. When diversity is low the cats look alike and tails kink. The road gets underpasses as the corridor is built.",
+    now: g => ({ N: g.N / 2, H: clamp(g.H / 0.9, 0, 1), K: g.K / 5, C: (g.corridor || 0) / LT.corridor }), film: g => g.hist.map(h => ["Year " + h.t, { N: h.N / 2, H: clamp(h.H / 0.9, 0, 1), K: h.K / 5, C: h.corridor / LT.corridor }]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#bfe0ea"], [0.5, "#f2ecd0"], [1, "#cfd79c"]]); ridge(c, w, 74, 14, 2, "#a5bf8d"); c.fillStyle = "#8fae62"; c.fillRect(0, 76, w, LH); const rx = w * 0.72, D = [], open = v.C > 0.98;
+      c.fillStyle = "#6f7379"; c.fillRect(rx - 13, 76, 26, LH); c.fillStyle = "#f0e7b8"; for (let y = 80; y < LH; y += 16) c.fillRect(rx - 1, y, 2, 8); if (!STILL) for (let i = 0; i < 2; i++) { const y = 70 + ((t * 46 + i * 75) % 150); c.fillStyle = ["#c0443a", "#3b6fb5"][i]; c.beginPath(); c.roundRect(rx + (i ? 2 : -11), y, 9, 15, 3); c.fill(); }
+      herd(v.C * 3, 3, (i, a) => { const y = 96 + i * 36; c.globalAlpha = a; c.fillStyle = "#6fae5c"; c.fillRect(rx - 19, y - 9, 38, 18); c.fillStyle = "#4c7a3c"; for (let j = 0; j < 4; j++) oval(c, rx - 14 + j * 9, y - 7, 4, 3); c.fillStyle = "#39412f"; oval(c, rx - 19, y + 2, 3, 7); oval(c, rx + 19, y + 2, 3, 7); }); c.globalAlpha = 1;
+      herd(v.K, 40, (i, a) => { const x = lh(i + 3) * (w - 14) + 7, y = 84 + 112 * lh(i + 70); if (Math.abs(x - rx) < 26) return; D.push([y, () => { const z = 0.7 + 0.5 * lh(i); c.globalAlpha = a; c.fillStyle = "#5d4630"; c.fillRect(x - 1.5, y - 12 * z, 3, 12 * z); c.strokeStyle = i % 2 ? "#3f7d43" : "#569a4d"; c.lineWidth = 2.4; for (let j = 0; j < 6; j++) { const q = -2.9 + j * 0.53; c.beginPath(); c.moveTo(x, y - 12 * z); c.quadraticCurveTo(x + 7 * z * Math.cos(q), y - 12 * z + 9 * z * Math.sin(q), x + 13 * z * Math.cos(q), y - 10 * z + 8 * z * Math.sin(q) + (STILL ? 0 : Math.sin(t + i))); c.stroke(); } }]); });
+      herd(v.N, 60, (i, a) => { const far = open && i % 6 === 5, d = lh(i + 90) > 0.5 ? 1 : -1, x = (far ? rx + 30 + lh(i) * Math.max(4, w - rx - 50) : 24 + lh(i + 40) * (rx - 66)) + (STILL ? 0 : 6 * Math.sin(t * 0.25 + i)), y = 96 + 100 * lh(i + 110), own = ["#b98a56", "#8f6a43", "#d4ab74", "#a27a5a", "#6f5a48"][i % 5]; D.push([y, () => { c.globalAlpha = a; cat(c, x, y, 0.72 + (y - 96) / 330, d, v.H > 0.55 + 0.4 * lh(i + 8) ? own : "#b08c62", lh(i + 60) > v.H + 0.15, t, i); }]); });
+      D.sort((p, q) => p[0] - q[0]).forEach(p => p[1]()); c.globalAlpha = 1; plate(c, open ? "corridor open" : `corridor ${Math.round(v.C * 100)}%`, w - 6, 6, "right"); } },
+  hd: { note: "Hawks are the dark birds and doves are the pale ones. This is the mix the round starts with.", back: "Dark birds are hawks and pale ones are doves, settling round by round.",
+    now: g => ({ h: HD_ROUNDS[Math.min(g.t, HD_ROUNDS.length - 1)].start ?? 0.5 }), film: g => g.hist.flatMap(h => [0, 4, 8, 14, 22, 60].map(i => [`Round ${h.t}, generation ${i}: ${Math.round(h.path[i] * 100)}% hawks`, { h: h.path[i] }])),
+    draw(c, w, v, t) { wash(c, w, [[0, "#a9cfe4"], [0.7, "#f4ecd4"], [1, "#c9cf96"]]); ridge(c, w, 168, 16, 1.4, "#8fa873"); const bird = (x, y, z, hawk, i) => { const q = STILL ? 3 : (hawk ? 5 : 7) * Math.sin(t * (hawk ? 5 : 9) + i); c.save(); c.translate(x, y); c.scale(lh(i + 5) > 0.5 ? z : -z, z); c.fillStyle = hawk ? "#5b3a24" : "#f7f5f0"; if (hawk) { tri(c, [[4, -1], [-5, -1], [-9, -9 - q], [-2, -7 - q]]); tri(c, [[-6, 0], [-14, -3], [-14, 3]]); } else { tri(c, [[3, -1], [-4, -1], [-7, -7 - q]]); tri(c, [[-6, 0], [-12, -2], [-11, 3]]); } oval(c, 0, 0, 8, hawk ? 3.8 : 3.4); oval(c, 8, -2, 3.4, 3); c.fillStyle = hawk ? "#e2b23a" : "#e09a7a"; tri(c, hawk ? [[10.6, -3], [15, -0.6], [10.6, 0]] : [[10.8, -2.4], [13.6, -1.6], [10.8, -0.8]]); c.fillStyle = "#1c1410"; oval(c, 9, -2.8, 0.8, 0.8); c.restore(); };
+      const cols = Math.max(7, Math.round(w / 48)), N = cols * 4; for (let i = 0; i < N; i++) { const x = (i % cols + 0.5) * w / cols + 9 * (lh(i) - 0.5) + (STILL ? 0 : 5 * Math.sin(t * 0.8 + i)), y = 36 + Math.floor(i / cols) * 36 + 9 * (lh(i + 30) - 0.5) + (STILL ? 0 : 3 * Math.sin(t * 1.3 + i * 2)), hawk = ((i * 0.618034 + 0.31) % 1) < v.h; bird(x, y, hawk ? 1.15 : 0.95, hawk, i); } plate(c, Math.round(v.h * 100) + "% hawks", 6, 6, "left"); } },
+  wh: { note: "Your fields with the plan below, changing as you change it. Rusty brown is the crop this plan would lose. Amber, Birch, Copper and Dune keep their own colors.", back: "What you planted each season. Rusty brown is the crop the rust took.",
+    now: whNow, film: g => g.hist.map(h => [`Season ${h.t}, ${h.wet}`, whState(g, h.a, h.wet, h.v)]),
+    draw(c, w, v, t) { const wet = clamp((v.wet - 0.55) / 0.95, 0, 1); wash(c, w, [[0, blend("#8ccbea", "#75848f", wet)], [0.45, blend("#fbf0cf", "#c3cbca", wet)], [1, "#cbbf83"]]); c.fillStyle = `rgba(255,240,170,${1 - wet})`; oval(c, w - 34, 28, 15, 15); ridge(c, w, 70, 14, 0.6, "#93ab7b"); c.fillStyle = "#93ab7b"; c.fillRect(0, 70, w, LH); for (let i = 0; i < 4; i++) { c.fillStyle = `rgba(${wet > 0.6 ? "90,100,110" : "255,255,255"},${0.3 + 0.4 * wet})`; const x = ((lh(i) * w + (STILL ? 0 : t * 5)) % (w + 80)) - 40; oval(c, x, 24 + 14 * lh(i + 3), 26, 9); oval(c, x + 14, 18 + 14 * lh(i + 3), 16, 9); }
+      const tot = Math.max(1, v.s0 + v.s1 + v.s2 + v.s3), kind = f => { let q = f * tot; for (let i = 0; i < 4; i++) { q -= v["s" + i]; if (q < 0) return i; } return 3; }, step = 5, rows = 5; for (let r = 0; r < rows; r++) { const y = 92 + r * 25, n = Math.floor(w / step); for (let i = 0; i < n; i++) { const f = (i + 0.5) / n, k = kind(v.mix > 0.5 ? (i * 0.618034 + r * 0.37) % 1 : f), x = i * step + 2 + (r % 2) * 2, sick = lh(i * 3 + r * 91) < v["r" + k], sw = STILL ? 1 : 2.4 * Math.sin(t * 1.6 + x / 30 + r), hh = 21 + 5 * lh(i + r * 7); c.strokeStyle = sick ? "#8a3f20" : blend(WCOL[k], "#6b7a34", 0.35); c.lineWidth = 1.5; c.beginPath(); c.moveTo(x, y + 8); c.quadraticCurveTo(x, y - hh / 2, x + sw, y - hh + 8); c.stroke(); c.fillStyle = sick ? "#a24a22" : WCOL[k]; oval(c, x + sw, y - hh + 6, 1.9, 4.8, 0.15); } }
+      if (v.mix < 0.5) { let q = 0; for (let i = 0; i < 4; i++) { const s = v["s" + i]; if (s > 0.6) plate(c, "ABCD"[i], w * (q + s / 2) / tot, 74, "center"); q += s; } } herd(v.k, 2, (i, a) => { const x = STILL ? w * (0.3 + 0.4 * i) : ((t * 26 + i * w * 0.5) % (w + 70)) - 35, y = 122 + i * 50; c.globalAlpha = a; c.fillStyle = "#2f7d4a"; c.beginPath(); c.roundRect(x - 11, y - 17, 22, 11, 2); c.fill(); c.fillRect(x - 11, y - 27, 11, 11); c.fillStyle = "#cfe8f7"; c.fillRect(x - 8, y - 25, 6, 6); c.fillStyle = "#22262c"; oval(c, x - 6, y - 5, 6, 6); oval(c, x + 9, y - 3, 4, 4); c.fillStyle = "rgba(235,250,255,.5)"; for (let j = 0; j < 5; j++) oval(c, x - 18 - j * 6, y - 8 + 3 * Math.sin(j + t * 5), 4 + j, 3 + j * 0.6); }); c.globalAlpha = 1;
+      if (wet > 0.75 && !STILL) { c.strokeStyle = "rgba(225,240,250,.6)"; c.lineWidth = 1; for (let i = 0; i < 40; i++) { const x = lh(i) * w, y = (lh(i + 50) * LH + t * 260) % LH; c.beginPath(); c.moveTo(x, y); c.lineTo(x - 2, y + 9); c.stroke(); } } } }
 };
 
 // ===== finish + scorecard =====
@@ -828,6 +900,7 @@ function renderDebrief() {
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
   if (!L) return;
   const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  lifeFilm(L.m, g);
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
   const near = Math.abs(L.score - 1000) < 120, nearN = Math.abs(L.naiveS - L.score) < 120;
