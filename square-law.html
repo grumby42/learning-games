@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f1311">
 <title>Square Law</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0406Z | SHIPPED: 2026-12-28T04:06:05Z -->
+<meta name="build-id" content="ARCD-20261228-0406Z">
+<meta name="shipped-utc" content="2026-12-28T04:06:05Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -127,6 +127,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 @media (max-width:420px){.row3{grid-template-columns:1fr 1fr}}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.grid>*{min-width:0}.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -169,6 +171,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you played, not just how it ended. Each says which way is good and where the target sits.</p><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch the battle again</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">What the opponent was doing</h2><div id="dReveal"></div></div>
     <div class="card"><h2>Battles</h2><div id="dBattles"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
@@ -484,7 +487,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "squarelaw.v1";
+const BUILD = "ARCD-20261228-0406Z", STAMP = "2026-12-28T04:06:05Z", KEY = "squarelaw.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -561,7 +564,7 @@ function renderPlay() {
   const pendQ = s.queue.map(q => q.k).reduce((a, k) => (a[k] = (a[k] || 0) + 1, a), {});
   const o = lastOrders || { workers: 2, depots: 0, barracks: 0, factory: 0, tower: 0, expansion: 0, rifle: 0, at: 0, armor: 0, scout: 0, attack: 0 };
   $("playBody").innerHTML = `
-    <div class="card"><h2>Turn ${g.t + 1}</h2>${pace(g.t, R.turns, `Turn ${g.t + 1} of ${R.turns}`, `main base ${Math.max(0, Math.round(s.mainHP))}/${R.mainHP}`)}
+    <div class="card"><h2>Turn ${g.t + 1}</h2>${sceneHTML("sl")}${pace(g.t, R.turns, `Turn ${g.t + 1} of ${R.turns}`, `main base ${Math.max(0, Math.round(s.mainHP))}/${R.mainHP}`)}
       ${tiles([["Minerals", fmt(s.min)], ["Income per turn", fmt(income(s))],
         ["Workers", `${s.workers} <span class="sub">${s.workers > nodes * 2 ? "oversaturated" : `${sat}/${nodes * 2} full-rate`}</span>`], ["Supply", `${Math.round(used)}/${cap}${cap - used < 3 ? ' <span class="no">nearly full</span>' : ""}`],
         ["Bases", s.bases + (s.expBuilding ? ` <span class="sub">+1 in ${s.expBuilding}</span>` : "")], ["Production", `<span class="small">${s.bld.barracks} barracks · ${s.bld.factory} factory · ${s.bld.tower} tower</span>${Object.keys(pendQ).length ? ` <span class="sub">(building: ${Object.entries(pendQ).map(([k, n]) => n + " " + k).join(", ")})</span>` : ""}`],
@@ -608,7 +611,7 @@ function renderPlay() {
       else { const r = battle(s.army, enemy, { towers: intel ? intel.towers : 0 }); $("preview").innerHTML = `<div class="preview"><b>Battle preview</b> vs their army as last seen${intel ? ` (turn ${intel.turn})` : ""}: you'd <b class="${r.attWon ? "ok" : "no"}">${r.attWon ? "likely win" : "likely lose"}</b>, keeping about ${esc(fmtArmy(r.A))}. Their army may have grown since.</div>`; }
     } else $("preview").innerHTML = "";
   };
-  document.querySelectorAll("#playBody input").forEach(i => i.addEventListener("input", upd)); upd();
+  document.querySelectorAll("#playBody input").forEach(i => i.addEventListener("input", upd)); upd(); sceneNow("sl", g, 0, !g.t);
   $("endTurn").onclick = () => {
     const a = orders(); lastOrders = { workers: a.workers, depots: 0, rifle: a.train.rifle, at: a.train.at, armor: a.train.armor };
     store.cur.actions.push(a); rtsStep(G, a); save();
@@ -649,6 +652,53 @@ function nudgeText() {
   return null;
 }
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+const tank = (c, x, y, z, dir, col) => { c.save(); c.translate(x, y); c.scale(dir * z, z); c.fillStyle = "#2c2f33"; c.beginPath(); c.roundRect(-11, -5, 22, 6, 3); c.fill(); c.fillStyle = col; c.fillRect(-10, -10, 20, 5); c.beginPath(); c.roundRect(-5, -15, 10, 6, 2); c.fill(); c.fillRect(4, -13.4, 12, 2); c.restore(); };
+const soldier = (c, x, y, z, dir, col, at, t, i, go) => { guy(c, x, y, z, col, t, i, go); c.fillStyle = "#39422f"; c.beginPath(); c.arc(x, y - 19 * z, 3.2 * z, Math.PI, 0); c.fill(); c.strokeStyle = at ? "#e0a32c" : "#26282b"; c.lineWidth = (at ? 3 : 1.5) * z; c.beginPath(); c.moveTo(x - 2 * dir * z, y - 11 * z); c.lineTo(x + 8 * dir * z, y - (at ? 15 : 12) * z); c.stroke(); };
+const block = (c, x, y, w, h, col, roof) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); c.fillStyle = roof; c.fillRect(x - 1.5, y - h - 4, w + 3, 5); c.fillStyle = "rgba(20,20,25,.45)"; c.fillRect(x + w / 2 - 3, y - 8, 6, 8); };
+const slSide = (p, k, wk, base, b, a) => ({ [p + "w"]: wk, [p + "b"]: base, [p + "k"]: b.barracks, [p + "f"]: b.factory, [p + "t"]: b.tower, [p + "r"]: a.rifle, [p + "a"]: a.at, [p + "m"]: a.armor });
+const slNow = (s, e, ea, fog, clash, hp, ehp) => ({ ...slSide("y", 0, s.workers, s.bases, s.bld, s.army), ...slSide("e", 0, e.workers, e.bases, e, ea), fog, clash, hp, ehp });
+const SCENE = { sl: { note: "You're on the left. Every soldier and tank is drawn, along with your workers at the mineral patches. Their side is only what your last scout saw, and the fog thickens as the report gets old.", back: "The whole battle without the fog, turn by turn. When the lines meet, somebody attacked.",
+  now: g => { const I = g.intel, L = !I || g.lastSeen && g.lastSeen.turn > I.turn ? g.lastSeen : null, Z = { rifle: 0, at: 0, armor: 0 }, at = Math.max(I ? I.turn : 0, L ? L.turn : 0); return slNow(g.you, I ? { workers: I.workers, bases: Math.ceil(I.bases), barracks: I.barracks, factory: I.factory, tower: I.towers } : { workers: 0, bases: 1, barracks: 0, factory: 0, tower: 0 }, L ? L.army : I ? I.army : Z, at ? clamp((g.t + 1 - at) / 14, 0.08, 0.7) : 0.92, 0, g.you.mainHP / R.mainHP, 1); },
+  film: g => { const c = store.last, q = rtsNew(c.seed), F = []; R.aiEco = DIFF[c.diff][1]; for (const a of c.actions) { if (q.over) break; const n = q.battles.length; rtsStep(q, a); const B = q.battles.slice(n), b = B[B.length - 1]; F.push([`Turn ${q.t}${b ? `: ${b.who === "you" ? "you attacked" : "they attacked"}, and ${(b.who === "you") === b.won ? "you won" : "you lost"}` : ""}`, slNow(q.you, { workers: q.ai.workers, bases: q.ai.bases, ...q.ai.bld }, q.ai.army, 0, b ? (b.who === "you" ? 1 : -1) : 0, Math.max(0, q.you.mainHP) / R.mainHP, Math.max(0, q.ai.mainHP) / R.mainHP)]); } return F; },
+  draw(c, w, v, t) { wash(c, w, [[0, "#a9cfe0"], [0.28, "#efe3c4"], [0.29, "#b9ac7a"], [1, "#a2945f"]]); ridge(c, w, 56, 16, 1.3, "#93946c"); c.fillStyle = "#b3a672"; c.fillRect(0, 58, w, LH); for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(90,85,45,.25)"; oval(c, lh(i) * w, 70 + 126 * lh(i + 60), 7, 2); }
+    const B = Math.min(96, w * 0.27); for (const [p, d, col, hp] of [["y", 1, "#2f6fb8", v.hp], ["e", -1, "#b5392b", v.ehp]]) { const X = x => d > 0 ? x : w - x, blk = (x, y, bw, h, cl) => block(c, d > 0 ? x : w - x - bw, y, bw, h, cl, col);
+      blk(6, 92, 34, 30, "#d9d2c0"); c.fillStyle = col; const fx = X(23), q = STILL ? 0 : 1.6 * Math.sin(t * 5 + d); c.fillRect(fx, 38, 1.6, 22); tri(c, [[fx, 38], [fx + d * 13, 42 + q], [fx, 47]]); c.fillStyle = "rgba(0,0,0,.35)"; c.fillRect(d > 0 ? 6 : w - 40, 95, 34, 3); c.fillStyle = hp > 0.5 ? "#58c27a" : "#e2452f"; c.fillRect(d > 0 ? 6 : w - 40, 95, 34 * clamp(hp, 0, 1), 3);
+      herd(v[p + "k"], 4, (i, a) => { c.globalAlpha = a; blk(46 + (i % 2) * 22, 84 + Math.floor(i / 2) * 20, 18, 13, "#c2b28a"); }); herd(v[p + "f"], 2, (i, a) => { c.globalAlpha = a; blk(48 + i * 22, 126, 20, 16, "#8f959c"); c.fillStyle = "#5b6067"; c.fillRect(X(52 + i * 22) - 2, 98, 4, 12); puffs(c, X(52 + i * 22), 97, 2, t, i); }); herd(v[p + "t"], 4, (i, a) => { c.globalAlpha = a; const x = X(B + 3), y = 92 + i * 28; c.fillStyle = "#6b5a44"; c.fillRect(x - 3, y - 20, 6, 20); c.fillStyle = col; c.fillRect(x - 5, y - 25, 10, 6); c.fillStyle = "#26282b"; c.fillRect(d > 0 ? x + 3 : x - 11, y - 23, 8, 2); }); c.globalAlpha = 1;
+      const pat = 8; for (let i = 0; i < pat * Math.min(2, Math.round(v[p + "b"])); i++) { const x = X(8 + (i % 8) * (B - 12) / 8 + 3), y = i < 8 ? 150 : 186; c.fillStyle = "#57b7d6"; tri(c, [[x - 4, y], [x + 4, y], [x, y - 10]]); } herd(v[p + "w"], 48, (i, a) => { c.globalAlpha = a; const two = v[p + "b"] > 1.5, r = two ? i % 2 : 0, k = two ? Math.floor(i / 2) : i, x = 8 + (k % 8) * (B - 12) / 8 + (STILL ? 0 : 2 * Math.sin(t * 2 + i)); guy(c, X(x), (r ? 190 : 156) + Math.floor(k / 8) * 6, 0.5, "#e0a32c", t, i, true); }); c.globalAlpha = 1; }
+    const mid = w / 2, half = mid - B - 12, cl = v.clash, push = p => p === "y" ? Math.max(0, cl) * half * 0.8 : Math.min(0, cl) * half * 0.8; for (const [p, d, col] of [["y", 1, "#2f6fb8"], ["e", -1, "#b5392b"]]) { const front = mid - d * (Math.abs(cl) > 0.5 && (cl > 0) !== (d > 0) ? 16 : 12) + push(p) + (cl > 0 && d < 0 ? half * 0.75 * cl : cl < 0 && d > 0 ? half * 0.75 * cl : 0), n = v[p + "r"] + v[p + "a"], cols = Math.max(4, Math.floor((half - 6) / 7.5)), m = v[p + "m"], go = Math.abs(cl) > 0.3;
+      herd(m, 16, (i, a) => { c.globalAlpha = a; tank(c, front - d * (8 + Math.floor(i / 6) * 25), 82 + (i % 6) * 21, 0.9, d, col); }); const back = m > 0.4 ? 20 + Math.floor((Math.ceil(m) - 1) / 6) * 25 : 0, cc = Math.max(3, Math.floor((half - back) / 7.5)), rows = Math.max(6, Math.ceil(n / cc)); herd(n, 90, (i, a) => { c.globalAlpha = a; soldier(c, front - d * (back + (Math.floor(i / rows)) * 8), 78 + (i % rows) * (118 / rows), 0.72, d, col, i >= v[p + "r"], t, i, go); }); c.globalAlpha = 1; }
+    if (Math.abs(cl) > 0.5) for (let i = 0; i < 9; i++) { const f = STILL ? 0.6 : (t * 2 + lh(i)) % 1, x = mid + cl * half * 0.78 + 34 * (lh(i + 5) - 0.5), y = 82 + 104 * lh(i + 20); c.globalAlpha = 1 - f; c.fillStyle = "#ffd25a"; oval(c, x, y, 3 + 7 * f, 3 + 7 * f); c.fillStyle = "#e8622a"; oval(c, x, y, 2 + 3 * f, 2 + 3 * f); } c.globalAlpha = 1;
+    if (v.fog > 0.02) { const g2 = c.createLinearGradient(mid - 10, 0, mid + 40, 0); g2.addColorStop(0, "rgba(205,208,206,0)"); g2.addColorStop(1, `rgba(205,208,206,${v.fog})`); c.fillStyle = g2; c.fillRect(mid - 10, 0, w, LH); c.fillStyle = `rgba(240,242,240,${0.5 * v.fog})`; for (let i = 0; i < 12; i++) oval(c, mid + 45 + lh(i) * (mid - 45) + (STILL ? 0 : 7 * Math.sin(t * 0.4 + i)), 30 + 160 * lh(i + 30), 30, 12); if (v.fog > 0.85) plate(c, "no scout yet", mid + (w - mid) / 2, 108, "center"); } } } };
+
 // ===== finish & debrief =====
 function finish() {
   const c = store.cur, g = G, you = rtsPoints(g);
@@ -665,6 +715,7 @@ function finish() {
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
   const g = build(L), s = g.you, e = g.ai;
+  lifeFilm("sl", g);
   const res = { win: `Victory on turn ${g.t}`, loss: `Defeat on turn ${g.t}`, time: "Time ran out" }[g.result];
   $("dTitle").textContent = `${res} · ${DIFF[L.diff][0]} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", near = Math.abs(L.score - 1000) < 120;
