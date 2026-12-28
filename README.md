@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T04:06:05Z
+Generated (UTC): 2026-12-28T04:12:04Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -30,7 +30,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Casebook](casebook.html) | Real business decisions, security breaches and close calls, with only what the people in the room knew. | ARCD-20261227-2232Z |
 | [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption, a marketplace nobody wants to join first, and one company from start to finish. | ARCD-20261228-0333Z |
 | [Load Factor](loadfactor.html) | Fares, overbooking, routes and a storm day for a product that spoils when the door closes. | ARCD-20261227-2330Z |
-| [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop. | CLIP-20261027-0624Z |
+| [ClipMind](clipmind.html) | One long game about a machine that makes paperclips and doesn't stop, and a second road where people keep hold of the switch. | CLIP-20261228-0412Z |
 | [Square Law](square-law.html) | Build, scout and fight in a strategy game against hidden opponents. | ARCD-20261228-0406Z |
 | [Say the Word](say-the-word.html) | Captain a patrol ship you can't touch the controls of. Ask your officers, work out who's out there, and give the word. | ARCD-20261227-2009Z |
 | [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows, and hand it over without losing anything. | ARCD-20261228-0320Z |

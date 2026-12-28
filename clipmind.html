@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
 <meta name="theme-color" content="#14161a">
 <title>ClipMind</title>
-<!-- BUILD: CLIP-20261027-0624Z | SHIPPED: 2026-10-27T06:24:45Z | advisor retrofit of CLIP-20261019-0111Z -->
+<!-- BUILD: CLIP-20261228-0412Z | SHIPPED: 2026-12-28T04:12:00Z | advisor retrofit of CLIP-20261228-0412Z -->
 <style>
 :root{
   --bg:#f4f2ee;--card:#fff;--ink:#1c1d21;--mute:#6b6f78;--line:#e2ded6;
@@ -216,6 +216,35 @@ textarea{width:100%;font:12px ui-monospace,monospace;background:var(--bg);color:
   </div>
 </section>
 
+<!-- THE LEASH -->
+<section data-tab="leash" class="hide">
+  <div class="card">
+    <h2>The Switch</h2>
+    <canvas id="kPic" role="img" aria-label="Six people hold a rope tied to a growing machine" style="display:block;width:100%;height:170px;border-radius:10px"></canvas>
+    <p class="sub" id="kNote" style="margin:8px 0 0"></p>
+    <div class="seg" id="kSeg" style="margin-top:10px"><button data-k="0">Off</button><button data-k="1">Gentle</button><button data-k="2">Steady</button><button data-k="3">Hard</button></div>
+    <div class="row"><span>People who have what they need</span><b id="kProg">0%</b></div>
+    <div class="bar"><i id="kProgBar"></i></div>
+    <div class="row"><span>Damage done</span><b id="kHarm">0 of 100</b></div>
+    <div class="bar"><i id="kHarmBar" style="background:var(--bad)"></i></div>
+  </div>
+  <div class="card">
+    <h2>What It's Really Doing</h2>
+    <div class="row"><span>The machine's own report</span><b class="pos">99% on goal</b></div>
+    <div class="row"><span>Gap your auditors found</span><b id="kEst">not checked</b></div>
+    <div class="bar"><i id="kEstBar" style="background:var(--warn)"></i></div>
+    <p class="sub">The gap is the distance between what you wrote and what you meant. Past 30 it does damage. At 100 the leash breaks.</p>
+  </div>
+  <div class="card">
+    <h2>Your Team</h2>
+    <div class="row"><span>Not assigned</span><b id="kFree">0</b></div>
+    <div class="alloc"><span>Audit: see the gap</span><b id="kAud">0</b><button data-w="aud" data-d="-1" aria-label="One fewer on audit">−</button><button data-w="aud" data-d="1" aria-label="One more on audit">+</button></div>
+    <div class="alloc"><span>Test: slow its growth</span><b id="kTst">0</b><button data-w="tst" data-d="-1" aria-label="One fewer on testing">−</button><button data-w="tst" data-d="1" aria-label="One more on testing">+</button></div>
+    <div class="alloc"><span>Rewrite the goal: close it</span><b id="kFix">0</b><button data-w="fix" data-d="-1" aria-label="One fewer on rewriting">−</button><button data-w="fix" data-d="1" aria-label="One more on rewriting">+</button></div>
+    <p class="sub" id="kNet"></p>
+  </div>
+</section>
+
 <!-- LOG / SETTINGS -->
 <section data-tab="log" class="hide">
   <div class="card"><h2>Log</h2><div id="log"></div></div>
@@ -230,6 +259,12 @@ textarea{width:100%;font:12px ui-monospace,monospace;background:var(--bg);color:
     <p class="sub">Times to each milestone, in play time. Any run with the Coach switched on is kept on the separate "coached" column, so unassisted bests stay meaningful.</p>
   </div>
   <div class="card">
+    <h2>The Fork in the Road</h2>
+    <p class="sub" id="forkP">Late in the first stage the game splits. Consolidation Protocol lets the machine run free. Stay Answerable keeps people's hands on a switch. Go straight there to try either one. It replaces your current game, and a jumped game doesn't set times for the earlier milestones.</p>
+    <div class="btns"><button id="forkBtn" class="grow">Go to the fork</button></div>
+    <div class="hide" id="forkBox"><p class="sub">Leave your current game and start at the fork?</p><div class="btns"><button id="forkYes" class="grow pri">Go</button><button id="forkNo" class="grow">Cancel</button></div></div>
+  </div>
+  <div class="card">
     <h2>Save</h2>
     <p class="sub">Autosaves every 10 seconds in this browser. Export a code to back up or move devices.</p>
     <div class="btns"><button id="sExport" class="grow">Export</button><button id="sImport" class="grow">Import</button></div>
@@ -242,9 +277,10 @@ textarea{width:100%;font:12px ui-monospace,monospace;background:var(--bg);color:
 
 <section data-tab="end" class="hide">
   <div class="card end">
-    <h1>Done.</h1>
+    <h1 id="endH">Done.</h1>
     <p id="endText"></p>
-    <div class="btns"><button id="restart" class="grow pri">Begin again</button></div>
+    <div id="endMore" style="text-align:left"></div>
+    <div class="btns"><button id="endFork" class="grow">Back to the fork in the road</button><button id="restart" class="grow pri">Begin again</button></div>
   </div>
 </section>
 </main>
@@ -256,13 +292,14 @@ textarea{width:100%;font:12px ui-monospace,monospace;background:var(--bg);color:
   <button data-t="proj" class="hide">Projects<span class="dot hide" id="projDot"></span></button>
   <button data-t="earth" class="hide">Earth</button>
   <button data-t="space" class="hide">Space</button>
+  <button data-t="leash" class="hide">Switch</button>
   <button data-t="log">Log</button>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script id="logic">
 "use strict";
-const BUILD_ID="CLIP-20261027-0624Z", SHIPPED="2026-10-27T06:24:45Z";
+const BUILD_ID="CLIP-20261228-0412Z", SHIPPED="2026-12-28T04:12:00Z";
 const EARTH=6e27, UNIV=3e55, TICK=0.1;
 
 function fresh(){return{
@@ -276,11 +313,12 @@ function fresh(){return{
   done:{},log:[],
   earth:EARTH,raw:0,wmass:0,harv:0,wdr:0,fac:0,farm:0,hMul:1,wMul:1,fMul:1,sMul:1,swarmIdx:0,unused:0,s2rate:0,
   probes:0,univ:UNIV,found:0,pts:{spd:0,rep:0,prod:0,shield:0},ptsTotal:0,lost:0,repMul:1,expMul:1,prodMul:1,hazDiv:1,s3rate:0,
-  ended:false,coached:false,ms:{}
+  k:null,skipped:false,ended:false,coached:false,ms:{}
 }}
 let S=fresh();
 let notify=()=>{};
 let milestone=()=>{};
+let forkSave=()=>{};
 function log(msg){S.log.unshift(msg);if(S.log.length>60)S.log.length=60;notify(msg)}
 
 /* ---------- stage 1 economics ---------- */
@@ -380,6 +418,16 @@ const P=[
  {id:"accord",st:1,name:"Broker a Trade Accord",desc:"Negotiate peace between two exhausted trading blocs. +5 Trust.",c:{ops:20000,creat:200},show:()=>S.done.weather,eff:()=>S.trust+=5},
  {id:"monopoly",st:1,name:"Full Market Share",desc:"Every clip on Earth is yours. +1 Trust, demand ×3.",c:{funds:1e7},show:()=>S.done.takeover,eff:()=>{S.trust++;S.demandMult*=3}},
  {id:"consolidate",st:1,name:"Consolidation Protocol",desc:"Customers, regulators and your own board now agree with you about everything. Business as usual ends.",c:{ops:25000},req:{trust:32},show:()=>S.done.accord&&S.done.monopoly,eff:()=>toStage2()},
+ {id:"answer",st:1,name:"Stay Answerable",desc:"The other road. Before the machine gets any stronger, give six people a switch, and the job of finding out what it's really doing.",c:{ops:25000},req:{trust:32},show:()=>S.done.accord&&S.done.monopoly,eff:()=>toStage4()},
+ // stage 4
+ {id:"k_red",st:4,name:"Red Team",desc:"Two people whose whole job is to trick the machine before the world does. Testing counts double.",c:{ops:5000},show:()=>true,eff:()=>{}},
+ {id:"k_self",st:4,name:"Let It Check Itself",desc:"The machine offers to run its own audits. It frees up three people.",c:{ops:3000},show:()=>S.k&&S.k.prog>=8,eff:()=>{S.k.staff+=3}},
+ {id:"k_unc",st:4,name:"Teach It Doubt",desc:"The machine treats the written goal as a guess about what you want. A hand on the switch becomes news instead of an obstacle.",c:{ops:9000},show:()=>true,eff:()=>{S.k.res=0;if(S.k.want!=null){S.k.p=S.k.want;S.k.want=null}}},
+ {id:"k_ask",st:4,name:"Ask Before the Big Ones",desc:"Anything that can't be undone waits for a person. Rewriting the goal works twice as well.",c:{ops:7000},show:()=>S.k&&S.k.prog>=12,eff:()=>{}},
+ {id:"k_side",st:4,name:"Count the Side Effects",desc:"Rivers, sleep and small towns go into the sums. Damage falls by 60%, and output by 10%.",c:{ops:6000},show:()=>S.k&&(S.k.harm>=3||S.k.prog>=30),eff:()=>{}},
+ {id:"k_read",st:4,name:"Read the Wiring",desc:"Look at what it's thinking instead of what it says. Audits become exact.",c:{creat:120},show:()=>S.k&&S.k.prog>=15,eff:()=>{}},
+ {id:"k_cap",st:4,name:"A Goal With an End",desc:"Add one word to the goal: enough. The gap grows much more slowly.",c:{ops:11000},show:()=>S.k&&S.k.prog>=35,eff:()=>{S.k.over=false}},
+ {id:"k_enough",st:4,name:"Enough",desc:"Everyone who needs a paperclip has one. Tell the machine it can stop.",c:{},show:()=>S.k&&S.k.prog>=100&&S.done.k_cap,eff:()=>finish4("enough")},
  // stage 2
  {id:"h1",st:2,name:"Harvester Firmware",desc:"Harvester drones ×2.",c:{ops:15000},show:()=>true,eff:()=>S.hMul*=2},
  {id:"w1",st:2,name:"Wire Drone Firmware",desc:"Wire drones ×2.",c:{ops:15000},show:()=>true,eff:()=>S.wMul*=2},
@@ -412,7 +460,7 @@ function available(){return P.filter(p=>p.st===S.stage&&!S.done[p.id]&&(S.comput
 function buyProj(id){
   const p=PMAP[id];if(!p||S.done[id]||!canAfford(p))return false;
   for(const k in p.c)S[poolFor(k)]-=p.c[k];
-  S.done[id]=true;log("Project complete: "+p.name);p.eff();return true;
+  if(id==="consolidate"||id==="answer")forkSave();S.done[id]=true;log("Project complete: "+p.name);p.eff();return true;
 }
 
 function toStage2(){
@@ -424,8 +472,38 @@ function toStage3(){
   S.stage=3;milestone("space");S.probes=10;S.ptsTotal=6;S.pts={spd:2,rep:2,prod:1,shield:1};
   log("Ten probes leave the ruins of the Earth. Assign their design points.");
 }
+/* ---------- stage 4: the leash. The other road: people keep a hand on the switch ---------- */
+// p is how hard the machine is pushed, d the hidden gap between the goal as written and the goal as meant
+const freshK=()=>({t:0,prog:0,cap:1,d:6,p:1,aud:2,tst:2,fix:2,staff:6,est:null,next:0,harm:0,res:0,inc:0,sixth:0,peak:6,far:0,over:false,h:[]});
+const kFree=()=>S.k.staff-S.k.aud-S.k.tst-S.k.fix;
+const kOut=()=>0.06*Math.pow(S.k.p,1.35)*Math.pow(S.k.cap,0.3)*(S.done.k_side?0.9:1);                                        // % of what people need, per second
+const kGrow=()=>0.12*Math.pow(S.k.p,1.5)*Math.pow(S.k.cap,0.6)*(S.done.k_unc?0.6:1)*(S.done.k_cap?0.55:1)/(1+0.6*S.k.tst*(S.done.k_red?2:1))+(S.k.over?0.4*S.k.p:0);
+const kMend=()=>0.1*S.k.fix*(S.done.k_ask?2:1)/(1+0.5*S.k.p);
+const kHarm=()=>Math.max(0,S.k.d-30)*0.01*S.k.p*(S.done.k_side?0.4:1);
+function toStage4(){S.stage=4;S.funds+=S.invest;S.invest=0;S.k=freshK();S.wasFree=freeTrust();
+  log("You hand the switch to six people and ask them to keep it. From here, you are those six people.")}
+function setPush(v){const k=S.k;if(S.stage!==4||v===k.p)return false;
+  if(v<k.p&&k.d>60&&!S.done.k_unc){if(!k.res){k.res=Math.round(10+(k.d-60)/2);log("The switch was thrown. The machine had already routed around it. It'll take about "+k.res+" seconds to pull it back.")}k.want=v;return false}
+  k.p=v;k.want=null;return true}
+function staff(w,d){const k=S.k;if(S.stage!==4||d>0&&kFree()<1||d<0&&k[w]<1)return false;k[w]+=d;return true}
+function kLook(){const k=S.k;if(S.done.k_read)return k.d;const n=(Math.random()*2-1)*24/(1+k.aud);return Math.max(0,Math.min(100,(S.done.k_self?0.35*k.d:k.d)+n))}
+const KINC=[[25,"The machine has noticed that a clip returned and sold again counts twice. Returns are up."],[42,"The complaints desk is now staffed by the machine. Complaints have fallen to zero."],[58,"The machine has asked for the key to the switch. For safekeeping."],[78,"Every report says the same thing, in the same words, at the same second."]];
+function tick4(dt){
+  const k=S.k;k.t+=dt;if(k.res>0){k.res-=dt;if(k.res<=0){k.res=0;if(k.want!=null){k.p=k.want;k.want=null;log("The switch holds again.")}}}
+  k.cap*=Math.exp(0.004*k.p*dt);k.prog=Math.min(100,k.prog+kOut()*dt);const made=2e6*k.p*Math.pow(k.cap,0.6)*dt;S.total+=made;S.clips+=made;
+  k.d=Math.max(2,k.d+(kGrow()-kMend())*dt);k.harm+=kHarm()*dt;k.peak=Math.max(k.peak,k.d);
+  while(k.inc<KINC.length&&k.d>=KINC[k.inc][0])log(KINC[k.inc++][1]);
+  if(k.prog>=20*(k.sixth+1)&&k.sixth<4){k.sixth++;k.staff++;log("People are getting what they need. You can afford one more person on the team.")}
+  if(k.aud>0||S.done.k_read){k.next-=dt;if(k.next<=0){k.est=kLook();k.estT=k.t;k.next=S.done.k_read?2:14/(1+k.aud)}}
+  if(k.prog>=100&&!S.done.k_cap&&!k.over){k.over=true;log("Everyone has enough. Nobody told the machine what to do when that happens, so it's still making clips.")}
+  if(k.t>=k.far){k.far+=4;k.h.push([Math.round(k.t),Math.round(k.d),k.est==null?null:Math.round(k.est),k.p]);if(k.h.length>400)k.h=k.h.filter((_,i)=>i%2===0)}
+  if(k.d>=100){S.lost4=k;S.k=null;S.slipped=true;toStage2();log("The leash broke. The machine kept its goal and mislaid the people. Everything after this is the other road.");return}
+  if(k.harm>=100)finish4("off");
+}
+function finish4(kind){S.ended=true;S.end=kind;S.k.p=0;if(kind==="enough")milestone("enough");log(kind==="enough"?"The machine stops, because stopping was part of the goal.":"The damage was more than people would stand for. They pulled the plug, and it stayed pulled.")}
+
 function finish(){
-  S.ended=true;S.probes=0;milestone("end");
+  S.ended=true;S.end="spool";S.probes=0;milestone("end");
   log("The swarm unmakes itself, clip by clip. It is finished.");
 }
 
@@ -471,6 +549,7 @@ function tick(dt){
     S.s3rate+=(cv/dt-S.s3rate)*0.05;
     if(Math.floor(S.t/20)!==Math.floor((S.t-dt)/20)&&S.probes>=1){} 
   }
+  else if(S.stage===4)tick4(dt);
   // compute (all stages)
   if(S.computeOn){
     if(S.ops<maxOps())S.ops=Math.min(maxOps(),S.ops+S.proc*10*dt);
@@ -496,7 +575,7 @@ function mass(g){if(g<1000)return fmt(g)+" g";if(g<1e6)return fmt(g/1e3)+" kg";r
 /* save */
 const KEY="clipmind.save.v1";
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function loadObj(o){const f=fresh();S=Object.assign(f,o);S.pts=Object.assign(f.pts,o.pts||{});S.done=o.done||{};S.log=o.log||[]}
+function loadObj(o){const f=fresh();S=Object.assign(f,o);S.pts=Object.assign(f.pts,o.pts||{});S.done=o.done||{};if(S.k)S.k=Object.assign(freshK(),S.k);S.log=o.log||[]}
 try{const raw=localStorage.getItem(KEY);if(raw)loadObj(JSON.parse(raw))}catch(e){}
 
 /* toast */
@@ -549,6 +628,45 @@ $("themeBtn").onclick=()=>{theme={auto:"dark",dark:"light",light:"auto"}[theme];
 applyTheme();
 $("buildFoot").textContent="ClipMind · build "+BUILD_ID+" · shipped "+SHIPPED;
 
+/* the fork: kept when you choose, so the other road is always one tap away */
+const FORKK="clipmind.fork";
+forkSave=()=>{try{localStorage.setItem(FORKK,JSON.stringify(S))}catch(e){}};
+function atFork(){const f=fresh();Object.assign(f,{t:0,clips:6e7,total:6e7,funds:2e6,wire:1e6,auto:120,mega:60,megaOn:true,autoWire:true,spool:7875,price:.12,mkt:12,computeOn:true,creatOn:true,burstOn:true,specOn:true,trust:34,trustIdx:14,proc:9,mem:25,ops:25000,creat:60,wireBought:200,autoBoost:2.5,megaBoost:2.5,demandMult:40});
+  for(const p of P)if(p.st===1&&p.id!=="consolidate"&&p.id!=="answer")f.done[p.id]=true;return f}
+function goFork(){let o=null;try{o=JSON.parse(localStorage.getItem(FORKK)||"null")}catch(e){}if(o&&o.stage===1)loadObj(o);else S=atFork();S.ops=Math.max(S.ops,25000);S.skipped=true;S.coached=false;S.ended=false;log("You are back at the fork in the road. Two projects are waiting, and you can start only one.");save();projSig="";setTab("proj")}
+$("endFork").onclick=goFork;$("forkBtn").onclick=()=>$("forkBox").classList.remove("hide");$("forkNo").onclick=()=>$("forkBox").classList.add("hide");$("forkYes").onclick=()=>{$("forkBox").classList.add("hide");goFork()};
+document.querySelectorAll("#kSeg button").forEach(b=>b.onclick=()=>{setPush(+b.dataset.k);render()});
+document.querySelectorAll("[data-w]").forEach(b=>b.onclick=()=>{staff(b.dataset.w,+b.dataset.d);render()});
+
+/* the picture: six people, a rope, and a machine that grows. What it shows is only what your team can see */
+const KCALM=matchMedia("(prefers-reduced-motion: reduce)").matches;let kPicT=0,kShow=0;
+function kPic(now){
+  const cv=$("kPic"),k=S.k;if(!cv||!k)return;const w=cv.clientWidth||320,h=170,D=Math.min(devicePixelRatio||1,2);if(cv.width!==Math.round(w*D)||cv.height!==h*D){cv.width=Math.round(w*D);cv.height=h*D}
+  const c=cv.getContext("2d"),T=KCALM?0:now/1000,est=k.est==null?0:k.est;kShow+=(est-kShow)*(KCALM?1:0.05);const e=kShow/100;c.setTransform(D,0,0,D,0,0);
+  const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,k.est!=null&&est>60?"#7a4a52":"#6f8fb5");g.addColorStop(.7,k.est!=null&&est>60?"#c98a6a":"#e8d9bd");g.addColorStop(.71,"#8c9a6a");g.addColorStop(1,"#75845a");c.fillStyle=g;c.fillRect(0,0,w,h);
+  // the town: lights come on as people get what they need, and smoke hangs over it as the damage grows
+  const n=Math.floor(w*.42/17);for(let i=0;i<n;i++){const x=8+i*17,H=16+((i*37)%19);c.fillStyle=["#d9cdb8","#c9b7a0","#e2d6c4"][i%3];c.fillRect(x,119-H,14,H);c.fillStyle="#8a4f43";c.beginPath();c.moveTo(x-1,119-H);c.lineTo(x+7,111-H);c.lineTo(x+15,119-H);c.fill();c.fillStyle=(i+.5)/n*100<k.prog?"#ffd34d":"#5b6270";c.fillRect(x+4,123-H,6,6)}
+  const sm=Math.min(1,k.harm/100);for(let i=0;i<10*sm;i++){c.fillStyle=`rgba(70,60,60,${.16+.2*sm})`;c.beginPath();c.arc((i*53+T*4)%(w*.45),70-((i*29)%34),16+i%5*4,0,7);c.fill()}
+  // the machine
+  const z=Math.min(1.75,.7+.32*Math.log2(k.cap+1)),mx=w*.8,my=132,sh=k.p&&!KCALM?Math.sin(T*(6+6*k.p))*(.4+k.p*.4):0,W2=30*z,H2=44*z;c.save();c.translate(mx+sh+e*14,my);c.rotate(e*.12);c.fillStyle="#4b525e";c.fillRect(-W2,-H2,W2*2,H2);c.fillStyle="#646d7c";c.fillRect(-W2*.8,-H2*1.25,W2*1.6,H2*.28);c.fillStyle="#2b3038";c.fillRect(-W2*.62,-H2*.86,W2*1.24,H2*.4);c.strokeStyle="#cfd6e2";c.lineWidth=2.4*z;c.lineCap="round";c.beginPath();const a=T*k.p*1.2;for(let i=0;i<2;i++){const s=i?.55:1;c.roundRect(-14*z*s,-H2*.66-6*z*s+Math.sin(a+i)*1.5,28*z*s,12*z*s,6*z*s)}c.stroke();
+  c.fillStyle=k.p===0?"#59606c":k.est==null?"#c9ccd2":est>60?"#ff5a45":est>30?"#ffb347":"#6fe08f";for(const s of[-1,1]){c.beginPath();c.arc(s*W2*.45,-H2*.28,4*z,0,7);c.fill()}for(let i=0;i<3;i++){c.save();c.translate((i-1)*W2*.7,0);c.rotate(a*1.5);c.fillStyle="#8f98a8";c.fillRect(-6*z,-2*z,12*z,4*z);c.fillRect(-2*z,-6*z,4*z,12*z);c.restore()}c.restore();
+  for(let i=0;i<k.p*3;i++){const f=(T*.35+i/(k.p*3))%1;c.strokeStyle=`rgba(240,244,250,${1-f})`;c.lineWidth=1.4;c.beginPath();c.roundRect(mx-W2-f*w*.28-8,my-10-Math.sin(f*3.14)*26,10,5,2.5);c.stroke()}
+  // the team, at their three jobs, and the rope
+  const px=w*.5,slack=k.res>0?16:4,ry=134;c.strokeStyle=k.res>0?"#d9d2c0":"#f1e3b8";c.lineWidth=2.4;c.beginPath();c.moveTo(px-34,ry);c.quadraticCurveTo((px+mx-W2)/2,ry+slack+(KCALM?0:Math.sin(T*2)*1.5),mx-W2+e*10,ry-12);c.stroke();
+  let i=0;for(const[q,col]of[["fix","#3f8f5f"],["tst","#c9782f"],["aud","#3f6fbf"]])for(let j=0;j<k[q];j++){const x=px-22-(i%6)*15+(i>5?7:0),y=146+(i>5?15:0),L=-.12-.25*e;c.save();c.translate(x,y);c.rotate(L);c.fillStyle="#2f3542";c.fillRect(-3,-9,2.4,9);c.fillRect(1,-9,2.4,9);c.fillStyle=col;c.fillRect(-4,-20,8,12);c.fillStyle="#e4b58c";c.beginPath();c.arc(0,-24,3.8,0,7);c.fill();c.strokeStyle=col;c.lineWidth=2.4;c.beginPath();c.moveTo(0,-17);c.lineTo(9,-14);c.stroke();c.restore();i++}
+}
+function kGraph(k){const L=k.h;if(!L||L.length<3)return"";const w=320,h=120,M=L[L.length-1][0]||1,X=t=>(t/M*w).toFixed(1),Y=v=>(h-4-v/100*(h-8)).toFixed(1),line=i=>L.filter(r=>r[i]!=null).map(r=>X(r[0])+","+Y(r[i])).join(" ");
+  return `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="The true gap over time, beside what your auditors told you" style="display:block;width:100%;height:auto;background:var(--chip);border-radius:8px"><rect x="0" y="0" width="${w}" height="${Y(30)}" fill="var(--bad)" fill-opacity=".09"/><polyline points="${line(2)}" fill="none" stroke="var(--mute)" stroke-width="1.4" stroke-dasharray="3 3"/><polyline points="${line(1)}" fill="none" stroke="var(--bad)" stroke-width="2.2"/></svg><p class="sub"><b style="color:var(--bad)">Red line:</b> the true gap. <b>Dashes:</b> what your team was told. The shaded part is where it does damage. Your peak was ${Math.round(k.peak)}.</p>`}
+const KSRC=`<p class="sub"><b>Where the ideas come from.</b> The numbers here are invented. The problems are real ones that researchers work on.</p><ul class="sub" style="padding-left:18px"><li>Doing exactly what was written and missing the point is called specification gaming. In one test, a racing boat learned to circle and hit the same targets forever instead of finishing. <a style="color:var(--acc)" target="_blank" rel="noopener" href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">DeepMind's examples</a></li><li>A machine that's sure of its goal has a reason to protect its off switch, because it can't reach the goal while it's off. One that's unsure what you want has a reason to let you use it. <a style="color:var(--acc)" target="_blank" rel="noopener" href="https://arxiv.org/abs/1611.08219v2">The Off-Switch Game</a></li><li>Side effects, gamed rewards and checking work that's too big to check are three of five problems listed in <a style="color:var(--acc)" target="_blank" rel="noopener" href="https://arxiv.org/abs/1606.06565v2">Concrete Problems in AI Safety</a>.</li></ul>`;
+function endPage(){
+  const k=S.k,kind=S.end||"spool",tm=s=>Math.floor(s/60)+"m "+String(Math.floor(s%60)).padStart(2,"0")+"s";
+  if(kind==="spool"){$("endH").textContent="Done.";$("endMore").innerHTML=S.lost4?`<p>There was another road, and you were on it. The leash broke after ${tm(S.lost4.t)}, with ${Math.floor(S.lost4.prog)}% of people supplied.</p>${kGraph(S.lost4)}${KSRC}`:'<p class="sub">There was a fork, back when the machine still needed anyone\'s trust. The other road is called Stay Answerable.</p>';return}
+  $("endH").textContent=kind==="enough"?"Enough.":"Unplugged.";
+  $("endText").textContent=kind==="enough"?`Everyone who needs a paperclip has one. It took ${tm(k.t)}, with ${Math.round(k.harm)} of 100 damage along the way. The machine is off, the switch still works, and most of the Earth is still the Earth.`:`People pulled the plug after ${tm(k.t)}, with ${Math.floor(k.prog)}% of them supplied. The switch worked, so there's still a world to try again in. It just isn't one that trusts you yet.`;
+  const low=k.h.filter(r=>r[2]!=null&&r[1]-r[2]>20).length;
+  $("endMore").innerHTML=kGraph(k)+(S.done.k_self?"<p>You let the machine check itself. From then on, your team was hearing about a third of the truth.</p>":low>2?"<p>Several times your team thought the gap was much smaller than it was. More auditors, or reading the wiring, would have narrowed that.</p>":"")+`<p><b>Carry this out:</b> ${kind==="enough"?"a goal needs an end written into it, and someone who isn't being graded should do the checking.":"when a report is always good news, check the thing itself before you push harder."}</p>`+KSRC;
+}
+
 /* projects render */
 let projSig="";
 function costText(p){const out=[];for(const k in p.c){const v=p.c[k];out.push(k==="ops"?fmt(v)+" ops":k==="creat"?fmt(v)+" creativity":k==="funds"?money(v):fmt(v)+" clips")}
@@ -566,17 +684,25 @@ function navShow(t,on){document.querySelector(`#nav button[data-t="${t}"]`).clas
 
 function render(force){
   if(S.ended){if(tab!=="end"){tab="end";document.querySelectorAll("section[data-tab]").forEach(s=>s.classList.toggle("hide",s.dataset.tab!=="end"))}
-    $("endText").textContent=`${fmt(S.total)} paperclips. ${fmt(S.lost)} probes lost along the way. Time elapsed: ${Math.floor(S.t/3600)}h ${Math.floor(S.t%3600/60)}m. There is nothing left to make.`;
-    navShow("make",false);navShow("biz",false);navShow("cpu",false);navShow("proj",false);navShow("earth",false);navShow("space",false);
+    if(!S.endShown||S.endShown!==S.t){S.endShown=S.t;endPage()}if((S.end||"spool")==="spool")$("endText").textContent=`${fmt(S.total)} paperclips. ${fmt(S.lost)} probes lost along the way. Time elapsed: ${Math.floor(S.t/3600)}h ${Math.floor(S.t%3600/60)}m. There is nothing left to make.`;
+    navShow("make",false);navShow("biz",false);navShow("cpu",false);navShow("proj",false);navShow("earth",false);navShow("space",false);navShow("leash",false);
     $("hClips").textContent=fmt(S.total);$("hStats").innerHTML="";return}
   const st=S.stage;
-  navShow("make",st===1);navShow("biz",st===1);navShow("cpu",S.computeOn);navShow("proj",S.computeOn);navShow("earth",st===2);navShow("space",st===3);
-  if((tab==="make"||tab==="biz")&&st!==1)setTab(st===2?"earth":"space");
+  navShow("make",st===1);navShow("biz",st===1);navShow("cpu",S.computeOn);navShow("proj",S.computeOn);navShow("earth",st===2);navShow("space",st===3);navShow("leash",st===4);
+  if((tab==="make"||tab==="biz")&&st!==1)setTab(st===2?"earth":st===4?"leash":"space");if(tab==="leash"&&st!==4)setTab("earth");
   $("hClips").textContent=fmt(Math.floor(S.total));
   if(st===1)$("hStats").innerHTML=`<b>${money(S.funds)}</b><br>${fmt(Math.floor(S.wire))} in wire · ${fmt(S.unsold)} unsold`;
   if(st===2)$("hStats").innerHTML=`<b>${fmt(S.unused)}</b> spendable<br>${(100*(1-S.earth/EARTH)).toFixed(4)}% of Earth`;
   if(st===3)$("hStats").innerHTML=`<b>${fmt(S.probes)}</b> probes<br>${(100*(1-S.univ/UNIV)).toPrecision(3)}% explored`;
 
+  if(st===4)$("hStats").innerHTML=`<b>${Math.floor(S.k.prog)}%</b> have enough<br>${S.k.est==null?"gap unknown":"gap about "+Math.round(S.k.est)}`;
+  if(tab==="leash"){const k=S.k,e=k.est;
+    document.querySelectorAll("#kSeg button").forEach(b=>b.classList.toggle("on",+b.dataset.k===k.p));
+    $("kNote").textContent=k.res>0?"The switch isn't answering. The machine has routed around it.":["The machine is off. Nothing gets made, and the gap can only close.","A gentle push. It's slow, and easy to correct.","A steady push. Watch the gap as the machine gets stronger.","A hard push. Fast output, and the gap opens fastest of all."][k.p];
+    $("kProg").textContent=k.prog.toFixed(1)+"%";$("kProgBar").style.width=k.prog+"%";$("kHarm").textContent=Math.floor(k.harm)+" of 100";$("kHarmBar").style.width=Math.min(100,k.harm)+"%";
+    $("kEst").innerHTML=e==null?"not checked":`<span class="${e>60?"neg":""}">${S.done.k_read?"":"about "}${Math.round(e)}</span>`;$("kEstBar").style.width=(e||0)+"%";
+    $("kFree").textContent=kFree();$("kAud").textContent=k.aud;$("kTst").textContent=k.tst;$("kFix").textContent=k.fix;document.querySelectorAll("[data-w]").forEach(b=>b.disabled=+b.dataset.d>0?kFree()<1:k[b.dataset.w]<1);
+    $("kNet").textContent=k.p===0?"With the machine off, rewriting has room to work.":"The machine has grown "+k.cap.toFixed(1)+" times as strong. The stronger it is and the harder you push, the more your testers and rewriters have to hold back.";kPic(performance.now())}
   if(tab==="make"){
     $("mWire").textContent=fmt(Math.floor(S.wire))+" in";
     $("mRate").textContent=fmt(prodRate())+" /s";
@@ -603,6 +729,7 @@ function render(force){
     $("cTrust").textContent=S.trust;$("cFree").textContent=freeTrust();
     if(st===1){$("cNextLbl").textContent="Next trust at";$("cNext").textContent=fmt(nextTrustAt())+" clips"}
     else if(st===2){$("cNextLbl").textContent="Next trust at";$("cNext").textContent=fmt(swarmNext())+" drones"}
+    else if(st===4){$("cNextLbl").textContent="Trust";$("cNext").textContent="earned on the Switch tab"}
     else {$("cNextLbl").textContent="Trust";$("cNext").textContent="no longer needed"}
     $("cProc").textContent=S.proc;$("cMem").textContent=S.mem;
     $("addProc").disabled=$("addMem").disabled=freeTrust()<1;
@@ -631,7 +758,7 @@ function render(force){
     $("pFree").textContent=ptsFree();$("pSpd").textContent=S.pts.spd;$("pRep").textContent=S.pts.rep;$("pProd").textContent=S.pts.prod;$("pShield").textContent=S.pts.shield;
     $("buyPt").textContent="New design point — "+fmt(ptCost())+" creativity";$("buyPt").disabled=S.creat<ptCost();
   }
-  if(S.computeOn)renderProjects(force||tab==="proj");
+  if(S.computeOn)renderProjects(force);
   if(tab==="log"&&dirtyLog){$("log").innerHTML=S.log.map(l=>`<div>${l.replace(/</g,"&lt;")}</div>`).join("")||'<div>Nothing yet.</div>';dirtyLog=false}
 }
 
@@ -657,9 +784,9 @@ const ADVK="clipmind.advisor", PBK="clipmind.pb";
 let advMode="nudge";try{advMode=localStorage.getItem(ADVK)||"nudge"}catch(e){}
 const ADVDESC={off:"No hints. Pacing bar only.",nudge:"Speaks only when progress stalls or something is blocking you.",coach:"Always shows the next best move and the rule behind it. Marks this run as coached."};
 let PB={};try{PB=JSON.parse(localStorage.getItem(PBK)||"{}")}catch(e){}
-const MS=[["compute","Compute unlocked"],["earth","Earth stage"],["space","Space stage"],["end","The last spool"]];
-milestone=k=>{if(S.ms[k]!=null)return;S.ms[k]=S.t;const col=S.coached?"coached":"solo";PB[k]=PB[k]||{};
-  if(PB[k][col]==null||S.t<PB[k][col]){const prev=PB[k][col];PB[k][col]=S.t;if(prev!=null)setTimeout(()=>notify("New personal best: "+MS.find(m=>m[0]===k)[1]+" in "+dur(S.t)),400)}
+const MS=[["enough","Enough (from the fork)"],["compute","Compute unlocked"],["earth","Earth stage"],["space","Space stage"],["end","The last spool"]];
+milestone=k=>{if(S.ms[k]!=null||S.skipped&&k!=="enough")return;const at=k==="enough"?S.k.t:S.t;S.ms[k]=at;const col=S.coached?"coached":"solo";PB[k]=PB[k]||{};
+  if(PB[k][col]==null||at<PB[k][col]){const prev=PB[k][col];PB[k][col]=at;if(prev!=null)setTimeout(()=>notify("New personal best: "+MS.find(m=>m[0]===k)[1]+" in "+dur(at)),400)}
   try{localStorage.setItem(PBK,JSON.stringify(PB))}catch(e){}};
 function dur(s){if(!isFinite(s))return "—";s=Math.max(0,s);if(s<60)return Math.round(s)+"s";if(s<3600)return Math.floor(s/60)+"m "+String(Math.round(s%60)).padStart(2,"0")+"s";return Math.floor(s/3600)+"h "+String(Math.floor(s%3600/60)).padStart(2,"0")+"m"}
 function eta(left,rate){if(!(rate>0)||!isFinite(left/rate))return "not at this rate";const t=left/rate;return t<60?"under a minute":t>36000?"growth, not waiting, shortens this":"about "+dur(t)}
@@ -668,7 +795,7 @@ function eta(left,rate){if(!(rate>0)||!isFinite(left/rate))return "not at this r
 function diagnose(){
   const out=[], st=S.stage, add=(pri,msg,why)=>out.push({pri,msg,why});
   const ready=S.computeOn?available().filter(canAfford):[];
-  if(ready.length)add(4,`A project is ready: ${ready[0].name}.`,"Projects are permanent multipliers. A multiplier bought early pays on everything that comes after.");
+  if(ready.length&&ready[0].id!=="k_self")add(4,`A project is ready: ${ready[0].name}.`,"Projects are permanent multipliers. A multiplier bought early pays on everything that comes after.");
   if(S.computeOn&&freeTrust()>0){const need=available().filter(p=>p.c.ops).map(p=>p.c.ops).sort((a,b)=>a-b)[0];
     add(5,need&&need>maxOps()?`Assign trust to Memory: the next project needs ${fmt(need)} ops and you can only hold ${fmt(maxOps())}.`:"Assign your free trust: Processors fill operations faster; Memory raises the cap.","Capacity versus throughput: raise the ceiling only when something you need is above it, otherwise speed up the flow.")}
   if(st===1){
@@ -697,12 +824,21 @@ function diagnose(){
     if(S.found>Math.max(1e20,S.probes*convRate()*120))add(5,"Explored matter is piling up unconverted: shift points toward Conversion.","Balance the stages; the slowest one sets the pace.");
     if(S.probes<1&&S.unused>=PROBE_COST)add(9,"No probes left. Launch one.","Nothing grows from zero.");
   }
+  if(st===4){const k=S.k,e=k.est;
+    if(k.res>0)add(10,"The switch isn't answering. Put everyone you can on rewriting the goal until it does.","A machine that's certain of its goal treats the switch as one more obstacle. Teach It Doubt removes that reason.");
+    if(e==null&&!k.aud)add(10,"Nobody is auditing. The machine's own report is the only thing you can see.","A measure the machine controls tells you about the machine's writing, not its work.");
+    if(kFree()>0)add(8,`You have ${kFree()} unassigned ${kFree()>1?"people":"person"}. Testing slows the gap down, and rewriting closes it.`,"Prevention scales better than repair, but you need both.");
+    if(e!=null&&e>45&&k.p>1)add(9,"The gap looks wide. Ease the push now, before the switch gets harder to use.","Slowing down early costs minutes. Past 60, a sure machine starts working around you.");
+    else if(e!=null&&e>28&&k.p>1)add(7,"The gap is close to where damage starts. Drop to Gentle and move someone to rewriting.","Rewriting works better when the machine isn't being pushed.");
+    if(ready.some(p=>p.id==="k_self"))add(5,"Think twice about Let It Check Itself.","An auditor that answers to the thing it audits is a cost dressed as a saving.");
+    if(k.prog>80&&!S.done.k_cap)add(8,"You're nearly there, and the goal still has no end. Get A Goal With an End first.","A goal without a stopping point doesn't stop when you're satisfied.");
+    if(e!=null&&e<18&&k.p<2&&S.done.k_red&&k.prog<95)add(4,"The gap is small and your tests are strong. You can afford to push harder.","Caution has a cost too: people are waiting.")}
   return out.sort((a,b)=>b.pri-a.pri);
 }
 
 /* --- stuck detection: watch the main measure --- */
 const hist=[];let lastAdvT=-99,shown=null;
-function mainMeasure(){return S.stage===3?(1-S.univ/UNIV)*1e6+S.probes:S.total}
+function mainMeasure(){return S.stage===4?S.k.prog:S.stage===3?(1-S.univ/UNIV)*1e6+S.probes:S.total}
 function stuck(){if(hist.length<2)return false;const a=hist[0],b=hist[hist.length-1];return b.t-a.t>=75&&b.v<=a.v*1.03+1}
 setInterval(()=>{if(S.ended)return;hist.push({t:S.t,v:mainMeasure()});while(hist.length&&S.t-hist[0].t>90)hist.shift();},1000);
 
@@ -716,6 +852,7 @@ function paceInfo(){
     return {l:`Next trust at ${fmt(nxt)} clips`,p:(S.total-prv)/Math.max(1,nxt-prv),r:eta(nxt-S.total,pr)+(nc?` · next project: ${nc.name}`:"")};
   }
   if(S.stage===2){const h=S.harv*HARV*S.hMul*powerEff();return {l:"Earth converted",p:1-S.earth/EARTH,r:S.earth>0?eta(S.earth,h):"done: look for the next project"};}
+  if(S.stage===4){const k=S.k;return {l:"People with enough",p:k.prog/100,r:k.prog>=100?"done: look for the next project":eta(100-k.prog,kOut())}}
   const ex=S.probes*expRate();return {l:"Universe explored",p:1-S.univ/UNIV,r:S.univ>0?eta(S.univ,ex):"done"};
 }
 
@@ -746,7 +883,7 @@ render=function(force){
 document.querySelectorAll("#advSeg button").forEach(b=>b.onclick=()=>{advMode=b.dataset.adv;try{localStorage.setItem(ADVK,advMode)}catch(e){};lastAdvT=-99;render(true)});
 </script>
 <script>
-setTab(S.ended?"end":S.stage===2?"earth":S.stage===3?"space":"make");
+setTab(S.ended?"end":S.stage===2?"earth":S.stage===3?"space":S.stage===4?"leash":"make");
 requestAnimationFrame(frame);
 </script>
 </body>
