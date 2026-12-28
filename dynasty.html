@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#11131a">
 <title>Dynasty</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0332Z | SHIPPED: 2026-12-28T03:32:44Z -->
+<meta name="build-id" content="ARCD-20261228-0332Z">
+<meta name="shipped-utc" content="2026-12-28T03:32:44Z">
 <style>
 
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
@@ -118,6 +118,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
 .phase{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:var(--chip)}
 /* tap */.chip,button.ghost{min-height:44px}
 .learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+.scene{display:block;width:100%;height:200px;border-radius:10px;margin:0 0 6px}
+.filmctl{display:flex;gap:10px;align-items:center}.filmctl input{flex:1;min-width:0;height:44px;accent-color:var(--acc)}.filmctl button{min-width:104px}
 </style>
 </head>
 <body>
@@ -145,6 +147,7 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div id="dBody" class="hide">
     <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
     <div class="card"><h2>Gauges</h2><div id="dGauges"></div></div>
+    <div class="card hide" id="dFilm"><h2>Watch it unfold</h2><canvas class="scene" id="film" role="img" aria-label="Your run, step by step"></canvas><div class="filmctl"><button class="ghost" id="filmGo">Play</button><input type="range" id="filmAt" min="1" max="16" value="1" aria-label="Step"></div><p class="sub" style="margin-bottom:0"><b id="filmYr"></b>. <span id="filmNote"></span></p></div>
     <div class="card"><h2 id="dRevealH">The chronicle</h2><div id="dReveal"></div></div>
     <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
     <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to home</button></div>
@@ -408,7 +411,7 @@ function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score 
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "dynasty.v1";
+const BUILD = "ARCD-20261228-0332Z", STAMP = "2026-12-28T03:32:44Z", KEY = "dynasty.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const pct = x => Math.round(x * 100) + "%";
@@ -481,6 +484,66 @@ function wireQuit() { $("qBtn").onclick = () => $("qBox").classList.remove("hide
 function advHTML(coach, nudge) { const m = store.cur.adv; if (m === "off") return ""; let h = ""; if (m === "coach" && coach) h += note(`<b class="tag">Coach</b>${coach}`, "adv"); if (nudge) h += note(`<b class="tag">Advisor</b>${nudge}`, "adv"); return h; }
 const meter = (v, max, col) => `<div class="meter"><i style="width:${clamp(100 * v / max, 2, 100).toFixed(1)}%;background:${col}"></i></div>`;
 
+// ===== moving pictures: what you see comes from the numbers; exactly where each figure stands is only for show =====
+const STILL = matchMedia("(prefers-reduced-motion: reduce)").matches, LH = 200;
+const lh = n => { const v = Math.sin(n * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+const herd = (n, max, f) => { n = clamp(n, 0, max); for (let i = 0; i < Math.ceil(n - 1e-6); i++) f(i, Math.min(1, n - i)); };
+const oval = (c, x, y, a, b, r) => { c.beginPath(); c.ellipse(x, y, a, b, r || 0, 0, 6.2832); c.fill(); };
+const tri = (c, P) => { c.beginPath(); P.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.fill(); };
+const wash = (c, w, S) => { const g = c.createLinearGradient(0, 0, 0, LH); S.forEach(([a, b]) => g.addColorStop(a, b)); c.fillStyle = g; c.fillRect(0, 0, w, LH); };
+const ridge = (c, w, y, a, s, col) => { c.fillStyle = col; c.beginPath(); c.moveTo(0, LH); for (let x = 0; x <= w + 10; x += 7) c.lineTo(x, y - a * Math.abs(Math.sin(x / 79 + s)) - 4 * Math.sin(x / 19 + s)); c.lineTo(w + 10, LH); c.fill(); };
+const sign = (c, s, x, y, col, size, al) => { c.font = `600 ${size || 12}px system-ui,sans-serif`; c.textAlign = al || "center"; c.fillStyle = col; c.fillText(s, x, y); };
+const plate = (c, s, x, y, al) => { c.font = "600 12px system-ui,sans-serif"; const q = c.measureText(s).width + 12, l = al === "right" ? x - q : al === "center" ? x - q / 2 : x; c.fillStyle = "rgba(255,255,255,.85)"; c.beginPath(); c.roundRect(l, y, q, 19, 5); c.fill(); sign(c, s, l + 6, y + 14, "#1d1a18", 12, "left"); };
+let LV = null, lifeT = 0;
+// slides from the last state to the new one, then keeps moving gently while it's on screen
+function lifeShow(cv, kind, v, fresh, ms) {
+  if (!cv) return; const old = LV && LV.kind === kind && !fresh ? LV.v : v; if (LV) cancelAnimationFrame(LV.raf); const me = LV = { kind, from: old, v: old, t0: performance.now(), raf: 0, last: 0 };
+  const f = n => { if (LV !== me || !cv.clientWidth) return; if (n - me.last > 30 || STILL) { me.last = n; const q = STILL ? 1 : clamp((n - me.t0) / (ms || 1300), 0, 1), e = q * q * (3 - 2 * q); me.v = {}; for (const k in v) me.v[k] = me.from[k] + (v[k] - me.from[k]) * e; const w = Math.max(240, cv.clientWidth), d = Math.min(2, window.devicePixelRatio || 1); if (cv.width !== Math.round(w * d)) { cv.width = Math.round(w * d); cv.height = Math.round(LH * d); } const c = cv.getContext("2d"); c.setTransform(d, 0, 0, d, 0, 0); c.globalAlpha = 1; SCENE[kind].draw(c, w, me.v, STILL ? 0 : n / 1000); } if (!STILL) me.raf = requestAnimationFrame(f); }; f(performance.now());
+}
+const sceneHTML = k => SCENE[k] ? `<canvas class="scene" id="life" role="img" aria-label="The scene as it stands now"></canvas><p class="sub" style="margin:0 0 10px">${SCENE[k].note}</p>` : "";
+const sceneNow = (k, g, ms, first) => { if (SCENE[k] && $("life")) lifeShow($("life"), k, SCENE[k].now(g), first, ms); };
+// the debrief plays your whole run back, one step at a time
+function lifeFilm(kind, g) {
+  clearInterval(lifeT); lifeT = 0; const S = SCENE[kind], F = S ? S.film(g) : []; $("dFilm").classList.toggle("hide", !F.length); if (!F.length) return;
+  const N = F.length, at = $("filmAt"), go = $("filmGo"), gap = N > 24 ? 520 : 900; at.max = N; $("filmNote").textContent = S.back || S.note;
+  const show = (i, ms) => { at.value = i; $("filmYr").textContent = F[i - 1][0]; at.setAttribute("aria-valuetext", F[i - 1][0]); lifeShow($("film"), kind, F[i - 1][1], i === 1 && !ms, ms); }, name = () => { go.textContent = +at.value >= N ? "Play again" : "Play"; }, halt = () => { clearInterval(lifeT); lifeT = 0; name(); };
+  at.oninput = () => { halt(); show(+at.value, 250); }; go.onclick = () => { if (lifeT) return halt(); if (+at.value >= N) show(1, 300); go.textContent = "Pause"; lifeT = setInterval(() => { if (!$("film").clientWidth) return halt(); show(Math.min(N, +at.value + 1), gap - 40); if (+at.value >= N) halt(); }, gap); }; show(1); name();
+}
+const guy = (c, x, y, z, col, t, i, walk) => { const q = STILL || !walk ? 0 : Math.sin(t * 7 + i); c.strokeStyle = "#33384a"; c.lineWidth = 2 * z; c.lineCap = "round"; c.beginPath(); c.moveTo(x, y - 7 * z); c.lineTo(x - 2 * z + 2 * q, y); c.moveTo(x, y - 7 * z); c.lineTo(x + 2 * z - 2 * q, y); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(x - 3.2 * z, y - 15 * z, 6.4 * z, 9 * z, 2.4 * z); c.fill(); c.fillStyle = ["#e2ad83", "#a9714b", "#f0c9a4", "#7d5136"][i % 4]; oval(c, x, y - 18 * z, 2.7 * z, 2.9 * z); };
+const house = (c, x, y, z, wall, roof, lit) => { c.fillStyle = wall; c.fillRect(x - 6 * z, y - 9 * z, 12 * z, 9 * z); c.fillStyle = roof; tri(c, [[x - 8 * z, y - 9 * z], [x, y - 16 * z], [x + 8 * z, y - 9 * z]]); c.fillStyle = lit || "#7a8088"; c.fillRect(x - 2.4 * z, y - 7 * z, 5 * z, 4.4 * z); };
+const puffs = (c, x, y, n, t, i, col) => { for (let j = 0; j < n; j++) { const f = STILL ? (j + 0.5) / n : (t * 0.3 + j / n + lh(i)) % 1; c.fillStyle = `rgba(${col || "250,250,250"},${(0.7 * (1 - f)).toFixed(2)})`; oval(c, x + 9 * f, y - 26 * f, 2 + 5 * f, 2 + 4 * f); } };
+const hall = (c, x, y, w, h, col, t, i, busy) => { c.fillStyle = col; c.fillRect(x, y - h, w, h); for (let k = 0; k < 3; k++) tri(c, [[x + k * w / 3, y - h], [x + k * w / 3, y - h - 7], [x + (k + 1) * w / 3, y - h]]); c.fillStyle = busy ? "#ffe08a" : "#5a6068"; for (let k = 0; k < 3; k++) c.fillRect(x + (k + 0.22) * w / 3, y - h * 0.62, w / 6, h * 0.26); };
+const noble = (c, x, y, z, col, hat, t, i) => { const b = STILL ? 0 : 0.6 * Math.sin(t * 2.2 + i); c.fillStyle = col; tri(c, [[x - 6 * z, y], [x + 6 * z, y], [x, y - 17 * z + b]]); c.fillStyle = "#e2ad83"; oval(c, x, y - 17 * z + b, 3.2 * z, 3.4 * z); if (hat) { c.fillStyle = "#e9b22f"; tri(c, [[x - 3.4 * z, y - 19 * z + b], [x - 3.4 * z, y - 24 * z + b], [x, y - 20 * z + b]]); tri(c, [[x + 3.4 * z, y - 19 * z + b], [x + 3.4 * z, y - 24 * z + b], [x, y - 20 * z + b]]); tri(c, [[x - 3 * z, y - 19 * z + b], [x, y - 25 * z + b], [x + 3 * z, y - 19 * z + b]]); } };
+const rider = (c, x, y, z, dir, col, t, i, go) => { const q = STILL ? 0.4 : Math.sin(t * (go ? 9 : 1.6) + i) * (go ? 1 : 0.25); c.save(); c.translate(x, y); c.scale(dir * z, z); c.strokeStyle = "#4a3222"; c.lineWidth = 1.8; c.lineCap = "round"; for (const [a, s] of [[-7, 1], [-4, -1], [5, -1], [8, 1]]) { c.beginPath(); c.moveTo(a, -7); c.lineTo(a + 3 * q * s, 0); c.stroke(); } c.fillStyle = "#6b472e"; oval(c, 0, -9, 10, 4.3); tri(c, [[6, -10], [13, -18], [10, -7]]); oval(c, 14, -17, 4, 2.2, 0.5); c.strokeStyle = "#3a2618"; c.beginPath(); c.moveTo(-9, -10); c.quadraticCurveTo(-14, -8, -14, -3); c.stroke(); c.fillStyle = col; c.beginPath(); c.roundRect(-3, -22, 6, 11, 2); c.fill(); c.fillStyle = "#e2ad83"; oval(c, 0, -24.4, 2.6, 2.7); c.fillStyle = "#4a4e57"; tri(c, [[-3.2, -25], [3.2, -25], [0, -30]]); c.strokeStyle = "#5a4632"; c.lineWidth = 1.2; c.beginPath(); c.moveTo(3, -12); c.lineTo(7, -34); c.stroke(); c.fillStyle = col; tri(c, [[7, -34], [-1, -32 + q], [6.4, -28]]); c.restore(); };
+const PAL = (c, x, y, z, rich) => { c.fillStyle = "#e6d3ad"; c.fillRect(x, y - 34 * z, 58 * z, 34 * z); for (const [d, h] of [[-6, 50], [23, 62], [52, 50]]) { c.fillStyle = "#d8c196"; c.fillRect(x + d * z, y - h * z, 13 * z, h * z); c.fillStyle = rich > 0.5 ? "#e2ac2c" : "#a0634a"; c.beginPath(); c.arc(x + (d + 6.5) * z, y - h * z, 7.6 * z, Math.PI, 0); c.fill(); if (rich > 1.4) c.fillRect(x + (d + 6) * z, y - (h + 14) * z, 1.4, 8 * z); } c.fillStyle = "#6b4a34"; c.beginPath(); c.roundRect(x + 24 * z, y - 17 * z, 11 * z, 17 * z, 5 * z); c.fill(); };
+const scSt = (N, K, E, P, D, w, war) => ({ N, K, E: E / 3, P: P / 3, D: Math.min(24, D), w, war });
+const fgSt = (A, m, R, lx, fall) => ({ A, m, R, lx, fall }), llSt = (I, L, P, pool, age, n, F) => ({ I, L, P: Math.min(1, P), pool, age: Math.min(60, age), n, F });
+const SCENE = {
+  sc: { note: "Each noble stands for about 3 families. The ones in gold hold an office, and the ones in red want one. Cold chimneys mean hungry homes.", back: "Gold nobles hold an office and red ones want one. Fires on the hills mean civil war.",
+    now: g => scSt(g.N, g.K, g.E, Math.max(10, g.P + (PLAN && PLAN.offices || 0)), g.D, wageOf(g.N, g.K, PLAN && PLAN.relief || 0), g.hist.length && g.hist[g.hist.length - 1].war ? 1 : 0), film: g => g.hist.map(h => [`Decade ${h.decade}${h.war ? ", civil war" : ""}`, scSt(h.N, h.K, h.E, h.P, h.D, h.w, h.war ? 1 : 0)]),
+    draw(c, w, v, t) { const W = v.war; wash(c, w, W > 0.5 ? [[0, "#5a4a5c"], [0.6, "#d08a5f"], [1, "#b9a56e"]] : [[0, "#a9d0e6"], [0.6, "#f3ecd0"], [1, "#cdd39a"]]); ridge(c, w, 74, 24, 0.8, "#98a98a"); c.fillStyle = "#a9b868"; c.fillRect(0, 78, w, LH); const px = 12, homes = v.N * 4.2, land = v.K * 1.7;
+      for (let i = 0; i < 40; i++) { const col = i % 8, r = Math.floor(i / 8), x = 100 + col * (w - 104) / 8, y = 86 + r * 13; if (r > 3) continue; const on = clamp(land - (r * 8 + col) * 0.9 + 4, 0, 1); c.globalAlpha = on; c.fillStyle = (i * 3 + r) % 5 < 2 ? "#d9b84c" : "#86a84c"; c.fillRect(x, y, (w - 104) / 8 - 2, 11); c.strokeStyle = "rgba(80,70,30,.25)"; c.lineWidth = 1; for (let q = 3; q < 11; q += 4) { c.beginPath(); c.moveTo(x, y + q); c.lineTo(x + (w - 104) / 8 - 2, y + q); c.stroke(); } } c.globalAlpha = 1;
+      herd(homes, 60, (i, a) => { const x = 106 + lh(i + 3) * (w - 124), y = 92 + 46 * lh(i + 40); c.globalAlpha = a; c.fillStyle = "#e8dabd"; c.fillRect(x - 5, y - 6, 10, 7); c.fillStyle = "#9a5b3c"; tri(c, [[x - 7, y - 6], [x, y - 12], [x + 7, y - 6]]); if (v.w > 0.45 + 0.6 * lh(i + 70)) { c.fillStyle = "rgba(255,255,255,.6)"; for (let j = 0; j < 2; j++) { const f = STILL ? 0.4 * j + 0.2 : (t * 0.4 + lh(i) + j / 2) % 1; oval(c, x + 3 + 4 * f, y - 12 - 11 * f, 1.5 + 2 * f, 1.3 + 1.6 * f); } } }); c.globalAlpha = 1; PAL(c, px + 8, 136, 1, 1.5);
+      if (W > 0.1) for (let i = 0; i < 9; i++) { const x = 90 + lh(i + 11) * (w - 110), y = 72 + 66 * lh(i + 17), f = STILL ? 1 : 0.8 + 0.2 * Math.sin(t * 12 + i); c.globalAlpha = W; for (const [col, k] of [["#d9481c", 1], ["#ffab3a", 0.6]]) { c.fillStyle = col; tri(c, [[x - 6 * k, y], [x + 6 * k, y], [x + (STILL ? 0 : Math.sin(t * 7 + i)), y - 19 * k * f]]); } c.fillStyle = "rgba(60,50,50,.35)"; oval(c, x + 4, y - 30, 10, 7); } c.globalAlpha = 1;
+      c.fillStyle = "#c9b98c"; c.fillRect(0, 144, w, 56); const cols = Math.floor((w - 20) / 13); herd(Math.max(v.E, v.P), cols * 2, (i, a) => { const x = 14 + (i % cols) * 13, y = 166 + Math.floor(i / cols) * 27; c.globalAlpha = a; if (i < v.P) { c.fillStyle = "#8d6a44"; c.fillRect(x - 5.5, y + 1, 11, 4); c.fillStyle = "#a88257"; c.fillRect(x - 4.5, y - 20, 2, 21); } if (i < v.E - 0.3) noble(c, x, y, 0.85, i < v.P ? "#d79a22" : "#b5342b", false, i < v.P ? 0 : t * 2, i); }); c.globalAlpha = 1; if (v.D > 0.5) plate(c, `debt ${v.D.toFixed(0)}`, 6, 6, "left"); } },
+  fg: { note: "Your people are in your color on the left. The closer they stand, the stronger the bond. Gray ranks are hired soldiers, and the riders on the right are the frontier rival.",
+    now: g => fgSt(g.A, g.merc + (PLAN && PLAN.merc || 0), (g.rival + g.rivalGrow * g.t) * 3, PLAN ? PLAN.luxury : 1, 0), film: g => g.hist.map(h => [`Year ${h.year}${h.fall ? ", the dynasty falls" : ""}`, fgSt(h.A, h.merc, h.rival, h.a.luxury, h.fall ? 1 : 0)]),
+    draw(c, w, v, t) { wash(c, w, [[0, v.fall > 0.5 ? "#6b4a4a" : "#e9b98f"], [0.5, "#f6e3b8"], [1, "#d9bd82"]]); ridge(c, w, 84, 26, 2.2, "#c4a06d"); c.fillStyle = "#d3b276"; c.fillRect(0, 88, w, LH); PAL(c, 14, 106, 0.85 + 0.22 * v.lx, v.lx); if (v.lx > 0.5) herd(v.lx * 3, 6, (i, a) => { c.globalAlpha = a; const x = 96 + i * 12; c.fillStyle = "#5d7a45"; oval(c, x, 90, 5, 9); c.fillStyle = "#6b4a34"; c.fillRect(x - 1, 98, 2, 6); }); c.globalAlpha = 1;
+      const N = 14, gap = 7 + 13 * (1 - clamp(v.A, 0, 1)), cx = w * 0.27; for (let i = 0; i < N; i++) { const r = i % 3, k = Math.floor(i / 3), x = cx + (k - 2) * gap * 1.5 + (r - 1) * 4 + (1 - v.A) * 16 * (lh(i) - 0.5), y = 136 + r * 23 + (1 - v.A) * 14 * (lh(i + 9) - 0.5); if (i >= 5 + 9 * clamp(v.A, 0, 1)) continue; rider(c, clamp(x, 12, w * 0.5), y, 0.8, v.A > 0.35 + 0.5 * lh(i + 30) ? 1 : -1, "#2f6fb8", t, i, v.fall > 0.5); }
+      herd(v.m * 4, 20, (i, a) => { c.globalAlpha = a; const x = w * 0.5 + (i % 4) * 9, y = 128 + Math.floor(i / 4) * 17; c.fillStyle = "#6d737d"; c.fillRect(x - 2.6, y - 12, 5.4, 12); c.fillStyle = "#e2ad83"; oval(c, x, y - 14, 2.4, 2.5); c.fillStyle = "#4a4e57"; oval(c, x, y - 15.4, 2.9, 1.8); c.strokeStyle = "#4a4632"; c.lineWidth = 1.1; c.beginPath(); c.moveTo(x + 4, y); c.lineTo(x + 4, y - 24); c.stroke(); }); c.globalAlpha = 1;
+      herd(v.R * 4.4, 20, (i, a) => { c.globalAlpha = a; const adv = v.fall * w * 0.3, x = w - 16 - (i % 4) * 22 - adv + (STILL ? 0 : 2 * Math.sin(t + i)), y = 122 + Math.floor(i / 4) * 17 + (i % 2) * 5; rider(c, x, y, 0.72, -1, "#a5342b", t, i, v.fall > 0.3); }); c.globalAlpha = 1; plate(c, `you ${(v.A * 3 + v.m * 0.9).toFixed(1)}`, 6, 6, "left"); plate(c, `rival ${v.R.toFixed(1)}`, w - 6, 6, "right"); } },
+  ll: { note: "Pillars are institutions, and the glow around the throne is legitimacy. Shields are spare lines, and each portrait is a ruler who came before.",
+    now: g => llSt(g.I, g.L, g.P, g.pool, g.ruler.age, g.ruler.n, g.F), film: g => g.hist.map(h => [`Ruler ${h.n}, years ${h.from} to ${h.from + h.yrs}`, llSt(h.I, h.L, h.P, h.pool, h.age, h.n, h.F)]),
+    draw(c, w, v, t) { wash(c, w, [[0, "#4a2f3c"], [0.75, "#7a4c4c"], [0.76, "#8f7a5e"], [1, "#6f5c45"]]); const m = w / 2; for (let i = -7; i < 8; i++) { c.fillStyle = "rgba(255,255,255,.06)"; tri(c, [[m + i * 20, 152], [m + i * 20 + 10, 152], [m + i * 46 + 20, LH]]); }
+      for (const s of [-1, 1]) { const x = m + s * w * 0.22 - 13; c.fillStyle = blend2("#5c6b78", "#ffd98a", v.P); c.beginPath(); c.roundRect(x, 56, 26, 50, [13, 13, 0, 0]); c.fill(); c.strokeStyle = "#3a2430"; c.lineWidth = 2; c.beginPath(); c.moveTo(x + 13, 56); c.lineTo(x + 13, 106); c.moveTo(x, 82); c.lineTo(x + 26, 82); c.stroke(); }
+      const pn = Math.min(Math.floor(w / 26), 16), old = Math.max(0, v.n - 1); herd(Math.min(old, pn), pn, (i, a) => { const x = 16 + i * (w - 32) / (pn - 0.999), id = Math.round(old) - Math.min(Math.round(old), pn) + i; c.globalAlpha = a; c.fillStyle = "#c69a3a"; c.fillRect(x - 9, 8, 18, 23); c.fillStyle = "#2f2430"; c.fillRect(x - 7, 10, 14, 19); c.fillStyle = ["#a5342b", "#2f6fb8", "#4d8b57", "#8a4fa3"][id % 4]; c.beginPath(); c.roundRect(x - 5, 21, 10, 8, 3); c.fill(); c.fillStyle = "#e2ad83"; oval(c, x, 18, 3, 3.4); c.fillStyle = "#e9b22f"; c.fillRect(x - 3, 13.4, 6, 1.8); }); c.globalAlpha = 1;
+      for (let i = 0; i < 6; i++) { const x = [0.05, 0.95, 0.14, 0.86, 0.36, 0.64][i] * w, f = clamp(v.I * 6 - i * 0.85, 0, 1), hh = 118 * (0.18 + 0.82 * f); if (f <= 0.02) { c.fillStyle = "#8a7d6c"; c.fillRect(x - 9, 150, 18, 6); continue; } c.fillStyle = "#d9cdb4"; c.fillRect(x - 7, 154 - hh, 14, hh); c.fillStyle = "rgba(0,0,0,.12)"; c.fillRect(x + 2, 154 - hh, 5, hh); c.fillStyle = "#eee3cb"; c.fillRect(x - 10, 150, 20, 6); if (f > 0.9) c.fillRect(x - 10, 34, 20, 6); }
+      const gl = c.createRadialGradient(m, 118, 4, m, 118, 30 + 62 * v.L), fl = STILL ? 1 : 0.94 + 0.06 * Math.sin(t * 3); gl.addColorStop(0, `rgba(255,225,140,${(0.85 * v.L * fl).toFixed(2)})`); gl.addColorStop(1, "rgba(255,225,140,0)"); c.fillStyle = gl; c.fillRect(m - 95, 24, 190, 150); c.fillStyle = "#7d1f2b"; tri(c, [[m - 17, 156], [m + 17, 156], [m + 44, LH]]); tri(c, [[m - 17, 156], [m - 44, LH], [m + 44, LH]]); c.fillStyle = "#5e4a36"; c.fillRect(m - 32, 150, 64, 8); c.fillStyle = "#c69a3a"; c.beginPath(); c.roundRect(m - 19, 82, 38, 70, [14, 14, 2, 2]); c.fill(); c.fillStyle = "#9b2b38"; c.beginPath(); c.roundRect(m - 14, 88, 28, 46, [10, 10, 0, 0]); c.fill();
+      const z = v.age < 16 ? 0.95 + 0.04 * v.age : 1.7; noble(c, m, 150, z, v.age < 16 ? "#5aa0d8" : "#39508a", true, t * 0.5, 1); if (v.age > 45) { c.fillStyle = "#eee"; oval(c, m, 150 - 14 * z, 3.6, 4.4); }
+      herd(v.pool, 4, (i, a) => { c.globalAlpha = a; const x = m + (i % 2 ? 1 : -1) * (w * 0.22 + (i > 1 ? 1 : 0) * w * 0.14), y = i > 1 ? 74 : 122; c.fillStyle = ["#2f6fb8", "#a5342b", "#4d8b57", "#d79a22"][i]; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.lineTo(x + 9, y + 11); c.quadraticCurveTo(x + 8, y + 20, x, y + 25); c.quadraticCurveTo(x - 8, y + 20, x - 9, y + 11); c.fill(); c.fillStyle = "rgba(255,255,255,.7)"; c.fillRect(x - 1.5, y, 3, 23); }); c.globalAlpha = 1; } }
+};
+function blend2(a, b, f) { const h = (s, k) => parseInt(s.slice(1 + 2 * k, 3 + 2 * k), 16); return `rgb(${[0, 1, 2].map(k => Math.round(h(a, k) + (h(b, k) - h(a, k)) * clamp(f, 0, 1))).join()})`; }
+
 // ===== secular cycle =====
 function phaseOf(g) { const w = wageOf(g.N, g.K, 0), r = g.E / g.P, last = g.hist[g.hist.length - 1]; if (last && last.war) return ["Crisis", "var(--bad)"]; if (w > 0.95 && r < 1.2) return ["Expansion", "var(--good)"]; if (w > 0.75) return ["Stagflation", "var(--okc)"]; return ["Strain", "var(--bad)"]; }
 function playSC() {
@@ -490,7 +553,7 @@ function playSC() {
   $("playBody").innerHTML = `<div class="card"><span class="act">The realm</span><h2>Decade ${g.t + 1} of ${SCY.decades} <span class="phase" style="color:${pc}">${ph}</span></h2>
       <p>${l ? (l.war ? "<b class=\"no\">Civil war.</b> Factions of the nobility fought for the throne; the countryside was ravaged. The debts died with the old regime." : `A decade of peace. Stress was ${l.psi.toFixed(2)}, and the chance of civil war was about ${pct(l.pWar)}.`) : "A young realm with open land, high wages and a modest nobility. You'll rule through the generations, a decade at a time. Watch the three pressures."}</p>
       ${pace(g.t, SCY.decades, `${g.t * 10} years of the dynasty`, `civil wars: ${g.wars}`)}</div>
-    <div class="card">${tiles([[`Population (land feeds ~${g.K.toFixed(1)} M)`, g.N.toFixed(2) + " M"], ["Wages (1 = comfortable)", w.toFixed(2)], ["Elite families / offices", `${Math.round(g.E)} / ${g.P}`], ["Treasury debt", g.D.toFixed(1)]])}
+    <div class="card">${sceneHTML("sc")}${tiles([[`Population (land feeds ~${g.K.toFixed(1)} M)`, g.N.toFixed(2) + " M"], ["Wages (1 = comfortable)", w.toFixed(2)], ["Elite families / offices", `${Math.round(g.E)} / ${g.P}`], ["Treasury debt", g.D.toFixed(1)]])}
       <b>Commoners' distress</b>${meter(clamp(1.25 - w, 0, 1.2), 1.2, "var(--bad)")}
       <b>Elite competition</b> (elites per office)${meter(g.E / g.P, 2.5, "var(--okc)")}
       <b>Fiscal distress</b>${meter(g.D, 20, "var(--s1)")}
@@ -508,7 +571,7 @@ function playSC() {
   const read = () => ({ tax: +$("tax").value, offices: num("off") - 10, curb: +$("curb").value === 1, works: +$("works").value, relief: +$("relief").value });
   const upd = () => { PLAN = read(); const r = scStep(G, PLAN, true);
     $("pv").innerHTML = `<p class="sub">Projected: stress index <b>${r.psi.toFixed(2)}</b>, chance of civil war this decade about <b>${pct(r.pWar)}</b>; debt ${r.D.toFixed(1)}.</p>` + (store.cur.adv !== "off" ? (r.EMP > 1.4 ? note(`<b class="tag">Advisor</b>There are ${(r.EMP).toFixed(1)} elite families for every office. Disappointed elites are the ones who raise armies.`, "adv") : r.D > 6 ? note(`<b class="tag">Advisor</b>The treasury is borrowing heavily. Fiscal distress multiplies every other pressure.`, "adv") : w < 0.75 && !PLAN.relief ? note(`<b class="tag">Advisor</b>Wages are low. Hungry commoners are the dry tinder; elite quarrels are the spark.`, "adv") : g.N / g.K > 0.6 && !PLAN.works ? note(`<b class="tag">Advisor</b>Population is closing in on what the land can feed. Every decade you wait, wages fall further.`, "adv") : "") : ""); };
-  ["tax", "off", "curb", "works", "relief"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  ["tax", "off", "curb", "works", "relief"].forEach(id => $(id).addEventListener("input", () => { upd(); sceneNow("sc", G, 450); })); upd(); sceneNow("sc", G, 0, !G.t);
   chart($("ch"), g.hist.length ? [{ name: "Stress index", vals: g.hist.map(h => +h.psi.toFixed(2)), color: "var(--bad)" }, { name: "Wages", vals: g.hist.map(h => +h.w.toFixed(2)), color: "var(--s1)" }, { name: "Elites per office", vals: g.hist.map(h => +h.EMP.toFixed(2)), color: "var(--okc)" }] : [], { xlabel: "decade", h: 160 });
   $("go").onclick = () => act(read());
   wireQuit();
@@ -522,7 +585,7 @@ function playFG() {
   $("playBody").innerHTML = `<div class="card"><span class="act">The house</span><h2>Generation ${g.t + 1}: ${GEN[g.t]}</h2>
       <p>${l ? (l.revolt ? "<b class=\"no\">The mercenaries, unpaid, mutinied.</b>" : `Twenty years pass. Cohesion is ${pct(g.A)} of what the founders had.`) : "Your clan rode in from the steppe edge and took the city. Its people would die for each other; that's why you won. Now come the palaces, the court and the comforts. Out on the frontier, another hardy group is gathering strength."}</p>
       ${pace(g.t, FG.turns, `${g.t * FG.years} years of the dynasty`, `${FG.turns * FG.years} years is a full run`)}</div>
-    <div class="card"><b>Cohesion (asabiyya)</b>${meter(g.A, 1.2, "var(--acc)")}
+    <div class="card">${sceneHTML("fg")}<b>Cohesion (asabiyya)</b>${meter(g.A, 1.2, "var(--acc)")}
       ${tiles([["Treasury", g.wealth.toFixed(1)], ["Mercenary companies", g.merc], ["Your strength", powerNow.toFixed(2)], ["The frontier rival", rivalNow.toFixed(2)]])}
       <p class="sub">Your strength is your people's cohesion plus the soldiers you pay. The rival grows every generation.</p></div>
     <div class="card"><h2>How will this generation rule?</h2>
@@ -537,7 +600,7 @@ function playFG() {
   const read = () => ({ luxury: +$("lux").value, campaign: +$("camp").value === 1, merc: +$("merc").value, taxes: +$("tax").value });
   const upd = () => { PLAN = read(); const r = fgStep({ ...G, hist: [] }, PLAN, true);
     $("pv").innerHTML = `<p class="sub">In twenty years: cohesion ${pct(r.A)}, treasury ${r.wealth.toFixed(1)}, your strength ${r.power.toFixed(2)} vs the rival's ${r.rival.toFixed(2)}${r.fall ? ' <b class="no">(the dynasty falls)</b>' : ""}.</p>` + (store.cur.adv !== "off" ? (r.wealth < 0.5 && (G.merc + PLAN.merc) > 0 ? note(`<b class="tag">Advisor</b>The treasury won't cover the mercenaries. Unpaid soldiers are more dangerous than enemies.`, "adv") : r.power < r.rival * 1.15 ? note(`<b class="tag">Advisor</b>The frontier rival will be nearly as strong as you. Ibn Khaldun's dynasties end exactly this way.`, "adv") : PLAN.luxury === 2 && G.A < 0.7 ? note(`<b class="tag">Advisor</b>Splendour is eating what's left of the founders' cohesion.`, "adv") : "") : ""); };
-  ["lux", "camp", "merc", "tax"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  ["lux", "camp", "merc", "tax"].forEach(id => $(id).addEventListener("input", () => { upd(); sceneNow("fg", G, 450); })); upd(); sceneNow("fg", G, 0, !G.t);
   $("go").onclick = () => act(read());
   wireQuit();
 }
@@ -558,7 +621,7 @@ function playLL() {
   $("playBody").innerHTML = `<div class="card"><span class="act">The house</span><h2>Ruler ${ru.n} · year ${g.year}</h2>
       <p>${esc(llNarr(l))}</p>
       ${pace(g.year, LL.years, `${g.year} years of the line`, `${g.hist.length} reigns so far`)}</div>
-    <div class="card"><h2>${ru.kind === "founder" ? "The founder" : esc(kindName(ru)) + (ru.kind === "adopt" ? " (now your heir)" : "")}, age ${ru.age}</h2>
+    <div class="card">${sceneHTML("ll")}<h2>${ru.kind === "founder" ? "The founder" : esc(kindName(ru)) + (ru.kind === "adopt" ? " (now your heir)" : "")}, age ${ru.age}</h2>
       <p>${minor ? `<b class="no">A child.</b> A regent will govern for ${16 - ru.age} years. Regents are the classic usurpers, unless the throne's legitimacy and the institutions hold.` : `Ability: <b>${abWord(ru.ab)}</b>. ${ru.ab < 0.35 ? "A weak ruler. Institutions can carry him; without them, nobles may move." : ru.ab >= 0.6 ? "An able ruler. In-person rule could pay off." : ""}`}</p>
       ${tiles([["Legitimacy", pct(g.L)], ["Institutions", pct(g.I)], ["Prosperity", pct(Math.min(1, g.P))], ["Spare lines (cadet branches)", g.pool], ["Inbreeding coefficient", fmtF(g.F)], ["Succession law", `<span style="font-size:1rem">${LL_LAW[g.law]}</span>`]])}
       <div id="ch"></div></div>
@@ -583,7 +646,7 @@ function playLL() {
       else if (g.I < 0.3 && PLAN.focus !== "offices") n = "Almost everything depends on the ruler's own ability. One bad heir could undo a century.";
     }
     $("pv").innerHTML = n ? note(`<b class="tag">Advisor</b>${n}`, "adv") : ""; };
-  ["foc", "law"].forEach(id => $(id).addEventListener("input", upd)); upd();
+  ["foc", "law"].forEach(id => $(id).addEventListener("input", upd)); upd(); sceneNow("ll", G, 0, !G.hist.length);
   chart($("ch"), g.hist.length > 1 ? [{ name: "Legitimacy", vals: g.hist.map(h => Math.round(h.L * 100)), color: "var(--acc)" }, { name: "Institutions", vals: g.hist.map(h => Math.round(h.I * 100)), color: "var(--s1)" }, { name: "Prosperity", vals: g.hist.map(h => Math.round(Math.min(1, h.P) * 100)), color: "var(--good)" }] : [], { xlabel: "reign", h: 150 });
   $("go").onclick = () => { PLAN = read(); act(read()); };
   wireQuit();
@@ -642,6 +705,7 @@ function gaugesHTML(gs) { return gs.map(x => { const st = band(x.v, x.good, x.ok
 function renderDebrief() {
   const L = store.last; $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L); if (!L) return;
   const g = build(L), m = MIS[L.m];
+  lifeFilm(L.m, g);
   $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
   const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%", edge = v => { const f = (v - lo) / (hi - lo); return f < 0.18 ? "transform:none;margin-left:-6px;" : f > 0.82 ? "transform:translateX(-100%);" : ""; }, near = Math.abs(L.score - 1000) < 120;
   $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">score · 1000 = expert</div></div></div>
