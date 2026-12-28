@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T00:07:35Z
+Generated (UTC): 2026-12-28T00:19:02Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -36,7 +36,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Command](command.html) | Plan, give clear intent, and build an organization while the emergency grows. | ARCD-20261227-2249Z |
 | [Reset](reset.html) | The first seconds after a shock, and how to get your judgment back, in the air and on the ground. | ARCD-20261228-0007Z |
 | [Ballast](ballast.html) | Sixteen real balloon journeys, flown again from the records. | ARCD-20261027-1650Z |
-| [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261227-2249Z |
+| [Envelope](envelope.html) | Fly a hot-air balloon by burning early and picking the right wind. | ARCD-20261228-0019Z |
 | [Wayfinder](wayfinder.html) | Cross oceans by the pole star, a star compass and the longitude problem. | ARCD-20261227-2249Z |
 | [Datum](datum.html) | Search for something lost, and learn from the places it wasn't. | ARCD-20261227-2249Z |
 | [Underground](underground.html) | A cave diver's gas and a mine's ore: how much to spend and how much to keep. | ARCD-20261227-2249Z |
