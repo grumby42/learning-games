@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#14110f">
 <title>Then They Move</title>
-<!-- BUILD: ARCD-20261227-2249Z | SHIPPED: 2026-12-27T22:49:01Z -->
-<meta name="build-id" content="ARCD-20261227-2249Z">
-<meta name="shipped-utc" content="2026-12-27T22:49:01Z">
+<!-- BUILD: ARCD-20261228-0002Z | SHIPPED: 2026-12-28T00:02:10Z -->
+<meta name="build-id" content="ARCD-20261228-0002Z">
+<meta name="shipped-utc" content="2026-12-28T00:02:10Z">
 <style>
 /* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
 :root{
@@ -175,9 +175,13 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Ideas in this game</h2>
     <details open><summary>Best of the worst cases</summary>
-      <p>For each move you could make, find the reply that would hurt you most. Then choose the move whose worst reply hurts least. Mathematicians call this minimax. Every opponent in this game plays that way, and only the number of moves they look ahead changes.</p></details>
+      <p>For each move you could make, find the reply that would hurt you most. Then choose the move whose worst reply hurts least. Mathematicians call this minimax. The opponents in the first three missions all play that way, and only the number of moves they look ahead changes. The Five opponents do it too, then lean toward a habit.</p></details>
     <details><summary>How a machine looks ahead</summary>
       <p>In March 1950 Claude Shannon published a paper on how a computer could play chess. It would try every line of play to a fixed depth, then score the positions it reached by things like material and mobility. He warned that scoring in the middle of an exchange is meaningless, because the next capture changes everything. Stop thinking halfway through a trade and you'll misjudge it.</p></details>
+    <details><summary>Learning to see it</summary>
+      <p>In 1973 William Chase and Herbert Simon reviewed experiments on memory for chess positions. Shown a real position of about 25 pieces for a few seconds, masters put back about 93% of them and beginners about 33%. When the pieces were scattered at random, everyone managed only three or four. The masters didn't have better memories. They recognized patterns they'd met many times, and that is what puzzles are good for.</p></details>
+    <details><summary>Know who you're facing</summary>
+      <p>Security teams study how particular groups of attackers behave and shape their defenses around it. MITRE's Center for Threat-Informed Defense calls this threat-informed defense, and describes it as systematically applying a deep understanding of how adversaries work. Its usefulness depends on the habits being real. Guess wrong and you've guarded the wrong door.</p></details>
     <details><summary>Attack trees</summary>
       <p>In December 1999 Bruce Schneier described attack trees: put the attacker's goal at the top, and branch down through every way of reaching it. He called them "a formal, methodical way of describing the security of systems." It's the same habit as looking ahead, done on paper.</p></details>
     <details><summary>Uneven sides</summary>
@@ -188,6 +192,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
     <ul class="sub">
       <li>Shannon, C. (1950) <a href="https://fermatslibrary.com/s/programming-a-computer-for-playing-chess" target="_blank" rel="noopener">Programming a computer for playing chess</a>. <i>Philosophical Magazine</i> 41(314).</li>
       <li>Schneier, B. (1999) <a href="https://www.schneier.com/academic/archives/1999/12/attack_trees.html" target="_blank" rel="noopener">Attack trees</a>. <i>Dr. Dobb's Journal</i>, December.</li>
+      <li>Simon, H. and Chase, W. (1973) <a href="https://www.gwern.net/doc/psychology/chess/1973-simon.pdf" target="_blank" rel="noopener">Skill in chess</a>. <i>American Scientist</i> 61(4).</li>
+      <li>MITRE Center for Threat-Informed Defense, <a href="https://center-for-threat-informed-defense.github.io/m3tid/what-is-tid" target="_blank" rel="noopener">What is Threat-Informed Defense?</a></li>
     </ul>
   </div>
 </section>
@@ -209,6 +215,8 @@ summary{cursor:pointer;font-weight:600;font-size:14px}
   <div class="card">
     <h2>Model notes</h2>
     <p class="sub" style="margin-top:0">Teaching models, simplified on purpose. Nothing is hidden and nothing is random once a board is set up, except the slips: in the first mission the intruders make a random move 25% of the time, and in the second the guards do 12% of the time. Starting places are random and differ from game to game, so some boards favor one side. A side with no legal move loses. As the guards you score 60 for a win plus 10 for each capture, or 8 for each capture and half a point a turn if you lose. As the intruders you score 70 for a win plus up to 30 for speed, or 8 for each capture if you lose. "Moves ahead" counts each side's move as one. The expert looks four ahead, so it isn't perfect and you can beat it. Real attackers and defenders see far less of each other's board than this. If the expert does badly on a seed, scores are measured against a minimum of 90 points.</p>
+    <p class="sub"><b>Five opponents.</b> Magpie and Fuse look one move ahead, Old Stone and Ledger two, and Long View three. Each habit is a fixed bonus added to the moves that fit it. Points in the second to fifth games count 1.25, 1.5, 1.75 and 2 times. In 24 test runs the expert won between 58% and 96% of games against each of them.</p>
+    <p class="sub"><b>One right move.</b> There are 102 puzzles, found by a program that played this board against itself and kept the positions with a single answer. For a break-in, exactly one first move wins by force in the moves given, and no other first move wins even with one more. For a hold, every other move lets the intruders force a win within their next three moves. The answer holds for at least those three, though it may not save the game after that. You start each run with two short break-ins, then two holds, then two longer break-ins.</p>
   </div>
 </section>
 
@@ -265,11 +273,11 @@ function searchB(P, depth, a, z) {
   let v = 1e9; for (const m of L) { v = Math.min(v, searchB(play1(P, m), depth - 1, a, z)); z = Math.min(z, v); if (a >= z) break; } return v;
 }
 function bestB(P, depth, r) { const L = movesOf(P, P.turn), s = P.turn ? 1 : -1; let best = L[0], bv = -1e9; L.sort((m, n) => (P.b[n[1]] ? 1 : 0) - (P.b[m[1]] ? 1 : 0)); for (const m of L) { const v = s * searchB(play1(P, m), depth - 1, s > 0 ? bv : -1e9, s > 0 ? 1e9 : -bv) + (r ? r() * 0.05 : 0); if (v > bv) { bv = v; best = m; } } return best; }
-const TL = [{ you: [0, 0, 0], d: 1, slip: 0.25 }, { you: [1, 1, 1], d: 2, slip: 0.12 }, { you: [0, 1, 0], d: 3, slip: 0 }];
+const TL = [{ you: [0, 0, 0], d: 1, slip: 0.25 }, { you: [1, 1, 1], d: 2, slip: 0.12 }, { you: [0, 1, 0], d: 3, slip: 0 }, { you: [0, 1, 0, 1, 0], ladder: true }];
 function setup(r) { const b = Array(36).fill(0), put = (c, L) => { let i; do { i = L[Math.floor(r() * L.length)]; } while (b[i]); b[i] = c; }; const row = (a, z) => Array.from({ length: (z - a + 1) * 6 }, (_, k) => a * 6 + k); put("p", row(0, 0)); put("c", [0, 1, 6, 7]); put("c", [4, 5, 10, 11]); put("c", [2, 3, 8, 9]); put("W", row(4, 4)); put("S", row(4, 5).filter(i => !VAULT.includes(i))); put("H", row(4, 5).filter(i => !VAULT.includes(i))); for (let k = 0; k < 2; k++) put("x", row(2, 3)); return { b, patch: 2, turn: 1, k: 0 }; }
 function tmNew(seed, lvl) { const g = { seed, lvl, r: rng(seed * 97 + lvl * 181 + 61), t: 0, gm: 0, over: false, out: null, hist: [], log: [], pts: 0 }; tmBoard(g); return g; }
 function tmBoard(g) { g.P = setup(g.r); g.you = TL[g.lvl].you[g.gm]; g.last = null; g.reply = null; if (g.P.turn !== g.you) tmReply(g); }
-function tmReply(g) { const L = TL[g.lvl], M = movesOf(g.P, g.P.turn), m = g.r() < L.slip ? M[Math.floor(g.r() * M.length)] : bestB(g.P, L.d, g.r); g.log.push({ gm: g.gm, side: g.P.turn, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], x: g.P.b[m[1]], k: g.P.k }); g.reply = m; g.P = play1(g.P, m); }
+function tmReply(g) { const L = TL[g.lvl], M = movesOf(g.P, g.P.turn), m = L.ladder ? oppMove(g.P, OPP[g.gm], g.r) : g.r() < L.slip ? M[Math.floor(g.r() * M.length)] : bestB(g.P, L.d, g.r); g.log.push({ gm: g.gm, side: g.P.turn, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], x: g.P.b[m[1]], k: g.P.k }); g.reply = m; g.P = play1(g.P, m); }
 const alive = (P, s) => P.b.filter(c => sideOf(c) === s).length;
 const cap30 = x => Math.max(0, Math.min(30, x));
 function gamePts(g, w) { const P = g.P, y = g.you, win = w === y; if (y === 0) return win ? 60 + 10 * (4 - alive(P, 1)) : 8 * (4 - alive(P, 1)) + P.k * 0.5; return win ? 70 + cap30(30 - 2 * (P.k - 6)) : 8 * (3 - alive(P, 0)); }
@@ -277,7 +285,7 @@ function gamePts(g, w) { const P = g.P, y = g.you, win = w === y; if (y === 0) r
 function tmStep(g, a) {
   if (g.over) return; const L = movesOf(g.P, g.you), m = [a[1], a[2]]; if (!L.some(x => x[0] === m[0] && x[1] === m[1])) return;
   g.log.push({ gm: g.gm, side: g.you, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], x: g.P.b[m[1]], k: g.P.k, you: true }); g.P = play1(g.P, m); g.t++; let w = winner(g.P); if (w < 0 && !movesOf(g.P, g.P.turn).length) w = g.you; if (w < 0) { tmReply(g); w = winner(g.P); if (w < 0 && !movesOf(g.P, g.you).length) w = 1 - g.you; }
-  if (w >= 0) { const p = Math.round(gamePts(g, w)); g.pts += p; g.hist.push({ gm: g.gm + 1, you: g.you, win: w === g.you, pts: p, P: g.P, k: g.P.k, w }); g.gm++; if (g.gm >= TM.games) { g.over = true; g.out = "done"; } else tmBoard(g); }
+  if (w >= 0) { const p = Math.round(gamePts(g, w) * (TL[g.lvl].ladder ? 1 + 0.25 * g.gm : 1)); g.pts += p; g.hist.push({ gm: g.gm + 1, you: g.you, win: w === g.you, pts: p, P: g.P, k: g.P.k, w }); g.gm++; if (g.gm >= TL[g.lvl].you.length) { g.over = true; g.out = "done"; } else tmBoard(g); }
 }
 const tmPoints = g => g.pts;
 let tmMemo = new Map();
@@ -287,14 +295,56 @@ const tmNaive = g => ["m", ...bestB(g.P, 1)];
 const tmBots = { expert: tmExpert, naive: tmNaive };
 const TT = i => ({ make: s => tmNew(s, i), step: tmStep, points: tmPoints, bots: tmBots, floor: 90 });
 
+// ===================== five opponents =====================
+// Same rules, five habits. Each one looks ahead a little, then leans toward what it likes.
+const OPP = [
+  { n: "Magpie", d: 1, cap: 4, say: "Magpie takes whatever is offered. If there's a capture on the board, that's nearly always the move." },
+  { n: "Old Stone", d: 2, near: 0.9, patch: 1.2, say: "Old Stone doesn't like to leave the vault. It patches early and keeps its guards close." },
+  { n: "Fuse", d: 1, run: 1.3, say: "Fuse is in a hurry. It runs for the vault and doesn't mind what it loses on the way." },
+  { n: "Ledger", d: 2, cap: 2.5, say: "Ledger likes to trade. It'll give a guard for an intruder and call it even." },
+  { n: "Long View", d: 3, say: "Long View has no favorite move. It looks three moves ahead and picks the least bad one." }
+];
+function oppMove(P, o, r) {
+  const s = P.turn ? 1 : -1, home = b => { let t = 0; for (let i = 0; i < 36; i++) if (sideOf(b[i]) === 0) t += Math.min(...VAULT.map(v => Math.max(Math.abs(TX(v) - TX(i)), Math.abs(TY(v) - TY(i))))); return t; }; let best = null, bv = -1e9; const h0 = home(P.b);
+  for (const m of movesOf(P, P.turn)) { const Q = play1(P, m); let v = s * searchB(Q, o.d - 1, -1e9, 1e9) + r() * 0.05; if (P.b[m[1]]) v += o.cap || 0; if (m[0] < 0) v += o.patch || 0; else if (o.run) v += o.run * (TY(m[1]) - TY(m[0])); if (o.near) v -= o.near * (home(Q.b) - h0); if (v > bv) { bv = v; best = m; } }
+  return best;
+}
+// ===================== puzzles =====================
+// Can the intruders force a win within n more moves, counting both sides? On the guards' turn, every guard move has to lose.
+function forced(P, n) {
+  const w = winner(P); if (w >= 0) return w === 1; if (n <= 0) return false; const L = movesOf(P, P.turn); if (!L.length) return P.turn === 0;
+  if (P.turn) { for (const m of L) if (VAULT.includes(m[1])) return true; if (n < 3) return false; L.sort((a, b) => TY(b[1]) - TY(a[1])); return L.some(m => forced(play1(P, m), n - 1)); }
+  L.sort((a, b) => (sideOf(P.b[b[1]]) === 1 ? 1 : 0) - (sideOf(P.b[a[1]]) === 1 ? 1 : 0)); return L.every(m => forced(play1(P, m), n - 1));
+}
+// Each puzzle: the board row by row, patches left, and the kind: 3 and 5 are forced wins for the intruders in two and three of their moves; 0 is the guards' only safe move.
+const PZ = /*BANK*/[["........c..p..cx...x..xc.SWH........",1,3],["......cp......xc.xc.....H..W.S......",2,3],[".........c.c..c.....pxx...x.SW.H....",1,3],[".......c.c..x.........xc..WH....S...",2,3],["c.........c..c.p...x..x....WH...S...",2,3],["..........c.x.p.c.x.x....SW.........",1,3],["...pc..c......xS...xx.c...W......H..",1,3],[".........Spc..c.xx....c...W......H..",2,3],["...c......c.c.xp..x........WH...S...",2,3],["....p.....c......ccx.x....HS.....W..",2,3],["c.S..p............xx.c...H...W......",2,3],[".......cc..c......x.xp...W...H..S...",2,3],["p...........H..cc..c.x.x......S..W..",2,3],["...........p..H.c.xc.x.....W.x...S..",1,3],["......cp..c.....x...x.c..WH.....S...",2,3],["...c.pc.....xx............H..cS.....",2,3],[".......c..c.x.p....x..x..W...H.x.S..",0,3],[".c......c..c.x.......px..W...H..S...",2,3],[".....pc....c........xx..c.SH.W......",2,3],[".c.........c.c..p.x....xW.......HS..",2,3],["p.....c......x...c..cx.xH...W...S...",1,3],["cp...........c..H.x..cx..W..........",2,3],["..........p..c.c.....xcx.WH...x.S...",1,3],["..............SHp....xxxc........Wx.",0,3],["......c..c..x...c...Sp.x.....W......",2,3],[".x.c...........x...Hx...S...xc..W...",0,3],["...c........cpx...x.H..c..W.S.......",2,3],[".....c...S..c...x..xx..pW...H.......",1,3],["p.....Hc....xx.......c..W.S.........",2,3],["c...........p..Hx....xS...W.......xx",0,3],["......c....c...c.xx....H...S......p.",2,3],["...c.........cx..c...xp..WHS........",2,3],[".......c.cc...p..xx.......SHW.......",2,3],[".......p....x..c.x...c......S..W....",2,3],["..c.....c...xp........cx.WH.....S...",2,0],[".....p.c...c...x.x..c.....H.W...S...",2,0],["...........cp..cx..c..x....Wx.H.S...",1,0],[".......c..c....x..x..c..pH...Wx.....",1,0],["p....c..c......x...x.c..W...H.....Sx",1,0],["..........c......x..Wxp...SH........",2,0],["......c.....p.cx.c....x.........HSW.",2,0],["..............xcpx.c.x.c..SW....H...",1,0],["..p...c......c..xc.x......H..W.....S",2,0],["............c..pc.xx.......W.....H..",2,0],["c..........c....p..xxc..H....W.S....",2,0],["...........c..p...cx.xxc..x.SH..W...",0,0],[".......c.....x.cpx..x.cx.WS........H",0,0],[".........cc.cx..xp......WHSx........",1,0],["......c.......cx....xxpx..WH.....S..",0,0],["............px.S...c..x....WH.......",2,0],[".c..............x.Sxc..c.........HWx",1,0],[".......c....xc.p.....xc.W..S....H...",2,0],["c..c......c..xS..x.H...............p",2,0],["c........p.....xc.x..c...W......S.H.",2,0],["..........c.cpS...xx.c.x.W...H.x....",0,0],[".....p.x.c..S.......x.xc...H...xW...",0,0],["..S...c....c.p.cx......x...xW....H..",1,0],["c....c..c......xx...p....H.......S.W",2,0],[".p....c..c..x.......Hc.x.....W....S.",2,0],[".......p......c.c.x..xc..Wx.x...S...",0,0],["..p........c.....x..Sx...W.xxc......",0,0],[".c.......p....x....xccxx.S.......W..",0,0],["...c..c....cx.p....Wx....H.....S....",2,0],["..p.....c.c.x.......cSxx....H.......",1,0],["c........cc......xWx.p..........S..H",2,0],[".p.......H..c....x..x.xcx.W.........",0,0],["..c...........x..cc.x........WSp....",2,0],["........c...p.....cx.xx...WH.c......",1,0],[".c...p....c....c..x....x..H.W.....S.",2,5],[".......c..p...x.c..x....W.SH........",2,5],["c..c......cp..x........xW.SH........",2,5],[".c............cxcp.x.x..S......H...W",1,5],["c........c...p...cxx......H..W...S.x",1,5],["...c.c.p.....c.....x.x....HS.W......",2,5],["........cc..x.xp.c......W..S.....H..",2,5],["c.........c.p..x....Hx.....S........",2,5],["c..p...H..c..xc..x..........xW....S.",1,5],[".c.......c.....xcx..H...p..W.x...S..",1,5],["...c...c..c.x...p...xx..W.S.....H...",1,5],["....c.....c..p.x....x.x...HS...xW...",0,5],["......c....c.x.cp...xx..H.WS...x....",0,5],[".......c....xH...p..xxx...WS........",0,5],["....c.c.c...xx...p...H..W.S.........",2,5],["......c.c..c.x...p..x...W.S.....H...",2,5],["......c....c...cx..Wxx....H....x....",0,5],[".c........c...c.x..x.....W.H........",2,5],["c..c.c...p...x.......xx.....W....HS.",1,5],[".c.........c.px..c..x.x...H....xWS..",0,5],[".cc..c......x....x.....x....Wx....pS",0,5],[".......c.S...x...p.x..xc.WH.........",1,5],["cp.......c....c.x..x....W..x......H.",1,5],["...c..c....c.....xx..........p.S.H..",2,5],[".c......c.c...px....x......S.W..H...",2,5],[".....cc.......pxc...x.....xSx...HW..",0,5],["..c.c..c....xpx.............W...HS..",2,5],[".....c.cc....p..x.x.........WH...S..",2,5],["............xc.p......Sx..W.H.x.....",1,5],[".......c..c..H.xc....W.x......xx....",0,5],["...c...c...p...cxx...HS.W...........",2,5],["c........c...c..p....xxH.WS.........",2,5],[".......c.c.....px...S.x.....Wx......",1,5],[".c........c.x..pc....Wx.H......S....",2,5]];
+const PZP = [100, 60, 30, 0];
+function pzNew(seed) { const g = { seed, pz: true, t: 0, i: 0, pts: 0, hist: [], over: false, out: null, wrong: 0, msg: null }, r = rng(seed * 53 + 407), two = k => { const L = PZ.map((p, i) => i).filter(i => PZ[i][2] === k), a = Math.floor(r() * L.length); let b = Math.floor(r() * (L.length - 1)); if (b >= a) b++; return [L[a], L[b]]; }; g.set = [...two(3), ...two(0), ...two(5)]; pzLoad(g); return g; }
+function pzLoad(g) { const [b, p, n] = PZ[g.set[g.i]]; g.n = n; g.left = n || 5; g.you = n ? 1 : 0; g.P = { b: [...b].map(c => c === "." ? 0 : c), patch: p, turn: g.you, k: 4 }; g.wrong = 0; g.step = 0; g.last = null; }
+const pzGood = (g, m) => { const Q = play1(g.P, m); return g.you ? winner(Q) === 1 || g.left >= 3 && forced(Q, g.left - 1) : !forced(Q, 5); };
+const pzAnswer = g => { const L = movesOf(g.P, g.you); return L.find(m => winner(play1(g.P, m)) === g.you) || L.find(m => pzGood(g, m)); };
+function pzReply(P, side, left) {   // the other side's most stubborn answer, or the one that proves a wrong move wrong
+  const L = movesOf(P, side); if (side === 1) return L.find(m => winner(play1(P, m)) === 1) || L.find(m => forced(play1(P, m), 4)); const out = L.filter(m => !forced(play1(P, m), left)); if (out.length) return out.sort((a, b) => (P.b[b[1]] ? 1 : 0) - (P.b[a[1]] ? 1 : 0))[0]; return L.filter(m => !VAULT.length || !forced(play1(P, m), 1)).sort((a, b) => (P.b[b[1]] ? 1 : 0) - (P.b[a[1]] ? 1 : 0))[0] || L.sort((a, b) => (P.b[b[1]] ? 1 : 0) - (P.b[a[1]] ? 1 : 0))[0];
+}
+function pzDone(g) { const pts = PZP[Math.min(3, g.wrong)]; g.pts += pts; g.hist.push({ id: g.set[g.i], n: g.n, you: g.you, wrong: g.wrong, pts, ans: g.ans }); g.i++; if (g.i >= g.set.length) { g.over = true; g.out = "done"; } else pzLoad(g); }
+function pzStep(g, a) {
+  if (g.over) return; const m = [a[1], a[2]]; if (!movesOf(g.P, g.you).some(x => x[0] === m[0] && x[1] === m[1])) return; g.t++;
+  if (!g.step) g.ans = { P: g.P, m: pzAnswer(g) };
+  if (!pzGood(g, m)) { const Q = play1(g.P, m); g.wrong++; g.msg = { bad: true, m, c: m[0] < 0 ? "x" : g.P.b[m[0]], re: pzReply(Q, 1 - g.you, g.left - 2), Q, i: g.i }; if (g.wrong >= 3) { g.msg.show = g.ans; pzDone(g); } return; }
+  const Q = play1(g.P, m); if (!g.you || winner(Q) === 1) { g.msg = { ok: true, i: g.i, pts: PZP[g.wrong] }; pzDone(g); return; }
+  const re = pzReply(Q, 0, g.left - 2); if (!re) { g.msg = { ok: true, i: g.i, pts: PZP[g.wrong] }; pzDone(g); return; } g.msg = { go: true, re, c: re[0] < 0 ? "x" : Q.b[re[0]], x: Q.b[re[1]], i: g.i }; g.P = play1(Q, re); g.left -= 2; g.step++; g.last = re;
+}
+const pzNaive = g => ["m", ...bestB(g.P, 1)];
+const PZK = { make: pzNew, step: pzStep, points: g => g.pts, bots: { expert: g => ["m", ...pzAnswer(g)], naive: pzNaive }, floor: 90 };
+
 // ===================== shared =====================
 function grade(score) { return score >= 1000 ? "S" : score >= 850 ? "A" : score >= 700 ? "B" : score >= 500 ? "C" : score >= 300 ? "D" : "F"; }
 function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
-const MKT = { c0: TT(0), c1: TT(1), c2: TT(2) };
+const MKT = { c0: TT(0), c1: TT(1), c2: TT(2), ld: TT(3), pz: PZK };
 function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
 /*ENGINE-END*/
 
-const BUILD = "ARCD-20261227-2249Z", STAMP = "2026-12-27T22:49:01Z", KEY = "thentheymove.v1";
+const BUILD = "ARCD-20261228-0002Z", STAMP = "2026-12-28T00:02:10Z", KEY = "thentheymove.v1";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const fmt = n => Math.round(n).toLocaleString();
@@ -331,9 +381,11 @@ const TRULE = "Three guards face four intruders on a 6 by 6 board. The intruders
 const M = {
   c0: { icon: "🛡️", name: "Hold the vault", tag: "You're the guards, three games running.", unit: "move", brief: TRULE + "These intruders look only one move ahead, and sometimes slip." },
   c1: { icon: "🥷", name: "Think like them", tag: "Now you're the intruders.", unit: "move", brief: TRULE + "This time you're the intruders. The guards look two moves ahead. Quicker wins score more." },
-  c2: { icon: "👑", name: "Both sides of the board", tag: "The boss looks three moves ahead and never slips.", unit: "move", brief: TRULE + "You play the guards, then the intruders, then the guards again." }
+  c2: { icon: "👑", name: "Both sides of the board", tag: "The boss looks three moves ahead and never slips.", unit: "move", brief: TRULE + "You play the guards, then the intruders, then the guards again." },
+  ld: { icon: "🎭", name: "Five opponents", tag: "One game each against five very different habits.", unit: "move", brief: TRULE + "You meet five opponents, one game each, and switch sides every time. Each has a habit, and you're told what it is. Later games are worth more." },
+  pz: { icon: "🧩", name: "One right move", tag: "Six puzzles. Each has exactly one answer.", unit: "try", brief: "Six positions, taken from games on this board. In four you're the intruders and have to force a way into the vault. In two you're the guards and have to find the only move that holds. A first-try answer is worth 100, then 60, then 30. The intruders win by getting any piece onto a vault square. Move onto an enemy to capture it." }
 };
-const ORDER = ["c0", "c1", "c2"];
+const ORDER = ["c0", "c1", "c2", "ld", "pz"];
 let sel = null;
 const PIC = (c, x, y) => { const g = KIND[c] && KIND[c].side === 0, f = g ? "var(--acc)" : "var(--s2)", t = g ? "var(--acc-ink)" : "#14110f"; return (g ? `<circle cx="${x}" cy="${y}" r="19" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>` : `<path d="M${x} ${y - 23}L${x + 23} ${y}L${x} ${y + 23}L${x - 23} ${y}Z" fill="${f}" stroke="var(--ink)" stroke-width="1.5"/>`) + `<text x="${x}" y="${y + 6}" text-anchor="middle" font-size="17" font-weight="700" fill="${t}">${c.toUpperCase()}</text>`; };
 function tmMap(P, o) {
@@ -353,8 +405,8 @@ const NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeT]));
 const playTm = () => {
   const g = G, P = g.P, key = g.gm + "/" + P.k; if (!sel || sel.key !== key) sel = { key, i: null, pt: false }; const L = movesOf(P, g.you), to = sel.pt ? L.filter(m => m[0] < 0).map(m => m[1]) : sel.i != null ? L.filter(m => m[0] === sel.i).map(m => m[1]) : [], h = g.hist[g.hist.length - 1], mine = g.log.filter(e => e.gm === g.gm), e = mine[mine.length - 1], fresh = !mine.some(e => e.you);
   $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = "";
-  $("pPace").innerHTML = pace(g.gm * 2 * TM.max + P.k, TM.games * 2 * TM.max, `Game ${g.gm + 1} of ${TM.games}, round ${Math.floor(P.k / 2) + 1} of ${TM.max}`, `${g.pts} points`);
-  $("pState").innerHTML = (fresh && h ? note(tmEnd(h), h.win ? "" : "warn") : "") + `<p style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">You're the ${TS[g.you]}. ${e && !e.you ? tmTell(e) : ""} ${sel.pt ? "Tap a marked square to patch it." : sel.i != null ? `${KIND[P.b[sel.i]].n}: tap a marked square.` : "Your move: tap a piece."}</p>` + tmMap(P, { live: true, to, pick: sel.i, last: e && !e.you ? e.m : null, hint: store.cur.adv === "coach" ? tmExpert(g).slice(1) : null });
+  $("pPace").innerHTML = pace(g.gm * 2 * TM.max + P.k, TL[g.lvl].you.length * 2 * TM.max, `Game ${g.gm + 1} of ${TL[g.lvl].you.length}, round ${Math.floor(P.k / 2) + 1} of ${TM.max}`, `${g.pts} points`);
+  $("pState").innerHTML = (fresh && h ? note(tmEnd(h), h.win ? "" : "warn") : "") + (TL[g.lvl].ladder ? note(`<b>Against ${OPP[g.gm].n}.</b> ${OPP[g.gm].say}`) : "") + `<p style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">You're the ${TS[g.you]}. ${e && !e.you ? tmTell(e) : ""} ${sel.pt ? "Tap a marked square to patch it." : sel.i != null ? `${KIND[P.b[sel.i]].n}: tap a marked square.` : "Your move: tap a piece."}</p>` + tmMap(P, { live: true, to, pick: sel.i, last: e && !e.you ? e.m : null, hint: store.cur.adv === "coach" ? tmExpert(g).slice(1) : null });
   document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const i = +b.dataset.n; if (to.includes(i)) { act(["m", sel.pt ? -1 : sel.i, i]); return; } sel.pt = false; sel.i = sideOf(P.b[i]) === g.you && sel.i !== i ? i : null; playTm(); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
   const pc = sel.i != null ? P.b[sel.i] : null; $("pCtl").innerHTML = (g.you === 0 ? `<button type="button" class="chip" id="tmP" aria-pressed="${sel.pt}" ${P.patch ? "" : "disabled"}>Patch a square (${P.patch} left)</button>` : `<p class="sub" style="margin:0">The guards have ${P.patch} ${P.patch === 1 ? "patch" : "patches"} left.</p>`) +
     `<details ${g.t < 2 || pc ? "open" : ""} style="margin-top:10px"><summary>How ${pc ? "the " + KIND[pc].n + " moves" : "the pieces move"}</summary>${(pc ? [pc] : ["W", "S", "H", "c", "p"]).map(c => `<p style="margin:6px 0;font-size:14px"><b>${c.toUpperCase()}, ${KIND[c].n}</b> (${TS[KIND[c].side]}). ${PDO[c]}</p>`).join("")}</details>`;
@@ -363,6 +415,24 @@ const playTm = () => {
   $("pChartH").textContent = "Games so far"; $("pChart").innerHTML = g.hist.length ? `<table><tr><th>Game</th><th>You were</th><th>Result</th><th>Points</th></tr>${g.hist.map(q => `<tr><td>${q.gm}</td><td>${TS[q.you]}</td><td>${q.win ? "won" : "lost"}</td><td>${q.pts}</td></tr>`).join("")}</table>` : '<p class="sub">Each finished game is listed here.</p>';
 };
 const PLAY = Object.fromEntries(ORDER.map(k => [k, playTm]));
+// ===== puzzles and the five opponents =====
+const pzTell = (P, m, who) => tmTell({ you: who === "you", side: who === "you" ? 0 : who, m, c: m[0] < 0 ? "x" : P.b[m[0]], x: P.b[m[1]] }), pzMove = (P, m) => m[0] < 0 ? `patch ${sqn(m[1])}` : `move the ${KIND[P.b[m[0]]].n} from ${sqn(m[0])} to ${sqn(m[1])}`;
+const pzAsk = g => g.you === 0 ? "You're the guards. Only one move stops the intruders from forcing their way in over their next three moves. Find it." : `You're the intruders. ${g.step ? `Finish it: get into the vault within ${(g.left + 1) / 2 === 1 ? "one move" : (g.left + 1) / 2 === 2 ? "two moves" : "three moves"}.` : `Force your way into the vault in ${g.n === 3 ? "two" : "three"} moves, whatever they do. Only one first move works.`}`;
+const playPz = () => {
+  const g = G, P = g.P, key = "p" + g.t; if (!sel || sel.key !== key) sel = { key, i: null, pt: false }; const L = movesOf(P, g.you), to = sel.pt ? L.filter(m => m[0] < 0).map(m => m[1]) : sel.i != null ? L.filter(m => m[0] === sel.i).map(m => m[1]) : [], q = g.msg; let top = "";
+  if (q && q.go) top = note(`<b>Right.</b> ${tmTell({ side: 0, m: q.re, c: q.c, x: q.x })}`); else if (q && q.ok) top = note(`<b>Puzzle ${q.i + 1} solved.</b> +${q.pts} points.`);
+  else if (q && q.bad) top = note(`<b>${q.show ? `Puzzle ${q.i + 1} missed.` : "Not that one."}</b> You chose ${q.m[0] < 0 ? `to patch ${sqn(q.m[1])}` : `the ${KIND[q.c].n} to ${sqn(q.m[1])}`}. ${pzTell(q.Q, q.re, q.Q.turn).replace("captured your", "captured the")} ${q.Q.turn ? (VAULT.includes(q.re[1]) ? "That's the vault." : "After that they can't be stopped.") : "After that you can't force it."}${q.show ? ` The answer was to ${pzMove(q.show.P, q.show.m)}.` : ` The next right answer is worth ${PZP[g.wrong]}.`}`, "warn");
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pNote").innerHTML = ""; $("pPace").innerHTML = pace(g.i, g.set.length, `Puzzle ${g.i + 1} of ${g.set.length}`, `${g.pts} points`);
+  $("pState").innerHTML = top + `<p style="margin:0 0 8px;font-weight:600;font-size:15px" aria-live="polite">${pzAsk(g)}</p>` + tmMap(P, { live: true, to, pick: sel.i, last: g.last, hint: store.cur.adv === "coach" ? pzAnswer(g) : null });
+  document.querySelectorAll("[data-n]").forEach(b => { b.onclick = () => { const i = +b.dataset.n; if (to.includes(i)) { act(["m", sel.pt ? -1 : sel.i, i]); return; } sel.pt = false; sel.i = sideOf(P.b[i]) === g.you && sel.i !== i ? i : null; playPz(); }; b.onkeydown = ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); b.onclick(); } }; });
+  const pc = sel.i != null ? P.b[sel.i] : null; $("pCtl").innerHTML = (g.you === 0 ? `<button type="button" class="chip" id="tmP" aria-pressed="${sel.pt}" ${P.patch ? "" : "disabled"}>Patch a square (${P.patch} left)</button>` : `<p class="sub" style="margin:0">The guards have ${P.patch} ${P.patch === 1 ? "patch" : "patches"} left.</p>`) + `<details open style="margin-top:10px"><summary>How ${pc ? "the " + KIND[pc].n + " moves" : "the pieces move"}</summary>${(pc ? [pc] : ["W", "S", "H", "c", "p"]).map(c => `<p style="margin:6px 0;font-size:14px"><b>${c.toUpperCase()}, ${KIND[c].n}</b> (${TS[KIND[c].side]}). ${PDO[c]}</p>`).join("")}</details>`;
+  if ($("tmP")) $("tmP").onclick = () => { sel.pt = !sel.pt; sel.i = null; playPz(); }; $("pGo").classList.add("hide");
+  $("pChartH").textContent = "Puzzles so far"; $("pChart").innerHTML = g.hist.length ? `<table><tr><th>Puzzle</th><th>You were</th><th>Wrong tries</th><th>Points</th></tr>${g.hist.map((h, i) => `<tr><td>${i + 1}</td><td>${TS[h.you]}</td><td>${h.wrong}</td><td>${h.pts}</td></tr>`).join("")}</table>` : '<p class="sub">Each finished puzzle is listed here.</p>';
+};
+PLAY.pz = playPz; PLAY.ld = playTm;
+COACH.pz = g => { const m = pzAnswer(g); return `The answer is to <b>${pzMove(g.P, m)}</b>. ${g.you === 0 ? "Every other move loses by force." : VAULT.includes(m[1]) ? "That's the vault." : "Whatever the guards do, there's a way in afterward."}`; }; COACH.ld = COACH.c0;
+NUDGE.pz = g => { if (g.wrong === 2 && g.i === g.msg.i) { const m = pzAnswer(g); return m[0] < 0 ? "The answer isn't a move. It's a patch." : `Look at what the ${KIND[g.P.b[m[0]]].n} at ${sqn(m[0])} can do.`; } if (g.wrong === 1) return g.left === 1 ? "One of your pieces can reach the vault right now." : g.you ? "Look for a move that makes two threats at once. One reply can't answer both." : "Imagine your move is made. Then look for the intruders' best answer, not yours."; return null; };
+NUDGE.ld = nudgeT;
 const ADV = {
   off: ["Off", "No hints. Just you and the numbers."],
   nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
@@ -449,7 +519,7 @@ function finish() {
   store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
   store.cur = null; G = null; save(); go("debrief");
 }
-const NAIVE = { c0: "one move at a time", c1: "one move at a time", c2: "one move at a time" };
+const NAIVE = { c0: "one move at a time", c1: "one move at a time", c2: "one move at a time", ld: "one move at a time", pz: "best-looking move" };
 function renderDebrief() {
   const L = store.last;
   $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
@@ -481,6 +551,21 @@ const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealT]));
 const LESSON = { c0: g => `<p>The natural question is "What's my best move?" The expert asks a different one first: "If I do this, what's their best reply?" Then it picks the move whose worst case is best. That's why it often passes up a capture, and why it blocks a path before anyone is on it.</p><p><b>Carry this out:</b> before you change a defense, say out loud what you'd do next if you were the attacker. If you like the answer, don't make the change yet.</p>`,
   c1: g => `<p>From the other side, the guards look thin. They can't be everywhere, and one threat on the left makes room on the right. The expert wins by making two threats at once, so that no single reply answers both.</p><p><b>Carry this out:</b> spend an hour attacking your own plans on paper. You'll find the double threats before someone else does.</p>`,
   c2: g => `<p>Against someone who sees as far as you do, tricks stop working. What's left is position: keeping your pieces covering each other and near what matters, so that you're never forced to choose between two losses.</p><p><b>Carry this out:</b> a strong opponent won't fall for your trap, so don't build a plan that needs them to. Choose the one that still works after their best reply.</p>` };
+
+GAUGES.ld = g => [{ name: "Games won", v: g.hist.filter(h => h.win).length, good: 4, ok: 2, hi: true, show: g.hist.filter(h => h.win).length + " of 5", dir: "Ideally 4 or 5.", why: "Later opponents count for more, up to twice the points." }, ...gaugeT(g).slice(1)];
+REVEAL.ld = g => { revealT(g); $("dRevealH").textContent = "The five opponents"; $("dReveal").querySelectorAll("p > b").forEach((b, i) => { b.textContent = b.textContent.replace(/^Game \d+:/, OPP[i].n + ":"); }); };
+LESSON.ld = () => `<p>A habit is a move you can see coming. If someone takes whatever is offered, you can choose what to offer. If someone never leaves home, everything away from home is yours. If someone is in a hurry, they won't stop to defend. Long View had no habit to use, which is what made it hard.</p>
+  <p>It cuts both ways. The Coach here doesn't use what it knows about any of them. It just looks four moves ahead every time, and that was enough to win about four games in five in testing. Knowing the opponent is a bonus on top of sound play. It doesn't replace it.</p>
+  <p><b>Carry this out:</b> write down one habit of whoever you're up against and one thing it makes them bad at. Then write down one of yours.</p>`;
+GAUGES.pz = g => { const f = L => L.filter(h => !h.wrong).length, a = g.hist.filter(h => h.you), b = g.hist.filter(h => !h.you), miss = g.hist.filter(h => h.wrong >= 3).length; return [
+  { name: "Solved on the first try", v: f(g.hist), good: 5, ok: 3, hi: true, show: f(g.hist) + " of 6", dir: "Ideally 5 or 6.", why: "There's no clock. The points reward looking before you move." },
+  { name: "Breaking in", v: f(a), good: 3, ok: 2, hi: true, show: f(a) + " of 4 first time", dir: "Ideally 3 or 4.", why: "You need a move that works against every reply, not just the likely one." },
+  { name: "Holding on", v: f(b), good: 2, ok: 1, hi: true, show: f(b) + " of 2 first time", dir: "Ideally both.", why: "Several moves look safe for a turn. Only one stays safe." },
+  { name: "Puzzles missed", v: miss, good: 0, ok: 1, hi: false, show: miss, dir: "Ideally none.", why: "Three wrong tries ends a puzzle." }]; };
+REVEAL.pz = g => { $("dRevealH").textContent = "The answers"; $("dReveal").innerHTML = g.hist.map((h, i) => `<p style="font-size:14px;margin:12px 0 6px"><b>Puzzle ${i + 1}.</b> ${h.you ? `Break in within ${h.n === 3 ? "two" : "three"} moves` : "Find the only move that holds"}: ${pzMove(h.ans.P, h.ans.m)}. ${h.wrong === 0 ? "You got it first time." : h.wrong < 3 ? `You got it after ${h.wrong} wrong ${h.wrong === 1 ? "try" : "tries"}.` : "You missed this one."}</p><div style="max-width:300px">${tmMap(h.ans.P, { hint: h.ans.m })}</div>`).join(""); };
+LESSON.pz = () => `<p>In a real game nobody tells you that this is the moment. Here you know there's an answer, so you can practice the search itself. Start with the moves that leave the other side the fewest good replies: captures, threats, and patches that shut the only road. Then check each one against the reply you'd least like to see.</p>
+  <p>Most wrong answers aren't silly. They work against the reply you hoped for.</p>
+  <p><b>Carry this out:</b> when a plan looks finished, give yourself one more minute to find the single reply that ruins it. If you can't find it, ask someone who'd enjoy finding it.</p>`;
 
 function chart(el, series, o) {
   o = o || {};
