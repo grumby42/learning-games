@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T03:20:58Z
+Generated (UTC): 2026-12-28T03:22:07Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -26,7 +26,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Lure](lure.html) | Phishing, pretexts and payment fraud, and the habits that protect you when nothing looks wrong. | ARCD-20261227-2257Z |
 | [Interlock](interlock.html) | Wire the logic that runs a plant, defend its network, keep a town's water safe, then ship the freight. | ARCD-20261227-2314Z |
 | [Uptime](https://grumby42.github.io/uptime/) | A security-analyst RPG in several editions. It has its own repo, so this link needs a connection. | online |
-| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage, then decide how much to tell a partner who may not keep it quiet. | ARCD-20261228-0314Z |
+| [Bullwhip](bullwhip.html) | Small ripples in demand become huge swings in orders. Run a supply chain, then a shortage, then decide how much to tell a partner who may not keep it quiet. | ARCD-20261228-0322Z |
 | [Casebook](casebook.html) | Real business decisions, security breaches and close calls, with only what the people in the room knew. | ARCD-20261227-2232Z |
 | [Creative Destruction](creative-destruction.html) | Price wars, launches, disruption, a marketplace nobody wants to join first, and one company from start to finish. | ARCD-20261228-0053Z |
 | [Load Factor](loadfactor.html) | Fares, overbooking, routes and a storm day for a product that spoils when the door closes. | ARCD-20261227-2330Z |
