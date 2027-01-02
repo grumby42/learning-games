@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14110f">
+<title>Close Hold</title>
+<!-- BUILD: ARCD-20270102-1508Z | SHIPPED: 2027-01-02T15:08:18Z -->
+<meta name="build-id" content="ARCD-20270102-1508Z">
+<meta name="shipped-utc" content="2027-01-02T15:08:18Z">
+<style>
+/* ===== ARCD kit: tokens + components (shared across ARCD games) ===== */
+:root{
+  --bg:#f3f1ef;--card:#fcfbfa;--ink:#141110;--ink2:#55504c;--mute:#7c7672;--line:#e3ddd8;--chip:#ebe6e2;
+  --acc:#7a3b12;--acc-ink:#fff;--good:#0ca30c;--okc:#b07800;--bad:#d03b3b;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--grid:#e9e4df;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f0b27a;--acc-ink:#2a1405;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14110f;--card:#1c1917;--ink:#f0ece9;--ink2:#c6beb8;--mute:#918984;--line:#302a27;--chip:#28231f;
+  --acc:#f0b27a;--acc-ink:#2a1405;--good:#3cc47c;--okc:#e0a43a;--bad:#ef6a5b;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--grid:#2c2724;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:baseline;gap:10px}
+header h1{font-size:17px;margin:0;letter-spacing:.02em}
+header .meta{margin-left:auto;font-size:13px;color:var(--ink2);text-align:right}
+main{max-width:720px;margin:0 auto;padding:12px 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 12px}
+.card h2{font-size:15px;margin:0 0 8px}
+.sub{color:var(--ink2);font-size:13px}
+.mute{color:var(--mute)}
+.hide{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);border-radius:999px;padding:8px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+button.big{width:100%;padding:14px;border:0;border-radius:10px;background:var(--acc);color:var(--acc-ink);font-size:16px;font-weight:600;cursor:pointer}
+button.big:disabled{opacity:.45;cursor:default}
+button.ghost{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+button:focus-visible,input:focus-visible,.chip:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--chip);border-radius:10px;padding:10px}
+.tile .k{font-size:12px;color:var(--ink2)}
+.tile .v{font-size:21px;font-weight:650;font-variant-numeric:tabular-nums}
+.tile.wide{grid-column:1/-1}
+.ctl{border-top:1px solid var(--line);padding:10px 0}
+.ctl:first-of-type{border-top:0;padding-top:0}
+.ctl label,.ctl .lbl{font-weight:600;font-size:14px;display:block}
+.stepper{display:flex;align-items:center;gap:8px;margin:6px 0}
+.stepper button{width:48px;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--chip);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.stepper input{flex:1;min-width:0;height:48px;text-align:center;font-size:24px;font-weight:650;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-variant-numeric:tabular-nums}
+.note{border-left:3px solid var(--acc);padding:8px 10px;background:var(--chip);border-radius:0 8px 8px 0;font-size:14px;margin:8px 0}
+.note.warn{border-color:var(--okc)}
+.note.bad{border-color:var(--bad)}
+.note.adv{border-color:var(--s3)}
+.note.adv b.tag{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--s3);margin-right:6px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.chart{position:relative;margin:6px 0}
+.chart svg{display:block;width:100%;height:auto;touch-action:pan-y}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--ink2);margin:4px 0}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-size:12px;box-shadow:0 2px 10px rgba(0,0,0,.15);white-space:nowrap;z-index:3}
+.tip b{display:block;margin-bottom:2px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;padding:10px 0 12px;border:0;background:none;color:var(--ink2);font-size:13px;cursor:pointer}
+nav button[aria-current="true"]{color:var(--acc);font-weight:650}
+.mission{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);cursor:pointer}
+.mission:first-of-type{border-top:0;padding-top:0}
+.mission .ic{font-size:26px;line-height:1;flex:none;width:34px;text-align:center}
+.mission .body{flex:1;min-width:0}
+.mission b{display:block;font-size:15px}
+.mission .pb{flex:none;text-align:right;font-size:12px;color:var(--ink2)}
+.gradeL{font-size:22px;font-weight:750;line-height:1}
+.score{display:flex;align-items:center;gap:14px}
+.score .big{font-size:40px;font-weight:750;font-variant-numeric:tabular-nums;line-height:1}
+.score .gr{font-size:40px;font-weight:750;width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:var(--chip)}
+.bench{position:relative;height:36px;margin:40px 4px 6px}
+.bench .ln{position:absolute;left:0;right:0;top:17px;height:2px;background:var(--line)}
+.bench .pt{position:absolute;top:10px;width:16px;height:16px;border-radius:50%;margin-left:-8px;border:2px solid var(--card)}
+.bench .lb{position:absolute;top:-18px;font-size:11px;color:var(--ink2);white-space:nowrap;transform:translateX(-50%)}
+.gauge{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}
+.gauge:first-of-type{border-top:0}
+.gauge .st{flex:none;width:58px;font-size:12px;font-weight:650;text-align:center;border-radius:6px;padding:3px 0}
+.gauge .st.good{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.gauge .st.ok{background:color-mix(in srgb,var(--okc) 18%,transparent);color:var(--okc)}
+.gauge .st.poor{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.gauge .st.na{background:var(--chip);color:var(--mute)}
+.gauge .gb{flex:1;min-width:0}
+.gauge .gv{font-weight:650;font-variant-numeric:tabular-nums}
+.pace{margin:8px 0 2px}
+.pace .bar{height:8px;border-radius:4px;background:var(--chip);overflow:hidden}
+.pace .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
+.pace .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px;gap:8px}
+.learn p,.learn li{font-size:14px}
+.learn ul{padding-left:20px;margin:6px 0}
+details{border-top:1px solid var(--line);padding:8px 0}
+details:first-of-type{border-top:0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+.badge{font-size:10px;color:var(--mute);text-align:center;margin:16px 0 4px;font-family:ui-monospace,monospace}
+.ok{color:var(--good)} .no{color:var(--bad)}
+.pay{width:auto;margin:6px 0}
+.pay td,.pay th{text-align:center;padding:6px 10px;border:1px solid var(--line)}
+.ssQ{margin-top:8px}[data-n]:focus-visible{outline:none}[data-n]:focus-visible rect{stroke:var(--ink);stroke-width:3}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* tap */.chip,button.ghost{min-height:44px}
+.learn a{color:var(--acc);text-underline-offset:2px;overflow-wrap:anywhere}
+/* the card table */
+.tg{margin:10px 0 0}.tg .lbl{font-weight:600;font-size:14px;display:block;margin-bottom:6px}.chip.go{border-color:var(--acc);font-weight:600}
+.tbl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gd{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;padding:6px;background:var(--bg);min-width:0}
+.gd.can{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc);cursor:pointer}
+.gh{margin-bottom:5px}.gh b,.gh span{display:block;line-height:1.3}.gh b{font-size:14px}.wt{font-size:12px;color:var(--ink2)}.wt.top{color:var(--ink);font-weight:700}
+.st{display:flex;flex-direction:column;gap:4px}.st.foe{min-height:106px}.st.my{flex:1;justify-content:flex-start}
+.none{font-size:12px;color:var(--mute);padding:8px 2px}
+.mc{display:flex;align-items:center;gap:4px;width:100%;min-height:32px;padding:3px 6px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:12px/1.15 system-ui,sans-serif;text-align:left}
+.mc svg{width:16px;height:16px;flex:none}.mc span{flex:1;min-width:0;overflow-wrap:anywhere}.mc b{font-size:14px}
+.mc.up{border-left:4px solid var(--bad)}.mc.zero{opacity:.6;border-left-color:var(--mute)}
+.mc.down{background:repeating-linear-gradient(135deg,var(--chip) 0 5px,var(--grid) 5px 10px);color:var(--ink2)}
+.mc.mine{border-left:4px solid var(--s1)}
+.mc.hit,.mc.hit2{cursor:pointer;min-height:44px}.mc.hit,.mc.hit2[aria-pressed="true"]{outline:2px solid var(--acc);outline-offset:-1px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin:6px 0;padding:4px 2px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.vs small{display:block;font-size:11px;color:var(--ink2)}.vs b{font-size:19px;font-variant-numeric:tabular-nums}.vs i{display:block;white-space:nowrap;font-style:normal;font-size:11px;font-weight:600;color:var(--ink2)}
+.here{min-height:44px;border:0;border-radius:8px;background:var(--acc);color:var(--acc-ink);font:650 14px system-ui,sans-serif;cursor:pointer}
+.hm{margin-top:6px;text-align:center;font-weight:700;font-size:16px}
+.say{margin:0 0 8px;font-weight:600;font-size:14.5px;min-height:42px}
+.hrs{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font-size:14px}.hrs i{font-style:normal;color:var(--acc);letter-spacing:2px}
+.hand{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.hand.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cd{display:flex;flex-direction:column;gap:3px;min-height:128px;padding:7px;border:1px solid var(--line);border-top:5px solid var(--f);border-radius:9px;background:var(--bg);color:var(--ink);text-align:left;font:12px/1.25 system-ui,sans-serif;cursor:pointer}
+.hand.four .cd{min-height:100px}.cd b{font-size:13px;line-height:1.15}.cd .top{display:flex;justify-content:space-between;align-items:center}.cd .tx{color:var(--ink2);overflow-wrap:anywhere}
+.cost{font-style:normal;font-weight:750;font-size:14px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--chip);border:1px solid var(--line)}
+.cd[aria-pressed="true"]{outline:3px solid var(--acc);outline-offset:-1px;transform:translateY(-3px)}.cd:disabled{opacity:.42;cursor:default}
+.sb{margin-top:8px}.sb .bar{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}.sb .bar i{display:block;height:100%;background:var(--good);transition:width .5s}.lbl2{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.lg{font-size:13.5px;padding-left:20px;margin:4px 0}.ky{font-size:13.5px;margin:6px 0}.kh{font-size:14px;margin:12px 0 2px}.lt td{text-align:left}.lt td:first-child{font-weight:600;width:36%}
+@keyframes flip{0%{transform:rotateX(90deg);opacity:0}100%{transform:none;opacity:1}}@keyframes drop{0%{transform:translateY(-14px);opacity:0}100%{transform:none;opacity:1}}
+.flip{animation:flip .35s both}.in{animation:drop .3s both}
+@media (min-width:600px){.hand{grid-template-columns:repeat(5,minmax(0,1fr))}.hand.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.flip,.in{animation:none}.sb .bar i{transition:none}}
+@media (max-width:480px){.mc svg{display:none}.mc{padding:3px 5px;font-size:11.5px}main{padding:12px 10px}#pState{margin:0 -7px}.gd{padding:5px}}
+</style>
+</head>
+<body>
+<header><h1>Close Hold</h1><div class="meta" id="hdr">planning</div></header>
+<main>
+
+<!-- ============ MISSIONS ============ -->
+<section data-tab="home">
+  <div class="card">
+    <h2>Their cards are face down</h2>
+    <p class="sub" style="margin:0">A card duel. You run a small country's cyber defense, and someone is playing against it with cards you can't see. Guard, look, mislead or hit back, with never enough hours for all four. Your score is your result against an expert on the same seed: 1000 means you matched it.</p>
+  </div>
+  <div class="card" id="missionList"></div>
+  <div class="card">
+    <h2>Advisor</h2>
+    <p class="sub" style="margin-top:0">Choose before you start. Runs with the Coach on are saved on a separate "assisted" scoreboard, so your unassisted bests stay meaningful.</p>
+    <div class="chips" id="advChips"></div>
+    <p class="sub" id="advDesc" style="margin-bottom:0"></p>
+  </div>
+  <div class="card">
+    <h2>Seed</h2>
+    <p class="sub" style="margin-top:0">Same seed, same shuffle. Replay a seed to beat yourself fairly; roll a new one to test whether your strategy holds up.</p>
+    <div class="row"><button class="ghost" id="seedToday">Today's seed</button><button class="ghost" id="seedNew">New random seed</button></div>
+    <p class="sub" id="seedNow" style="margin-bottom:0"></p>
+  </div>
+</section>
+
+<!-- ============ PLAY ============ -->
+<section data-tab="play" class="hide">
+  <div id="playEmpty" class="card"><h2>No mission running</h2><p class="sub">Pick one from the Missions tab.</p></div>
+  <div id="playBody" class="hide">
+    <div class="card"><h2 id="pTitle"></h2><div id="pBrief" class="sub"></div><div id="pPace"></div></div>
+    <div class="card"><div id="pState"></div></div>
+    <div class="card"><div id="pCtl"></div><div style="height:10px"></div><button class="big" id="pGo">Next</button><div id="pNote"></div><div id="pAdv"></div></div>
+    <div class="card"><h2 id="pChartH">History</h2><div id="pChart"></div></div>
+    <button class="ghost" id="pQuit" style="width:100%">Abandon this mission</button>
+    <div class="card hide" id="pConfirm" style="margin-top:12px"><p style="margin-top:0">Abandon this mission? It won't be scored.</p><div class="row"><button class="ghost" id="pYes">Abandon</button><button class="ghost" id="pNo">Keep playing</button></div></div>
+  </div>
+</section>
+
+<!-- ============ DEBRIEF ============ -->
+<section data-tab="debrief" class="hide">
+  <div id="dEmpty" class="card"><h2>No finished mission yet</h2><p class="sub">Finish a mission and the scorecard appears here.</p></div>
+  <div id="dBody" class="hide">
+    <div class="card"><h2 id="dTitle"></h2><div id="dScore"></div></div>
+    <div class="card"><h2>Gauges</h2><p class="sub" style="margin-top:0">How you got your score. Each gauge says which way is good and where the target sits. Some trade off against each other.</p><div id="dGauges"></div></div>
+    <div class="card"><h2 id="dRevealH">What was really happening</h2><div id="dReveal"></div></div>
+    <div class="card"><h2>The lesson</h2><div id="dLesson" class="learn"></div></div>
+    <div class="card"><button class="big" id="dSame">Replay same seed</button><div style="height:8px"></div><button class="ghost" id="dHome" style="width:100%">Back to missions</button></div>
+  </div>
+</section>
+
+<!-- ============ LEARN ============ -->
+<section data-tab="learn" class="hide learn">
+  <div class="card">
+    <h2>Why "Close Hold"</h2>
+    <p>Information that only a few people may see is said to be closely held. So is a hand of cards. Both sides here know something the other doesn't, and the game is about spending your effort well anyway.</p>
+    <p class="sub">The country, the commanders, the cards and the numbers are invented. The ideas behind them are real and linked below.</p>
+  </div>
+  <div class="card">
+    <h2>Ideas in this game</h2>
+    <details open><summary>Card games as practice</summary>
+      <p>Security teams already rehearse with cards. In Backdoors &amp; Breaches, from Black Hills Information Security, one person secretly picks four attack cards, one for each stage of a break-in. The others have ten turns to uncover them by choosing ways to detect them and rolling a 20-sided die. It has expansion decks and a competitive version where players attack each other. Close Hold shares the idea that the attack is hidden until you look. The rules, cards and words here are new, and there are no dice.</p></details>
+    <details><summary>Mass, and economy of force</summary>
+      <p>Two old principles of war pull against each other. US Air Force doctrine describes mass as concentrating the effects of combat power "at the most advantageous place and time." Economy of force is the other half: give secondary efforts only the minimum they need. Every spare point of guard you see at the end of an operation was missing from somewhere else.</p></details>
+    <details><summary>Key terrain</summary>
+      <p>US joint doctrine for cyberspace, in its 2018 edition, borrows an idea from the land: key terrain is whatever gives either side a marked advantage if they hold it. The parts of a network the mission depends on get protected first. Which parts those are changes with the mission. That's why the worth of each ground changes with your orders.</p></details>
+    <details><summary>Hunting on your own ground</summary>
+      <p>The same publication splits defense in two. Most of it happens inside the network being defended, and includes "pro-active and aggressive internal threat hunting." In other words, you go looking without waiting for an alarm. Read the logs and Hunt stand for that here.</p></details>
+    <details><summary>Helping a partner hunt</summary>
+      <p>From December 2021 to March 2022 a US Cyber Command team worked beside Ukrainian Cyber Command staff, looking for intruders on Ukrainian networks. It was there at Ukraine's invitation. The US calls these hunt forward operations. The partner gets help, and the visitors learn what an attacker is using before it turns up at home. In the game, those cards arrive face up.</p></details>
+    <details><summary>Disrupting the source</summary>
+      <p>US strategy since 2018 has included "defend forward": disrupting harmful activity at its source. Britain's National Cyber Force says its own operations should be accountable, precise and calibrated, which includes judging whether they'll make things escalate. Actions outside your own network belong to governments with legal authority. A company that hacks back is usually breaking the law. The game's price for this card, one extra attack card later, is invented.</p></details>
+    <details><summary>Decoys and shows of strength</summary>
+      <p>MITRE's Engage framework is a guide to using denial and deception against intruders. Its goals are to expose them, affect their operations, and draw them out to learn how they work. A decoy does the first two at once: nobody has an honest reason to touch it, and time spent on it is wasted.</p></details>
+    <details><summary>Breaking the chain</summary>
+      <p>In a well-known paper, Lockheed Martin researchers described an intrusion as seven steps, from first look to final goal. The attacker needs all of them, so stopping one is enough. They also argued that an attacker who repeats a method gives defenders a way to recognize it. That's the idea behind naming the commander in the fourth mission.</p></details>
+    <details><summary>Who does this for real</summary>
+      <p>Many countries now have military cyber forces. Germany announced in April 2024 that its Cyber and Information Domain Service would become a fourth branch of its armed forces, next to the army, navy and air force. Allies practice together as well. Locked Shields, run from Tallinn by NATO's cyber defense center, had more than 4,000 people from 41 nations in 2026. Sixteen multinational teams defended simulated national systems under live attack.</p></details>
+  </div>
+  <div class="card">
+    <h2>What the attack cards stand for</h2>
+    <table class="lt"><tr><td>Bait message</td><td>Phishing: a message that gets someone to click or sign in.</td></tr><tr><td>Stolen password</td><td>A real account used by the wrong person. A second sign-in check helps.</td></tr><tr><td>Unpatched door</td><td>A known weakness with a fix nobody has installed.</td></tr><tr><td>Hidden tool</td><td>Software left behind so the intruder can return.</td></tr><tr><td>Trusted supplier</td><td>A break-in through a company you already let in.</td></tr><tr><td>Quiet guest</td><td>An intruder who uses ordinary tools and waits.</td></tr><tr><td>Traffic flood</td><td>So many requests that the service stalls and your people are busy.</td></tr><tr><td>Wiper</td><td>Software that destroys data instead of holding it for ransom.</td></tr><tr><td>Noise</td><td>Alerts that turn out to mean nothing, sometimes on purpose.</td></tr></table>
+  </div>
+  <div class="card">
+    <h2>Further reading</h2>
+    <ul class="sub">
+      <li>Black Hills Information Security, <a href="https://www.blackhillsinfosec.com/tools/backdoorsandbreaches/classic/" target="_blank" rel="noopener">Backdoors &amp; Breaches</a> and its <a href="https://blackhillsinfosec.com/tools/backdoorsandbreaches/competitive" target="_blank" rel="noopener">competitive version</a>.</li>
+      <li>US Joint Chiefs of Staff (2018) <a href="https://irp.fas.org/doddir/dod/jp3_12.pdf" target="_blank" rel="noopener">Joint Publication 3-12, Cyberspace Operations</a>.</li>
+      <li>US Air Force, <a href="https://www.airandspaceforces.com/app/uploads/2021/04/Volume-1-Basic-Doctrine.pdf" target="_blank" rel="noopener">Volume 1, Basic Doctrine</a>: the principles of war.</li>
+      <li>US Cyber Command (2022) <a href="https://www.cybercom.mil/Media/News/Article/3198878/" target="_blank" rel="noopener">Cyber 101: Defend forward and persistent engagement</a>.</li>
+      <li>Cyber National Mission Force (2022) <a href="https://nsarchive.gwu.edu/sites/default/files/documents/rmsj3h-751x3/2022-11-28-CNMF-Before-the-Invasion-Hunt-Forward-Operations-in-Ukraine.pdf" target="_blank" rel="noopener">Before the invasion: hunt forward operations in Ukraine</a>.</li>
+      <li>UK National Cyber Force, <a href="https://gov.uk/government/publications/responsible-cyber-power-in-practice/responsible-cyber-power-in-practice-html" target="_blank" rel="noopener">Responsible cyber power in practice</a>.</li>
+      <li>MITRE, <a href="https://engage.mitre.org/wp-content/uploads/2022/03/EngageHandbook.pdf" target="_blank" rel="noopener">Engage handbook</a>.</li>
+      <li>Lockheed Martin, <a href="https://securityandtechnology.org/wp-content/uploads/2020/07/lm-white-paper-intel-driven-defense.pdf" target="_blank" rel="noopener">Intelligence-driven computer network defense</a>.</li>
+      <li>The Record (2024) <a href="https://therecord.media/germany-to-launch-cyber-military-unit-russia" target="_blank" rel="noopener">Germany to launch cyber military branch</a>.</li>
+      <li>SecurityWeek (2026) <a href="https://www.securityweek.com/locked-shields-2026-41-nations-strengthen-cyber-resilience-in-worlds-biggest-exercise/" target="_blank" rel="noopener">Locked Shields 2026</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section data-tab="about" class="hide">
+  <div class="card">
+    <h2>About this build</h2>
+    <table>
+      <tr><td>Build</td><td id="bId"></td></tr>
+      <tr><td>Shipped (UTC)</td><td id="bStamp"></td></tr>
+      <tr><td>Saved progress</td><td id="bSave"></td></tr>
+    </table>
+    <p class="sub">Works offline. Progress, bests and history save in this browser. Clearing site data or a private window erases them.</p>
+    <div class="row"><button class="ghost" id="themeBtn">Theme: auto</button><button class="ghost" id="wipeBtn">Erase all saved data</button></div>
+    <div class="card hide" id="wipeConfirm" style="margin:10px 0 0"><p style="margin-top:0">Erase all progress, bests and history?</p><div class="row"><button class="ghost" id="wipeYes">Erase</button><button class="ghost" id="wipeNo">Cancel</button></div></div>
+  </div>
+  <div class="card"><h2>History</h2><div id="hist"></div></div>
+  <div class="card">
+    <h2>Model notes</h2>
+    <p class="sub" style="margin-top:0">A teaching game, simplified on purpose. The country, the four commanders, every card's numbers and the shuffle are invented. Real attacks don't arrive in turns or end on schedule, and strength isn't one number.</p>
+    <p class="sub">You start with 60, 100 or 150 standing. Each commander has a fixed deck and follows its habit most of the time, not always. They see the guard on the table, including what a show of strength pretends to be, and never your hand. They play 7 to 9 cards in the first operation and up to 2 more in later ones. Your hand fills to five each turn, and a card you play can't come back before the next turn.</p>
+    <p class="sub">The expert sees only what you see. For each choice it deals the hidden cards out again at random 48 times, plays the operation to the end each time, and takes the best average. It isn't perfect, and you can beat it. Its choice of new cards follows a fixed list. In test runs it kept about 83 of 100 standing in Smoke, while a player who only adds guard kept almost none. If the expert does badly on a seed, scores are measured against a minimum of 30% of the starting standing.</p>
+  </div>
+</section>
+
+<div class="badge" id="badge"></div>
+</main>
+
+<nav>
+  <button data-go="home" aria-current="true">Missions</button>
+  <button data-go="play">Play</button>
+  <button data-go="debrief">Debrief</button>
+  <button data-go="learn">Learn</button>
+  <button data-go="about">About</button>
+</nav>
+
+<script>
+/*ENGINE-START*/
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+// ===================== Close Hold: the table =====================
+// The state carries its own random number, so a copy of the game can be played forward without touching the real one.
+function rnd(g) { let s = g.s; s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; g.s = s; return s / 4294967296; }
+function shuf(g, a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd(g) * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+// attack cards: base strength
+const FOE = {
+  noise: { n: "Noise", s: 0, t: "Worth nothing. It's there to be looked at." },
+  flood: { n: "Traffic flood", s: 1, t: "Arrives face up. You lose 1 hour next turn." },
+  quiet: { n: "Quiet guest", s: 1, t: "Grows by 1 every turn until it's found." },
+  bait: { n: "Bait message", s: 2, t: "Someone clicked." },
+  pass: { n: "Stolen password", s: 2, t: "They walked in as one of you." },
+  door: { n: "Unpatched door", s: 3, t: "A known hole nobody closed." },
+  tool: { n: "Hidden tool", s: 3, t: "Left behind so they can come back." },
+  supp: { n: "Trusted supplier", s: 3, t: "Gets past 2 of your guard, unless the network here is divided." },
+  wipe: { n: "Wiper", s: 5, t: "Destroys what it reaches." }
+};
+// your cards: c hours, g guard
+const MY = {
+  patch: { n: "Patch it", c: 1, g: 2, f: "hold", t: "+2 guard here." },
+  divide: { n: "Divide the network", c: 2, g: 5, f: "hold", t: "+5 guard here. Trusted suppliers can't slip past it." },
+  team: { n: "Ready team", c: 2, g: 4, f: "hold", t: "+4 guard here. Once a turn you can move one team for free." },
+  backup: { n: "Tested backups", c: 1, g: 0, f: "hold", t: "Halves any damage here this operation." },
+  logs: { n: "Read the logs", c: 1, f: "find", t: "Turn over one face-down card." },
+  hunt: { n: "Hunt", c: 1, f: "find", t: "Turn over every card on one ground." },
+  ally: { n: "Help a partner hunt", c: 1, f: "find", t: "See the attacker's hand. Those cards arrive face up. Draw 1 card." },
+  evict: { n: "Throw them out", c: 1, f: "act", t: "Remove one face-up attack card. Draw 1 card." },
+  plug: { n: "Pull the plug", c: 1, f: "act", t: "Remove every attack card here, seen or not. Costs 2 standing for each point this ground is worth." },
+  source: { n: "Disrupt the source", c: 2, f: "act", t: "The attacker plays nothing next turn. They open the next operation with 1 extra card." },
+  decoy: { n: "Decoy", c: 1, f: "fool", t: "The attacker's next card lands here, face up and worth nothing." },
+  bluff: { n: "Show of strength", c: 0, g: 1, f: "fool", t: "+1 guard here, but to them it looks like +5. Draw 1 card." },
+  brief: { n: "Brief the room", c: 0, f: "lead", t: "Draw 2 cards." },
+  surge: { n: "Call everyone in", c: 0, f: "lead", t: "+2 hours now. Lose 1 hour next turn." }
+};
+const START = ["patch", "patch", "patch", "patch", "logs", "logs", "evict", "evict", "divide", "team", "decoy", "brief"];
+const POOL = ["divide", "team", "backup", "hunt", "ally", "evict", "plug", "source", "decoy", "bluff", "brief", "surge", "patch", "logs"];
+const TURNS = 4, HOURS = 3, HAND = 5;
+// who you're facing
+const CMD = {
+  hammer: { n: "The Hammer", d: "Picks one ground and piles onto it." },
+  smoke: { n: "The Conjurer", d: "Makes a show in one place and means another." },
+  quiet: { n: "The Lodger", d: "Gets in early, says nothing, and lets it grow." },
+  water: { n: "The Tide", d: "Goes wherever your guard looks lowest." }
+};
+const DECKS = {
+  hammer: ["wipe", "wipe", "door", "door", "door", "tool", "tool", "pass", "pass", "bait", "bait", "bait", "flood", "noise", "noise", "noise"],
+  smoke: ["wipe", "wipe", "wipe", "door", "door", "supp", "tool", "tool", "pass", "bait", "flood", "noise", "noise", "noise", "noise", "noise", "noise"],
+  quiet: ["quiet", "quiet", "quiet", "quiet", "quiet", "quiet", "wipe", "tool", "tool", "supp", "supp", "pass", "pass", "bait", "noise", "noise", "noise"],
+  water: ["wipe", "wipe", "door", "door", "tool", "tool", "supp", "pass", "pass", "bait", "bait", "flood", "flood", "quiet", "quiet", "noise", "noise", "noise"]
+};
+// missions: w = what each ground is worth in each operation
+const MS = [
+  { cmd: ["hammer"], stand: 60, cnt: [2, 2, 2, 1], w: [[3, 2, 1], [1, 3, 2]] },
+  { cmd: ["smoke"], stand: 100, cnt: [2, 3, 2, 2], w: [[2, 3, 1], [3, 1, 2], [2, 2, 3]] },
+  { cmd: ["quiet"], stand: 100, cnt: [2, 2, 3, 2], w: [[2, 2, 2], [3, 1, 2], [1, 2, 3]] },
+  { cmd: ["hammer", "smoke", "quiet", "water"], hide: true, stand: 150, cnt: [2, 3, 2, 2], w: [[3, 2, 1], [1, 2, 3], [2, 3, 1], [3, 3, 2]] }
+];
+const str = c => c.z ? 0 : FOE[c.k].s + (c.k === "quiet" ? c.a : 0);
+const foeSum = L => L.foe.reduce((t, c) => t + str(c), 0);
+const guardOf = L => { let v = 0, div = false; for (const k of L.my) { v += MY[k].g || 0; if (k === "divide") div = true; } if (!div) v -= 2 * L.foe.filter(c => c.k === "supp" && !c.z).length; return Math.max(0, v); };
+const looks = L => L.my.reduce((t, k) => t + (k === "bluff" ? 5 : MY[k].g || 0), 0);   // what the attacker thinks your guard is
+const harmOf = (L, w) => { const h = Math.max(0, foeSum(L) - guardOf(L)) * w; return L.my.includes("backup") ? Math.ceil(h / 2) : h; };
+function chNew(seed, m) {
+  const g = { s: ((seed * 2654435761 + m * 7919 + 13) >>> 0) || 1, m, seed, op: -1, turn: 0, hrs: 0, debt: 0, carry: 0, t: 0, stand: MS[m].stand, heat: 0, heatN: 0, over: false, out: null, phase: "play", deck: START.slice(), disc: [], used: [], hand: [], lanes: [], foe: null, hist: [], log: [], placed: [], waste: 0, call: "", stop: false };
+  for (let i = 0; i < 12; i++) rnd(g);
+  const C = MS[m].cmd; g.cmd = C[Math.floor(rnd(g) * C.length)]; g.foe = { deck: shuf(g, DECKS[g.cmd].slice()), disc: [], hand: [], main: 0, show: 0 }; shuf(g, g.deck); opStart(g); return g;
+}
+const worth = (g, i) => MS[g.m].w[g.op][i];
+function opStart(g) {
+  g.op++; g.turn = 0; g.phase = "play"; g.lanes = [0, 1, 2].map(() => ({ foe: [], my: [], bait: 0 })); g.opStand = g.stand; g.debt = 0; g.carry = 0; g.found = 0; g.stop = false; g.heat = g.heatN; g.heatN = 0;
+  // the attacker settles on a main ground and, for a show, a different one. Worth pulls them, but not always.
+  const pick = no => { const W = [0, 1, 2].map(i => i === no ? 0 : worth(g, i) ** 1.5); let x = rnd(g) * W.reduce((a, b) => a + b, 0); for (let i = 0; i < 3; i++) { x -= W[i]; if (x < 0) return i; } return no === 2 ? 1 : 2; };
+  g.foe.main = pick(-1); g.foe.show = pick(g.foe.main); turnStart(g);
+}
+function draw(g, n) { for (let i = 0; i < n; i++) { if (!g.deck.length) { if (!g.disc.length) return; g.deck = shuf(g, g.disc); g.disc = []; } g.hand.push(g.deck.pop()); } }
+function foeDraw(g) { const F = g.foe; while (F.hand.length < 4) { if (!F.deck.length) { if (!F.disc.length) return; F.deck = shuf(g, F.disc); F.disc = []; } F.hand.push({ k: F.deck.pop(), seen: false }); } }
+function turnStart(g) {
+  g.turn++; g.disc.push(...g.used); g.used = []; for (const L of g.lanes) for (const c of L.foe) if (c.k === "quiet" && !c.up) c.a++;
+  let lose = g.debt; g.debt = 0; foeDraw(g); g.news = [];
+  if (g.stop) { g.stop = false; g.news.push({ stop: true }); }
+  else { const n = MS[g.m].cnt[g.turn - 1] + (g.turn === 1 ? g.heat : 0) + (g.turn === 3 ? Math.min(g.op, 2) : 0); for (let i = 0; i < n && g.foe.hand.length; i++) { const [h, l0] = foePick(g), c = g.foe.hand.splice(h, 1)[0]; let l = l0, z = false; const b = g.lanes.findIndex(L => L.bait > 0); if (b >= 0) { g.lanes[b].bait--; l = b; z = true; } const up = z || c.seen || c.k === "flood"; if (c.k === "flood" && !z) lose++; if (up && c.k !== "flood") g.found++; g.placed.push({ op: g.op, k: c.k, l }); g.lanes[l].foe.push({ k: c.k, up, z, a: 0, t: g.turn }); g.news.push({ l, up, z, k: up ? c.k : null }); } }
+  foeDraw(g); g.hrs = Math.max(0, HOURS + g.carry - lose); g.lost = lose; g.carry = 0; g.moved = false; draw(g, Math.max(0, HAND - g.hand.length));
+}
+// The attacker's choice: [card in hand, ground]. They see your guard as it looks, and never see your hand.
+function foePick(g) {
+  const H = g.foe.hand, F = g.foe, T = g.turn, S = H.map(c => FOE[c.k].s + (c.k === "quiet" ? Math.max(0, 3 - T) : 0)), r = () => rnd(g);
+  const hi = () => { let b = 0; S.forEach((v, i) => { if (v > S[b]) b = i; }); return b; }, lo = () => { let b = 0; S.forEach((v, i) => { if (v < S[b]) b = i; }); return b; };
+  const gap = i => { const L = g.lanes[i], d = foeSum(L) - looks(L); return (d > -3 ? 3 + d * 0.35 : 0.6) * worth(g, i); };
+  const soft = () => { let b = 0, v = -1e9; for (let i = 0; i < 3; i++) { const x = gap(i) + r() * 0.8; if (x > v) { v = x; b = i; } } return b; };
+  if (g.cmd === "hammer") { if (r() < 0.78) return [hi(), F.main]; return [lo(), Math.floor(r() * 3)]; }
+  if (g.cmd === "smoke") { if (T <= 2) return r() < 0.7 ? [lo(), F.show] : [hi(), F.main]; return r() < 0.85 ? [hi(), F.main] : [lo(), F.show]; }
+  if (g.cmd === "quiet") { const q = H.findIndex(c => c.k === "quiet"); if (T <= 2 && q >= 0) return [q, r() < 0.5 ? F.main : Math.floor(r() * 3)]; if (T <= 2) return [lo(), Math.floor(r() * 3)]; return [hi(), soft()]; }
+  return r() < 0.8 ? [hi(), soft()] : [lo(), Math.floor(r() * 3)];
+}
+const needs = k => ({ logs: "down", evict: "up", hunt: "lane", plug: "lane", decoy: "lane", bluff: "lane" }[k] || (MY[k].f === "hold" ? "lane" : "none"));
+// actions: ["p", hand index, ground, card on ground] play, ["v", from, to] move a team, ["e"] end turn, ["d", [offer indexes], card to retire or ""] draft
+function legal(g) {
+  const A = [["e"]]; if (g.phase !== "play") return [];
+  const seen = new Set(); g.hand.forEach((k, h) => { if (seen.has(k) || MY[k].c > g.hrs) return; seen.add(k); const N = needs(k); if (N === "none") { A.push(["p", h]); return; } for (let l = 0; l < 3; l++) { const L = g.lanes[l]; if (N === "lane") { if (k === "hunt" && !L.foe.some(c => !c.up)) continue; if (k === "plug" && !L.foe.length) continue; A.push(["p", h, l]); } else L.foe.forEach((c, j) => { if (N === "up" ? c.up && !c.z : !c.up) A.push(["p", h, l, j]); }); } });
+  if (!g.moved) for (let a = 0; a < 3; a++) if (g.lanes[a].my.includes("team")) for (let b = 0; b < 3; b++) if (a !== b) A.push(["v", a, b]);
+  return A;
+}
+const CALL = 10, asks = g => !!MS[g.m].hide && g.phase === "draft" && g.op === MS[g.m].w.length - 2;   // before the last operation you can name who you are facing
+const TABLE = k => MY[k].f === "hold" || k === "bluff";
+function chStep(g, a) {
+  if (g.over) return; const F = g.foe;
+  if (g.phase === "draft") { if (a[0] !== "d") return; const P = [...new Set(a[1])].filter(i => i >= 0 && i < g.offer.length).slice(0, g.picks); for (const i of P) g.disc.push(g.offer[i]); if (a[2]) { const i = g.disc.indexOf(a[2]); if (i >= 0) g.disc.splice(i, 1); } g.hist[g.hist.length - 1].took = P.map(i => g.offer[i]); g.hist[g.hist.length - 1].cut = a[2] || ""; if (asks(g) && CMD[a[3]]) { g.call = a[3]; if (a[3] === g.cmd) g.stand += CALL; } g.deck = shuf(g, g.disc); g.disc = []; g.t++; opStart(g); return; }
+  if (a[0] === "v") { const A = g.lanes[a[1]], B = g.lanes[a[2]], i = A && A.my.indexOf("team"); if (g.moved || !B || A === B || !(i >= 0)) return; A.my.splice(i, 1); B.my.push("team"); g.moved = true; g.log.push({ op: g.op, turn: g.turn, mv: [a[1], a[2]] }); g.t++; return; }
+  if (a[0] === "p") {
+    const k = g.hand[a[1]], K = MY[k]; if (!K || K.c > g.hrs) return; const N = needs(k), L = N === "none" ? null : g.lanes[a[2]]; if (N !== "none" && !L) return; const c = N === "up" || N === "down" ? L.foe[a[3]] : null; if (N === "down" && (!c || c.up) || N === "up" && (!c || !c.up)) return;
+    g.hand.splice(a[1], 1); g.hrs -= K.c; const e = { op: g.op, turn: g.turn, k, l: a[2], f: [] };
+    if (TABLE(k)) L.my.push(k); else g.used.push(k);   // played cards come back next turn at the earliest
+    if (k === "logs") { c.up = true; g.found++; e.f.push(c.k); } if (k === "hunt") for (const x of L.foe) if (!x.up) { x.up = true; g.found++; e.f.push(x.k); }
+    if (k === "ally") { for (const x of F.hand) { x.seen = true; e.f.push(x.k); } draw(g, 1); } if (k === "evict") { e.f.push(c.k); e.s = str(c); L.foe.splice(a[3], 1); F.disc.push(c.k); draw(g, 1); }
+    if (k === "plug") { e.s = foeSum(L); for (const x of L.foe) { e.f.push(x.k); F.disc.push(x.k); } L.foe = []; e.cost = 2 * worth(g, a[2]); g.stand -= e.cost; }
+    if (k === "source") { g.stop = true; g.heatN++; } if (k === "decoy") L.bait++; if (k === "bluff") draw(g, 1); if (k === "brief") draw(g, 2); if (k === "surge") { g.hrs += 2; g.debt++; }
+    g.log.push(e); g.t++; return;
+  }
+  if (a[0] === "e") {
+    g.carry = Math.min(1, g.hrs); g.waste += g.hrs - g.carry; g.t++; if (g.turn < TURNS) { turnStart(g); return; }
+    const res = g.lanes.map((L, i) => ({ w: worth(g, i), foe: L.foe.map(c => ({ ...c, s: str(c) })), my: L.my.slice(), at: foeSum(L), gd: guardOf(L), harm: harmOf(L, worth(g, i)) })), harm = res.reduce((t, x) => t + x.harm, 0);
+    g.stand -= harm; g.hist.push({ op: g.op, res, harm, self: g.opStand - g.stand - harm, found: g.found, main: F.main, show: F.show, stand: g.stand });
+    for (const L of g.lanes) { for (const k of L.my) g.disc.push(k); for (const c of L.foe) F.disc.push(c.k); } for (const c of F.hand) c.seen = false; g.disc.push(...g.hand, ...g.deck, ...g.used); g.hand = []; g.deck = []; g.used = [];
+    if (g.op + 1 >= MS[g.m].w.length || g.stand <= 0) { g.over = true; g.out = "done"; return; }
+    g.phase = "draft"; g.picks = g.found >= 3 ? 2 : 1; g.offer = shuf(g, POOL.slice()).slice(0, 4);
+  }
+}
+const chPoints = g => Math.max(0, g.stand);
+
+// ===================== the expert =====================
+// It never looks at hidden cards. It deals the unseen cards out again at random, plays each choice forward many times, and keeps the one that comes out best on average.
+const cp = g => ({ ...g, deck: g.deck.slice(), disc: g.disc.slice(), used: g.used.slice(), hand: g.hand.slice(), lanes: g.lanes.map(L => ({ foe: L.foe.map(c => ({ ...c })), my: L.my.slice(), bait: L.bait })), foe: { ...g.foe, deck: g.foe.deck.slice(), disc: g.foe.disc.slice(), hand: g.foe.hand.map(c => ({ ...c })) }, hist: [], log: [], placed: [] });
+function guess(g, seed) {
+  const q = cp(g); q.s = (seed >>> 0) || 1; rnd(q); rnd(q); const pool = q.foe.deck.slice(); for (const L of q.lanes) for (const c of L.foe) if (!c.up) pool.push(c.k); for (const c of q.foe.hand) if (!c.seen) pool.push(c.k); shuf(q, pool);
+  for (const L of q.lanes) for (const c of L.foe) if (!c.up) { c.k = pool.pop(); c.a = c.k === "quiet" ? q.turn - c.t : 0; } for (const c of q.foe.hand) if (!c.seen) c.k = pool.pop(); q.foe.deck = pool; shuf(q, q.deck);
+  // their plan isn't known either, so guess at it from where the cards have gone
+  const n = q.lanes.map((L, i) => 0.6 * worth(q, i) + L.foe.length); let x = rnd(q) * n.reduce((a, b) => a + b, 0); q.foe.main = 2; for (let i = 0; i < 3; i++) { x -= n[i]; if (x < 0) { q.foe.main = i; break; } } q.foe.show = (q.foe.main + 1 + Math.floor(rnd(q) * 2)) % 3;
+  if (MS[q.m].hide) { const C = MS[q.m].cmd; q.cmd = C[Math.floor(rnd(q) * C.length)]; } return q;
+}
+const MEANS = 2.2;
+// a quick rule of thumb, used to play the rest of each imagined operation
+function quick(g) {
+  const left = TURNS - g.turn, need = g.lanes.map((L, i) => { let v = 0, u = 0; for (const c of L.foe) if (c.up) v += str(c); else { v += MEANS; u++; } return { v: v + left * 0.9 - guardOf(L), u, w: worth(g, i) }; });
+  let best = null, bv = 0.15;
+  for (const a of legal(g)) {
+    if (a[0] === "e") continue; let v = 0;
+    if (a[0] === "v") { const A = need[a[1]], B = need[a[2]]; v = Math.min(3, Math.max(0, B.v)) * B.w - Math.max(0, Math.min(3, A.v + 3)) * A.w - 0.5; if (v > bv) { bv = v; best = a; } continue; }
+    const k = g.hand[a[1]], K = MY[k], N = need[a[2]];
+    if (K.g && k !== "bluff") v = Math.min(K.g, Math.max(0, N.v)) * N.w; else if (k === "backup") v = Math.max(0, N.v) * N.w / 2 * (g.lanes[a[2]].my.includes("backup") ? 0 : 1);
+    else if (k === "evict") v = Math.min(str(g.lanes[a[2]].foe[a[3]]), Math.max(0, N.v)) * N.w; else if (k === "logs") v = g.hand.includes("evict") ? 1.2 * N.w : 0.5; else if (k === "hunt") v = 0.9 * N.u * N.w; else if (k === "decoy") v = left ? 3.6 : 0; else if (k === "source") v = left ? 6 : 0; else if (k === "ally") v = left ? 1 : 0; else if (k === "plug") v = (Math.max(0, N.v) - 2) * N.w - 0.5; else if (k === "brief") v = g.hrs > 0 ? 1.4 : 0; else if (k === "surge") v = g.hand.length > 2 ? 2 : 0; else if (k === "bluff") v = Math.min(1, Math.max(0, N.v)) * N.w + (left ? 1.5 : 0);
+    v /= Math.max(0.7, K.c); if (v > bv) { bv = v; best = a; }
+  }
+  return best || ["e"];
+}
+function playOut(g) { const op = g.op; let n = 0; while (!g.over && g.op === op && g.phase === "play" && n++ < 60) chStep(g, quick(g)); return g.stand + (g.found >= 3 ? 1.5 : 0) - (op < MS[g.m].w.length - 1 ? g.heatN * 4 : 0); }
+const DRAFT = { hunt: 10, surge: 9, plug: 8, decoy: 8, backup: 7, divide: 7, team: 6, ally: 5, brief: 4, source: 4, patch: 3, evict: 3, bluff: 2, logs: 1 };
+// Which commander fits everything seen so far? Every card is shown when an operation ends, so this uses only what you can see too.
+function readCmd(g) {
+  const ops = g.hist.length, P = g.placed.filter(c => c.op < ops), out = {};
+  for (const k of MS[g.m].cmd) { const D = DECKS[k]; let v = 0; for (const c of P) v += Math.log((D.filter(x => x === c.k).length + 0.3) / (D.length + 2.7)); for (let o = 0; o < ops; o++) { const n = [0, 0, 0], all = P.filter(c => c.op === o); all.forEach(c => { if (FOE[c.k].s >= 2) n[c.l]++; }); const top = Math.max(...n) / Math.max(1, n[0] + n[1] + n[2]); v += k === "hammer" ? (top - 0.7) * 6 : k === "smoke" ? (top - 0.6) * 3 : (0.65 - top) * 4; } out[k] = v; }
+  const m = Math.max(...Object.values(out)), S = Object.values(out).reduce((t, v) => t + Math.exp(v - m), 0); for (const k in out) out[k] = Math.exp(out[k] - m) / S; return out;
+}
+const bestCmd = g => Object.entries(readCmd(g)).sort((a, b) => b[1] - a[1])[0][0];
+const draftBest = g => { const o = g.offer.map((k, i) => [DRAFT[k], i]).sort((a, b) => b[0] - a[0]).slice(0, g.picks).map(x => x[1]); return ["d", o, g.disc.includes("logs") ? "logs" : g.disc.includes("brief") ? "brief" : "patch", asks(g) ? bestCmd(g) : ""]; };
+function rank(g, N) { const A = legal(g), base = (g.seed * 31 + g.t * 977 + g.op * 131 + 7) >>> 0, V = A.map(() => 0); for (let n = 0; n < N; n++) A.forEach((a, i) => { const q = guess(g, base + n * 7907); chStep(q, a); V[i] += playOut(q); }); return A.map((a, i) => ({ a, v: V[i] / N })).sort((x, y) => y.v - x.v); }
+const chExpert = (g, N) => g.phase === "draft" ? draftBest(g) : rank(g, typeof N === "number" ? N : 48)[0].a;
+// The naive player only ever adds guard, to whichever ground has the most cards against it. It never looks.
+function chNaive(g) { if (g.phase === "draft") return ["d", g.offer.map((k, i) => [MY[k].g || 0, i]).sort((a, b) => b[0] - a[0]).slice(0, g.picks).map(x => x[1]), ""]; let b = null, v = -1e9; for (const a of legal(g)) if (a[0] === "p" && MY[g.hand[a[1]]].g) { const L = g.lanes[a[2]], x = L.foe.length * 2 - looks(L) + MY[g.hand[a[1]]].g * 0.1; if (x > v) { v = x; b = a; } } return b || ["e"]; }
+const chQuick = g => g.phase === "draft" ? draftBest(g) : quick(g);
+const CT = i => ({ make: s => chNew(s, i), step: chStep, points: chPoints, bots: { expert: chExpert, naive: chNaive, quick: chQuick, none: g => g.phase === "draft" ? ["d", [], ""] : ["e"] }, floor: Math.round(MS[i].stand * 0.3) });
+const GRL = [[1000, "S"], [850, "A"], [700, "B"], [500, "C"], [300, "D"]], grade = s => (GRL.find(g => s >= g[0]) || [0, "F"])[1];
+function band(v, good, ok, hi) { if (v == null || !isFinite(v)) return "na"; if (hi) return v >= good ? "good" : v >= ok ? "ok" : "poor"; return v <= good ? "good" : v <= ok ? "ok" : "poor"; }
+const MKT = { h0: CT(0), h1: CT(1), h2: CT(2), h3: CT(3) };
+function runBot(kind, seed, bot) { const E = MKT[kind], g = E.make(seed); while (!g.over) E.step(g, E.bots[bot](g)); return g; }
+/*ENGINE-END*/
+const BUILD = "ARCD-20270102-1508Z", STAMP = "2027-01-02T15:08:18Z", KEY = "closehold.v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = n => Math.round(n).toLocaleString();
+const pct = x => Math.round(x * 100) + "%";
+const todaySeed = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
+let store = { seed: todaySeed(), advisor: "nudge", cur: null, last: null, pb: {}, runs: [], theme: "auto" };
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) store = Object.assign(store, s); } catch (e) {} }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+
+const tiles = list => `<div class="grid">${list.map(([k, v, w]) => `<div class="tile${w ? " wide" : ""}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+const note = (h, c) => `<div class="note ${c || ""}">${h}</div>`;
+function pace(done, total, left, right) { const f = Math.max(0, Math.min(1, done / total)); return `<div class="pace"><div class="bar" role="progressbar" aria-valuenow="${Math.round(f * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${(f * 100).toFixed(1)}%"></i></div><div class="lbl"><span>${left}</span><span>${right}</span></div></div>`; }
+
+// ===== words and pictures =====
+const GN = ["Power", "Ports", "Signals"], GD = ["Keeps the lights on.", "Moves the food and fuel.", "Carries the calls and warnings."];
+const ORD = [
+  [["A cold week. The power has to stay on.", 0], ["A grain convoy is loading. The ports come first now.", 1]],
+  [["Ferries are full for the holiday. Watch the ports.", 1], ["A heat wave. Every fan in the country is running.", 0], ["A storm is coming, and people need the warnings.", 2]],
+  [["A quiet month. Everything matters about the same.", 0], ["Frost tonight. The power comes first.", 0], ["Election week. The phones and the news have to work.", 2]],
+  [["A cold start to the year. The power comes first.", 0], ["A ferry is missing. Search crews need their radios.", 2], ["Medicine is arriving by sea. Hold the ports.", 1], ["Everything at once. Power and ports are equal, and signals are close behind.", 0]]
+];
+const SV = p => `<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+const GL = {
+  patch: '<rect x="3" y="9" width="18" height="6.5" rx="3.2" transform="rotate(-35 12 12)"/><path d="M10.5 11.5h.01M13.5 12.8h.01M12 10.2h.01"/>', divide: '<rect x="3" y="4" width="7" height="16" rx="1.5"/><rect x="14" y="4" width="7" height="16" rx="1.5"/><path d="M12 3v18" stroke-dasharray="2 3"/>',
+  team: '<circle cx="8" cy="8" r="3"/><circle cx="16.5" cy="9" r="2.4"/><path d="M2.5 19c.4-4 2.6-6 5.5-6s5.1 2 5.5 6M15 14c3.400-.6 5.700 1 6.200 4.500"/>', backup: '<path d="M4 8a8.500 8.500 0 1 1-.5 6"/><path d="M3 3v5.500h5.500M12 8v4.500l3 2"/>',
+  logs: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 9h5M9 13h7M9 17h7"/>', hunt: '<circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500L21 21M10.500 7.500v6M7.500 10.500h6"/>', ally: '<path d="M2 11l4-5 5 2 2-1 5 1 4 4-4 5-3 2-4-1z"/><path d="M11 8l-3 4 2 1 3-2 5 5"/>',
+  evict: '<path d="M10 4H4v16h6M9 12h11M16 8l4 4-4 4"/>', plug: '<path d="M8 3v5M16 3v5M5 8h14v3a7 7 0 0 1-14 0zM12 18v3"/>', source: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1.500v4M12 18.500v4M1.500 12h4M18.500 12h4"/>',
+  decoy: '<path d="M4 15c0-5 3-8 7-8 1-3 5-3 6 0l3 1.500-3 1.500c0 6-3 9-7 9-3.500 0-6-1.500-6-4z"/><path d="M14.500 7.500h.01"/>', bluff: '<path d="M4 20V9l3 2V6l5 3 5-3v5l3-2v11z" stroke-dasharray="3 2.500"/>', brief: '<path d="M4 4h16v11H11l-4 4v-4H4z"/><path d="M8 8h8M8 11h5"/>', surge: '<path d="M12 21V8M7 12l5-5 5 5M5 4h14"/>',
+  noise: '<path d="M2 12h3l2-5 3 10 3-12 3 9 2-2h4"/>', flood: '<path d="M2 7c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 13c3-3 5 3 8 0s5 3 8 0 3 0 4 0M2 19c3-3 5 3 8 0s5 3 8 0 3 0 4 0"/>', quiet: '<path d="M4 20V5a2 2 0 0 1 2-2h9v17M15 6l5 2v12M2 20h20M11.500 12h.01"/>', bait: '<path d="M12 2v10a4.500 4.500 0 1 1-8 2.800M4 15l-1.500 3M4 15l3 1.500"/><circle cx="12" cy="2.500" r="1"/>',
+  pass: '<circle cx="7.500" cy="15.500" r="4.500"/><path d="M11 12l9-9M16 7l3 3"/>', door: '<path d="M5 21V3h11v18M3 21h18M16 6l4-2v17"/>', tool: '<path d="M14 6a4.500 4.500 0 0 0-5 6L3 18l3 3 6-6a4.500 4.500 0 0 0 6-5l-3 2.500-3-3z"/>', supp: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>', wipe: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11l4 6M14 11l-4 6"/>'
+};
+const FAM = { hold: ["Hold", "var(--s1)"], find: ["Find", "var(--s3)"], act: ["Act", "var(--s2)"], fool: ["Mislead", "var(--s4)"], lead: ["Lead", "var(--mute)"] };
+const SN = { noise: "Noise", flood: "Flood", quiet: "Guest", bait: "Bait", pass: "Password", door: "Door", tool: "Tool", supp: "Supplier", wipe: "Wiper", patch: "Patch", divide: "Divided", team: "Team", backup: "Backups", bluff: "Show" };   // short names for the cards on the table
+const plural = (n, w) => n + " " + w + (n === 1 ? "" : "s");
+
+// ===== missions =====
+const RULE = "The attacker plays cards face down against three grounds. You answer with yours. After four turns everything is turned over, and wherever their strength beats your guard, you lose the difference times what that ground is worth. ";
+const M = {
+  h0: { icon: "🗝️", name: "The first watch", tag: "Learn the table. Two operations against someone blunt.", brief: RULE + "You're facing the Hammer, who picks one ground and piles onto it." },
+  h1: { icon: "🎩", name: "Smoke", tag: "The busiest ground may not be the real one.", brief: RULE + "You're facing the Conjurer, who makes a show in one place and means another." },
+  h2: { icon: "🛏️", name: "The lodger", tag: "Small things, left alone, get big.", brief: RULE + "You're facing the Lodger, whose quiet guests grow by 1 every turn until you find them." },
+  h3: { icon: "🎖️", name: "Who is this?", tag: "Four operations. Nobody tells you who you're up against.", brief: RULE + "You could be facing any of four commanders. Before the last operation you can name them, for 10 extra standing if you're right." }
+};
+const ORDER = ["h0", "h1", "h2", "h3"];
+let sel = null, flash = 0;
+const foeCard = (c, o) => { const s = str(c); return c.up || o.all ? `<${o.hit ? "button type=\"button\"" : "div"} class="mc up${c.z ? " zero" : ""}${o.hit ? " hit" : ""}${o.anim ? " flip" : ""}" ${o.hit ? `data-c="${o.l},${o.j}"` : ""} ${o.anim ? `style="animation-delay:${o.d}ms"` : ""}>${SV(GL[c.k])}<span title="${FOE[c.k].n}">${c.z ? `<s>${SN[c.k]}</s>` : SN[c.k]}</span><b>${s}</b></${o.hit ? "button" : "div"}>` : `<${o.hit ? "button type=\"button\"" : "div"} class="mc down${o.hit ? " hit" : ""}${o.fresh ? " in" : ""}" ${o.hit ? `data-c="${o.l},${o.j}"` : ""} aria-label="Face-down card, played turn ${c.t}"><span>Turn ${c.t}</span><b>?</b></${o.hit ? "button" : "div"}>`; };
+const myRow = (L, l, live) => { const S = {}; L.my.forEach(k => S[k] = (S[k] || 0) + 1); return Object.entries(S).map(([k, n]) => { const t = `${SV(GL[k])}<span title="${MY[k].n}">${SN[k]}${n > 1 ? " ×" + n : ""}</span><b>${k === "backup" ? "½" : "+" + (MY[k].g || 0) * n}</b>`; return k === "team" && live && !G.moved ? `<button type="button" class="mc mine hit2" data-tm="${l}" aria-pressed="${!!(sel && sel.tm === l)}">${t}</button>` : `<div class="mc mine">${t}</div>`; }).join("") + (L.bait ? `<div class="mc mine">${SV(GL.decoy)}<span>Decoy</span></div>` : ""); };
+function tableH(g) {
+  const k = sel && sel.h != null ? g.hand[sel.h] : null, N = k ? needs(k) : null, W = Math.max(...MS[g.m].w[g.op]);
+  return `<div class="tbl">${g.lanes.map((L, l) => {
+    const known = L.foe.reduce((t, c) => t + (c.up ? str(c) : 0), 0), hid = L.foe.filter(c => !c.up).length, here = sel && (sel.tm != null ? sel.tm !== l : N === "lane" && !(k === "hunt" && !hid) && !(k === "plug" && !L.foe.length)), w = worth(g, l);
+    return `<div class="gd${here ? " can" : ""}" data-l="${l}"><div class="gh"><b>${GN[l]}</b><span class="wt${w === W ? " top" : ""}">worth ${w}</span></div><div class="st foe" aria-label="Attack cards on ${GN[l]}">${L.foe.map((c, j) => foeCard(c, { l, j, hit: N === "down" ? !c.up : N === "up" ? c.up && !c.z : false, fresh: c.t === g.turn && flash })).join("") || '<div class="none">No attack cards</div>'}</div>
+      <div class="vs"><div><small>Attack</small><b class="no">${known}${hid ? `<i>+${hid} unseen</i>` : ""}</b></div><div><small>Guard</small><b>${guardOf(L)}</b></div></div><div class="st my">${myRow(L, l, true)}${here ? `<button type="button" class="here" data-h="${l}" aria-label="Play on ${GN[l]}">Here</button>` : ""}</div></div>`; }).join("")}</div>`;
+}
+const resH = (h, anim) => `<div class="tbl res">${h.res.map((x, l) => `<div class="gd"><div class="gh"><b>${GN[l]}</b><span class="wt">worth ${x.w}</span></div><div class="st foe">${x.foe.map((c, j) => foeCard({ ...c, a: c.a }, { all: true, anim, d: 120 * j + 260 * l })).join("") || '<div class="none">No attack cards</div>'}</div><div class="vs"><div><small>Attack</small><b class="no">${x.at}</b></div><div><small>Guard</small><b>${x.gd}</b></div></div><div class="st my">${myRow({ my: x.my, bait: 0 }, l, false)}</div><div class="hm ${x.harm ? "no" : "ok"}">${x.harm ? "−" + x.harm : "Held"}</div></div>`).join("")}</div>`;
+const handCard = (k, o) => { const K = MY[k], F = FAM[K.f]; return `<button type="button" class="cd" ${o.at} ${o.dis ? "disabled" : ""} aria-pressed="${!!o.on}" style="--f:${F[1]}"><span class="top"><i class="cost" aria-label="${K.c} hours">${K.c}</i>${SV(GL[k])}</span><b>${K.n}</b><span class="tx">${K.t}</span></button>`; };
+const standBar = g => `<div class="sb"><div class="lbl2"><span>Standing</span><b>${Math.max(0, g.stand)} of ${MS[g.m].stand}</b></div><div class="bar" role="img" aria-label="Standing ${Math.max(0, g.stand)} of ${MS[g.m].stand}"><i style="width:${clamp(100 * g.stand / MS[g.m].stand, 0, 100)}%"></i></div></div>`;
+const newsT = g => { if (g.news.some(x => x.stop)) return "The attacker has gone quiet this turn. Your disruption worked."; const P = [0, 1, 2].map(l => [l, g.news.filter(x => x.l === l && !x.up).length]).filter(x => x[1]).map(([l, n]) => `${n} face down on ${GN[l]}`).concat(g.news.filter(x => x.up).map(x => x.z ? `${FOE[x.k].n}, wasted on your decoy` : `${FOE[x.k].n} on ${GN[x.l]}`)); return `The attacker played ${P.join("; ")}.${g.lost ? ` You lost ${plural(g.lost, "hour")} this turn.` : ""}`; };
+function tell(e) {
+  if (e.mv) return `Moved a ready team from ${GN[e.mv[0]]} to ${GN[e.mv[1]]}.`; const n = MY[e.k].n, at = e.l != null ? ` on ${GN[e.l]}` : "", f = e.f.map(k => FOE[k].n);
+  if (e.k === "logs" || e.k === "hunt") return `${n}${at}: found ${f.join(", ")}.`; if (e.k === "ally") return `${n}: the attacker is holding ${f.join(", ")}.`; if (e.k === "evict") return `${n}${at}: removed ${f[0]} (strength ${e.s}).`; if (e.k === "plug") return `${n}${at}: removed ${f.join(", ")} (strength ${e.s} in all). It cost ${e.cost} standing.`; return n + at + ".";
+}
+const logH = g => { const L = g.log.filter(e => e.op === g.op); return L.length ? `<ol class="lg">${L.slice().reverse().map(e => `<li><span class="mute">Turn ${e.turn}.</span> ${tell(e)}</li>`).join("")}</ol>` : '<p class="sub">Each card you play is listed here.</p>'; };
+function playT() {
+  const g = G, key = g.op + "/" + g.turn; flash = sel && sel.key === key ? 0 : 1; if (!sel || sel.key !== key) sel = { key };
+  if (g.phase === "draft") return playDraft(g);
+  const k = sel.h != null ? g.hand[sel.h] : null, N = k ? needs(k) : null, ops = MS[g.m].w.length, o = ORD[g.m][g.op];
+  $("pBrief").classList.toggle("hide", g.t > 0); $("pPace").innerHTML = pace(g.op * TURNS + g.turn - 1, ops * TURNS, `Operation ${g.op + 1} of ${ops}`, `Turn ${g.turn} of ${TURNS}`) + standBar(g);
+  const say = sel.tm != null ? "Tap the ground to move this team to." : !k ? newsT(g) : N === "none" ? `${MY[k].n}: tap Play it.` : N === "lane" ? `${MY[k].n}: tap a ground.` : N === "down" ? (g.lanes.some(L => L.foe.some(c => !c.up)) ? "Read the logs: tap a face-down card." : "There's nothing face down to read.") : g.lanes.some(L => L.foe.some(c => c.up && !c.z)) ? "Throw them out: tap a face-up attack card." : "You can only throw out a card you've found. Turn one over first.";
+  const seen = g.foe.hand.filter(c => c.seen);
+  $("pState").innerHTML = (g.turn === 1 ? note(`<b>Orders.</b> ${o[0]}`) : "") + `<p class="say" aria-live="polite">${say}</p>` + tableH(g) + (seen.length ? `<p class="sub" style="margin:8px 0 0"><b>In the attacker's hand:</b> ${seen.map(c => `${FOE[c.k].n} (${FOE[c.k].s})`).join(", ")}.</p>` : "");
+  $("pCtl").innerHTML = `<div class="hrs"><b>Your hand</b><span>${plural(g.hrs, "hour")} left <i aria-hidden="true">${"●".repeat(g.hrs)}</i></span></div><div class="hand">${g.hand.map((c, i) => handCard(c, { at: `data-k="${i}"`, dis: MY[c].c > g.hrs, on: sel.h === i })).join("")}</div>${N === "none" ? `<button type="button" class="ghost" id="pIt" style="width:100%;margin-top:8px;border-color:var(--acc);font-weight:650">Play it: ${MY[k].n}</button>` : ""}<p class="sub" style="margin:8px 0 0">${g.deck.length} in your deck, ${g.disc.length + g.used.length} played. ${g.turn === 1 ? "One unused hour carries over to next turn." : ""}</p>`;
+  const T = [], at = $("pCtl").querySelector(".hand");   // the same targets as on the table, as buttons beside the hand
+  if (sel.tm != null) [0, 1, 2].forEach(l => l !== sel.tm && T.push([GN[l], ["v", sel.tm, l]])); else if (k) for (const a of legal(g)) { if (a[0] === "p" && g.hand[a[1]] === k && a[2] != null) { const c = a[3] != null ? g.lanes[a[2]].foe[a[3]] : null; T.push([c ? c.up ? `${GN[a[2]]}: ${SN[c.k]} (${str(c)})` : `${GN[a[2]]}, turn ${c.t}` : GN[a[2]], ["p", sel.h, ...a.slice(2)]]); } }
+  else if (!g.moved) g.lanes.forEach((L, l) => L.my.includes("team") && T.push([`Move the team on ${GN[l]}`, l]));
+  if (T.length) { const d = document.createElement("div"); d.className = "tg"; d.innerHTML = (k || sel.tm != null ? `<span class="lbl">${k ? MY[k].n + " on" : "Move the team to"}</span>` : "") + `<div class="chips">${T.map((t, i) => `<button type="button" class="chip${k || sel.tm != null ? " go" : ""}" data-t="${i}">${t[0]}</button>`).join("")}</div>`; at.after(d); d.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { const a = T[+b.dataset.t][1]; if (typeof a === "number") { sel = { key, tm: a }; renderPlay(); } else { sel = { key }; act(a); } }); }
+  else if (k && N !== "none") { const d = document.createElement("p"); d.className = "tg sub"; d.textContent = say; at.after(d); }
+  const play = (...a) => { const x = ["p", sel.h, ...a]; sel = { key }; act(x); };
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const i = +b.dataset.k; sel = { key, h: sel.h === i ? null : i }; renderPlay(); });
+  document.querySelectorAll("button[data-c]").forEach(b => b.onclick = ev => { ev.stopPropagation(); const [l, j] = b.dataset.c.split(",").map(Number); play(l, j); });
+  document.querySelectorAll("[data-tm]").forEach(b => b.onclick = ev => { if (sel.h != null && needs(g.hand[sel.h]) === "lane") return; ev.stopPropagation(); const l = +b.dataset.tm; sel = { key, tm: sel.tm === l ? null : l }; renderPlay(); });
+  document.querySelectorAll(".gd.can").forEach(b => b.onclick = () => { const l = +b.dataset.l; if (sel.tm != null) { const x = ["v", sel.tm, l]; sel = { key }; act(x); } else play(l); });
+  if ($("pIt")) $("pIt").onclick = () => play();
+  const go = $("pGo"); go.classList.remove("hide"); go.disabled = false; go.textContent = g.turn === TURNS ? "Turn everything over" : `End turn ${g.turn}`; go.onclick = () => { sel = null; act(["e"]); window.scrollTo({ top: 0 }); };
+  $("pNote").innerHTML = ""; $("pChartH").textContent = "This operation"; $("pChart").innerHTML = logH(g) + `<details><summary>What every card does</summary>${keyH()}</details>`;
+}
+const keyH = () => `<h3 class="kh">Theirs</h3>${Object.values(FOE).map(c => `<p class="ky"><b>${c.n} (${c.s})</b>. ${c.t}</p>`).join("")}<h3 class="kh">Yours</h3>${Object.values(MY).map(c => `<p class="ky"><b>${c.n} (${plural(c.c, "hour")})</b>. ${c.t}</p>`).join("")}`;
+const endT = h => `The attack cost you ${h.harm ? h.harm + " standing" : "nothing"}${h.self ? `, and pulling the plug cost ${h.self}` : ""}.`;
+function tallyH(g) { const P = {}; g.placed.forEach(c => { if (c.op <= g.op) P[c.k] = (P[c.k] || 0) + 1; }); return `<p class="sub" style="margin:6px 0">Cards they've played so far: ${Object.entries(P).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${FOE[k].n} ×${n}`).join(", ")}.</p>`; }
+function playDraft(g) {
+  const h = g.hist[g.hist.length - 1]; sel.p = sel.p || []; sel.cut = sel.cut || ""; sel.who = sel.who || "";
+  $("pBrief").classList.add("hide"); $("pPace").innerHTML = pace((g.op + 1) * TURNS, MS[g.m].w.length * TURNS, `Operation ${g.op + 1} is over`, `${MS[g.m].w.length - g.op - 1} to go`) + standBar(g);
+  $("pState").innerHTML = `<p class="say" aria-live="polite">Everything is turned over. ${endT(h)}</p>` + resH(h, !sel.shown);
+  sel.shown = true; const own = [...new Set(g.disc)].sort();
+  $("pCtl").innerHTML = `<div class="hrs"><b>Add ${g.picks === 2 ? "up to two cards" : "one card"} to your deck</b></div><p class="sub" style="margin:0 0 8px">${g.picks === 2 ? `You found ${h.found} cards, so you get two picks.` : `You found ${plural(h.found, "card")}. Find 3 or more in an operation and you get two picks.`}</p><div class="hand four">${g.offer.map((c, i) => handCard(c, { at: `data-o="${i}"`, on: sel.p.includes(i) })).join("")}</div>
+    <div class="ctl" style="margin-top:12px"><span class="lbl">Retire one card (optional)</span><span class="sub">A smaller deck brings your best cards back sooner.</span><div class="chips" style="margin-top:6px">${own.map(c => `<button type="button" class="chip" data-x="${c}" aria-pressed="${sel.cut === c}">${MY[c].n} ×${g.disc.filter(x => x === c).length}</button>`).join("")}</div></div>
+    ${asks(g) ? `<div class="ctl"><span class="lbl">Who are you facing?</span><span class="sub">Right is worth ${CALL} standing. Wrong costs nothing.</span>${tallyH(g)}<div class="chips" style="margin-top:6px">${Object.entries(CMD).map(([c, x]) => `<button type="button" class="chip" data-w="${c}" aria-pressed="${sel.who === c}">${x.n}</button>`).join("")}</div>${Object.values(CMD).map(x => `<p class="ky"><b>${x.n}.</b> ${x.d}</p>`).join("")}</div>` : ""}`;
+  document.querySelectorAll("[data-o]").forEach(b => b.onclick = () => { const i = +b.dataset.o; sel.p = sel.p.includes(i) ? sel.p.filter(x => x !== i) : [...sel.p, i].slice(-g.picks); renderPlay(); });
+  document.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { sel.cut = sel.cut === b.dataset.x ? "" : b.dataset.x; renderPlay(); });
+  document.querySelectorAll("[data-w]").forEach(b => b.onclick = () => { sel.who = sel.who === b.dataset.w ? "" : b.dataset.w; renderPlay(); });
+  const go = $("pGo"); go.classList.remove("hide"); go.disabled = false; go.textContent = sel.p.length ? `Start operation ${g.op + 2}` : `Start operation ${g.op + 2} without a new card`; go.onclick = () => { const a = ["d", sel.p, sel.cut, sel.who]; sel = null; act(a); window.scrollTo({ top: 0 }); };
+  $("pNote").innerHTML = ""; $("pChartH").textContent = "That operation"; $("pChart").innerHTML = logH(g);
+}
+const PLAY = Object.fromEntries(ORDER.map(k => [k, playT]));
+const WHY = { patch: "It's the cheapest way to cover the gap there.", divide: "It's a lot of guard in one card, and suppliers can't slip past it.", team: "You get the guard now and can still move it later.", backup: "If that ground is hit, you lose half as much.", logs: "Knowing what's there tells you whether it needs guarding at all.", hunt: "There's enough hidden there to be worth looking at all of it.", ally: "Seeing their hand now makes every later choice easier.", evict: "Removing it is cheaper than guarding against it.", plug: "So much is stacked there that the outage costs less than the damage.", source: "A turn without attacks is worth more than the extra card they get later.", decoy: "Their next card would be wasted.", bluff: "It points them somewhere else for free.", brief: "It's free, and more cards means better choices.", surge: "The hours are worth more now than next turn." };
+const actT = (g, a) => a[0] === "e" ? "<b>end the turn</b>" : a[0] === "v" ? `move the ready team from <b>${GN[a[1]]}</b> to <b>${GN[a[2]]}</b>` : `play <b>${MY[g.hand[a[1]]].n}</b>${a[2] != null ? ` on <b>${GN[a[2]]}</b>` : ""}${a[3] != null ? (g.lanes[a[2]].foe[a[3]].up ? `, against ${FOE[g.lanes[a[2]].foe[a[3]].k].n}` : `, on the card from turn ${g.lanes[a[2]].foe[a[3]].t}`) : ""}`;
+let coachMemo = { k: "", h: "" };
+const coachT = g => {
+  const k = [g.seed, g.m, g.t].join(); if (coachMemo.k === k) return coachMemo.h; let h;
+  if (g.phase === "draft") { const d = draftBest(g); h = `The expert would take ${d[1].map(i => `<b>${MY[g.offer[i]].n}</b>`).join(" and ")} and retire one <b>${MY[d[2]].n}</b>.${d[3] ? ` It thinks this is <b>${CMD[d[3]].n}</b>, about ${pct(readCmd(g)[d[3]])} sure.` : ""}`; }
+  else { const a = rank(g, 48)[0].a; h = `The expert would ${actT(g, a)}. ${a[0] === "p" ? WHY[g.hand[a[1]]] : a[0] === "v" ? "It's needed more there." : "Nothing left in hand is worth the cost."}`; } coachMemo = { k, h }; return h;
+};
+const nudgeT = g => {
+  if (g.phase === "draft") return null; const like = g.lanes.map(L => L.foe.reduce((t, c) => t + (c.up ? str(c) : MEANS), 0) - guardOf(L));
+  if (g.hrs >= 1 && g.hand.includes("evict")) for (let l = 0; l < 3; l++) { const c = g.lanes[l].foe.find(c => c.up && str(c) >= 3 && foeSum({ foe: g.lanes[l].foe.filter(x => x.up) }) > guardOf(g.lanes[l])); if (c) return `You've found ${FOE[c.k].n} on ${GN[l]} and you can throw it out for 1 hour.`; }
+  if (g.turn === TURNS && g.hrs > 0) { const l = [0, 1, 2].sort((a, b) => like[b] * worth(g, b) - like[a] * worth(g, a))[0]; if (like[l] >= 3) return `Last turn. ${GN[l]} looks short by about ${Math.round(like[l])}.`; }
+  const o = like.findIndex(v => v <= -6); if (o >= 0) return `${GN[o]} probably has more guard than it needs. The next hours may do more elsewhere.`;
+  return null;
+};
+const COACH = Object.fromEntries(ORDER.map(k => [k, coachT])), NUDGE = Object.fromEntries(ORDER.map(k => [k, nudgeT]));
+const ADV = {
+  off: ["Off", "No hints. Just you and the numbers."],
+  nudge: ["Nudge", "Speaks up only when something is going wrong or you seem stuck."],
+  coach: ["Coach", "After each turn, shows what the expert rule would do and why. Saved as an assisted run."]
+};
+
+// ===== tabs =====
+function go(tab) {
+  document.querySelectorAll("section[data-tab]").forEach(s => s.classList.toggle("hide", s.dataset.tab !== tab));
+  document.querySelectorAll("nav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === tab ? "true" : "false"));
+  ({ home: renderHome, play: renderPlay, debrief: renderDebrief, about: renderAbout })[tab]?.();
+  hdr(); window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => go(b.dataset.go));
+function hdr() {
+  if (!store.cur) { $("hdr").textContent = "planning"; return; }
+  const m = M[store.cur.m];
+  $("hdr").innerHTML = esc(m.name) + "<br>" + (G ? G.phase === "draft" ? "between operations" : "turn " + G.turn + " of 4" : "") + " · " + ADV[store.cur.adv][0].toLowerCase();
+}
+
+// ===== home =====
+function pbKey(m, assisted) { return m + (assisted ? "+coach" : ""); }
+function renderHome() {
+  $("missionList").innerHTML = ORDER.map(k => {
+    const m = M[k], pb = store.pb[pbKey(k, false)], pa = store.pb[pbKey(k, true)];
+    return `<div class="mission" data-m="${k}" role="button" tabindex="0"><div class="ic" aria-hidden="true">${m.icon}</div><div class="body"><b>${esc(m.name)}</b><span class="sub">${esc(m.tag)}</span></div>
+      <div class="pb">${pb ? `<div class="gradeL">${pb.grade}</div>best ${pb.score}` : "not played"}${pa ? `<br><span class="mute">coached ${pa.score}</span>` : ""}</div></div>`;
+  }).join("");
+  document.querySelectorAll(".mission").forEach(el => { el.onclick = () => startMission(el.dataset.m, store.seed); el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.click(); } }; });
+  $("advChips").innerHTML = Object.entries(ADV).map(([k, [n]]) => `<button type="button" class="chip" data-adv="${k}" aria-pressed="${store.advisor === k}">${n}</button>`).join("");
+  document.querySelectorAll("[data-adv]").forEach(b => b.onclick = () => { store.advisor = b.dataset.adv; save(); renderHome(); });
+  $("advDesc").textContent = ADV[store.advisor][1];
+  $("seedNow").textContent = "Current seed: " + store.seed + (store.seed === todaySeed() ? " (today's)" : "");
+}
+$("seedToday").onclick = () => { store.seed = todaySeed(); save(); renderHome(); };
+$("seedNew").onclick = () => { store.seed = 1 + Math.floor(Math.random() * 999999); save(); renderHome(); };
+
+// ===== running =====
+// A run is saved as {mission, seed, advisor, actions[]} and rebuilt by replaying the actions: tiny, exact saves.
+let G = null;
+function build(cur) { const E = MKT[cur.m], g = E.make(cur.seed); for (const a of cur.actions) E.step(g, a); return g; }
+function startMission(k, seed) { store.cur = { m: k, seed, adv: store.advisor, actions: [] }; save(); G = build(store.cur); sel = null; $("pGo").disabled = false; go("play"); }
+$("pQuit").onclick = () => $("pConfirm").classList.remove("hide");
+$("pNo").onclick = () => $("pConfirm").classList.add("hide");
+$("pYes").onclick = () => { store.cur = null; G = null; save(); $("pConfirm").classList.add("hide"); go("home"); };
+function act(a) {
+  const before = JSON.parse(JSON.stringify(G.hist.length ? G.hist[G.hist.length - 1] : null, (k, v) => k === "path" ? undefined : v));
+  store.cur.actions.push(a); MKT[store.cur.m].step(G, a); save();
+  if (G.over) return finish();
+  renderPlay(); 
+}
+function renderPlay() {
+  const has = !!store.cur;
+  $("playEmpty").classList.toggle("hide", has); $("playBody").classList.toggle("hide", !has);
+  if (!has) return;
+  if (!G) G = build(store.cur);
+  const m = M[store.cur.m];
+  $("pTitle").textContent = m.icon + " " + m.name;
+  $("pBrief").textContent = m.brief;
+  PLAY[store.cur.m]();
+  advise();
+  hdr();
+}
+
+// ===== advisor =====
+// Coach: the expert rule's move for this exact state, plus why. Nudge: speaks only when a stuck/trouble signal fires.
+function advise() {
+  const mode = store.cur.adv, k = store.cur.m;
+  if (mode === "off") { $("pAdv").innerHTML = ""; return; }
+  const parts = [];
+  if (mode === "coach") { const c = COACH[k](G); if (c) parts.push(note(`<b class="tag">Coach</b>${c}`, "adv")); }
+  const n = NUDGE[k](G); if (n) parts.push(note(`<b class="tag">Advisor</b>${n}`, "adv"));
+  $("pAdv").innerHTML = parts.join("");
+}
+function finish() {
+  const cur = store.cur, E = MKT[cur.m], g = G;
+  const you = E.points(g), raw = E.points(runBot(cur.m, cur.seed, "expert")), exp = Math.max(E.floor, raw), nv = E.points(runBot(cur.m, cur.seed, "naive"));
+  const score = Math.max(0, Math.round(1000 * you / Math.max(1, exp))), naiveS = Math.round(1000 * nv / Math.max(1, exp)), gr = grade(score), expS = Math.round(1000 * raw / exp);
+  const assisted = cur.adv === "coach", key = pbKey(cur.m, assisted), sk = key + ":" + cur.seed;
+  const prevSeed = store.pb[sk] ? store.pb[sk].score : null;
+  if (!store.pb[key] || score > store.pb[key].score) store.pb[key] = { score, grade: gr };
+  if (prevSeed == null || score > prevSeed) store.pb[sk] = { score, grade: gr };
+  store.runs.unshift({ m: cur.m, seed: cur.seed, adv: cur.adv, score, grade: gr, t: new Date().toISOString() }); store.runs = store.runs.slice(0, 80);
+  store.last = { m: cur.m, seed: cur.seed, adv: cur.adv, actions: cur.actions.slice(), score, grade: gr, naiveS, expS, prevSeed };
+  store.cur = null; G = null; save(); go("debrief");
+}
+const NAIVE = Object.fromEntries(ORDER.map(k => [k, "guard only"]));
+const gaugeC = g => {
+  const n = g.hist.length, over = g.hist.reduce((t, h) => t + h.res.reduce((a, x) => a + Math.max(0, x.gd - x.at), 0), 0) / n, found = g.hist.reduce((t, h) => t + h.found, 0) / n, f1 = x => (Math.round(x * 10) / 10).toString(); const L = [
+    { name: "Standing kept", v: g.stand / MS[g.m].stand, good: 0.75, ok: 0.5, hi: true, show: pct(Math.max(0, g.stand) / MS[g.m].stand), dir: "Higher is better. 75% or more is strong.", why: "This is your score before it's compared with the expert." },
+    { name: "Guard you didn't need", v: over, good: 5.5, ok: 9, hi: false, show: f1(over) + " an operation", dir: "Lower is better. The expert wastes about 5.", why: "Spare guard on one ground is missing from another. Some spare is the price of not knowing." },
+    { name: "Cards found", v: found, good: 3, ok: 2, hi: true, show: f1(found) + " an operation", dir: "Ideally 3 or more.", why: "It earns a second pick, and it tells you what needs no guard at all." },
+    { name: "Hours thrown away", v: g.waste / n, good: 0.7, ok: 2, hi: false, show: g.waste, dir: "Ideally almost none.", why: "One unused hour carries over. Any more are gone." }];
+  if (g.m === 3) L.push({ name: "Naming the commander", v: g.call ? (g.call === g.cmd ? 1 : 0) : null, good: 1, ok: 1, hi: true, show: g.call ? `you said ${CMD[g.call].n}` : "no answer", dir: "Right is worth 10.", why: `It was ${CMD[g.cmd].n}.` }); return L;
+};
+const GAUGES = Object.fromEntries(ORDER.map(k => [k, gaugeC]));
+const revealC = g => { $("dRevealH").textContent = "Every operation, face up"; $("dReveal").innerHTML = `<p style="font-size:14px;margin-top:0">You were facing <b>${CMD[g.cmd].n}</b>. ${CMD[g.cmd].d}</p>` + g.hist.map(h => `<p style="font-size:14px;margin:16px 0 6px"><b>Operation ${h.op + 1}.</b> ${endT(h)} ${g.cmd === "hammer" ? `They meant to hit ${GN[h.main]}.` : g.cmd === "smoke" ? `The show was on ${GN[h.show]}. They meant ${GN[h.main]}.` : ""}</p>${resH(h)}<details><summary>What you played</summary><ol class="lg">${g.log.filter(e => e.op === h.op).map(e => `<li><span class="mute">Turn ${e.turn}.</span> ${tell(e)}</li>`).join("") || "<li>Nothing.</li>"}</ol></details>`).join("") + (g.stand <= 0 ? note("Your standing ran out, so the mission ended early.", "bad") : ""); };
+const REVEAL = Object.fromEntries(ORDER.map(k => [k, revealC]));
+const LESSON = {
+  h0: g => `<p>Three grounds and three hours a turn never add up. If you guard everything a little, the place that's hit hard falls anyway. The expert works out which ground can't be lost, looks where the cards are piling up, and lets the cheap ground take a scratch.</p><p><b>Carry this out:</b> before you add another protection, say which one thing has to keep working. Then check that it has the most.</p>`,
+  h1: g => `<p>A busy ground proves only that someone wants you to look at it. Four face-down cards can be four pieces of noise. One hour reading a card often saves two or three hours guarding against nothing.</p><p><b>Carry this out:</b> when something is loud, spend a little to find out what it is before you spend a lot to stop it. Then ask what's happening where it's quiet.</p>`,
+  h2: g => `<p>A quiet guest is worth 1 when it arrives and 4 by the end if it came in on the first turn. Finding it early stops the growth even if you never throw it out. Late guard has to cover all of it.</p><p><b>Carry this out:</b> look first, while there's little to see. Waiting for a sign of trouble means waiting until it has grown enough to show.</p>`,
+  h3: g => `<p>You were told nothing about who was across the table, but every operation ended with their cards face up. Lots of quiet guests, lots of noise, or everything on one ground each point to a different person. That turns past damage into a better guess about what comes next.</p><p><b>Carry this out:</b> after any bad day, write down how it was done as well as what it cost. And hold the answer loosely: a habit is only a likelihood.</p>`
+};
+function renderDebrief() {
+  const L = store.last;
+  $("dEmpty").classList.toggle("hide", !!L); $("dBody").classList.toggle("hide", !L);
+  if (!L) return;
+  const m = M[L.m], g = build({ m: L.m, seed: L.seed, actions: L.actions });
+  $("dTitle").textContent = `${m.icon} ${m.name} · seed ${L.seed}${L.adv === "coach" ? " · coached" : ""}`;
+  const lo = Math.min(0, L.naiveS, L.score), hi = Math.max(1200, L.score, L.naiveS), pos = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const near = false, nearN = Math.abs(L.naiveS - L.score) < 120;
+  $("dScore").innerHTML = `<div class="score"><div class="gr">${L.grade}</div><div><div class="big">${L.score}</div><div class="sub">${L.expS < 1000 ? "score · even the expert struggled on this seed" : "score · 1000 = expert on this seed"}</div></div></div>
+    <div class="bench" role="img" aria-label="Your score compared with benchmarks"><div class="ln"></div>
+      <div class="pt" style="left:${pos(L.naiveS)};background:var(--bad)"></div><div class="lb" style="left:${pos(L.naiveS)}${L.naiveS < 150 ? ";margin-left:54px" : ""}">${esc(NAIVE[L.m])} ${L.naiveS}</div>
+      <div class="pt" style="left:${pos(L.expS)};background:var(--good)"></div><div class="lb" style="left:${pos(L.expS)};${Math.abs(L.naiveS - L.expS) < 330 ? "top:-34px" : ""}">expert ${L.expS}</div>
+      <div class="pt" style="left:${pos(L.score)};background:var(--s1);width:20px;height:20px;top:8px;margin-left:-10px"></div><div class="lb" style="left:${pos(L.score)};top:30px;color:var(--ink);font-weight:650;margin-left:${near ? (L.score < 1000 ? -36 : 36) : nearN ? 30 : 0}px">you ${L.score}</div></div>
+    <p class="sub" style="margin-top:34px">${L.prevSeed == null ? "First run on this seed." : L.score > L.prevSeed ? `<b class="ok">New best on this seed</b> (was ${L.prevSeed}).` : `Best on this seed: ${L.prevSeed}.`} Grades: S ≥ 1000 · A ≥ 850 · B ≥ 700 · C ≥ 500 · D ≥ 300.</p>`;
+  $("dGauges").innerHTML = GAUGES[L.m](g).map(x => { const st = band(x.v, x.good, x.ok, x.hi); return `<div class="gauge"><div class="st ${st}">${{ good: "✓ good", ok: "~ fair", poor: "✗ poor", na: "–" }[st]}</div><div class="gb"><div><b>${esc(x.name)}</b>: <span class="gv">${x.show}</span></div><div class="sub">${x.dir} ${esc(x.why)}</div></div></div>`; }).join("");
+  REVEAL[L.m](g);
+  $("dLesson").innerHTML = LESSON[L.m](g);
+}
+$("dSame").onclick = () => { const L = store.last; if (L) { store.advisor = L.adv; startMission(L.m, L.seed); } };
+$("dHome").onclick = () => go("home");
+
+// ===== about =====
+function renderAbout() {
+  $("bId").textContent = BUILD; $("bStamp").textContent = STAMP;
+  $("bSave").textContent = (() => { try { localStorage.setItem("cd.t", "1"); localStorage.removeItem("cd.t"); return "on (this browser)"; } catch (e) { return "off: progress won't survive a reload"; } })();
+  $("hist").innerHTML = store.runs.length ? `<table><tr><th>Mission</th><th>Seed</th><th>Advisor</th><th>Score</th></tr>${store.runs.slice(0, 30).map(r => `<tr><td>${esc(M[r.m].name)}</td><td>${r.seed}</td><td>${ADV[r.adv][0]}</td><td>${r.grade} ${r.score}</td></tr>`).join("")}</table>` : '<p class="sub">No finished missions yet.</p>';
+}
+function applyTheme() { const t = store.theme; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t); $("themeBtn").textContent = "Theme: " + t; }
+$("themeBtn").onclick = () => { store.theme = { auto: "light", light: "dark", dark: "auto" }[store.theme]; save(); applyTheme(); };
+$("wipeBtn").onclick = () => $("wipeConfirm").classList.remove("hide");
+$("wipeNo").onclick = () => $("wipeConfirm").classList.add("hide");
+$("wipeYes").onclick = () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); };
+
+let rz, rzW = innerWidth; window.addEventListener("resize", () => { if (innerWidth === rzW) return; rzW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { const v = document.querySelector("section[data-tab]:not(.hide)"); if (v && v.dataset.tab === "play") renderPlay(); if (v && v.dataset.tab === "debrief") renderDebrief(); }, 200); });
+
+// ===== boot =====
+load(); applyTheme();
+$("badge").textContent = BUILD + " · " + STAMP;
+if (store.cur) { try { G = build(store.cur); if (G.over) { store.cur = null; G = null; save(); } } catch (e) { store.cur = null; G = null; save(); } }
+go(store.cur ? "play" : "home");
+</script>
+</body>
+</html>

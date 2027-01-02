@@ -1,6 +1,6 @@
 # Learning games
 
-Generated (UTC): 2026-12-28T16:42:52Z
+Generated (UTC): 2027-01-02T15:08:18Z
 
 Each game is one HTML file that plays offline. Open `index.html` for the menu, and keep it in the same folder as the games and the `thumbs` folder.
 
@@ -17,6 +17,7 @@ To add a game, put its file here and two gameplay pictures in `thumbs/`, add it 
 | [Years on Call](years-on-call.html) | Live a whole security career, three years at a time. Split your time between work, learning, people and health. Or lead a night team. | ARCD-20261228-0039Z |
 | [Set and Sprung](set-and-sprung.html) | Wire sensors, relays and gates into a chain that shuts the door in front of an intruder, even when a part fails. | ARCD-20261228-0045Z |
 | [Then They Move](then-they-move.html) | Guard a vault, then try to break into it, on a small board where the other side always gets a reply. With five opponents to read and 102 puzzles. | ARCD-20261228-0002Z |
+| [Close Hold](close-hold.html) | A card duel against an attacker whose cards are face down. Build a deck to guard, look, mislead and hit back, and work out who's across the table. | ARCD-20270102-1508Z |
 | [The Long Weekend](long-weekend.html) | Run the incident room while ransomware locks a hospital group. Who works, who sleeps, what comes back first, and what the next shift needs to know. | ARCD-20261227-2021Z |
 | [Nothing Found](nothing-found.html) | Hunt an intruder through a ferry company's network, and learn what an empty search is really worth. | ARCD-20261227-2032Z |
 | [The Soft Side](soft-side.html) | Defend a small bank against people who change what they do. Close one door and they try the next. | ARCD-20261228-0405Z |
